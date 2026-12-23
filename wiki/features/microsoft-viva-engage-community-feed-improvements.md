@@ -62,15 +62,17 @@ changes:
     note: "Licensing corrected: communities are included in Viva Engage Core through Microsoft 365, with the enforcement rule; the after-rollout step now says Microsoft expects completion by the end of November 2026; status updated to Rolling out."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -93,15 +93,17 @@ changes:
     note: "Qualified the Graph role-assignment control: the Viva Engage Graph API supports native-mode networks only, not legacy or external networks."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -201,7 +203,7 @@ cost: Low. Network analytics already depends on Viva Engage Premium licensing (V
 impact: Medium. The dashboard and metric tables are redesigned for the roles that use network analytics: network admins and corporate communicators. Other users are not the audience for this dashboard.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns a Viva Engage role to a user. | Found: Create a new engagementRoleMember object that assigns a Viva Engage role to a user. POST /employeeExperience/roles/{engagementRoleId}/members. userId | String | The Microsoft Entra ID of the user who has the role assigned. | Fix: Keep the call unchanged. Add to controls[1].note and the matching rendered note: 'The request body supplies an engagementRoleMember; userId identifies the assignee by Microsoft Entra ID.' The v1.0 reference documents this property at https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0

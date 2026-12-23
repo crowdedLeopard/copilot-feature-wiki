@@ -4,7 +4,7 @@ slug: "microsoft-teams-meeting-notes-now-available-for-instant-meetings"
 roadmapId: 541831
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Loop-based meeting Notes reach instant meetings started with Meet now from the Teams calendar. Notes are editable by all participants and stored as .loop files. No admin action is needed unless the tenant has turned meeting notes off."
+summary: "Loop-based meeting Notes reach instant meetings started with Meet now from the Teams calendar. Notes are editable by participants with access and stored as .loop files. No admin action is needed unless the tenant has turned meeting notes off."
 status: "rolling-out"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -34,12 +34,21 @@ sources:
   - title: "Set-SPOTenant"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant"
     kind: "learn"
+  - title: "Get-SPOTenant"
+    url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spotenant"
+    kind: "learn"
   - title: "Overview of Cloud Policy service for Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     kind: "learn"
   - title: "Understand how disabling Loop affects Planner"
     url: "https://learn.microsoft.com/planner/understand-how-disabling-loop-affects-planner"
     kind: "learn"
+  - title: "Release notes for Microsoft Teams admin features"
+    url: "https://learn.microsoft.com/officeupdates/teams-admin#october-12,-2023"
+    kind: "learn"
+  - title: "Take meeting notes in Microsoft Teams"
+    url: "https://support.microsoft.com/office/3eadf032-0ef8-4d60-9e21-0691d317d103"
+    kind: "docs"
   - title: "Microsoft 365 Roadmap item 541831"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=541831"
     kind: "roadmap"
@@ -72,7 +81,7 @@ controls:
     note: "Loop's page says this does not apply to Teams integration outside Teams New Calendar. Changes take up to 90 minutes, or 24 hours with no earlier policy configurations."
 confidence: "medium"
 created: "2026-12-11"
-updated: "2026-12-11"
+updated: "2026-12-23"
 roadmapModified: "2026-04-03T22:15:57"
 changes:
   - date: "2026-12-11"
@@ -85,24 +94,28 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-23"
+    note: "Corrected: removed the open question on whose OneDrive holds the notes; notes are now described as editable by participants with access, excluding external attendees; aligned the risk rationale with the calendar-dependent controls; removed the storage review step."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-23"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 57
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "570cdf804939396bfd93290ce722d902"
+  contradicted: 0
+  attempts: 0
+  hash: "51af536104ba2df7e5c26f9f7201fc7a"
 ---
 
 ## What's changing
 
-Teams meeting Notes, the Loop component that participants use to write a shared agenda, notes and action items, are coming to instant meetings started with **Meet now** from the Teams calendar. The roadmap item describes Notes as co-authored and editable by everyone, kept in sync wherever they have been shared, and openable in the Loop app in a web browser once added.
+Teams meeting Notes, the Loop component that participants use to write a shared agenda, notes and action items, are coming to instant meetings started with **Meet now** from the Teams calendar. The roadmap item describes Notes as co-authored and editable by everyone, kept in sync wherever they have been shared, and openable in the Loop app in a web browser once added. Microsoft's general meeting-notes guidance excludes external attendees from access and editing.
 
 Microsoft Learn documents collaborative meeting notes in Teams in general, through the Loop admin and storage pages, but has no page for this extension to instant meetings. What follows about the instant-meeting behaviour is the roadmap's description; what follows about storage, defaults and controls is Microsoft's documentation for collaborative meeting notes and Loop components in Teams.
 
@@ -110,7 +123,7 @@ The roadmap record gives the status as Rolling out, with a target of April CY202
 
 ## Why it matters
 
-Meetings started on the spot are often the ones nobody planned to minute. Once a participant adds Notes, those notes become a .loop file that every participant can edit and that can be shared onwards, so informal conversations may now leave a written, shareable record. Loop's admin page says Loop components default to on for all organisations, so if nobody acts, users in a tenant where meeting notes are enabled get the option as the rollout reaches them.
+Meetings started on the spot are often the ones nobody planned to minute. Once a participant adds Notes, those notes become a .loop file that participants with access can edit and that can be shared onwards, so informal conversations may now leave a written, shareable record. Loop's admin page says Loop components default to on for all organisations, so if nobody acts, users in a tenant where meeting notes are enabled get the option as the rollout reaches them.
 
 The SharePoint controls are tenant-wide; Teams New Calendar uses Cloud Policy, which can be scoped to groups. Microsoft's own Loop page names more than one setting for meeting notes depending on the calendar in use. A tenant that turned meeting notes off earlier should check that every route is closed, rather than assume one switch covers instant meetings.
 
@@ -155,12 +168,11 @@ The SharePoint controls are tenant-wide; Teams New Calendar uses Cloud Policy, w
 - Decide whether instant meetings should carry editable notes, and if not, plan which of the three settings in the controls table to set, since Microsoft lists different settings for different calendars and IsLoopEnabled and the Cloud Policy setting also turn off Loop in chats, Outlook and other apps.
 
 ### At rollout
-- Tell users that Notes in instant meetings are editable by every participant and are stored in OneDrive, and that the tenant's view-only link default does not apply to them.
+- Tell users that Notes in instant meetings are editable by participants with access and are stored in OneDrive, and that the tenant's view-only link default does not apply to them.
 - Test, in a pilot tenant or with a Targeted Release user, which setting stops Notes in a Meet now meeting from the calendar your users run.
 
 ### After rollout
 - Check that Planner tasks assigned in instant-meeting notes appear for the people assigned, if your teams rely on that sync.
-- Review OneDrive storage use for heavy Meet now users against your SharePoint storage quota.
 
 ## Governance controls
 
@@ -185,23 +197,16 @@ The two SharePoint properties apply to the whole tenant and can't be set per use
 
 - Does Meet now from the calendar open in Teams New Calendar or Teams Classic Calendar, and so which setting (IsCollabMeetingNotesFluidEnabled, IsLoopEnabled or the Cloud Policy setting) stops Notes in an instant meeting? Watch the Loop admin policies page.
 - In GCC, GCC High and DoD, where Loop's matrix lists Loop in Teams New Calendar as not available, which calendar route delivers this feature? Watch Message center.
-- Is an instant meeting's notes file stored in the OneDrive of the person who starts the meeting or of the person who adds Notes? Watch the Loop storage page.
 - Will Microsoft offer a setting that turns Notes off for instant meetings only, leaving scheduled meetings unchanged? Watch the Teams admin release notes.
 
 <!-- rationale
-risk: Low. The change extends collaborative meeting notes, which Loop's admin page says default to on, to one more meeting type; the notes stay in OneDrive or SharePoint under the existing tenant-wide Loop switches.
+risk: Low. The change extends collaborative meeting notes, which Loop's admin page says default to on, to one more meeting type; the notes stay in OneDrive or SharePoint, with creation governed by tenant-wide SharePoint controls or group-scoped Cloud Policy, depending on the calendar in use.
 cost: Low. Loop's requirements page asks only for a OneDrive or SharePoint licence; the indirect cost is storage, which counts against the organisation's SharePoint quota, and user communication.
 impact: Medium. People who start instant meetings with Meet now from the calendar get a Notes option they did not have there before; administrators see no new setting.
 -->
 
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: whose OneDrive / absence: Whose OneDrive holds an instant meeting's notes remains an unanswered ownership question. | Found: Meeting notes are stored in the meeting organizer's OneDrive, even when another participant starts the notes. | Fix: Remove the open question asking whether notes are stored in the starter's or note-adder's OneDrive. Microsoft's general Teams meeting-notes guidance states that notes are stored in the meeting organiser's OneDrive even when another participant starts them; it also says notes already stored in an initiator's OneDrive are not migrated. Source: https://support.microsoft.com/office/3eadf032-0ef8-4d60-9e21-0691d317d103. | Source: https://support.microsoft.com/office/3eadf032-0ef8-4d60-9e21-0691d317d103
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Why it matters; Governance guidance: At rollout / record: Meeting Notes can be co-authored and edited by everyone participating. | Found: meeting agenda, notes, and action items that can be co-authored and edited by everyone. | Fix: The roadmap supports this wording, but https://support.microsoft.com/office/3eadf032-0ef8-4d60-9e21-0691d317d103 says external attendees cannot access or edit meeting notes and other access depends on permissions. Replace the unqualified 'all participants', 'every participant' and 'everyone' descriptions with 'participants with access'; cite that Support page and add: 'Microsoft's general meeting-notes guidance excludes external attendees from access and editing.' Keep the roadmap's wording explicitly attributed where it is quoted.
-- [supported, minor] Risk assessment: Autonomy & actions; Governance guidance: After rollout / behaviour: Assigned tasks in collaborative meeting notes synchronise with Planner. | Found: the assigned tasks in Collaborative notes automatically sync with ToDo & Planner. | Fix: Add https://learn.microsoft.com/officeupdates/teams-admin#october-12,-2023 to sources for the explicit task-sync statement. The already cited Planner page explicitly documents the disabled-Loop case, rather than directly stating the positive sync behaviour. | Source: https://learn.microsoft.com/officeupdates/teams-admin#october-12,-2023
-- [supported, minor] Governance guidance: Before rollout / command: Get-SPOTenant can be run without arguments to inspect tenant-level SharePoint properties, including the Loop settings. | Found: Returns SharePoint Online organization properties. ```Syntax Get-SPOTenant ``` Currently, there are no parameters for this cmdlet. | Fix: Add the Get-SPOTenant reference, https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spotenant, to sources for the command used in Before rollout. The cited Loop admin page also explicitly instructs running Get-SPOTenant without arguments to inspect IsLoopEnabled. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spotenant
-- [contradicted, minor] rationale: risk / consistency: The risk rationale presents existing tenant-wide Loop switches as the controls governing the notes, without the New Calendar exception stated in the body. | Found: rationale: 'the notes stay in OneDrive or SharePoint under the existing tenant-wide Loop switches.' Why it matters: 'The SharePoint controls are tenant-wide; Teams New Calendar uses Cloud Policy, which can be scoped to groups.' | Fix: Replace the risk rationale's final clause with 'the notes stay in OneDrive or SharePoint, with creation governed by tenant-wide SharePoint controls or group-scoped Cloud Policy, depending on the calendar in use.' This matches the body and https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration. Leave the low risk judgement unchanged.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks the administrator to review OneDrive storage usage, but the controls table contains no storage-monitoring control. | Found: 'Review OneDrive storage use for heavy Meet now users against your SharePoint storage quota.' The table contains only the two SharePoint creation properties and the Loop Cloud Policy creation setting. | Fix: Remove the After rollout bullet 'Review OneDrive storage use for heavy Meet now users against your SharePoint storage quota.' It asks the reader to check a monitoring control that has no row; do not add a control row as part of this correction.
+- [supported, minor] controls[0].scope, note; Why it matters; Governance controls; rationale: risk / applicability: IsCollabMeetingNotesFluidEnabled applies tenant-wide and cannot be configured per user. | Found: This property controls the collaborative meeting notes creation and integration in Microsoft Teams. It applies to the entire tenant and can't be configured at the user level. | Fix: After the discussion of tenant-wide SharePoint properties, add: "Separate Teams guidance says shared meeting notes can be turned off for people and groups using meeting policies in the Teams admin center (https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings#options-for-meetings-without-chat)." Keep the verified scope of the SharePoint property unchanged. | Source: https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration
 -->

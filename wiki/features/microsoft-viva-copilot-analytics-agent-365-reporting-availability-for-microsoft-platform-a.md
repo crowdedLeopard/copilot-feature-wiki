@@ -89,15 +89,17 @@ changes:
     note: "Correction: the no-Agent-365-licence statements now carry Learn's regional exception: tenants in ten listed countries still need an Agent 365 trial or licence and acceptance of its Terms of Use."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 87 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-11"
+  status: "verified-with-gaps"
+  date: "2026-12-23"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 87
+  claims: 86
+  confirmed: 86
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -191,4 +193,11 @@ Learn also documents a Viva feature access management control (FeatureId Agent36
 risk: Medium. The Agent Dashboard is on by default as part of the Viva Insights web app, with automatic access for eligible users under the documented access rules; plan who should see its agent and creator reporting.
 cost: Low. The roadmap says no Agent 365 licence is needed for the view, and Learn lists the same requirements for both views: at least 50 assigned Microsoft Copilot licences and agent activity. For tenants meeting those published requirements the cost is admin time; tenants in ten listed countries still need an Agent 365 trial or licence.
 impact: Medium. Leaders, delegates and analysts who have Agent Dashboard access notice it; Learn limits automatic access to a defined set of senior leaders, administrators and delegates rather than all users.
+-->
+
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Cost and licensing / licensing: The Agent Dashboard page lists no additional Agent 365 licence for the view outside its stated regional exception. | Found: Agent 365 Dashboard: The same licensing requirements as the Copilot Agent Dashboard view. | Fix: After the regional exception in Cost and licensing, add: 'Microsoft's Agent 365 observability documentation separately says third-party agent data collection starts only when a customer begins an Agent 365 trial or purchases a valid Agent 365 licence and accepts the Agent 365 Terms of Use.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/data-residency-protection-compliance#how-data-flows-into-agent-365-observability. This qualifies the dashboard page's broader licensing wording without changing the Microsoft-platform roadmap scope. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
+- [supported, minor] controls[1].note; Scope; Governance controls / role: The cited settings page authorises the AI Administrator to manage Viva Insights web app access. | Found: The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level | Fix: In Governance controls, after the role statement add: 'The specific dashboard settings page lists AI Administrator, but Microsoft's general feature-access table lists Global admin for the Viva Insights web app control.' Cite https://learn.microsoft.com/viva/feature-access-management#viva-features-management, whose Viva Insights web app row gives Global admin under Who can manage access. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

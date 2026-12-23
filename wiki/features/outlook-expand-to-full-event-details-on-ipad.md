@@ -55,15 +55,17 @@ changes:
     note: "Corrected: removed the claim that users on iPhone or Android will not find the view, described expanding an event as done while viewing the calendar, and reworded the open question on editing."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
   contradicted: 0
   attempts: 0

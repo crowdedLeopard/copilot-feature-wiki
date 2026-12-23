@@ -85,15 +85,17 @@ changes:
     note: "Corrected the cost rationale: it no longer says users need the Viva Engage Core licence without qualification, and now says Viva Engage Core is bundled with Microsoft 365 plans such as Microsoft 365 Enterprise."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 37 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 38
+  claims: 37
+  confirmed: 37
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -186,8 +188,8 @@ cost: Low. The cost shown by the sources is administrator time to review role ho
 impact: Medium. Corporate communicators gain a choice of audience; when they pick all network members, people outside the community are the intended audience of the featured conversation.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table / command: POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns a Viva Engage role to a user. | Found: Create a new engagementRoleMember object that assigns a Viva Engage role to a user. POST https://graph.microsoft.com/v1.0/employeeExperience/roles/a40473a5-0fb4-a250-e029-f6fe33d07733/members "user@odata.bind": "https://graph.microsoft.com/v1.0/users('e8d9f6a2-1c34-4b7a-9f11-2a4d8b7c9e01')" | Fix: Keep the call unchanged. Append to controls[0].note: "The request body identifies the assignee with user@odata.bind, as shown in the reference example." The example is at https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0
+- [supported, minor] controls[0].api; Governance controls table / command: POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns a Viva Engage role to a user. | Found: POST https://graph.microsoft.com/v1.0/employeeExperience/roles/a40473a5-0fb4-a250-e029-f6fe33d07733/members Content-Type: application/json { "user@odata.bind": "https://graph.microsoft.com/v1.0/users('e8d9f6a2-1c34-4b7a-9f11-2a4d8b7c9e01')" } | Fix: Keep the call unchanged. Append to controls[0].note and the rendered table note: "The request body identifies the assignee with user@odata.bind, as shown in the reference example." | Source: https://learn.microsoft.com/en-us/graph/api/engagementrole-post-members?view=graph-rest-1.0&preserve-view=true
 -->

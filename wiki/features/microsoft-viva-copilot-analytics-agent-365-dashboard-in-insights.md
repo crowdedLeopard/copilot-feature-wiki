@@ -37,6 +37,12 @@ sources:
   - title: "Add-VivaModuleFeaturePolicy"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy?view=exchange-ps"
     kind: "learn"
+  - title: "Set up roles and access in Agent 365 Business Analytics (Frontier)"
+    url: "https://learn.microsoft.com/microsoft-agent-365/business-analytics/manage/access"
+    kind: "learn"
+  - title: "Whether the Agent 365 view includes non-public agents or only public agents (Microsoft 365 admin center)"
+    url: "https://learn.microsoft.com/microsoft-agent-365/business-analytics/manage/access#vfam-controls"
+    kind: "learn"
 videos: []
 related: ["viva-feature-access-management","m365-copilot-agent-365-business-analytics-experience"]
 controls:
@@ -64,7 +70,10 @@ controls:
     note: "The printed Users route adds individual users; select Groups instead of Users to add groups. Turning the web app control off disables the whole app, not just the Agent Dashboard."
   - governs: "Whether the Agent 365 view includes non-public agents or only public agents"
     scope: "tenant"
-    ui: null
+    ui:
+      surface: "Microsoft 365 admin center"
+      path: "Settings > Viva > Feature access management > Viva Insights > Agent 365 Dashboard: non-public agents > Add policy"
+      docs: "https://learn.microsoft.com/microsoft-agent-365/business-analytics/manage/access#vfam-controls"
     api:
       kind: "powershell"
       call: "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Agent365DashboardNonPublicAgentsVisibility -Name <policy name> -IsFeatureEnabled $false -Everyone"
@@ -80,7 +89,7 @@ controls:
     note: "Path is for tenants without a Viva Insights licence; the default is 10 and the minimum setting is five. With a Viva Insights licence, a Viva Insights Administrator uses the privacy settings page instead."
 confidence: "high"
 created: "2026-11-24"
-updated: "2026-12-11"
+updated: "2026-12-23"
 roadmapModified: "2026-07-15T22:55:27"
 changes:
   - date: "2026-11-24"
@@ -113,19 +122,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 87 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 87 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 6
+  - date: "2026-12-23"
+    note: "Corrected the non-public agents visibility control: added its Microsoft 365 admin center path under Feature access management, documented on the Agent 365 Business Analytics access page, and removed the open question that said only PowerShell was documented."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 86 statements confirmed"
+version: 7
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-23"
-  version: 6
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
+  claims: 86
   confirmed: 86
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "fa8236127f62619137596ff0d1083076"
+  contradicted: 0
+  attempts: 0
+  hash: "696fbd00432b1ca897f86605b663ccfe"
 ---
 
 ## What's changing
@@ -199,7 +212,7 @@ Prerequisites on Learn: both views require at least 50 assigned Microsoft Copilo
 <tbody>
 <tr><td data-label="Control"><strong>Whether the Agent Dashboard is available, for the tenant, groups or users</strong><br><small>Tenant</small><br><small class="controls__note">AI Administrator or Global Administrator. Turning it off disables the Agent Dashboard, including the Agent 365 view. The page marks the Agent Dashboard as public preview.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Viva › Viva Insights › Set up and management › Access Management › Turn Advanced Insights on or off › Feature access management › Agent Dashboard › Add policy <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AgentDashboard -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the Viva Insights web app that hosts the dashboard is available</strong><br><small>Tenant</small><br><small class="controls__note">The printed Users route adds individual users; select Groups instead of Users to add groups. Turning the web app control off disables the whole app, not just the Agent Dashboard.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Viva › Viva Insights › Set up and management › Microsoft Copilot Dashboard › Manage access settings for Microsoft Copilot Dashboard › Users › Add <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId &quot;Viva Insights web app&quot; -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether the Agent 365 view includes non-public agents or only public agents</strong><br><small>Tenant</small><br><small class="controls__note">Applies at tenant, group or user level. Non-public agents have a creator type of Your org or user; public agents are created by Microsoft and third parties.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Agent365DashboardNonPublicAgentsVisibility -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Agent 365 view includes non-public agents or only public agents</strong><br><small>Tenant</small><br><small class="controls__note">Applies at tenant, group or user level. Non-public agents have a creator type of Your org or user; public agents are created by Microsoft and third parties.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Feature access management › Viva Insights › Agent 365 Dashboard: non-public agents › Add policy <a href="https://learn.microsoft.com/microsoft-agent-365/business-analytics/manage/access#vfam-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Agent365DashboardNonPublicAgentsVisibility -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Minimum group size for group-level metrics and agent names</strong><br><small>Tenant</small><br><small class="controls__note">Path is for tenants without a Viva Insights licence; the default is 10 and the minimum setting is five. With a Viva Insights licence, a Viva Insights Administrator uses the privacy settings page instead.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Viva › Microsoft Viva Insights › Copilot Dashboard in Microsoft 365 › Manage minimum group size <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -212,16 +225,9 @@ The Viva Feature Access Management policies take effect within 24 hours unless a
 
 - When will the Agent 365 Dashboard view reach general availability, given the roadmap target of July CY2026 and the preview label on Learn? Watch the roadmap item and the Agent Dashboard Learn page.
 - Will a price or meter ever apply to the dashboard itself? The page lists none today.
-- Will an admin centre path be documented for the non-public agents visibility policy? Learn gives only a PowerShell example at the time of writing (November 2026).
 
 <!-- rationale
 risk: Medium. Learn says the dashboard is on by default and shows agent names and usage by group to leaders and analysts; existing controls (policy, minimum group size) cover it but need setting.
 cost: Medium. Tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain and Taiwan also need an Agent 365 trial or valid licence, so tenants without that entitlement may incur licence costs. The dashboard page publishes no separate dashboard price.
 impact: Medium. Senior leaders, analysts and their delegates see it; Learn says the analysed population includes every employee who has had agent activity.
--->
-
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].ui; Governance controls; Open questions / absence: Microsoft has not documented an admin-center surface for the non-public agent visibility policy and provides only a PowerShell example. | Found: These controls are managed in VFAM, and Business Analytics and the Viva Insights web app respect them alongside your access policies. | Fix: Replace controls[2].ui=null with surface 'Microsoft 365 admin center', path 'Settings > Viva > Feature access management > Viva Insights > Agent 365 Dashboard: non-public agents > Add policy', and docs 'https://learn.microsoft.com/microsoft-agent-365/business-analytics/manage/access#vfam-controls'. The page supplies the admin-center creation steps and lists Agent365DashboardNonPublicAgentsVisibility among these controls. Add that source and remove the Open questions bullet asking whether an admin-center path will be documented. | Source: https://learn.microsoft.com/microsoft-agent-365/business-analytics/manage/access#vfam-controls
 -->

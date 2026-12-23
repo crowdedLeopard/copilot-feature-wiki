@@ -3,7 +3,7 @@
   "roadmapId": 558111,
   "title": "Viva Glint: Copilot Highlights summarises survey results in Team Summary and Executive Summary reports",
   "status": "verified-with-gaps",
-  "date": "2026-12-11",
+  "date": "2026-12-23",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -12,19 +12,19 @@
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "pass",
   "notes": [
-    "claim 75: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+    "claim 82: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
   ],
   "hold": null,
   "counts": {
-    "claims": 77,
-    "confirmed": 76,
+    "claims": 85,
+    "confirmed": 84,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 4
   },
-  "summary": "The briefing passes: Microsoft documentation supports its licensing, default enablement, access controls and data boundaries. Three navigation paths stop before the final setting, and the statement that survey takers see no change is not explicitly documented.",
+  "summary": "The briefing passes: the roadmap and Microsoft documentation support its availability, licensing, default enablement and governance controls. Three navigation paths stop before the final setting, and Microsoft does not explicitly support the assurance that survey takers see no change.",
   "claims": [
     {
       "n": 1,
@@ -52,7 +52,7 @@
       "n": 3,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -85,7 +85,7 @@
       "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Web.",
+      "claim": "The roadmap lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -94,9 +94,20 @@
     },
     {
       "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Viva.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Viva\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-04-22T23:30:25.",
+      "claim": "The roadmap modification timestamp is 2026-04-22T23:30:25.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-04-22T23:30:25\"",
@@ -104,8 +115,8 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing: multilingual summaries",
+      "n": 9,
+      "where": "What's changing",
       "type": "record",
       "claim": "The roadmap says general availability expands Highlights to multilingual summaries.",
       "status": "supported",
@@ -115,21 +126,43 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "n": 10,
+      "where": "title; summary; What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Copilot Highlights generates an AI summary card at the top of Team Summary and Executive Summary reports.",
+      "claim": "Copilot Highlights generates AI summaries of quantitative employee survey results.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-admin-intro",
-      "quote": "Copilot Highlights generates structured summaries of your survey results directly within Viva Glint reports. A collapsible card appears at the top of supported reports (Team Summary and Executive Summary) and surfaces key insights at a glance, with no prompts needed.",
+      "quote": "Copilot Highlights automatically summarizes your quantitative survey results, including scores, trends, team differences, and top opportunities, in a card at the top of supported reports.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
+      "where": "summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "Highlights appears in a collapsible card at the top of supported reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
+      "quote": "It appears in a collapsible card at the top of supported reports and surfaces key insights, including strengths, opportunities, team-level differences, and trends",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "title; What's changing; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "Only Team Summary and Executive Summary reports are supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
+      "quote": "Does it summarize all report sections? No. Only supported sections on Team Summary and Executive Summary reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "What's changing; rationale: impact",
       "type": "behaviour",
-      "claim": "The summaries are intended for managers, HR leaders and organizational leaders.",
+      "claim": "The feature serves managers, HR leaders and organizational leaders.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
       "quote": "so managers, HR leaders, and organizational leaders can move from data to action faster.",
@@ -137,10 +170,21 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing: card structure",
+      "n": 14,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The card is collapsible and contains up to three sections.",
+      "claim": "Users do not enter a prompt for Highlights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-admin-intro",
+      "quote": "A collapsible card appears at the top of supported reports (Team Summary and Executive Summary) and surfaces key insights at a glance, with no prompts needed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The card provides up to three structured summary sections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
       "quote": "Copilot Highlights provides up to three structured summary sections in a collapsible card at the top of supported reports.",
@@ -148,10 +192,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing: Overview and key outcomes",
+      "n": 16,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Overview and key outcomes includes response rate, key outcome score and top strengths.",
+      "claim": "Overview and key outcomes includes response rate, key outcome score and top strengths when available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-admin-intro",
       "quote": "Overview and key outcomes – Response rate, key outcome score, and top strengths",
@@ -159,10 +203,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing: Team scores",
+      "n": 17,
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Team scores includes the largest increases and decreases and the highest and lowest scoring teams.",
+      "claim": "Team scores can show the largest increases and decreases and the highest and lowest scoring teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
       "quote": "Largest increases and decreases across teams\nHighest and lowest scoring teams",
@@ -170,10 +214,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing: Your top opportunities",
+      "n": 18,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Your top opportunities includes up to three items with scores, benchmark comparisons and pattern classifications.",
+      "claim": "Your top opportunities can show up to three opportunity items with scores, benchmark comparisons and pattern classifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
       "quote": "Up to three opportunity items from the report’s Strengths and Opportunities ranking\nScore, benchmark comparison, and pattern classification (improvement, potential risk, or growing risk)",
@@ -181,10 +225,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 19,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Sections can be hidden when the necessary data is unavailable.",
+      "claim": "Sections can be hidden when the required data is unavailable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
       "quote": "Sections or portions of sections may be hidden depending on data availability and interpretation thresholds.",
@@ -192,8 +236,8 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing: frontline managers",
+      "n": 20,
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "Frontline managers without subteams do not see Team scores.",
       "status": "supported",
@@ -203,7 +247,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 21,
       "where": "summary; What's changing; Scope; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Summaries use the language configured for the user's Viva Glint dashboard experience.",
@@ -214,8 +258,8 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Scope: Languages",
+      "n": 22,
+      "where": "What's changing; Scope",
       "type": "availability",
       "claim": "All Viva Glint supported languages are supported.",
       "status": "supported",
@@ -225,21 +269,32 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 23,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; controls[0].note; rationale: risk",
       "type": "default",
-      "claim": "Copilot in Viva Glint is enabled by default, making Highlights on by default for eligible users.",
+      "claim": "Copilot in Viva Glint is enabled by default, making the Highlights default state on for eligible users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-admin-intro",
-      "quote": "Copilot in Viva Glint is enabled by default. Administrators manage access through Viva Feature Access Management (VFAM) in the Microsoft 365 admin center (MAC).",
+      "quote": "Copilot in Viva Glint is enabled by default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "controls[3]; summary; What's changing; Open questions",
+      "n": 24,
+      "where": "summary; What's changing; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Highlights is automatically available whenever Copilot in Viva Glint is turned on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
+      "quote": "Copilot Highlights is automatically available when Copilot in Viva Glint is turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[3]; What's changing; Open questions",
       "type": "absence",
-      "claim": "Highlights follows Copilot in Viva Glint enablement and has no separate UI or API toggle.",
+      "claim": "There is no separate Highlights toggle on either the UI or automation surface.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
       "quote": "Copilot Highlights is automatically available when Copilot in Viva Glint is turned on. There's no separate toggle to configure.",
@@ -247,8 +302,8 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Scope: Programs and reports",
+      "n": 26,
+      "where": "What's changing; Scope",
       "type": "availability",
       "claim": "Highlights supports Recurring and Ad hoc programs.",
       "status": "supported",
@@ -258,9 +313,9 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Scope: Programs and reports",
-      "type": "behaviour",
+      "n": 27,
+      "where": "What's changing; Scope",
+      "type": "availability",
       "claim": "Highlights covers the latest two survey cycles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
@@ -269,8 +324,8 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing: already published results",
+      "n": 28,
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "Highlights works retroactively on already published results within those latest two cycles.",
       "status": "supported",
@@ -280,10 +335,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment; Scope; Governance guidance; Open questions",
+      "n": 29,
+      "where": "What's changing; Risk assessment: Change & support; Scope; Governance guidance; Open questions",
       "type": "availability",
-      "claim": "Highlights is unavailable on custom report templates, including templates migrated from LinkedIn Glint.",
+      "claim": "Custom report templates, including templates migrated from LinkedIn Glint, do not get Highlights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
       "quote": "Copilot Highlights isn’t available on custom report templates, including templates migrated from LinkedIn Glint, even if those templates were originally based on a supported default Viva Glint report.",
@@ -291,7 +346,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 30,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "availability",
       "claim": "Highlights does not work with View As.",
@@ -302,10 +357,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 31,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Highlights does not display on reports empty because of insufficient data or suppression.",
+      "claim": "Highlights does not appear on reports empty because of insufficient data or suppression.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
       "quote": "Copilot Highlights doesn’t display if the report is empty due to insufficient data or suppression.",
@@ -313,21 +368,21 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 32,
       "where": "What's changing; Risk assessment: Security & identity; Scope",
       "type": "availability",
-      "claim": "Microsoft Entra cross-tenant guests cannot access Copilot in Viva Glint, including Highlights, regardless of VFAM policy.",
+      "claim": "Microsoft Entra cross-tenant guest users cannot use Copilot in Viva Glint, including Highlights.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
-      "quote": "Copilot in Viva Glint isn't available to Microsoft Entra cross-tenant guest users. Copilot features are hidden for these users regardless of your VFAM configuration",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-admin-intro",
+      "quote": "Copilot in Viva Glint isn't available to Microsoft Entra cross-tenant guest users, also known as B2B collaboration guest users. Copilot features are hidden for these users, including Copilot Highlights",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; rationale: risk",
+      "n": 33,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance: At rollout; rationale: risk",
       "type": "behaviour",
-      "claim": "Highlights summarizes only data already visible in the currently loaded report.",
+      "claim": "Highlights uses only the existing data visible in the currently loaded report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
       "quote": "Copilot Highlights doesn’t introduce new data sources. It interprets and summarizes existing report data only. Data is limited to the currently loaded report",
@@ -335,10 +390,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 34,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Highlights does not use external data sources.",
+      "claim": "Highlights uses no external data sources.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
       "quote": "Data is limited to the currently loaded report, with no cross-survey aggregation or external data sources.",
@@ -346,10 +401,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 35,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Highlights does not aggregate across surveys.",
+      "claim": "Highlights performs no cross-survey aggregation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
       "quote": "Data is limited to the currently loaded report, with no cross-survey aggregation or external data sources.",
@@ -357,10 +412,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 36,
       "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "applicability",
-      "claim": "Highlights respects existing dashboard confidentiality thresholds and suppression.",
+      "type": "behaviour",
+      "claim": "Highlights respects the same confidentiality thresholds and suppression as reports and dashboards.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
       "quote": "Copilot Highlights respects the same confidentiality thresholds and privacy protections as dashboards and reports. Suppressed or insufficient data isn’t included.",
@@ -368,32 +423,32 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Data exposure",
-      "type": "default",
-      "claim": "The default minimum response threshold for rating questions is five.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/copilot-privacy",
-      "quote": "The default minimum is 5 responses for rating questions and 10 responses for comments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Data exposure",
-      "type": "default",
-      "claim": "The default minimum response threshold for comments is ten.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/copilot-privacy",
-      "quote": "The default minimum is 5 responses for rating questions and 10 responses for comments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
+      "n": 37,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Organizations can configure confidentiality response thresholds per survey program.",
+      "claim": "The Glint default minimum for reporting rating questions is five responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/copilot-privacy",
+      "quote": "The default minimum is 5 responses for rating questions and 10 responses for comments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Glint default minimum for reporting comments is ten responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/copilot-privacy",
+      "quote": "The default minimum is 5 responses for rating questions and 10 responses for comments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Organizations can configure confidentiality thresholds per survey program.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/copilot-privacy",
       "quote": "Organizations can configure these thresholds per survey program to balance privacy protection with reporting needs.",
@@ -401,19 +456,19 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Data exposure; controls[2].governs; Governance controls",
+      "n": 40,
+      "where": "Risk assessment: Data exposure; Governance controls",
       "type": "applicability",
-      "claim": "Glint user roles govern report permissions and the data available to Highlights.",
+      "claim": "Glint user roles govern the survey data a user can see and Highlights can summarize.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
-      "quote": "Viva Glint user roles control what data users can see and which reports they can access (permissions)",
+      "source": "https://learn.microsoft.com/viva/glint/setup/copilot-privacy",
+      "quote": "Copilot in Viva Glint only processes survey results the signed-in user has permission to view in Viva Glint as configured by customer’s administrator. The user's role in the reporting hierarchy determines access.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Data exposure; controls[2].note; Governance guidance",
+      "n": 41,
+      "where": "Risk assessment: Data exposure; controls[2].note; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Permissions and data access are cumulative across a user's Glint roles.",
       "status": "supported",
@@ -423,7 +478,7 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 42,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "LLM processing for EU customers stays within the EU Data Boundary.",
@@ -434,10 +489,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 43,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Non-EU LLM calls normally use the closest available regional data centers.",
+      "claim": "LLM calls for non-EU customers normally go to the closest available data centers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/copilot-privacy",
       "quote": "For Non-EU customers: LLM calls are routed to the closest available data centers in the region.",
@@ -445,10 +500,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 44,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "behaviour",
-      "claim": "Non-EU LLM calls may route to other regions during high utilization.",
+      "claim": "During high utilization, non-EU calls may be routed to other regions with capacity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/copilot-privacy",
       "quote": "During high utilization periods, calls may be routed to other regions where capacity is available.",
@@ -456,10 +511,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 45,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Raw survey responses, prompts and respondent attributes processed by Copilot in Viva Glint are not used to train foundation LLMs.",
+      "claim": "Raw survey responses, prompts and respondent user attributes processed by Glint Copilot are not used to train foundation LLMs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/copilot-privacy",
       "quote": "Raw survey responses, prompts, and respondent user attributes processed by Copilot in Viva Glint aren't used to train foundation LLMs.",
@@ -467,7 +522,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 46,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Highlights does not share data with Microsoft Copilot.",
@@ -478,10 +533,21 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Security & identity; Scope: Who sees it; Governance controls",
+      "n": 47,
+      "where": "Risk assessment: Security & identity; Scope; Governance controls",
       "type": "applicability",
-      "claim": "Access depends on Copilot enablement and Glint dashboard permissions, with the documented View Comments discrepancy explicitly reported in Scope.",
+      "claim": "VFAM policies control Copilot in Viva Glint enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
+      "quote": "Entra groups control which users can access Copilot in Viva Glint (enablement)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Highlights also requires a Glint user role with dashboard/report access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
       "quote": "When the organization-wide setting is On and no custom policies exist, all users who meet the Viva Glint user role prerequisites can access Copilot features. ... Users with Dashboard and Reports access can use Copilot Highlights.",
@@ -489,7 +555,18 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 49,
+      "where": "Scope: Who sees it",
+      "type": "role",
+      "claim": "The Highlights page additionally lists permission to view comments as a prerequisite, unlike the access page's dashboard/report description.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
+      "quote": "Dashboard access The user must have a Glint User Role with permission to view dashboards and view comments, as configured by Viva Glint admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
       "claim": "VFAM policies do not replace or modify Glint user role permissions or data access.",
@@ -500,10 +577,21 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 51,
+      "where": "Risk assessment: Security & identity",
+      "type": "availability",
+      "claim": "A VFAM policy cannot enable Copilot for a cross-tenant guest user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-admin-intro",
+      "quote": "A cross-tenant guest user doesn't see Copilot features even when a Viva Feature Access Management (VFAM) policy turns Copilot on for that user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Autonomy & actions; Why it matters; Open questions",
       "type": "behaviour",
-      "claim": "Highlights uses a system-generated prompt and built-in interpretation rules instead of a user prompt.",
+      "claim": "Highlights uses a system-generated prompt with built-in interpretation rules.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
       "quote": "Instead of a user-entered prompt, it uses a system-generated prompt with built-in interpretation rules and quality controls.",
@@ -511,7 +599,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 53,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Summaries regenerate when filters, benchmarks or settings change.",
@@ -522,10 +610,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 54,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Microsoft warns that summaries may occasionally contain inaccuracies.",
+      "claim": "Microsoft warns that AI summaries may occasionally contain inaccuracies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
       "quote": "As with any AI-generated content, summaries may occasionally contain inaccuracies.",
@@ -533,10 +621,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance",
+      "n": 55,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout; After rollout",
       "type": "behaviour",
-      "claim": "Users can report problems using the card's thumbs up/down controls.",
+      "claim": "Users can report summary issues through thumbs up/down controls on the Highlights card.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
       "quote": "Use the thumbs up/down feedback on the Copilot Highlights card to report issues.",
@@ -544,10 +632,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[0].note; Risk assessment: Change & support; Governance guidance",
+      "n": 56,
+      "where": "Risk assessment: Change & support; controls[0].note; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Copilot access policy changes can take up to 24 hours to reach users.",
+      "claim": "Copilot access policy changes in the Microsoft 365 admin center can take up to 24 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
       "quote": "Changes to Copilot access policies in the Microsoft 365 admin center can take up to 24 hours to take effect for users.",
@@ -555,7 +643,7 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 57,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Microsoft advises against changing the same policy again within 24 hours.",
@@ -566,10 +654,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "n": 58,
+      "where": "front matter: licensing.model, licensing.notes, cost; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Copilot in Viva Glint is included under a Viva Glint, Microsoft Viva Suite or Microsoft Viva Workplace Analytics and Employee Feedback license.",
+      "claim": "Copilot in Viva Glint is included with a Viva Glint, Microsoft Viva Suite or Microsoft Viva Workplace Analytics and Employee Feedback license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
       "quote": "A license for Viva Glint, Microsoft Viva Suite, or Microsoft Viva Workplace Analytics and Employee Feedback is required to access Copilot in Viva Glint.",
@@ -577,7 +665,7 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 59,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "A Microsoft Copilot license is not required.",
@@ -588,109 +676,120 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 60,
       "where": "Cost and licensing: Meter",
       "type": "absence",
-      "claim": "The cited license requirements name no Copilot Credits charge, meter or add-on for Copilot in Viva Glint.",
+      "claim": "The cited licensing requirements name no Copilot Credits charge, meter or add-on for Copilot in Viva Glint.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot in Viva Glint licensing Copilot Credits meter add-on charge'. Opened /viva/glint/setup/copilot-privacy and /viva/glint/copilot/mac-copilot-access on learn.microsoft.com; their license requirements list the three Viva licenses and no Copilot license, with no credits, meter or add-on.",
+      "quote": "Searched: '\"Copilot in Viva Glint\" \"Copilot Credits\" meter licensing'. Read https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access and https://learn.microsoft.com/viva/glint/setup/copilot-privacy; neither licensing section names a meter or add-on.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[0].note; Scope: Who configures it; Governance controls",
+      "n": 61,
+      "where": "Scope: Who configures it; controls[0].note; Governance controls",
       "type": "role",
-      "claim": "Global Administrators, Viva Glint Tenant Administrators and AI Administrators can manage Copilot in Viva Glint through the Microsoft 365 admin center.",
+      "claim": "The Glint access page permits Global Administrators, Viva Glint Tenant Administrators and AI Administrators to manage the feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
-      "quote": "Microsoft 365 global admins, Viva Glint Tenant Admins, and AI Admins can control the availability of Copilot in Viva Glint with VFAM",
+      "quote": "This feature can be managed by:\nMicrosoft 365 Global Administrators\nViva Glint Tenant Administrators\nAI Administrators",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].ui; Governance guidance: Before rollout",
+      "n": 62,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
       "type": "admin-path",
       "claim": "The tenant control is at Microsoft 365 admin center > Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Org-wide setting > Manage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
       "quote": "Select Settings > Viva. ... Select Viva Glint and choose Manage settings for Microsoft Copilot in Viva Glint. ... select Manage in the Org-wide setting section. ... Choose On.",
       "severity": "minor",
-      "fix": "Extend controls[0].ui.path to 'Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Org-wide setting > Manage > On or Off'. The current path reaches the correct pane but stops before the setting."
+      "fix": "Set controls[0].ui.path and the corresponding displayed route to 'Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Org-wide setting > Manage > On or Off'. The current route reaches the correct pane but stops before its setting."
     },
     {
-      "n": 55,
-      "where": "controls[0].api",
+      "n": 63,
+      "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "Add-VivaModuleFeaturePolicy with ModuleId VivaGlint, a discovered FeatureId, IsFeatureEnabled $false and Everyone creates a tenant-wide disable policy.",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaGlint -FeatureId <featureId from Get-VivaModuleFeature> -Name <policy name> -IsFeatureEnabled $false -Everyone disables the feature tenant-wide.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "Glint | VivaGlint ... Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Reflection -Name UsersAndGroups -IsFeatureEnabled $false ... If you want to disable the feature for all users, use the -Everyone parameter instead.",
+      "quote": "use the Add-VivaModuleFeaturePolicy PowerShell cmdlet to create an access policy for the feature. ... The policy disables the feature for the specified users and group members. If you want to disable the feature for all users, use the -Everyone parameter instead.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[1].ui",
+      "n": 64,
+      "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Custom access policies are configured under Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Custom policies for people or groups > Create policy.",
+      "claim": "Custom policies are at Microsoft 365 admin center > Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Custom policies for people or groups > Create policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
-      "quote": "select Create policy in the Custom policies for people or groups section. ... Select Off for specific people.",
+      "quote": "In the same Manage Microsoft Copilot in Viva Glint pane, select Create policy in the Custom policies for people or groups section. ... Select Off for specific people.",
       "severity": "minor",
-      "fix": "Extend controls[1].ui.path to 'Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Custom policies for people or groups > Create policy > On for specific people or Off for specific people'. The current path stops on the correct policy page."
+      "fix": "Set controls[1].ui.path and the corresponding displayed route to 'Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Custom policies for people or groups > Create policy > On for specific people or Off for specific people'. The current route stops on the correct policy page."
     },
     {
-      "n": 57,
-      "where": "controls[1].api",
+      "n": 65,
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "Add-VivaModuleFeaturePolicy with ModuleId VivaGlint, a discovered FeatureId, IsFeatureEnabled $false and GroupIds containing group email addresses disables the feature for those groups.",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaGlint -FeatureId <featureId from Get-VivaModuleFeature> -Name <policy name> -IsFeatureEnabled $false -GroupIds <group email addresses> disables the feature for group members.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Reflection -Name UsersAndGroups -IsFeatureEnabled $false -GroupIds group1@contoso.com,group2@contoso.com -UserIds user1@contoso.com,user2@contoso.com",
+      "quote": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Reflection -Name UsersAndGroups -IsFeatureEnabled $false -GroupIds group1@contoso.com,group2@contoso.com -UserIds user1@contoso.com,user2@contoso.com ... The policy disables the feature for the specified users and group members.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "controls[2].ui; controls[2].note; Governance guidance: Before rollout",
+      "n": 66,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "The View Dashboard and Reports permission is under Viva Glint admin dashboard > Configuration > Employees > User Roles > role > Permissions > Reporting.",
+      "claim": "Dashboard/report permissions are at Viva Glint admin dashboard > Configuration > Employees > User Roles > role > Permissions > Reporting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
       "quote": "Select the Configuration symbol. ... In the Employees section, select User Roles. ... Select Permissions. ... Reporting ... users will not be able to view dashboards and reports unless they are a member of a role that has the View Dashboard and Reports permission.",
       "severity": "minor",
-      "fix": "Extend controls[2].ui.path to 'Configuration > Employees > User Roles > role > Permissions > Reporting > View Dashboard and Reports'. The existing path reaches the correct permissions section but stops before the named control."
+      "fix": "Set controls[2].ui.path and the corresponding displayed route to 'Configuration > Employees > User Roles > role > Permissions > Reporting > View Dashboard and Reports'. The existing route reaches the correct permissions section but stops before the named control."
     },
     {
-      "n": 59,
-      "where": "controls[2].api; Governance controls: final paragraph",
+      "n": 67,
+      "where": "controls[2].api; Governance controls",
       "type": "absence",
-      "claim": "Microsoft Learn documents no API for Glint user role permissions at the time of writing.",
+      "claim": "Microsoft Learn documents no API for Glint user role permissions at the time of writing in December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Viva Glint user role permissions API Microsoft Graph PowerShell manage roles'; '\"Viva Glint\" \"user roles\" \"API\"'. Opened learn.microsoft.com/viva/glint/setup/set-up-user-roles; results describe in-app roles and CSV imports, not a Glint permissions API.",
+      "quote": "Searched: 'Viva Glint user role permissions API Microsoft Graph PowerShell role management'; 'site:learn.microsoft.com/viva/glint \"API\" \"roles\"'. Read https://learn.microsoft.com/viva/glint/setup/set-up-user-roles and search excerpts; no Glint role-permission API found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[2].note; Governance controls: final paragraph",
+      "n": 68,
+      "where": "controls[2].note; Governance controls",
       "type": "role",
-      "claim": "Viva Glint Service Admins manage user roles inside the Glint application.",
+      "claim": "Viva Glint Service Admins manage Glint user roles inside the Glint application.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
-      "quote": "Viva Glint Service Admins can create additional user roles ... Users in non-Service Admin roles can't access the User roles feature",
+      "quote": "Viva Glint Service Admins can modify predefined Viva Glint product roles. ... The process to modify any product role or a custom role is the same.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[1].note; Governance guidance; Governance controls",
+      "n": 69,
+      "where": "controls[1].note; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Custom Off policies override custom On policies and the organization-wide setting.",
+      "claim": "Custom access policies offer On for specific people or Off for specific people and can target users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
+      "quote": "Select On for specific people. ... Select Off for specific people. ... In the Add the people or groups this policy applies to field, search for and add the Microsoft Entra security groups or individual users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Custom Off policies take highest precedence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
       "quote": "Custom \"Off\" policies take highest precedence. If a user is in any group with an \"Off\" policy, they cannot access Copilot in Viva Glint.",
@@ -698,10 +797,10 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[1].governs; Governance controls: policy precedence",
+      "n": 71,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Custom On policies take precedence over the organization-wide setting when no custom Off policy applies.",
+      "claim": "Custom On policies take second precedence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
       "quote": "Custom \"On\" policies take second precedence. If a user is in a group with an \"On\" policy and not in any \"Off\" policy group, they can access Copilot.",
@@ -709,8 +808,8 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Governance controls: policy precedence",
+      "n": 72,
+      "where": "Governance controls",
       "type": "behaviour",
       "claim": "The organization-wide setting applies to users not covered by a custom policy.",
       "status": "supported",
@@ -720,54 +819,21 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Why it matters: works council example",
-      "type": "behaviour",
-      "claim": "Microsoft gives European users pending works council approval as an example of a group to exclude.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
-      "quote": "You want to enable Copilot broadly but exclude specific regions or user groups (for example, European users pending works council approval)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Governance controls: shared switch; Open questions",
+      "n": 73,
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "Disabling Copilot in Viva Glint for a group removes both Highlights and comment summarization.",
+      "claim": "The Copilot in Viva Glint switch covers both Highlights and comment summarization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
-      "quote": "Users in the specified Microsoft Entra security groups (designated as \"Off\") cannot access Copilot features, regardless of their Viva Glint user role permissions",
+      "quote": "Users not in the specified groups see no Copilot features in Viva Glint, regardless of their user role permissions",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Governance controls: Roles",
-      "type": "role",
-      "claim": "The general VFAM feature table lists Global admin for managing Copilot in Viva Glint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "Glint | Copilot in Viva Glint | No | Global admin | Viva Glint",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Governance controls: PowerShell requirement",
+      "n": 74,
+      "where": "controls[0].api; controls[1].api; Governance controls",
       "type": "command",
-      "claim": "The documented email-address-based PowerShell route requires Exchange Online PowerShell 3.2.0 or later.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "Access to Exchange Online PowerShell Version 3.2.0 or later. If you need to use non-mail-enabled groups you must have access to Exchange PowerShell version 3.5.1 or later.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[0].api; controls[1].api; Governance controls: FeatureId",
-      "type": "command",
-      "claim": "Get-VivaModuleFeature -ModuleId VivaGlint discovers feature identifiers for Glint.",
+      "claim": "Get-VivaModuleFeature -ModuleId VivaGlint retrieves the FeatureId needed for Glint policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/manage-access-policies",
       "quote": "Glint | VivaGlint ... Use the Get-VivaModuleFeature PowerShell cmdlet to get a list of all of the features available in a specific Microsoft 365 app and their associated IDs.",
@@ -775,8 +841,19 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Governance controls: policy limits",
+      "n": 75,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The documented PowerShell route requires Exchange Online PowerShell 3.2.0 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "Access to Exchange Online PowerShell Version 3.2.0 or later.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Governance controls",
       "type": "behaviour",
       "claim": "Up to ten user/group policies can be assigned per feature.",
       "status": "supported",
@@ -786,8 +863,8 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Governance controls: policy limits",
+      "n": 77,
+      "where": "Governance controls",
       "type": "behaviour",
       "claim": "Each policy can target at most twenty users or groups.",
       "status": "supported",
@@ -797,10 +874,10 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Governance controls: policy limits",
+      "n": 78,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "One additional tenant-wide policy is allowed per feature using Everyone.",
+      "claim": "One additional tenant-wide policy is allowed per feature through -Everyone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/manage-access-policies",
       "quote": "You can assign one additional policy per feature to the entire tenant by using the -Everyone parameter, which will function as a global default state for that feature across your organization.",
@@ -808,10 +885,10 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Governance controls: final paragraph",
+      "n": 79,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The user role documentation describes CSV export and import for role membership.",
+      "claim": "The Glint user roles page documents CSV export and import for role membership.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
       "quote": "On the Role Settings page, select Export. ... Open the downloaded CSV file and delete all columns except the column with email addresses. ... Return to the Role Settings page and select Import.",
@@ -819,10 +896,10 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 80,
       "where": "Governance guidance: After rollout",
       "type": "command",
-      "claim": "Get-VivaModuleFeatureEnablement can check enablement for named users in the VivaGlint module.",
+      "claim": "Get-VivaModuleFeatureEnablement -ModuleId VivaGlint can be used to check Copilot enablement for named users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/manage-access-policies",
       "quote": "To check what features are disabled for a specific user or group, run the Get-VivaModuleFeatureEnablement cmdlet. ... Get-VivaModuleFeatureEnablement -ModuleId VivaInsights -FeatureId Reflection -Identity user@contoso.com",
@@ -830,10 +907,43 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "Why it matters; Open questions: interpretation thresholds",
+      "n": 81,
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Highlights interpretation rules apply automatically and cannot be customized.",
+      "claim": "Microsoft gives European users pending works council approval as an example of a group an organization might exclude.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
+      "quote": "You want to enable Copilot broadly but exclude specific regions or user groups (for example, European users pending works council approval)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Survey takers see no change.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Copilot Highlights\" \"survey takers\"'. Read https://learn.microsoft.com/viva/glint/copilot/copilot-highlights, the Copilot introduction, manager guide and user roles page. They describe report access but do not state that survey takers see no change.",
+      "severity": "minor",
+      "fix": "Remove '; survey takers see no change' from the impact rationale. Retain the statement about managers, organizational leaders and HR users opening supported reports."
+    },
+    {
+      "n": 83,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The general VFAM feature table lists Global admin as the role that manages Copilot in Viva Glint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "Glint | Copilot in Viva Glint | No | Global admin | Viva Glint",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; Open questions",
+      "type": "behaviour",
+      "claim": "Interpretation rules are applied automatically and cannot be customized.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
       "quote": "Interpretation rules are applied automatically and can’t be customized. They determine which insights are surfaced and which metrics are omitted.",
@@ -841,41 +951,19 @@
       "fix": null
     },
     {
-      "n": 75,
-      "where": "rationale: impact",
-      "type": "behaviour",
-      "claim": "Survey takers see no change.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: '\"Copilot Highlights\" \"survey takers\"'. Opened /viva/glint/copilot/copilot-highlights, /viva/glint/copilot/copilot-admin-intro and the manager guide on learn.microsoft.com. These describe report-viewer changes, not an explicit assurance that survey takers see no change.",
-      "severity": "minor",
-      "fix": "Remove 'survey takers see no change' from the impact rationale; retain the documented statement about managers, organizational leaders and HR users opening supported reports."
-    },
-    {
-      "n": 76,
+      "n": 85,
       "where": "Scope: Programs and reports",
-      "type": "behaviour",
-      "claim": "Highlights appears on supported reports opened either on the dashboard or directly.",
+      "type": "availability",
+      "claim": "Highlights appears on supported reports whether loaded on the dashboard or opened directly.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
       "quote": "Copilot Highlights appears whether these reports are loaded on the dashboard or opened directly outside the dashboard.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Scope: Who sees it",
-      "type": "role",
-      "claim": "The Highlights prerequisites page lists both permission to view dashboards and permission to view comments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-highlights",
-      "quote": "The user must have a Glint User Role with permission to view dashboards and view comments, as configured by Viva Glint admins.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-11T07:08:40.028Z",
+    "at": "2026-12-23T07:17:58.903Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -1002,5 +1090,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-11",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

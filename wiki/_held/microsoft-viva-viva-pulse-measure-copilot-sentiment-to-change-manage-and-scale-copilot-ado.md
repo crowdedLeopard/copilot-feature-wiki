@@ -135,18 +135,20 @@ changes:
     note: "Removed the open question on whether admins can hide the new templates: Viva Pulse admins can already deactivate Pulse-provided templates."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 100 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-11"
+  status: "held"
+  date: "2026-12-23"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 94
+  claims: 100
+  confirmed: 98
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "b334b9579b39a97a70d228b79d96679d"
 ---
 
@@ -242,4 +244,11 @@ The Copilot Dashboard's own minimum group size (default 10) also decides which s
 risk: Medium. Leaders can survey staff about Copilot and see the results in the Copilot Dashboard; existing Viva Pulse privacy minimums and feature access policies cover most of this, but the planned CSV upload of pilot users is not yet documented.
 cost: Low. Premium Viva Pulse comes with Viva Suite, Viva Workplace Analytics and Employee Feedback or Viva Glint, and Microsoft Copilot licence holders get full Viva Pulse functionality; the known cost is admin and communication time. No price for these templates is published.
 impact: Medium. Leaders, their delegates and managers send the surveys, and the employees in Copilot pilot or user groups receive them.
+-->
+
+<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn does not yet describe Copilot readiness templates. | Found: Templates for Copilot readiness, adoption and impact ... Use new templates to measure employee sentiment and assess your organization's Copilot adoption-all within your Viva Pulse subscription. | Fix: Replace the sentence beginning 'Learn does not yet describe' with: 'The archived Microsoft 365 Copilot release notes already list templates for Copilot readiness, adoption and impact under December 17, 2024, while the supplied roadmap record still describes this item as In development. The Measure Microsoft Copilot impact page documents the impact template, not the specific business value template or pilot-user CSV upload described in this roadmap item; the Copilot setup page describes question authoring as future work.' Cite https://learn.microsoft.com/copilot/improve/release-notes-archive and do not infer that the older release-note entry confirms this entire roadmap item's launch. | Source: https://learn.microsoft.com/copilot/improve/release-notes-archive
+- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn does not yet describe Copilot adoption templates. | Found: Templates for Copilot readiness, adoption and impact ... Use new templates to measure employee sentiment and assess your organization's Copilot adoption-all within your Viva Pulse subscription. | Fix: Use the same replacement for the shared sentence: 'The archived Microsoft 365 Copilot release notes already list templates for Copilot readiness, adoption and impact under December 17, 2024, while the supplied roadmap record still describes this item as In development. The Measure Microsoft Copilot impact page documents the impact template, not the specific business value template or pilot-user CSV upload described in this roadmap item; the Copilot setup page describes question authoring as future work.' Cite https://learn.microsoft.com/copilot/improve/release-notes-archive without asserting that the older entry is this roadmap item's release. | Source: https://learn.microsoft.com/copilot/improve/release-notes-archive
 -->

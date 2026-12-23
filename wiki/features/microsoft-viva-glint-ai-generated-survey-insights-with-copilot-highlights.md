@@ -96,15 +96,17 @@ changes:
     note: "New briefing: Copilot Highlights in Viva Glint reports, on by default with Copilot in Viva Glint, with its VFAM controls and Glint user role gate."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 77 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 85 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 76
+  claims: 85
+  confirmed: 84
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -216,11 +218,11 @@ cost: None. Microsoft states that a Viva Glint, Viva Suite or Viva Workplace Ana
 impact: Medium. Managers, organisational leaders and HR users who open Team Summary or Executive Summary reports see the new card; survey takers see no change.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance: Before rollout / admin-path: The tenant control is at Microsoft 365 admin center > Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Org-wide setting > Manage. | Found: Select Settings > Viva. ... Select Viva Glint and choose Manage settings for Microsoft Copilot in Viva Glint. ... select Manage in the Org-wide setting section. ... Choose On. | Fix: Extend controls[0].ui.path to 'Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Org-wide setting > Manage > On or Off'. The current path reaches the correct pane but stops before the setting. | Source: https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access
-- [supported, minor] controls[1].ui / admin-path: Custom access policies are configured under Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Custom policies for people or groups > Create policy. | Found: select Create policy in the Custom policies for people or groups section. ... Select Off for specific people. | Fix: Extend controls[1].ui.path to 'Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Custom policies for people or groups > Create policy > On for specific people or Off for specific people'. The current path stops on the correct policy page. | Source: https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access
-- [supported, minor] controls[2].ui; controls[2].note; Governance guidance: Before rollout / admin-path: The View Dashboard and Reports permission is under Viva Glint admin dashboard > Configuration > Employees > User Roles > role > Permissions > Reporting. | Found: Select the Configuration symbol. ... In the Employees section, select User Roles. ... Select Permissions. ... Reporting ... users will not be able to view dashboards and reports unless they are a member of a role that has the View Dashboard and Reports permission. | Fix: Extend controls[2].ui.path to 'Configuration > Employees > User Roles > role > Permissions > Reporting > View Dashboard and Reports'. The existing path reaches the correct permissions section but stops before the named control. | Source: https://learn.microsoft.com/viva/glint/setup/set-up-user-roles
-- [unsupported, minor] rationale: impact / behaviour: Survey takers see no change. | Found: Searched: '"Copilot Highlights" "survey takers"'. Opened /viva/glint/copilot/copilot-highlights, /viva/glint/copilot/copilot-admin-intro and the manager guide on learn.microsoft.com. These describe report-viewer changes, not an explicit assurance that survey takers see no change. | Fix: Remove 'survey takers see no change' from the impact rationale; retain the documented statement about managers, organizational leaders and HR users opening supported reports.
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The tenant control is at Microsoft 365 admin center > Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Org-wide setting > Manage. | Found: Select Settings > Viva. ... Select Viva Glint and choose Manage settings for Microsoft Copilot in Viva Glint. ... select Manage in the Org-wide setting section. ... Choose On. | Fix: Set controls[0].ui.path and the corresponding displayed route to 'Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Org-wide setting > Manage > On or Off'. The current route reaches the correct pane but stops before its setting. | Source: https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Custom policies are at Microsoft 365 admin center > Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Custom policies for people or groups > Create policy. | Found: In the same Manage Microsoft Copilot in Viva Glint pane, select Create policy in the Custom policies for people or groups section. ... Select Off for specific people. | Fix: Set controls[1].ui.path and the corresponding displayed route to 'Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Custom policies for people or groups > Create policy > On for specific people or Off for specific people'. The current route stops on the correct policy page. | Source: https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access
+- [supported, minor] controls[2].ui; Governance controls table; Governance guidance: Before rollout / admin-path: Dashboard/report permissions are at Viva Glint admin dashboard > Configuration > Employees > User Roles > role > Permissions > Reporting. | Found: Select the Configuration symbol. ... In the Employees section, select User Roles. ... Select Permissions. ... Reporting ... users will not be able to view dashboards and reports unless they are a member of a role that has the View Dashboard and Reports permission. | Fix: Set controls[2].ui.path and the corresponding displayed route to 'Configuration > Employees > User Roles > role > Permissions > Reporting > View Dashboard and Reports'. The existing route reaches the correct permissions section but stops before the named control. | Source: https://learn.microsoft.com/viva/glint/setup/set-up-user-roles
+- [unsupported, minor] rationale: impact / behaviour: Survey takers see no change. | Found: Searched: '"Copilot Highlights" "survey takers"'. Read https://learn.microsoft.com/viva/glint/copilot/copilot-highlights, the Copilot introduction, manager guide and user roles page. They describe report access but do not state that survey takers see no change. | Fix: Remove '; survey takers see no change' from the impact rationale. Retain the statement about managers, organizational leaders and HR users opening supported reports.
 -->

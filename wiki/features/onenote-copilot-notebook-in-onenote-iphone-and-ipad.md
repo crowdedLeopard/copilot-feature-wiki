@@ -88,15 +88,17 @@ changes:
     note: "New briefing: Copilot Notebooks in OneNote on iPhone and iPad, with the Cloud Policy setting, licence requirement and storage descriptions."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 61 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 65 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 59
+  claims: 65
+  confirmed: 63
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -194,10 +196,10 @@ cost: Low. Copilot Notebooks need the Microsoft Copilot licence Microsoft alread
 impact: Medium. Licensed users who work in OneNote on iPhone or iPad notice a new workspace; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Governance guidance: At rollout / behaviour: Copilot Notebooks depend on an existing OneDrive. | Found: Searched: "Copilot Notebooks" "OneDrive" "site" requirements. Read cpcn-requirements, cpcn-admin-configuration and cpcn-storage. An active OneDrive site is stated for Copilot Pages; for Notebooks the explicit rule concerns disabled OneDrive creation. | Fix: Replace the helpdesk bullet with: "Brief the helpdesk that Notebooks depend on the licence and Cloud Policy scope, and that users whose OneDrive creation is disabled cannot create Notebooks." The latter is stated at https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration.
+- [unsupported, major] Governance guidance: At rollout / behaviour: Copilot Notebooks depend on an existing OneDrive. | Found: Searched: Copilot Notebooks existing OneDrive site prerequisite required. Read cpcn-requirements, cpcn-admin-configuration, cpcn-storage and general Copilot requirements excerpt. An active OneDrive site is explicit for Pages; Notebooks has a disabled-OneDrive-creation restriction instead. | Fix: Replace the helpdesk bullet with: "Brief the helpdesk that Notebooks depend on the licence and Cloud Policy scope, and that users whose OneDrive creation is disabled cannot create Notebooks." The latter is stated at https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The audit-search checklist step has a corresponding controls-table row. | Found: Checklist: "Search Microsoft Purview audit data for Copilot Notebook activity". The controls table lists only the creation policy, licence assignment and an undocumented iOS-specific setting. | Fix: Remove the final audit-search bullet from Governance guidance > After rollout; it directs use of a control that has no row in the controls table.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The audit-search checklist instruction has a corresponding controls-table row. | Found: Checklist: "Search Microsoft Purview audit data for Copilot Notebook activity". Controls table: creation policy, licence assignment and an undocumented iOS-specific setting; no audit-search row. | Fix: Remove the final audit-search bullet from Governance guidance > After rollout; it directs use of a control that has no row in the controls table.
 -->

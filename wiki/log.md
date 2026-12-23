@@ -3032,3 +3032,12 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-23 lint: 1958 briefings ok, 0 errors (0 quarantined), 32 warnings, 2535 notes; 2068 checked, 0 awaiting correction, 17 held
 - 2026-12-23 index: 1938 briefings, 20 archived, 110 concepts indexed
 - 2026-12-23 digest: 2026-w52 written (219 updated briefings)
+- 2026-12-23 message-center: 828 posts read (federated credential (GitHub Actions OIDC)), 572 in scope and published, 0 new, 0 changed, 234 outside the topics, 22 withheld by the tenant screen (11 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 5 guid); 796 in the ledger, 25 with an act-by date ahead (5s)
+- 2026-12-23 ingest: 2427 roadmap items fetched, 1875 in scope, 0 new, 0 changed, 12 queued for compile (copilot-studio 4, power-platform 2, governance 3, m365-copilot 0, modern-work 3; 0 review due; 0 refresh after a Message Center post), 268 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 0 archived, 77 briefed item(s) missing from the feed (1s)
+- 2026-12-23 source watch: 800 of 4604 Microsoft pages cited by 2048 live pages re-read in 132s (3195 read earlier today), 9 read for the first time, 0 changed, 609 not reached (SOURCE_WATCH_LIMIT)
+- 2026-12-23 compile: 4 briefings written, 1 concept page written, 0 rejected by schema, 0 not reached, 5 attempted (copilot, claude-opus-5.5, 428 AI credits)
+- 2026-12-23 verify: 29 checked (11 verified, 14 verified with gaps, 3 held, 1 not reached, 3 live page(s) held on re-check (check-expired 3; blockers: absence 3, default 1)) on copilot gpt-6.1-sol; 15 page(s) held in total
+- 2026-12-23 spend: 1,776 AI credits this run (428 writing, 1,348 checking); 11,032 of 15,000 today over 5 runs; next run starts when this one finishes
+- 2026-12-23 lint: 1959 briefings ok, 0 errors (0 quarantined), 29 warnings, 2504 notes; 2070 checked, 0 awaiting correction, 15 held
+- 2026-12-23 index: 1939 briefings, 20 archived, 111 concepts indexed
+- 2026-12-23 digest: 2026-w52 written (223 updated briefings)

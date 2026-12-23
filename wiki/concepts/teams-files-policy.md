@@ -2,10 +2,10 @@
 kind: "concept"
 title: "Teams Files policy: which file upload and sharing options does each Teams user get?"
 slug: "teams-files-policy"
-summary: "A Teams policy, managed only in Teams PowerShell, that decides whether users see OneDrive and SharePoint upload points, which app takes drag-and-drop uploads, which channel files tab they get and whether they can share files in external chats."
+summary: "A Teams policy, managed in Teams PowerShell, that decides whether users see OneDrive and SharePoint upload points, which app takes drag-and-drop uploads, which channel files tab they get and whether they can share files in external chats."
 created: "2026-12-23"
 updated: "2026-12-23"
-version: 1
+version: 2
 tags: ["teams-files-policy","teams","powershell","onedrive","sharepoint","file-upload","third-party-apps","external-access"]
 covers: []
 sources:
@@ -18,6 +18,9 @@ sources:
   - title: "Grant-CsTeamsFilesPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsfilespolicy?view=teams-ps"
     kind: "learn"
+  - title: "Get-CsTeamsFilesPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsfilespolicy?view=teams-ps"
+    kind: "learn"
   - title: "Share Files and Loop components in external (federated) chats"
     url: "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats"
     kind: "learn"
@@ -26,6 +29,9 @@ sources:
     kind: "learn"
   - title: "Supported Microsoft Teams resources for Tenant Configuration Management"
     url: "https://learn.microsoft.com/graph/utcm-teams-resources"
+    kind: "learn"
+  - title: "Assign policies in Teams – getting started"
+    url: "https://learn.microsoft.com/microsoftteams/policy-assignment-overview"
     kind: "learn"
 related: ["microsoft-teams-shared-tab-in-channel","microsoft-teams-unified-attachment-flow-on-teams-mobile","messaging-policy","external-access","sharing","app-management"]
 controls:
@@ -36,7 +42,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsFilesPolicy -Identity <policy name> -NativeFileEntryPoints Disabled"
       docs: "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy"
-    note: "Enabled by default. -Identity Global applies to all users. Not available in the Teams admin center."
+    note: "Enabled by default. Global supplies the default policy; directly assigned policies and applicable group assignments take precedence. Not available in the Teams admin center."
   - governs: "Whether users can attach files in external (federated) chats"
     scope: "user"
     ui: null
@@ -92,27 +98,31 @@ changes:
     note: "New concept page explaining the Teams Files policy, its four settings, how it is assigned and what it does not govern."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 65 statements contradicted, 1 unconfirmed; taken offline until corrected"
+  - date: "2026-12-23"
+    note: "Corrected: the policy does not decide where files live or stop files reaching external chats (links can still be pasted); Global is the default that direct and group assignments override; Shared tab premise removed from open questions."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-23"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 61
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "639dfdd0db06807a1f34cc9eaa5957fc"
+  claims: 66
+  confirmed: 66
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "130ed9917b413f39f0776a26603e12dc"
 ---
 
 ## What it is
 
-The Teams Files policy is a Teams policy type that holds file-related settings for Microsoft Teams users. It decides how files reach chats and channels: from OneDrive and SharePoint, from a third-party storage app, or, in chats with people outside the organisation, not at all.
+The Teams Files policy is a Teams policy type that holds file-related settings for Microsoft Teams users. It controls OneDrive and SharePoint upload entry points, the app used for drag-and-drop uploads and whether users can upload attachments in external chats. Disabling external-chat file sharing does not prevent users from pasting file links.
 
 ### How it works
 
-Like other Teams policies, it exists as a **Global** instance that applies to everyone, plus any custom instances an administrator creates and assigns to users or groups. Microsoft states that it can't currently be changed in the Teams admin center; it is managed with the `*-CsTeamsFilesPolicy` cmdlets in the MicrosoftTeams PowerShell module (`New`, `Set`, `Get`, `Grant`, `Remove`).
+Like other Teams policies, it exists as a **Global** instance plus any custom instances an administrator creates and assigns to users or groups. Global supplies the default policy; directly assigned policies and applicable group assignments take precedence. Microsoft states that it can't currently be changed in the Teams admin center; it is managed with the `*-CsTeamsFilesPolicy` cmdlets in the MicrosoftTeams PowerShell module (`New`, `Set`, `Get`, `Grant`, `Remove`).
 
 | Setting | What it decides | Documented default |
 | --- | --- | --- |
@@ -121,7 +131,7 @@ Like other Teams policies, it exists as a **Global** instance that applies to ev
 | `SPChannelFilesTab` | Which channel files tab is used | Not yet documented |
 | `FileSharingInChatsWithExternalUsers` | Whether users can attach files in external (federated) chats | Disabled |
 
-The policy controls entry points in the Teams client. Where the files live, and who may open them, stays with OneDrive and SharePoint: see [Sharing in SharePoint and OneDrive](/concepts/sharing/).
+`DefaultFileUploadAppId` can redirect drag-and-drop uploads to third-party storage. For files shared from OneDrive and SharePoint, their existing sharing settings continue to govern access: see [Sharing in SharePoint and OneDrive](/concepts/sharing/).
 
 ## Why it matters
 
@@ -149,7 +159,7 @@ Licence requirement, add-on or meter for the Teams Files policy itself: not yet 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users see the options to upload from OneDrive or SharePoint in Teams chats and channels</strong><br><small>User</small><br><small class="controls__note">Enabled by default. -Identity Global applies to all users. Not available in the Teams admin center.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsFilesPolicy -Identity &lt;policy name&gt; -NativeFileEntryPoints Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users see the options to upload from OneDrive or SharePoint in Teams chats and channels</strong><br><small>User</small><br><small class="controls__note">Enabled by default. Global supplies the default policy; directly assigned policies and applicable group assignments take precedence. Not available in the Teams admin center.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsFilesPolicy -Identity &lt;policy name&gt; -NativeFileEntryPoints Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can attach files in external (federated) chats</strong><br><small>User</small><br><small class="controls__note">Off by default. OneDrive and SharePoint sharing settings still apply.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsFilesPolicy -Identity Global -FileSharingInChatsWithExternalUsers Enabled</code> <a href="https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether files shared in external chats are automatically shared with the chat's participants</strong><br><small>User</small><br><small class="controls__note">Teams messaging policy setting, public preview; on by default. No effect while external file sharing is disabled.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMessagingPolicy -Identity Global -AutoShareFilesInExternalChats Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which third-party app receives files dragged and dropped into chats and channels</strong><br><small>User</small><br><small class="controls__note">Teams desktop only; the app must support it. Set to &quot;&quot; to revert.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsFilesPolicy -Identity Global -DefaultFileUploadAppId &quot;&lt;appId&gt;&quot;</code> <a href="https://learn.microsoft.com/microsoftteams/admin-settings-for-file-drag-drop-to-third-party-storage" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -166,27 +176,20 @@ To surface a third-party storage app in Teams, the *Allow third-party apps* org-
 ## What to check
 
 - Run `Get-CsTeamsFilesPolicy` to list every instance and its settings, starting with Global.
-- Confirm whether `FileSharingInChatsWithExternalUsers` is enabled, and that this matches your OneDrive and SharePoint external sharing settings.
+- Confirm whether `FileSharingInChatsWithExternalUsers` is enabled.
 - Check `DefaultFileUploadAppId` points at an app that is installed for the users the policy covers.
 - Review group assignments and their ranks with your other Teams policy assignments.
 - Decide whether automatic sharing in external chats (`AutoShareFilesInExternalChats`) should stay on.
 
 ## Open questions
 
-- What does each value of `SPChannelFilesTab` do now that the channel Files tab has become the Shared tab?
+- How does each value of `SPChannelFilesTab` affect the current channel tab experience?
 - Which audit event, if any, records a change to a Teams Files policy or its assignment?
 - Will the Teams Files policy appear in the Teams admin center?
 - Does `NativeFileEntryPoints` hide OneDrive and SharePoint options in the Teams mobile apps as well as desktop and web?
 
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What it is: paragraph after settings table / behaviour: Where files live stays with OneDrive and SharePoint when using this policy. | Found: Teams admins can change the default storage backend of Teams (for OneDrive and SharePoint) to a third-party storage-provider app of their choice. | Fix: Replace 'Where the files live, and who may open them, stays with OneDrive and SharePoint' with 'DefaultFileUploadAppId can redirect drag-and-drop uploads to third-party storage. For files shared from OneDrive and SharePoint, their existing sharing settings continue to govern access.' These statements are documented at https://learn.microsoft.com/microsoftteams/admin-settings-for-file-drag-drop-to-third-party-storage and https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats. | Source: https://learn.microsoft.com/microsoftteams/admin-settings-for-file-drag-drop-to-third-party-storage
-- [contradicted, blocker] What it is: first paragraph, 'not at all' / behaviour: The policy can prevent files from reaching external chats at all. | Found: If file sharing is disabled, users do not see the paperclip (Attach) icon in external chats but can still paste links and share it. Teams treats these links like any other link. | Fix: Replace 'It decides how files reach chats and channels: from OneDrive and SharePoint, from a third-party storage app, or, in chats with people outside the organisation, not at all.' with 'It controls OneDrive and SharePoint upload entry points, the app used for drag-and-drop uploads and whether users can upload attachments in external chats. Disabling external-chat file sharing does not prevent users from pasting file links.' | Source: https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats
-- [unsupported, major] Open questions: Files tab becoming Shared / behaviour: The channel Files tab has been renamed Shared. | Found: Searched: Microsoft Teams Shared tab replaces Files tab channels; "Shared tab" "Files tab" "channels". The cited policy pages do not state the rename. Opened learn.microsoft.com/answers/a/2017621, but its accepted answer is anonymous, not identifiable Microsoft-authored documentation. | Fix: Replace the first Open questions bullet with 'How does each value of SPChannelFilesTab affect the current channel tab experience?' This removes the unsupported historical premise without changing the question about this policy.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; How it works: Global instance / applicability: The Global instance applies to everyone, and -Identity Global applies settings to all users. | Found: Setting the -Identity parameter to Global applies the policy settings to all users in your organization. | Fix: The cited article says all users, but https://learn.microsoft.com/microsoftteams/policy-assignment-overview documents direct and group assignment precedence. Replace both universal statements with 'Global supplies the default policy; directly assigned policies and applicable group assignments take precedence.' | Source: https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy
-- [supported, minor] summary: managed only in Teams PowerShell; How it works / behaviour: The policy is managed only in Teams PowerShell. | Found: Your organization's tenant administrator has to make the changes using the PowerShell cmdlets detailed later in this article. | Fix: Remove 'only' from the summary. The already cited https://learn.microsoft.com/graph/utcm-teams-resources#filespolicy-resource-type also documents a resource that 'configures a Teams Files Policy', writable NativeFileEntryPoints and SPChannelFilesTab, and Update permissions; the absolute wording does not acknowledge that documentation. | Source: https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy
-- [contradicted, minor] What to check: OneDrive and SharePoint external sharing settings / consistency: The checklist asks readers to review OneDrive and SharePoint external sharing settings, but those settings have no controls row. | Found: What to check: 'Confirm whether FileSharingInChatsWithExternalUsers is enabled, and that this matches your OneDrive and SharePoint external sharing settings.' The seven rows cover Files and messaging policy settings and assignments, not OneDrive or SharePoint sharing settings. | Fix: Narrow that checklist bullet to 'Confirm whether FileSharingInChatsWithExternalUsers is enabled.' The surrounding prose already explains that OneDrive and SharePoint controls still apply; do not add a new control row.
-- [supported, minor] sources: additional pages supporting checked facts / command: The unparameterized Get command is documented on a reference page missing from sources. | Found: If this parameter is omitted, all teams files policies available for use are returned. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsfilespolicy?view=teams-ps to sources. Also cite https://learn.microsoft.com/microsoftteams/policy-assignment-overview if applying the Global-precedence wording correction. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsfilespolicy?view=teams-ps
+- [supported, minor] Cost and licensing / absence: Microsoft has not documented a licence requirement, add-on or meter specific to the Teams Files policy itself. | Found: Searched: "Teams Files policy" license licensing pricing role administrator. Read the native-upload, drag-drop, external-chat and cmdlet pages; no policy-specific entitlement or meter. Manage Teams licenses states the general Teams licence requirement. | Fix: Prepend: 'Except for joining Teams meetings anonymously, each user in the organisation needs a Teams licence to use Teams, according to Manage Teams licenses.' Cite https://learn.microsoft.com/microsoftteams/user-access in sources. Retain the narrower statement about no published policy-specific requirement.
 -->

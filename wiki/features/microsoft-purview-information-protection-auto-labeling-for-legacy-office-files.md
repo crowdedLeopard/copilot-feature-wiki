@@ -106,7 +106,7 @@ controls:
     note: "Run in Exchange Online PowerShell. Needs the Audit Logs role in Exchange Online."
 confidence: "high"
 created: "2026-11-18"
-updated: "2026-12-11"
+updated: "2026-12-23"
 roadmapModified: "2026-12-11T00:05:46"
 changes:
   - date: "2026-11-18"
@@ -145,19 +145,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 8
+  - date: "2026-12-23"
+    note: "Corrected after verification: removed the open question on whether a policy can include or exclude individual legacy formats."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+version: 9
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-23"
-  version: 8
+  version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 74
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "5c939aa4345d7f94fc3a0a095bee9bf2"
+  contradicted: 0
+  attempts: 0
+  hash: "7a661098e800666cc545d6b9306ade8c"
 ---
 
 ## What's changing
@@ -253,17 +257,10 @@ The cmdlet references state that Set-AutoSensitivityLabelPolicy and Get-AutoSens
 ## Open questions
 
 - Does editing an existing policy through PowerShell (for example the Set-AutoSensitivityLabelPolicy -Comment parameter) trigger the rescan of older legacy files in the same way as the portal edit and save? Watch the Learn auto-labeling page.
-- Can a policy include or exclude individual legacy formats, or does every policy now evaluate .doc, .xls and .ppt files? Watch the Learn auto-labeling page and Message center.
 - Will Microsoft publish any licence or meter specific to legacy formats beyond the service-side auto-labeling entitlement? Watch the Purview service description.
 
 <!-- rationale
 risk: Medium. Existing auto-labeling policies start labelling new and modified legacy files that match their conditions without an admin acting, and an edit-and-save brings older legacy files into scope; simulation and policy locations cover it.
 cost: Low. The Purview service description lists client and service-side automatic sensitivity labeling as included with E5-tier plans; no licence or meter specific to legacy formats is published, so the known cost is admin time.
 impact: Medium. Owners of legacy Office files in the SharePoint sites and OneDrive accounts an auto-labeling policy covers may find those files labelled; compliance administrators decide which policies to extend.
--->
-
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: individual legacy formats / absence: Whether a policy can include or exclude individual legacy formats remains an open documentation question. | Found: Other conditions that you can select: ... Attachment or file extension is ... Depending on your previous choices, you'll now have an opportunity to create new rules by using conditions and exceptions. | Fix: Remove the open question 'Can a policy include or exclude individual legacy formats, or does every policy now evaluate .doc, .xls and .ppt files?' The cited auto-labeling page documents the 'Attachment or file extension is' rule condition and rule conditions and exceptions. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
 -->

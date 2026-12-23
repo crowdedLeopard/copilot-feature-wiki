@@ -92,15 +92,17 @@ changes:
     note: "Corrected: added the Agent 365 trial or licence that tenants in ten listed countries need to see Agent 365 Dashboard data, and raised impact to medium."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 87 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 87
+  confirmed: 87
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -34,6 +34,9 @@ sources:
   - title: "Application card: Autopilot (Frontier)"
     url: "https://learn.microsoft.com/copilot/autopilot/microsoft-autopilot-application-card"
     kind: "learn"
+  - title: "Plan for the retirement of Targeted release in Microsoft 365"
+    url: "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement"
+    kind: "learn"
 videos: []
 related: ["frontier-program"]
 controls:
@@ -63,7 +66,7 @@ controls:
     note: "Choose Standard release or Deferred release, with up to 10,000 user exceptions; each user in an assigned security group counts individually toward the limit. Same roles as Frontier enrolment."
 confidence: "high"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-23"
 roadmapModified: "2026-11-06T23:04:41"
 changes:
   - date: "2026-11-22"
@@ -84,19 +87,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 83 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-23"
+    note: "Corrected after the independent check: the government-cloud sentence now says Standard and Deferred release are supported there and Frontier is not; removed the unsupported claim that the old release screen retires; cited the Targeted release retirement page for the legacy path."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-23"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 83
-  confirmed: 81
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "5464b9c398b0338d6deab5eab5def741"
+  confirmed: 83
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "9b5c88ac2073f64593ac1ca78b83ed5a"
 ---
 
 ## What's changing
@@ -142,7 +149,7 @@ Indirect cost is admin time, pilot-group communication and helpdesk readiness. N
 
 - **Who configures it:** a Microsoft 365 admin centre account with the AI Administrator, Security Administrator or Office Apps Administrator role.
 - **Who is enrolled:** All users, or Specific users and groups, as the admin chooses. Frontier is managed at the tenant level.
-- **Clouds:** the roadmap record lists Worldwide (Standard Multi-Tenant). Microsoft's release options page says that currently Deferred release and Frontier are not available in GCC, GCC High and DoD environments.
+- **Clouds:** the roadmap record lists Worldwide (Standard Multi-Tenant). Microsoft's release options page says Standard release and Deferred release are the supported options in GCC, GCC High and DoD following Targeted release retirement; Frontier is currently unavailable in government clouds.
 - **Surfaces:** the roadmap record lists Android, Desktop, iOS, Mac, Teams and Surface Devices, and Web. Microsoft's release options page says the audience-based release model applies to new Outlook for Windows, Outlook on the web, OneDrive, SharePoint Online, Office for the web, Microsoft Teams and the Microsoft 365 admin center, and does not apply to Microsoft 365 Apps, which are managed through update channels.
 - **Rollout:** the unified release preferences experience is rolling out gradually from mid-November 2026. Existing Frontier users stay enrolled when Targeted release is retired in January 2027; from November 2026 commercial clouds can no longer add, remove or modify Targeted release enrolment.
 
@@ -162,7 +169,7 @@ Indirect cost is admin time, pilot-group communication and helpdesk readiness. N
 ### After rollout
 - Review who is enrolled at each month end and remove users who no longer need pre-GA access.
 - Collect pilot feedback and Message center posts before widening enrolment to All users.
-- Re-check the release preferences screen once the unified experience reaches your tenant, because the existing Standard and Deferred screen is retired for commercial clouds at that point.
+- Re-check the release preferences screen once the unified experience reaches your tenant.
 
 ## Governance controls
 
@@ -179,7 +186,7 @@ Indirect cost is admin time, pilot-group communication and helpdesk readiness. N
 
 The row for the unified experience applies once it has reached your tenant; until then use the existing Copilot Frontier setting. Both rows offer All users or Specific users and groups, and changes can take up to three hours to reach users.
 
-The Standard and Deferred row is a separate control. Learn says it governs when generally available features arrive for users, and the Frontier toggle is a separate choice on the same Release preferences panel. That path applies after the unified experience reaches your tenant; until then Learn gives Copilot > Settings > View all > Copilot Release Preferences: General Availability > Standard release or Deferred release.
+The Standard and Deferred row is a separate control. Learn says it governs when generally available features arrive for users, and the Frontier toggle is a separate choice on the same Release preferences panel. That path applies after the unified experience reaches your tenant; until then Microsoft's [Targeted release retirement page](https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement) gives Copilot > Settings > View all > Copilot Release preferences: General availability > Standard release or Deferred release.
 
 Agent settings sit outside Frontier. The Frontier page asks admins to confirm that Allow agents and plugins built by Microsoft is checked under Agent > Settings > Agent and plugin access before users can reach Frontier agents. The page also says the Frontier admin control does not override the Agent section.
 
@@ -195,14 +202,4 @@ Microsoft Learn's Frontier and release options pages document admin centre steps
 risk: Medium. Nothing reaches users until an admin opts in, but enrolling users, or the whole tenant, gives them eligible pre-GA features that Microsoft says may be changed or suspended and may sit outside standard support commitments.
 cost: Low. Users do not need a Microsoft Copilot licence to be enrolled, but need the licence for the product they preview; Microsoft says certain Frontier experiences may be paid, and the Frontier page gives no price or credit rate.
 impact: Medium. Enrolled users receive eligible expanded previews; Frontier agents published before March 29, 2026 remain accessible to all users with a Microsoft Copilot licence. Enrolling all users exposes the whole tenant to preview behaviour in Teams, Outlook, OneDrive, SharePoint and Copilot, which helpdesks will not recognise from documentation.
--->
-
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Clouds / availability: Microsoft's release options page says Deferred release is not available in GCC, GCC High and DoD environments. | Found: For customers in GCC, GCC High, and DoD environments, Standard release and Deferred release are the supported release options following the retirement of Targeted release. | Fix: Replace the second sentence of Scope's Clouds bullet with: 'Microsoft's release options page says Standard release and Deferred release are the supported options in GCC, GCC High and DoD following Targeted release retirement; Frontier is currently unavailable in government clouds.' Keep the configure-release-options citation. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options
-- [unsupported, blocker] Governance guidance: After rollout / availability: The existing Standard and Deferred screen is retired for commercial clouds when the unified experience becomes available. | Found: Searched: configure-release-options "existing" "retired" "Copilot"; "unified release preferences" "experience" "retired". Opened configure-release-options and targeted-release-retirement; neither currently states that the legacy GA settings screen retires when the unified experience arrives. | Fix: Replace the last After rollout bullet with: 'Re-check the release preferences screen once the unified experience reaches your tenant.' Remove the unsupported assertion that the existing Standard and Deferred screen is retired at that point.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Autopilot can complete tasks without asking at each step. | Found: Autopilot can complete tasks without asking at each step. ... Actions that match the owner's request run; others show an approval card. Payments and sensitive browser steps always need approval. | Fix: Append: 'An automated review system reviews actions that send, share, delete or change content, or create or change an automation; actions matching the owner's request run, others show an approval card, and payments and sensitive browser steps always need approval.' Retain the application-card citation. | Source: https://learn.microsoft.com/copilot/autopilot/microsoft-autopilot-application-card
-- [supported, minor] Governance controls: legacy GA release preference path / admin-path: Before the unified experience, GA preferences use Copilot > Settings > View all > Copilot Release Preferences: General Availability > Standard release or Deferred release. | Found: Review and configure Standard release or Deferred release preferences under Copilot > Settings > View all > Copilot Release preferences: General availability. | Fix: Cite https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement beside the legacy-path sentence and add that page to sources; it supplies the legacy navigation, while configure-release-options documents the unified route. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement
 -->

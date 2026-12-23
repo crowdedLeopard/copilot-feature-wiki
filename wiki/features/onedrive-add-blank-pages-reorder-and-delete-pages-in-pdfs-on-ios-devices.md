@@ -68,15 +68,17 @@ changes:
     note: "New briefing: PDF page tools (add blank, reorder, delete pages) planned for the OneDrive app on iOS, targeted for February CY2027."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 47
+  claims: 47
+  confirmed: 45
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -173,9 +175,9 @@ cost: Low. OneDrive comes with Microsoft 365, Office 365 and SharePoint plans; w
 impact: Low. The roadmap scopes it to PDF editing in the OneDrive app on iOS devices, so it reaches people who work on PDFs on those devices.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist tells readers to search audit records, but the controls table has no audit-search row. | Found: Search the audit log for Modified file (FileModified) events on a PDF when a user reports lost pages. / Table rows: Tenant switch for the PDF page tools; Which apps an Intune app protection policy protects on iOS. | Fix: Remove the After rollout bullet 'Search the audit log for Modified file (FileModified) events on a PDF when a user reports lost pages.' It has no corresponding control row; the documented FileModified background in Governance controls can remain.
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist asks readers to check save-as and copy restrictions, but the Intune row governs app targeting, not those restrictions. | Found: and that their save-as and copy restrictions match how edited PDFs may leave the app. / Which apps an Intune app protection policy protects on iOS, including OneDrive | Fix: Replace the first Before rollout bullet with 'Confirm which Intune app protection policies target OneDrive on iOS/iPadOS (Microsoft Intune admin center > Apps > Protection).' The removed restrictions check has no corresponding control row.
+- [contradicted, minor] Governance guidance: Before rollout / consistency / consistency: The checklist asks readers to check save-as and copy restrictions, but the table only gives app targeting. | Found: and that their save-as and copy restrictions match how edited PDFs may leave the app. / Which apps an Intune app protection policy protects on iOS, including OneDrive | Fix: Replace the first Before rollout bullet with 'Confirm which Intune app protection policies target OneDrive on iOS/iPadOS (Microsoft Intune admin center > Apps > Protection).' The removed restrictions check has no corresponding control row.
+- [contradicted, minor] Governance guidance: After rollout / consistency / consistency: The checklist asks readers to search audit records, but the controls table has no audit-search row. | Found: Search the audit log for Modified file (FileModified) events on a PDF when a user reports lost pages. / Table rows: Tenant switch for the PDF page tools; Which apps an Intune app protection policy protects on iOS. | Fix: Remove the After rollout bullet 'Search the audit log for Modified file (FileModified) events on a PDF when a user reports lost pages.' It has no corresponding control row; the documented FileModified background in Governance controls can remain.
 -->

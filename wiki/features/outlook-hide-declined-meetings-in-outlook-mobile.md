@@ -54,15 +54,17 @@ changes:
     note: "New briefing: user option to hide declined meetings in Outlook mobile, with the roadmap and release notes differences on location and Android availability."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 33 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 36 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 33
-  confirmed: 32
+  claims: 36
+  confirmed: 35
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -157,8 +159,8 @@ cost: None. The option sits inside Outlook for iOS and Android, which the Outloo
 impact: Low. The roadmap and release notes describe the option for users who have turned on Show declined events in new Outlook; only those who then hide them on their phone see a difference.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every control the governance checklist tells readers to check has a corresponding controls-table row. | Found: Check the mobile declined-events filter first when a user reports a meeting that appears in new Outlook but not on their phone. The table instead contains only: Admin setting that shows or hides declined events in Outlook for iOS and Android. | Fix: The After rollout instruction to check the mobile declined-events filter has no corresponding user-control row. Remove that checklist bullet; the same support advice is already explained in Why it matters.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every control the governance checklist tells readers to check has a corresponding controls-table row. | Found: Check the mobile declined-events filter first when a user reports a meeting that appears in new Outlook but not on their phone. The table instead lists only: Admin setting that shows or hides declined events in Outlook for iOS and Android. | Fix: Remove the After rollout bullet 'Check the mobile declined-events filter first when a user reports a meeting that appears in new Outlook but not on their phone.' It has no corresponding user-control row; the support scenario is already covered in Why it matters.
 -->
