@@ -192,10 +192,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-23"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -306,9 +308,9 @@ cost: Variable. Learn says Work IQ consumption that supports a Cowork task is at
 impact: Medium. Users who already hold access to model-driven apps or Dataverse tables, and the makers who write business skills, notice it; ordinary Cowork users see nothing until the plugin is installed for them.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / absence: Microsoft names no separate licence specifically for the Business apps plugin. | Found: Searched: "Cowork" "Business apps" "per-task" "license". Read cowork-work-iq, cowork-manage-plugins, plugins/cost-considerations and Work IQ API licensing; no separate plugin licence found. | Fix: Keep the plugin-specific absence, but append: 'The general Manage plugins for Copilot Cowork guide requires users of Cowork plugins to have Microsoft 365 Copilot licences assigned.' This requirement is stated at the already-cited https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins under Prerequisites.
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: Power Platform admin center > Security > Identity & access > App Access Control > environment > Enable reaches App Access configuration. | Found: Select Enable, and then select Save. ... Return to the environment and select the applications you want to block from accessing the environment. | Fix: Append to controls[3].note: 'After enabling and saving, return to the environment and select the applications to block.' Also acknowledge the general guide's alternate route: 'Security > Identity and access > App access control > environment > Set up app access control > Access control > Enabled > application > Block' at https://learn.microsoft.com/power-platform/admin/control-app-access-environment. Both sources are already cited. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: Power Platform admin center > Security > Identity & access > App Access Control > environment > Enable reaches App Access configuration. | Found: Select Enable, and then select Save. ... Return to the environment and select the applications you want to block from accessing the environment. | Fix: Append to controls[3].note: 'After enabling and saving, return to the environment and select the applications to block. The general App Access guide gives the alternate route Security > Identity and access > App access control > environment > Set up app access control > Access control > Enabled > application > Block.' Both guides are already cited; the alternate route is at https://learn.microsoft.com/power-platform/admin/control-app-access-environment. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access
+- [supported, minor] front matter: licensing.notes; Cost and licensing / absence: Learn names no separate licence specifically for the Business apps plugin. | Found: Searched: "Cowork" "Business apps" plugin license per task credits rate Work IQ MCP block. Read cowork-work-iq, cowork-manage-plugins, plugins/cost-considerations and Work IQ API licensing; no separate plugin-specific licence found. | Fix: Keep the plugin-specific absence, but append to licensing.notes and the licensing paragraph: 'The general Manage plugins for Copilot Cowork guide requires users of Cowork plugins to have Microsoft 365 Copilot licences assigned.' This is stated under Prerequisites at the already-cited https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins.
 -->

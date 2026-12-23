@@ -139,17 +139,19 @@ changes:
     note: "Corrected the cost rating to variable with the published Work IQ Tool API rate, extended the spending-limit path to the policy’s Spending limits, and noted the Policy tab’s on/off control."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-12"
+  status: "verified-with-gaps"
+  date: "2026-12-23"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 77
+  confirmed: 76
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "77ded639b3406da4028dee6f7963a0ae"
 ---
@@ -250,4 +252,10 @@ The Cost Management API is under /beta, where Learn says use in production appli
 risk: Medium. Agents would gain a new kind of tool, and Microsoft Learn does not yet say which Work IQ policies or Tools registry controls apply to it; the documented controls cover Work IQ MCP and registered MCP servers.
 cost: Variable. Work IQ API usage consumes Copilot Credits; Microsoft has not identified a separate meter or billing-operation mapping for REST endpoint tools.
 impact: Low. The roadmap lists the Developer platform, so developers and the admins who govern agent tools notice first; Microsoft has not said whether end users see any change.
+-->
+
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: Every control the governance checklist asks administrators to check is represented in the controls table. | Found: Checklist: "including whether Auto-apply new services is on for the policies you rely on". The spending row governs "Spending limits and consumption for Work IQ API usage in Copilot Credits" and provides Spending limits, not the Auto-apply new services setting. | Fix: The checklist instruction to check Auto-apply new services has no corresponding control row. Replace the second Before rollout bullet with: 'Review spending policies under Copilot > Cost management before developers build on this capability.' Keep the documented default in Cost and licensing.
 -->

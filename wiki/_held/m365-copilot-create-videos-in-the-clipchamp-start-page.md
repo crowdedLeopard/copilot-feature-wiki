@@ -113,18 +113,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 100 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 94 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-13"
+  status: "held"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 100
+  claims: 94
+  confirmed: 92
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "8b681bcbc9113facba561851d46b80da"
 ---
 
@@ -221,4 +223,11 @@ Identity-based spending policies are the documented control for who can use this
 risk: Medium. Users can turn PowerPoint presentations into shareable narrated videos, and usage draws on Copilot Credits; spending policies decide who can use billed services and set monthly limits, but need configuring.
 cost: Variable. Microsoft Learn lists Clipchamp: Copilot video creation among the services billed in Copilot Credits; no per-video credit rate is published on Learn's billing pages.
 impact: Low. Only users who choose to create a video with Copilot notice it; existing videos and the editor are not described as changing.
+-->
+
+<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: defaultState; Why it matters: what happens on arrival / default: The default state is unknown, and Microsoft has not stated what happens on arrival beyond requiring administrator-enabled Clipchamp. | Found: AI video creation is turned off by default and must also be enabled by your IT administrator. | Fix: Set defaultState to admin-opt-in. Replace the first sentence of Why it matters' second paragraph with: 'Microsoft Support states that Clipchamp must be enabled for the organisation and AI video creation is turned off by default and must also be enabled by an IT administrator.' Keep the existing Support citation. | Source: https://support.microsoft.com/topic/how-to-create-video-with-copilot-7586329a-64e0-4ae9-9444-0da5b1c2b848
+- [contradicted, blocker] Cost and licensing: Licence; Scope: Prerequisites / availability: The stated access requirements end with administrator-enabled Clipchamp, omitting separate enablement of AI video creation. | Found: To use AI video creation, Clipchamp must be enabled for your organization. AI video creation is turned off by default and must also be enabled by your IT administrator. | Fix: In both Cost and licensing and Scope, replace the sentence listing Support's access requirements with: 'Microsoft Support lists a commercial work account (Microsoft Entra ID), a Microsoft 365 plan and access to Copilot Chat; Clipchamp must be enabled for the organisation, and AI video creation must also be enabled by an IT administrator.' Retain the existing Support link. | Source: https://support.microsoft.com/topic/how-to-create-video-with-copilot-7586329a-64e0-4ae9-9444-0da5b1c2b848
 -->

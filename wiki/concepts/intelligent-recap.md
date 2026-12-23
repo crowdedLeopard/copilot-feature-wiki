@@ -147,14 +147,16 @@ changes:
     note: "Corrected after the independent check: Why it matters no longer says licences and transcription alone make full recap available; recap for transcribed meetings also depends on the intelligent recap policy and meeting settings, and recording enables speakers, topics and chapters."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 121 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 108 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-12"
+  date: "2026-12-23"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 121
-  confirmed: 121
+  claims: 108
+  confirmed: 108
   unconfirmed: 0
   contradicted: 0
   attempts: 0

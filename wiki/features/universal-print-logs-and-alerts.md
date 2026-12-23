@@ -139,15 +139,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 115 statements not yet confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 104 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 102 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 104
-  confirmed: 103
+  claims: 102
+  confirmed: 101
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -255,11 +257,11 @@ cost: Variable. No extra Universal Print licence is needed, but you pay Azure Mo
 impact: Low. This is an administrator-side telemetry feed; the print and Azure administrators who query it and build alerts on it are the people who notice.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Alert rules act only through the Azure Monitor action groups the administrator attaches. | Found: Searched: Azure Monitor log search alerts actions only attached action groups alert processing rules. Read the print-activity alert walkthrough and Azure Monitor alerts-processing-rules. They document attached groups and processing rules, but do not state the claimed exclusivity. | Fix: Replace the sentence with 'Alert rules you build can use attached Azure Monitor action groups to deliver notifications.' This is documented at https://learn.microsoft.com/universal-print/reference/logs-and-alerting/monitor-and-report-on-print-activity.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Alert rules act only through the Azure Monitor action groups the administrator attaches. | Found: Searched: Azure Monitor log search alerts actions only attached action groups alert processing rules. Read monitor-and-report-on-print-activity and Azure Monitor alerts-processing-rules; attached groups and processing rules are documented, but the stated exclusivity is not. | Fix: Replace the sentence with 'Alert rules you build can use attached Azure Monitor action groups to deliver notifications.' This is documented at https://learn.microsoft.com/universal-print/reference/logs-and-alerting/monitor-and-report-on-print-activity.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Cost and licensing: Spend control / cost: Microsoft's feature overview says already-ingested data remains billable until it ages out or is deleted. | Found: data already ingested remains billable until it ages out or you delete it. | Fix: The cited feature overview supports this, but https://learn.microsoft.com/azure/azure-monitor/logs/cost-logs says 'Deleting data from your Log Analytics workspace by using the Log Analytics Purge feature doesn't affect your retention costs.' Replace controls[2].note and the equivalent Spend control clause with 'Already-ingested data remains subject to retention charges; Log Analytics Purge does not reduce retention costs.' Cite the Azure Monitor cost page for the qualification. | Source: https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting
-- [supported, minor] controls[4].ui; Governance controls: fifth row / admin-path: Table retention is at Azure portal > Log Analytics workspaces > workspace > Tables > table > Manage table > Data retention settings. | Found: Select the context menu for the table you want to configure and select **Manage table**. | Fix: Set controls[4].ui.path and the corresponding rendered path to 'Log Analytics workspaces > workspace > Tables > table > context menu > Manage table > Data retention settings'. The omitted context menu is documented at https://learn.microsoft.com/azure/azure-monitor/logs/data-retention-configure. | Source: https://learn.microsoft.com/azure/azure-monitor/logs/data-retention-configure
+- [supported, minor] controls[2].note; Cost and licensing: Spend control; Governance controls: third row / cost: The feature overview says already-ingested data remains billable until it ages out or is deleted. | Found: data already ingested remains billable until it ages out or you delete it. | Fix: Replace the deletion-related billing clause in controls[2].note, its rendered note and Spend control with 'Already-ingested data remains subject to retention charges; Log Analytics Purge does not reduce retention costs.' Cite https://learn.microsoft.com/azure/azure-monitor/logs/cost-logs, which states 'Deleting data from your Log Analytics workspace by using the Log Analytics Purge feature doesn't affect your retention costs.' | Source: https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting
+- [supported, minor] controls[4].ui / admin-path: Table retention is at Azure portal > Log Analytics workspaces > workspace > Tables > table > Manage table > Data retention settings. | Found: Select the context menu for the table you want to configure and select Manage table. | Fix: Set controls[4].ui.path and the corresponding rendered path to 'Log Analytics workspaces > workspace > Tables > table > context menu > Manage table > Data retention settings'. The omitted context menu is documented at https://learn.microsoft.com/azure/azure-monitor/logs/data-retention-configure. | Source: https://learn.microsoft.com/azure/azure-monitor/logs/data-retention-configure
 -->

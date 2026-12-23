@@ -101,15 +101,17 @@ changes:
     note: "Corrected: EU Data Boundary now covers Claude Opus 5.5 and Sonnet 5.5; Anthropic defaults after the 9 December 2026 change; Copilot licence needs no qualifying Microsoft 365 subscription; Anthropic setting label and path updated."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-13"
+  date: "2026-12-23"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -113,17 +113,19 @@ changes:
     note: "Corrected: Learn now documents production migration as supported (migrate production last) with no public-preview label; added the Full-schema requirement for the linked environment; removed the obsolete (Preview) suffix from the Lifecycle Services paths."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 6
 verification:
-  status: "verified"
-  date: "2026-12-13"
+  status: "verified-with-gaps"
+  date: "2026-12-23"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 79
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "d06d9571fbe4d30d43b30c1f7b935c34"
 ---
@@ -228,4 +230,10 @@ Microsoft Learn documents no API for starting the migration at the time of writi
 risk: Medium. Migration starts only when an administrator chooses it, but it is one-way, takes the environment offline for about 15 minutes per AOS instance, and self-service production migration is supported, so production should be migrated last, after sandbox and ALM validation.
 cost: Medium. The migrated environment consumes Power Platform capacity, and a storage deficit must be cleared by freeing or purchasing capacity before migration. Admin time and downtime are indirect costs; a separate migration price is not yet published.
 impact: Medium. Environment administrators and developers change from Lifecycle Services to Power Platform admin center and Azure Pipelines, and users of a migrated environment notice the downtime window.
+-->
+
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's Full-schema prerequisite check has no corresponding control in the controls table. | Found: The linked Power Platform environment must have Dynamics 365 apps enabled (Full schema) ... Controls table: Starting the migration; Finance and operations storage capacity; Whether a Power Platform environment is linked. | Fix: The Before rollout step that checks Dynamics 365 apps enabled (Full schema), including moving a Standard-schema integration, is not represented by the table's migration-start, capacity-report or linkage-status rows.
 -->

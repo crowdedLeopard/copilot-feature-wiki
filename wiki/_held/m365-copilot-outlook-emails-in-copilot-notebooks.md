@@ -116,18 +116,20 @@ changes:
     note: "Corrected: configuring the sensitivity-label DLP exclusion for Copilot needs an E5 tenant licence; now stated in the control note, risk assessment, Before rollout and cost sections."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 85 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-13"
+  status: "held"
+  date: "2026-12-23"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 87
+  claims: 85
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "64fccfe2658a2dfd4b9ef5ccf43d769b"
 ---
 
@@ -228,8 +230,11 @@ cost: Low. Microsoft's requirements page ties Copilot Notebooks to the Microsoft
 impact: Medium. Notebook users who choose to add emails notice it, as do the colleagues they share those notebooks with.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing; Cost and licensing: Licence; Scope: Users / licensing: The notebook entitlement described for users in scope is included with Microsoft Copilot or Copilot Chat, without stating the additional service-plan prerequisite for creating notebooks. | Found: Copilot Notebooks is available to Microsoft Copilot and Copilot Chat licensed users. Accounts must have a SharePoint or OneDrive license (service plan) to create notebooks. | Fix: Keep licensing.model as included, but append this qualification to licensing.notes and the Licence paragraph: 'Accounts must also have a SharePoint or OneDrive licence (service plan) to create notebooks.' Carry that prerequisite into Scope's licence reference and cite https://support.microsoft.com/en-us/topic/add-references-to-your-microsoft-365-copilot-notebook-73048ee1-fd1d-4f7b-b850-b011029e09f2. Retain the existing account of the differing requirements-page and preview TCM wording. | Source: https://support.microsoft.com/en-us/topic/add-references-to-your-microsoft-365-copilot-notebook-73048ee1-fd1d-4f7b-b850-b011029e09f2
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Purview route for sensitivity-label DLP ends at Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Extend controls[2].ui.path to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. Keep the existing note naming the Prevent Copilot and Cowork from processing content action. The cited article documents the label condition under 'Block files and emails with sensitivity labels from being processed'. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[0].scope and controls[0].note; Governance controls table / applicability: The notebook policy UI is described as group-scoped, in contrast to the tenant-wide API. | Found: From the Choose the scope dropdown list, choose either All users or select the group for which you want to apply the policy. | Fix: Replace 'UI is group-scoped' in controls[0].note and the rendered table with 'UI supports All users or a selected group'. The UI supports the stated group scope but is not limited to it. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Purview route for label-based Copilot DLP ends at Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Extend controls[2].ui.path and the rendered path to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. The current route reaches the correct policy wizard but stops before its label condition; retain the note naming the Prevent Copilot and Cowork from processing content action. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

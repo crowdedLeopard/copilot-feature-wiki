@@ -113,15 +113,17 @@ changes:
     note: "Extended the app row's path to the Features or Upcoming tab and the Display density setting; the roadmap target moved to January CY2027, and the page now gives that date."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
 version: 6
 verification:
   status: "verified"
-  date: "2026-12-12"
+  date: "2026-12-23"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0

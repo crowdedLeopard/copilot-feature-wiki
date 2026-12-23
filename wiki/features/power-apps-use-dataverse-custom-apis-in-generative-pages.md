@@ -103,15 +103,17 @@ changes:
     note: "General availability target corrected to January CY2027 to match the roadmap record; the minor role finding on the Application Insights row needed no change."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-23"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,8 +201,8 @@ cost: Low. The generative-pages FAQ says the maker experience needs no additiona
 impact: Low. It affects makers and developers building model-driven apps; end users see only the resulting page.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note / role: The export setup guide requires Power Platform administrator or Dynamics 365 administrator at tenant level. | Found: This includes being assigned to the Power Platform administrator or Dynamics 365 administrator role at the tenant-level in Microsoft Entra ID | Fix: Append to this note: 'Microsoft's troubleshooting page also lists Microsoft 365 Global administrator as a qualifying administrative role (https://learn.microsoft.com/troubleshoot/power-platform/dataverse/import-export-data/data-export-option-not-available-in-application-insights), while the setup guide lists Power Platform or Dynamics 365 administrator.' Add that troubleshooting URL to sources; keep the setup guide's environment-role requirement. | Source: https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights
+- [supported, minor] controls[1].note; Governance controls table / role: The export setup guide requires Power Platform administrator or Dynamics 365 administrator at tenant level. | Found: This includes being assigned to the Power Platform administrator or Dynamics 365 administrator role at the tenant-level in Microsoft Entra ID | Fix: Append to controls[1].note and the matching table note: 'Microsoft's troubleshooting guide also lists Microsoft 365 Global administrator as a qualifying administrative role, while the setup guide lists Power Platform or Dynamics 365 administrator.' Add https://learn.microsoft.com/troubleshoot/power-platform/dataverse/import-export-data/data-export-option-not-available-in-application-insights to sources. Keep the environment-role requirement. | Source: https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights
 -->

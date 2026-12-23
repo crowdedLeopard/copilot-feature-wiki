@@ -77,15 +77,17 @@ changes:
     note: "First briefing for this roadmap item: the Template Gallery as the roadmap describes it, its licensing, and the page creation setting with its Graph call."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 44 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 46 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-23"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 42
+  claims: 46
+  confirmed: 44
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -185,9 +187,9 @@ cost: Low. The gallery is part of SharePoint, which users reach with a licence t
 impact: Medium. Page authors and site owners notice a new gallery when they create pages; site visitors see only the pages that result.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: opening sentence; Risk assessment: Data exposure; rationale: risk / behaviour: The gallery does not change what authors can reach and stays within their existing page-creation rights. | Found: Searched: SharePoint modern pages templates author create publish draft template gallery permissions. Read the roadmap, organization-page-templates and modern-page creation guidance; they do not state a data-access or permission-boundary guarantee for the new gallery. | Fix: Replace 'This changes what page authors see, not what they can reach' with 'The roadmap describes a new template-selection experience, not new data access.' Remove the assertion that the gallery stays within existing page-creation rights; retain the narrower statement that the roadmap describes no new data access.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing is created or published without an author choosing a template and publishing the page. | Found: Searched: SharePoint modern page creation templates permissions edit create publish draft sitePage. Read the roadmap and modern-page creation guidance; search returned communication-site draft/publish guidance, but no source states this exclusive creation-and-publication sequence for the gallery. | Fix: Replace the bullet with 'The roadmap item describes authors discovering, previewing and selecting templates; it describes no new automated creation or publishing action.'
+- [unsupported, major] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: The gallery does not change what authors can reach and stays within their existing page-creation permission boundaries. | Found: Searched: SharePoint modern page template gallery permissions create publish draft. Read the roadmap, organization-page-templates and modern-page creation guidance; none states a permission-boundary or data-access guarantee for the new gallery. | Fix: Replace 'This changes what page authors see, not what they can reach' with 'The roadmap describes a new template-selection experience, not new data access.' Replace the Data exposure bullet with 'No new data access is described in the roadmap item.' Replace the risk rationale with 'Low. The roadmap describes template selection, not new data access or automated action.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing is created or published without an author choosing a template and publishing the page. | Found: Searched: SharePoint modern page template gallery permissions create publish draft. Read the roadmap, organization-page-templates and modern-page creation guidance; none establishes this exclusive creation-and-publication sequence for the gallery. | Fix: Replace the bullet with 'The roadmap item describes authors discovering, previewing and selecting templates; it describes no new automated creation or publishing action.'
 -->

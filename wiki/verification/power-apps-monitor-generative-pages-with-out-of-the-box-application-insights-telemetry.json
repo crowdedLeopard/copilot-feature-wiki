@@ -3,7 +3,7 @@
   "roadmapId": 576282,
   "title": "Power Apps: out-of-the-box Application Insights telemetry for generative pages",
   "status": "verified-with-gaps",
-  "date": "2026-12-12",
+  "date": "2026-12-23",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 47,
-    "confirmed": 46,
+    "claims": 49,
+    "confirmed": 48,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
     "minor": 2
   },
-  "summary": "The roadmap dates, automatic telemetry, administrator setup requirement and Azure billing are supported. The statement attributing environment-by-environment rollout variation to Learn could not be confirmed; the setup route and differing Microsoft role guidance need small clarifications.",
+  "summary": "The briefing passes with one descriptive gap: Microsoft Learn does not substantiate its statement that telemetry varies between environments during rollout. The roadmap details, admin opt-in requirement, export setup and Azure billing are supported; the setup path and tenant-role wording need minor clarification.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products",
+      "where": "title; What's changing; rationale: impact",
       "type": "record",
-      "claim": "This roadmap feature concerns Power Apps generative-page monitoring with Application Insights.",
+      "claim": "Power Apps provides Application Insights monitoring of published generative pages for admins and developers.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Power Apps: Monitor generative pages with out-of-the-box Application Insights telemetry",
+      "quote": "Admins and developers can monitor published generative pages with Application Insights.",
       "severity": null,
       "fix": null
     },
@@ -59,28 +59,6 @@
     },
     {
       "n": 4,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: platforms",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "General availability is targeted for January CY2027.",
@@ -91,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 5,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The roadmap shows September CY2026 for preview.",
+      "claim": "The roadmap preview date is September CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"September CY2026\"",
@@ -102,7 +80,40 @@
       "fix": null
     },
     {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 8,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The feature applies to model-driven apps.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Applies to\nModel-driven apps",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "Scope",
       "type": "record",
       "claim": "The release channel is Weekly.",
@@ -113,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "Scope",
       "type": "record",
       "claim": "The listed version is 2608.5.",
@@ -124,21 +135,21 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The feature applies to published generative pages in model-driven apps.",
+      "n": 11,
+      "where": "front matter: defaultState; summary; Scope; rationale: risk",
+      "type": "default",
+      "claim": "Generative-page telemetry requires an administrator to configure environment Application Insights export.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Admins and developers can monitor published generative pages with Application Insights.\n\nApplies to\nModel-driven apps",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
+      "quote": "To export generative page telemetry to Azure Application Insights (preview), an administrator must set up Application Insights data export for the environment in the Power Platform admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
-      "where": "summary; What's changing; Autonomy & actions; Governance controls",
+      "n": 12,
+      "where": "summary; What's changing; controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "After environment Application Insights export is configured, Power Apps automatically exports supported operational telemetry for published generative pages.",
+      "claim": "Published generative pages automatically export supported operational telemetry through the configured environment export.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
       "quote": "When you configure Application Insights data export for the environment in the Power Platform admin center, Power Apps automatically exports supported operational telemetry for published generative pages.",
@@ -146,21 +157,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "summary; What's changing; Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "The automatically collected signals do not require makers to add telemetry code.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
-      "quote": "For these automatically collected signals, you don't need to add telemetry code, install the Application Insights JavaScript SDK, or provide a connection string to the page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The automatically collected signals do not require installing the Application Insights JavaScript SDK.",
+      "claim": "The automatically collected signals require no telemetry code in the page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
       "quote": "For these automatically collected signals, you don't need to add telemetry code, install the Application Insights JavaScript SDK, or provide a connection string to the page.",
@@ -171,7 +171,7 @@
       "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The automatically collected signals do not require a connection string on the page.",
+      "claim": "Makers need not install the Application Insights JavaScript SDK for automatic telemetry.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
       "quote": "For these automatically collected signals, you don't need to add telemetry code, install the Application Insights JavaScript SDK, or provide a connection string to the page.",
@@ -180,9 +180,20 @@
     },
     {
       "n": 15,
-      "where": "What's changing: signals",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Completed page loads are recorded in pageViews.",
+      "claim": "Makers need not supply a connection string to the page for automatic telemetry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
+      "quote": "For these automatically collected signals, you don't need to add telemetry code, install the Application Insights JavaScript SDK, or provide a connection string to the page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance controls",
+      "type": "behaviour",
+      "claim": "Completed generative-page loads are recorded in pageViews.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
       "quote": "| Page load | `pageViews` | Records completed generative page loads with the page ID, page name, app, host type, load duration, and navigation origin. |",
@@ -190,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing: signals",
+      "n": 17,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance controls",
       "type": "behaviour",
-      "claim": "Unhandled page-rendering errors and unhandled promise rejections are recorded in exceptions.",
+      "claim": "Unhandled page-rendering errors are recorded in exceptions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
       "quote": "| Unhandled error | `exceptions` | Records unhandled page-rendering errors and unhandled promise rejections attributed to the generative page. |",
@@ -201,8 +212,19 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing: signals",
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Unhandled promise rejections attributed to the generative page are recorded in exceptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
+      "quote": "| Unhandled error | `exceptions` | Records unhandled page-rendering errors and unhandled promise rejections attributed to the generative page. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance controls",
       "type": "behaviour",
       "claim": "Supported dataApi create, update, delete, retrieve and query operations are recorded in dependencies.",
       "status": "supported",
@@ -212,8 +234,8 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing: signals",
+      "n": 20,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance controls",
       "type": "behaviour",
       "claim": "Navigation initiated from a generative page is recorded in pageViews.",
       "status": "supported",
@@ -223,29 +245,18 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Page-load telemetry includes page ID, page name, app, host type and load duration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
-      "quote": "Records completed generative page loads with the page ID, page name, app, host type, load duration, and navigation origin.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Data-operation telemetry records operation duration and result, providing performance information.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
-      "quote": "Records the duration and result of supported `dataApi` operations, including create, update, delete, retrieve, and query operations.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 21,
+      "where": "What's changing: last sentence; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Learn says generative-page telemetry can vary between environments during rollout.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"generative pages\" \"telemetry\" \"rollout\"; generative pages Application Insights telemetry licensing credits pricing volume rollout availability vary environments. Read generative-pages and custom-telemetry; neither states environment-by-environment rollout variation.",
+      "severity": "major",
+      "fix": "Remove 'Learn notes availability may vary by environment while it rolls out.' Replace 'Preview feature; behaviour may differ between environments while rolling out.' with 'Application Insights telemetry for generative pages is a preview feature.'"
+    },
+    {
+      "n": 22,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Generative pages are AI-written code.",
@@ -256,21 +267,87 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Why it matters",
+      "n": 23,
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "The feature sends additional telemetry to the configured Azure Application Insights resource.",
+      "claim": "Page-load telemetry records the page ID.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights",
-      "quote": "Select the Azure subscription, resource group, and Application Insights environment that you're exporting data to.",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
+      "quote": "Records completed generative page loads with the page ID, page name, app, host type, load duration, and navigation origin.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 24,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Page-load telemetry records the page name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
+      "quote": "Records completed generative page loads with the page ID, page name, app, host type, load duration, and navigation origin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Page-load telemetry records the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
+      "quote": "Records completed generative page loads with the page ID, page name, app, host type, load duration, and navigation origin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Page-load telemetry records host type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
+      "quote": "Records completed generative page loads with the page ID, page name, app, host type, load duration, and navigation origin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure; Why it matters",
+      "type": "behaviour",
+      "claim": "Telemetry records page-load and supported data-operation durations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
+      "quote": "Records completed generative page loads with the page ID, page name, app, host type, load duration, and navigation origin. ... Records the duration and result of supported `dataApi` operations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Supported data-operation telemetry records operation results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
+      "quote": "Records the duration and result of supported `dataApi` operations, including create, update, delete, retrieve, and query operations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Learn's automatic generative-page telemetry listing does not list record contents.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"generative pages\" \"telemetry\" \"license\" and generative pages telemetry specific credits license ingestion volume estimate pricing; read generative-pages automatic signals and custom-telemetry privacy sections. No record contents are listed as automatic payload.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "Access to the telemetry follows Azure role-based permissions on the resource or Log Analytics workspace.",
+      "type": "behaviour",
+      "claim": "Access to telemetry follows Azure role-based permissions on the resource or workspace.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/azure-monitor/logs/manage-access",
       "quote": "| Azure role-based access control (RBAC) | Permissions applied to individuals or groups of users for the workspace or resource sending data to the workspace. Defines what data you have access to. |",
@@ -278,62 +355,18 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 31,
       "where": "Risk assessment: Change & support",
       "type": "availability",
       "claim": "Application Insights telemetry for generative pages is a preview feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
-      "quote": "Both automatically collected telemetry and custom telemetry for generative pages are preview features.",
+      "quote": "Connector support, Custom API support, and Application Insights telemetry for generative pages are preview features.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing: last sentence; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Learn says generative-page telemetry availability or behaviour may vary between environments while it rolls out.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: generative pages telemetry rollout; generative pages telemetry vary; generative pages Application Insights availability environment rollout. Read generative-pages and custom-telemetry; neither states environment-by-environment rollout variation.",
-      "severity": "major",
-      "fix": "Remove 'Learn notes availability may vary by environment while it rolls out.' Replace 'Preview feature; behaviour may differ between environments while rolling out.' with 'Application Insights telemetry for generative pages is a preview feature.'"
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "The documented automatically collected signal list does not list record content.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: generative pages telemetry record contents automatically. Read generative-pages and custom-telemetry automatic coverage/privacy sections: record contents are not listed among automatic signals; custom instrumentation has separate privacy warnings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No telemetry-specific Power Apps licence requirement is published for generative pages.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: generative pages telemetry license credits pricing volume. Read generative-pages, custom-telemetry, set-up-export-application-insights and analyze-telemetry: no separate generative-page telemetry Power Apps licence is named.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No telemetry-specific Power Apps credit requirement is published for generative pages.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: generative pages telemetry license credits pricing volume. Read generative-pages, custom-telemetry, analyze-telemetry and cost-logs: no telemetry-specific Power Apps credit requirement found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
+      "n": 32,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Enabling Application Insights is limited to customers with paid/premium Dataverse licences available for the tenant.",
@@ -344,21 +377,32 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "front matter: licensing.notes; Cost and licensing; Governance controls; rationale: cost",
-      "type": "cost",
-      "claim": "Application Insights data ingestion and retention are billed through the associated Log Analytics workspace.",
+      "n": 33,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a telemetry-specific Power Apps licence requirement for generative pages.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/azure/azure-monitor/logs/cost-logs#application-insights-billing",
-      "quote": "Because workspace-based Application Insights resources store their data in a Log Analytics workspace, the billing for data ingestion and retention is done by the workspace where the Application Insights data is located.",
+      "source": null,
+      "quote": "Searched: \"generative pages\" \"telemetry\" \"license\"; generative pages telemetry specific credits license ingestion volume estimate pricing. Read generative-pages, custom-telemetry and analyze-telemetry; only the general paid/premium Dataverse prerequisite was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: licensing.notes; rationale: cost",
-      "type": "cost",
-      "claim": "Charges depend on the workspace configuration and ingested telemetry volume.",
+      "n": 34,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a Power Apps credit requirement specific to generative-page telemetry.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: generative pages Application Insights telemetry licensing credits pricing volume rollout availability vary environments; generative pages telemetry specific credits license ingestion volume estimate pricing. Read generative-pages, custom-telemetry, analyze-telemetry and cost-logs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The telemetry has a consumption-based licensing model through Application Insights ingestion and retention.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/azure-monitor/logs/cost-logs",
       "quote": "The default pricing for Log Analytics is a pay-as-you-go model that's based on ingested data volume and data retention.",
@@ -366,76 +410,65 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Cost and licensing",
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance controls; rationale: cost",
       "type": "cost",
-      "claim": "The Log Analytics workspace can be in a different subscription from the Application Insights resource.",
+      "claim": "Application Insights ingestion and retention are billed through the associated Log Analytics workspace.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/azure-monitor/app/create-workspace-resource",
-      "quote": "When you create or update a workspace-based Application Insights resource and link it to a Log Analytics workspace in a different subscription",
+      "quote": "Data ingestion and retention for workspace-based Application Insights resources are billed through the Log Analytics workspace where the data is located.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 33,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The telemetry billing model is consumption-based.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/azure-monitor/logs/cost-logs#application-insights-billing",
-      "quote": "For this reason, you can use all options of the Log Analytics pricing model, including commitment tiers, along with pay-as-you-go.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "Cost is variable because Azure meters ingestion and retention.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/azure-monitor/logs/cost-logs",
-      "quote": "Azure Monitor Logs bills you for the amount of data you send to a Log Analytics workspace in GB (10^9 bytes).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "front matter: defaultState; summary; rationale: risk",
-      "type": "default",
-      "claim": "The telemetry is admin-opt-in through environment Application Insights export configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
-      "quote": "To export generative page telemetry to Azure Application Insights (preview), an administrator must set up Application Insights data export for the environment in the Power Platform admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[0].ui; Governance controls: first row",
-      "type": "admin-path",
-      "claim": "Environment Application Insights export setup is reached in Power Platform admin center through Manage > Data export > App Insights > New data export.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights#create-an-export-package",
-      "quote": "In the navigation pane, select Manage. ... In the Manage pane, select Data export. ... On the Data export page, select the App Insights tab. Then select New data export.",
-      "severity": "minor",
-      "fix": "Keep the documented path, but narrow governs to 'Start Application Insights data export setup for an environment'. Append to the note: 'The wizard then asks for the data type, filters, source environment and destination Azure subscription, resource group and Application Insights environment.' The current route opens setup rather than completing it."
     },
     {
       "n": 37,
-      "where": "controls[0].api; Governance controls: automation paragraph",
-      "type": "absence",
-      "claim": "An automation equivalent for configuring Power Platform environment Application Insights export is not documented.",
+      "where": "front matter: licensing.notes; Why it matters; rationale: cost",
+      "type": "cost",
+      "claim": "Charges vary with telemetry volume, retention and workspace configuration.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Platform Application Insights data export API create export PowerShell pac admin Dataverse table; Power Apps administration PowerShell. Read setup guide, pac admin/data excerpts and msdyn_appinsightsmetadata: no operation configuring this export found.",
+      "source": "https://learn.microsoft.com/azure/azure-monitor/logs/cost-logs",
+      "quote": "The default pricing for Log Analytics is a pay-as-you-go model that's based on ingested data volume and data retention.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "controls[0].note; Scope",
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The associated Log Analytics workspace can be in a different subscription from the Application Insights resource.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/azure-monitor/app/create-workspace-resource",
+      "quote": "When you create or update a workspace-based Application Insights resource and link it to a Log Analytics workspace in a different subscription, the identity that performs the operation must have permission on the target workspace",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: volume-estimation sentence",
+      "type": "absence",
+      "claim": "Microsoft has not published volume-estimation guidance specific to generative-page telemetry.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: generative pages telemetry specific credits license ingestion volume estimate pricing. Read generative-pages, custom-telemetry and cost-logs. General volume billing and custom-event throttling guidance exist, but no generative-page ingestion sizing estimate was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "Environment export setup starts at Power Platform admin center > Manage > Data export > App Insights > New data export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights#create-an-export-package",
+      "quote": "In the navigation pane, select Manage. ... In the Manage pane, select Data export. ... On the Data export page, select the App Insights tab. Then select New data export.",
+      "severity": "minor",
+      "fix": "Keep the path. Change governs to 'Start Application Insights data export setup for an environment'. Add to the note: 'The wizard then asks for the data type, filters, source environment and destination Azure subscription, resource group and Application Insights environment.'"
+    },
+    {
+      "n": 41,
+      "where": "controls[0].note; Governance controls: first row",
       "type": "applicability",
-      "claim": "Environment Application Insights export is supported for Managed Environments only.",
+      "claim": "Application Insights environment data export is supported only for Managed Environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights",
       "quote": "This feature is turned on and supported for managed environments only.",
@@ -443,7 +476,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 42,
       "where": "controls[0].note; Governance controls: first row",
       "type": "role",
       "claim": "The setup guide requires Power Platform administrator or Dynamics 365 administrator at tenant level.",
@@ -451,13 +484,13 @@
       "source": "https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights",
       "quote": "This includes being assigned to the Power Platform administrator or Dynamics 365 administrator role at the tenant-level in Microsoft Entra ID",
       "severity": "minor",
-      "fix": "Attribute the tenant-role statement to the setup guide. Add: 'Microsoft's troubleshooting guide also lists Microsoft 365 Global administrator: https://learn.microsoft.com/troubleshoot/power-platform/dataverse/import-export-data/data-export-option-not-available-in-application-insights.' Keep the separately documented Dataverse environment-role requirement."
+      "fix": "Attribute the tenant-role requirement to the setup guide. Append: 'Microsoft's troubleshooting guide also lists Microsoft 365 Global administrator.' Cite https://learn.microsoft.com/troubleshoot/power-platform/dataverse/import-export-data/data-export-option-not-available-in-application-insights, whose Resolution lists all three roles."
     },
     {
-      "n": 40,
+      "n": 43,
       "where": "controls[0].note; Governance controls: first row",
       "type": "role",
-      "claim": "An environment administrator or system administrator role within the Dataverse environment is required in addition to the tenant role.",
+      "claim": "The setup guide additionally requires environment administrator or system administrator in the Dataverse environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights",
       "quote": "and by being assigned to the environment administrator or system administrator role within the Dataverse environment. Without these permissions, the integration doesn't work.",
@@ -465,31 +498,31 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[1].ui; controls[1].api; Open questions: per-page disabling",
+      "n": 44,
+      "where": "controls[0].api; Governance controls: automation statement",
       "type": "absence",
-      "claim": "No UI or API switch is documented for disabling automatic telemetry on one generative page while retaining environment export.",
+      "claim": "An automation interface equivalent to configuring Power Platform environment Application Insights export is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: generative pages Application Insights disable telemetry page switch. Read generative-pages, custom-telemetry and setup guide: no per-page automatic-telemetry switch found.",
+      "quote": "Searched: Power Platform Application Insights environment data export configuration REST API PowerShell reference. Read set-up-export-application-insights and returned reference excerpts; Azure continuous export and Monitor metrics export are different operations, not this connection setup.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[1].note",
-      "type": "applicability",
-      "claim": "Generative-page automatic telemetry follows the environment's configured export.",
+      "n": 45,
+      "where": "controls[1].ui; controls[1].api; Governance controls: second row; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document a per-page UI or API switch disabling automatic generative-page telemetry while environment export remains enabled.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages",
-      "quote": "When you configure Application Insights data export for the environment in the Power Platform admin center, Power Apps automatically exports supported operational telemetry for published generative pages.",
+      "source": null,
+      "quote": "Searched: \"generative pages\" \"telemetry\" \"disable\"; generative pages telemetry disable per page switch Application Insights export API Power Platform. Read generative-pages, custom-telemetry and set-up-export-application-insights; no per-page automatic-telemetry switch found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Governance controls: daily-cap paragraph",
-      "type": "applicability",
+      "n": 46,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
       "claim": "Learn advises configuring daily caps for both Application Insights and Log Analytics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/azure-monitor/logs/daily-cap#application-insights",
@@ -498,8 +531,8 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Governance controls: daily-cap paragraph",
+      "n": 47,
+      "where": "Governance controls: final paragraph",
       "type": "behaviour",
       "claim": "For workspace-based Application Insights, the effective daily cap is the minimum of the two settings.",
       "status": "supported",
@@ -509,29 +542,18 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "rationale: impact",
-      "type": "record",
-      "claim": "Administrators and developers can see the generative-page telemetry.",
+      "n": 48,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "A variable cost rating fits the metered Azure ingestion and retention charges.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Admins and developers can monitor published generative pages with Application Insights.",
+      "source": "https://learn.microsoft.com/azure/azure-monitor/logs/cost-logs",
+      "quote": "The default pricing for Log Analytics is a pay-as-you-go model that's based on ingested data volume and data retention. Each Log Analytics workspace is charged as a separate service and contributes to the bill for your Azure subscription.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Cost and licensing: volume-estimation paragraph",
-      "type": "absence",
-      "claim": "Generative-page-specific telemetry volume and cost estimation guidance is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: generative pages telemetry volume cost; generative pages telemetry license credits pricing volume. Read generative-pages, custom-telemetry and cost-logs: no generative-page event-size or cost-estimation guidance found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
+      "n": 49,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap record was modified on 2026-12-11T23:02:19.",
@@ -543,7 +565,7 @@
     }
   ],
   "precheck": {
-    "at": "2026-12-12T02:09:33.537Z",
+    "at": "2026-12-23T10:33:16.431Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -641,6 +663,12 @@
       "date": "2026-12-04",
       "status": "verified-with-gaps",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-12",
+      "status": "verified-with-gaps",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

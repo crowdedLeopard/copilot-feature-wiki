@@ -87,18 +87,20 @@ changes:
     note: "Corrected: removed the unsupported statement that the change does not affect spend, and dropped the after-rollout step on reviewing consumption, which had no control row."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 81 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-13"
+  status: "held"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 81
+  confirmed: 80
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "002a0cd33070ec077317a566bd51cfba"
 ---
 
@@ -191,4 +193,10 @@ Both rows govern the Clipchamp video creation service as a whole through Copilot
 risk: Low. The roadmap describes a change to how generated drafts look; Microsoft documents no new data source, permission or action for it.
 cost: Variable. Microsoft Learn lists Clipchamp: Copilot video creation among services billed in Copilot Credits; no credit rate for it, or for the new layouts, is given on that page.
 impact: Low. Only people who create videos with Copilot in Clipchamp notice, and they see differently styled drafts.
+-->
+
+<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Licence; front matter: licensing.notes; Risk assessment: Security & identity; Scope / availability: The listed account, plan, Copilot Chat access and organisation-level Clipchamp enablement describe the prerequisites for accessing AI video creation. | Found: To use AI video creation, Clipchamp must be enabled for your organization. AI video creation is turned off by default and must also be enabled by your IT administrator. | Fix: Add the qualification 'AI video creation is turned off by default and must also be enabled by an IT administrator' to the prerequisite descriptions in licensing.notes, Cost and licensing, Security & identity and Scope. Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot. This qualifies access to the underlying service, not the styling update for users who already have access. | Source: https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot
 -->

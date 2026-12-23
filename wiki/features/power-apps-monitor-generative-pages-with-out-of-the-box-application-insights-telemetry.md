@@ -85,15 +85,17 @@ changes:
     note: "Corrected the Autonomy & actions statement and impact rationale, removed checklist items without matching controls, added the workspace access source, and updated the GA target to January 2027 per the roadmap."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-23"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
+  claims: 49
+  confirmed: 48
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -177,11 +179,11 @@ cost: Variable. Application Insights ingestion and retention are billed through 
 impact: Low. Admins and developers see the telemetry.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: last sentence; Risk assessment: Change & support / behaviour: Learn says generative-page telemetry availability or behaviour may vary between environments while it rolls out. | Found: Searched: generative pages telemetry rollout; generative pages telemetry vary; generative pages Application Insights availability environment rollout. Read generative-pages and custom-telemetry; neither states environment-by-environment rollout variation. | Fix: Remove 'Learn notes availability may vary by environment while it rolls out.' Replace 'Preview feature; behaviour may differ between environments while rolling out.' with 'Application Insights telemetry for generative pages is a preview feature.'
+- [unsupported, major] What's changing: last sentence; Risk assessment: Change & support / behaviour: Learn says generative-page telemetry can vary between environments during rollout. | Found: Searched: "generative pages" "telemetry" "rollout"; generative pages Application Insights telemetry licensing credits pricing volume rollout availability vary environments. Read generative-pages and custom-telemetry; neither states environment-by-environment rollout variation. | Fix: Remove 'Learn notes availability may vary by environment while it rolls out.' Replace 'Preview feature; behaviour may differ between environments while rolling out.' with 'Application Insights telemetry for generative pages is a preview feature.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: Environment Application Insights export setup is reached in Power Platform admin center through Manage > Data export > App Insights > New data export. | Found: In the navigation pane, select Manage. ... In the Manage pane, select Data export. ... On the Data export page, select the App Insights tab. Then select New data export. | Fix: Keep the documented path, but narrow governs to 'Start Application Insights data export setup for an environment'. Append to the note: 'The wizard then asks for the data type, filters, source environment and destination Azure subscription, resource group and Application Insights environment.' The current route opens setup rather than completing it. | Source: https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights#create-an-export-package
-- [supported, minor] controls[0].note; Governance controls: first row / role: The setup guide requires Power Platform administrator or Dynamics 365 administrator at tenant level. | Found: This includes being assigned to the Power Platform administrator or Dynamics 365 administrator role at the tenant-level in Microsoft Entra ID | Fix: Attribute the tenant-role statement to the setup guide. Add: 'Microsoft's troubleshooting guide also lists Microsoft 365 Global administrator: https://learn.microsoft.com/troubleshoot/power-platform/dataverse/import-export-data/data-export-option-not-available-in-application-insights.' Keep the separately documented Dataverse environment-role requirement. | Source: https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights
+- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: Environment export setup starts at Power Platform admin center > Manage > Data export > App Insights > New data export. | Found: In the navigation pane, select Manage. ... In the Manage pane, select Data export. ... On the Data export page, select the App Insights tab. Then select New data export. | Fix: Keep the path. Change governs to 'Start Application Insights data export setup for an environment'. Add to the note: 'The wizard then asks for the data type, filters, source environment and destination Azure subscription, resource group and Application Insights environment.' | Source: https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights#create-an-export-package
+- [supported, minor] controls[0].note; Governance controls: first row / role: The setup guide requires Power Platform administrator or Dynamics 365 administrator at tenant level. | Found: This includes being assigned to the Power Platform administrator or Dynamics 365 administrator role at the tenant-level in Microsoft Entra ID | Fix: Attribute the tenant-role requirement to the setup guide. Append: 'Microsoft's troubleshooting guide also lists Microsoft 365 Global administrator.' Cite https://learn.microsoft.com/troubleshoot/power-platform/dataverse/import-export-data/data-export-option-not-available-in-application-insights, whose Resolution lists all three roles. | Source: https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights
 -->

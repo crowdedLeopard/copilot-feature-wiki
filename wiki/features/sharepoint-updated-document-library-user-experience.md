@@ -62,15 +62,17 @@ changes:
     note: "New briefing: launched redesign of SharePoint document libraries on the web, with licensing from the SharePoint service description and the existing classic opt-out setting."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 47 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 50 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-23"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 44
+  claims: 50
+  confirmed: 47
   unconfirmed: 2
   contradicted: 1
   attempts: 0
@@ -164,12 +166,13 @@ cost: Low. Document libraries are listed among SharePoint features in all plans 
 impact: High. Everyone who works in SharePoint document libraries in a browser meets a redesigned command bar and a new place for views, filters and formatting tools.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Most SharePoint users open the document library page every day. | Found: Searched: "SharePoint" "most users" "document libraries" "every day". Read roadmap, service description and Customize your SharePoint team site for file storage and sharing search excerpt; none establishes daily use by most users. | Fix: Replace 'This is a change to a page most SharePoint users open every day' with 'This is a change to the page used to work in SharePoint document libraries'.
-- [unsupported, major] Governance guidance: At rollout / behaviour: The updated document library puts views and filters at the top. | Found: Searched: "SharePoint" "views and filters" "command bar"; SharePoint "updated document library" experience command bar views filters default opt out Set-SPOTenant. Read roadmap and cited experience pages; no top-of-page location is stated. | Fix: Replace 'with views and filters at the top' with 'with custom views and filters brought front and center, as the roadmap describes'.
+- [unsupported, major] Why it matters / behaviour: Most SharePoint users open the document library page every day. | Found: Searched: SharePoint "most users" "document libraries" "every day". Read roadmap, service description and Customize your SharePoint team site for file storage and sharing excerpt; none establishes daily use by most users. | Fix: Replace 'This is a change to a page most SharePoint users open every day' with 'This is a change to the page used to work in SharePoint document libraries'.
+- [unsupported, major] Governance guidance: At rollout / behaviour: The redesign places views and filters at the top. | Found: Searched: SharePoint "500870" "views" "top"; "updated document library". Read roadmap and cited experience pages; the roadmap says 'front and center', not 'at the top'. | Fix: Replace 'with views and filters at the top' with 'with custom views and filters brought front and center, as the roadmap describes'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance guidance: At rollout; rendered controls table / admin-path: The library-level classic/modern experience setting is reached through List settings > Advanced settings. | Found: To control the experience at the library level, you can go to List settings > Advanced settings, and change the behavior. | Fix: Clarify that the printed route starts on the library's settings page and ends before the setting: add 'On the library settings page, open Advanced settings and find List experience.' The List experience section is confirmed at https://learn.microsoft.com/troubleshoot/sharepoint/lists-and-libraries/modern-view-compatibility-checklist; cite that page. Keep the existing docs URL, which supports the printed steps. | Source: https://learn.microsoft.com/sharepoint/dev/transform/modernize-userinterface-lists-and-libraries-optout
-- [contradicted, minor] rationale: impact / consistency: Everyone working in SharePoint document libraries in a browser encounters the redesigned layout. | Found: impact: High. Everyone who works in SharePoint document libraries in a browser meets a redesigned command bar ... Microsoft has not stated whether the updated experience is applied to every library automatically ... Some libraries are shown in the classic experience | Fix: Keep impact high as a judgement, but replace its rationale with 'High. The roadmap describes a redesigned command bar and regrouped view tools for document library users on the web; Microsoft has not stated whether every library receives this layout automatically.'
+- [supported, minor] controls[1].ui; Governance guidance: At rollout; rendered controls table / admin-path: The library experience setting is reached through List settings > Advanced settings. | Found: To control the experience at the library level, you can go to List settings > Advanced settings, and change the behavior. | Fix: Clarify the starting surface and endpoint: 'On the library settings page, open Advanced settings > List experience.' Cite https://learn.microsoft.com/troubleshoot/sharepoint/lists-and-libraries/modern-view-compatibility-checklist for the List experience section; retain the current docs link. | Source: https://learn.microsoft.com/sharepoint/dev/transform/modernize-userinterface-lists-and-libraries-optout
+- [supported, minor] controls[1].ui.surface / role: A SharePoint site owner can manage library settings. | Found: Site owners have full control of the SharePoint site. | Fix: Add https://learn.microsoft.com/sharepoint/site-permissions to sources to support the site-owner role named on the control surface. | Source: https://learn.microsoft.com/sharepoint/site-permissions
+- [contradicted, minor] rationale: impact / consistency: Everyone working in a SharePoint document library in a browser encounters the redesigned command bar and relocated tools. | Found: Everyone who works in SharePoint document libraries in a browser meets a redesigned command bar ... Microsoft has not stated whether the updated experience is applied to every library automatically ... Some libraries are shown in the classic experience | Fix: Keep the impact rating as a judgement, but replace its rationale with 'High. The roadmap describes a redesigned command bar and regrouped view tools for document library users on the web; Microsoft has not stated whether every library receives this layout automatically.' This removes the conflicting factual assertion about universal application, rather than changing the impact judgement.
 -->
