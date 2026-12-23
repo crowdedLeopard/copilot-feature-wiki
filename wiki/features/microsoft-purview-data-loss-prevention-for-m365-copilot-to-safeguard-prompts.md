@@ -107,15 +107,17 @@ changes:
     note: "Corrected after the independent check: the prompt-blocking control now gives its PowerShell call (Set-DlpComplianceRule -RestrictAccess with UploadText Block), the notes describe -RestrictAccess as documented, and the open question on it is removed."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-23"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 81
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -225,9 +227,9 @@ cost: Low. The Microsoft Purview service description lists DLP to safeguard prom
 impact: Low. Administrators configure it; users notice only when an enforced rule matches their typed prompt and Copilot replies that the request can't be completed.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Cloud and platform / record: Government-cloud prompt safeguarding is covered by a separate roadmap item linked through the related briefing. | Found: "id": 561892; "title": "Microsoft Purview: Data Loss Prevention for Microsoft 365 Copilot to safeguard prompts for government clouds"; "clouds": ["GCC", "GCC High", "DoD"] | Fix: Cite https://www.microsoft.com/microsoft-365/roadmap?id=561892 beside the government-cloud sentence and add that roadmap URL to sources; the related briefing is not primary evidence.
-- [supported, minor] Scope: Limits / availability: Administrative-unit scoping for the Copilot location is in preview and rolling out. | Found: Administrative unit support for this location, including Cowork, is in preview and is rolling out. The option might not yet be available in your tenant. | Fix: Add after this sentence: "Microsoft's education deployment guide still says the policy location doesn't support Administrative Units; the feature page describes preview support that might not yet be available in your tenant." Both cited pages were read and disagree on this point. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] Scope: Limits / availability: Administrative-unit scoping for this location is in preview and rolling out. | Found: Administrative unit support for this location, including Cowork, is in preview and is rolling out. The option might not yet be available in your tenant. | Fix: Append: "Microsoft's education deployment guide still says the policy location doesn't support Administrative Units; the feature page describes preview support that might not yet be available in your tenant." The conflicting guide is https://learn.microsoft.com/microsoft-365/education/guide/1-reference/purview-data-security-posture-management-education. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] Scope: Cloud and platform / record: A separate roadmap item covers prompt safeguarding for government clouds. | Found: "id": 561892; "title": "Microsoft Purview: Data Loss Prevention for Microsoft 365 Copilot to safeguard prompts for government clouds"; "clouds": ["GCC", "GCC High", "DoD"] | Fix: Cite https://www.microsoft.com/microsoft-365/roadmap?id=561892 beside the government-cloud sentence and add that URL to sources; the linked wiki briefing is not primary evidence.
 -->

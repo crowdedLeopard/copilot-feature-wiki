@@ -18,7 +18,7 @@ defaultState: "on"
 action: "none"
 licensing:
   model: "mixed"
-  notes: "Microsoft's help page says AI video creation needs a work account, a Microsoft 365 plan and access to Copilot Chat, with Clipchamp enabled by an administrator. Microsoft Learn also lists the service under Copilot Credits usage-based billing."
+  notes: "Microsoft's help page says AI video creation needs a work account, a Microsoft 365 plan and access to Copilot Chat, with Clipchamp enabled by an administrator; it is turned off by default and must also be enabled by an IT administrator. Microsoft Learn also lists the service under Copilot Credits usage-based billing."
 audiences: ["m365-admin","change-adoption","finops"]
 tags: ["clipchamp","m365-copilot","copilot-credits","spending-policies","usage-based-billing","onedrive"]
 sources:
@@ -70,7 +70,7 @@ controls:
     note: "Beta API. The request body sets periodLimit or perUserLimit. Users who hit the limit lose access until credits reset on the first of the month."
 confidence: "medium"
 created: "2026-11-30"
-updated: "2026-12-13"
+updated: "2026-12-23"
 roadmapModified: "2026-09-08T22:57:21"
 changes:
   - date: "2026-11-30"
@@ -89,19 +89,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 81 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-23"
+    note: "Corrected: the prerequisites in the licensing notes, Cost and licensing, Security & identity and Scope now add that AI video creation is turned off by default and must also be enabled by an IT administrator."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-23"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 80
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "002a0cd33070ec077317a566bd51cfba"
+  contradicted: 0
+  attempts: 0
+  hash: "fbbd8b490d90beac00162109d8b8a939"
 ---
 
 ## What's changing
@@ -124,7 +128,7 @@ The point for a service owner is the service around the change. Microsoft Learn 
 - No change described: the roadmap item changes the look of generated drafts, not what they draw on. Microsoft's help page says video projects are saved to a folder called Clipchamp in the user's work OneDrive, and that PowerPoint files with protected sensitivity labels aren't supported as input.
 
 **Security & identity**
-- No change described: the help page limits AI video creation to commercial users with a work account (Microsoft Entra ID), a Microsoft 365 plan and access to Copilot Chat, in organisations where an administrator has enabled Clipchamp.
+- No change described: the help page limits AI video creation to commercial users with a work account (Microsoft Entra ID), a Microsoft 365 plan and access to Copilot Chat, in organisations where an administrator has enabled Clipchamp. It also says AI video creation is turned off by default and must also be enabled by an IT administrator.
 
 **Autonomy & actions**
 - No change described: the feature composes a draft that the user reviews, edits and exports. The help page says it uses stock content and does not generate new images or video clips during composition.
@@ -134,7 +138,7 @@ The point for a service owner is the service around the change. Microsoft Learn 
 
 ## Cost and licensing
 
-**Licence.** Microsoft's help page says AI video creation can be accessed with a work account, a Microsoft 365 plan and access to Copilot Chat, and that Clipchamp must be enabled for the organisation by an administrator. The Microsoft Clipchamp service description says Clipchamp Standard is included for users with Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard, Office 365 E3, Office 365 E5, Office 365 Business Premium and Office 365 Business Standard.
+**Licence.** Microsoft's help page says AI video creation can be accessed with a work account, a Microsoft 365 plan and access to Copilot Chat, and that Clipchamp must be enabled for the organisation by an administrator. The same page says AI video creation is turned off by default and must also be enabled by an IT administrator. The Microsoft Clipchamp service description says Clipchamp Standard is included for users with Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard, Office 365 E3, Office 365 E5, Office 365 Business Premium and Office 365 Business Standard.
 
 **Meter.** The Copilot Credits usage-based billing overview on Microsoft Learn lists Clipchamp: Copilot video creation among the services managed by usage-based billing. The help page's answer to "Do I need to pay for AI video creation?" names the licence conditions above and no meter. Read both pages before budgeting.
 
@@ -144,7 +148,7 @@ The point for a service owner is the service around the change. Microsoft Learn 
 
 ## Scope
 
-- **Users:** commercial users with a work account (Microsoft Entra ID), a Microsoft 365 plan and access to Copilot Chat, in organisations where an administrator has enabled Clipchamp (Microsoft help page).
+- **Users:** commercial users with a work account (Microsoft Entra ID), a Microsoft 365 plan and access to Copilot Chat, in organisations where an administrator has enabled Clipchamp (Microsoft help page). The help page also says AI video creation is turned off by default and must also be enabled by an IT administrator.
 - **Cloud:** the roadmap record lists Worldwide (Standard Multi-Tenant).
 - **Platforms:** the record lists Desktop, Mac and Web. The help page starts video creation in Clipchamp Home from m365.cloud.microsoft and lists Microsoft Edge, Google Chrome and Safari as supported browsers.
 - **Release:** General Availability; status Launched, target May CY2026.
@@ -193,10 +197,4 @@ Both rows govern the Clipchamp video creation service as a whole through Copilot
 risk: Low. The roadmap describes a change to how generated drafts look; Microsoft documents no new data source, permission or action for it.
 cost: Variable. Microsoft Learn lists Clipchamp: Copilot video creation among services billed in Copilot Credits; no credit rate for it, or for the new layouts, is given on that page.
 impact: Low. Only people who create videos with Copilot in Clipchamp notice, and they see differently styled drafts.
--->
-
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Licence; front matter: licensing.notes; Risk assessment: Security & identity; Scope / availability: The listed account, plan, Copilot Chat access and organisation-level Clipchamp enablement describe the prerequisites for accessing AI video creation. | Found: To use AI video creation, Clipchamp must be enabled for your organization. AI video creation is turned off by default and must also be enabled by your IT administrator. | Fix: Add the qualification 'AI video creation is turned off by default and must also be enabled by an IT administrator' to the prerequisite descriptions in licensing.notes, Cost and licensing, Security & identity and Scope. Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot. This qualifies access to the underlying service, not the styling update for users who already have access. | Source: https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot
 -->

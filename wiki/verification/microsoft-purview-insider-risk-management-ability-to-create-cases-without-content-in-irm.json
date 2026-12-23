@@ -3,7 +3,7 @@
   "roadmapId": 554940,
   "title": "Microsoft Purview Insider Risk Management: create cases without downloading content",
   "status": "verified-with-gaps",
-  "date": "2026-12-13",
+  "date": "2026-12-23",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,76 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 49,
-    "confirmed": 48,
+    "claims": 45,
+    "confirmed": 44,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
     "minor": 1
   },
-  "summary": "The case-handling controls, permissions and roadmap details are supported. The current case-creation instructions no longer label content download as preview, so the briefing's preview statements need removing; its licensing explanation should also name a supported plan.",
+  "summary": "The briefing passes: its case-handling controls, permissions and roadmap details are supported. The current case-creation instructions do not support the claimed preview label, and the licensing explanation should name a supported plan and cite the service description.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
-      "type": "behaviour",
-      "claim": "An investigator can create an Insider Risk Management case from an alert without downloading its content.",
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "After you reach the content download limit, you can still create cases, but you must leave the box unchecked.",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; controls[1].note",
-      "type": "record",
-      "claim": "Content download can be initiated later while the case is active, subject to available download capacity.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "If a case is created without content download, content download can be initiated anytime the case is active pending available content download limits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing; Why it matters; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap describes a new active case limit of 2,000.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "With this, we will introduce a new active case limit (2000).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing; Why it matters; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap says the active content download limit remains 100.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "There is no change to the active content download limit (100).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: status; What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap item is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap general availability target is May CY2026.",
+      "claim": "The general availability target is May CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"May CY2026\"",
@@ -91,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 3,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is February CY2026.",
@@ -102,120 +58,87 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 4,
       "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "claim": "The listed release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Web is the listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Why it matters; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap introduces an active case limit of 2,000.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this, we will introduce a new active case limit (2000).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Why it matters; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap leaves the active content download limit at 100.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "There is no change to the active content download limit (100).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Content download can be initiated later while the case is active, subject to available download capacity.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If a case is created without content download, content download can be initiated anytime the case is active pending available content download limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Insider Risk Management scores user activity for insider risk and raises alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "The system automatically calculates alert risk scores from several risk activity indicators.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "title; front matter: products",
-      "type": "record",
-      "claim": "This is a Microsoft Purview Insider Risk Management feature.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"title\": \"Microsoft Purview: Insider Risk Management – Ability to create cases without content in IRM\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Scope; Governance guidance; Open questions",
+      "where": "title; summary; What's changing",
       "type": "behaviour",
-      "claim": "The Learn limits page lists 100 active cases, differing from the roadmap's 2,000.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-limits",
-      "quote": "| Maximum number of active cases. | 100 |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing: opening parenthesis",
-      "type": "behaviour",
-      "claim": "Insider Risk Management scores user activity for insider risk and generates alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "Insider Risk Management policies automatically generate alerts based on risk indicators you define ... The system automatically calculates alert risk scores from several risk activity indicators.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "A case created without content download has no downloaded copies in Content explorer until content is added.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-content-explorer",
-      "quote": "If content download is off for the case, select **Add content** from the Content explorer tab.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Why it matters; controls[4].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Content download is an investigator's choice made per case.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "To download the content for the case, select **Create case with content download on**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The Confirm alert and create insider risk case dialog offers Create case with content download on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "In the **Confirm alert and create insider risk case** dialog box, enter a name for the case ... To download the content for the case, select **Create case with content download on**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; controls[0].note; Governance controls table; Open questions",
-      "type": "behaviour",
-      "claim": "Microsoft Learn marks the Create case with content download on option as preview.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com \"Insider Risk Management\" \"create case\" \"preview\" \"content download\"; opened insider-risk-management-activities and read Create a case for an alert. The current option and surrounding instructions have no preview label.",
-      "severity": "major",
-      "fix": "Remove '; Microsoft Learn marks that option as preview' from What's changing, remove ', marked preview on Learn' from controls[0].note and the rendered table, and remove the Open questions bullet asking when this option will lose its preview label. Do not infer a new availability status from the removed label."
-    },
-    {
-      "n": 18,
-      "where": "What's changing; controls[0].note; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "After reaching the content download limit, investigators may create cases but must leave the download box unchecked.",
+      "claim": "An investigator can create a case from an alert without downloading its content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "After you reach the content download limit, you can still create cases, but you must leave the box unchecked.",
@@ -223,7 +146,117 @@
       "fix": null
     },
     {
+      "n": 12,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Content download copies the alert's files and messages from original storage into the case; a case created without download has no such copies yet.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-cases",
+      "quote": "the case captures and copies all the downloaded files for the alert to the Insider Risk Management case from original storage sources.\nIf content download is off for the case, select **Add content** from the Content explorer tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "In Microsoft Purview portal, the route is Insider Risk Management > Alerts > alert > Actions > Confirm alerts & create case > Create case with content download on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "Go to the **Insider Risk Management** solution.\n3. Select **Alerts** in the left navigation. ... select **Actions** > **Confirm alerts & create case**. ... select **Create case with content download on**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation is documented for setting content download at case creation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"insider risk\" \"content download\" \"PowerShell\"; \"Insider Risk Management\" \"create case\" \"Graph\". Opened activities and cases; results document the portal choice, not a corresponding call.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; controls[0].note; Governance controls table; Open questions",
+      "type": "behaviour",
+      "claim": "Microsoft Learn marks Create case with content download on as preview.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Create case with content download on\" \"preview\". Read activities, Create a case for an alert: the option and surrounding instructions carry no preview label.",
+      "severity": "major",
+      "fix": "Remove '; Microsoft Learn marks that option as preview' from What's changing, remove ', marked preview on Learn' from controls[0].note and the rendered table, and remove the Open questions bullet asking when the option will lose its preview label."
+    },
+    {
+      "n": 16,
+      "where": "What's changing; controls[0].note; controls[4].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The investigator chooses content download separately for each case.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "To download the content for the case, select **Create case with content download on**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; summary",
+      "type": "default",
+      "claim": "The capability is user-opt-in, without a separate administrator enablement switch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "To download the content for the case, select **Create case with content download on**. Searched: \"insider risk\" \"content download\" \"settings\"; opened the settings catalogue; no feature enablement switch was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].ui; Governance controls table; What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "In Microsoft Purview portal, later download is at Insider Risk Management > Cases > case > Content explorer > Add content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-content-explorer",
+      "quote": "go to the Insider Risk Management **Cases** page and select the row of the *Case name* ... select the **Content explorer** tab ... If content download is off for the case, select **Add content** from the Content explorer tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 19,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation is documented for adding downloaded content to an active case.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Insider Risk Management\" \"Add content\" API; \"insider risk\" \"content download\" \"PowerShell\". Opened content-explorer and cases; Graph integration results concern alerts and hunting, not the Add content operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; controls[0].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Once the content download limit is reached, new cases can still be created with the download box unchecked.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "After you reach the content download limit, you can still create cases, but you must leave the box unchecked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].note; controls[2].governs; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "When download capacity is exhausted, investigators must resolve cases to download additional content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-content-explorer",
+      "quote": "If you've reached the maximum number cases with content downloaded limit, you must resolve cases to download additional content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "The Cases dashboard's Content download column shows whether download is on or off for each case.",
@@ -234,18 +267,40 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "n": 23,
+      "where": "What's changing; Scope; Open questions",
       "type": "behaviour",
-      "claim": "Content download copies files and messages from original storage into the case rather than moving the originals.",
+      "claim": "The Learn limits page lists a maximum of 100 active cases, differing from the roadmap's 2,000.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-content-explorer",
-      "quote": "the solution archives copies of data and message files as a snapshot in time of the items, while maintaining the original files and messages in the storage sources.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-limits",
+      "quote": "| Maximum number of active cases. | 100 |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 24,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "In Microsoft Purview portal, resolve a case through Insider Risk Management > Cases > case > Resolve case.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-cases",
+      "quote": "Go to the **Insider Risk Management** solution.\n3. Select **Cases** in the left navigation.\n4. Select a case, and then select **Resolve case** on the case action toolbar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation is documented for resolving an Insider Risk Management case.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"insider risk\" \"resolve case\" API. Opened cases and settings; results describe portal resolution, notifications and case notes, not an operation that resolves an IRM case.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Active cases and associated artefacts are retained indefinitely.",
@@ -256,8 +311,8 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "controls[2].note; Risk assessment: Data exposure; Governance controls table",
+      "n": 27,
+      "where": "controls[2].note; Governance controls table; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Resolved cases and associated artefacts are automatically deleted 120 days after resolution.",
       "status": "supported",
@@ -267,8 +322,8 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Risk assessment: Security & identity; Scope; controls[3].note; rationale: impact",
+      "n": 28,
+      "where": "Risk assessment: Security & identity; Scope; Governance guidance; rationale: impact",
       "type": "role",
       "claim": "Creating a case requires membership of Insider Risk Management or Insider Risk Management Investigators.",
       "status": "supported",
@@ -278,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 29,
       "where": "Risk assessment: Data exposure; controls[3].note; Governance controls",
       "type": "role",
-      "claim": "The Insider Risk Management and Insider Risk Management Investigators role groups can access Content explorer.",
+      "claim": "The Insider Risk Management and Insider Risk Management Investigators role groups can view Content explorer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
       "quote": "| Access & view the Content Explorer | Yes | No | No | Yes | No | No |",
@@ -289,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 30,
       "where": "Scope; Governance controls",
       "type": "role",
       "claim": "Insider Risk Management Analysts can access and investigate cases.",
@@ -300,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 31,
       "where": "Scope; Governance controls",
       "type": "role",
       "claim": "Insider Risk Management Analysts cannot view Content explorer.",
@@ -311,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 32,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The Privacy setting controls whether usernames are displayed or anonymized in alerts and cases.",
+      "claim": "The Privacy setting controls whether usernames or anonymised versions appear in alerts and cases.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings",
       "quote": "| [Privacy](insider-risk-management-settings-privacy) | Choose whether to display usernames or anonymized versions of usernames for all current and past policy matches for alerts and cases. |",
@@ -322,29 +377,18 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Cases are created manually from alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-cases",
-      "quote": "Create cases manually from alerts when you need to take extra steps to address a compliance-related issue for a user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
+      "n": 33,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Content for new cases usually takes about an hour to populate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-content-explorer",
-      "quote": "For new cases, it usually takes about an hour for content to populate in Content explorer. For cases with large amounts of content, it might take longer to create a snapshot.",
+      "quote": "For new cases, it usually takes about an hour for content to populate in Content explorer.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 34,
       "where": "Risk assessment: Change & support; Open questions",
       "type": "behaviour",
       "claim": "Content explorer stops updating with new activities after a case has been active for over 30 days.",
@@ -355,18 +399,18 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[1].note; controls[2].governs; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Resolving cases frees capacity to download additional content when the content download limit has been reached.",
+      "n": 35,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Creating cases without content is an included option within Insider Risk Management licensing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-content-explorer",
-      "quote": "If you've reached the maximum number cases with content downloaded limit, you must resolve cases to download additional content.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management| ... | Insider Risk Management | Included |",
+      "severity": "minor",
+      "fix": "Keep licensing.model as included. Add 'Supported plans include Microsoft 365 E5/A5/G5.' to licensing.notes and the Licence paragraph, and cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description."
     },
     {
-      "n": 32,
+      "n": 36,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
       "claim": "The Get started page requires a supported subscription and appropriate licences assigned to users.",
@@ -377,32 +421,21 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Creating cases without content is an included option within the product's Insider Risk Management licensing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management |\n| --- | --- |\n| Insider Risk Management | Included |",
-      "severity": "minor",
-      "fix": "Keep licensing.model as included. Add 'Supported plans include Microsoft 365 E5/A5/G5.' to licensing.notes and the Licence paragraph, and add the Microsoft Purview service description source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description."
-    },
-    {
-      "n": 34,
+      "n": 37,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "absence",
-      "claim": "Microsoft publishes no licence specific to the option to create cases without content.",
+      "claim": "No licence specific to the case-without-content option is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Insider Risk Management cases without content licensing charge meter Microsoft Purview service description; opened Get started, the service description's Insider Risk Management section, and case-creation instructions. No licence specific to this option was documented.",
+      "quote": "Searched: \"insider risk\" \"cases\" \"licensing\" \"download\"; \"Microsoft Purview service description\" \"Insider Risk Management\" \"Included\". Read configure, activities and the service-description excerpt; no option-specific licence is named.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 38,
       "where": "Cost and licensing: Meter",
       "type": "licensing",
-      "claim": "The Get started page says some Insider Risk Management indicators require pay-as-you-go billing.",
+      "claim": "Some Insider Risk Management indicators require Purview pay-as-you-go billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "Some indicators included in Insider Risk Management are only available if you enable the [pay-as-you-go billing model](purview-billing-models) for your organization.",
@@ -410,129 +443,52 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 39,
       "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft publishes no separate charge or meter for creating these cases or downloading their content.",
+      "claim": "No separate charge or meter for creating cases or downloading their content is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Insider Risk Management cases without content licensing charge meter Microsoft Purview service description. Opened Get started, the service description and Purview billing models; no separate case/download meter was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Purview path is Insider Risk Management > Alerts > alert > Actions > Confirm alerts & create case > Create case with content download on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "Go to the **Insider Risk Management** solution. ... Select **Alerts** ... select the alert ... select **Actions** > **Confirm alerts & create case**. ... select **Create case with content download on**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[0].api; Governance controls table",
-      "type": "absence",
-      "claim": "An API or command for choosing content download when creating an Insider Risk Management case is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management create case content download PowerShell Microsoft Graph API; site:learn.microsoft.com/powershell \"Insider Risk Management\" \"content download\". Read activities and cases. Results documented UI, not an IRM case-creation/download operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[1].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "The Purview path for adding content is Insider Risk Management > Cases > case > Content explorer > Add content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-content-explorer",
-      "quote": "go to the Insider Risk Management **Cases** page and select the row of the *Case name* ... select the **Content explorer** tab ... If content download is off for the case, select **Add content** from the Content explorer tab.",
+      "quote": "Searched: \"insider risk\" \"cases\" \"licensing\" \"download\". Read configure, purview-billing-models and service-description licensing excerpt; the published IRM meter concerns processing non-Microsoft 365 indicator activities, not case content downloads.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "An API or command for adding downloaded content to an active Insider Risk Management case is not documented.",
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Role group membership is edited in Microsoft Purview portal at Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management resolve case API PowerShell Add content download; site:learn.microsoft.com/powershell \"Insider Risk Management\" \"content download\". Opened Content explorer and cases; no operation for Add content was documented.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Select **Settings** ... select **Roles and groups**, then select **Roles groups** ... Select the *Insider Risk Management* role group, then select **Edit**.\n4. Select **Choose users**",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Purview path for resolving a case is Insider Risk Management > Cases > case > Resolve case.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-cases",
-      "quote": "Go to the **Insider Risk Management** solution. ... Select **Cases** in the left navigation. ... Select a case, and then select **Resolve case** on the case action toolbar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[2].api; Governance controls table",
-      "type": "absence",
-      "claim": "An API or command for resolving an Insider Risk Management case is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management resolve case API PowerShell Add content download; site:learn.microsoft.com/powershell \"InsiderRisk\" \"case\" \"resolve\". Opened cases and read Resolve a case; no IRM case-resolution command was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[3].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Role membership is edited in Purview through Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Select **Settings** ... select **Roles and groups**, then select **Roles groups** ... Select the *Insider Risk Management* role group, then select **Edit**. ... Select **Choose users**",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
       "where": "controls[3].api; Governance controls table",
       "type": "command",
       "claim": "Add-RoleGroupMember -Identity \"Insider Risk Management\" -Member \"<user-UPN>\" adds a user to that role group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... The Member parameter specifies who you want to add to the role group. ... User ID or user principal name (UPN)",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... User ID or user principal name (UPN)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 42,
       "where": "controls[4].ui; controls[4].api; Why it matters; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft documents no tenant-wide setting or API requiring or blocking content download for new cases.",
+      "claim": "No tenant-wide UI setting or API is documented to require or prevent content download for new cases.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Insider Risk Management cases content download tenant setting require prevent disable admin switch. Opened settings, activities, cases and Content explorer; only the per-case choice was documented.",
+      "quote": "Searched: \"insider risk\" \"content download\" \"settings\"; \"insider risk\" \"content download\" \"PowerShell\"; \"Insider Risk Management\" \"create case\" \"Graph\". Read settings catalogue and case-creation instructions; no tenant requirement or block found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "front matter: defaultState; summary; Governance controls",
-      "type": "default",
-      "claim": "The capability is user-opt-in, with no separate administrator switch required.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management cases content download tenant setting require prevent disable admin switch. Read settings and activities: the investigator selects content download in case creation; no separate feature-enablement switch was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Governance controls: role group propagation",
+      "n": 43,
+      "where": "Governance controls",
       "type": "behaviour",
       "claim": "Role group permission changes can take up to 30 minutes to apply.",
       "status": "supported",
@@ -542,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Governance controls: immediate deletion",
+      "n": 44,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Selecting immediate deletion when resolving a case permanently removes its content, alerts and insights.",
+      "claim": "Choosing immediate deletion during resolution permanently removes the case's related content, alerts and insights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-cases",
       "quote": "If you select the option to delete the case and associated content immediately when resolving the case, you permanently remove all related content, alerts, and insights.",
@@ -553,19 +509,19 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Governance guidance: Before rollout",
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "An Insider Risk Management case can be escalated for an eDiscovery (Premium) investigation.",
+      "claim": "Cases are created manually from alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-cases",
-      "quote": "Escalate the case for user investigation when you need extra legal review for the user's risk activity. This escalation opens a new Microsoft Purview eDiscovery (Premium) case in your Microsoft 365 organization.",
+      "quote": "Create cases manually from alerts when you need to take extra steps to address a compliance-related issue for a user.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-13T09:15:37.948Z",
+    "at": "2026-12-23T13:44:04.958Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -705,6 +661,12 @@
     },
     {
       "date": "2026-12-05",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-13",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

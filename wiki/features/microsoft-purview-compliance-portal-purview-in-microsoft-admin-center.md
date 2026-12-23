@@ -81,15 +81,17 @@ changes:
     note: "Corrected: the web-search block for sensitive information types needs an E5 licence in the tenant, so it is no longer listed under the all-users prompt entitlement; removed the simulation-mode and pilot-scoping checklist steps that had no control rows."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-13"
+  date: "2026-12-23"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0

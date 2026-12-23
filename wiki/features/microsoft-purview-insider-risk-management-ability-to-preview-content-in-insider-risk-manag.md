@@ -95,15 +95,17 @@ changes:
     note: "Corrected: Learn's Content preview section carries no preview label, so removed statements saying it does; noted the unified alert experience and dropped the dashboard-view wording from Scope."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-23"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -200,8 +202,8 @@ cost: Low. The only cost the sources show is admin and analyst time, plus the In
 impact: Low. The documented preview is an investigator-facing capability inside Insider Risk Management alerts.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: The Activity explorer tab is available for alerts in both dashboard views. | Found: The Activity explorer tab is available for alerts in both dashboard views. ... The classic and new alert experiences will both be available for at least 60 days. After August 31, only the unified experience will be supported. | Fix: Remove the sentence 'The Activity explorer tab is available for alerts in both dashboard views.' Keep the following sentence describing the unified experience; the same Learn page limits support after August 31 to that experience. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
+- [supported, minor] What's changing / behaviour: The Activity explorer tab is available for alerts in both dashboard views. | Found: The Activity explorer tab is available for alerts in both dashboard views. ... After August 31, only the unified experience will be supported. | Fix: Remove the sentence 'The Activity explorer tab is available for alerts in both dashboard views.' Keep the following sentence about the unified alert experience; the same Learn page says only the unified experience is supported after August 31. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
 -->

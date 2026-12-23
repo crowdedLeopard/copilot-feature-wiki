@@ -14,7 +14,7 @@ previewDate: null
 risk: "medium"
 cost: "variable"
 impact: "low"
-defaultState: "unknown"
+defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "mixed"
@@ -94,7 +94,7 @@ controls:
     note: "Beta API. The request body sets periodLimit and perUserLimit. Users who hit a limited budget lose access until credits reset on the first of the month."
 confidence: "medium"
 created: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-23"
 roadmapModified: "2026-09-04T22:03:41"
 changes:
   - date: "2026-11-30"
@@ -115,19 +115,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 100 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 94 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-23"
+    note: "Corrected: default state is now admin-opt-in, as Microsoft Support says AI video creation is off by default and must be enabled by an IT administrator; access requirements in Cost and licensing and Scope updated to match."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-23"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 92
+  claims: 93
+  confirmed: 93
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "8b681bcbc9113facba561851d46b80da"
+  contradicted: 0
+  attempts: 0
+  hash: "fd6f6f4da2ee1e76b1047d7a3943b154"
 ---
 
 ## What's changing
@@ -142,7 +146,7 @@ The roadmap record lists the item as Launched, with a target of April CY2026, re
 
 The service owner's concern here is spend and content, not editing skills. Microsoft Learn lists Clipchamp: Copilot video creation among the services managed by usage-based billing in Copilot Credits, so every user a spending policy lets through is a source of metered consumption. Spending policies have **Auto-apply new services** on by default, so a tenant that already runs a policy may find newly supported services added to it without a separate decision.
 
-Microsoft has not stated what happens on arrival beyond this: [only users in organisations where Clipchamp is enabled by their administrator see Create a video in Clipchamp Home](https://support.microsoft.com/topic/how-to-create-video-with-copilot-7586329a-64e0-4ae9-9444-0da5b1c2b848). Expect PowerPoint presentations to be turned into narrated videos that circulate more widely than the source file did, and decide now who should be able to create them and with what monthly budget.
+[Microsoft Support states](https://support.microsoft.com/topic/how-to-create-video-with-copilot-7586329a-64e0-4ae9-9444-0da5b1c2b848) that Clipchamp must be enabled for the organisation and AI video creation is turned off by default and must also be enabled by an IT administrator. Expect PowerPoint presentations to be turned into narrated videos that circulate more widely than the source file did, and decide now who should be able to create them and with what monthly budget.
 
 ## Risk assessment
 
@@ -165,7 +169,7 @@ Microsoft has not stated what happens on arrival beyond this: [only users in org
 
 ## Cost and licensing
 
-**Licence.** Clipchamp Standard is included for users with Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard, Office 365 E3, Office 365 E5, Office 365 Business Premium and Office 365 Business Standard, according to the Microsoft Clipchamp service description. [Microsoft Support](https://support.microsoft.com/topic/how-to-create-video-with-copilot-7586329a-64e0-4ae9-9444-0da5b1c2b848) lists a commercial work account (Microsoft Entra ID), a Microsoft 365 plan, access to Copilot Chat and administrator-enabled Clipchamp as the access requirements. In Learn's list of usage-based services, some entries are marked "Copilot license required"; Clipchamp: Copilot video creation is not.
+**Licence.** Clipchamp Standard is included for users with Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard, Office 365 E3, Office 365 E5, Office 365 Business Premium and Office 365 Business Standard, according to the Microsoft Clipchamp service description. [Microsoft Support](https://support.microsoft.com/topic/how-to-create-video-with-copilot-7586329a-64e0-4ae9-9444-0da5b1c2b848) lists a commercial work account (Microsoft Entra ID), a Microsoft 365 plan and access to Copilot Chat; Clipchamp must be enabled for the organisation, and AI video creation must also be enabled by an IT administrator. In Learn's list of usage-based services, some entries are marked "Copilot license required"; Clipchamp: Copilot video creation is not.
 
 **Meter.** The usage-based billing overview lists Clipchamp: Copilot video creation among the services billed in Copilot Credits, governed and monitored in the Cost management dashboard (Copilot > Cost management in the Microsoft 365 admin center). That page publishes no credit rate for the service and refers readers to the Copilot Credits Guide for licensing details.
 
@@ -179,7 +183,7 @@ Microsoft has not stated what happens on arrival beyond this: [only users in org
 - **Cloud:** Worldwide (Standard Multi-Tenant), as the roadmap record lists it.
 - **Platforms:** Desktop, Mac and Web, as the roadmap record lists them.
 - **Roles:** AI administrator can edit spending policies, limits and alerts but cannot create spending policies; Global administrator and Billing administrator can set billing methods in policies.
-- **Prerequisites:** [Microsoft Support](https://support.microsoft.com/topic/how-to-create-video-with-copilot-7586329a-64e0-4ae9-9444-0da5b1c2b848) specifies a commercial work account (Microsoft Entra ID), a Microsoft 365 plan, access to Copilot Chat and administrator-enabled Clipchamp. Clipchamp comes with the plans named under Cost and licensing, and Learn lists the service as billed in Copilot Credits, which spending policies govern.
+- **Prerequisites:** [Microsoft Support](https://support.microsoft.com/topic/how-to-create-video-with-copilot-7586329a-64e0-4ae9-9444-0da5b1c2b848) lists a commercial work account (Microsoft Entra ID), a Microsoft 365 plan and access to Copilot Chat; Clipchamp must be enabled for the organisation, and AI video creation must also be enabled by an IT administrator. Clipchamp comes with the plans named under Cost and licensing, and Learn lists the service as billed in Copilot Credits, which spending policies govern.
 
 ## Governance guidance
 
@@ -223,11 +227,4 @@ Identity-based spending policies are the documented control for who can use this
 risk: Medium. Users can turn PowerPoint presentations into shareable narrated videos, and usage draws on Copilot Credits; spending policies decide who can use billed services and set monthly limits, but need configuring.
 cost: Variable. Microsoft Learn lists Clipchamp: Copilot video creation among the services billed in Copilot Credits; no per-video credit rate is published on Learn's billing pages.
 impact: Low. Only users who choose to create a video with Copilot notice it; existing videos and the editor are not described as changing.
--->
-
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState; Why it matters: what happens on arrival / default: The default state is unknown, and Microsoft has not stated what happens on arrival beyond requiring administrator-enabled Clipchamp. | Found: AI video creation is turned off by default and must also be enabled by your IT administrator. | Fix: Set defaultState to admin-opt-in. Replace the first sentence of Why it matters' second paragraph with: 'Microsoft Support states that Clipchamp must be enabled for the organisation and AI video creation is turned off by default and must also be enabled by an IT administrator.' Keep the existing Support citation. | Source: https://support.microsoft.com/topic/how-to-create-video-with-copilot-7586329a-64e0-4ae9-9444-0da5b1c2b848
-- [contradicted, blocker] Cost and licensing: Licence; Scope: Prerequisites / availability: The stated access requirements end with administrator-enabled Clipchamp, omitting separate enablement of AI video creation. | Found: To use AI video creation, Clipchamp must be enabled for your organization. AI video creation is turned off by default and must also be enabled by your IT administrator. | Fix: In both Cost and licensing and Scope, replace the sentence listing Support's access requirements with: 'Microsoft Support lists a commercial work account (Microsoft Entra ID), a Microsoft 365 plan and access to Copilot Chat; Clipchamp must be enabled for the organisation, and AI video creation must also be enabled by an IT administrator.' Retain the existing Support link. | Source: https://support.microsoft.com/topic/how-to-create-video-with-copilot-7586329a-64e0-4ae9-9444-0da5b1c2b848
 -->

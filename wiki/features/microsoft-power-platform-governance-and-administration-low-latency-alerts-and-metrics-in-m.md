@@ -117,15 +117,17 @@ changes:
     note: "Corrected: alert emails and four-hourly reminders now stated as applying when Email is the notification type; alert-rule management paths now end at the Status toggle and the rule menu."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 86 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 97 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-13"
+  date: "2026-12-23"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 86
+  claims: 97
+  confirmed: 97
   unconfirmed: 0
   contradicted: 0
   attempts: 0

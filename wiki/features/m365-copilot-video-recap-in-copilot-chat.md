@@ -138,15 +138,17 @@ changes:
     note: "Corrected the intelligent recap control: removed the claim that the cmdlet reference says -AllowIntelligentRecap has no effect; it says Teams honours the policy for newly created meetings that save a transcript, not retroactively."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-13"
+  date: "2026-12-23"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0

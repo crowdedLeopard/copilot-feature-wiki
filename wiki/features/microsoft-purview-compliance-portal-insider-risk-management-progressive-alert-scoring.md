@@ -96,15 +96,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 49 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 54 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 60 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 52
+  claims: 60
+  confirmed: 58
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -199,11 +201,11 @@ cost: Low. The cost the sources show is analyst and admin time; Insider Risk Man
 impact: Medium. Insider risk analysts and investigators notice: alerts and their insights are planned to arrive and change within hours rather than once a day.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first paragraph / behaviour: Before progressive scoring, an alert used to appear the morning after the activity. | Found: Searched: "Insider Risk Management" alerts "morning" latency hours progressive. Read roadmap, activities and users; the record states once-daily assessment, not delivery the following morning. | Fix: Replace 'An alert that used to appear the morning after an activity can be planned to appear within hours, and the roadmap plans updates to alert insights every few hours.' with 'The roadmap describes activity assessment changing from once every 24 hours to more frequent assessment, with alert insights updated every few hours.'
-- [unsupported, major] Why it matters: first paragraph; rationale: impact / behaviour: Progressive scoring means alerts can be expected to arrive within hours of the activity. | Found: Searched: "Insider Risk Management" alerts "morning" latency hours progressive; "progressive alert scoring". Read roadmap and activities; 'every few hours' describes alert-insight updates, not an activity-to-alert delivery interval. | Fix: Use the replacement sentence given for the preceding claim. Replace the impact rationale with 'Medium. Insider risk analysts and investigators notice: the roadmap plans more frequent activity assessment and alert-insight updates every few hours.'
+- [unsupported, major] Why it matters: first paragraph / behaviour: Before progressive scoring, an alert used to appear the morning after an activity. | Found: Searched: "Insider Risk Management" "morning" "hours" alerts; "progressive alert scoring". Read roadmap, activities and users; once-daily assessment does not establish next-morning alert delivery. | Fix: Replace 'An alert that used to appear the morning after an activity can be planned to appear within hours, and the roadmap plans updates to alert insights every few hours.' with 'The roadmap plans more frequent activity assessment within each 24-hour period, with alert insights updated every few hours.'
+- [unsupported, major] Why it matters: first paragraph; rationale: impact / behaviour: Progressive scoring means alerts can be expected to arrive within hours of the activity. | Found: Searched: "Insider Risk Management" "morning" "hours" alerts; "progressive alert scoring". Read roadmap and activities; 'every few hours' specifies insight updates, not an activity-to-alert delivery interval. | Fix: Use the replacement sentence for the preceding finding. Replace the impact rationale with 'Medium. Insider risk analysts and investigators notice: the roadmap plans more frequent activity assessment and alert-insight updates every few hours.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; Cost and licensing: Licence; rationale: cost / licensing: Progressive scoring is included under the existing Insider Risk Management entitlement. | Found: Microsoft offers Insider Risk Management as part of a wide selection of Microsoft 365 licensing subscriptions. ... If you don't have an existing Microsoft 365 Enterprise E5 plan and want to try Insider Risk Management | Fix: Keep model 'included', but name a documented licence in the notes and Licence paragraph: 'The planning page names Microsoft 365 Enterprise E5 as an Insider Risk Management subscription; administrators must verify a supported subscription and assign appropriate user licences.' Retain the narrower gap about progressive-scoring-specific licensing. | Source: https://learn.microsoft.com/purview/insider-risk-management-plan
+- [supported, minor] front matter: licensing.model; Cost and licensing: Licence; rationale: cost / licensing: Progressive scoring is included under the existing Insider Risk Management entitlement. | Found: Microsoft offers Insider Risk Management as part of a wide selection of Microsoft 365 licensing subscriptions. ... If you don't have an existing Microsoft 365 Enterprise E5 plan and want to try Insider Risk Management | Fix: Keep licensing.model as 'included', but name the documented subscription in licensing.notes and the Licence paragraph: 'The planning page names Microsoft 365 Enterprise E5 as an Insider Risk Management subscription; administrators must verify a supported subscription and assign appropriate user licences.' Keep the narrower statement that no progressive-scoring-specific licence is published. | Source: https://learn.microsoft.com/purview/insider-risk-management-plan
 -->

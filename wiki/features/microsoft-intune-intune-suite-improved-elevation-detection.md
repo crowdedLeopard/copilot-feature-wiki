@@ -106,15 +106,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -212,9 +214,9 @@ cost: Medium. Where EPM is not already included in the tenant's licence, it must
 impact: Medium. Standard users on Windows devices that have an EPM elevation settings policy, and the service desk that handles their elevation requests, are the people who would notice.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls / admin-path: The printed Intune admin-center path reaches Default elevation response through Windows elevation settings policy. | Found: Endpoint security > Endpoint Privilege Management > select the Policies tab > and then select Create Policy. Set the Platform to Windows, Profile to Windows elevation settings policy, and then select Create. | Fix: Keep the printed path. Add to controls[0].note: 'The cited Azure Dev Box guide uses different labels: Windows 10 and later > Elevation settings policy, and expands Privilege management elevation client settings on Configuration settings; this row follows the EPM settings guide.' | Source: https://learn.microsoft.com/intune/epm/manage-elevation-settings
-- [supported, minor] controls[1].ui; Governance controls / admin-path: The printed Intune admin-center path reaches Elevation type through the rules-policy wizard and Rule properties. | Found: To configure a rule, select Edit instance to open its Rule properties page ... Elevation conditions ... Elevation type | Fix: Replace controls[1].ui.path and its rendered counterpart with 'Endpoint security > Endpoint Privilege Management > Policies > Create Policy > Windows > Windows elevation rules policy > Create > Basics > Configuration settings > Edit instance > Rule properties > Elevation conditions > Elevation type'. | Source: https://learn.microsoft.com/intune/epm/create-elevation-rules
+- [supported, minor] controls[0].ui; Governance controls / admin-path: The printed Intune admin-center path reaches Default elevation response through the Windows elevation settings policy creation wizard. | Found: go to Endpoint security > Endpoint Privilege Management > select the Policies tab > and then select Create Policy. Set the Platform to Windows, Profile to Windows elevation settings policy, and then select Create. | Fix: Keep the path. Add to controls[0].note and the rendered note: 'The cited Azure Dev Box guide uses Windows 10 and later > Elevation settings policy and expands Privilege management elevation client settings on Configuration settings; this path follows the EPM settings guide.' The differing guide is https://learn.microsoft.com/azure/dev-box/how-to-elevate-privilege-dev-box. | Source: https://learn.microsoft.com/intune/epm/manage-elevation-settings
+- [supported, minor] controls[1].ui; Governance controls / admin-path: The printed rules-policy creation path reaches Elevation type through Edit instance and Rule properties. | Found: To configure a rule, select Edit instance to open its Rule properties page, and then configure the following: | Fix: Replace controls[1].ui.path and the rendered path with 'Endpoint security > Endpoint Privilege Management > Policies > Create Policy > Windows > Windows elevation rules policy > Create > Basics > Configuration settings > Edit instance > Rule properties > Elevation conditions > Elevation type'. The cited page places Elevation type under the Elevation conditions heading. | Source: https://learn.microsoft.com/intune/epm/create-elevation-rules
 -->

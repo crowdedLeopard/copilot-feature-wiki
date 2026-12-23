@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "act-now"
 licensing:
   model: "included"
-  notes: "The Copilot Pages and Copilot Notebooks requirements page lists the notebook licence as Microsoft Copilot in its summary table and as the Microsoft Copilot or Copilot Chat licence in its licence section; the preview Tenant Configuration Management reference says Copilot Notebooks also require a Microsoft 365 Copilot license. Nothing email-specific is published."
+  notes: "The notebook requirements page lists the notebook licence as Microsoft Copilot in its summary table and as the Microsoft Copilot or Copilot Chat licence in its licence section; the preview Tenant Configuration Management reference says Copilot Notebooks also require a Microsoft 365 Copilot license. Accounts must also have a SharePoint or OneDrive licence (service plan) to create notebooks."
 audiences: ["m365-admin","security","compliance","change-adoption"]
 tags: ["copilot-notebooks","outlook","m365-copilot","copilot-chat","cloud-policy","dlp","sensitivity-labels","sharing"]
 sources:
@@ -31,6 +31,9 @@ sources:
   - title: "Requirements for Copilot Pages and Copilot Notebooks"
     url: "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements"
     kind: "learn"
+  - title: "Add references to your Microsoft Copilot Notebook"
+    url: "https://support.microsoft.com/en-us/topic/add-references-to-your-microsoft-365-copilot-notebook-73048ee1-fd1d-4f7b-b850-b011029e09f2"
+    kind: "docs"
   - title: "Overview of Copilot Pages and Copilot Notebooks storage"
     url: "https://learn.microsoft.com/microsoft-365/loop/cpcn-storage"
     kind: "learn"
@@ -74,7 +77,7 @@ controls:
       kind: "graph"
       call: "POST /beta/admin/configurationManagement/configurationMonitors"
       docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
-    note: "UI is group-scoped; the preview API is tenant-wide (mode applyOnce, resourceType microsoft.copilot.copilotpagesnotebooks, properties.value 0 or 1). Not configured leaves notebooks available. Also governs Copilot Pages."
+    note: "UI supports All users or a selected group; preview API is tenant-wide (mode applyOnce, resourceType microsoft.copilot.copilotpagesnotebooks, properties.value 0 or 1). Not configured leaves notebooks available. Also governs Copilot Pages."
   - governs: "Separate switch for Outlook emails as notebook references"
     scope: "tenant"
     ui: null
@@ -93,7 +96,7 @@ controls:
     note: "Add a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action. Your tenant must have an E5 licence to configure this condition. Reach: emails sent on or after January 1, 2025."
 confidence: "medium"
 created: "2026-11-30"
-updated: "2026-12-13"
+updated: "2026-12-23"
 roadmapModified: "2026-08-10T22:43:02"
 changes:
   - date: "2026-11-30"
@@ -118,19 +121,9 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 85 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
-verification:
-  status: "held"
-  date: "2026-12-23"
-  version: 4
-  model: "gpt-6.1-sol"
-  engine: "copilot"
-  claims: 85
-  confirmed: 84
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "64fccfe2658a2dfd4b9ef5ccf43d769b"
+  - date: "2026-12-23"
+    note: "Corrected licensing: accounts must also have a SharePoint or OneDrive licence (service plan) to create notebooks, now in the licensing notes, Licence paragraph and Scope; notebook policy UI scope now reads All users or a selected group."
+version: 5
 ---
 
 ## What's changing
@@ -167,7 +160,7 @@ If nobody acts, users who can use Copilot Notebooks can use this: the notebook p
 
 ## Cost and licensing
 
-**Licence.** The requirements page for Copilot Pages and Copilot Notebooks gives two wordings: its summary table lists the Copilot Notebooks licence as "Microsoft Copilot license", while its licence section says users need "the Microsoft Copilot or Copilot Chat license". The preview Tenant Configuration Management resource reference instead says Copilot Notebooks also require a Microsoft 365 Copilot license ([Supported Copilot resources for Tenant Configuration Management](https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type)). Nothing specific to email references is published on either page.
+**Licence.** The requirements page for Copilot Pages and Copilot Notebooks gives two wordings: its summary table lists the Copilot Notebooks licence as "Microsoft Copilot license", while its licence section says users need "the Microsoft Copilot or Copilot Chat license". The preview Tenant Configuration Management resource reference instead says Copilot Notebooks also require a Microsoft 365 Copilot license ([Supported Copilot resources for Tenant Configuration Management](https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type)). Accounts must also have a SharePoint or OneDrive licence (service plan) to create notebooks ([Add references to your Microsoft Copilot Notebook](https://support.microsoft.com/en-us/topic/add-references-to-your-microsoft-365-copilot-notebook-73048ee1-fd1d-4f7b-b850-b011029e09f2)). Nothing specific to email references is published on any of these pages.
 
 **Meter.** The same requirements page names a licence for notebooks and no meter.
 
@@ -177,7 +170,7 @@ If nobody acts, users who can use Copilot Notebooks can use this: the notebook p
 
 ## Scope
 
-- **Users:** people who can use Copilot Notebooks (licence as above). Microsoft's Copilot requirements state that an Exchange Online mailbox is required for experiences that use email, calendar, meeting or other mailbox data. Where OneDrive creation is disabled for people, they can't create Copilot Notebooks, whatever the notebook policy says.
+- **Users:** people who can use Copilot Notebooks (licence as above); accounts must also have a SharePoint or OneDrive licence (service plan) to create notebooks. Microsoft's Copilot requirements state that an Exchange Online mailbox is required for experiences that use email, calendar, meeting or other mailbox data. Where OneDrive creation is disabled for people, they can't create Copilot Notebooks, whatever the notebook policy says.
 - **Roles:** the Cloud Policy service recommends the Office Apps Administrator role for policy management; Security Administrator and Global Administrator are also supported.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap item lists.
 - **Platforms:** desktop and web on the roadmap; Windows and web in the release notes.
@@ -205,7 +198,7 @@ If nobody acts, users who can use Copilot Notebooks can use this: the notebook p
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can create and view Copilot Notebooks, and so add emails to them</strong><br><small>Group</small><br><small class="controls__note">UI is group-scoped; the preview API is tenant-wide (mode applyOnce, resourceType microsoft.copilot.copilotpagesnotebooks, properties.value 0 or 1). Not configured leaves notebooks available. Also governs Copilot Pages.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create and view Copilot Notebooks, and so add emails to them</strong><br><small>Group</small><br><small class="controls__note">UI supports All users or a selected group; preview API is tenant-wide (mode applyOnce, resourceType microsoft.copilot.copilotpagesnotebooks, properties.value 0 or 1). Not configured leaves notebooks available. Also governs Copilot Pages.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for Outlook emails as notebook references</strong><br><small>Tenant</small><br><small class="controls__note">The admin policies article lists two Cloud Policy settings for Pages and Notebooks, neither specific to email references.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether Copilot processes emails and files carrying chosen sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">Add a rule with Content contains &gt; Sensitivity labels and the Prevent Copilot and Cowork from processing content action. Your tenant must have an E5 licence to configure this condition. Reach: emails sent on or after January 1, 2025.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &lt;rule name&gt; -Policy &lt;policy name&gt; -AdvancedRule $advRule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -228,13 +221,4 @@ If nobody acts, users who can use Copilot Notebooks can use this: the notebook p
 risk: Medium. Users can lift chosen emails into notebooks they can share inside the organisation, and Microsoft has not documented what recipients get of an email reference.
 cost: Low. Microsoft's requirements page ties Copilot Notebooks to the Microsoft Copilot or Copilot Chat licence; nothing specific to email references is published, so the known cost is admin time for testing and communication.
 impact: Medium. Notebook users who choose to add emails notice it, as do the colleagues they share those notebooks with.
--->
-
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing; Cost and licensing: Licence; Scope: Users / licensing: The notebook entitlement described for users in scope is included with Microsoft Copilot or Copilot Chat, without stating the additional service-plan prerequisite for creating notebooks. | Found: Copilot Notebooks is available to Microsoft Copilot and Copilot Chat licensed users. Accounts must have a SharePoint or OneDrive license (service plan) to create notebooks. | Fix: Keep licensing.model as included, but append this qualification to licensing.notes and the Licence paragraph: 'Accounts must also have a SharePoint or OneDrive licence (service plan) to create notebooks.' Carry that prerequisite into Scope's licence reference and cite https://support.microsoft.com/en-us/topic/add-references-to-your-microsoft-365-copilot-notebook-73048ee1-fd1d-4f7b-b850-b011029e09f2. Retain the existing account of the differing requirements-page and preview TCM wording. | Source: https://support.microsoft.com/en-us/topic/add-references-to-your-microsoft-365-copilot-notebook-73048ee1-fd1d-4f7b-b850-b011029e09f2
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].scope and controls[0].note; Governance controls table / applicability: The notebook policy UI is described as group-scoped, in contrast to the tenant-wide API. | Found: From the Choose the scope dropdown list, choose either All users or select the group for which you want to apply the policy. | Fix: Replace 'UI is group-scoped' in controls[0].note and the rendered table with 'UI supports All users or a selected group'. The UI supports the stated group scope but is not limited to it. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Purview route for label-based Copilot DLP ends at Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Extend controls[2].ui.path and the rendered path to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. The current route reaches the correct policy wizard but stops before its label condition; retain the note naming the Prevent Copilot and Cowork from processing content action. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

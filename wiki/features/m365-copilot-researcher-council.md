@@ -127,15 +127,17 @@ changes:
     note: "Corrected after the independent check: the EU Data Boundary statement now says all Claude processing stays in the boundary only with Models hosted within the EU selected and flex routing disabled; stale pre-December advice reworded."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-23"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -234,8 +236,8 @@ cost: Low. Researcher comes with the Microsoft Copilot licence according to the 
 impact: Medium. Only Researcher users who choose Model Council in the model picker notice it, typically analysts and decision-makers preparing high-stakes reports.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Users; controls[2].governs; Governance guidance: Before rollout / availability: Users must be enrolled in Frontier to use Council during preview. | Found: You need to be part of the Frontier program to use the new features in Auto and Model Council. | Fix: Add https://support.microsoft.com/office/use-model-choice-in-the-researcher-agent to sources and cite it for the Council-specific Frontier enrollment requirement. | Source: https://support.microsoft.com/office/use-model-choice-in-the-researcher-agent
+- [supported, minor] Scope: Users; controls[2].governs; Governance guidance: Before rollout / availability: Users must be enrolled in Frontier to use Model Council during preview. | Found: You need to be part of the Frontier program to use the new features in Auto and Model Council. | Fix: Add https://support.microsoft.com/office/use-model-choice-in-the-researcher-agent to sources and cite it for the Council-specific Frontier enrollment requirement. | Source: https://support.microsoft.com/office/use-model-choice-in-the-researcher-agent
 -->
