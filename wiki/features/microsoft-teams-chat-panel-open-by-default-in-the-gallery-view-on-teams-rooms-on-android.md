@@ -75,15 +75,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 41
+  claims: 40
+  confirmed: 40
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -172,8 +174,8 @@ cost: Low. The only cost the sources show is admin time to decide on the default
 impact: High. This changes the default starting layout for people using Teams Rooms on Android in Gallery and Large Gallery meetings.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: table and notes / admin-path: Microsoft Teams Rooms Pro Management portal > Rooms > device > Settings reaches the device settings page. | Found: Go to Rooms/ Phones in the left navigation and click the device you want to configure. 2. Select the Settings tab in the device panel. | Fix: Retain 'Rooms > device > Settings'. Add to controls[0].note and the rendered row note: 'Within Settings, browse the settings categories and modify the desired setting; Microsoft has not published the Android chat-default category or label.' The cited page documents these remaining steps, but does not name this Android control's category or label. | Source: https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings
+- [supported, minor] controls[0].ui; Governance controls: table and explanatory paragraph / admin-path: Microsoft Teams Rooms Pro Management portal > Rooms > device > Settings reaches the device settings page. | Found: Go to Rooms/ Phones in the left navigation and click the device you want to configure. 2. Select the Settings tab in the device panel. | Fix: Retain 'Rooms > device > Settings'. Append to controls[0].note and the rendered row note: 'Within Settings, browse the settings categories and modify the desired setting; Microsoft has not published the Android chat-default category or label.' The remaining category and setting selection is documented at https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings. | Source: https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings
 -->

@@ -70,10 +70,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -182,7 +184,7 @@ cost: Low. The roadmap says the feature is available in Teams Rooms Pro-licensed
 impact: Low. Only organisers, co-organisers and presenters using a Pro-licensed Teams Rooms on Windows device in a webinar or structured meeting would notice the Event Group chat.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] What's changing: Android roadmap comparison / record: Roadmap item 574107 describes the equivalent capability for Teams Rooms on Android. | Found: "id": 574107, "title": "Microsoft Teams: Chat for organizers and presenters in structured meetings and webinars on Teams Rooms on Android" | Fix: Cite https://www.microsoft.com/microsoft-365/roadmap?id=574107 for the Android comparison and add that URL to sources.

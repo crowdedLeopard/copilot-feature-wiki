@@ -62,10 +62,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -168,8 +170,8 @@ cost: Low. For Android rooms already licensed with Teams Rooms Pro, the cost is 
 impact: Medium. Presenters and in-room audiences in Teams Rooms on Android see a different default display during webinars and structured meetings; remote attendees are not affected, according to Microsoft's notice.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The rollout checklist names presenter view-switch controls without a corresponding controls-table row. | Found: Switch to presenter view on the console changes the front-of-room display. ... presenters switch back to attendee view ... Default front-of-room view for Teams Rooms on Android presenters | Not yet documented | Not yet documented | Fix: In Governance guidance: At rollout, replace the first bullet with 'Tell organisers and presenters about the updated room-display experience.' Remove the bullet 'Update internal room guides to say presenters switch back to attendee view when attendees are in the room.' These steps name console controls with no table row.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The rollout checklist names console view-switch controls without a corresponding controls-table row. | Found: Switch to presenter view on the console changes the front-of-room display. ... presenters switch back to attendee view ... Default front-of-room view for Teams Rooms on Android presenters | Not yet documented | Not yet documented | Fix: Under Governance guidance: At rollout, replace the first bullet with 'Tell organisers and presenters about the updated room-display experience.' Remove 'Update internal room guides to say presenters switch back to attendee view when attendees are in the room.' These checklist steps name console controls with no table row.
 -->

@@ -81,15 +81,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -186,7 +188,7 @@ cost: Low. The roadmap item says it is available in Teams Rooms Pro, so a room o
 impact: Low. Only Teams Rooms on Android devices invited as Town Hall presenters, and the people presenting from them, notice it; the roadmap item says the switch does not impact attendees.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] What's changing; Scope / Who and what / availability: The device feature comparison lists Town Hall presenter support as Available on Teams Rooms on Android. | Found: |  | Features | Windows | Android | |  | Teams event optimized for a large audience (town hall) (Presenter & Attendee) | Available | Available | | Fix: After the first device-comparison sentence, add: 'The Meetings and events feature and capacity comparison also lists Android presenter and attendee support, but its footnote 3 says only Teams Rooms on Windows with a Pro licence are officially supported; Microsoft's pages disagree on that support statement.' Cite https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison. | Source: https://learn.microsoft.com/microsoftteams/rooms/teams-devices-feature-comparison

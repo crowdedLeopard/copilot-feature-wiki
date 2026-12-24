@@ -3,7 +3,7 @@
   "roadmapId": 561604,
   "title": "Microsoft Teams Rooms on Android: chat panel opens by default in Gallery view",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-24",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,40 +14,18 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 41,
-    "confirmed": 41,
+    "claims": 40,
+    "confirmed": 40,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The current Microsoft release notes still support the default-on chat panel, local configuration and June release details. Licensing and portal prerequisites are supported; the portal route needs a minor clarification because it stops at device settings and Microsoft has not published the Android chat-default category or label.",
+  "summary": "The briefing passes: the default behaviour, release details, licensing and management prerequisites are supported. The portal route correctly reaches device settings but should mention the remaining category and setting selection, whose Android chat-default labels Microsoft has not published.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: roadmapId; sources",
-      "type": "record",
-      "claim": "This briefing concerns roadmap item 561604, Chat panel open by default in the gallery view on Teams Rooms on Android.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 561604, \"title\": \"Microsoft Teams: Chat panel open by default in the gallery view on Teams Rooms on Android\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Teams.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -58,7 +36,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 2,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is June CY2026.",
@@ -69,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 3,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -80,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 4,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -91,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -102,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 6,
       "where": "front matter: platforms; Scope",
       "type": "record",
       "claim": "The roadmap platforms are Android and Teams and Surface Devices.",
@@ -113,10 +91,32 @@
       "fix": null
     },
     {
+      "n": 7,
+      "where": "title; front matter: products; What's changing; Scope",
+      "type": "record",
+      "claim": "This Microsoft Teams change concerns Teams Rooms on Android.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Teams: Chat panel open by default in the gallery view on Teams Rooms on Android\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-09-02T22:56:59.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-02T22:56:59\"",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 9,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationales",
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Governance guidance; rationale",
       "type": "default",
-      "claim": "The chat panel opens by default in Gallery view on updated Teams Rooms on Android without an administrator enabling it.",
+      "claim": "The chat panel opens by default in Gallery view without an administrator having to enable the new default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note?tabs=Android",
       "quote": "Open chat panel by default on Gallery view: Chat panel now opens by default with Gallery and Large Gallery.",
@@ -126,8 +126,8 @@
     {
       "n": 10,
       "where": "summary; What's changing; Why it matters; Scope; rationale: impact",
-      "type": "availability",
-      "claim": "The new default also applies to Large Gallery on Teams Rooms on Android.",
+      "type": "behaviour",
+      "claim": "Large Gallery also opens the chat panel by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note?tabs=Android",
       "quote": "Chat panel now opens by default with Gallery and Large Gallery.",
@@ -138,7 +138,7 @@
       "n": 11,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "Opening the panel lets in-room participants see ongoing meeting chat when they join.",
+      "claim": "The open panel lets participants in the room see ongoing meeting chat when they join.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The chat panel will open by default in gallery view, allowing participants in Teams Room on Android to quickly see ongoing meeting chat when they join.",
@@ -147,6 +147,17 @@
     },
     {
       "n": 12,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; Governance controls; rationale",
+      "type": "behaviour",
+      "claim": "IT administrators can change the default chat panel behaviour using a local device setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note?tabs=Android",
+      "quote": "IT admins can change the chat panel default behavior using a local device setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
       "claim": "Room users can close the chat panel with one touch using the chat button.",
@@ -157,8 +168,8 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing",
+      "n": 14,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Room users can open the chat panel with one touch using the chat button.",
       "status": "supported",
@@ -168,32 +179,21 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "n": 15,
+      "where": "What's changing; Risk assessment: Change & support; Cost and licensing; Governance guidance",
       "type": "behaviour",
       "claim": "The chat button moved from the view switcher to the meeting utility bar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note?tabs=Android",
-      "quote": "the chat button which has been moved from the view switcher to the meeting utility bar for ease of discoverability",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; Governance controls",
-      "type": "behaviour",
-      "claim": "IT administrators can change the chat panel's default behaviour using a local device setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note?tabs=Android",
-      "quote": "IT admins can change the chat panel default behavior using a local device setting.",
+      "quote": "the chat button which has been moved from the view switcher to the meeting utility bar for ease of discoverability.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
       "where": "What's changing; Scope; Governance guidance: Before rollout",
-      "type": "availability",
-      "claim": "Teams Rooms on Android build 1449/1.0.96.2026129709 introduced this change.",
+      "type": "behaviour",
+      "claim": "The change was introduced in Teams Rooms on Android app build 1449/1.0.96.2026129709.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note?tabs=Android",
       "quote": "### 1449/1.0.96.2026129709 (June 2026)\n\nIntroduced in this update:",
@@ -202,9 +202,9 @@
     },
     {
       "n": 17,
-      "where": "What's changing; Scope; Governance guidance: Before rollout",
+      "where": "What's changing; Why it matters; Scope; Governance guidance",
       "type": "date",
-      "claim": "The release notes date build 1449/1.0.96.2026129709 to June 2026.",
+      "claim": "Microsoft dates that Android release to June 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note?tabs=Android",
       "quote": "| 1449/1.0.96.2026129709 | June 2026 |",
@@ -213,9 +213,42 @@
     },
     {
       "n": 18,
+      "where": "What's changing; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The release notes do not give the local chat-default setting's exact label or location.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android \"chat panel\" \"setting\". Opened rooms-release-note?tabs=Android, June 2026 entry: it names a local device setting but gives no label or navigation path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; What's changing; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The Android settings list does not document the chat-default category or label in the portal.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android \"chat panel\" \"setting\"; Teams Rooms Android Open chat default device setting Graph API local setting. Opened device-settings-available and pro-portal-settings; Android has no chat-default row or category.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "The Android settings page says the full settings list documentation is coming soon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+      "quote": "# [Teams Android Devices](#tab/Android)\nThe full settings list documentation is coming soon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "Why it matters; Governance controls",
       "type": "applicability",
-      "claim": "The June release notes say management of settings related to features in that release is through the Teams Rooms Pro management portal.",
+      "claim": "The June release notes place management of settings for this release in the Teams Rooms Pro management portal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note?tabs=Android",
       "quote": "Management of settings related to features in this release and future releases is only available within the Teams Rooms Pro management portal",
@@ -223,8 +256,8 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "controls[0].note; Scope; Governance controls",
+      "n": 22,
+      "where": "controls[0].note; Scope; Governance controls: table note",
       "type": "applicability",
       "claim": "Portal management of settings for this release requires Teams Admin Agent 1.0.0.202606082157 or greater.",
       "status": "supported",
@@ -234,19 +267,30 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "controls[0].ui; Governance controls: table and notes",
+      "n": 23,
+      "where": "controls[0].ui; Governance controls: table and explanatory paragraph",
       "type": "admin-path",
       "claim": "Microsoft Teams Rooms Pro Management portal > Rooms > device > Settings reaches the device settings page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
       "quote": "Go to Rooms/ Phones in the left navigation and click the device you want to configure.\n2. Select the Settings tab in the device panel.",
       "severity": "minor",
-      "fix": "Retain 'Rooms > device > Settings'. Add to controls[0].note and the rendered row note: 'Within Settings, browse the settings categories and modify the desired setting; Microsoft has not published the Android chat-default category or label.' The cited page documents these remaining steps, but does not name this Android control's category or label."
+      "fix": "Retain 'Rooms > device > Settings'. Append to controls[0].note and the rendered row note: 'Within Settings, browse the settings categories and modify the desired setting; Microsoft has not published the Android chat-default category or label.' The remaining category and setting selection is documented at https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings."
     },
     {
-      "n": 21,
-      "where": "controls[0].note; Governance controls: table",
+      "n": 24,
+      "where": "controls[0].note; Governance controls: table note",
+      "type": "role",
+      "claim": "Configuring settings in the portal needs Rooms Management permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "provided you have the necessary role-based access control permissions for Rooms Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; Governance controls: table note",
       "type": "applicability",
       "claim": "Portal settings management requires a signed-in device.",
       "status": "supported",
@@ -256,19 +300,30 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "controls[0].note; Governance controls: table",
-      "type": "role",
-      "claim": "Portal configuration requires the necessary role-based access control permissions for Rooms Management.",
+      "n": 26,
+      "where": "controls[0].api; Governance controls: API and automation column and explanatory paragraph",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API or automation operation for the Android chat panel default setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-      "quote": "provided you have the necessary role-based access control permissions for Rooms Management.",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android chat PowerShell; Graph teamworkDevice chat configuration; Teams PowerShell Rooms chat default. Read release notes, portal settings, Set-CsTeamsIPPhonePolicy syntax and Graph teamworkDeviceConfiguration; no Android chat-default operation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Scope; Governance controls",
+      "n": 27,
+      "where": "Governance controls: explanatory paragraph",
+      "type": "applicability",
+      "claim": "The settings list documents 'Open Chat by Default' under Teams Rooms on Windows, not Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+      "quote": "# [Teams Rooms on Windows](#tab/WindowsSettings)\n| Open Chat by Default | Checkbox | Enabled by default. | Checkbox won't be visible if Show Meeting Chat is disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope; Governance controls: final paragraph",
       "type": "role",
       "claim": "Teams Android devices have a local device administrator account for accessing device settings.",
       "status": "supported",
@@ -278,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Scope; Governance controls",
+      "n": 29,
+      "where": "Scope; Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "The device manufacturer supplies the initial local administrator username and password information.",
+      "claim": "The initial local administrator username and password can be obtained from the device manufacturer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/security#software-security",
       "quote": "Initial device setup and configuration items such as the default username and password for this account can be obtained from the device manufacturer.",
@@ -289,68 +344,13 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; controls[0].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The Android release notes do not name the exact local chat-default setting or its navigation path.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams Rooms\" \"Android\" \"chat\" \"local\" \"setting\"; opened rooms-release-note?tabs=Android and its June 2026 section. It says 'a local device setting' without naming that setting or its path.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].note; What's changing; Why it matters; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The remote-management settings list does not document the Android chat-default category or label.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams Rooms\" \"Android\" \"chat\" \"local\" \"setting\"; opened device-settings-available and pro-portal-settings. Searched the settings list for Android and chat; the chat-default entry is under Windows, not Android.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Governance guidance: After rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "The Teams Android Devices section says full settings list documentation is coming soon.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
-      "quote": "# [Teams Android Devices](#tab/Android)\nThe full settings list documentation is coming soon.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The settings list documents Open Chat by Default under Teams Rooms on Windows, not under Android.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
-      "quote": "# [Teams Rooms on Windows](#tab/WindowsSettings) ... | Open Chat by Default | Checkbox | Enabled by default. | ... # [Teams Android Devices](#tab/Android)\nThe full settings list documentation is coming soon.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn does not document an API or automation operation that changes this Android chat-panel default.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android chat PowerShell; site:learn.microsoft.com/powershell/module/microsoftteams chat Rooms default; Graph teamworkDevice chat. Opened teamworkDevice and teamworkDeviceConfiguration beta references; no chat-default setter was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 30,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.model and licensing.notes; rationale: cost",
       "type": "licensing",
-      "claim": "The included licensing model refers to Meeting chat being part of the existing Teams Rooms Pro licence.",
+      "claim": "The included licensing model is supported by Meeting chat being part of Microsoft Teams Rooms Pro.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "The following tables compare the Teams Rooms Basic and Teams Rooms Pro licenses and show what features are available with each. ... | Meeting chat |  | ✔ |",
+      "quote": "The following tables compare the Teams Rooms Basic and Teams Rooms Pro licenses and show what features are available with each.\n| - | Microsoft Teams Rooms Basic | Microsoft Teams Rooms Pro |\n| **Meeting chat** |  | ✔ |",
       "severity": null,
       "fix": null
     },
@@ -358,10 +358,10 @@
       "n": 31,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The licence comparison lists Meeting chat as available with Microsoft Teams Rooms Pro.",
+      "claim": "The Teams Rooms licence comparison lists Meeting chat as available with Microsoft Teams Rooms Pro.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "| - | Microsoft Teams Rooms Basic | Microsoft Teams Rooms Pro | ... | Meeting chat |  | ✔ |",
+      "quote": "| - | Microsoft Teams Rooms Basic | Microsoft Teams Rooms Pro |\n| **Meeting chat** |  | ✔ |",
       "severity": null,
       "fix": null
     },
@@ -369,10 +369,10 @@
       "n": 32,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The licence comparison does not make Meeting chat available with Microsoft Teams Rooms Basic.",
+      "claim": "The Teams Rooms licence comparison does not make Meeting chat available with Microsoft Teams Rooms Basic.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "If a feature isn't available for a license, that feature can't be used on Teams Rooms devices that have been assigned that license. ... | Meeting chat |  | ✔ |",
+      "quote": "If a feature isn't available for a license, that feature can't be used on Teams Rooms devices that have been assigned that license.\n| - | Microsoft Teams Rooms Basic | Microsoft Teams Rooms Pro |\n| **Meeting chat** |  | ✔ |",
       "severity": null,
       "fix": null
     },
@@ -380,10 +380,10 @@
       "n": 33,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "The roadmap description and this release-note entry name no separate licence for the chat-default change.",
+      "claim": "The roadmap record and the feature's release note name no separate licence for this default-state change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Rooms Android chat default local setting license charge; read the roadmap description, June 2026 chat-default release entry and rooms-licensing. The entry and description name no separate licence.",
+      "quote": "Searched: Teams Rooms Android \"chat\" \"meter\" \"license\". Read roadmap record 561604 and the June 2026 Open chat panel by default entry in rooms-release-note?tabs=Android; neither names a separate licence for this change.",
       "severity": null,
       "fix": null
     },
@@ -391,10 +391,10 @@
       "n": 34,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The cited licensing page and chat-default release entry publish no separate meter or charge for this change.",
+      "claim": "The release note and Teams Rooms licensing page publish no separate meter or charge for the chat-default change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams Rooms\" \"Android\" \"chat\" \"charge\" \"meter\"; read rooms-licensing and the June 2026 chat-default release entry. No meter or separate charge for changing the chat-panel default was published there.",
+      "quote": "Searched: Teams Rooms Android \"chat\" \"meter\" \"license\". Opened rooms-licensing in full and the June 2026 chat-default release entry; neither publishes a separate chat-default meter or charge.",
       "severity": null,
       "fix": null
     },
@@ -402,10 +402,10 @@
       "n": 35,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "The chat-default change is not described as changing sign-in.",
+      "claim": "No sign-in change is described for this default chat panel change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Open chat panel by default\" \"sign-in\" \"permissions\" \"agent\"; read the complete June 2026 chat-default entry in rooms-release-note?tabs=Android. It describes panel defaults and controls, not a sign-in change.",
+      "quote": "Searched: Teams Rooms Android \"chat panel\" \"sign-in\" \"permissions\". Read the June 2026 chat-default entry in rooms-release-note?tabs=Android; it describes panel defaults and controls, not a sign-in change.",
       "severity": null,
       "fix": null
     },
@@ -413,10 +413,10 @@
       "n": 36,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "The chat-default change is not described as changing permissions.",
+      "claim": "No permissions change is described for this default chat panel change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Open chat panel by default\" \"sign-in\" \"permissions\" \"agent\"; read the complete June 2026 chat-default entry and pro-portal-settings. No permission change is described for this feature.",
+      "quote": "Searched: Teams Rooms Android \"chat panel\" \"sign-in\" \"permissions\". Read the June 2026 chat-default entry in rooms-release-note?tabs=Android; it describes no change to permissions.",
       "severity": null,
       "fix": null
     },
@@ -424,10 +424,10 @@
       "n": 37,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "The chat-default change is not described as changing who can join a meeting.",
+      "claim": "No change to who can join a meeting is described for this chat panel change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Rooms Android chat default local setting; read the roadmap description and complete June 2026 chat-default entry in rooms-release-note?tabs=Android. Neither describes a change to who can join.",
+      "quote": "Searched: Teams Rooms Android \"chat panel\" \"sign-in\" \"permissions\". Read roadmap description and June 2026 chat-default release entry; neither describes a change to meeting admission.",
       "severity": null,
       "fix": null
     },
@@ -435,40 +435,29 @@
       "n": 38,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "The release-note entry does not describe this chat-default change as introducing an agent.",
+      "claim": "The release note for this chat-default change describes no agent or automated action beyond the panel's default opening.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Open chat panel by default\" \"sign-in\" \"permissions\" \"agent\"; read the complete June 2026 chat-default entry. It describes a panel default, chat button and local setting, not an agent.",
+      "quote": "Searched: Teams Rooms Android \"chat panel\" \"agent\" \"automatic\". Read the June 2026 Open chat panel by default entry in rooms-release-note?tabs=Android; it describes only panel behaviour and user/admin controls, not an agent or delegated action.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "Apart from displaying the panel by default, this change is not described as introducing automated actions.",
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "behaviour",
+      "claim": "Meeting chat was an existing panel capability before this default-state change.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android chat default local setting; read the roadmap description and complete June 2026 chat-default entry. They describe showing the panel and manual controls, not other automated actions.",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note?tabs=Android",
+      "quote": "### 1449/1.0.96.2024020802 (February 2024)\nUsers can customize the views to show or hide the meeting chat.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Risk assessment: Security & identity; rationale: risk",
+      "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "This changes the default state of an existing meeting-chat panel rather than introducing meeting chat to Android rooms.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note?tabs=Android",
-      "quote": "### 1449/1.0.96.2023031201 (March 2023)\nIntroduced in this update: ... Meeting chat in Gallery, Large gallery, and Together mode",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Teams Rooms devices are shared meeting devices used by people together in a room.",
+      "claim": "Teams Rooms devices are shared meeting devices used by people in a shared location.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
       "quote": "A shared meeting device is a device used by users in a shared location to participate in Microsoft Teams meetings.",
@@ -477,7 +466,7 @@
     }
   ],
   "precheck": {
-    "at": "2026-12-14T01:51:56.506Z",
+    "at": "2026-12-24T10:13:58.850Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -562,6 +551,12 @@
     },
     {
       "date": "2026-11-30",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"
