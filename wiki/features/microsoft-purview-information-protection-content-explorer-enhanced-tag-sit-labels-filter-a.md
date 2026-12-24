@@ -80,15 +80,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 57
+  confirmed: 56
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -186,8 +188,8 @@ cost: Low. Content Explorer comes with the E5/A5/G5 licences Microsoft's service
 impact: Low. Only compliance and information protection staff who hold Content Explorer roles use the tool, so end users notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist names administrative-unit scoping as a governance decision, but no controls-table row covers that control. | Found: Decide whether investigators should be restricted to administrative units ... Table rows: Who can see items in Content Explorer ...; Tenant switch for the enhanced SIT and label filter, or a limit on which types and labels it shows. | Fix: Remove the Before rollout bullet 'Decide whether investigators should be restricted to administrative units (see /features/microsoft-purview-compliance-portal-information-protection-admin-unit-scoping-in-content-e/).' It names a scoping control not represented in the controls table.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The governance checklist recommends deciding administrative-unit restrictions, but the controls table does not represent that control. | Found: Decide whether investigators should be restricted to administrative units. Table controls: Who can see items in Content Explorer (List viewer) and read their contents (Content viewer); Tenant switch for the enhanced SIT and label filter, or a limit on which types and labels it shows. | Fix: Remove the Before rollout bullet 'Decide whether investigators should be restricted to administrative units (see /features/microsoft-purview-compliance-portal-information-protection-admin-unit-scoping-in-content-e/).' It names a scoping control not represented in the controls table.
 -->

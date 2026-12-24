@@ -105,15 +105,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 88
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -214,10 +216,10 @@ cost: Variable. Microsoft documents that DLP evaluation for Fabric affects capac
 impact: Low. Security and compliance admins configure it; policy matches can remove user access or show owners policy tips.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview creation path reaches the restrict access section of a Fabric DLP rule. | Found: The Define policy settings page appears. Choose Create or customize advanced DLP rules to begin defining your policy. | Fix: Use 'Data loss prevention > Policies > + Create policy > Custom > Custom policy > Assign admin units > Fabric and Power BI workspaces > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > Actions > Restrict access or encrypt the content in Microsoft 365 locations > Block users from receiving email, or accessing shared SharePoint, OneDrive, and Teams files, and Power BI items' from https://learn.microsoft.com/fabric/governance/data-loss-prevention-configure. Keep the note about naming the policy and passing admin units. Add https://learn.microsoft.com/purview/dlp-use-policies-non-microsoft-cloud-apps to sources for the opening Data loss prevention > Policies > + Create policy navigation. | Source: https://learn.microsoft.com/fabric/governance/data-loss-prevention-configure
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Purview creation path reaches Edit for the Fabric workspace inclusion and exclusion scope. | Found: By default the policy will apply to all workspaces. However, you can specify particular workspaces to include in the policy as well as workspaces to exclude from the policy. To specify specific workspaces for inclusion or exclusion, select Edit. | Fix: Keep the path. Add https://learn.microsoft.com/purview/dlp-use-policies-non-microsoft-cloud-apps to sources for its explicit 'Data loss prevention > Policies > + Create policy' navigation; the cited Fabric configuration page documents the subsequent Fabric-specific steps and Edit. | Source: https://learn.microsoft.com/fabric/governance/data-loss-prevention-configure
-- [supported, minor] controls[1].api; Governance controls table / command: The printed New-DlpCompliancePolicy call enables a policy covering qualifying Power BI workspaces except the specified workspace. | Found: New-DlpCompliancePolicy -Name "PowerBIPolicy" -Comment "Primary policy" -PowerBIDlpLocation "All" -PowerBIDlpLocationException "workspaceID1","workspaceID2","workspaceID3" -Mode Enable | Fix: Append to controls[1].note: 'The PowerShell reference describes qualifying Power BI workspaces as hosted on Premium Gen2 capacities; the Fabric configuration page says Fabric or Premium capacities.' Keep the existing links and test-tenant caveat. The narrower wording is at https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy
+- [supported, minor] What's changing / record: MC937920 says lakehouse preview began rolling out in mid-April 2025. | Found: For Fabric lakehouse, public preview of restrict access will begin rollout mid-April 2025 and is expected to complete by late April 2025. | Fix: Replace 'lakehouse preview began rolling out in mid-April 2025' with 'lakehouse preview was scheduled to begin rolling out in mid-April 2025'. The supplied notice describes a plan, not confirmation that the rollout began.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview policy-creation route reaches the restrict access action for Fabric DLP. | Found: The Define policy settings page appears. Choose Create or customize advanced DLP rules ... On the Customize advanced DLP rules page ... Select Create rule. | Fix: Use the full route 'Data loss prevention > Policies > + Create policy > Custom > Custom policy > Assign admin units > Fabric and Power BI workspaces > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > Actions > Restrict access or encrypt the content in Microsoft 365 locations > Block users from receiving email, or accessing shared SharePoint, OneDrive, and Teams files, and Power BI items.' Keep the note explaining that Assign admin units is skipped with Next and that the final choice is everyone or outsiders. The omitted wizard headings and stopping at the section containing the control are minor under the verification standard. | Source: https://learn.microsoft.com/fabric/governance/data-loss-prevention-configure
+- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: New-DlpCompliancePolicy with PowerBIDlpLocation All, PowerBIDlpLocationException and Mode Enable creates an enabled policy with a workspace exclusion. | Found: The PowerBIDlpLocationException parameter specifies the Power BI workspace IDs to exclude from the DLP policy when you use the value All for the PowerBIDlpLocation parameter. Only workspaces hosted in Premium Gen2 capacities are permitted. | Fix: Keep the call. Add to controls[1].note: 'The PowerShell reference limits these workspace parameters to Premium Gen2 capacities, whereas the Fabric configuration page documents Fabric or Premium capacities.' Both pages are already cited; this records their differing capacity qualifications without asserting broader PowerShell support. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 560820,
   "title": "Microsoft Purview: auto-expanding archive limit rises from 1.5 TB to 3 TB for eligible mailboxes",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-24",
   "version": 5,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,164 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 83,
-    "confirmed": 83,
+    "claims": 87,
+    "confirmed": 87,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The capacity increase, eligibility, automatic rollout and PowerShell controls are supported. The final open question needs updating: Learn explains how exhausted archive capacity can eventually cause the primary mailbox to stop sending or receiving.",
+  "summary": "The increased archive ceiling, eligible licensing, automatic application to enabled mailboxes and PowerShell controls are supported. One open question is outdated: Microsoft Learn explains how reaching archive capacity can eventually stop the primary mailbox from sending or receiving.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Cost and licensing",
-      "type": "licensing",
-      "claim": "Eligible Exchange Online archive mailboxes with auto-expanding archiving enabled gain a maximum capacity of 3 TB instead of 1.5 TB.",
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
-      "source": "Message Center post MC1472592",
-      "quote": "Eligible archive mailboxes with auto-expanding archiving enabled can automatically expand beyond the current 1.5 TB limit up to a maximum of 3 TB per mailbox.",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; front matter: defaultState; What's changing; Governance guidance",
-      "type": "default",
-      "claim": "The capacity increase is on without administrator action for eligible mailboxes that already have auto-expanding archiving enabled.",
-      "status": "supported",
-      "source": "Message Center post MC1472592",
-      "quote": "No action is required if eligible mailboxes already have auto-expanding archiving enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: licensing.notes; What's changing; Why it matters; Scope",
-      "type": "licensing",
-      "claim": "Mailboxes without an eligible licence retain the 1.5 TB limit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
-      "quote": "For all other licenses, the existing 1.5 TB limit remains unchanged.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The increased capacity is included in the eligible licences named in the briefing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
-      "quote": "The increase applies to mailboxes assigned the following eligible licenses:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: licensing.notes; What's changing; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "The increase introduces no per-GB consumption charge.",
-      "status": "supported",
-      "source": "Message Center post MC1472592",
-      "quote": "No per-GB consumption charge is introduced as part of this change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Learn says already-enabled auto-expanding archives require no additional configuration or per-GB charge for the increase.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
-      "quote": "If auto-expanding archiving is already enabled, no additional configuration or per-GB charge applies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes the previous supported expansion maximum as 1.5 TB.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Previously, auto expanding archive mailbox expansion was supported only up to 1.5 TB",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap says mailboxes would become inoperative after the previous 1.5 TB limit.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Previously, auto expanding archive mailbox expansion was supported only up to 1.5 TB, after which mailboxes would become inoperative.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes expansion beyond 1.5 TB for customers with eligible E5 licences.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This capability to expand archive beyond 1.5 TB will be available to customers with eligible E5 licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: status; What's changing",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists the Web platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Web\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target date is October CY2026.",
+      "claim": "The roadmap target is October CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"October CY2026\"",
@@ -179,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 3,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap provides no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -190,7 +58,51 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 4,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft Purview as the product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\n    \"Microsoft Purview\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-11-11T00:53:22.",
@@ -201,65 +113,87 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing",
+      "n": 9,
+      "where": "What's changing: first paragraph",
       "type": "record",
-      "claim": "MC1472592 was published on 15 September 2026.",
+      "claim": "The roadmap describes the previous auto-expanding archive limit as 1.5 TB.",
       "status": "supported",
-      "source": "Message Center post MC1472592",
-      "quote": "Published 2026-09-15; last updated 2026-09-28",
+      "source": "roadmap record",
+      "quote": "Previously, auto expanding archive mailbox expansion was supported only up to 1.5 TB",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing",
+      "n": 10,
+      "where": "What's changing: first paragraph; Open questions",
       "type": "record",
-      "claim": "MC1472592 was updated on 28 September 2026.",
+      "claim": "The roadmap says mailboxes would become inoperative after reaching the previous limit.",
       "status": "supported",
-      "source": "Message Center post MC1472592",
-      "quote": "Updated September 28, 2026: We have updated the content.",
+      "source": "roadmap record",
+      "quote": "after which mailboxes would become inoperative.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Scope",
+      "n": 11,
+      "where": "What's changing: first paragraph",
       "type": "record",
-      "claim": "The notice gives a Worldwide General Availability rollout beginning in mid-October 2026.",
+      "claim": "The roadmap describes expansion beyond 1.5 TB for eligible E5 licences.",
       "status": "supported",
-      "source": "Message Center post MC1472592",
-      "quote": "General Availability (Worldwide): Beginning in mid-October 2026 and expected to complete by late October 2026",
+      "source": "roadmap record",
+      "quote": "This capability to expand archive beyond 1.5 TB will be available to customers with eligible E5 licenses.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Scope",
+      "n": 12,
+      "where": "title; summary; What's changing; Why it matters; Cost and licensing; Scope; rationale: risk",
       "type": "record",
-      "claim": "The notice gives expected rollout completion by late October 2026.",
+      "claim": "The increased maximum auto-expanding archive capacity is 3 TB per eligible mailbox.",
       "status": "supported",
       "source": "Message Center post MC1472592",
-      "quote": "expected to complete by late October 2026",
+      "quote": "Eligible archive mailboxes with auto-expanding archiving enabled can automatically expand beyond the current 1.5 TB limit up to a maximum of 3 TB per mailbox.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing",
+      "n": 13,
+      "where": "summary; What's changing; Scope",
       "type": "record",
-      "claim": "The notice sets no act-by date.",
+      "claim": "The capacity increase applies to eligible Exchange Online archive mailboxes with auto-expanding archiving enabled.",
       "status": "supported",
       "source": "Message Center post MC1472592",
-      "quote": "Act by: none",
+      "quote": "Eligible mailboxes with auto-expanding archiving enabled will continue to grow automatically as needed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Risk assessment; rationale: risk",
+      "n": 14,
+      "where": "summary; What's changing; Why it matters; Cost and licensing; Governance guidance",
       "type": "record",
-      "claim": "Existing archive content is unchanged by the increase.",
+      "claim": "Eligible mailboxes that already have auto-expanding archiving enabled need no additional configuration.",
+      "status": "supported",
+      "source": "Message Center post MC1472592",
+      "quote": "No additional configuration is required for eligible mailboxes that already have auto-expanding archiving enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing; rationale: cost",
+      "type": "record",
+      "claim": "Microsoft's notice says the change introduces no per-GB consumption charge.",
+      "status": "supported",
+      "source": "Message Center post MC1472592",
+      "quote": "No per-GB consumption charge is introduced as part of this change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "Existing archive content is unchanged.",
       "status": "supported",
       "source": "Message Center post MC1472592",
       "quote": "Existing archive content, retention configurations, policies, and holds are unchanged.",
@@ -267,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 17,
       "where": "What's changing",
       "type": "record",
       "claim": "Existing retention configurations are unchanged.",
@@ -278,8 +212,8 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment; rationale: risk",
+      "n": 18,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
       "claim": "Existing retention policies are unchanged.",
       "status": "supported",
@@ -289,8 +223,8 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Risk assessment; rationale: risk",
+      "n": 19,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
       "claim": "Existing holds are unchanged.",
       "status": "supported",
@@ -300,43 +234,98 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 20,
       "where": "What's changing; rationale: impact",
       "type": "record",
-      "claim": "No new administrator workflow is introduced.",
+      "claim": "The increase introduces no new administrator workflow.",
       "status": "supported",
       "source": "Message Center post MC1472592",
       "quote": "No new administrator workflow, user experience, or user interface is introduced.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; rationale: impact",
+      "type": "record",
+      "claim": "The increase introduces no new user interface.",
+      "status": "supported",
+      "source": "Message Center post MC1472592",
+      "quote": "No new administrator workflow, user experience, or user interface is introduced.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; What's changing; Why it matters; Governance guidance; rationales",
+      "type": "record",
+      "claim": "Mailboxes without an eligible licence remain limited to 1.5 TB.",
+      "status": "supported",
+      "source": "Message Center post MC1472592",
+      "quote": "Mailboxes that do not have an eligible license will continue to be limited to 1.5 TB.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "MC1472592 was published on 15 September 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1472592",
+      "quote": "Published 2026-09-15",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "MC1472592 was updated on 28 September 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1472592",
+      "quote": "Updated September 28, 2026: We have updated the content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing: third paragraph; Scope",
+      "type": "record",
+      "claim": "The notice gives a Worldwide General Availability rollout beginning in mid-October 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1472592",
+      "quote": "General Availability (Worldwide): Beginning in mid-October 2026 and expected to complete by late October 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing: third paragraph; Scope",
+      "type": "record",
+      "claim": "The notice expected rollout to complete by late October 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1472592",
+      "quote": "General Availability (Worldwide): Beginning in mid-October 2026 and expected to complete by late October 2026",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "What's changing; rationale: impact",
+      "where": "What's changing: third paragraph",
       "type": "record",
-      "claim": "No new user interface is introduced.",
+      "claim": "The notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1472592",
-      "quote": "No new administrator workflow, user experience, or user interface is introduced.",
+      "quote": "Act by: none",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Why it matters",
-      "type": "record",
-      "claim": "Eligible heavy archive users gain headroom without a support request.",
-      "status": "supported",
-      "source": "Message Center post MC1472592",
-      "quote": "without requiring manual archive expansion processes or support requests",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing",
+      "where": "What's changing: third paragraph",
       "type": "date",
-      "claim": "Learn's archive pages carry a banner giving the same mid-to-late October 2026 rollout window.",
+      "claim": "The Learn archive documentation banner gives the same mid-October 2026 to late-October rollout window.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
       "quote": "Rollout begins in mid-October 2026 and is expected to complete by late October.",
@@ -344,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing; Open questions",
+      "n": 29,
+      "where": "What's changing: third paragraph; Open questions: second bullet",
       "type": "behaviour",
-      "claim": "The body of Learn about auto-expanding archiving still describes a 1.5 TB maximum.",
+      "claim": "The body of Learn about auto-expanding archiving still describes a 1.5 TB maximum despite its 3 TB banner.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
       "quote": "This archiving feature in Microsoft Purview (called auto-expanding archiving) provides up to 1.5 TB of additional storage in archive mailboxes.",
@@ -355,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing; Open questions",
+      "n": 30,
+      "where": "What's changing: third paragraph; Open questions: second bullet",
       "type": "behaviour",
-      "claim": "The body of Enable auto-expanding archiving still describes a 1.5 TB maximum.",
+      "claim": "The body of Enable auto-expanding archiving still describes a 1.5 TB maximum despite its 3 TB banner.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
       "quote": "When auto-expanding archiving is turned on, additional storage space is automatically added to a user's archive mailbox until it reaches the storage limit of 1.5 TB.",
@@ -366,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Why it matters; Governance guidance; Open questions",
+      "n": 31,
+      "where": "Why it matters; Governance guidance: After rollout; Open questions",
       "type": "behaviour",
-      "claim": "Learn says no more data is stored in the auto-expanding archive once it reaches the documented 1.5 TB ceiling.",
+      "claim": "Learn says no more data is stored in the auto-expanding archive once its documented 1.5 TB limit is reached.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
       "quote": "If a mailbox with an auto-expanding archive reaches a total of 1.5 TB of data stored in the auto-expanding archive, no more data will be stored in the auto-expanding archive or moved from the main archive to the auto-expanding archive.",
@@ -377,19 +366,19 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Why it matters",
+      "n": 32,
+      "where": "Why it matters: first paragraph",
       "type": "record",
-      "claim": "Microsoft recommends reviewing licence assignments for users with large archives.",
+      "claim": "The capacity enhancement does not require support requests for archive expansion.",
       "status": "supported",
       "source": "Message Center post MC1472592",
-      "quote": "Review license assignments for users with large archive mailboxes to confirm eligibility.",
+      "quote": "This enhancement helps organizations retain and manage larger volumes of archived email content without requiring manual archive expansion processes or support requests.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Why it matters; Governance guidance",
+      "n": 33,
+      "where": "Why it matters: second paragraph",
       "type": "record",
       "claim": "Microsoft recommends updating internal documentation, retention guidance and help desk materials.",
       "status": "supported",
@@ -399,8 +388,19 @@
       "fix": null
     },
     {
+      "n": 34,
+      "where": "Why it matters: second paragraph",
+      "type": "record",
+      "claim": "Microsoft recommends reviewing licence assignments for users with large archives.",
+      "status": "supported",
+      "source": "Message Center post MC1472592",
+      "quote": "Review license assignments for users with large archive mailboxes to confirm eligibility.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 35,
-      "where": "Why it matters",
+      "where": "Why it matters: second paragraph",
       "type": "record",
       "claim": "Microsoft recommends reviewing licensing and retention strategies for users ineligible for expanded capacity.",
       "status": "supported",
@@ -411,19 +411,19 @@
     },
     {
       "n": 36,
-      "where": "Why it matters",
+      "where": "Why it matters: second paragraph",
       "type": "behaviour",
-      "claim": "Auto-expanding archiving supports mailboxes whose growth rate does not exceed 1 GB per day.",
+      "claim": "Learn continues to limit supported archive growth to no more than 1 GB per day.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
-      "quote": "Auto-expanding archiving is supported only for mailboxes used by individual users or for shared mailboxes with a growth rate that doesn't exceed 1 GB per day.",
+      "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+      "quote": "Auto-expanding archiving is supported only for mailboxes used for individual users (or shared mailboxes) with a growth rate that doesn't exceed 1 GB per day.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
       "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
+      "type": "applicability",
       "claim": "eDiscovery tools such as Content Search search the additional storage areas of auto-expanded archives.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
@@ -434,8 +434,8 @@
     {
       "n": 38,
       "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "A mailbox hold also covers content in its auto-expanded archive.",
+      "type": "applicability",
+      "claim": "Mailbox holds also cover content in auto-expanded archive storage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
       "quote": "When you put a mailbox on hold by using methods such as Microsoft 365 retention, eDiscovery case holds, and Litigation Hold in Exchange Online, content located in an auto-expanded archive is also placed on hold.",
@@ -446,15 +446,26 @@
       "n": 39,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "The sources describe no new permission or identity introduced by the capacity increase.",
+      "claim": "No new permission requirement is described for the capacity increase.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: auto-expanding 3 TB permission identity. Read MC1472592 and Learn's enable-autoexpanding-archiving and autoexpanding-archiving pages; they retain existing enablement roles and describe no new permission or identity.",
+      "quote": "Searched: \"auto-expanding\" \"3 TB\" \"permission\" \"identity\". Read MC1472592 and learn.microsoft.com/purview/enable-autoexpanding-archiving and /purview/autoexpanding-archiving; no new permission requirement for the increase.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No new identity is described for the capacity increase.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"auto-expanding\" \"3 TB\" \"permission\" \"identity\". Read MC1472592 and learn.microsoft.com/purview/enable-autoexpanding-archiving and /purview/autoexpanding-archiving; no new identity for the increase.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "controls[0].note; Risk assessment: Security & identity",
       "type": "role",
       "claim": "A global administrator can enable auto-expanding archiving.",
@@ -465,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 42,
       "where": "controls[0].note; Risk assessment: Security & identity",
       "type": "role",
-      "claim": "A member of the Organization Management role group can enable auto-expanding archiving.",
+      "claim": "An Organization Management role-group member can enable auto-expanding archiving.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
       "quote": "To enable auto-expanding archiving, you must be a global administrator in your organization or a member of the Organization Management role group in your Exchange Online organization.",
@@ -476,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 43,
       "where": "controls[1].note; Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Membership in a role group including Mail Recipients suffices for per-user enablement.",
+      "claim": "Membership in a role group containing Mail Recipients suffices to enable auto-expanding archiving for specific users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
       "quote": "Alternately, to enable auto-expanding archiving for specific users, you must be a member of a role group that includes the Mail Recipients role.",
@@ -487,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 44,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Once auto-expanding archiving is enabled, additional storage is added automatically as needed.",
+      "claim": "Additional archive storage is created automatically after auto-expanding archiving is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
       "quote": "The additional storage creation happens automatically, which means administrators don't have to request additional archive storage or manage auto-expanding archiving.",
@@ -498,8 +509,8 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Autonomy & actions; Governance controls",
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions; Governance controls: final paragraph",
       "type": "behaviour",
       "claim": "Administrators cannot adjust the storage quota for auto-expanding archiving.",
       "status": "supported",
@@ -509,21 +520,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[0].note; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Organisation-wide enablement cannot be reversed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
-      "quote": "After you turn on auto-expanding archiving for your organization or for a specific user, it can't be turned off.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 46,
-      "where": "controls[1].note; Risk assessment; Governance guidance",
+      "where": "controls[0].note; Risk assessment: Autonomy & actions; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Per-user enablement cannot be reversed.",
+      "claim": "Organisation-wide auto-expanding archiving cannot be turned off after enablement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
       "quote": "After you turn on auto-expanding archiving for your organization or for a specific user, it can't be turned off.",
@@ -532,9 +532,20 @@
     },
     {
       "n": 47,
+      "where": "controls[1].note; Risk assessment: Autonomy & actions; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Per-user auto-expanding archiving cannot be turned off after enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "After you turn on auto-expanding archiving for your organization or for a specific user, it can't be turned off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
       "where": "Risk assessment: Change & support",
       "type": "licensing",
-      "claim": "Learn instructs administrators to verify that Records Management remains enabled in E5 users' licence settings.",
+      "claim": "For E5 licences, Learn says to verify that Records Management is selected and remains enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
       "quote": "For E5 licenses, verify that Records Management is selected and remains enabled in the user's license settings.",
@@ -542,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Risk assessment: Change & support; Governance guidance",
+      "n": 49,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Once an auto-expanded storage area exists, users cannot delete folders from the archive.",
+      "claim": "Once an archive has an auto-expanded storage area, users cannot delete folders from the archive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
       "quote": "If an archive mailbox has at least one auto-expanded storage area, users can't delete a folder from the archive mailbox or from the auxiliary archive.",
@@ -553,7 +564,7 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 50,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Auto-expanding archiving prevents recovery of an inactive mailbox.",
@@ -564,7 +575,7 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 51,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Auto-expanding archiving prevents restoration of an inactive mailbox.",
@@ -575,24 +586,13 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 52,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Office 365 E5 is eligible for the increase.",
+      "claim": "Office 365 E5 is an eligible licence for the increase.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
-      "quote": "Office 365 E5, A5, or G5",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Office 365 A5 is eligible for the increase.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
-      "quote": "Office 365 E5, A5, or G5",
+      "quote": "The increase applies to mailboxes assigned the following eligible licenses:\n\n- Office 365 E5, A5, or G5",
       "severity": null,
       "fix": null
     },
@@ -600,7 +600,7 @@
       "n": 53,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Office 365 G5 is eligible for the increase.",
+      "claim": "Office 365 A5 is an eligible licence for the increase.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
       "quote": "Office 365 E5, A5, or G5",
@@ -609,20 +609,20 @@
     },
     {
       "n": 54,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 E5 is eligible for the increase.",
+      "claim": "Office 365 G5 is an eligible licence for the increase.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
-      "quote": "Microsoft 365 E5, A5, or G5",
+      "quote": "Office 365 E5, A5, or G5",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 A5 is eligible for the increase.",
+      "claim": "Microsoft 365 E5 is an eligible licence for the increase.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
       "quote": "Microsoft 365 E5, A5, or G5",
@@ -633,7 +633,7 @@
       "n": 56,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 G5 is eligible for the increase.",
+      "claim": "Microsoft 365 A5 is an eligible licence for the increase.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
       "quote": "Microsoft 365 E5, A5, or G5",
@@ -644,6 +644,17 @@
       "n": 57,
       "where": "Cost and licensing",
       "type": "licensing",
+      "claim": "Microsoft 365 G5 is an eligible licence for the increase.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "Microsoft 365 E5, A5, or G5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing",
+      "type": "licensing",
       "claim": "Microsoft 365 Purview Suite is eligible for the increase.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
@@ -652,7 +663,7 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 59,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft 365 Purview Suite FLW is eligible for the increase.",
@@ -663,7 +674,7 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 60,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft 365 Purview Suite EDU is eligible for the increase.",
@@ -674,7 +685,7 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 61,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft 365 Purview Suite GOV is eligible for the increase.",
@@ -685,7 +696,7 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 62,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft Defender + Purview Suite FLW is eligible for the increase.",
@@ -696,7 +707,7 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 63,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft 365 F5 Compliance is eligible for the increase.",
@@ -707,7 +718,7 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 64,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft 365 F5 Security + Compliance is eligible for the increase.",
@@ -718,7 +729,7 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 65,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The combination of the eDiscovery & Audit, Insider Risk Management and Information Protection & Governance mini suites is eligible.",
@@ -729,7 +740,7 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 66,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Qualifying offerings including Purview E5 capabilities, such as E7, also support the increase.",
@@ -740,19 +751,19 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Cost and licensing",
+      "n": 67,
+      "where": "Cost and licensing: second paragraph",
       "type": "absence",
-      "claim": "Learn's archive pages state no price for moving a user to an eligible licence.",
+      "claim": "The Learn archive pages state no price for moving a user to an eligible licence.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: auto-expanding 3 TB price. Read enable-autoexpanding-archiving and autoexpanding-archiving in full; both list eligible licences and no per-GB charge, but neither gives a licence-upgrade price.",
+      "quote": "Searched: auto-expanding archiving archive pages eligible licence upgrade price. Read learn.microsoft.com/purview/enable-autoexpanding-archiving and /purview/autoexpanding-archiving in full; neither quotes a licence-upgrade price.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Scope",
+      "n": 68,
+      "where": "Scope: second paragraph",
       "type": "applicability",
       "claim": "Auto-expanding archiving supports shared mailboxes.",
       "status": "supported",
@@ -762,10 +773,10 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[1].note; Scope",
+      "n": 69,
+      "where": "controls[1].note; Scope: second paragraph",
       "type": "behaviour",
-      "claim": "The user's archive mailbox must already be enabled before enabling auto-expanding archiving.",
+      "claim": "A user's archive mailbox must already be enabled before enabling auto-expanding archiving.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
       "quote": "A user's mailbox must already be enabled for archive before you can enable auto-expanding archiving.",
@@ -773,8 +784,8 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Scope",
+      "n": 70,
+      "where": "Scope: second paragraph",
       "type": "applicability",
       "claim": "Auto-expanding archiving supports cloud-based archive mailboxes in Exchange hybrid deployments.",
       "status": "supported",
@@ -784,8 +795,8 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Scope",
+      "n": 71,
+      "where": "Scope: second paragraph",
       "type": "applicability",
       "claim": "Auto-expanding archiving is not supported for on-premises mailboxes.",
       "status": "supported",
@@ -795,65 +806,65 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 72,
       "where": "controls[0].ui; controls[0].note; Scope; Governance controls",
       "type": "absence",
-      "claim": "No Exchange admin center or Purview portal path is documented for organisation-wide auto-expanding archive enablement.",
+      "claim": "There is no Exchange admin center or Microsoft Purview portal path to enable organisation-wide auto-expanding archiving.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: auto-expanding archiving enable Exchange admin center Purview portal specific users organization. Opened enable-autoexpanding-archiving: 'You can't use the Exchange admin center or the Microsoft Purview portal to enable auto-expanding archiving.'",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "controls[1].ui; Scope; Governance controls",
-      "type": "absence",
-      "claim": "No Exchange admin center or Purview portal path is documented for per-user auto-expanding archive enablement.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: auto-expanding archiving enable Exchange admin center Purview portal specific users organization. Opened enable-autoexpanding-archiving: 'You can't use the Exchange admin center or the Microsoft Purview portal to enable auto-expanding archiving.'",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "You can't use the Exchange admin center or the Microsoft Purview portal to enable auto-expanding archiving. You must use Exchange Online PowerShell.",
       "severity": null,
       "fix": null
     },
     {
       "n": 73,
-      "where": "controls[0].note; controls[1].note; Scope; Governance controls",
-      "type": "command",
-      "claim": "Both enablement controls use Exchange Online PowerShell.",
+      "where": "controls[1].ui; Scope; Governance controls",
+      "type": "absence",
+      "claim": "There is no Exchange admin center or Microsoft Purview portal path to enable auto-expanding archiving for specific users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
-      "quote": "You must use Exchange Online PowerShell.",
+      "quote": "You can't use the Exchange admin center or the Microsoft Purview portal to enable auto-expanding archiving. You must use Exchange Online PowerShell.",
       "severity": null,
       "fix": null
     },
     {
       "n": 74,
-      "where": "controls[0].api; Governance controls",
+      "where": "controls[0].api",
       "type": "command",
-      "claim": "Set-OrganizationConfig -AutoExpandingArchive enables auto-expanding archiving organisation-wide.",
+      "claim": "Set-OrganizationConfig -AutoExpandingArchive in Exchange Online PowerShell enables auto-expanding archiving for the entire organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
-      "quote": "To enable auto-expanding archiving for your entire organization, run the following command:\nSet-OrganizationConfig -AutoExpandingArchive",
+      "quote": "To enable auto-expanding archiving for your entire organization, run the following command:\n\n    ```powershell\n    Set-OrganizationConfig -AutoExpandingArchive",
       "severity": null,
       "fix": null
     },
     {
       "n": 75,
-      "where": "controls[1].api; Governance controls",
+      "where": "controls[1].api",
       "type": "command",
-      "claim": "Enable-Mailbox <user mailbox> -AutoExpandingArchive enables auto-expanding archiving for a specific user.",
+      "claim": "Enable-Mailbox <user mailbox> -AutoExpandingArchive in Exchange Online PowerShell enables auto-expanding archiving for a specific user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
-      "quote": "To enable auto-expanding archiving for a specific user, run the following command.\nEnable-Mailbox <user mailbox> -AutoExpandingArchive",
+      "quote": "Enable-Mailbox <user mailbox> -AutoExpandingArchive",
       "severity": null,
       "fix": null
     },
     {
       "n": 76,
-      "where": "controls[1].note; Governance guidance",
+      "where": "controls[1].note; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "The per-user command requires cloud-based primary and archive mailboxes.",
+      "claim": "The per-user command cannot enable auto-expanding archiving for an on-premises primary mailbox with a cloud archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "In an Exchange hybrid deployment, you can't use the Enable-Mailbox -AutoExpandingArchive command to enable auto-expanding archiving for a specific user whose primary mailbox is on-premises and whose archive mailbox is cloud-based.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[1].note; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "The per-user command is supported when both the primary and archive mailboxes are cloud-based.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
       "quote": "If a user's primary and archive mailboxes are both cloud-based, then you can use the Enable-Mailbox -AutoExpandingArchive command to enable auto-expanding archiving for that specific user.",
@@ -861,43 +872,43 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "controls[1].note; Governance guidance",
-      "type": "command",
-      "claim": "An on-premises primary with a cloud archive requires the organisation-wide Set-OrganizationConfig -AutoExpandingArchive command instead.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
-      "quote": "To enable auto-expanding archiving for cloud-based archive mailboxes in an Exchange hybrid deployment, you have to run the Set-OrganizationConfig -AutoExpandingArchive command in Exchange Online PowerShell to enable auto-expanding archiving for the entire organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 78,
-      "where": "Governance controls",
+      "where": "controls[1].note; Governance guidance: Before rollout",
       "type": "command",
-      "claim": "Get-OrganizationConfig | FL AutoExpandingArchiveEnabled checks organisation-wide enablement.",
+      "claim": "For an on-premises primary mailbox with a cloud archive, Learn requires organisation-wide enablement through Set-OrganizationConfig -AutoExpandingArchive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
-      "quote": "To verify that auto-expanding archiving is enabled for your organization, run the following command in Exchange Online PowerShell.\nGet-OrganizationConfig | FL AutoExpandingArchiveEnabled",
+      "quote": "you have to run the Set-OrganizationConfig -AutoExpandingArchive command in Exchange Online PowerShell to enable auto-expanding archiving for the entire organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 79,
-      "where": "Governance controls",
+      "where": "Governance controls: paragraph after table",
       "type": "command",
-      "claim": "Get-Mailbox <user mailbox> | FL AutoExpandingArchiveEnabled checks per-user enablement.",
+      "claim": "Get-OrganizationConfig | FL AutoExpandingArchiveEnabled checks organisation-wide auto-expanding archiving state.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
-      "quote": "To verify that auto-expanding archiving is enabled for a specific user, run the following command in Exchange Online PowerShell.\nGet-Mailbox <user mailbox> | FL AutoExpandingArchiveEnabled",
+      "quote": "To verify that auto-expanding archiving is enabled for your organization, run the following command in Exchange Online PowerShell.\n\n```powershell\nGet-OrganizationConfig | FL AutoExpandingArchiveEnabled",
       "severity": null,
       "fix": null
     },
     {
       "n": 80,
-      "where": "Governance controls",
+      "where": "Governance controls: paragraph after table",
+      "type": "command",
+      "claim": "Get-Mailbox <user mailbox> | FL AutoExpandingArchiveEnabled checks a user's auto-expanding archiving state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "To verify that auto-expanding archiving is enabled for a specific user, run the following command in Exchange Online PowerShell.\n\n```powershell\nGet-Mailbox <user mailbox> | FL AutoExpandingArchiveEnabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Governance controls: paragraph after table",
       "type": "behaviour",
-      "claim": "Organisation-wide enablement does not set the AutoExpandingArchiveEnabled property on individual mailboxes to True.",
+      "claim": "Organisation-wide enablement does not set the AutoExpandingArchiveEnabled property on individual user mailboxes to True.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
       "quote": "Running the Set-OrganizationConfig cmdlet to enable auto-expanding archiving for your organization doesn't change the AutoExpandingArchiveEnabled property on user mailboxes to True.",
@@ -905,41 +916,74 @@
       "fix": null
     },
     {
-      "n": 81,
-      "where": "Governance controls",
+      "n": 82,
+      "where": "Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "Per-user enablement for a mailbox on hold or assigned a retention policy adds 10 GB to the archive quota.",
+      "claim": "Per-user enablement for a mailbox on hold or assigned a retention policy adds 10 GB to the primary archive quota.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
-      "quote": "When you enable auto-expanding archiving for a specific user and the user's mailbox in on hold or assigned to a retention policy, the following two configurations changes are made:\nThe storage quota for the user's primary archive mailbox is increased by 10 GB (from 100 GB to 110 GB).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "Open questions: licence removal",
-      "type": "absence",
-      "claim": "Learn's archive pages do not state what happens to an archive exceeding 1.5 TB if its eligible licence is removed.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: auto-expanding archiving 3 TB license removed downgrade 1.5 TB. Read enable-autoexpanding-archiving and autoexpanding-archiving in full; neither specifies treatment of an already oversized archive after licence removal.",
+      "quote": "When you enable auto-expanding archiving for a specific user and the user's mailbox in on hold or assigned to a retention policy, the following two configurations changes are made:\n\n- The storage quota for the user's primary archive mailbox is increased by 10 GB (from 100 GB to 110 GB).",
       "severity": null,
       "fix": null
     },
     {
       "n": 83,
-      "where": "Open questions: inoperative mailbox versus archive storage stopping",
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The capacity increase is on without further admin action for the eligible already-enabled mailboxes it targets.",
+      "status": "supported",
+      "source": "Message Center post MC1472592",
+      "quote": "No action is required if eligible mailboxes already have auto-expanding archiving enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The capacity increase is included with the named eligible licences rather than separately metered.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "The increase applies to mailboxes assigned the following eligible licenses:\n\n- Office 365 E5, A5, or G5\n- Microsoft 365 E5, A5, or G5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "For already eligible enabled mailboxes the increase has no new consumption charge, leaving administrative work as the change's cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "If auto-expanding archiving is already enabled, no additional configuration or per-GB charge applies. Existing archive content, retention policies, and holds are unchanged. Verify license eligibility and monitor archive growth.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Open questions: first bullet",
+      "type": "absence",
+      "claim": "The Learn archive pages do not explain what happens to an archive already exceeding 1.5 TB after the eligible licence is removed.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: auto-expanding archive over 1.5 TB eligible license removed downgrade; \"auto-expanding\" \"license removed\" \"3 TB\". Read learn.microsoft.com/purview/autoexpanding-archiving and /purview/enable-autoexpanding-archiving; neither explains already-grown archives after downgrade.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Open questions: final bullet",
       "type": "behaviour",
-      "claim": "The roadmap describes mailboxes becoming inoperative, whereas Learn describes storage stopping at the archive limit.",
+      "claim": "The roadmap describes an inoperative mailbox while Learn describes archive storage stopping, leaving the connection as an open question.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
       "quote": "Should the main archive also reaches its quota, no more data will be stored there, which can result in the primary mailbox also reaching its quota. Then, processing can stop for sending or receiving email and other items.",
       "severity": "minor",
-      "fix": "Remove the final Open questions bullet. Learn now explains the sequence linking the two descriptions: archive storage stops, the main archive and primary mailbox can also reach their quotas, and sending or receiving can stop. The cited https://learn.microsoft.com/purview/autoexpanding-archiving answers the question."
+      "fix": "Remove the final Open questions bullet. The cited https://learn.microsoft.com/purview/autoexpanding-archiving explains that archive storage stopping can lead to the main archive and primary mailbox also reaching their quotas, after which sending or receiving can stop."
     }
   ],
   "precheck": {
-    "at": "2026-12-14T13:45:42.078Z",
+    "at": "2026-12-24T09:11:55.664Z",
     "summary": {
       "links": 5,
       "unreachable": 0,
@@ -1032,6 +1076,12 @@
     {
       "date": "2026-11-26",
       "status": "verified",
+      "version": 5,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
+      "status": "verified-with-gaps",
       "version": 5,
       "model": "gpt-6.1-sol"
     }

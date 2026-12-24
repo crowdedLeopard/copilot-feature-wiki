@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "DSPM (classic) needs a Microsoft 365 E5 or Microsoft Purview Suite licence. Prompts run on Security Copilot, which bills SCUs; eligible Microsoft 365 E5 and E7 customers whose tenants have been enabled receive automatically provisioned Security Copilot capacity; customers without Security Copilot inclusion must provision SCUs."
+  notes: "DSPM (classic) needs a Microsoft 365 E5 or Microsoft Purview Suite licence. Prompts run on Security Copilot, which consumes SCUs; eligible Microsoft 365 E5 and E7 customers whose tenants have been enabled receive automatically provisioned Security Copilot capacity; customers without Security Copilot inclusion must provision SCUs."
 audiences: ["security","compliance","finops"]
 tags: ["purview","dspm","security-copilot","prompt-gallery","role-groups","auditing","security-compute-units"]
 sources:
@@ -43,6 +43,9 @@ sources:
   - title: "Manage security compute unit usage in Security Copilot"
     url: "https://learn.microsoft.com/copilot/security/manage-usage"
     kind: "learn"
+  - title: "Microsoft Security Copilot Frequently Asked Questions"
+    url: "https://learn.microsoft.com/copilot/security/faq-security-copilot"
+    kind: "learn"
   - title: "Understand authentication in Microsoft Security Copilot"
     url: "https://learn.microsoft.com/copilot/security/authentication"
     kind: "learn"
@@ -62,7 +65,7 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember"
     kind: "learn"
 videos: []
-related: ["microsoft-purview-dspm-new-microsoft-purview-data-security-posture-management-experience","microsoft-purview-data-security-posture-management-data-security-posture-agent-in-dspm","role-groups","auditing","microsoft-purview-data-loss-prevention-dlp-policy-change-insights-with-security-copilot"]
+related: ["microsoft-purview-dspm-new-microsoft-purview-data-security-posture-management-experience","microsoft-purview-data-security-posture-management-data-security-posture-agent-in-dspm","role-groups","auditing","security-compute-units"]
 controls:
   - governs: "A switch to show or hide the DSPM Copilot prompt gallery itself"
     scope: "tenant"
@@ -84,7 +87,7 @@ controls:
     scope: "user"
     ui:
       surface: "Security Copilot portal"
-      path: "Home menu > Owner > Role assignment > Add members"
+      path: "Home menu > Owner > Role assignment > Add members > Copilot owner or Copilot contributor"
       docs: "https://learn.microsoft.com/copilot/security/authentication"
     api: null
     note: "Default contributor assignment is the Recommended Microsoft Security roles group; some tenants still have Everyone assigned."
@@ -96,14 +99,14 @@ controls:
       docs: "https://learn.microsoft.com/copilot/security/manage-plugins"
     api: null
     note: "Owners only. Applies to standalone and embedded experiences; restriction takes effect immediately."
-  - governs: "Maximum overage SCUs the tenant can consume beyond provisioned capacity"
-    scope: "tenant"
+  - governs: "Maximum overage SCUs for the selected capacity"
+    scope: "other"
     ui:
       surface: "Security Copilot portal"
       path: "Home menu > Owner > Owner settings > Number of overage units > Change"
       docs: "https://learn.microsoft.com/copilot/security/manage-usage"
     api: null
-    note: "Needs Azure capacity owner or contributor who is also a Security Copilot owner. Can also be changed in the Azure portal."
+    note: "Needs Azure capacity owner or contributor who is also a Security Copilot owner. Also changeable in the Azure portal. This is not an aggregate tenant spending cap: different workspaces can have separate provisioned and overage allocations."
   - governs: "SCU consumption by user, plugin and Copilot experience"
     scope: "tenant"
     ui:
@@ -122,7 +125,7 @@ controls:
     note: "Security Administrator. Prompt and response content is captured only through DSPM for AI."
 confidence: "high"
 created: "2026-11-27"
-updated: "2026-11-27"
+updated: "2026-12-24"
 roadmapModified: "2026-06-25T23:15:45"
 changes:
   - date: "2026-11-27"
@@ -137,19 +140,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 85 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-24"
+    note: "Corrected the overage row: Number of overage units sets the maximum for the selected capacity, not a tenant-wide cap, as SCUs are not shared between workspaces. Noted the FAQ's 0 to 999 overage range and completed the role assignment path."
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-24"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 84
+  claims: 95
+  confirmed: 95
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "d751b6b81c7b2bec1d19be2f6ab7a790"
+  contradicted: 0
+  attempts: 0
+  hash: "8a0741dffce4902edd7597c96b62db06"
 ---
 
 ## What's changing
@@ -162,7 +169,7 @@ The roadmap item is **Launched**, with a target date of August CY2025 and a prev
 
 ## Why it matters
 
-The gallery itself is a convenience, but it lowers the effort of asking Security Copilot pointed questions about named users: their sensitive data activity, possible exfiltration and risk level. That makes two existing decisions more visible: who holds the Data Security Viewer role (which DSPM requires for Security Copilot) together with Security Copilot access, and how much SCU capacity the tenant lets analysts spend. Every prompt and promptbook run is billed in SCUs, and a six-prompt promptbook is six calls.
+The gallery itself is a convenience, but it lowers the effort of asking Security Copilot pointed questions about named users: their sensitive data activity, possible exfiltration and risk level. That makes two existing decisions more visible: who holds the Data Security Viewer role (which DSPM requires for Security Copilot) together with Security Copilot access, and how much SCU capacity the tenant lets analysts spend. Every prompt and promptbook run consumes SCUs, and a six-prompt promptbook is six calls.
 
 If nobody acts, the gallery is simply available to analysts who already meet the prerequisites; Learn describes it as prompts a user chooses to run and documents no separate switch for it. Expect SCU consumption from DSPM to rise if analysts adopt it, and check that the overage setting reflects the budget.
 
@@ -185,8 +192,8 @@ If nobody acts, the gallery is simply available to analysts who already meet the
 ## Cost and licensing
 
 - **Licence.** The DSPM (classic) get-started page states that DSPM needs a Microsoft 365 E5 or Microsoft Purview Suite (formerly Microsoft 365 E5 Compliance) licence. It also requires the organisation to be configured for Security Copilot.
-- **Meter.** Security Copilot bills Security Compute Units. The SCU page lists running embedded Security Copilot experiences among the scenarios that consume SCUs. Eligible Microsoft 365 E5 and E7 customers whose tenants have been enabled receive automatically provisioned Security Copilot capacity; customers without Security Copilot inclusion must provision SCUs. Provisioned SCUs are set up in advance (at least one) and billed per hour; overage SCUs are billed on use, to one decimal place. Generally available and public preview capabilities are both charged. The price per SCU is on Microsoft's Security Copilot pricing page.
-- **Cap.** Overage capacity can be set to a maximum or to unlimited. When provisioned and overage SCUs are both used up, analysts cannot submit more prompts until capacity refreshes the next hour (see the overage row in the controls table).
+- **Meter.** Security Copilot use consumes Security Compute Units. The SCU page lists running embedded Security Copilot experiences among the scenarios that consume SCUs. Eligible Microsoft 365 E5 and E7 customers whose tenants have been enabled receive automatically provisioned Security Copilot capacity; customers without Security Copilot inclusion must provision SCUs. Provisioned SCUs are set up in advance (at least one) and billed per hour; overage SCUs are billed on use, to one decimal place. Generally available and public preview capabilities are both charged. The price per SCU is on Microsoft's Security Copilot pricing page.
+- **Cap.** Overage capacity can be set to a maximum or to unlimited. Microsoft's Security Copilot FAQ instead describes overage SCUs as configurable from 0 to 999. When provisioned and overage SCUs are both used up, analysts cannot submit more prompts until capacity refreshes the next hour (see the overage row in the controls table).
 - **Indirect costs.** Opting in to DSPM turns on analytics in Insider Risk Management and DLP if they are not already on, and the first scan can take up to three days.
 - **Not yet published.** Microsoft publishes no SCU figure for the gallery's prompts; the SCU page gives only worked examples.
 
@@ -222,9 +229,9 @@ If nobody acts, the gallery is simply available to analysts who already meet the
 <tbody>
 <tr><td data-label="Control"><strong>A switch to show or hide the DSPM Copilot prompt gallery itself</strong><br><small>Tenant</small><br><small class="controls__note">Learn documents the gallery as built-in prompts on the DSPM (classic) Overview page with no separate setting, at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who holds the Data Security Viewer role needed for Security Copilot in DSPM</strong><br><small>Group</small><br><small class="controls__note">Choose a role group that holds the Data Security Viewer role, such as Data Security Viewers. Needs the Role management role.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and scopes › Role groups › Role groups for Microsoft Purview solutions › role group › Edit › Edit members of the role group › Choose users <a href="https://learn.microsoft.com/purview/purview-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;&lt;role-group&gt;&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Who can use Security Copilot (Copilot owner or contributor)</strong><br><small>User</small><br><small class="controls__note">Default contributor assignment is the Recommended Microsoft Security roles group; some tenants still have Everyone assigned.</small></td><td data-label="Admin UI"><strong>Security Copilot portal</strong><br>Home menu › Owner › Role assignment › Add members <a href="https://learn.microsoft.com/copilot/security/authentication" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Who can use Security Copilot (Copilot owner or contributor)</strong><br><small>User</small><br><small class="controls__note">Default contributor assignment is the Recommended Microsoft Security roles group; some tenants still have Everyone assigned.</small></td><td data-label="Admin UI"><strong>Security Copilot portal</strong><br>Home menu › Owner › Role assignment › Add members › Copilot owner or Copilot contributor <a href="https://learn.microsoft.com/copilot/security/authentication" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which preinstalled plugins are available to all users or owners only</strong><br><small>Tenant</small><br><small class="controls__note">Owners only. Applies to standalone and embedded experiences; restriction takes effect immediately.</small></td><td data-label="Admin UI"><strong>Security Copilot portal</strong><br>Owner › Plugin settings › preinstalled plugin › All users or Owners only <a href="https://learn.microsoft.com/copilot/security/manage-plugins" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Maximum overage SCUs the tenant can consume beyond provisioned capacity</strong><br><small>Tenant</small><br><small class="controls__note">Needs Azure capacity owner or contributor who is also a Security Copilot owner. Can also be changed in the Azure portal.</small></td><td data-label="Admin UI"><strong>Security Copilot portal</strong><br>Home menu › Owner › Owner settings › Number of overage units › Change <a href="https://learn.microsoft.com/copilot/security/manage-usage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Maximum overage SCUs for the selected capacity</strong><br><small class="controls__note">Needs Azure capacity owner or contributor who is also a Security Copilot owner. Also changeable in the Azure portal. This is not an aggregate tenant spending cap: different workspaces can have separate provisioned and overage allocations.</small></td><td data-label="Admin UI"><strong>Security Copilot portal</strong><br>Home menu › Owner › Owner settings › Number of overage units › Change <a href="https://learn.microsoft.com/copilot/security/manage-usage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>SCU consumption by user, plugin and Copilot experience</strong><br><small>Tenant</small><br><small class="controls__note">Copilot owners. Up to 90 days of data; exportable to Excel. Microsoft documentation differs: the Navigate Security Copilot page lists Usage monitoring directly under Home menu &gt; Owner, alongside Owner settings.</small></td><td data-label="Admin UI"><strong>Security Copilot portal</strong><br>Home menu › Owner settings › Usage monitoring <a href="https://learn.microsoft.com/copilot/security/manage-usage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether Security Copilot activity is logged to the Purview unified audit log</strong><br><small>Tenant</small><br><small class="controls__note">Security Administrator. Prompt and response content is captured only through DSPM for AI.</small></td><td data-label="Admin UI"><strong>Security Copilot portal</strong><br>Home menu › Owner › Owner settings › Logging audit data in Microsoft Purview <a href="https://learn.microsoft.com/copilot/security/audit-log" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -248,12 +255,8 @@ cost: Variable. DSPM needs Microsoft 365 E5 or Microsoft Purview Suite, and ever
 impact: Low. Only data security staff who hold a DSPM role and Security Copilot access see the gallery; end users notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[4].governs; controls[4].scope; Governance controls table / applicability: The Number of overage units control sets the maximum overage SCUs the tenant can consume. | Found: SCUs, whether Provisioned or Overage, can't be shared between Workspaces. For example, if an organization has Workspace A (1 provisioned, three overage) and Workspace B (2 provisioned, five overage) | Fix: Replace the row's governs text with 'Maximum overage SCUs for the selected capacity', change scope to 'other', and add 'This is not an aggregate tenant spending cap: different workspaces can have separate provisioned and overage allocations.' Cite https://learn.microsoft.com/copilot/security/faq-security-copilot and retain the existing Manage usage reference, whose capacity tabs select the capacity being managed. | Source: https://learn.microsoft.com/copilot/security/faq-security-copilot
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Security Copilot role assignment is reached through Home menu > Owner > Role assignment > Add members. | Found: Select Role assignment > Add members. ... Select the Security Copilot role to assign (Copilot owner or Copilot contributor). | Fix: Extend the path to 'Home menu > Owner > Role assignment > Add members > Copilot owner or Copilot contributor'. The existing path reaches the correct dialog but stops before the role selection. The cited Navigate Security Copilot page supplies the Owner step. | Source: https://learn.microsoft.com/copilot/security/authentication
-- [supported, minor] Why it matters; front matter: licensing.notes; Cost and licensing: Meter / cost: Every prompt and promptbook run is billed in SCUs. | Found: Runs a prompt | 3.0 SCUs ... Runs a promptbook | 3.7 SCUs ... Provisioned capacity is billed by the hour while the overage capacity is billed on usage. | Fix: Replace 'Every prompt and promptbook run is billed in SCUs' with 'Every prompt and promptbook run consumes SCUs.' Add to the Meter paragraph: 'For enabled Microsoft 365 E5 and E7 inclusion tenants, usage deducts from included monthly capacity rather than generating hourly capacity charges.' Cite https://learn.microsoft.com/copilot/security/security-copilot-inclusion, which states that default capacity 'isn't billed hourly' and its displayed cost values are 'informational only, not charges'. | Source: https://learn.microsoft.com/copilot/security/security-compute-units-capacity
-- [supported, minor] Cost and licensing: Cap; Governance guidance: Before rollout / cost: Overage capacity can be set to a maximum or unlimited. | Found: Can be configured with a maximum limit or set to unlimited | Fix: After this sentence, add: 'Microsoft's Security Copilot FAQ instead describes overage SCUs as configurable from 0 to 999.' Cite https://learn.microsoft.com/copilot/security/faq-security-copilot. The cited capacity page supports the unlimited option, but the FAQ gives a different limit. | Source: https://learn.microsoft.com/copilot/security/security-compute-units-capacity
+- [supported, minor] Cost and licensing: Meter / cost: Microsoft publishes SCU pricing on its Security Copilot pricing page. | Found: You'll be charged for 4 SCUs (at $4 per provisioned SCU) plus 3.2 SCUs (at $6 per overage SCU), totaling $35.20 for that hour. | Fix: Add https://azure.microsoft.com/pricing/details/microsoft-security-copilot/ to sources with the title 'Microsoft Security Copilot pricing'; no change to the pricing sentence is needed. | Source: https://azure.microsoft.com/pricing/details/microsoft-security-copilot/
 -->

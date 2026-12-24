@@ -77,10 +77,12 @@ changes:
     note: "Corrected the licensing paragraph: the Learn feature page requires a tenant E5 licence for the sensitivity-label and web-search DLP controls at the Copilot and Cowork location; reworded the cost rationale's plan list."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

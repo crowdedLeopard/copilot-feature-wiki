@@ -98,15 +98,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -218,9 +220,9 @@ cost: Low. Learn describes Insider Risk Management as included in a wide selecti
 impact: Medium. Insider Risk Management analysts and investigators notice it in the alert details; other users do not see it. The users named in alerts are affected indirectly, because more of their profile is shown to reviewers.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing, preview description and source comparison; Scope: Where; Open questions / availability: Learn describes the profile details and unified alert experience as preview. | Found: The following additional user profile signals are available in the unified alert experience (preview). | Fix: Replace the blanket Learn preview description with: 'The users dashboard documentation still calls these additional signals part of the unified alert experience (preview). The activities documentation now labels the sections Alerts and User profile details without preview labels.' Apply this distinction in What's changing, Scope and the preview open question; both URLs are already cited. | Source: https://learn.microsoft.com/purview/insider-risk-management-users
-- [supported, minor] What's changing, navigation path; Governance guidance: At rollout / admin-path: The documented route is Microsoft Purview portal > Insider Risk Management > Alerts (preview) > alert > User details > View user details. | Found: To access, select an alert on the **Alerts (preview)** tab, scroll down to **User details**, and select **View user details** | Fix: Use 'Microsoft Purview portal > Insider Risk Management > Alerts > alert > User details > View user details' in both navigation instructions, following https://learn.microsoft.com/purview/insider-risk-management-activities. Add: 'The users dashboard documentation still calls the tab Alerts (preview).' The existing route is supported by the users page, but the activities page now says Alerts. | Source: https://learn.microsoft.com/purview/insider-risk-management-users
+- [supported, minor] What's changing: preview description; Scope: Where; Open questions / availability: Learn describes the profile details and unified alert experience as preview. | Found: The following additional user profile signals are available in the unified alert experience (preview). | Fix: In What's changing, Scope and the preview open question, distinguish the sources: 'The users dashboard documentation still calls these additional signals part of the unified alert experience (preview). The activities documentation labels the sections Alerts and User profile details without preview labels.' Both https://learn.microsoft.com/purview/insider-risk-management-users and https://learn.microsoft.com/purview/insider-risk-management-activities are already cited. | Source: https://learn.microsoft.com/purview/insider-risk-management-users
+- [supported, minor] What's changing: navigation; Governance guidance: At rollout / admin-path: The route is Microsoft Purview portal > Insider Risk Management > Alerts (preview) > alert > User details > View user details. | Found: To access, select an alert on the **Alerts (preview)** tab, scroll down to **User details**, and select **View user details** | Fix: Use 'Microsoft Purview portal > Insider Risk Management > Alerts > alert > User details > View user details' in both instructions, following https://learn.microsoft.com/purview/insider-risk-management-activities. Add: 'The users dashboard documentation still calls the tab Alerts (preview).' The existing route is supported by the users page, but the activities page gives the newer label. | Source: https://learn.microsoft.com/purview/insider-risk-management-users
 -->

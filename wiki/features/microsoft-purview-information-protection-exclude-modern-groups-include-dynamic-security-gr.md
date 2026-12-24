@@ -105,15 +105,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -208,9 +210,9 @@ cost: Low. Manual sensitivity labelling is included in the plans the Microsoft P
 impact: Low. Purview administrators notice it when editing label policies. Users may notice changes to available labels or policy settings when an admin retargets a policy or a targeted group membership changes.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls / admin-path: The policy-order path is Microsoft Purview portal > Solutions > Information Protection > Publishing policies > policy > Actions. | Found: To change the order of a label policy, select ... for Actions, and then select one of the reordering options. | Fix: Complete controls[2].ui.path and the matching rendered path as 'Solutions > Information Protection > Publishing policies > policy > Actions > Move up or Move down'. https://learn.microsoft.com/purview/sensitivity-labels#label-policy-priority-order-matters names these options. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
-- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Publishing exclusions and non-email-enabled group scopes do not change who is granted access to encrypted content. | Found: If the label applies protection, these publishing settings don't change who is granted access to the protected content. | Fix: Add https://learn.microsoft.com/purview/encryption-sensitivity-labels to sources and cite its 'Assign permissions now' section for the statement that publishing exclusions and non-email-enabled group scopes do not change access to protected content. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Publishing exclusions and non-email-enabled security-group scopes do not change who is granted access to protected content. | Found: If the label applies protection, these publishing settings don't change who is granted access to the protected content. | Fix: Add https://learn.microsoft.com/purview/encryption-sensitivity-labels to sources and cite its 'Assign permissions now' section for the statement that publishing exclusions and non-email-enabled group scopes do not change access to protected content. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] controls[2].ui; Governance controls / admin-path: Policy ordering is reached through Microsoft Purview portal > Solutions > Information Protection > Publishing policies > policy > Actions. | Found: To change the order of a label policy, select ... for Actions, and then select one of the reordering options. | Fix: Complete controls[2].ui.path and the matching rendered path as 'Solutions > Information Protection > Publishing policies > policy > Actions > Move up or Move down'. The cited overview https://learn.microsoft.com/purview/sensitivity-labels#label-policy-priority-order-matters names those options. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
 -->
