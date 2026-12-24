@@ -110,14 +110,16 @@ changes:
     note: "Corrected minor findings: added the education guide's differing A5 trainable-classifier licensing statement, the endpoint rule for reusing previously classified results, and the endpoint on-demand classification sources."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 111 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 132 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-13"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 111
-  confirmed: 111
+  claims: 132
+  confirmed: 132
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -106,15 +106,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-13"
+  status: "verified-with-gaps"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 93
-  confirmed: 93
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -216,4 +218,11 @@ Microsoft has not stated what happens on arrival. No source says that who can op
 risk: Low. The drilldown is an aggregated view inside the dashboard, and Microsoft Learn says metrics are not shown for groups smaller than the minimum group size, which defaults to 10 employees.
 cost: Low. Learn says dashboard users need no paid Viva Insights or Copilot licence; the cost is admin time keeping the manager hierarchy accurate. Licensing specific to this drilldown is not yet published.
 impact: Medium. Leaders, enabled managers and their delegates who use the Copilot Dashboard notice it; other employees see no change.
+-->
+
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing: organisational data upload roles / role: An Insights admin or Global admin can replace the default hierarchy by uploading organizational data. | Found: If your Insights admin uploads a .csv file with the attribute of ManagerID, the "Your Group" data in the filter will update. | Fix: After this sentence add: 'Microsoft's migration guidance says that, after a tenant moves to Microsoft 365 Organizational Data Service, only an Organizational Data Source Administrator or Global admin can upload organizational data, through the Microsoft 365 admin center rather than the Viva Insights web app.' Cite https://learn.microsoft.com/viva/insights/advanced/admin/upload-org-data-admin-center, whose Key changes section gives this different requirement. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
+- [supported, minor] Risk assessment: Security & identity / behaviour: Uploading organizational data permanently changes the dashboard source from Entra ID to the uploaded file. | Found: If you upload an organizational data file, this permanently changes the source of the Copilot Dashboard data from Microsoft Entra ID to the data file, including data for the Scope and Organization filters. | Fix: Replace the permanence clause with: 'The Copilot Dashboard page describes an uploaded organizational file as permanently replacing Entra data, but the migration FAQ also links to steps for resuming Entra synchronization for ManagerId or Organization after removing uploaded data.' Retain the regular-upload advice and cite https://learn.microsoft.com/viva/insights/advanced/admin/upload-org-data-admin-center, General FAQ Q7, which says 'If you want Viva insights to continue syncing from Entra for ManagerId or Organization, use these steps.' | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
 -->

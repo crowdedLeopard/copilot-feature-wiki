@@ -176,18 +176,20 @@ changes:
     note: "Correction: the Copilot Studio row and Scope now give the Business Apps selection under Sources on the Work IQ tool (not selected by default) instead of the preview-workloads switch, the preview label is removed, and action is now act-now."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 118 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 110 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 8
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-13"
+  status: "held"
+  date: "2026-12-24"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 118
-  confirmed: 118
+  claims: 110
+  confirmed: 109
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "97c2b42225e317d7de84eb4c8d18143a"
 ---
 
@@ -307,9 +309,11 @@ cost: Variable. Learn says charges follow the experience used: Copilot Credits f
 impact: Medium. Users of model-driven apps in environments where Work IQ is on notice it first. Learn says it is on by default only in new public production environments, and has deferred switching on existing ones.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[5].ui; Governance controls table / admin-path: Business Apps workload selection is under Copilot Studio > agent > Build > Tools > Work IQ > Sources > Business Apps. | Found: On the **Build** tab, under **Plugins**, select **Work IQ**. | Fix: Replace controls[5].ui.path and the matching table path with 'agent > Build > Plugins > Work IQ > Sources > Business Apps'. The cited article now places Work IQ under Plugins, not Tools. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: App Access configuration is reached through Power Platform admin center > Security > Identity & access > App Access Control > environment > Enable > Save. | Found: Select **Enable**, and then select **Save**. ... Return to the environment and select the applications you want to block from accessing the environment. | Fix: Complete controls[3].ui.path and the matching table path as 'Security > Identity & access > App Access Control > environment > Enable > Save > environment > application', retaining the existing note that the selected applications are those to block. The cited article explicitly requires returning to select applications after saving. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access
-- [supported, minor] controls[5].note; Scope: Copilot Studio; Governance controls table / default: The Work IQ key-features section says Business Apps is not selected by default. | Found: **Business Apps** isn't selected by default. ... All available workloads are selected by default. | Fix: After the existing Business Apps default statement, add: 'The same article also says all available workloads are selected by default; verify the selection in your agent.' This reports the conflicting introduction and Select workloads wording without discarding the explicit Business Apps exception, also supported by https://learn.microsoft.com/microsoft-agent-365/tooling-servers-overview. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: App Access is reached in Power Platform admin center > Security > Identity & access > App Access Control > environment > Enable > Save. | Found: Select **Enable**, and then select **Save**. 6. Return to the environment and select the applications you want to block from accessing the environment. | Fix: Complete controls[3].ui.path and the matching table path as 'Security > Identity & access > App Access Control > environment > Enable > Save > environment > application'. The existing note already explains that the selected applications are those to block. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access
+- [supported, minor] controls[5].note; Scope: Copilot Studio; Governance controls table / default: The Work IQ key-features section says Business Apps is not selected by default. | Found: **Business Apps** isn't selected by default. ... All available workloads are selected by default. | Fix: After the existing Business Apps default statement, add: 'The same article also says all available workloads are selected by default; verify the selection in your agent.' The Agent 365 tooling-servers-overview article also explicitly supports the Business Apps exception. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
 -->

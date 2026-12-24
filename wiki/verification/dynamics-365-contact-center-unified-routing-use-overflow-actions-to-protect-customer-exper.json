@@ -3,7 +3,7 @@
   "roadmapId": 576607,
   "title": "Dynamics 365 Contact Center: overflow actions for direct inward dialed calls",
   "status": "verified-with-gaps",
-  "date": "2026-12-18",
+  "date": "2026-12-24",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 89,
-    "confirmed": 88,
+    "claims": 83,
+    "confirmed": 82,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
     "minor": 4
   },
-  "summary": "The briefing passes: its roadmap facts, opt-in setup, licensing description and publishing-time credit consumption are supported. The assertion that voicemail is the only unconfigured fallback is not established; the control paths and API note also need small clarifications.",
+  "summary": "The briefing passes: the roadmap facts, optional setup, licensing prerequisites and publication-based credit consumption are supported. Its claim that an unconfigured missed direct call has no fallback other than voicemail is too absolute; the control paths and API note also need minor clarification.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: roadmapId; title",
-      "type": "record",
-      "claim": "Roadmap item 576607 concerns overflow actions for direct inward calls in Dynamics 365 Contact Center.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Dynamics 365 Contact Center: Unified routing - Use overflow actions to protect customer experience for direct inward calls",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The record lists Microsoft Copilot (Microsoft 365) and Dynamics 365 Contact Center as products.",
+      "claim": "The record lists Microsoft Copilot (Microsoft 365) and Dynamics 365 Contact Center.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Contact Center\"]",
@@ -47,18 +36,18 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is October CY2026.",
@@ -69,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is June CY2026.",
@@ -80,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
@@ -91,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists the Web platform.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -102,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phases are General Availability and Preview.",
+      "claim": "The record lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -113,120 +102,76 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "What's changing: first paragraph",
       "type": "record",
-      "claim": "The roadmap says direct inward dialing overflow uses conversation orchestration and administrator-defined fallback actions.",
+      "claim": "The roadmap says orchestration detects busy, offline, rejecting and unanswered direct calls.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Overflow for direct inward dialing leverages conversation orchestration to detect key direct inward dialing-related events",
+      "quote": "detect key direct inward dialing-related events—such as the representative being busy, offline, rejecting the call, or failing to answer—and apply administrator-defined fallback actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "The roadmap describes configuration at the global or inbound profile level.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Administrators configure natural language playbooks using conversation orchestration at the global or inbound profile level",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing: first paragraph",
+      "where": "What's changing: second paragraph; Open questions",
       "type": "record",
-      "claim": "The roadmap names the representative being busy as an event the feature detects.",
+      "claim": "The roadmap includes offering a direct callback among fallback actions.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "such as the representative being busy, offline, rejecting the call, or failing to answer",
+      "quote": "The actions include offering a direct callback to the caller",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing: first paragraph",
-      "type": "record",
-      "claim": "The roadmap names the representative being offline as an event the feature detects.",
+      "where": "title; summary; What's changing: first paragraph",
+      "type": "behaviour",
+      "claim": "Administrators can configure fallback actions for direct inward dialed calls that cannot reach the representative.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "such as the representative being busy, offline, rejecting the call, or failing to answer",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
+      "quote": "By using conversation orchestration playbooks, you can extend the default behavior beyond voicemail and set up custom overflow actions that run when a direct call can't reach the intended representative.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing: first paragraph",
-      "type": "record",
-      "claim": "The roadmap names rejection of the call as an event the feature detects.",
+      "where": "What's changing: first paragraph; Why it matters",
+      "type": "behaviour",
+      "claim": "A direct inward dialed call goes to a representative's personal direct line instead of through a main support line or queue.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "such as the representative being busy, offline, rejecting the call, or failing to answer",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
+      "quote": "Direct inward dialed calls are phone calls from a customer that go to a specific service representative’s direct phone line via a personal number assigned to them instead of through a main support line or queue.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
       "where": "What's changing: first paragraph",
-      "type": "record",
-      "claim": "The roadmap names failure to answer as an event the feature detects.",
+      "type": "behaviour",
+      "claim": "Conversation orchestration uses administrator-defined natural language playbooks that respond to conversation events.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "such as the representative being busy, offline, rejecting the call, or failing to answer",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "A playbook consists of a trigger event and a set of conditions and actions to run when the trigger event occurs.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing: second paragraph",
-      "type": "record",
-      "claim": "The roadmap describes global-level playbook configuration.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Administrators configure natural language playbooks using conversation orchestration at the global or inbound profile level",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing: second paragraph",
-      "type": "record",
-      "claim": "The roadmap describes inbound-profile-level playbook configuration.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Administrators configure natural language playbooks using conversation orchestration at the global or inbound profile level",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing: second paragraph; Open questions",
-      "type": "record",
-      "claim": "The roadmap names offering a direct callback as an overflow action.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The actions include offering a direct callback to the caller, sending them to voicemail, transferring the call to another queue or external number, or ending the call.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing: first paragraph; Why it matters",
-      "type": "behaviour",
-      "claim": "A direct inward dialed call goes to a representative's personal direct line instead of a main support line or queue.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
-      "quote": "Direct inward dialed calls are phone calls from a customer that go to a specific service representative's direct phone line via a personal number assigned to them instead of through a main support line or queue.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "summary; What's changing",
-      "type": "behaviour",
-      "claim": "Administrators define conversation orchestration logic through natural-language playbooks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Administrators define the logic by using natural-language playbooks, and conversation orchestration handles the execution.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The printed Copilot Service admin center path reaches the direct inbound overflow template.",
+      "claim": "The printed Copilot Service admin center path reaches the Handle overflow for direct inbound call template.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "In the site map of Copilot Service admin center, in Customer support, select Conversation Orchestration. Select Prompt gallery, and select Overflow handling > Handle overflow for direct inbound call.",
@@ -234,10 +179,10 @@
       "fix": "Extend both printed paths to 'Customer support > Conversation Orchestration > Prompt gallery > Overflow handling > Handle overflow for direct inbound call > Build playbook > overflow action'. Retain the note to choose and save the inbound-profile scope first."
     },
     {
-      "n": 20,
-      "where": "What's changing; Scope; Governance guidance",
+      "n": 15,
+      "where": "What's changing: second paragraph; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "The playbook can apply to all inbound profiles.",
+      "claim": "The playbook can cover all inbound profiles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "Choose one of the scopes for the playbook: All inbound profiles",
@@ -245,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Scope; Governance guidance",
+      "n": 16,
+      "where": "What's changing: second paragraph; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "The playbook can apply to a list of inbound profiles.",
+      "claim": "The playbook can cover a list of inbound profiles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "List of inbound profiles",
@@ -256,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Scope; Governance guidance",
+      "n": 17,
+      "where": "What's changing: second paragraph; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "The playbook can apply to all inbound profiles except selected exclusions.",
+      "claim": "The playbook can cover all inbound profiles except selected exclusions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "All inbound profiles except",
@@ -267,32 +212,21 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "controls[0].note; Governance controls table",
+      "n": 18,
+      "where": "summary; What's changing; controls[0].note; Governance guidance",
       "type": "behaviour",
-      "claim": "The administrator saves the inbound-profile scope before selecting actions in Build playbook.",
+      "claim": "User rejects notification is one of the three conditions for which an overflow action is selected.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
-      "quote": "Save your selection. In Build playbook, select the overflow action for each of the following conditions:",
+      "quote": "In Build playbook, select the overflow action for each of the following conditions: User rejects notification",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Governance guidance; Governance controls",
+      "n": 19,
+      "where": "summary; What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "User rejects notification is one of the three direct-call overflow conditions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
-      "quote": "User rejects notification",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; Governance guidance; Governance controls",
-      "type": "behaviour",
-      "claim": "User isn't available is one of the three direct-call overflow conditions.",
+      "claim": "User isn't available is a direct-call overflow condition.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "User isn't available",
@@ -300,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Governance guidance; Governance controls",
+      "n": 20,
+      "where": "summary; What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "User notification times out is one of the three direct-call overflow conditions.",
+      "claim": "User notification times out is a direct-call overflow condition.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "User notification times out",
@@ -311,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 21,
       "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Transfer to another queue is a documented direct-call overflow action.",
+      "claim": "The direct-call playbook can transfer a call to another queue.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "The available actions are: Transfer to another queue",
@@ -322,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 22,
       "where": "What's changing; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "End the conversation is a documented direct-call overflow action.",
+      "claim": "The direct-call playbook can end the conversation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "End the conversation",
@@ -333,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 23,
       "where": "What's changing; Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "Send to voicemail is a documented direct-call overflow action.",
+      "claim": "The direct-call playbook can send the caller to voicemail.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "Send to voicemail",
@@ -344,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 24,
       "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Transfer to an external number can automatically send a direct caller to an outside number.",
+      "claim": "The direct-call playbook can transfer to an external number, including an after-hours number.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "If the call times out, forward it to an external after-hours number.",
@@ -355,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 25,
       "where": "What's changing: second paragraph; Open questions",
       "type": "behaviour",
-      "claim": "The conversation orchestration page includes offering callback for direct-dial overflow, unlike the overflow page's four-action list.",
+      "claim": "The orchestration page includes callback for the direct-dial scenario whereas the overflow page's four-action list omits it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
       "quote": "Help direct-dial callers when the intended representative is unavailable ... The overflow action can be transferring to another queue or external number, offering callback or voicemail, keeping the conversation unassigned, or ending the conversation.",
@@ -366,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 26,
       "where": "What's changing: second paragraph",
       "type": "behaviour",
-      "claim": "The conversation orchestration page includes keeping the conversation unassigned among the direct-dial overflow treatments.",
+      "claim": "The orchestration page also includes keeping the conversation unassigned among actions for the direct-dial scenario.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
       "quote": "The overflow action can be transferring to another queue or external number, offering callback or voicemail, keeping the conversation unassigned, or ending the conversation.",
@@ -377,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 27,
       "where": "What's changing: third paragraph; Why it matters; Governance controls",
       "type": "default",
-      "claim": "Learn says a direct call unanswered because the representative is busy or away usually goes to voicemail by default.",
+      "claim": "Learn says an unanswered direct call usually goes to voicemail by default when the representative is busy or away.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "By default, if a representative doesn't answer these calls because they're busy or away, the call usually goes to voicemail.",
@@ -388,18 +322,7 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "The new playbook is administrator opt-in and does not become active until publication.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Draft | The playbook is saved but not active. You can make changes freely. | Active | The playbook is published and actively orchestrates conversations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
+      "n": 28,
       "where": "Why it matters: first paragraph",
       "type": "behaviour",
       "claim": "A missed direct call has no fallback beyond voicemail unless someone configures one.",
@@ -410,21 +333,21 @@
       "fix": "Replace the first sentence with: 'A direct line bypasses the queue; Learn says that by default an unanswered call usually goes to voicemail when the representative is busy or away.'"
     },
     {
-      "n": 36,
-      "where": "Why it matters; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "A published playbook automatically runs the configured overflow action when its condition is met.",
+      "n": 29,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "This optional control is admin-opt-in and does not change call handling until an administrator publishes a playbook.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
-      "quote": "If they're not, the system evaluates the conditions you set in the playbook and triggers the corresponding overflow action.",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "Conversation orchestration consumes Copilot credits only when you publish a playbook, which makes the configured orchestration logic active for use.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 30,
       "where": "Why it matters: second paragraph; rationale: impact",
       "type": "behaviour",
-      "claim": "Saving a playbook as a draft leaves it inactive.",
+      "claim": "A saved draft playbook is not active.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
       "quote": "Draft | The playbook is saved but not active. You can make changes freely.",
@@ -432,76 +355,21 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Governance guidance: At rollout",
+      "n": 31,
+      "where": "Why it matters; Risk assessment: Data exposure, Autonomy & actions",
       "type": "behaviour",
-      "claim": "Save and publish is the documented activation step for the direct-call playbook.",
+      "claim": "The published playbook runs the corresponding action automatically when a configured condition is met.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
-      "quote": "Save and publish the playbook.",
+      "quote": "If they're not, the system evaluates the conditions you set in the playbook and triggers the corresponding overflow action.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Why it matters; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "A language model converts the natural-language playbook into a structured runtime format.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "The system uses a language model to convert them to a structured runtime format.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "behaviour",
-      "claim": "The converted output might not fully capture the intended playbook logic.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "the converted output might not fully capture the intended playbook logic.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance",
-      "type": "behaviour",
-      "claim": "Deviations from intended playbook logic can be identified only during runtime.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Any deviations can be identified only during runtime. Administrators should test and monitor runtime behavior and revise the playbook if orchestration doesn't work as intended.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Save & publish immediately publishes edits of an active playbook to live routing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "For active playbooks: Select Save & publish to save and immediately publish your changes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The Save button is disabled for active playbooks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "The Save button is disabled for active playbooks to prevent unintended changes to live routing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
+      "n": 32,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Voicemail lets callers leave a recording for a representative after an unanswered direct call.",
+      "claim": "Sending a caller to voicemail enables them to leave a recording.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/voice-channel-voicemail",
       "quote": "If a service representative misses a direct call to their inbound profile number and voicemail is configured, the system presents an option to the customer to record a voicemail.",
@@ -509,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 33,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The individual voicemail custom assignment rule matches representatives by direct inward call number.",
+      "claim": "The custom individual-voicemail assignment rule assigns voicemail based on the representative's direct inward call number.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/voice-channel-voicemail",
       "quote": "The custom assignment rule assigns the voicemail to a representative based on their direct inward call number.",
@@ -520,7 +388,7 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 34,
       "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls",
       "type": "role",
       "claim": "Configuring conversation orchestration requires the System administrator or Omnichannel administrator role.",
@@ -531,65 +399,120 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 35,
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "A language model converts a natural language playbook into a structured runtime format.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "The system uses a language model to convert them to a structured runtime format.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The converted playbook output might not fully capture the intended logic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "the converted output might not fully capture the intended playbook logic.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "behaviour",
+      "claim": "Deviations from intended playbook logic can be identified only at runtime.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "Any deviations can be identified only during runtime.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Save & publish immediately publishes edits to an active playbook and changes live routing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "For active playbooks: Select Save & publish to save and immediately publish your changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The Save button is disabled for active playbooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "The Save button is disabled for active playbooks to prevent unintended changes to live routing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Learn directs administrators to a custom query for direct-call overflow diagnostics.",
+      "claim": "Learn documents viewing overflow diagnostics using a custom query.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
-      "quote": "View diagnostics for overflow handling: You can view the diagnostics information by using a custom query.",
+      "quote": "View diagnostics for overflow handling\n\nYou can view the diagnostics information by using a custom query.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The linked diagnostics page supplies conversation-level custom queries for orchestration overflow scenarios.",
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Specific licensing requirements apply to configuring and using conversation orchestration in Dynamics 365 Contact Center.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/guidance/resources/conversation-diagnostics-sample-queries",
-      "quote": "Use the following query to view conversation-level diagnostics for dynamic prioritization and overflow scenarios that you can configure by using conversation orchestration.",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "Specific licensing requirements apply to configure and use conversation orchestration in Dynamics 365 Contact Center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 42,
+      "where": "Cost and licensing; Governance guidance: Before rollout; Open questions",
+      "type": "licensing",
+      "claim": "The orchestration prerequisites refer readers to the Dynamics 365 Licensing Guide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "Learn more in Dynamics 365 Licensing Guide.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: first paragraph; Open questions",
+      "type": "absence",
+      "claim": "The orchestration setup page does not itself name the required licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dynamics 365 conversation orchestration direct inward dial playbook publish Copilot credits rate exemption license. Read the orchestration setup page and its prerequisites; they refer to the Licensing Guide without naming a licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
       "where": "front matter: licensing.model",
       "type": "licensing",
       "claim": "The mixed licensing model reflects licensing requirements together with consumption-based billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Specific licensing requirements apply to configure and use conversation orchestration in Dynamics 365 Contact Center. Learn more in Dynamics 365 Licensing Guide. ... Set up consumption-based billing.",
+      "quote": "Specific licensing requirements apply to configure and use conversation orchestration in Dynamics 365 Contact Center. ... Set up consumption-based billing.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; Open questions",
-      "type": "licensing",
-      "claim": "The conversation orchestration prerequisites refer readers to the Dynamics 365 Licensing Guide for specific licensing requirements.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Specific licensing requirements apply to configure and use conversation orchestration in Dynamics 365 Contact Center. Learn more in Dynamics 365 Licensing Guide.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing: first paragraph; Open questions",
-      "type": "licensing",
-      "claim": "The conversation orchestration setup page does not itself name the required licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Specific licensing requirements apply to configure and use conversation orchestration in Dynamics 365 Contact Center. Learn more in Dynamics 365 Licensing Guide.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "summary; Cost and licensing; rationale: cost",
+      "n": 45,
+      "where": "Cost and licensing: second paragraph; tags; rationale: cost",
       "type": "cost",
-      "claim": "Conversation orchestration is metered in Copilot credits.",
+      "claim": "The consumption meter is Copilot credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
       "quote": "Conversation orchestration consumes Copilot credits only when you publish a playbook",
@@ -597,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 46,
       "where": "summary; Why it matters; Cost and licensing; Governance guidance; rationale: cost",
       "type": "cost",
-      "claim": "Publication is the point at which conversation orchestration consumes Copilot credits.",
+      "claim": "Publishing a direct-call playbook consumes Copilot credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
       "quote": "Conversation orchestration consumes Copilot credits only when you publish a playbook, which makes the configured orchestration logic active for use.",
@@ -608,7 +531,7 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 47,
       "where": "Cost and licensing: second paragraph",
       "type": "cost",
       "claim": "A published playbook can process any number of conversations without additional Copilot credit consumption.",
@@ -619,7 +542,7 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 48,
       "where": "Cost and licensing: second paragraph",
       "type": "cost",
       "claim": "Saving a draft does not consume Copilot credits.",
@@ -630,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 49,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Consumption-based billing is a prerequisite for conversation orchestration.",
+      "claim": "Consumption-based billing must be set up as a prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
       "quote": "Set up consumption-based billing.",
@@ -641,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Cost and licensing; rationale: cost",
+      "n": 50,
+      "where": "Cost and licensing: second paragraph; rationale: cost",
       "type": "cost",
-      "claim": "Dynamics 365 supports prepaid capacity as a consumption billing model.",
+      "claim": "Dynamics 365 supports prepaid capacity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/setup-pay-as-you-go",
       "quote": "Dynamics 365 supports two billing models: prepaid capacity and pay-as-you-go.",
@@ -652,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Cost and licensing; rationale: cost",
+      "n": 51,
+      "where": "Cost and licensing: second paragraph; rationale: cost",
       "type": "cost",
-      "claim": "Dynamics 365 supports pay-as-you-go as a consumption billing model.",
+      "claim": "Dynamics 365 supports pay-as-you-go billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/setup-pay-as-you-go",
       "quote": "Dynamics 365 supports two billing models: prepaid capacity and pay-as-you-go.",
@@ -663,9 +586,9 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 52,
       "where": "Cost and licensing: second paragraph",
-      "type": "behaviour",
+      "type": "licensing",
       "claim": "Both billing models require linking the Dynamics 365 environment to a Power Platform environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/setup-pay-as-you-go",
@@ -674,7 +597,7 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 53,
       "where": "Cost and licensing: second paragraph",
       "type": "licensing",
       "claim": "Pay-as-you-go requires an Azure subscription.",
@@ -685,21 +608,21 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "n": 54,
+      "where": "licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "No numeric publishing credit rate for the direct-call playbook was found published.",
+      "claim": "A credit rate specifically for publishing a direct-call playbook is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"conversation orchestration\" \"credits\" \"publish\" rate; \"conversation orchestration\" \"credits per\". Read orchestration setup, overflow credit rules and consumption billing. Setup links an estimator but states no numeric publishing rate.",
+      "quote": "Searched: conversation orchestration direct inward dial playbook publish Copilot credits rate exemption license; \"conversation orchestration\" \"Copilot\" \"credits\" \"rate\". Read orchestration setup, overflow, billing setup and Copilot Studio Billing rates; no direct-call publish rate found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 55,
       "where": "Cost and licensing: third paragraph",
       "type": "cost",
-      "claim": "The documented credit exemption for in-queue overflow playbooks requires a single branch.",
+      "claim": "The documented in-queue credit exemption requires a single branch.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "An upgraded or newly created playbook doesn't use Copilot credits if it meets all of these conditions: It has one branch only.",
@@ -707,10 +630,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 56,
       "where": "Cost and licensing: third paragraph",
       "type": "cost",
-      "claim": "The in-queue exemption requires that the branch contain only the waiting time in queue exceeds condition.",
+      "claim": "The exemption requires the branch to contain only the waiting-time-in-queue condition.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "The branch contains the waiting time in queue exceeds condition only.",
@@ -718,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 57,
       "where": "Cost and licensing: third paragraph",
       "type": "cost",
-      "claim": "The in-queue credit exemption requires that the playbook use no context variables.",
+      "claim": "The exemption also requires no context variables.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "The playbook doesn't use context variables.",
@@ -729,29 +652,18 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 58,
       "where": "Cost and licensing: third paragraph; Open questions",
       "type": "absence",
-      "claim": "No credit exemption is stated for the direct-call playbook's rejection, availability and timeout conditions.",
+      "claim": "Learn states no credit exemption for the direct-call playbook, whose conditions differ from the exempt wait-time condition.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"direct inward\" \"playbook\" \"exemption\"; \"conversation orchestration\" \"credits\" \"publish\" rate. Read overflow's credit exemption and direct-call setup, plus conversation orchestration setup; none states a direct-call exemption.",
+      "quote": "Searched: Dynamics 365 conversation orchestration direct inward dial playbook publish Copilot credits rate exemption license. Read orchestration setup and overflow, including credit usage and the direct-call conditions; found no direct-call exemption.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Cost and licensing: third paragraph",
-      "type": "cost",
-      "claim": "An edit saved to an active playbook republishes it, so the advice treats that edit as another publishing event.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "For active playbooks: Select Save & publish to save and immediately publish your changes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
+      "n": 59,
       "where": "Scope: first paragraph",
       "type": "availability",
       "claim": "Conversation orchestration is available for voice and messaging channels.",
@@ -762,21 +674,21 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 60,
       "where": "Scope: first paragraph",
       "type": "behaviour",
-      "claim": "The direct-call scenario requires a configured voice channel.",
+      "claim": "This direct-call scenario requires a configured voice channel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
-      "quote": "Prerequisites for direct inward dialed calls: Voice channel is configured.",
+      "quote": "Prerequisites for direct inward dialed calls\n\nVoice channel is configured.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
+      "n": 61,
       "where": "Scope: first paragraph; controls[1].note",
       "type": "behaviour",
-      "claim": "The scenario requires direct inward dialing set up through inbound profiles for representatives.",
+      "claim": "Direct inward dial must be set up through inbound profiles for service representatives.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "Direct inward dial is set up using inbound profiles for service representatives.",
@@ -784,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 62,
       "where": "Scope: first paragraph",
       "type": "behaviour",
-      "claim": "Conversation orchestration must be available to configure the scenario.",
+      "claim": "Conversation orchestration must be available as a scenario prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "Conversation orchestration is available.",
@@ -795,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 63,
       "where": "Scope: first paragraph",
       "type": "behaviour",
-      "claim": "At least one queue must be set up for transfer scenarios.",
+      "claim": "At least one queue must be set up to handle transfer scenarios.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "At least one queue is set up to handle transfer scenarios.",
@@ -806,7 +718,7 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 64,
       "where": "Scope: first paragraph",
       "type": "behaviour",
       "claim": "External phone numbers must be set up to transfer calls externally.",
@@ -817,10 +729,10 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "controls[1].note; Scope",
+      "n": 65,
+      "where": "controls[1].note; Scope: second paragraph",
       "type": "behaviour",
-      "claim": "Creating an inbound profile requires an enabled geographic personal number already assigned to the representative.",
+      "claim": "Creating an inbound profile requires a configured, enabled geographic personal number assigned to the representative.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-outbound-inbound-profiles",
       "quote": "To create inbound profiles, you have configured and enabled a geographic type of personal number and assigned to the representative via the Omnichannel tab in user settings.",
@@ -828,7 +740,18 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 66,
+      "where": "Governance controls: last paragraph",
+      "type": "behaviour",
+      "claim": "Inbound profiles configure call behaviour for already-assigned personal numbers rather than assigning representatives their direct numbers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-outbound-inbound-profiles",
+      "quote": "On the Phone number page, select a personal number in the Number list, and select Next.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
       "where": "Scope: second paragraph",
       "type": "behaviour",
       "claim": "Direct inward dialing does not use unified routing.",
@@ -839,7 +762,7 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 68,
       "where": "Scope: second paragraph",
       "type": "behaviour",
       "claim": "Direct calls to representatives are not tracked in unified routing historical analytics.",
@@ -850,7 +773,7 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 69,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
       "claim": "Support experience > Productivity > Outbound and inbound profiles (Manage) opens the profile list in Copilot Service admin center.",
@@ -858,24 +781,13 @@
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-outbound-inbound-profiles",
       "quote": "In the Copilot Service admin center site map, select Productivity in Support experience. On the Productivity page, select Manage for Outbound and inbound profiles.",
       "severity": "minor",
-      "fix": "Extend both paths to 'Support experience > Productivity > Outbound and inbound profiles (Manage) > New profile > Inbound > Phone number > Number'. Retain the note describing the alternative of selecting a profile and Edit."
+      "fix": "Extend both printed paths to 'Support experience > Productivity > Outbound and inbound profiles (Manage) > New profile > Inbound > Phone number > Number'. Retain the note describing the alternative of selecting a profile and Edit."
     },
     {
-      "n": 77,
-      "where": "controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "No documented API operation was found for configuring representatives' direct inward dialing inbound profiles.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"inbound profile\" \"entity reference\" Dynamics 365; Dynamics 365 \"inbound profiles\" API; Dynamics 365 \"voice\" \"inbound\" \"profile\" \"Web API\". Read profile setup and returned table excerpts; none identified an operation configuring these profiles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
+      "n": 70,
       "where": "controls[1].note; Governance controls table",
       "type": "admin-path",
-      "claim": "The profile creation route starts with New profile and the Inbound profile type.",
+      "claim": "Creating an inbound profile starts with New profile and selecting the Inbound profile type.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-outbound-inbound-profiles",
       "quote": "Select New profile. On the Create new profile dialog, enter a profile name, select the profile type as Inbound, and then select Next.",
@@ -883,10 +795,10 @@
       "fix": null
     },
     {
-      "n": 79,
+      "n": 71,
       "where": "controls[1].note; Governance controls table",
       "type": "admin-path",
-      "claim": "An existing profile is edited by selecting it from the profile list and choosing Edit.",
+      "claim": "An existing profile is edited by selecting it from the list and selecting Edit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-outbound-inbound-profiles",
       "quote": "On the Outbound and inbound profiles page, select a profile from the list and select Edit.",
@@ -894,43 +806,32 @@
       "fix": null
     },
     {
-      "n": 80,
-      "where": "Governance controls: final paragraph",
-      "type": "behaviour",
-      "claim": "Inbound profiles configure call behavior using already assigned personal numbers rather than assigning representatives their direct numbers.",
+      "n": 72,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "An API for configuring the representative's direct inward dialing inbound profile is not yet documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-outbound-inbound-profiles",
-      "quote": "To create inbound profiles, you have configured and enabled a geographic type of personal number and assigned to the representative via the Omnichannel tab in user settings.",
+      "source": null,
+      "quote": "Searched: \"inbound profiles\" \"API\" \"msdyn\"; \"inbound\" \"profile\" \"Web API\" Dynamics 365 developer reference; msdyn_ocoutboundconfiguration inbound profile; \"msdyn\" \"inboundprofile\". Read profile setup and searched Channel Profile reference; no matching operation found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 81,
-      "where": "Governance controls: first paragraph",
-      "type": "absence",
-      "claim": "Learn describes no separate tenant-wide switch specifically for this direct-call scenario.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"conversation orchestration\" \"feature toggle\" enable; \"direct inward\" \"playbook\" \"tenant\" switch. Read overflow, orchestration setup and Responsible AI FAQ. No scenario-specific tenant switch found; FAQ mentions a general feature toggle.",
-      "severity": "minor",
-      "fix": "Replace 'Learn describes no separate tenant-wide switch for this scenario' with 'The setup page describes playbook configuration; the Responsible AI FAQ also mentions a feature toggle to turn off conversation orchestration' and cite https://learn.microsoft.com/dynamics365/contact-center/implement/conversation-orchestration-rai-faq, which says 'disable the feature toggle to turn off the feature' without specifying tenant-wide scope."
-    },
-    {
-      "n": 82,
+      "n": 73,
       "where": "controls[0].api; Governance controls table and following prose",
       "type": "command",
       "claim": "PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid) updates the stored playbook prompt.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt",
-      "quote": "Update | PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid). Writable columns/attributes: msdyn_prompt",
+      "quote": "Update | PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid) ... Writable columns/attributes ... msdyn_prompt",
       "severity": "minor",
       "fix": "Keep the call unchanged. Add to controls[0].note and the rendered row note: 'The request body sets msdyn_prompt, the stored playbook prompt; the reference does not document publication or inbound-profile scope-list formats.'"
     },
     {
-      "n": 83,
-      "where": "Governance controls: API paragraph",
+      "n": 74,
+      "where": "Governance controls: second paragraph after table",
       "type": "behaviour",
-      "claim": "The conversation orchestration migration steps identify CC User Prompt as the playbook component.",
+      "claim": "Learn's playbook migration instructions identify CC User Prompt as the playbook solution component.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
       "quote": "In the source environment, ensure the conversation orchestration playbooks are published. ... Select and add CC User Prompt from other tables to the solution.",
@@ -938,43 +839,76 @@
       "fix": null
     },
     {
-      "n": 84,
-      "where": "Governance controls: API paragraph",
+      "n": 75,
+      "where": "Governance controls: second paragraph after table",
       "type": "command",
-      "claim": "The request body can update msdyn_prompt, the stored prompt text.",
+      "claim": "The request body can update the writable msdyn_prompt property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt",
-      "quote": "Writable columns/attributes ... msdyn_prompt ... DisplayName | Prompt ... LogicalName | msdyn_prompt ... Type | Memo",
+      "quote": "Writable columns/attributes ... msdyn_prompt ... DisplayName | Prompt ... LogicalName | msdyn_prompt",
       "severity": null,
       "fix": null
     },
     {
-      "n": 85,
-      "where": "Governance controls: API paragraph; Open questions",
+      "n": 76,
+      "where": "Governance controls: second paragraph after table; Open questions",
       "type": "absence",
-      "claim": "The cited references do not document an operation that executes publication of a direct-call playbook.",
+      "claim": "The CC User Prompt reference does not document an operation that executes playbook publication.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"msdyn_ccuserprompt\" publish inbound scope. Read CC User Prompt messages and searched its reference for Publish; read orchestration setup. Published choice values exist, but no operation is documented as executing playbook publication.",
+      "quote": "Searched: \"conversation orchestration\" \"publish\" \"API\". Read orchestration setup and searched CC User Prompt reference for publish, playbook, Update and prompt. Stage choices include Published, but no publication-execution operation is documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 86,
-      "where": "Governance controls: API paragraph",
+      "n": 77,
+      "where": "Governance controls: second paragraph after table",
       "type": "absence",
       "claim": "The CC User Prompt reference does not document the format of inbound-profile scope lists.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"msdyn_ccuserprompt\" publish inbound scope. Read msdyn_inclusionlist and msdyn_exclusionlist in the CC User Prompt reference and searched it for inbound and scope; the Memo columns have no inbound-profile serialization description.",
+      "quote": "Searched: Dynamics 365 conversation orchestration direct inward dialing enable disable tenant switch publish API inbound profile scope. Read CC User Prompt inclusion/exclusion list fields: Memo/Text fields without a documented inbound-profile list format.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 87,
-      "where": "Open questions: external transfer",
+      "n": 78,
+      "where": "Governance controls: first paragraph after table",
+      "type": "absence",
+      "claim": "Learn describes no separate tenant-wide switch specifically for this direct-call scenario.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"conversation orchestration\" \"enable\" \"disable\" settings; Dynamics 365 conversation orchestration direct inward dialing enable disable tenant switch publish API inbound profile scope. Read setup, overflow and Responsible AI FAQ; only a general feature toggle is mentioned.",
+      "severity": "minor",
+      "fix": "Replace 'Learn describes no separate tenant-wide switch for this scenario' with 'The setup page describes playbook configuration; the Responsible AI FAQ also mentions a feature toggle to turn off conversation orchestration' and cite https://learn.microsoft.com/dynamics365/contact-center/implement/conversation-orchestration-rai-faq. The FAQ does not specify tenant-wide scope."
+    },
+    {
+      "n": 79,
+      "where": "controls[1].note; Governance controls: last paragraph",
       "type": "behaviour",
-      "claim": "Learn says Call transfer to external phone number must be on to use call forwarding for inbound profiles.",
+      "claim": "The inbound-profile row configures profile behaviour, not the direct-call overflow action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
+      "quote": "In Build playbook, select the overflow action for each of the following conditions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Governance controls: last paragraph",
+      "type": "cost",
+      "claim": "Credit capacity and spending are managed through billing configuration rather than through the routing playbook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/setup-pay-as-you-go",
+      "quote": "For pay-as-you-go, use Microsoft Cost Management in the Azure portal to view detailed usage and adjust spending limits (budgets) to free up more capacity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Open questions: external-transfer setting",
+      "type": "applicability",
+      "claim": "Learn says Call transfer to external phone number must be enabled to use call forwarding for inbound profiles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-outbound-inbound-profiles",
       "quote": "Call transfer to external phone number: Turn On the toggle if you want the representative to transfer the call to a phone number outside of your organization. You must enable this setting to use call forwarding for inbound profiles.",
@@ -982,30 +916,30 @@
       "fix": null
     },
     {
-      "n": 88,
-      "where": "Governance controls: final paragraph",
-      "type": "absence",
-      "claim": "Spend management is documented through consumption billing rather than a playbook spending control.",
+      "n": 82,
+      "where": "Scope: second paragraph",
+      "type": "record",
+      "claim": "The roadmap item's title places the feature under Unified routing.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"conversation orchestration\" \"playbook\" \"spending limit\". Read conversation orchestration setup and Manage consumption-based billing and capacity; billing documents capacity management, while setup documents no playbook spending control.",
+      "source": "roadmap record",
+      "quote": "Dynamics 365 Contact Center: Unified routing - Use overflow actions to protect customer experience for direct inward calls",
       "severity": null,
       "fix": null
     },
     {
-      "n": 89,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record's modification timestamp is 2026-11-06T23:04:41.",
+      "n": 83,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The variable cost rating reflects metered Copilot credit consumption at publication.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-06T23:04:41\"",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "Conversation orchestration consumes Copilot credits only when you publish a playbook",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-18T22:54:47.813Z",
+    "at": "2026-12-24T04:39:51.560Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -1125,6 +1059,12 @@
     },
     {
       "date": "2026-12-08",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-18",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

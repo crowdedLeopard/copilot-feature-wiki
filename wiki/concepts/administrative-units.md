@@ -4,8 +4,8 @@ title: "Administrative units: which users can a delegated administrator manage?"
 slug: "administrative-units"
 summary: "Administrative units are Microsoft Entra ID containers of users, groups or devices. Roles scoped to a unit, in Entra or in Purview role groups, let regional or departmental administrators manage only those members."
 created: "2026-11-27"
-updated: "2026-12-11"
-version: 5
+updated: "2026-12-24"
+version: 6
 tags: ["administrative-units","entra-id","purview","role-groups","delegation","least-privilege","dlp","adaptive-scopes","microsoft-graph"]
 covers: []
 sources:
@@ -113,7 +113,7 @@ controls:
     api: null
     note: "A query on site URL, site name or RefinableString00-99. Needs the admin unit extension manager role. Auto-labelling and DLP policies only."
 confidence: "high"
-dependents: 18
+dependents: 19
 changes:
   - date: "2026-11-27"
     note: "New concept page: how Microsoft Entra administrative units scope delegated roles, how Microsoft Purview reuses them, their licensing and the controls in each portal."
@@ -139,18 +139,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 115 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 120 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-24"
+    note: "Corrected restricted management units: the cross-tenant synchronization service is exempt in app-only flows and can delete protected users or change protected security-group membership. Graph application permissions alone grant no access; an application needs a role scoped to the unit."
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 117 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-24"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 120
-  confirmed: 119
+  claims: 117
+  confirmed: 117
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "ebfb59c798d6d27c213f4ecaa9c741e5"
+  contradicted: 0
+  attempts: 0
+  hash: "341a2e45cde2f5b6d555a95b7a73f34d"
 ---
 
 ## What it is
@@ -162,7 +166,7 @@ An **administrative unit** is a Microsoft Entra ID container that can hold only 
 - **The unit.** Created in the Microsoft Entra admin center, with PowerShell or with Microsoft Graph. A user can belong to several units. Units can't be nested.
 - **Members.** Users, groups and devices can be added manually, users also in bulk, and users and devices by dynamic membership rules. Adding a group brings the group itself into the unit's scope, not the group's members.
 - **Scoped role assignments.** A role such as Helpdesk Administrator or Groups Administrator assigned over a unit applies only when managing the unit's members, not the unit itself and not tenant-wide settings. Unit-scoped administrators can use the Microsoft 365 admin center for basic management of users in their units.
-- **Restricted management units.** A variant in which only administrators explicitly assigned at the unit's scope can change members' Microsoft Entra properties. Operations on related objects in Microsoft 365 services are not affected, and assigning licences and updating usage location stay allowed. Global Administrators and Privileged Role Administrators can still manage the unit itself and assign themselves a role over it.
+- **Restricted management units.** A variant in which administrators need an explicit role assignment at the unit's scope to change members' Microsoft Entra properties. The cross-tenant synchronization service, `Microsoft.Azure.SyncFabric`, is exempt in app-only flows and can delete protected users or remove users from protected security groups. Operations on related objects in Microsoft 365 services are not affected, and assigning licences and updating usage location stay allowed. Global Administrators and Privileged Role Administrators can still manage the unit itself and assign themselves a role over it.
 
 ### In Microsoft Purview
 
@@ -186,7 +190,7 @@ The scope covers management, not sight of the directory: units don't prevent mem
 - **Group membership does not flow.** An administrator scoped to a unit that contains a group can rename the group and change its membership, but can't reset passwords or edit properties of its members unless those users are added to the unit directly. Members of dynamic distribution groups don't automatically become unit members.
 - **Dynamic units hold no groups.** Groups can't be added by rule, and a unit with dynamic membership rules can't contain groups; Purview's guidance is to create one unit for users and another for groups.
 - **Insider Risk Management alerts for group-added users are hidden.** Restricted administrators can't access alerts for users who reach their unit through security or distribution groups; only unrestricted administrators see them.
-- **Restricted management is fixed at creation.** The setting can't be changed afterwards, a tenant can have at most 100 such units, and they accept users, devices and security groups but not Microsoft 365, mail-enabled security or distribution groups. Their users and groups can't be managed with Microsoft Entra ID Governance features such as Privileged Identity Management, entitlement management, lifecycle workflows and access reviews. Microsoft Graph application permissions don't apply to their objects. Deleting one can take up to 30 minutes to remove all protections.
+- **Restricted management is fixed at creation.** The setting can't be changed afterwards, a tenant can have at most 100 such units, and they accept users, devices and security groups but not Microsoft 365, mail-enabled security or distribution groups. Their users and groups can't be managed with Microsoft Entra ID Governance features such as Privileged Identity Management, entitlement management, lifecycle workflows and access reviews. Microsoft Graph application permissions alone don't grant access to their objects; an application needs a Microsoft Entra role assigned at the unit's scope. Deleting one can take up to 30 minutes to remove all protections.
 - **Guests and service principals need tenant-wide read.** They can't use a unit-scoped role without the Directory Readers role (or another role with read permissions) at tenant scope.
 - **Defender XDR scopes only DLP.** Microsoft Defender XDR supports units only for DLP alerts, up to 100 units.
 - **SharePoint site queries are slow and coarse.** A query can take up to five days to populate, and administrators who select a unit can't include or exclude individual sites.
@@ -226,15 +230,6 @@ Creating restricted management units, changing their members and changing roles 
 
 ## Open questions
 
-- Does a Purview restricted administrator who holds no Entra directory role over the unit need a Microsoft Entra ID P1 licence? The Entra page ties P1 to administrators with directory roles over the unit; the Purview page lists P1 or P2 without saying for whom.
+- Does a Purview restricted administrator who holds no Entra directory role over the unit need a Microsoft Entra ID P1 licence?
 - Will Microsoft document a PowerShell or Graph operation for assigning units to Purview role-group members, or for SharePoint site queries? Not yet documented at the time of writing (December 2026).
 - When does administrative unit support for the Microsoft Copilot, Copilot Chat, and Copilot Cowork DLP location leave preview?
-
-<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What it is: How it works, Restricted management units / behaviour: Only administrators explicitly assigned at the restricted unit's scope can change members' Microsoft Entra properties. | Found: The cross-tenant synchronization service, `Microsoft.Azure.SyncFabric`, is exempt from restricted management administrative unit checks in app-only flows. Its authorized synchronization operations can include deleting protected users and removing users from protected security groups. | Fix: Replace the first sentence of the Restricted management units bullet with: 'For administrators, changing members’ Microsoft Entra properties requires an explicit role assignment at the restricted unit’s scope. The cross-tenant synchronization service, Microsoft.Azure.SyncFabric, is exempt in app-only flows and can perform authorized synchronization operations that delete protected users or change protected security-group membership, including removing users.' Cite https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-restricted-management#cross-tenant-synchronization. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-restricted-management
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What it is: In Microsoft Purview; Why it matters / applicability: Supporting Purview solutions restrict role-group members' visibility and management permissions to assigned unit members. | Found: Microsoft Purview solutions that support administrative units restrict visibility and management permissions to members of the assigned unit. | Fix: After the general Purview scoping description, add: 'In Insider Risk Management, administrative units do not scope Content explorer access, global settings or notice templates.' The task-by-role table at the already-cited https://learn.microsoft.com/purview/insider-risk-management-permissions#effect-of-admin-unit-scoping-on-insider-risk-management-roles marks those capabilities Unrestricted. | Source: https://learn.microsoft.com/purview/purview-admin-units
-- [supported, minor] Risks and limits: Restricted management is fixed at creation / behaviour: Microsoft Graph application permissions do not apply to restricted-unit objects. | Found: Assigning [Microsoft Graph application permissions](/en-us/graph/permissions-reference) alone doesn't grant access to restricted objects. | Fix: Replace 'Microsoft Graph application permissions don’t apply to their objects' with 'Microsoft Graph application permissions alone do not grant access to restricted objects; an application needs a Microsoft Entra role assigned at the restricted unit’s scope, apart from the cross-tenant synchronization exception.' This preserves the distinction between Graph application permissions and an application's explicit scoped role assignment documented at https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-restricted-management#programmability. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-restricted-management
--->

@@ -133,14 +133,16 @@ changes:
     note: "Corrected: Facilitator and Channel Agent setup routes now include the Actions menu and Channel Agent's preview status; the paid third-party apps note now says Microsoft is retiring embedded purchasing in Teams in favour of Microsoft Marketplace and the Microsoft 365 admin center."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-13"
+  date: "2026-12-24"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 85
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
   contradicted: 0
   attempts: 0

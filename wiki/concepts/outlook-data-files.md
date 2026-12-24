@@ -101,14 +101,16 @@ changes:
     note: "Corrected: the classic Outlook DisablePST and PSTDisableGrow controls now show the documented Registry Editor path instead of no admin interface."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 99 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 98 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-13"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 99
-  confirmed: 99
+  claims: 98
+  confirmed: 98
   unconfirmed: 0
   contradicted: 0
   attempts: 0

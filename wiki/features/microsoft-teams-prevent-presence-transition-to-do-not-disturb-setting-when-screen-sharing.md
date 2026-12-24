@@ -73,15 +73,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 42
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -180,8 +182,8 @@ cost: Low. The roadmap names no licence or meter, so the only known cost is admi
 impact: Medium. People who present or share their screen and take calls in the same session are the ones who notice, on the Desktop and Mac clients named in the roadmap.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, third bullet / absence: Learn documents no presence control in meeting policies or Teams PowerShell, intended in context to mean an admin control over this presenting opt-out. | Found: Searched: Teams presenting screen sharing Do not disturb opt out admin policy PowerShell Microsoft Graph GCC High DoD. Read cited cmdlets and settings-policies-reference; no opt-out control found. However, presence-admins documents privacy mode. | Fix: Replace the third Before rollout bullet with: 'Check the Teams admin centre meeting policies and the Teams PowerShell reference for an admin control over this presenting opt-out; Learn documents none at the time of writing, so plan on user communication instead.'
+- [supported, minor] Governance guidance: Before rollout, third bullet / absence: Learn documents no presence control in meeting policies or Teams PowerShell, intended in context to mean an admin control over this presenting opt-out. | Found: Searched: Teams screen sharing presenting Do not disturb opt out admin policy PowerShell Graph setting GCC High DoD. Read presence-admins and cited cmdlets; searched settings-policies-reference. No opt-out control found, but presence-admins documents privacy mode. | Fix: Replace the third Before rollout bullet with: 'Check the Teams admin centre meeting policies and the Teams PowerShell reference for an admin control over this presenting opt-out; Learn documents none at the time of writing, so plan on user communication instead.'
 -->

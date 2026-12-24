@@ -140,14 +140,16 @@ changes:
     note: "Corrected: authentication contexts are no longer described as doing nothing until a policy references them; managed-policy timing now notes some can be enabled sooner; policy impact marked as preview."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 141 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 129 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-24"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 141
-  confirmed: 141
+  claims: 129
+  confirmed: 129
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -236,9 +238,10 @@ When the licences expire, policies are not automatically disabled or deleted; th
 - Which apps consume authentication contexts for their own actions, and does each document how? Microsoft names SharePoint, line-of-business apps, apps protected by Defender for Cloud Apps and PIM as examples.
 - When do agent targeting, the Account onboarding and recovery exclusion and its Settings API reach general availability? Microsoft marks them as preview and gives no date.
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api / command: POST /v1.0/identity/conditionalAccess/policies creates a policy with its targeting and grant controls. | Found: POST https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies Content-type: application/json | Fix: Append 'The request body sets conditions and grantControls.' to controls[0].note and the corresponding rendered table note; the cited create reference documents both properties. | Source: https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-1.0
-- [supported, minor] Why it matters: selected Teams meetings example / applicability: Conditional Access can protect selected Teams meetings. | Found: Granular Conditional Access for Teams meetings lets administrators apply Microsoft Entra Conditional Access policies to specific meetings, so that participants must satisfy an additional verification requirement before they can join. | Fix: Add https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings to sources; it supports the selected Teams meetings example, which currently links only to another wiki page. | Source: https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings
+- [supported, minor] controls[0].api; Governance controls: first table row / command: POST /v1.0/identity/conditionalAccess/policies creates a policy with its targeting and grant controls. | Found: POST https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies Content-type: application/json | Fix: Append 'The request body sets conditions and grantControls.' to controls[0].note and the corresponding rendered table note. The cited create reference demonstrates both properties. | Source: https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-1.0
+- [supported, minor] Why it matters: selected Teams meetings example / applicability: Conditional Access can govern selected Teams meetings. | Found: Granular Conditional Access for Teams meetings lets administrators apply Microsoft Entra Conditional Access policies to specific meetings, so that participants must satisfy an additional verification requirement before they can join. | Fix: Add https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings to sources and change the example link text to 'Conditional Access for selected Teams meetings (preview)'. Microsoft identifies this feature as public preview. | Source: https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings
+- [supported, minor] Governance controls: Roles / role: At least Security Reader can view Conditional Access. | Found: Admins with at least the Security Reader role can find Conditional Access in the Microsoft Entra admin center under **Entra ID** > **Conditional Access**. | Fix: After the viewing-role sentence, add 'The Microsoft-managed policies article instead lists Conditional Access Administrator as the least-privileged role for viewing policies.' Its conflicting prerequisite is at https://learn.microsoft.com/entra/identity/conditional-access/managed-policies. | Source: https://learn.microsoft.com/entra/identity/conditional-access/overview
 -->

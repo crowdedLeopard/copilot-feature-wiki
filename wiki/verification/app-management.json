@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Agent and app management: who can use which Teams app or agent?",
   "status": "verified",
-  "date": "2026-12-13",
+  "date": "2026-12-24",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,40 +15,18 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 85,
-    "confirmed": 85,
+    "claims": 84,
+    "confirmed": 84,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The page passes: Microsoft documentation supports the controls, licensing statements and limits. It correctly reports the conflicting built-in agent routes and migration descriptions, and does not assume a meaning for the ambiguous PowerShell blocking examples.",
+  "summary": "The management paths, PowerShell calls and agent-blocking API are supported by Microsoft documentation. The page preserves the documented exceptions for individually managed apps and reports the conflicting migration and blocking guidance rather than silently resolving it.",
   "claims": [
     {
       "n": 1,
-      "where": "title and summary",
-      "type": "behaviour",
-      "claim": "Teams admin center provides settings to allow, block and assign access to Teams apps and agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "From the Manage apps page, you can review agents and apps before allowing them, access support information, and control their availability across your organization, either per user or per app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "summary; What it is: Unified management",
-      "type": "behaviour",
-      "claim": "After unification, org-wide settings, app status and availability changes synchronize between the Teams and Microsoft 365 admin centers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
-      "quote": "After your tenant is unified, all changes to org-wide settings, agent app, status, or availability and installation in TAC are automatically synchronized in MAC and vice versa.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "controls[0].ui",
       "type": "admin-path",
       "claim": "App availability is managed through Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to.",
@@ -59,10 +37,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 2,
       "where": "controls[0].api",
       "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app-id> -AppAssignmentType UsersAndGroups -OperationType Add -Groups <group-ids> assigns app availability to groups in the MicrosoftTeams module.",
+      "claim": "Update-M365TeamsApp -Id <app-id> -AppAssignmentType UsersAndGroups -OperationType Add -Groups <group-ids> assigns app availability to groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
       "quote": "This cmdlet allows administrators to modify app state, availability and installation status by adding or removing users and groups or changing assignment type or installation status.",
@@ -70,10 +48,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 3,
       "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "Teams apps > Manage apps > app > Allow or Block controls the individual app's organization-level status.",
+      "claim": "An app can be allowed or blocked through Teams apps > Manage apps > app > Allow or Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. Select the app on the Manage apps page and select Allow or Block option.",
@@ -81,10 +59,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 4,
       "where": "controls[1].api",
       "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app-id> -IsBlocked $true is a documented app-state call, with its direction explicitly left unresolved in the row note.",
+      "claim": "Update-M365TeamsApp -Id <app-id> -IsBlocked $true changes an app's allowed or blocked state, with the documented direction ambiguity noted in the row.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
       "quote": "PS C:\\> Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\nUnblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b).",
@@ -92,10 +70,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 5,
       "where": "controls[2].ui",
       "type": "admin-path",
-      "claim": "Teams apps > Manage apps > Actions > Org-wide app settings opens the tenant default settings.",
+      "claim": "Org-wide app settings are reached through Teams apps > Manage apps > Actions > Org-wide app settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "On Manage apps page, under the Actions menu, select Org-wide app settings. You can then configure the settings in the pane.",
@@ -103,21 +81,21 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 6,
       "where": "controls[2].api",
       "type": "absence",
-      "claim": "No equivalent automation call is established for the specific org-wide app-type defaults shown in the row.",
+      "claim": "No documented equivalent call establishes which org-wide app availability control the unified tenant settings command changes.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Org-wide app settings PowerShell GlobalApp DefaultApp PrivateApp mapping Update-M365UnifiedTenantSettings. Read manage-apps, app-centric-management and Update-M365UnifiedTenantSettings; its reference names settings but does not map them to these UI controls.",
+      "quote": "Searched: Teams org-wide app settings PowerShell GlobalApp DefaultApp PrivateApp Update-M365UnifiedTenantSettings; \"Org-wide app settings\" \"GlobalApp\". Read manage-apps, app-centric-management and Update-M365UnifiedTenantSettings; no equivalent call established.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
+      "n": 7,
       "where": "controls[3].ui",
       "type": "admin-path",
-      "claim": "Teams apps > Built-in Teams agents > agent > Edit availability controls who can use a built-in Teams agent.",
+      "claim": "Built-in agent availability is managed through Teams apps > Built-in Teams agents > agent > Edit availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "Sign in to the Teams admin center and go to Teams apps > Built-in Teams agents. To change who can use an agent, select one or more agents and choose Edit availability.",
@@ -125,21 +103,21 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 8,
       "where": "controls[3].api",
       "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app-id> -AppAssignmentType UsersAndGroups -OperationType Add -Groups <group-ids> is the app-centric group-availability call for built-in agents.",
+      "claim": "Built-in agent user and group availability can use Update-M365TeamsApp -Id <app-id> -AppAssignmentType UsersAndGroups -OperationType Add -Groups <group-ids> through app centric management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "-AppAssignmentType: App availability type. -Groups: List of all the groups for whom the app is enabled or disabled. -OperationType: Operation performed on the app assigment.",
+      "quote": "This cmdlet allows administrators to modify app state, availability and installation status by adding or removing users and groups or changing assignment type or installation status.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 9,
       "where": "controls[4].ui",
       "type": "admin-path",
-      "claim": "Teams apps > Manage apps > Move to unified app management starts the documented unification route.",
+      "claim": "The tenant unification route starts at Teams apps > Manage apps > Move to unified app management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
       "quote": "Go to Teams apps > Manage apps. Select Move to unified app management. A dialog box appears to ask for your consent to move to the unified agent and app management experience.",
@@ -147,21 +125,21 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 10,
       "where": "controls[4].api; Open questions",
       "type": "absence",
-      "claim": "Microsoft documents no PowerShell or API call to move the tenant to unified app management.",
+      "claim": "Microsoft documents no PowerShell or API call for moving a tenant to unified app management.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams move to unified app management migration tenant PowerShell Microsoft Graph API; Teams unified app management PowerShell API migrate tenant. Read uam-tac-mac, app-centric-management and Update-M365UnifiedTenantSettings. No migration call was documented.",
+      "quote": "Searched: Teams move to unified app management migration PowerShell API; \"unified app management\" \"PowerShell\" migration; \"unified app management\" \"API\" \"migration\". Read uam-tac-mac and the unified tenant settings reference; no migration operation found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 11,
       "where": "controls[5].ui",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Agents > All agents > agent > Block blocks the selected agent across the organization.",
+      "claim": "An agent can be blocked for the organisation through Microsoft 365 admin center > Agents > All agents > agent > Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "Select Agents > All agents. In the All agents page, select an agent from the list of agents. In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
@@ -169,7 +147,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 12,
       "where": "controls[5].api",
       "type": "command",
       "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package to prevent its usage.",
@@ -180,10 +158,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 13,
       "where": "controls[0].note; Cost and licensing; Governance controls",
       "type": "role",
-      "claim": "Using Teams admin center requires the Teams Administrator role.",
+      "claim": "Microsoft specifies the Teams Administrator role for using the Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
@@ -191,10 +169,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "controls[0].note; Risks and limits: Changes are not immediate",
+      "n": 14,
+      "where": "controls[0].note; Risks and limits",
       "type": "behaviour",
-      "claim": "App availability changes take up to 24 hours to apply.",
+      "claim": "Availability changes take up to 24 hours to take effect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "It takes up to 24 hours for the availability changes to take effect.",
@@ -202,7 +180,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 15,
       "where": "controls[0].note",
       "type": "command",
       "claim": "AppAssignmentType also accepts Everyone and Noone.",
@@ -213,10 +191,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "controls[0].note; Risks and limits: Guests",
+      "n": 16,
+      "where": "controls[0].note; Risks and limits",
       "type": "availability",
-      "claim": "Guests cannot use an app with Specific users or groups availability, even if assigned.",
+      "claim": "Guests cannot use an app set to Specific users or groups even when assigned to it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "Guests can't use the app if this option is selected and even if guests are assigned to the app.",
@@ -224,43 +202,32 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 17,
       "where": "controls[1].note; Open questions",
       "type": "behaviour",
-      "claim": "The reference examples describe IsBlocked $true as unblocking, while the parameter description calls it the state of the app.",
+      "claim": "The reference describes -IsBlocked $true examples as unblocking although the parameter description calls it the state of the app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\nUnblocks Bookings app.\n-IsBlocked\nThe state of the app in the tenant.",
+      "quote": "Unblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b).\n-IsBlocked\nThe state of the app in the tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "controls[2].note; Open questions",
+      "n": 18,
+      "where": "controls[2].note",
       "type": "command",
-      "claim": "Update-M365UnifiedTenantSettings documents DefaultApp, GlobalApp, PrivateApp and EnableCopilotExtensibility setting names.",
+      "claim": "Update-M365UnifiedTenantSettings documents a GlobalApp setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365unifiedtenantsettings",
-      "quote": "-SettingName\nSetting Name to be changed.\nParameter sets\n(DefaultApp\nGlobalApp\nPrivateApp\nEnableCopilotExtensibility)",
+      "quote": "PS C:\\> Update-M365UnifiedTenantSettings -SettingName GlobalApp -SettingValue None\nUpdates the tenant setting for GlobalApp to None",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "controls[2].note; Open questions",
-      "type": "absence",
-      "claim": "The tenant-settings reference does not map its setting names to the org-wide UI app settings.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Update-M365UnifiedTenantSettings DefaultApp GlobalApp PrivateApp EnableCopilotExtensibility org wide settings; Teams Org-wide app settings PowerShell GlobalApp DefaultApp PrivateApp mapping. Read its full reference and search excerpts; no UI mapping was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
+      "n": 19,
       "where": "controls[3].note; Governance controls",
       "type": "applicability",
-      "claim": "The Microsoft apps org-wide setting no longer controls built-in Teams agents.",
+      "claim": "Built-in Teams agents are no longer governed by the Microsoft apps org-wide setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "These agents are no longer controlled by the Microsoft apps setting. You now manage them from the dedicated Built-in Teams agents page in the Teams admin center.",
@@ -268,10 +235,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 20,
       "where": "controls[3].note",
       "type": "applicability",
-      "claim": "The Facilitator setup page points to app-centric management for allowing, blocking and assigning users.",
+      "claim": "The Facilitator setup page points to app centric management for assigning users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "You can also use app centric management to allow and block, create policies, and assign users.",
@@ -279,10 +246,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 21,
       "where": "controls[4].note; Governance controls; What to check",
       "type": "role",
-      "claim": "Only a Global admin can consent to unification and apply its final changes.",
+      "claim": "Only a Global admin can consent to and apply the final move to unified management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
       "quote": "Only a Global admin can give consent and apply the final changes.",
@@ -290,10 +257,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[4].note; What it is: Unified management",
-      "type": "behaviour",
-      "claim": "Tenants that never modified the relevant settings in either admin center are automatically unified.",
+      "n": 22,
+      "where": "controls[4].note; What it is",
+      "type": "default",
+      "claim": "Tenants that never modified the relevant settings in either admin center are unified automatically.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
       "quote": "If your tenant never modified its org-wide defaults, app availability, or app block or unblock settings in either TAC or MAC, then your tenant's app availability and installation policies are automatically unified.",
@@ -301,10 +268,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 23,
       "where": "controls[5].note",
       "type": "availability",
-      "claim": "The package-block API is a beta API.",
+      "claim": "The package-blocking API is in beta.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
@@ -312,10 +279,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 24,
       "where": "controls[5].note",
-      "type": "role",
-      "claim": "The package-block API requires delegated CopilotPackages.ReadWrite.All permission.",
+      "type": "command",
+      "claim": "The package-blocking API requires delegated CopilotPackages.ReadWrite.All permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available.\nApplication | Not available. | Not available.",
@@ -323,10 +290,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "controls[5].note; Cost and licensing: Agent package API",
+      "n": 25,
+      "where": "controls[5].note; Cost and licensing",
       "type": "licensing",
-      "claim": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
@@ -334,65 +301,21 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What it is",
+      "n": 26,
+      "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "App-centric management offers Everyone, Specific users or groups, and No one as per-app availability types.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "Everyone | Available to all org users, new users, and guests.\nSpecific users or groups | Only the users and groups that you select can use the app.\nNo one | Not available to any user",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "App-centric management replaces app permission policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "Use the feature if already auto-migrated or manually migrate to app centric management. It replaces app permission policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "Microsoft describes the previous app permission policies as deprecated.",
+      "claim": "Teams agent and app management controls which agents and apps are allowed in the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "The previous App permission policies is deprecated.",
+      "quote": "As an admin, you control access to all types of agents and apps that are used across your organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What it is: settings table; What to check",
+      "n": 27,
+      "where": "What it is; Why it matters",
       "type": "behaviour",
-      "claim": "Org-wide defaults are configurable by Microsoft, third-party and custom app type.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Under Microsoft apps, a single control automatically enables users to install and use any available agents and apps by default. Under Third-party apps, a single control manages the bulk availability of both the new and existing third-party agents and apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What it is: settings table; Governance controls",
-      "type": "behaviour",
-      "claim": "Allow or Block determines whether the individual app is usable at the organization level.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "The Manage apps page displays all the available agents and apps and the current org-level app status. To allow or block an agent or app in TAC, follow these steps:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What it is: settings table; Why it matters",
-      "type": "behaviour",
-      "claim": "Availability defines access for selected users and groups on a per-app basis.",
+      "claim": "App centric management defines access per app for selected users and groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "This functionality lets you specify which users and groups can use each app or a copilot agent and you can control it on a per-app basis.",
@@ -400,32 +323,120 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What it is: settings interaction",
+      "n": 28,
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "Microsoft says allowing an agent or app requires all applicable access settings to allow it.",
+      "claim": "The three availability options are Everyone, Specific users or groups and No one.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Everyone | Available to all org users, new users, and guests.\nSpecific users or groups | Only the users and groups that you select can use the app.\nNo one | Not available to any user",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "App centric management replaces app permission policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Use the feature if already auto-migrated or manually migrate to app centric management. It replaces app permission policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Microsoft describes app permission policies as deprecated.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "To allow an agent or app, you must do all of the following settings.",
+      "quote": "Use agent and app assignment through app centric management to define user access for agents and apps. The previous App permission policies is deprecated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What it is: settings table; What to check",
+      "type": "behaviour",
+      "claim": "Org-wide defaults are configured by app type: Microsoft, third-party and custom.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Under Microsoft apps, a single control automatically enables users to install and use any available agents and apps by default.\nUnder Third-party apps, a single control manages the bulk availability of both the new and existing third-party agents and apps.\nUnder Custom apps",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What it is: settings table; Governance controls",
+      "type": "behaviour",
+      "claim": "Allow or Block sets an app's organisation-wide allowed or blocked status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "The Manage apps page displays all the available agents and apps and the current org-level app status.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What it is: settings table",
+      "type": "behaviour",
+      "claim": "Availability determines which users and groups can use an app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Using this functionality, you just modify the availability of an app to let selected users use it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What it is: settings interaction",
+      "type": "behaviour",
+      "claim": "Microsoft says allowing an app requires all applicable settings, whereas any one blocking setting can prevent access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "To allow an agent or app, you must do all of the following settings. To block an agent or app, use any one of the following settings:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What it is: Unified management",
+      "type": "behaviour",
+      "claim": "Unified tenants synchronise org-wide settings between the Teams and Microsoft 365 admin centers in both directions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
+      "quote": "After your tenant is unified, all changes to org-wide settings, agent app, status, or availability and installation in TAC are automatically synchronized in MAC and vice versa.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "What it is: settings interaction",
+      "where": "What it is: Unified management",
       "type": "behaviour",
-      "claim": "Microsoft says any one of the applicable access settings can block the app.",
+      "claim": "Unified tenants synchronise app status between the two admin centers.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "To block an agent or app, use any one of the following settings:",
+      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
+      "quote": "After unification, changes made to the app status, org-wide settings, and user assignment in either admin center are synchronized in the other.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
       "where": "What it is: Unified management",
+      "type": "behaviour",
+      "claim": "Unified tenants synchronise app availability between the two admin centers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
+      "quote": "Ensures consistent and synchronized agent and app behavior across platforms, as changes to availability and installation settings in one admin center are automatically synced with the other",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What it is: Unified management",
       "type": "applicability",
-      "claim": "Unified management governs app availability across Teams, Outlook and Microsoft Copilot apps.",
+      "claim": "Unified management governs availability across Teams, Outlook and Microsoft Copilot apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
       "quote": "Ensures org-wide defaults for both admin centers are in sync and governs agent and app availability and installation across Teams, Outlook, and Microsoft Copilot apps",
@@ -433,10 +444,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 39,
       "where": "What it is: Unified management",
       "type": "behaviour",
-      "claim": "Tenants with modified settings can opt in through Manage apps and its unification wizard.",
+      "claim": "Tenants with modified settings can opt into unification using the Manage apps workflow.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
       "quote": "If your tenant's org-wide default settings, app availability, or app block and unblock settings in either TAC or MAC were previously modified, then you can unify your tenant's agent or app settings",
@@ -444,10 +455,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 40,
       "where": "What it is: Built-in Teams agents",
       "type": "behaviour",
-      "claim": "The Manage apps overview directs built-in agents including Channel Agent and Facilitator to the dedicated Built-in Teams agents page instead of Manage apps.",
+      "claim": "The Manage apps overview directs Channel Agent and Facilitator to the dedicated Built-in Teams agents page rather than Manage apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "Built-in Teams agents like Channel Agent, Facilitator, and other built-in agents available across chats, channels, and meetings are managed from the Built-In Teams agents page, not the Manage apps page.",
@@ -455,29 +466,29 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "What it is: Built-in Teams agents",
-      "type": "admin-path",
-      "claim": "The Facilitator setup page instead gives Teams apps > Manage apps > Facilitator > Actions > Allow or Block.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "In the left rail navigation, select Teams apps > Manage apps. In the apps list's search box, search for Facilitator. Select Facilitator from the app list. In the actions menu, select Allow or Block.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 41,
       "where": "What it is: Built-in Teams agents",
       "type": "admin-path",
-      "claim": "The Channel Agent setup page gives Teams apps > Manage apps > Channel Agent > Actions > Allow or Block.",
+      "claim": "The Facilitator setup page instead documents Teams apps > Manage apps > Facilitator > Actions > Allow or Block.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
-      "quote": "In the left rail navigation, select Teams apps > Manage apps. In the apps list's search box, search for Channel Agent. Select Channel Agent from the app list. In the Actions menu, select Allow or Block, to allow or block the overall app.",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "In the left rail navigation, select Teams apps > Manage apps.\nSelect Facilitator from the app list.\nIn the actions menu, select Allow or Block.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
+      "where": "What it is: Built-in Teams agents",
+      "type": "admin-path",
+      "claim": "The Channel Agent setup page documents Teams apps > Manage apps > Channel Agent > Actions > Allow or Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
+      "quote": "In the left rail navigation, select Teams apps > Manage apps.\nSelect Channel Agent from the app list.\nIn the Actions menu, select Allow or Block, to allow or block the overall app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "What it is: Built-in Teams agents",
       "type": "availability",
       "claim": "The Channel Agent setup page marks the feature as public preview.",
@@ -488,10 +499,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 44,
       "where": "Why it matters",
       "type": "default",
-      "claim": "For new organizations the default setting lets users install apps.",
+      "claim": "For new organisations, the default setting lets users install apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "For new organizations, the default setting is set to let users install apps by default.",
@@ -499,21 +510,21 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "What it is: settings table; Why it matters",
+      "n": 45,
+      "where": "Why it matters",
       "type": "applicability",
-      "claim": "Org-wide settings apply to new apps published in the Teams app store.",
+      "claim": "Org-wide app settings apply to new apps made available in the Teams app store.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "The Org-wide app settings apply to: All the new apps made available in Teams app store.",
+      "quote": "The Org-wide app settings apply to:\nAll the new apps made available in Teams app store.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "What it is: settings table; Why it matters",
+      "n": 46,
+      "where": "Why it matters; Risks and limits",
       "type": "applicability",
-      "claim": "Org-wide settings also apply to existing apps whose availability has not been actively changed.",
+      "claim": "Org-wide app settings apply to existing apps whose availability has not been actively changed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "All the existing apps that you didn't actively manage, that is, you didn't change the availability of.",
@@ -521,43 +532,21 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Why it matters",
-      "type": "default",
-      "claim": "A newly published third-party app inherits the org-wide third-party availability setting rather than requiring an individual app decision.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "After migrating to app-centric management, a single control now manages bulk availability for both new and existing third-party apps. Toggle on to enable all new and existing third-party apps across the tenant; toggle off to disable all. App-level settings stay intact.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 47,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The Manage apps, app-centric management and unified management pages document no license for the management settings themselves.",
+      "claim": "The Manage apps, app centric management and unified management pages document no licence or meter for the management settings themselves.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams app centric management unified app management management settings license pricing meter. Read manage-apps, app-centric-management and uam-tac-mac in full; no settings-specific license requirement appears. Product and Package Management API licenses are separately stated.",
+      "quote": "Searched: Teams app centric management unified management licensing license meter admin settings; \"app centric management\" \"license\" \"management\". Read manage-apps, app-centric-management and uam-tac-mac; no licence or meter for these management settings stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
       "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Those three management pages document no meter for these management settings themselves.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams app centric management unified app management management settings license pricing meter. Read manage-apps, app-centric-management and uam-tac-mac in full; none states a management-settings meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Except for joining Teams meetings anonymously, each organization user needs a Teams license to use Teams.",
+      "claim": "Except for anonymous meeting participation, each organisational user needs a Teams licence to use Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-access",
       "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
@@ -565,10 +554,21 @@
       "fix": null
     },
     {
+      "n": 49,
+      "where": "Cost and licensing: Paid third-party apps",
+      "type": "behaviour",
+      "claim": "Microsoft is retiring embedded third-party app purchasing in Teams and the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/purchase-third-party-apps",
+      "quote": "We’re retiring the embedded purchasing, subscription management, and license management experiences for third-party apps in Microsoft Teams and the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 50,
       "where": "Cost and licensing: Paid third-party apps",
       "type": "behaviour",
-      "claim": "Microsoft is retiring embedded third-party app purchasing in Teams and Teams admin center.",
+      "claim": "Microsoft is retiring embedded third-party app subscription management in Teams and the Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/purchase-third-party-apps",
       "quote": "We’re retiring the embedded purchasing, subscription management, and license management experiences for third-party apps in Microsoft Teams and the Teams admin center.",
@@ -579,7 +579,7 @@
       "n": 51,
       "where": "Cost and licensing: Paid third-party apps",
       "type": "behaviour",
-      "claim": "Microsoft is retiring embedded third-party subscription management in Teams and Teams admin center.",
+      "claim": "Microsoft is retiring embedded third-party app licence management in Teams and the Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/purchase-third-party-apps",
       "quote": "We’re retiring the embedded purchasing, subscription management, and license management experiences for third-party apps in Microsoft Teams and the Teams admin center.",
@@ -590,17 +590,6 @@
       "n": 52,
       "where": "Cost and licensing: Paid third-party apps",
       "type": "behaviour",
-      "claim": "Microsoft is retiring embedded third-party license management in Teams and Teams admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/purchase-third-party-apps",
-      "quote": "We’re retiring the embedded purchasing, subscription management, and license management experiences for third-party apps in Microsoft Teams and the Teams admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Cost and licensing: Paid third-party apps",
-      "type": "behaviour",
       "claim": "Microsoft directs third-party app purchasers to Microsoft Marketplace.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/purchase-third-party-apps",
@@ -609,10 +598,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 53,
       "where": "Cost and licensing: Paid third-party apps",
       "type": "behaviour",
-      "claim": "Microsoft directs subscription and license administration to Microsoft 365 admin center.",
+      "claim": "Microsoft directs subscription and licence management to the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/purchase-third-party-apps",
       "quote": "and to the Microsoft 365 admin center to manage subscriptions and licenses.",
@@ -620,10 +609,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 54,
       "where": "Cost and licensing: Paid third-party apps",
       "type": "cost",
-      "claim": "The app details page in the admin center shows plans and pricing.",
+      "claim": "App plans and pricing are shown on the app's details page in the admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/purchase-third-party-apps",
       "quote": "Select Purchase on the Manage apps page to open the Plans and pricing tab on the app details page. You can review the plans and pricing information available in admin center.",
@@ -631,10 +620,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 55,
       "where": "Cost and licensing: Paid third-party apps",
       "type": "role",
-      "claim": "Invoice billing requires an admin account with both Teams Administrator and Billing Administrator roles.",
+      "claim": "Invoice billing requires an account with Teams Administrator and Billing Administrator roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/purchase-third-party-apps",
       "quote": "Invoice billing is only available for an admin account that has Teams Administrator and Billing Administrator role.",
@@ -642,10 +631,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 56,
       "where": "Cost and licensing: Frontline tailoring",
       "type": "licensing",
-      "claim": "Show tailored apps applies to users with an F license.",
+      "claim": "Show tailored apps applies to users with an F licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "Under Tailored apps, turn off or turn on Show tailored apps. When this setting is on, users with an F license get the tailored frontline agent and app experience.",
@@ -653,10 +642,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 57,
       "where": "Risks and limits: Changes are not immediate",
       "type": "behaviour",
-      "claim": "In rare cases, availability changes take up to six days to reflect in the client.",
+      "claim": "Availability changes can exceptionally take up to six days to appear in the client.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "In rare cases, it might take up to six days for the changes to reflect in the client.",
@@ -664,43 +653,21 @@
       "fix": null
     },
     {
+      "n": 58,
+      "where": "Risks and limits: Migration is one-way",
+      "type": "behaviour",
+      "claim": "After app centric migration, permission policies cannot be accessed, edited or used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "After you switch to this feature, you can't access, edit, or use permission policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 59,
       "where": "Risks and limits: Migration is one-way",
       "type": "behaviour",
-      "claim": "After switching to app-centric management, administrators cannot access permission policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "After you switch to this feature, you can't access, edit, or use permission policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Risks and limits: Migration is one-way",
-      "type": "behaviour",
-      "claim": "After switching to app-centric management, administrators cannot edit permission policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "After you switch to this feature, you can't access, edit, or use permission policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Risks and limits: Migration is one-way",
-      "type": "behaviour",
-      "claim": "After switching to app-centric management, administrators cannot use permission policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "After you switch to this feature, you can't access, edit, or use permission policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Risks and limits: Migration is one-way",
-      "type": "behaviour",
-      "claim": "App-centric management migration cannot be reverted.",
+      "claim": "App centric management migration cannot be reverted.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "Once your organization migrates, you can't revert the migration.",
@@ -708,21 +675,10 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Risks and limits: Org-wide settings skip managed apps; Governance controls",
-      "type": "applicability",
-      "claim": "Org-wide changes do not override individually saved availability assignments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "The Org-wide app settings don’t apply to: All apps that have user assignment set to Specific users and groups and saved by you. All apps that were assigned to Everyone or to No one and saved individually. Any blocked apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
+      "n": 60,
       "where": "Risks and limits: Guests",
       "type": "availability",
-      "claim": "Everyone availability includes guests.",
+      "claim": "Everyone includes guests.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "Everyone | Available to all org users, new users, and guests.",
@@ -730,21 +686,21 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 61,
       "where": "Risks and limits: Conflicting policies on auto-migration",
       "type": "behaviour",
-      "claim": "The limitations section says an app allowed globally but blocked by a custom policy migrates as available to all tenant users.",
+      "claim": "The limitations section says an app blocked in a custom policy but allowed globally migrates as available to all tenant users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "There's no change of app permissions during the migration, except where an app is allowed in the global policy but blocked in the custom app permission policy. Here, the app is available to all users of the tenant",
+      "quote": "except where an app is allowed in the global policy but blocked in the custom app permission policy. Here, the app is available to all users of the tenant, except for EDU customers, for whom it will be available to none.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
+      "n": 62,
       "where": "Risks and limits: Conflicting policies on auto-migration",
       "type": "availability",
-      "claim": "That limitations section gives EDU customers an exception in which the conflicted app is available to none.",
+      "claim": "That documented conflict outcome instead makes the app available to no one for EDU customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "except for EDU customers, for whom it will be available to none.",
@@ -752,10 +708,10 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 63,
       "where": "Risks and limits: Conflicting policies on auto-migration",
       "type": "behaviour",
-      "claim": "The Understand the auto-migration process section instead describes the conflicting app as allowed for the affected user.",
+      "claim": "The same page's auto-migration section instead describes that conflict as making the app allowed for the affected user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "If a user is assigned to a custom app permission policy that blocks an app, while the Global permission policy allows the same app, Microsoft auto-migrates the app as allowed for that user.",
@@ -763,10 +719,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 64,
       "where": "Risks and limits: Conflicting policies on auto-migration",
       "type": "behaviour",
-      "claim": "The auto-migration description creates a security group per custom policy and puts that policy's users in the group.",
+      "claim": "The auto-migration section describes creation of a security group for each custom permission policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "During the auto migration, one security group is created for each custom app permission policy. All users currently assigned to an app permission policy are then added to the corresponding security group for that policy.",
@@ -774,10 +730,10 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 65,
       "where": "Risks and limits: Two admin centres out of step",
       "type": "behaviour",
-      "claim": "Before unification Microsoft instructs administrators to keep blocked apps and org-wide settings synchronized in both admin centers.",
+      "claim": "Microsoft asks admins to keep blocked apps and org-wide settings synchronised in both centers until unification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "Until your tenant is migrated to unified app management, ensure that the settings in both admin centers, such as blocked apps or org-wide app settings, remain synchronized.",
@@ -785,10 +741,10 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 66,
       "where": "Risks and limits: Two admin centres out of step",
       "type": "applicability",
-      "claim": "Without unification, blocking through Integrated apps affects Outlook and Microsoft Copilot rather than the Teams setting.",
+      "claim": "Before unification, blocking a cross-application app in Integrated apps affects Outlook and the Microsoft Copilot application rather than its Teams setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
       "quote": "The app is only be blocked in the Microsoft Copilot application and Outlook. Teams continues to honor the current setting for Teams Apps made in the Teams admin center",
@@ -796,10 +752,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 67,
       "where": "Risks and limits: Bulk edits need PowerShell",
       "type": "behaviour",
-      "claim": "Teams admin center cannot update app availability in bulk.",
+      "claim": "The Teams admin center cannot update app availability in bulk.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "You can't update app availability in bulk in Teams admin center, but you can do so through PowerShell.",
@@ -807,21 +763,21 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Risks and limits: Bulk edits need PowerShell; What to check",
+      "n": 68,
+      "where": "Risks and limits: Bulk edits need PowerShell",
       "type": "behaviour",
-      "claim": "PowerShell supports bulk app availability updates.",
+      "claim": "PowerShell supports bulk app availability changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "You can't update app availability in bulk in Teams admin center, but you can do so through PowerShell. For more information on PowerShell cmdlets for app availability, see Update-M365TeamsApp.",
+      "quote": "You can't update app availability in bulk in Teams admin center, but you can do so through PowerShell.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
+      "n": 69,
       "where": "Risks and limits: Bulk edits need PowerShell",
       "type": "behaviour",
-      "claim": "The UI allows adding up to 99 users or groups to an app at a time.",
+      "claim": "Up to 99 users or groups can be added to an app at a time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "You can add up to 99 users or groups at a time to an app.",
@@ -829,10 +785,10 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 70,
       "where": "Risks and limits: Release channel",
       "type": "availability",
-      "claim": "Administrators can view and manage only apps deployed in the same release channel as their tenant.",
+      "claim": "Admins can view and manage only agents and apps deployed in the tenant's release channel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "You can only view and manage agents and apps that are deployed in the same release channel as your tenant is.",
@@ -840,10 +796,10 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 71,
       "where": "Risks and limits: Government clouds",
       "type": "default",
-      "claim": "All third-party agents and apps are blocked by default in GCC, GCC High and DoD Teams deployments.",
+      "claim": "All third-party agents and apps are blocked by default in GCC, GCC High and DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "In a Microsoft 365 Government - GCC, GCCH and DoD deployment of Teams, all third-party agents and apps are blocked by default.",
@@ -851,7 +807,7 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 72,
       "where": "Risks and limits: In-app purchases",
       "type": "behaviour",
       "claim": "Enabling app purchasing also enables in-app purchasing.",
@@ -862,10 +818,10 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 73,
       "where": "Risks and limits: In-app purchases",
-      "type": "applicability",
-      "claim": "Blocking the app prevents users from making its in-app purchases.",
+      "type": "behaviour",
+      "claim": "Blocking the app prevents users making its in-app purchases.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/purchase-third-party-apps",
       "quote": "To prevent users from making in-app purchases, you can block the app.",
@@ -873,10 +829,10 @@
       "fix": null
     },
     {
-      "n": 78,
-      "where": "Governance controls",
+      "n": 74,
+      "where": "Governance controls: roles",
       "type": "role",
-      "claim": "Any Teams or Global admin can prepare unification updates up to Review summary.",
+      "claim": "Any Teams or Global admin can prepare unified-management changes up to the review summary.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
       "quote": "Any Teams or Global admin can make updates up to the Review summary page.",
@@ -884,20 +840,31 @@
       "fix": null
     },
     {
-      "n": 79,
-      "where": "Governance controls",
+      "n": 75,
+      "where": "Governance controls: roles",
       "type": "role",
-      "claim": "The cited Integrated apps controls are available to Global Administrators.",
+      "claim": "The cited Microsoft 365 Integrated apps controls are available to Global Administrators.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins.",
+      "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins. Check your credentials before you proceed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
-      "where": "Governance controls: purchasing paragraph",
-      "type": "applicability",
+      "n": 76,
+      "where": "Governance controls: interactions; Risks and limits: Org-wide settings skip managed apps",
+      "type": "behaviour",
+      "claim": "Individually saved app availability assignments remain intact when org-wide defaults change, including the third-party default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "The Org-wide app settings don’t apply to:\nAll apps that have user assignment set to Specific users and groups and saved by you.\nAll apps that were assigned to Everyone or to No one and saved individually.\nAny blocked apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Governance controls: purchasing",
+      "type": "behaviour",
       "claim": "Microsoft documents disabling third-party app purchases with the MSCommerce PowerShell module.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/purchase-third-party-apps",
@@ -906,10 +873,10 @@
       "fix": null
     },
     {
-      "n": 81,
-      "where": "Governance controls: monitoring paragraph",
+      "n": 78,
+      "where": "Governance controls: reporting",
       "type": "behaviour",
-      "claim": "The Usage reports page offers the Teams app usage report.",
+      "claim": "Usage reports offers a Teams app usage report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "The Teams agent and app usage report provides information about which agents and apps in use, active users, and other usage information. | Usage reports | Teams app usage report",
@@ -917,10 +884,10 @@
       "fix": null
     },
     {
-      "n": 82,
-      "where": "Governance controls: monitoring paragraph",
+      "n": 79,
+      "where": "Governance controls: reporting",
       "type": "behaviour",
-      "claim": "Manage apps provides export of the organization app catalogue as CSV.",
+      "claim": "The Teams admin center can export the app catalogue as CSV.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "Export agent and app catalog as CSV\nAs an admin, you can export the entire agent and app catalog for your org from the Teams admin center.",
@@ -928,10 +895,10 @@
       "fix": null
     },
     {
-      "n": 83,
-      "where": "Governance controls: monitoring paragraph",
+      "n": 80,
+      "where": "Governance controls: reporting",
       "type": "command",
-      "claim": "Get-AllM365TeamsApps returns the status of each app in the organization.",
+      "claim": "Get-AllM365TeamsApps returns app status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-allm365teamsapps",
       "quote": "Get-AllM365TeamsApps retrieves a complete list of all Teams apps in an organization, their statuses, and their availability information.",
@@ -939,30 +906,52 @@
       "fix": null
     },
     {
-      "n": 84,
-      "where": "Governance controls: monitoring paragraph",
+      "n": 81,
+      "where": "Governance controls: reporting",
       "type": "command",
-      "claim": "Get-AllM365TeamsApps returns app availability information.",
+      "claim": "Get-AllM365TeamsApps returns app availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-allm365teamsapps",
-      "quote": "AvailableTo Provides available to properties for the app. Properties: AssignmentType: App availability type. Values: Everyone, UsersandGroups, Noone",
+      "quote": "Get-AllM365TeamsApps retrieves a complete list of all Teams apps in an organization, their statuses, and their availability information.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 85,
-      "where": "Governance controls: monitoring paragraph",
+      "n": 82,
+      "where": "Governance controls: reporting",
       "type": "command",
-      "claim": "Get-AllM365TeamsApps returns who last assigned the app's availability.",
+      "claim": "Get-AllM365TeamsApps identifies who last updated an app's availability assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-allm365teamsapps",
       "quote": "AssignedBy: UserID of the last user who updated the app available to value.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Open questions: unified tenant setting names",
+      "type": "command",
+      "claim": "Update-M365UnifiedTenantSettings lists DefaultApp, GlobalApp, PrivateApp and EnableCopilotExtensibility as setting names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365unifiedtenantsettings",
+      "quote": "-SettingName\nSetting Name to be changed.\nParameter sets\n(DefaultApp\nGlobalApp\nPrivateApp\nEnableCopilotExtensibility)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Open questions: unified tenant setting names",
+      "type": "absence",
+      "claim": "The unified tenant settings reference does not map its four setting names to the Org-wide app settings controls.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams app centric management org-wide app settings PowerShell GlobalApp DefaultApp PrivateApp Update-M365UnifiedTenantSettings. Read the entire Update-M365UnifiedTenantSettings reference, including EnableCopilotExtensibility and GlobalApp examples; no UI mapping supplied.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-13T04:44:19.916Z",
+    "at": "2026-12-24T04:39:55.572Z",
     "summary": {
       "links": 13,
       "unreachable": 0,
@@ -1191,6 +1180,12 @@
       "date": "2026-12-06",
       "status": "verified-with-gaps",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-13",
+      "status": "verified",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

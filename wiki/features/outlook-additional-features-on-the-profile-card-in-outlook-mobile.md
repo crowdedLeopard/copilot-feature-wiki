@@ -86,15 +86,17 @@ changes:
     note: "Corrected the licensing statement: Outlook mobile generally needs a plan with the Office desktop apps, but E1, F1, A1, Business Basic and Exchange Online-only licences also permit use on screens of 10.1 inches or less."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -192,8 +194,9 @@ cost: Low. The card is part of Outlook for iOS and Android, which commercial use
 impact: Medium. Outlook for iOS and Android users who open a colleague's profile card notice the new panels and the loss of the Events panel; desktop and web clients are not named in the roadmap item.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: paragraph beginning LocationDetailsInFreeBusy / behaviour: The cited Teams article says users must opt in to work location sharing by setting up their work locations. | Found: Users must opt in to location sharing by manually setting up their work locations. By opting in, users enable anyone in their organization to view this information. | Fix: Replace 'Separately, users choose whether to share a work location at all: Learn says users must opt in by setting up their work locations.' with 'Separately, users choose whether to share their work location.' This narrower wording accommodates https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location: administrator-enabled automatic workplace check-in has an Inform mode in which location is shared unless users opt out, subject to operating-system location permission. | Source: https://learn.microsoft.com/microsoftteams/user-work-location-in-teams
+- [supported, minor] Governance controls: first prose paragraph / availability: The cited Graph overview describes the PowerShell commands for pronouns as available only in beta. | Found: The PowerShell commands for pronouns settings are only available in beta. Switch to the beta experience before you run the following commands. | Fix: Replace 'the Microsoft Graph PowerShell equivalent, Update-MgBetaAdminPeoplePronoun -IsEnabledInOrganization:$false, is available only in beta' with 'the cited Graph overview shows Update-MgBetaAdminPeoplePronoun -IsEnabledInOrganization:$false, but the stable PowerShell reference also documents Update-MgAdminPeoplePronoun with the IsEnabledInOrganization parameter'. Cite https://learn.microsoft.com/powershell/module/microsoft.graph.identity.directorymanagement/update-mgadminpeoplepronoun?view=graph-powershell-1.0, which states 'Update the properties of a pronounsSettings object in an organization' and lists that parameter. | Source: https://learn.microsoft.com/graph/pronouns-configure-pronouns-availability
+- [supported, minor] Governance controls: paragraph beginning LocationDetailsInFreeBusy / behaviour: The cited Teams article says users must opt in to work-location sharing by setting up their work locations. | Found: Users must opt in to location sharing by manually setting up their work locations. By opting in, users enable anyone in their organization to view this information. | Fix: Replace 'Separately, users choose whether to share a work location at all: Learn says users must opt in by setting up their work locations.' with 'Separately, users choose whether to share their work location.' Cite https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location alongside the Teams article: it also documents administrator-enabled automatic check-in with Inform mode, in which location is shared unless users opt out, subject to operating-system location permission. | Source: https://learn.microsoft.com/microsoftteams/user-work-location-in-teams
 -->

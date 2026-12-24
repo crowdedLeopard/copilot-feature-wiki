@@ -105,15 +105,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "verified-with-gaps"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -216,4 +218,11 @@ Microsoft Learn documents no API for these two policies at the time of writing (
 risk: Low. Microsoft says Copilot prompts, responses and generated content stay in the government cloud, and users choose to open Create. What remains is branded content made without review; brand kit policies and licensing are the levers.
 cost: Medium. AI-powered features in Create require the Microsoft 365 Copilot add-on licence for the users who need them; the Create article names no separate meter. Admin setup adds indirect cost.
 impact: Medium. Staff who produce communications, newsletters and posters notice it first; users without a Copilot licence may see different quality or feature coverage.
+-->
+
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing: Licence / licensing: The service description describes the add-on as having specific licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with [specific licensing prerequisites] | Fix: After the service-description attribution, add: "Microsoft's licensing guidance also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; available experiences depend on the user's Microsoft 365 apps and services licences." Cite https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-licensing, which states both points. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] Cost and licensing: Indirect costs / applicability: The brand-kit governance page lists creating an organization assets library to connect to Copilot as a prerequisite before users create and publish kits. | Found: Before users can create and publish brand kits, complete the following prerequisites: 1. [Create an organization assets library](https://learn.microsoft.com/en-us/sharepoint/organization-assets-library) to connect to Copilot. | Fix: Replace the Indirect costs paragraph with: "Admin time to create the two mail-enabled security groups and configure the Cloud Policy settings." Learn search excerpts support the existing wording, but the live article at https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets now lists only administrator privileges and the two groups as prerequisites. Removing the library requirement avoids relying on the conflicting indexed version. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
 -->

@@ -74,7 +74,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
     kind: "learn"
 videos: []
-related: ["m365-copilot-copilot-can-edit-your-document-in-powerpoint","m365-copilot-copilot-can-edit-your-document-in-powerpoint-548646","cloud-policy","sensitivity-labels","licensing"]
+related: ["m365-copilot-copilot-can-edit-your-document-in-powerpoint","cloud-policy","sensitivity-labels","licensing"]
 controls:
   - governs: "Whether Copilot features, editing included, are available in PowerPoint and other Office apps on Mac"
     scope: "user"
@@ -129,7 +129,7 @@ controls:
     note: "The release notes say editing without the brand kit is also available with Microsoft 365 Copilot (Basic), so this governs the brand kit part."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-12-03"
+updated: "2026-12-24"
 roadmapModified: "2026-04-07T23:15:03"
 changes:
   - date: "2026-11-28"
@@ -154,19 +154,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 98 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 100 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-24"
+    note: "Corrected the brand kit prerequisites in Scope: removed the organisation assets library, which Microsoft presents as an optional image source rather than a requirement for every brand kit."
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 92 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-24"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 99
+  claims: 92
+  confirmed: 92
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "6dc09f0a706e55ecada9876dc56d9053"
+  contradicted: 0
+  attempts: 0
+  hash: "dd942b19bb1833135c1b3e8daa04d19a"
 ---
 
 ## What's changing
@@ -212,7 +216,7 @@ The brand kit part shifts work to administrators. What Copilot inserts as brand-
 - **Cloud:** Worldwide (Standard Multi-Tenant), as the record lists it. The service description marks Edit with Copilot as not currently available in GCC, GCC High and DoD.
 - **Platform:** Mac. The release notes list the feature under Version 16.109 (May 12, 2026). Desktop and web are separate roadmap items.
 - **Roles:** Office Apps Administrator (recommended), Security Administrator or Global Administrator for Cloud Policy. The brand kit page asks for an administrator with the privileges to manage groups and policy configurations.
-- **Prerequisites for brand kits:** an organisation assets library, and mail-enabled security groups for brand managers and for brand kit creators.
+- **Prerequisites for brand kits:** mail-enabled security groups for brand managers and for brand kit creators.
 - **Status:** Launched, General Availability, target March CY2026.
 
 ## Governance guidance
@@ -262,10 +266,4 @@ The brand kit part shifts work to administrators. What Copilot inserts as brand-
 risk: Medium. Copilot rewrites and restyles slides in the open deck with no admin step and inserts assets from brand kits. Administrators can govern who creates personal kits and who publishes official kits through two independent Cloud Policy settings.
 cost: Medium. The roadmap item ties the brand kit experience to the Microsoft 365 Copilot licence, an add-on plan; Microsoft's service description lists Edit with Copilot in PowerPoint as needing that licence.
 impact: Medium. PowerPoint users on Mac who hold a Microsoft 365 Copilot licence notice it, along with the brand managers who publish the kits Copilot draws on.
--->
-
-<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Prerequisites for brand kits / applicability: An organisation assets library is a prerequisite for brand kits. | Found: Option 1: Brand Kit in Microsoft 365. ... Option 2: SharePoint Organizational Asset Library (OAL) ... If your organization stores approved images in a SharePoint Organizational Asset Library (OAL), you can link those images to a Brand Kit in Microsoft 365. | Fix: In Scope, remove 'an organisation assets library, and ' from the prerequisites bullet. The current brand kit governance page no longer lists that prerequisite; the enterprise brand images page presents a SharePoint library as an alternative asset source, not a requirement for every brand kit. | Source: https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot
 -->

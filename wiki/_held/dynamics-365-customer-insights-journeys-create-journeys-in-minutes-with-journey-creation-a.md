@@ -179,18 +179,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 105 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 8
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-15"
+  status: "held"
+  date: "2026-12-24"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 101
-  confirmed: 101
+  claims: 105
+  confirmed: 104
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "96094e37593d364889700d989b7fabb7"
 ---
 
@@ -294,10 +296,11 @@ cost: Variable. Microsoft Learn says Journey Creation Agent uses Copilot credits
 impact: Low. Administrators configure it and users with the Marketing Manager or Marketing Professional role (or equivalent permissions) build journeys with it.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure, first bullet / behaviour: The Anthropic page says eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with EU Data Boundary processing as of 9 December 2026. | Found: If you want all processing to occur in the EU Data Boundary, select Models hosted within the EU and disable flex routing. | Fix: Replace the model-specific EU processing sentence with: 'The Anthropic page says eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with EU processing from 9 December 2026 by selecting Models hosted within the EU and disabling flex routing; if flex routing is enabled, inferencing may occur outside the boundary at peak demand. Other Claude models are not yet covered.' Keep the following warning that the Power Platform page still excludes Anthropic models in Copilot Studio and that the applicable model and commitment must be verified before enabling Journey Creation Agent. | Source: https://learn.microsoft.com/microsoft-365/copilot/connect-to-ai-subprocessor
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls / admin-path: Licensing > Products > Copilot Studio > Manage Copilot Credits > environment > Allocate capacity reaches the allocation control and the pane holding tenant-capacity overage settings. | Found: Under Allocate capacity, enter the number of Copilot Credits to allocate to the environment. ... Under Capacity overages, select or clear Draw from the available capacity in my tenant | Fix: Keep the allocation path. Add to controls[2].note and the rendered note: 'In the same pane, under Capacity overages, use Draw from the available capacity in my tenant to control tenant-pool overages.' | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
-- [supported, minor] controls[2].api; Governance controls / command: PUT /licensing/allocationsV2?api-version=2024-10-01 sets environment credit allocations and the tenant-capacity draw rule. | Found: All programmatic examples in this article use API version 2024-10-01. ... Invoke-RestMethod -Method Put ... /licensing/allocationsV2?api-version=$apiVersion | Fix: Keep the call unchanged. Add to controls[2].note and the rendered note: 'The request body identifies scope.environmentId; allocatedEntitlements[] uses entitlementId MCSMessages, allocation.quantity for allocated credits, and enforcementRules[] with ruleType TenantPool and enabled controlling tenant-capacity draw.' | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
-- [supported, minor] controls[3].ui; Governance controls / admin-path: Microsoft 365 admin center > Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic reaches provider access settings. | Found: under Available subprocessors for your organization, select Anthropic. ... Under Choose which users can access Anthropic models, select All users, or specify users and groups, and then select Save. | Fix: Extend controls[3].ui.path and the rendered path to 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'. Keep the existing note about access choices. | Source: https://learn.microsoft.com/microsoft-365/copilot/connect-to-ai-subprocessor
+- [supported, minor] controls[2].ui; Governance controls / admin-path: Licensing > Products > Copilot Studio > Manage Copilot Credits > environment > Allocate capacity reaches the allocation control and overage pane. | Found: Under Allocate capacity, enter the number of Copilot Credits to allocate to the environment. ... Under Capacity overages, select or clear Draw from the available capacity in my tenant | Fix: Keep the allocation path. Add to controls[2].note and its rendered note: 'In the same pane, under Capacity overages, use Draw from the available capacity in my tenant to control tenant-pool overages.' | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
+- [supported, minor] controls[2].api; Governance controls / command: PUT /licensing/allocationsV2?api-version=2024-10-01 sets environment credit allocations and tenant-capacity draw rules. | Found: All programmatic examples in this article use API version 2024-10-01. ... Invoke-RestMethod -Method Put ... /licensing/allocationsV2?api-version=$apiVersion | Fix: Keep the call unchanged. Add to controls[2].note and its rendered note: 'The request body identifies scope.environmentId; allocatedEntitlements[] uses entitlementId MCSMessages, allocation.quantity for allocated credits, and enforcementRules[] with ruleType TenantPool and enabled controlling tenant-capacity draw.' | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
 -->

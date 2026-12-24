@@ -125,7 +125,21 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
   - date: "2026-12-24"
     note: "Corrected the EU Data Boundary statement for Claude: keeping all processing in the boundary needs Models hosted within the EU with flex routing disabled; the Claude checklist step now says so."
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 4
+verification:
+  status: "verified-with-gaps"
+  date: "2026-12-24"
+  version: 4
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 79
+  confirmed: 78
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "3c260f974f563154512153447abe29a4"
 ---
 
 ## What's changing
@@ -216,4 +230,10 @@ If the service description is right, users without a licence will not see edit m
 risk: Medium. Copilot changes slide content and design in the presentation a user has open, and Microsoft Learn documents no admin setting that turns this editing on or off on its own.
 cost: Low. The roadmap item makes it available to Copilot Chat users without a Microsoft 365 Copilot licence and Microsoft names no meter for it, so the known cost is support and communication; the Copilot service description, however, lists Edit with Copilot as needing that licence.
 impact: Medium. PowerPoint on the web users who open Copilot, including those without a Copilot licence, gain a way to have Copilot rewrite and restyle their decks; users who never open Copilot notice nothing.
+-->
+
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: Before rollout, third bullet / consistency: The checklist instructs readers to set model hosting and flex routing, but neither setting has a controls-table row. | Found: select Models hosted within the EU and disable flex routing ... Controls rows: editing-only switch; Anthropic user access; Microsoft 365 Copilot licence assignment. | Fix: In the third Before rollout bullet, remove the clause '; select Models hosted within the EU and disable flex routing if all processing must stay within the boundary'. Those two settings have no corresponding controls-table rows; retain their verified explanation in Risk assessment.
 -->

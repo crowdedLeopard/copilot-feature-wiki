@@ -79,15 +79,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -183,9 +185,9 @@ cost: None. Microsoft lists benchmarks among the Copilot Dashboard features incl
 impact: Low. Only Copilot Dashboard viewers notice: senior leaders given automatic access, their delegates, enabled managers and analysts, and anyone an administrator adds.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Scope: Roles; Governance controls: first row / role: The AI Administrator manages dashboard and Viva Insights web app access. | Found: ## Manage access to the Viva Insights web app for individual users and groups *Applies to: AI Administrator* | Fix: Retain the AI Administrator guidance and add: 'The settings page assigns web-app access management to the AI Administrator; the feature table at https://learn.microsoft.com/viva/feature-access-management instead lists Global admin for the Viva Insights web app control.' | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [supported, minor] controls[0].note; Governance controls: PowerShell policy / applicability: The web-app disable policy affects the entire app, including the Copilot Dashboard, Copilot Analytics reports and advanced analysis tools. | Found: Turning this control off disables the entire app, which includes the Microsoft Copilot Dashboard, Copilot Analytics reports, and advanced analysis and admin tools. | Fix: Add to controls[0].note and the PowerShell explanation: 'User- or group-specific policies take priority over the tenant policy; check those policies before relying on the tenant disable policy.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy, which states that precedence. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] controls[0].note; Scope: Roles; Governance controls: first row / role: The AI Administrator manages Copilot Dashboard and Viva Insights web-app access. | Found: ## Manage access to the Viva Insights web app for individual users and groups *Applies to: AI Administrator* | Fix: Retain the AI Administrator guidance and add: 'The settings page assigns web-app access management to the AI Administrator; the feature table at https://learn.microsoft.com/viva/feature-access-management instead lists Global admin for the Viva Insights web app control.' | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] controls[0].note; Governance controls: PowerShell explanation / applicability: The web-app disable policy covers the entire app, including the Copilot Dashboard, Copilot Analytics reports and advanced analysis tools. | Found: Turning this control off disables the entire app, which includes the Microsoft Copilot Dashboard, Copilot Analytics reports, and advanced analysis and admin tools. | Fix: Add to controls[0].note and the PowerShell explanation: 'User- or group-specific policies take priority over the tenant policy; check those policies before relying on the tenant disable policy.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy, which states that precedence. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

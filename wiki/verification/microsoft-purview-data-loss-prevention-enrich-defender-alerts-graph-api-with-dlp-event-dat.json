@@ -3,7 +3,7 @@
   "roadmapId": 558681,
   "title": "Microsoft Purview DLP: DLP event details in Defender alerts through Microsoft Graph",
   "status": "verified-with-gaps",
-  "date": "2026-12-20",
+  "date": "2026-12-24",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 60,
-    "confirmed": 60,
+    "claims": 61,
+    "confirmed": 61,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 4
   },
-  "summary": "The briefing passes: the roadmap facts, permission controls and product-level licensing are supported. The flagged app-role assignment endpoint exists in v1.0; minor corrections should add supporting citations and explicitly version the alert-list calls. The enrichment's field layout, default and separate tenant switch remain undocumented in the sources checked on 20 December 2026.",
+  "summary": "The briefing passes: the roadmap facts, permission controls and surrounding DLP documentation support its claims. Minor corrections should add three supporting references and explicitly version the example alert-list calls; the enrichment's field layout and activation behaviour remain undocumented.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "Microsoft plans to enrich Graph security alerts with DLP event data.",
+      "claim": "Microsoft's roadmap describes enriching Graph security alerts with DLP event data.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This work enriches the graph API with DLP event data to make correlation and integration easy for customers.",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap describes current alert data as being present in the Graph API.",
+      "claim": "The roadmap describes alert data as already present in Graph while DLP rule-match event details are in a separate Management API.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Today alert data is present in Graph API and DLP rule match event details are present in Management API.",
@@ -48,20 +48,9 @@
     },
     {
       "n": 3,
-      "where": "What's changing; Why it matters; Governance guidance: After rollout",
-      "type": "record",
-      "claim": "The roadmap describes current DLP rule-match event details as being present in the Management API.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Today alert data is present in Graph API and DLP rule match event details are present in Management API.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The Office 365 Management Activity API contains DLP rule-match event details.",
+      "claim": "The Office 365 Management Activity API provides DLP rule-match event details.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-schema#dlp-schema",
       "quote": "DlpRuleMatch: Indicates a rule was matched. These events exist in all Exchange, Endpoint(devices) and SharePoint and OneDrive.",
@@ -69,10 +58,10 @@
       "fix": "Add https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-schema#dlp-schema to sources to support identifying the roadmap's Management API as the Office 365 Management Activity API."
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap says the change is intended to simplify SIEM integration and correlation.",
+      "claim": "The roadmap intends the enrichment to simplify export and integration with SIEM tools.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enhance current API infrastructure to provide easy and simple way for customers to export data to integrate with SIEM tools",
@@ -80,21 +69,21 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "summary; What's changing; Why it matters",
+      "n": 5,
+      "where": "summary; What's changing; Why it matters; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap identifies automated workflows as an intended use of the exported data.",
+      "claim": "The roadmap identifies automated workflows as a use for the exported data, rather than describing a new autonomous action capability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "export data to integrate with SIEM tools, create automated workflows and generate customizable reports.",
+      "quote": "Enhance current API infrastructure to provide easy and simple way for customers to export data to integrate with SIEM tools, create automated workflows and generate customizable reports.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap identifies customizable reports as an intended use of the exported data.",
+      "claim": "The roadmap identifies customizable reports as a use for the exported data.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "create automated workflows and generate customizable reports.",
@@ -102,13 +91,24 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"May CY2026\"",
       "severity": null,
       "fix": null
     },
@@ -125,17 +125,6 @@
     },
     {
       "n": 10,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap preview date is May CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"May CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap lists General Availability and Preview release phases.",
@@ -146,8 +135,8 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: clouds; What's changing; Scope",
+      "n": 11,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
@@ -157,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: platforms; What's changing; Scope",
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope: Platform",
       "type": "record",
-      "claim": "The roadmap lists the Web platform.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -168,29 +157,7 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: products; title",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Purview.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Purview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-07-20T22:37:15.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-07-20T22:37:15\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
+      "n": 13,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The Graph alert resource has an evidence collection.",
@@ -201,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The beta alert reference documents serviceSource dataLossPrevention as Microsoft Purview Data Loss Prevention.",
+      "claim": "The beta alert reference defines dataLossPrevention as a serviceSource value referring to Microsoft Purview Data Loss Prevention.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/security-alert?view=graph-rest-beta",
       "quote": "dataLossPrevention refers to Microsoft Purview Data Loss Prevention.",
@@ -212,40 +179,51 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 15,
       "where": "What's changing",
       "type": "absence",
       "claim": "Microsoft Learn does not yet describe this specific Graph-alert DLP event enrichment.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"DLP\" \"alerts\" \"enrich\" \"Graph\"; Microsoft Graph security alerts DLP event enrichment fields sensitive content policy rule evidence v1.0 beta. Read alert beta, alertEvidence v1.0, List alerts_v2 and DLP alerts get started; no enrichment description found.",
+      "quote": "Searched: Purview DLP enrich Defender alerts Graph API DLP event data fields matched sensitive content preview v1.0 beta. Read the beta and v1.0 Graph alert resources, v1.0 alertEvidence and DLP alerts get-started; no enrichment specification found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
+      "n": 16,
       "where": "What's changing",
       "type": "absence",
       "claim": "The v1.0 alertEvidence reference lists no DLP-specific evidence type.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Graph security alerts DLP event enrichment fields sensitive content policy rule evidence v1.0 beta. Read the entire v1.0 alertEvidence reference and its derived-type list; no DLP-specific type is listed.",
+      "quote": "Searched: Purview DLP enrich Defender alerts Graph API DLP event data fields matched sensitive content preview v1.0 beta. Read the complete derived-type list and properties at graph/api/resources/security-alertevidence?view=graph-rest-1.0; no DLP-specific type is listed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "n": 17,
+      "where": "What's changing; Risk assessment: Change & support; Open questions; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft has not documented which DLP event fields the enrichment returns or their placement in the alert.",
+      "claim": "Microsoft has not specified which DLP event fields the enrichment returns.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Graph security alerts DLP event enrichment fields sensitive content policy rule evidence v1.0 beta; \"DLP\" \"alerts\" \"enrich\" \"Graph\". Read alert beta, alertEvidence v1.0 and List alerts_v2; no enrichment field mapping found.",
+      "quote": "Searched: Purview DLP enrich Defender alerts Graph API DLP event data fields matched sensitive content preview v1.0 beta. Read Graph alert resources in both versions, v1.0 alertEvidence and DLP alerts get-started; no enrichment field list found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 18,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified the Graph alert property that holds the enriched DLP event data.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP enrich Defender alerts Graph API DLP event data fields matched sensitive content preview v1.0 beta. Read beta and v1.0 alert property tables and v1.0 alertEvidence; no property is documented as the DLP event enrichment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Purview DLP alert-event details include the matched DLP policy.",
@@ -256,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Purview DLP alert-event details include the matched DLP rule.",
+      "claim": "Purview DLP alert-event details include the matched rule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "rule matched | name of the matched DLP policy rule | all events",
@@ -267,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Purview DLP alert-event details include detected sensitive information types.",
@@ -278,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Purview DLP alert-event details include actions taken.",
@@ -289,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Purview DLP alert-event details include user override justification.",
+      "claim": "Purview DLP alert-event details include a user's override justification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "use override justification | the text of the reason provided by the user for the override | all events",
@@ -300,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "n": 24,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Purview DLP event entities can include file paths.",
+      "claim": "Purview DLP alert events can include file paths.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "file path | the absolute path of the item involved with the DLP policy match | SharePoint, OneDrive, and devices events",
@@ -311,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 25,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Purview DLP event entities can include site URLs.",
+      "claim": "Purview DLP alert events can include site URLs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "site URL | full of the URL of the SharePoint or OneDrive site where the DLP policy match occurred | SharePoint and OneDrive events",
@@ -322,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 26,
       "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Purview DLP event entities can include email subjects.",
+      "claim": "Purview DLP alert events can include email subjects.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "email subject | subject of the email that matched the DLP policy | Exchange events",
@@ -333,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 27,
       "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Purview DLP event entities can include email recipients.",
+      "claim": "Purview DLP alert events can include email recipients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "email recipients | if an email was the sensitive item that matched the DLP policy, this field includes the recipients of that email | Exchange events",
@@ -344,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 28,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Purview DLP event entities can include email attachment names.",
+      "claim": "Purview DLP alert events can include attachment names.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "email attachments | names of the attachments in the email that matched the DLP policy | Exchange events",
@@ -355,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 29,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Purview DLP event entities identify the user whose action caused the policy match.",
+      "claim": "Purview DLP event details identify the user whose action caused the policy match.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "user | user who took the action that caused the policy match | all events",
@@ -366,87 +344,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "Viewing matched sensitive content in the Purview DLP dashboard requires membership in Content Explorer Content Viewer.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
-      "quote": "To access the Content preview feature and the Matched sensitive content and context features, you must be a member of the Content Explorer Content Viewer role group",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether the Graph enrichment includes matched sensitive content or a content preview.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph security alerts DLP event enrichment fields sensitive content policy rule evidence v1.0 beta. Read alert beta, alertEvidence v1.0, List alerts_v2 and DLP alerts get started; dashboard content permissions are documented, Graph enrichment content is not.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether Content Explorer Content Viewer gates the DLP event data returned by the enriched Graph alert.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph security alerts DLP event enrichment fields sensitive content policy rule evidence v1.0 beta. Read DLP alerts get started, List alerts_v2 and alert beta; no Content Explorer role requirement for Graph enrichment found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "SecurityAlert.Read.All is the least-privileged delegated permission for List alerts_v2.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/security-list-alerts_v2?view=graph-rest-1.0",
-      "quote": "Delegated (work or school account) | SecurityAlert.Read.All | SecurityAlert.ReadWrite.All",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "SecurityAlert.Read.All is the least-privileged application permission for List alerts_v2.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/security-list-alerts_v2?view=graph-rest-1.0",
-      "quote": "Application | SecurityAlert.Read.All | SecurityAlert.ReadWrite.All",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Security & identity; Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "Delegated List alerts_v2 callers also need a supported role, including Security Reader, Global Reader, Security Operator or Security Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/security-list-alerts_v2?view=graph-rest-1.0",
-      "quote": "the signed-in user must be assigned a supported Microsoft Entra role or a custom role ... Security Reader ... Global Reader ... Security Operator ... Security Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "No new Graph permission specific to the DLP event enrichment is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"DLP\" \"Graph\" \"enrichment\" \"switch\" \"permission\"; Microsoft Graph DLP event data enrichment alerts tenant enable disable switch default. Read List alerts_v2 permissions, Graph permissions reference SecurityAlert entries and alert beta; no enrichment-specific permission found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
+      "n": 30,
       "where": "controls[0].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Admin consent is reached in Microsoft Entra admin center through Entra ID > Enterprise apps > All applications > application > Security > Permissions > Grant admin consent.",
+      "claim": "Admin consent is available in Microsoft Entra admin center at Entra ID > Enterprise apps > All applications > application > Security > Permissions > Grant admin consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
       "quote": "Browse to Entra ID > Enterprise apps > All applications. ... select the application from the search results. ... Select Permissions under Security. ... select Grant admin consent.",
@@ -454,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 31,
       "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "POST /v1.0/servicePrincipals/{id}/appRoleAssignments grants an application permission to the client service principal.",
+      "claim": "POST /v1.0/servicePrincipals/{id}/appRoleAssignments grants an application permission to a client service principal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/serviceprincipal-post-approleassignments?view=graph-rest-1.0",
       "quote": "Assign an app role to a client service principal. ... POST /servicePrincipals/{id}/appRoleAssignments ... POST https://graph.microsoft.com/v1.0/servicePrincipals/9028d19c-26a9-4809-8e3f-20ff73e2d75e/appRoleAssignments",
@@ -465,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 32,
       "where": "controls[0].note; Governance controls",
       "type": "command",
-      "claim": "The app-role assignment request body uses principalId to identify the client service principal.",
+      "claim": "The app-role-assignment request body uses principalId to identify the client receiving the permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/serviceprincipal-post-approleassignments?view=graph-rest-1.0",
       "quote": "principalId: The id of the client service principal to which you are assigning the app role.",
@@ -476,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 33,
       "where": "controls[0].note; Governance controls",
       "type": "command",
-      "claim": "The app-role assignment request body uses resourceId to identify the API service principal.",
+      "claim": "The app-role-assignment request body uses resourceId to identify the API defining the permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/serviceprincipal-post-approleassignments?view=graph-rest-1.0",
       "quote": "resourceId: The id of the resource servicePrincipal (the API) which has defined the app role (the application permission).",
@@ -487,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 34,
       "where": "controls[0].note; Governance controls",
       "type": "command",
-      "claim": "The app-role assignment request body uses appRoleId to select the application permission.",
+      "claim": "The app-role-assignment request body uses appRoleId to identify the application permission being granted.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/serviceprincipal-post-approleassignments?view=graph-rest-1.0",
       "quote": "appRoleId: The id of the appRole (defined on the resource service principal) to assign to the client service principal.",
@@ -498,54 +399,186 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[0].note; Why it matters; Risk assessment; Governance controls; Governance guidance; rationale: risk",
+      "n": 35,
+      "where": "controls[0].note; Why it matters; Risk assessment; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "SecurityAlert.Read.All and SecurityAlert.ReadWrite.All grant alert access across security alert sources, not only DLP.",
+      "claim": "SecurityAlert.Read.All grants access to all security alerts, not only DLP alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/permissions-reference#securityalertreadall",
-      "quote": "Allows the app to read all security alerts, without a signed-in user. ... Allows the app to read all security alerts, on behalf of the signed-in user. ... Allows the app to read and write to all security alerts, without a signed-in user.",
+      "quote": "Allows the app to read all security alerts, without a signed-in user. | Allows the app to read all security alerts, on behalf of the signed-in user.",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/graph/permissions-reference#securityalertreadall to sources for the scope of SecurityAlert.Read.All and SecurityAlert.ReadWrite.All."
+      "fix": "Add https://learn.microsoft.com/graph/permissions-reference to sources for the scope of SecurityAlert.Read.All and SecurityAlert.ReadWrite.All."
     },
     {
-      "n": 45,
-      "where": "controls[0].governs; Governance controls; Risk assessment: Data exposure",
+      "n": 36,
+      "where": "Governance guidance: Before rollout; Governance controls",
       "type": "applicability",
-      "claim": "Microsoft Purview DLP is a provider of Graph security alerts, so the documented alert-read permission controls apply to its Graph alerts.",
+      "claim": "SecurityAlert.ReadWrite.All also grants alert-read access across security alert sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/permissions-reference#securityalertreadwriteall",
+      "quote": "Allows the app to read and write to all security alerts, without a signed-in user. | Allows the app to read and write to all security alerts, on behalf of the signed-in user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].governs; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Purview DLP is a Graph security alert provider, so Graph alert-read permission grants govern access to its Graph alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/security-api-overview?view=graph-rest-1.0#alerts",
       "quote": "Alerts from the following security providers are available via these rich alerts and incidents: ... Microsoft Purview Data Loss Prevention",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/graph/api/resources/security-api-overview?view=graph-rest-1.0#alerts to sources for DLP's inclusion among Graph security alert providers."
+      "fix": "Add https://learn.microsoft.com/graph/api/resources/security-api-overview?view=graph-rest-1.0#alerts to sources for Purview DLP's inclusion among Graph security alert providers."
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "SecurityAlert.Read.All is the least-privileged delegated work-or-school permission for List alerts_v2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-list-alerts_v2?view=graph-rest-1.0",
+      "quote": "Permission type | Least privileged permissions | Higher privileged permissions ... Delegated (work or school account) | SecurityAlert.Read.All | SecurityAlert.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "SecurityAlert.Read.All is the least-privileged application permission for List alerts_v2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-list-alerts_v2?view=graph-rest-1.0",
+      "quote": "Permission type | Least privileged permissions | Higher privileged permissions ... Application | SecurityAlert.Read.All | SecurityAlert.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "Delegated List alerts_v2 access additionally requires a supported Microsoft Entra role or a custom role with the necessary permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-list-alerts_v2?view=graph-rest-1.0",
+      "quote": "For delegated access using work or school accounts, the signed-in user must be assigned a supported Microsoft Entra role or a custom role that grants the permissions required for this operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity; Scope: Roles",
+      "type": "role",
+      "claim": "Security Reader is a supported role for delegated List alerts_v2 access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-list-alerts_v2?view=graph-rest-1.0",
+      "quote": "This operation supports the following built-in roles, which provide only the least privilege necessary: ... Security Reader",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity; Scope: Roles",
+      "type": "role",
+      "claim": "Global Reader is a supported role for delegated List alerts_v2 access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-list-alerts_v2?view=graph-rest-1.0",
+      "quote": "This operation supports the following built-in roles, which provide only the least privilege necessary: ... Global Reader",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Security Operator is a supported role for delegated List alerts_v2 access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-list-alerts_v2?view=graph-rest-1.0",
+      "quote": "This operation supports the following built-in roles, which provide only the least privilege necessary: ... Security Operator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Security Administrator is a supported role for delegated List alerts_v2 access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-list-alerts_v2?view=graph-rest-1.0",
+      "quote": "This operation supports the following built-in roles, which provide only the least privilege necessary: ... Security Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Purview's matched sensitive content and content preview require the Content Explorer Content Viewer role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "To access the Content preview feature and the Matched sensitive content and context features, you must be a member of the Content Explorer Content Viewer role group",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 46,
-      "where": "controls[1].ui; controls[1].api; controls[1].note; Governance controls",
+      "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "No separate tenant UI or API switch for including DLP event data in Graph alerts is documented.",
+      "claim": "Microsoft has not documented whether that Purview content-viewing role gates the enriched Graph response.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Graph DLP event data enrichment alerts tenant enable disable switch default; \"DLP\" \"Graph\" \"enrichment\" \"switch\" \"permission\". Read alert beta, List alerts_v2, DLP alerts get started and consent references; no enrichment switch found.",
+      "quote": "Searched: \"DLP\" \"Graph\" \"event\" \"Content Explorer Content Viewer\". Read DLP alerts get-started, dashboard prerequisites excerpts and Graph List alerts_v2 permissions; no content-viewer requirement for enriched Graph fields found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The enrichment default is unknown: Microsoft has not stated whether existing callers receive it automatically or need enabling.",
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether the Graph enrichment includes matched sensitive content or a content preview.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Purview DLP enrich Graph alerts DLP event data 558681 default enable licensing fields; Microsoft Graph DLP event data enrichment alerts tenant enable disable switch default. Read roadmap, alert beta, List alerts_v2 and DLP alerts get started; no enrichment default found.",
+      "quote": "Searched: Purview DLP enrich Defender alerts Graph API DLP event data fields matched sensitive content preview v1.0 beta. Read Graph alert resources, alertEvidence and Purview DLP alerts get-started; no enriched-content specification found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No new Graph permission specifically for the enriched DLP event data is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"DLP\" \"alerts_v2\" \"sensitive\" \"permission\". Read List alerts_v2 and searched the fetched Graph permissions reference for DLP/dataLoss headings and SecurityAlert permissions; no enrichment-specific permission found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].ui; controls[1].api; controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no separate tenant UI or API switch for including DLP event data in Graph alerts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP Graph alerts event enrichment enable disable tenant setting default automatically PowerShell; \"DLP\" \"Graph\" \"enrichment\" \"switch\". Read Graph alert references and Purview DLP alerts get-started; no enrichment switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The enrichment's default state and whether existing callers automatically receive the data are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP Graph alerts event enrichment enable disable tenant setting default automatically PowerShell. Read the roadmap, Graph alert references and Purview DLP alerts get-started; none specifies activation or automatic delivery of enriched fields.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.model and notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The included licensing model reflects DLP alerts being part of an existing DLP subscription, with no separately published enrichment entitlement.",
+      "claim": "The included model reflects the existing DLP subscription requirement: all organizations with a DLP subscription in the listed plans can configure single-event alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "Single-event alert configuration: All organizations with a DLP subscription (E1, E3, E5, F1, G1, E3, G3, E5, G5) can configure policies to generate an alert for every time a triggering activity occurs.",
@@ -553,32 +586,21 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "n": 52,
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The DLP alerts Learn page says DLP subscribers on E1, E3, E5, F1, G1, G3 or G5 can configure single-event alerts.",
+      "claim": "An A5, E5 or G5 subscription qualifies for aggregate alert configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
-      "quote": "All organizations with a DLP subscription (E1, E3, E5, F1, G1, E3, G3, E5, G5) can configure policies to generate an alert for every time a triggering activity occurs.",
+      "quote": "Aggregated alert configuration: To configure aggregate alert policies based on a threshold, you must have either of the following configurations: ... An A5 subscription ... An E5 or G5 subscription",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 53,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "A5, E5 or G5 subscriptions qualify for aggregate-event alert configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
-      "quote": "To configure aggregate alert policies based on a threshold, you must have either of the following configurations: ... An A5 subscription ... An E5 or G5 subscription",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "E1, F1, G1, E3 or G3 can qualify for aggregate-event alerts with one of the additional features listed on the Learn page.",
+      "claim": "E1, F1, G1, E3 or G3 with one of the source's listed additional features also qualifies for aggregate alert configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "An E1, F1, or G1 subscription or an E3 or G3 subscription that includes one of the following features: ... Office 365 Advanced Threat Protection Plan 2 ... Microsoft Purview Suite ... Microsoft 365 eDiscovery and Audit add-on license",
@@ -586,73 +608,40 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No separate licence specific to DLP event enrichment in Graph alerts is published in the sources checked.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview Graph DLP alerts enrichment pricing licensing meter. Read DLP alerts get started, List alerts_v2, alert beta and search excerpts from the Purview service description; product alert licensing is stated, a separate enrichment licence is not.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "No meter or separate charge for this Graph-alert enrichment is documented in the sources checked.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview Graph DLP alerts enrichment pricing licensing meter. Read List alerts_v2, alert beta, DLP alerts get started and Purview service-description search excerpts; returned Teams export and other Purview billing results do not meter this enrichment.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 54,
-      "where": "Scope: Prerequisite",
-      "type": "behaviour",
-      "claim": "DLP policies are configured to generate alerts when rule conditions are matched.",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence specifically for the Graph-alert DLP enrichment.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
-      "quote": "Your Microsoft Purview Data Loss Prevention (DLP) policies can be configured to generate alerts when the conditions in a rule are matched. Alerts are configured in DLP policy rules.",
+      "source": null,
+      "quote": "Searched: Purview DLP Defender Graph alerts event enrichment licensing pricing meter subscription; \"DLP\" \"Graph\" \"event data\" \"license\". Read DLP alerts licensing and Purview service-description excerpts; no enrichment-specific licence found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Scope: Prerequisite",
-      "type": "behaviour",
-      "claim": "It may take up to three hours to generate alerts after configuring or modifying alerts in a DLP policy.",
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft documents no separate meter or charge for the Graph-alert DLP enrichment.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
-      "quote": "It may take up to 3 hours to generate alerts after you configure or modify existing alerts in a DLP policy.",
+      "source": null,
+      "quote": "Searched: Purview DLP Defender Graph alerts event enrichment licensing pricing meter subscription; \"DLP\" \"Graph\" \"enrichment\" \"meter\". Read DLP alerts get-started, Graph alert references and Purview licensing excerpts; no enrichment meter or price found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "Viewing the Purview DLP alert dashboard requires membership in a role group listed by the DLP alerts page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
-      "quote": "If you want to view the DLP alert management dashboard or to edit the alert configuration options in a DLP policy, you must be a member of one of these role groups:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
       "where": "Scope: Who; Governance guidance: At rollout",
       "type": "command",
-      "claim": "GET /security/alerts_v2 is the documented Graph operation to list security alerts.",
+      "claim": "GET /security/alerts_v2 is the documented operation for listing Graph security alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/security-list-alerts_v2?view=graph-rest-1.0",
       "quote": "GET /security/alerts_v2 ... GET https://graph.microsoft.com/v1.0/security/alerts_v2",
       "severity": "minor",
-      "fix": "Replace both occurrences of GET /security/alerts_v2 with GET /v1.0/security/alerts_v2. This explicitly versions the documented list operation without asserting that the DLP enrichment is documented for v1.0."
+      "fix": "Replace both occurrences of GET /security/alerts_v2 with GET /v1.0/security/alerts_v2 to make the documented operation's version explicit, without asserting that the enrichment is documented for v1.0."
     },
     {
-      "n": 58,
+      "n": 57,
       "where": "Governance guidance: At rollout",
       "type": "command",
       "claim": "List alerts_v2 supports filtering on serviceSource.",
@@ -663,30 +652,52 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Open questions",
-      "type": "absence",
-      "claim": "The sources checked do not establish whether this specific DLP event enrichment is in v1.0 or only beta.",
+      "n": 58,
+      "where": "Scope: Prerequisite",
+      "type": "behaviour",
+      "claim": "DLP alerts are generated through alert configuration in DLP policy rules.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph security alerts DLP event enrichment fields sensitive content policy rule evidence v1.0 beta; \"DLP\" \"alerts\" \"enrich\" \"Graph\". Read List alerts_v2 v1.0, alertEvidence v1.0 and alert beta; none states the enrichment's API version.",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "Your Microsoft Purview Data Loss Prevention (DLP) policies can be configured to generate alerts when the conditions in a rule are matched. Alerts are configured in DLP policy rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Scope: Prerequisite",
+      "type": "behaviour",
+      "claim": "Alerts can take up to 3 hours to generate after alert configuration is created or modified.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "It may take up to 3 hours to generate alerts after you configure or modify existing alerts in a DLP policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The alert-list operation discussed in the briefing reads alert resources rather than executing remediation actions.",
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether this specific DLP event enrichment is exposed in v1.0 or only beta.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/security-list-alerts_v2?view=graph-rest-1.0",
-      "quote": "Get a list of alert resources created to track suspicious activities in an organization. ... Don't supply a request body for this method. ... returns a 200 OK response code and a collection of alert objects",
+      "source": null,
+      "quote": "Searched: Purview DLP enrich Defender alerts Graph API DLP event data fields matched sensitive content preview v1.0 beta. Read beta and v1.0 alert references and v1.0 alertEvidence; neither version specifies this event enrichment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Viewing DLP alerts in Purview requires membership in one of the role groups listed on the DLP alerts page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "If you want to view the DLP alert management dashboard or to edit the alert configuration options in a DLP policy, you must be a member of one of these role groups:",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-20T13:41:09.753Z",
+    "at": "2026-12-24T04:39:49.695Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -772,6 +783,12 @@
     },
     {
       "date": "2026-12-03",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"
