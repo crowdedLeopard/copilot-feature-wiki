@@ -122,14 +122,16 @@ changes:
     note: "Corrected after the independent check: the device-scoping policy path now includes the Categories and Regulations steps, the service description's macOS Catalina 10.15 wording is noted, and the Power Platform data policies page is cited."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 97 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 97
+  claims: 96
+  confirmed: 96
   unconfirmed: 0
   contradicted: 0
   attempts: 0

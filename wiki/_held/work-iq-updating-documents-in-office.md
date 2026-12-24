@@ -101,18 +101,20 @@ changes:
     note: "Correction: Scope now lists the Copilot Studio workloads selected by default (Business Apps is not), the Tools page Block action is qualified to supported tool types, and an unmatched permissions-review checklist item was removed."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-14"
+  status: "held"
+  date: "2026-12-24"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 64
+  confirmed: 63
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "e427f0d82742069c177cf6abbff3bcb0"
 ---
 
@@ -205,4 +207,10 @@ For supported tool types, the Tools page in the Microsoft 365 admin center lists
 risk: Medium. The roadmap says agents will edit documents, which is a write action; Learn says Work IQ MCP blocks mutation operations by default, and the documented preview uses Work IQ MCP do_action requests.
 cost: Variable. Learn says Work IQ usage is billed through usage-based billing and consumes Copilot Credits; no rate for document creation or editing is yet published.
 impact: Low. The roadmap lists the Developer platform, so builders of agents and the admins who govern Work IQ notice first; no user-facing rollout is stated.
+-->
+
+<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: Copilot Studio Work IQ workload scoping is at agent > Build > Tools > Work IQ > Edit tool > Sources. | Found: On the Build tab, under Plugins, select Work IQ. / In the Edit tool dialog, review the Connection. / Under Sources, select the workloads to use | Fix: Replace controls[1].ui.path and the corresponding rendered table path with 'agent > Build > Plugins > Work IQ > Edit tool > Sources', as documented at https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
 -->

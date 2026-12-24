@@ -136,14 +136,16 @@ changes:
     note: "Corrected after the independent check: the usage report path now includes the Reports heading on the Usage page, the role note gives both the prerequisites and custom federated setup guidance, and the plugin capabilities page is cited for the Power Platform distinction."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 126 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 131 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 126
-  confirmed: 126
+  claims: 131
+  confirmed: 131
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -229,8 +231,8 @@ The Graph connections API manages only connections you created or were authorise
 - Is an API for per-connector enable, disable and staged rollout, or for **Copilot Visibility**, planned? Not yet documented.
 - What is the item quota for a connection and for the tenant, and where is consumption shown?
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / role: Managing federated connector availability needs Global Administrator or Search Administrator. | Found: To manage federated connectors, you need one of the following administrator roles: Global Administrator Search Administrator | Fix: Replace this sentence with: 'The general federated availability guide lists Global Administrator or Search Administrator; the ServiceNow federated connector guide instead lists Global Administrator or AI Administrator for enabling or disabling federated connectors and managing staged rollout.' Cite and add https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-admin-published-federated-connector#prerequisites to sources; its roles table states 'Enable or disable federated connectors for the organization, and manage staged rollout | Global Administrator or AI Administrator'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors
+- [supported, minor] Governance controls / managing federated availability roles / role: Managing federated connector availability needs Global Administrator or Search Administrator. | Found: To manage federated connectors, you need one of the following administrator roles: - **Global Administrator** - **Search Administrator** | Fix: Replace the sentence with: 'The general federated availability guide lists Global Administrator or Search Administrator; the ServiceNow federated connector guide instead lists Global Administrator or AI Administrator for enabling or disabling federated connectors and managing staged rollout.' Cite and add https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-admin-published-federated-connector#prerequisites to sources; its roles table states 'Enable or disable federated connectors for the organization, and manage staged rollout | Global Administrator or AI Administrator'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors
 -->

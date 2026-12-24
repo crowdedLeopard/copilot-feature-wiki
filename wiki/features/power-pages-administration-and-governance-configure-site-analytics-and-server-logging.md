@@ -52,6 +52,24 @@ sources:
   - title: "Application Insights Geolocation and IP Address Handling"
     url: "https://learn.microsoft.com/azure/azure-monitor/app/ip-collection"
     kind: "learn"
+  - title: "Monitor Power Pages server diagnostics with Application Insights (preview)"
+    url: "https://learn.microsoft.com/power-pages/go-live/monitor-server-diagnostics-application-insights"
+    kind: "learn"
+  - title: "Set up telemetry monitoring"
+    url: "https://learn.microsoft.com/power-pages/go-live/telemetry-monitoring"
+    kind: "learn"
+  - title: "Logging and monitoring overview for Power Pages"
+    url: "https://learn.microsoft.com/power-pages/admin/logging-monitoring-overview"
+    kind: "learn"
+  - title: "Application Insights FAQ - Frequently Asked Questions"
+    url: "https://learn.microsoft.com/azure/azure-monitor/app/application-insights-faq#what-is-the-application-insights-pricing-model"
+    kind: "learn"
+  - title: "Roles, permissions, and security in Azure Monitor"
+    url: "https://learn.microsoft.com/azure/azure-monitor/fundamentals/roles-permissions-security"
+    kind: "learn"
+  - title: "Plan and manage costs for Azure Blob Storage"
+    url: "https://learn.microsoft.com/azure/storage/common/storage-plan-manage-costs"
+    kind: "learn"
 videos: []
 related: []
 controls:
@@ -88,7 +106,7 @@ controls:
     note: "A tenant-wide policy for this feature is not yet documented as of November 2026; the roadmap describes maker configuration per site, not a tenant-wide policy."
 confidence: "medium"
 created: "2026-11-14"
-updated: "2026-11-16"
+updated: "2026-12-24"
 roadmapModified: "2026-10-23T22:46:07"
 changes:
   - date: "2026-11-14"
@@ -109,26 +127,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 57 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-24"
+    note: "Corrected after the check: documented server-request telemetry fields replace a 'not yet documented' claim; autonomy line narrowed; IP masking, dashboard scope and configuration wording corrected; checklist steps without control rows removed."
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-24"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 54
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "62460c884e79bff584664f22abe7b891"
+  claims: 62
+  confirmed: 61
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "09252d49ca2c46e5524bacd053550066"
 ---
 
 ## What's changing
 
 Power Pages will gain integrated telemetry and analytics. The roadmap says makers can use Application Insights to monitor page views, form interactions, session details and client-side analytics, and can detect server-side errors, performance issues and access logs.
 
-To configure site analytics, makers open the Set up workspace and add the analytics provider script. The feature is enabled by admins, makers or marketers for end users. Microsoft Learn documents no separate tenant administrator switch for this capability at the time of writing (November 2026), so enablement reads as maker-selected, not as a documented tenant admin gate.
+The roadmap describes maker configuration in the Set up workspace by adding an analytics provider script; current Learn guidance describes [tracking-code configuration](https://learn.microsoft.com/power-pages/go-live/telemetry-monitoring) through the management app, with different steps for standard and enhanced data models. The feature is enabled by admins, makers or marketers for end users. Microsoft Learn documents no separate tenant administrator switch for this capability at the time of writing (November 2026), so enablement reads as maker-selected, not as a documented tenant admin gate.
 
 Preview is listed for October CY2026 and general availability for February CY2027, in Worldwide, GCC, GCC High and DoD. Learn today describes diagnostic logging, the UserTrace/Debug site setting and the Power Pages DevTools extension for server-side errors.
 
@@ -142,13 +164,13 @@ Server logs help support teams resolve issues faster, but they may include reque
 
 **Data exposure**
 - Analytics scripts collect visitor behaviour and session data, which may be personal data in some jurisdictions.
-- Application Insights masks stored IP addresses by default; retaining them requires setting the `DisableIpMasking` property of the Application Insights component to `true`. The exact fields of the planned server and access logs are not yet documented.
+- Application Insights masks stored IP addresses by default. For classic Application Insights ingestion, retaining IP addresses requires setting `DisableIpMasking` to `true`; native OTLP ingestion does not retain the address regardless of that property. Current [preview documentation](https://learn.microsoft.com/power-pages/go-live/monitor-server-diagnostics-application-insights) describes server-request telemetry containing the HTTP method and path, URL, response status code, duration and website context; query parameter names and values are redacted, but URL paths remain visible.
 
 **Security & identity**
 - Access to the Application Insights resource needs controlling through Azure roles.
 
 **Autonomy & actions**
-- None. The feature observes and reports.
+- The roadmap describes telemetry and analytics, not autonomous remediation.
 
 **Change & support**
 - Consent banners and cookie policy may need updating before analytics go live.
@@ -165,8 +187,6 @@ Power Pages makers and administrators. Clouds: Worldwide, GCC, GCC High and DoD 
 
 ### Before rollout
 - Agree a privacy and consent position for site analytics.
-- Choose the Azure subscription, region and retention for Application Insights.
-- Name who may view logs.
 
 ### At rollout
 - Pilot on one non-critical site.
@@ -174,7 +194,6 @@ Power Pages makers and administrators. Clouds: Worldwide, GCC, GCC High and DoD 
 
 ### After rollout
 - Review ingestion volumes and cost monthly.
-- Audit access to the Application Insights resource.
 
 ## Governance controls
 
@@ -190,7 +209,7 @@ Power Pages makers and administrators. Clouds: Worldwide, GCC, GCC High and DoD 
 </tbody>
 </table>
 
-Diagnostic logging and trace settings are site-specific; the admin analytics dashboard covers websites across the tenant, filtered by environment and site.
+Diagnostic logging and trace settings are site-specific; the admin analytics dashboard covers public websites across the tenant, filtered by environment and Site ID; private sites are not included.
 
 Management-app site settings can also be deployed with the Power Platform CLI (PAC CLI): download the site, edit its UserTrace/Debug site setting, then upload it. Upload deploys edited configuration; it is not a dedicated logging toggle. Microsoft Learn documents no dedicated API equivalent for enabling diagnostic Blob logging at the time of writing (November 2026).
 
@@ -201,7 +220,7 @@ Power Pages activity logging to Purview is described in [Power Pages activity lo
 ## Open questions
 
 - Will administrators be able to disable analytics for all sites in an environment?
-- Which log fields are captured, and for how long?
+- What retention should we configure for the server telemetry?
 - How do consent requirements interact with the provider script?
 
 <!-- rationale
@@ -210,21 +229,9 @@ cost: Variable. Application Insights is an Azure service billed on data ingestio
 impact: Medium. It changes what site owners and makers can see; visitors are affected through tracking.
 -->
 
-<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; Open questions: log fields / absence: The fields of the planned server and access logs are not yet documented. | Found: Request telemetry includes the HTTP method and path, URL, response status code, duration, and website context. ... Website-specific details are stored in customDimensions. ... these details include PortalId, EnvironmentId, PortalVersion, and CorrelationId. | Fix: Replace the absence sentence with: 'Current preview documentation describes server-request telemetry containing the HTTP method and path, URL, response status code, duration and website context; query parameter names and values are redacted, but URL paths remain visible.' Cite https://learn.microsoft.com/power-pages/go-live/monitor-server-diagnostics-application-insights. Narrow the open question to 'What retention should we configure for the server telemetry?' | Source: https://learn.microsoft.com/power-pages/go-live/monitor-server-diagnostics-application-insights
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature has no autonomous actions and only observes and reports. | Found: Searched: Power Pages analytics autonomous; Power Pages analytics autonomous actions tenant wide policy Disable analytics server logging fields telemetry monitoring. Read roadmap, DevTools, telemetry-monitoring and server-diagnostics documentation; none gives an exhaustive no-actions assurance. | Fix: Replace 'None. The feature observes and reports.' with 'The roadmap describes telemetry and analytics, not autonomous remediation.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: configuration paragraph / record: Makers configure the planned analytics capability in the Set up workspace by adding the provider script. | Found: To configure site analytics, makers must open the setup workspace and add the analytics provider script to enable traffic analytics. | Fix: Replace the configuration sentence with: 'The roadmap describes maker configuration in the Set up workspace by adding an analytics provider script; current Learn guidance describes tracking-code configuration through the management app, with different steps for standard and enhanced data models.' Cite https://learn.microsoft.com/power-pages/go-live/telemetry-monitoring.
-- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Client-side analytics collects visitor behaviour and session information with privacy implications. | Found: Depending on the provider and tracking code, it can include page views, sessions, traffic sources, device information, and custom browser events. | Fix: Cite https://learn.microsoft.com/power-pages/admin/logging-monitoring-overview for the browser-telemetry and privacy premise. | Source: https://learn.microsoft.com/power-pages/admin/logging-monitoring-overview
-- [supported, minor] Why it matters: server logs / behaviour: Server logs may contain request details that need protecting. | Found: Request telemetry includes the HTTP method and path, URL, response status code, duration, and website context. ... Query parameter names and values in exported request URLs are redacted. URL paths remain visible. | Fix: Cite https://learn.microsoft.com/power-pages/go-live/monitor-server-diagnostics-application-insights for the server-request data premise. | Source: https://learn.microsoft.com/power-pages/go-live/monitor-server-diagnostics-application-insights
-- [supported, minor] Risk assessment: Data exposure / behaviour: Retaining IP addresses requires setting the Application Insights component's DisableIpMasking property to true. | Found: To enable IP collection and storage, the DisableIpMasking property of the Application Insights component must be set to true. ... DisableIpMasking applies to classic Application Insights ingestion. | Fix: Replace the retaining-addresses clause with: 'For classic Application Insights ingestion, retaining IP addresses requires setting DisableIpMasking to true; native OTLP ingestion does not retain the address regardless of that property.' | Source: https://learn.microsoft.com/azure/azure-monitor/app/ip-collection
-- [supported, minor] Risk assessment: Security & identity; Governance guidance / applicability: Azure roles control access to Application Insights resources and data. | Found: Azure role-based access control (Azure RBAC) provides built-in roles for monitoring ... Roles can be assigned at the subscription, resource group, or resource level. ... Access Application Insights data. | Fix: Cite https://learn.microsoft.com/azure/azure-monitor/fundamentals/roles-permissions-security for the Application Insights access-control statement. | Source: https://learn.microsoft.com/azure/azure-monitor/fundamentals/roles-permissions-security
-- [supported, minor] front matter: licensing.model, licensing.notes, cost; rationale: cost / licensing: Application Insights consumption billing applies, supporting consumption licensing and variable cost. | Found: Application Insights is billed through the Log Analytics workspace into which its log data ingested. | Fix: Add https://learn.microsoft.com/azure/azure-monitor/app/application-insights-faq#what-is-the-application-insights-pricing-model to sources for the Azure consumption-billing claim. | Source: https://learn.microsoft.com/azure/azure-monitor/app/application-insights-faq#what-is-the-application-insights-pricing-model
-- [supported, minor] Cost and licensing; rationale: cost / cost: Application Insights ingestion is billed by data volume, so greater telemetry volume can increase cost. | Found: If you're seeing unexpected charges or high costs in Application Insights, this guide can help. It covers common causes like high telemetry volume, data ingestion spikes, and misconfigured sampling. | Fix: Cite https://learn.microsoft.com/azure/azure-monitor/app/application-insights-faq#what-is-the-application-insights-pricing-model for the ingestion-volume cost statement. | Source: https://learn.microsoft.com/azure/azure-monitor/app/application-insights-faq#what-is-the-application-insights-pricing-model
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Trace/debug site settings are reached through Website > Site settings in the management app. | Found: Using the Portal Management app, select Site settings under the Website section. ... To edit an existing setting, select the Site Setting listed in the grid. ... Value: The setting | Fix: Complete the path as 'Website > Site settings > UserTrace/Debug > Value'. The cited DevTools article supplies UserTrace/Debug and the value true. | Source: https://learn.microsoft.com/power-pages/configure/configure-site-settings
-- [supported, minor] controls[1].scope; Governance controls: scope paragraph / behaviour: The admin analytics dashboard covers websites across the tenant, filtered by environment and site. | Found: Each chart displays the DAU, WAU, and MAU for all the sites in the selected environment. ... Traffic reports are available only for public sites. Private sites aren't included in these reports. | Fix: Replace the dashboard clause with: 'The admin analytics dashboard covers public websites across the tenant, filtered by environment and Site ID; private sites are not included.' | Source: https://learn.microsoft.com/power-pages/admin/admin-center-analytics
-- [supported, minor] Governance controls: diagnostic logging storage paragraph / cost: The tenant pays for the Azure Blob storage used for diagnostic logs. | Found: Data storage and metadata are billed per GB on a monthly basis. ... Your bill or invoice shows a section for all Azure Blob Storage costs. | Fix: Cite https://learn.microsoft.com/azure/storage/common/storage-plan-manage-costs for the diagnostic-log storage charge. | Source: https://learn.microsoft.com/azure/storage/common/storage-plan-manage-costs
-- [contradicted, minor] Governance guidance; Governance controls table / consistency: The checklist's Application Insights resource configuration and access controls have corresponding table rows. | Found: Checklist: 'Choose the Azure subscription, region and retention for Application Insights'; 'Name who may view logs'; 'Audit access to the Application Insights resource.' Table: diagnostic Blob logs, traffic analytics, trace/debug logging, tenant-wide policy. | Fix: The Application Insights subscription, region, retention and resource-access checklist steps have no corresponding controls-table rows. Do not add rows as part of this correction.
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Site trace settings are managed in Power Pages Management app > Website > Site settings. | Found: Using the Portal Management app, select Site settings under the Website section. ... To edit an existing setting, select the Site Setting listed in the grid. | Fix: The route stops on the correct settings list. Complete it as 'Website > Site settings > UserTrace/Debug'; retain the existing management-app surface and specify in the note that setting Value to true enables tracing, as documented at https://learn.microsoft.com/power-pages/configure/devtools-addon. | Source: https://learn.microsoft.com/power-pages/configure/configure-site-settings
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist's instruction to add the analytics provider script has a corresponding governance control row. | Found: Add the analytics provider script only after the consent mechanism is in place. | Rows cover diagnostic Blob logs, the admin traffic dashboard, UserTrace/Debug and an absent tenant policy, not provider-script configuration. | Fix: Remove the At rollout bullet 'Add the analytics provider script only after the consent mechanism is in place.' It directs configuration of a control that has no row; do not add a control row as part of this correction.
 -->

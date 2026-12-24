@@ -62,15 +62,17 @@ changes:
     note: "Corrected: removed the statement that Microsoft has not described who besides the assigning educator can see student results, and its open question; narrowed the note on what Microsoft Learn describes about lesson reports."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-15"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0

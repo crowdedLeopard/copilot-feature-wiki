@@ -106,15 +106,17 @@ changes:
     note: "Corrected after the independent check: setup roles now attributed to the Billing node prerequisites; $0.20 per GB per month described as the list price, with the Azure consumption discount noted; status now reads Launched, as the roadmap record does."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-15"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -91,15 +91,17 @@ changes:
     note: "Correction: completed the admin path for the unsupported-extensions rule and noted the other page's step order, removed the inventory checklist step, and moved dates to April 2027 per the roadmap record and MC1384415."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -209,8 +211,8 @@ cost: Low. The only cost the sources show is admin time to review and edit rules
 impact: Low. The notice names Microsoft 365 administrators managing Endpoint DLP device policies as the people affected; end users are not described as changed.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Microsoft Purview route through Policies, Enterprise applications & devices, the Custom policy template, Full directory and Devices reaches the rule action. | Found: Select **Enterprise applications & devices**. Select **Create policy** and select the **Custom** from the **Categories** then **Custom policy** template from **Regulations**. Select **Audit or restrict activities on devices**. | Fix: Complete controls[1].ui.path and its rendered route as 'Data Loss Prevention > Policies > Enterprise applications & devices > Create policy > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > rule > Actions > Audit or restrict activities on devices > Apply restrictions to specific activity > Apply restrictions to only unsupported file extensions'. These final selections are already correctly described in the note and documented at https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan. | Source: https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The displayed Microsoft Purview path reaches the rule action page for unsupported-file coverage. | Found: Select **Full directory** under **Admin units**. ... Scope the location to **Devices** only. ... Select **Audit or restrict activities on devices**. ... Select **Apply restrictions to only unsupported file extensions**. | Fix: Complete controls[1].ui.path and the rendered route as 'Data Loss Prevention > Policies > Enterprise applications & devices > Create policy > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > rule > Actions > Audit or restrict activities on devices > Apply restrictions to specific activity > Apply restrictions to only unsupported file extensions'. The last two selections are already correctly described in the note and documented at https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan. | Source: https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan
 -->
