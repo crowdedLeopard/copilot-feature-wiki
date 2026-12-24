@@ -89,18 +89,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 59 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-15"
+  status: "held"
+  date: "2026-12-24"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 59
-  confirmed: 57
+  confirmed: 56
   unconfirmed: 1
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "042b3cf3fb21075e869838f5b89a1cd4"
 ---
 
@@ -194,11 +196,12 @@ cost: Low. AIR needs Microsoft Defender for Office 365 Plan 2, which tenants usi
 impact: Low. Security operations staff notice it first; end users are affected only when mail they received is soft deleted, which happens only after the setting is selected.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The change introduces no new data access. | Found: Searched: AIR similarity clusters auto remediation pricing licensing false positives data access permissions; "AIR" "similarity clusters" "data access". Read AIR auto-remediation, AIR about and investigation details; none states that this change adds no data access. | Fix: Remove 'No new data access:'. Keep 'AIR already investigates mail in Plan 2 tenants. The change is in what it does with the result.'
+- [unsupported, major] Risk assessment: Data exposure / behaviour: The change introduces no new data access. | Found: Searched: Defender Office 365 AIR similarity clusters auto remediation licensing pricing false positive rate new data access; "AIR" "similarity clusters" "data access". Read air-auto-remediation and air-about; neither states that this change adds no data access. | Fix: Remove 'No new data access:'. Keep 'AIR already investigates mail in Plan 2 tenants. The change is in what it does with the result.'
+- [contradicted, blocker] Scope: Roles / role: Outside Unified RBAC, approving or rejecting actions needs one of the previously listed AIR setup roles plus Search and Purge. | Found: Membership in the Organization Management, Security Administrator, Security Operator, Security Reader, or Global Reader role groups. ... The Search and Purge role | Fix: Delete the sentence beginning 'Approving or rejecting actions needs'. It incorrectly makes the setup-role list necessary: Microsoft also permits Security Operator, Security Reader and Global Reader with the required Search and Purge permissions. Keep the preceding setup-role sentence unchanged. | Source: https://learn.microsoft.com/defender-office-365/air-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra role to a principal. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments { "@odata.type": "#microsoft.graph.unifiedRoleAssignment", "principalId": "<Object ID of user or group>", "roleDefinitionId": "<ID of role definition>", "directoryScopeId": "/" } | Fix: Append to controls[1].note and the matching table note: 'The request body sets principalId to the assignee, roleDefinitionId to the role definition ID, and directoryScopeId to / for tenant scope.' | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The governance checklist's monitoring and recovery controls are represented in the controls table. | Found: After rollout: 'Filter the Action center History tab'; 'Query EmailPostDeliveryEvents'; 'Restore false positives with Move to Inbox'. The table covers cluster selection, Security Administrator assignment and deleted item retention only. | Fix: The After rollout steps for Action center History filtering, Advanced hunting monitoring and Move to Inbox recovery have no corresponding controls-table rows.
+- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra role. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments { "@odata.type": "#microsoft.graph.unifiedRoleAssignment", "principalId": "<Object ID of user or group>", "roleDefinitionId": "<ID of role definition>", "directoryScopeId": "/" } | Fix: Append to controls[1].note and the matching table note: 'The request body sets principalId to the assignee, roleDefinitionId to the role definition ID, and directoryScopeId to / for tenant scope.' | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The governance checklist's monitoring and recovery controls are represented in the controls table. | Found: After rollout: 'Filter the Action center History tab'; 'Query EmailPostDeliveryEvents'; 'Restore false positives with Move to Inbox'. The table covers cluster selection, Security Administrator assignment and deleted item retention only. | Fix: The After rollout steps for Action center History filtering, Advanced hunting monitoring and Move to Inbox recovery have no corresponding controls-table rows. Record this checklist/table mismatch; do not add control rows as part of the correction.
 -->

@@ -50,7 +50,7 @@ sources:
     url: "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents"
     kind: "learn"
 videos: []
-related: ["work-iq","work-iq-agent-policy-governance","work-iq-granular-mcp-policies","mcp","copilot-credits"]
+related: ["work-iq","mcp","copilot-credits"]
 controls:
   - governs: "Whether Work IQ MCP tools may create, update or delete data (tenant policy)"
     scope: "tenant"
@@ -64,13 +64,13 @@ controls:
     scope: "agent"
     ui:
       surface: "Copilot Studio (maker)"
-      path: "agent > Build > Tools > Work IQ > Edit tool > Sources"
+      path: "agent > Build > Plugins > Work IQ > Edit tool > Sources"
       docs: "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq"
     api: null
     note: "Maker-side only. Whole workloads only, and it does not override organisational permissions or policies. Not confirmed as governing this feature."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-12-14"
+updated: "2026-12-24"
 roadmapModified: "2026-10-12T23:01:05"
 changes:
   - date: "2026-11-18"
@@ -103,19 +103,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-24"
+    note: "Correction: the Copilot Studio Work IQ Sources path now runs through Build > Plugins, as the Learn page gives it, instead of Build > Tools."
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-24"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "e427f0d82742069c177cf6abbff3bcb0"
+  contradicted: 0
+  attempts: 0
+  hash: "9c3b759c126fa431fa337460874cd5c0"
 ---
 
 ## What's changing
@@ -186,7 +190,7 @@ The Work IQ MCP pages say requests are checked against the signed-in user's Micr
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether Work IQ MCP tools may create, update or delete data (tenant policy)</strong><br><small>Tenant</small><br><small class="controls__note">The documented Office Document Tools preview uses Work IQ MCP do_action requests, which fall within the Work IQ MCP tenant policy layer. Changes can take up to 24 hours to apply.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which Microsoft 365 workloads a Copilot Studio agent's Work IQ tool can use</strong><br><small>Agent</small><br><small class="controls__note">Maker-side only. Whole workloads only, and it does not override organisational permissions or policies. Not confirmed as governing this feature.</small></td><td data-label="Admin UI"><strong>Copilot Studio (maker)</strong><br>agent › Build › Tools › Work IQ › Edit tool › Sources <a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which Microsoft 365 workloads a Copilot Studio agent's Work IQ tool can use</strong><br><small>Agent</small><br><small class="controls__note">Maker-side only. Whole workloads only, and it does not override organisational permissions or policies. Not confirmed as governing this feature.</small></td><td data-label="Admin UI"><strong>Copilot Studio (maker)</strong><br>agent › Build › Plugins › Work IQ › Edit tool › Sources <a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -207,10 +211,4 @@ For supported tool types, the Tools page in the Microsoft 365 admin center lists
 risk: Medium. The roadmap says agents will edit documents, which is a write action; Learn says Work IQ MCP blocks mutation operations by default, and the documented preview uses Work IQ MCP do_action requests.
 cost: Variable. Learn says Work IQ usage is billed through usage-based billing and consumes Copilot Credits; no rate for document creation or editing is yet published.
 impact: Low. The roadmap lists the Developer platform, so builders of agents and the admins who govern Work IQ notice first; no user-facing rollout is stated.
--->
-
-<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: Copilot Studio Work IQ workload scoping is at agent > Build > Tools > Work IQ > Edit tool > Sources. | Found: On the Build tab, under Plugins, select Work IQ. / In the Edit tool dialog, review the Connection. / Under Sources, select the workloads to use | Fix: Replace controls[1].ui.path and the corresponding rendered table path with 'agent > Build > Plugins > Work IQ > Edit tool > Sources', as documented at https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
 -->

@@ -84,10 +84,12 @@ changes:
     note: "Corrected: automatic result emails depend on the AIR verdict and, for high confidence phishing or malware, on remediation; removed an unsupported data-access claim; AIR PowerShell parameters noted as reserved."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -193,8 +195,8 @@ cost: Low. The only cost the sources show is admin time to brief users and the h
 impact: Medium. People who report messages and receive the default result email notice the change, and the helpdesk may see questions; administrators who use the default template also see it.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Defender portal custom result email route is Settings > Email & collaboration > User reported settings > Email notifications > Results email > Customize results email. | Found: **Results email** section: Select **Customize results email**. In the **Customize admin review email notifications** flyout that opens, configure the following settings on the **Phishing**, **Junk** and **No threats found** tabs | Fix: Extend controls[0].ui.path and the matching table path to 'Settings > Email & collaboration > User reported settings > Email notifications > Results email > Customize results email > Customize admin review email notifications > verdict > Email body results text'. In the note, define verdict as the Phishing, Junk or No threats found tab. The cited page documents this continuation. | Source: https://learn.microsoft.com/defender-office-365/submissions-admin-review-user-reported-messages
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Custom result text is reached in the Defender portal through Settings > Email & collaboration > User reported settings > Email notifications > Results email > Customize results email. | Found: Results email section: Select Customize results email. In the Customize admin review email notifications flyout that opens, configure the following settings on the Phishing, Junk and No threats found tabs: Email body results text: Enter the custom text to use. | Fix: Extend controls[0].ui.path and the matching table path to 'Settings > Email & collaboration > User reported settings > Email notifications > Results email > Customize results email > Customize admin review email notifications > verdict > Email body results text'. In the note, define verdict as the Phishing, Junk or No threats found tab. The cited Learn page documents this continuation. | Source: https://learn.microsoft.com/defender-office-365/submissions-admin-review-user-reported-messages
 -->

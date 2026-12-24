@@ -3,7 +3,7 @@
   "roadmapId": 562342,
   "title": "Microsoft Purview DLP: count of labelled attachments condition for Exchange Online",
   "status": "verified-with-gaps",
-  "date": "2026-12-15",
+  "date": "2026-12-24",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,19 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 56,
-    "confirmed": 54,
+    "claims": 60,
+    "confirmed": 58,
     "unconfirmed": 0,
     "contradicted": 2,
     "blocker": 0,
     "major": 0,
     "minor": 4
   },
-  "summary": "The briefing accurately reports Microsoft's attachment-counting rules, rollout targets, administrator opt-in and Exchange DLP licensing. Minor corrections should complete the policy-wizard paths and remove checklist instructions for controls not represented in the table.",
+  "summary": "The briefing's counting rules, rollout windows, administrator-configured default and licensing statement are supported. Minor corrections should complete the portal paths and remove two checklist instructions whose controls are absent from the table.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope",
+      "where": "title; What's changing; controls[0].note",
       "type": "record",
       "claim": "Microsoft plans a new Exchange Online DLP condition named Count of labeled documents is greater than.",
       "status": "supported",
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Risk assessment: Data exposure; Governance guidance",
+      "where": "summary; What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The condition counts attachments in one email that carry a matching sensitivity label, rather than unlabelled attachments.",
+      "claim": "The condition counts attachments in one email that carry a matching sensitivity label, rather than unlabelled files.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This condition evaluates the number of attachments in an email message that carry a matching sensitivity label.",
@@ -48,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The DLP rule triggers when the attachment count exceeds its configured threshold.",
+      "claim": "The rule triggers when the attachment count exceeds the configured threshold.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When the count exceeds a defined threshold, the DLP rule is triggered, and configured actions are applied.",
@@ -59,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: impact",
+      "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "A triggered rule applies its configured actions.",
+      "claim": "The rule's configured actions apply when the count exceeds the threshold.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When the count exceeds a defined threshold, the DLP rule is triggered, and configured actions are applied.",
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes detection of high-volume exfiltration where individually low-risk sensitive files collectively present significant risk.",
+      "claim": "The roadmap describes detection of high-volume exfiltration involving files that are individually low-risk.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This capability enables detection of high-volume data exfiltration scenarios, where multiple sensitive files—individually low-risk—collectively represent a significant compliance or security risk.",
@@ -92,9 +92,9 @@
     },
     {
       "n": 7,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "where": "What's changing",
       "type": "record",
-      "claim": "Each matching attachment is counted individually, including duplicate copies of a file.",
+      "claim": "Each attachment with a matching label is counted individually.",
       "status": "supported",
       "source": "Message Center post MC1508235",
       "quote": "Each attachment with a matching sensitivity label will be counted individually, including duplicate copies of the same file.",
@@ -105,7 +105,18 @@
       "n": 8,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "Selecting several labels evaluates the combined count of all matching attachments.",
+      "claim": "Duplicate copies of the same file each count as attachments.",
+      "status": "supported",
+      "source": "Message Center post MC1508235",
+      "quote": "Each attachment with a matching sensitivity label will be counted individually, including duplicate copies of the same file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Selecting several sensitivity labels produces a combined count of all matching attachments.",
       "status": "supported",
       "source": "Message Center post MC1508235",
       "quote": "When multiple sensitivity labels are selected in a rule, the condition evaluates the combined count of all matching attachments.",
@@ -113,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
+      "n": 10,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
       "type": "record",
-      "claim": "The comparison is strictly greater than, so matching attachments equal to the threshold do not satisfy this condition.",
+      "claim": "The threshold comparison is strictly greater-than, so equality does not trigger the condition.",
       "status": "supported",
       "source": "Message Center post MC1508235",
       "quote": "The condition uses a strict greater-than threshold.",
@@ -124,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "record",
       "claim": "A threshold of 3 triggers at 4 or more matching attachments.",
@@ -135,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "What's changing",
       "type": "record",
-      "claim": "The protection wrapper of encrypted rights-protected attachments is excluded to avoid double-counting.",
+      "claim": "The protection wrapper of encrypted, rights-protected attachments is excluded to prevent double-counting.",
       "status": "supported",
       "source": "Message Center post MC1508235",
       "quote": "Encrypted (rights-protected) attachments: protection wrapper is excluded to prevent double-counting.",
@@ -146,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "What's changing; Why it matters; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Administrators can combine this condition with existing DLP conditions and actions, including content-based conditions.",
+      "claim": "Administrators can combine the new condition with existing content-based DLP conditions.",
       "status": "supported",
       "source": "Message Center post MC1508235",
       "quote": "The feature provides an additional volume-based signal that can be combined with existing content-based DLP conditions for layered protection.",
@@ -157,18 +168,40 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Scope",
+      "n": 14,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The condition applies only to Exchange Online DLP policies, not SharePoint, OneDrive, Teams or Endpoint DLP.",
+      "claim": "The condition can be combined with existing DLP actions.",
       "status": "supported",
       "source": "Message Center post MC1508235",
-      "quote": "The condition is available for Exchange Online DLP policies and does not apply to SharePoint, OneDrive, Teams, or Endpoint DLP workloads.",
+      "quote": "Administrators can combine this condition with existing DLP conditions and actions for layered protection.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
+      "where": "What's changing; Scope; controls[0]",
+      "type": "record",
+      "claim": "The new condition applies to Exchange Online DLP policies.",
+      "status": "supported",
+      "source": "Message Center post MC1508235",
+      "quote": "The condition is available for Exchange Online DLP policies",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The condition does not apply to SharePoint, OneDrive, Teams or Endpoint DLP.",
+      "status": "supported",
+      "source": "Message Center post MC1508235",
+      "quote": "does not apply to SharePoint, OneDrive, Teams, or Endpoint DLP workloads.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -179,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 18,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview target is November CY2026.",
@@ -190,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 19,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap general availability target is December CY2026.",
@@ -201,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 20,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap lists General Availability and Preview as release phases.",
@@ -212,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 21,
       "where": "front matter: clouds; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
@@ -223,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 22,
       "where": "front matter: platforms; Scope",
       "type": "record",
       "claim": "The roadmap lists Web as the platform.",
@@ -234,21 +267,32 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 23,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-08-11T22:53:53.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-11T22:53:53\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1508235 was published on 2026-10-14.",
       "status": "supported",
       "source": "Message Center post MC1508235",
-      "quote": "Published 2026-10-14; last updated 2026-10-14; Microsoft's end date 2027-01-30",
+      "quote": "Published 2026-10-14; last updated 2026-10-14",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 25,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice targets Public Preview from early November 2026 through early December 2026.",
+      "claim": "The notice targets Public Preview beginning in early November 2026 and completing by early December 2026.",
       "status": "supported",
       "source": "Message Center post MC1508235",
       "quote": "Public Preview: Beginning in early November 2026 and expected to complete by early December 2026",
@@ -256,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Scope",
+      "n": 26,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The notice targets Worldwide general availability from mid-December 2026 through late December 2026, following preview.",
+      "claim": "The notice targets Worldwide general availability beginning in mid-December 2026 and completing by late December 2026.",
       "status": "supported",
       "source": "Message Center post MC1508235",
       "quote": "General Availability (Worldwide): Beginning in mid-December 2026 and expected to complete by late December 2026",
@@ -267,7 +311,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 27,
       "where": "What's changing",
       "type": "record",
       "claim": "The notice sets no act-by date.",
@@ -278,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 28,
       "where": "front matter: defaultState; summary; Why it matters; Governance controls; rationale: risk",
       "type": "default",
-      "claim": "The condition is administrator opt-in and is not automatically enabled through existing policies.",
+      "claim": "The feature is administrator configured and not automatically enabled through existing policies, supporting admin-opt-in.",
       "status": "supported",
       "source": "Message Center post MC1508235",
       "quote": "The feature is administrator configured and is not enabled automatically through existing policies.",
@@ -289,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 29,
       "where": "summary; Why it matters",
       "type": "record",
       "claim": "Microsoft says no action is required before rollout.",
@@ -300,32 +344,32 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 30,
       "where": "What's changing; controls[0].note; Governance controls; Open questions",
       "type": "absence",
-      "claim": "The Learn Exchange conditions list does not yet list the new attachment-count condition.",
+      "claim": "The cited Learn Exchange conditions list does not yet include the new labelled-document count condition.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Count of labeled documents is greater than\"; \"Count of labeled documents\" \"threshold\". Opened purview/dlp-policy-reference and purview/dlp-exchange-conditions-and-actions; searched their text for labelled-document and attachment counts; no matching condition.",
+      "quote": "Searched: \"Count of labeled documents is greater than\"; opened /purview/dlp-policy-reference and /purview/dlp-exchange-conditions-and-actions and searched their text for Count of, labeled documents, labelled, attachment count and threshold; no matching condition.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 31,
       "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The notice describes no identity or authentication change.",
+      "type": "absence",
+      "claim": "The supplied notice does not describe an identity or authentication change.",
       "status": "supported",
-      "source": "Message Center post MC1508235",
-      "quote": "Administrators can configure the condition through Microsoft Purview DLP policies. The available information does not indicate that the condition itself can be controlled through Entra ID group membership.",
+      "source": null,
+      "quote": "Searched: read supplied MC1508235 in full for identity or authentication changes; its identity-related text addresses only the lack of information about controlling this condition through Entra ID group membership.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 32,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The notice says available information does not indicate that Entra ID group membership can control this condition itself.",
+      "claim": "The notice says available information does not indicate control of the condition itself through Entra ID group membership.",
       "status": "supported",
       "source": "Message Center post MC1508235",
       "quote": "The available information does not indicate that the condition itself can be controlled through Entra ID group membership.",
@@ -333,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 33,
       "where": "Scope; Risk assessment: Security & identity; controls[0].note",
       "type": "role",
-      "claim": "The DLP deployment page requires membership in Compliance administrator, Compliance data administrator, Information Protection, Information Protection Admin or Security administrator to create and deploy policies.",
+      "claim": "Learn lists Compliance administrator, Compliance data administrator, Information Protection, Information Protection Admin and Security administrator as role groups for creating and deploying DLP policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
       "quote": "The account you use to create and deploy policies must be a member of one of these role groups:\n- Compliance administrator\n- Compliance data administrator\n- Information Protection\n- Information Protection Admin\n- Security administrator",
@@ -344,65 +388,65 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 34,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Run the policy in simulation mode does not enforce policy actions.",
+      "claim": "Run the policy in simulation mode enforces no policy actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
       "quote": "Run the policy in simulation mode: No policy actions are enforced, events are audited.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Events are audited in simulation mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
-      "quote": "Run the policy in simulation mode: No policy actions are enforced, events are audited.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The DLP simulation mode overview can be used to monitor the policy's impact.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
-      "quote": "While in this state, you can monitor the impact of the policy in the DLP simulation mode overview and the DLP Activity explorer console.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "DLP Activity explorer can be used to monitor the policy's impact.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
-      "quote": "While in this state, you can monitor the impact of the policy in the DLP simulation mode overview and the DLP Activity explorer console.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Autonomy & actions; Change & support; rationale: impact",
-      "type": "behaviour",
-      "claim": "An enforced blocking action blocks matching user activity, including messages matched by the condition.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
-      "quote": "Block: The user activity is blocked no matter what. You can audit the event, raise alerts and notifications.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Events are audited when the policy runs in simulation mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
+      "quote": "Run the policy in simulation mode: No policy actions are enforced, events are audited.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Administrators can monitor policy impact in the DLP simulation mode overview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
+      "quote": "While in this state, you can monitor the impact of the policy in the DLP simulation mode overview and the DLP Activity explorer console.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Administrators can monitor policy impact in DLP Activity explorer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
+      "quote": "While in this state, you can monitor the impact of the policy in the DLP simulation mode overview and the DLP Activity explorer console.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "behaviour",
+      "claim": "An enforced blocking action can stop messages that match the condition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-cc-email",
+      "quote": "Select Block users from receiving email or accessing shared SharePoint, OneDrive, and Teams files, then select Block everyone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "Risk assessment: Change & support",
       "type": "record",
-      "claim": "MC1508235 recommends testing policies in simulation or audit mode before enforcing them.",
+      "claim": "MC1508235 recommends simulation or audit testing before enforcement.",
       "status": "supported",
       "source": "Message Center post MC1508235",
       "quote": "Test policies in simulation or audit mode before enabling enforcement actions.",
@@ -410,7 +454,29 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 40,
+      "where": "Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "The notice recommends reviewing existing Exchange Online DLP policies for the value of attachment-count thresholds.",
+      "status": "supported",
+      "source": "Message Center post MC1508235",
+      "quote": "Review existing Exchange Online DLP policies to determine whether attachment count thresholds would improve protection for sensitive content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance guidance: Before rollout; Cost and licensing",
+      "type": "record",
+      "claim": "The notice recommends evaluating appropriate thresholds and policy actions.",
+      "status": "supported",
+      "source": "Message Center post MC1508235",
+      "quote": "Evaluate appropriate thresholds and policy actions based on organizational risk requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "Governance guidance: After rollout",
       "type": "record",
       "claim": "MC1508235 recommends updating internal documentation if it lists supported Exchange Online conditions.",
@@ -421,32 +487,21 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "rationale: impact",
-      "type": "record",
-      "claim": "The notice identifies administrators managing Exchange Online DLP policies as the affected audience.",
-      "status": "supported",
-      "source": "Message Center post MC1508235",
-      "quote": "Who is affected\n\n- Administrators who manage Exchange Online DLP policies",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "n": 43,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The included licensing model refers to existing Exchange Online DLP entitlements in the Microsoft Purview service description.",
+      "claim": "The included licensing model rests on the published entitlement for the existing Exchange Online DLP service, including Microsoft 365 E3 and E5.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft Purview Data Loss Prevention: Data Loss Prevention (DLP) for Exchange Online, SharePoint Online, and OneDrive for Business\n\nWhich licenses provide the rights for a user to benefit from the service?",
+      "quote": "Which licenses provide the rights for a user to benefit from the service?\n- Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 44,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The service description lists Microsoft 365 E5/A5/G5/E3/A3/G3, Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2) and Exchange Online Plan 2 for these DLP rights.",
+      "claim": "The service description lists Microsoft 365 E5/A5/G5/E3/A3/G3, Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2) and Exchange Online Plan 2 for DLP across Exchange, SharePoint and OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
@@ -454,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 45,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The same DLP entitlement list includes Office 365 E5/A5/G5/E3/A3/G3.",
+      "claim": "The same DLP service description lists Office 365 E5/A5/G5/E3/A3/G3.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "Office 365 E5/A5/G5/E3/A3/G3",
@@ -465,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 46,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The same DLP entitlement list includes Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW.",
+      "claim": "The same DLP service description lists Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW",
@@ -476,40 +531,40 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 47,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "No licensing requirement specific to the new condition is published.",
+      "claim": "A licence requirement specific to this new condition is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview \"Count of labeled documents\" condition PowerShell licensing threshold. Opened Microsoft Purview service description and DLP policy reference; neither names a condition-specific licence.",
+      "quote": "Searched: Purview DLP \"Count of labeled documents\" PowerShell threshold licensing price; \"Count of labeled documents is greater than\". Opened Microsoft Purview service description and DLP policy reference; neither names a condition-specific licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 48,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "No price specific to this condition is published.",
+      "claim": "A price specific to this condition is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Purview\" \"labeled\" \"attachments\" \"count\" PowerShell condition meter price. Opened Microsoft Purview service description and purview/purview-billing-models; no condition-specific price.",
+      "quote": "Searched: Purview DLP \"Count of labeled documents\" PowerShell threshold licensing price; \"Count of labeled documents is greater than\". Opened Microsoft Purview service description and DLP policy reference; no condition-specific price found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Cost and licensing",
+      "n": 49,
+      "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft documents no meter for this condition.",
+      "claim": "No meter is documented for this condition.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Purview\" \"labeled\" \"attachments\" \"count\" PowerShell condition meter price. Opened purview/purview-billing-models and Microsoft Purview service description; no attachment-count condition meter.",
+      "quote": "Searched: Purview DLP \"Count of labeled documents\" PowerShell threshold licensing price; \"Count of labeled documents is greater than\". Read the DLP licensing section of Microsoft Purview service description and searched DLP policy reference; no condition-specific meter found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 50,
       "where": "controls[0].ui; Governance controls",
       "type": "admin-path",
       "claim": "The printed Microsoft Purview portal path reaches Conditions > Add condition in the Exchange policy wizard.",
@@ -520,18 +575,18 @@
       "fix": "In controls[0].ui.path and the rendered table, use 'Data loss prevention > Policies > + Create policy > Enterprise applications & devices > Custom > Custom > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > Conditions > Add condition'. Retain the note that the cited page does not list the new condition."
     },
     {
-      "n": 46,
+      "n": 51,
       "where": "controls[0].api; Governance controls; Open questions",
       "type": "absence",
-      "claim": "No documented PowerShell parameter sets this new condition in New-DlpComplianceRule or Set-DlpComplianceRule.",
+      "claim": "No PowerShell parameter or other automation operation is documented for setting this labelled-attachment count condition.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"New-DlpComplianceRule\" \"labeled\" \"count\". Opened both rule cmdlet references and purview/dlp-exchange-conditions-and-actions; searched for label counts and attachment counts; no parameter or syntax for this condition.",
+      "quote": "Searched: New-DlpComplianceRule Set-DlpComplianceRule count labeled attachments sensitivity label count threshold. Searched both cmdlet references and /purview/dlp-exchange-conditions-and-actions for count, label and attachment parameters; no operation for this condition.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 52,
       "where": "controls[1].ui; Governance controls",
       "type": "admin-path",
       "claim": "The printed Microsoft Purview portal path reaches Run the policy in simulation mode after creating a rule.",
@@ -542,54 +597,32 @@
       "fix": "In controls[1].ui.path and the rendered table, use 'Data loss prevention > Policies > + Create policy > Enterprise applications & devices > Custom > Custom > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > Run the policy in simulation mode'. Retain the note that the rule is saved before choosing simulation mode."
     },
     {
-      "n": 48,
+      "n": 53,
       "where": "controls[1].api; Governance controls",
       "type": "command",
-      "claim": "Security & Compliance PowerShell supports Set-DlpCompliancePolicy -Identity <policy name> -Mode TestWithoutNotifications to select simulation without actions or notifications.",
+      "claim": "Set-DlpCompliancePolicy -Identity <policy name> -Mode TestWithoutNotifications sets a named policy to simulation mode without notifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancepolicy",
-      "quote": "The Identity parameter specifies the DLP policy that you want to modify. You can use any value that uniquely identifies the policy. For example:\n- Name\n\nTestWithoutNotifications: Simulation mode where no actions are taken, and no notifications are sent.",
+      "quote": "The Identity parameter specifies the DLP policy that you want to modify. You can use any value that uniquely identifies the policy. For example:\n- Name\nTestWithoutNotifications: Simulation mode where no actions are taken, and no notifications are sent.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 54,
       "where": "controls[1].note; Governance controls",
       "type": "command",
-      "claim": "The Mode parameter also accepts Enable.",
+      "claim": "The Mode parameter also accepts Enable, Disable and TestWithNotifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancepolicy",
-      "quote": "Enable: The policy is enabled for actions and notifications. This value is the default.",
+      "quote": "Enable: The policy is enabled for actions and notifications. This value is the default.\n- Disable: The policy is disabled.\n- TestWithNotifications: Simulation mode where no actions are taken, but notifications are sent.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[1].note; Governance controls",
-      "type": "command",
-      "claim": "The Mode parameter also accepts Disable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancepolicy",
-      "quote": "Disable: The policy is disabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[1].note; Governance controls",
-      "type": "command",
-      "claim": "The Mode parameter also accepts TestWithNotifications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancepolicy",
-      "quote": "TestWithNotifications: Simulation mode where no actions are taken, but notifications are sent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
+      "n": 55,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "In the documented creation wizard, simulation mode is selected after saving the rule.",
+      "claim": "The wizard offers Run the policy in simulation mode after the rule is saved.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-policy-cc-email",
       "quote": "39. Select Save.\n40. Select Next, then select Run the policy in simulation mode.",
@@ -597,52 +630,63 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[1].governs; Governance controls; Governance guidance: After rollout",
+      "n": 56,
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "Simulation or enforcement state governs the policy, rather than this attachment-count condition alone.",
+      "claim": "Policy state governs simulation or enforcement for the whole policy rather than this condition alone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
-      "quote": "State is the primary control you use to roll out a policy.\n\nRun the policy in simulation mode: No policy actions are enforced, events are audited.\n\nTurn it on right away: This is full enforcement mode.",
+      "quote": "State is the primary control you use to roll out a policy.\nTurn it on right away: This is full enforcement mode.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 57,
       "where": "Open questions",
       "type": "absence",
-      "claim": "The notice gives no minimum or maximum threshold, and an accepted threshold range is not documented in the references checked.",
+      "claim": "The notice gives no minimum or maximum accepted threshold.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Count of labeled documents\" \"threshold\". Read MC1508235 and opened DLP policy reference, Exchange conditions and actions reference, New-DlpComplianceRule and Set-DlpComplianceRule; no minimum or maximum for this condition.",
+      "quote": "Searched: read supplied MC1508235 in full for minimum, maximum and threshold range. Its only numerical threshold is the example of 3 triggering at 4 or more; no accepted range is stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 58,
       "where": "Governance guidance: Before rollout",
       "type": "consistency",
       "claim": "The checklist's instruction to check sensitivity-label publication and usage has a corresponding control row.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Check which sensitivity labels are published and in use; the table instead covers whether an Exchange DLP rule uses the labelled-attachment count condition and whether a policy runs in simulation mode or enforces its actions.",
+      "quote": "Check which sensitivity labels are published and in use; the controls table instead covers whether an Exchange DLP rule uses the labelled-attachment count condition and whether a policy runs in simulation mode or enforces its actions.",
       "severity": "minor",
       "fix": "Remove the Before rollout bullet beginning 'Check which sensitivity labels are published and in use'. Retain the factual explanation of matching labels elsewhere; do not add a control row."
     },
     {
-      "n": 56,
+      "n": 59,
       "where": "Governance guidance: Before rollout",
       "type": "consistency",
       "claim": "The checklist's instruction to confirm administrator role-group membership has a corresponding control row.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Confirm which of the role groups listed under Scope your DLP administrators belong to; the table instead covers the attachment-count condition and policy simulation or enforcement state.",
+      "quote": "Confirm which of the role groups listed under Scope your DLP administrators belong to; the controls table instead covers the attachment-count condition and policy simulation or enforcement state.",
       "severity": "minor",
       "fix": "Remove the Before rollout bullet beginning 'Confirm which of the role groups listed under Scope'. Retain the documented permission requirements under Scope; do not add a control row."
+    },
+    {
+      "n": 60,
+      "where": "rationale: impact",
+      "type": "record",
+      "claim": "MC1508235 identifies administrators managing Exchange Online DLP policies as the affected audience.",
+      "status": "supported",
+      "source": "Message Center post MC1508235",
+      "quote": "Who is affected\n- Administrators who manage Exchange Online DLP policies",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-15T04:05:25.313Z",
+    "at": "2026-12-24T19:38:11.717Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -757,6 +801,12 @@
     },
     {
       "date": "2026-11-27",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-15",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

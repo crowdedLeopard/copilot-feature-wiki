@@ -165,15 +165,17 @@ changes:
     note: "Corrected device eligibility: Windows Education and Windows Pro Education editions are not supported for unattended control (Risk assessment and Scope)."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-15"
+  status: "verified-with-gaps"
+  date: "2026-12-24"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 90
+  claims: 96
+  confirmed: 96
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -281,4 +283,11 @@ Conditional Access for helpers is set in Microsoft Entra after creating the Remo
 risk: Medium. Nothing happens until an admin grants the Windows unattended control remote sign-in permission, but once granted a helper's session starts automatically if the device's user does not respond within 30 seconds.
 cost: Medium. Helpers and sharers need a Remote Help licence: included in Microsoft 365 E3, E5 and E7 from July 2026, also available as a standalone add-on or in the Intune Suite.
 impact: Low. Only helpers given the custom role and the users of the Windows devices scoped to it notice; users see a notification and a locked screen during a session.
+-->
+
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] summary; What's changing; Why it matters / behaviour: An authorized helper can start an unattended remote sign-in session on a targeted physical corporate Windows device without the sharer accepting each connection. | Found: Allows the helper to start an unattended remote sign-in session to a targeted, physical, corporate-owned Windows device without requiring the sharer to accept the connection each time. | Fix: Add to What's changing: 'The Intune for Education comparison table still marks Remote Help unattended access unsupported, whereas the Remote Help planning and deployment pages document this Windows workflow.' Cite https://learn.microsoft.com/intune-education/remote-assist-mobile-devices#supported-features-and-scenarios. | Source: https://learn.microsoft.com/intune/remote-help/plan
+- [supported, minor] Risk assessment: Data exposure / behaviour: The helper is prompted at connection time whether to allow file transfer. | Found: When prompted, choose whether to allow access to local resources such as: File transfer | Fix: Add to the file-transfer bullet: 'The Intune for Education comparison table still marks Remote Help file transfer unsupported.' Cite https://learn.microsoft.com/intune-education/remote-assist-mobile-devices#supported-features-and-scenarios; retain the feature-specific connection-time description. | Source: https://learn.microsoft.com/intune/remote-help/start-session
 -->

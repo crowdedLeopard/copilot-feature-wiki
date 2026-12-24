@@ -104,15 +104,17 @@ changes:
     note: "Corrected the open question on the Worldwide item: both items are Launched, with targets of October CY2026 here and September CY2026 for item 569363; added the Edit members of the role group step to the role-group path."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -217,8 +219,8 @@ cost: Low. The only cost the sources show is admin time; no licence or meter spe
 impact: Low. The roadmap names administrators who troubleshoot access issues and monitor authorisation outcomes; it does not describe any change for ordinary users.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Prerequisite / default: Learn says general audit logging is on by default for Microsoft 365 organisations. | Found: Audit logging is on by default for Microsoft 365 organizations. ... Auditing isn't enabled by default for Small and Medium Business (SMB) licenses ... Additionally, unmanaged tenants that use free trials of enterprise licenses don't have auditing enabled by default. | Fix: Replace the first clause of the prerequisite with 'Learn says Audit (Standard) is enabled by default for most Microsoft 365 organisations; verify the auditing status for your tenant.' The cited enable/disable page gives exceptions for SMB licences and unmanaged enterprise-trial tenants, while https://learn.microsoft.com/purview/audit-get-started says 'most Microsoft 365 organizations'. Keep the separate statement that turning auditing off makes searches return no results. | Source: https://learn.microsoft.com/purview/audit-log-enable-disable
+- [supported, minor] Scope: Prerequisite / default: Learn says general audit logging is on by default for Microsoft 365 organisations. | Found: Audit logging is on by default for Microsoft 365 organizations. ... Auditing isn't enabled by default for Small and Medium Business (SMB) licenses ... Additionally, unmanaged tenants that use free trials of enterprise licenses don't have auditing enabled by default. | Fix: Replace the prerequisite bullet with: 'Learn says Audit (Standard) is enabled by default for most Microsoft 365 organisations; verify the auditing status for your tenant. When auditing is turned off, audit log searches in the Microsoft Purview portal return no results.' The qualification is stated at https://learn.microsoft.com/purview/audit-get-started and the exceptions at https://learn.microsoft.com/purview/audit-log-enable-disable. | Source: https://learn.microsoft.com/purview/audit-log-enable-disable
 -->

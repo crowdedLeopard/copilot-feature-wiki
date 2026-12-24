@@ -81,15 +81,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-24"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 54
+  claims: 60
+  confirmed: 58
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -186,11 +188,11 @@ cost: Low. The only cost the sources show is admin time to design and test rules
 impact: Low. Administrators who manage Exchange Online DLP policies are the audience in MC1508235; senders notice only if a rule they write blocks or flags messages above a threshold.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] controls[0].ui; Governance controls / admin-path: The printed Microsoft Purview portal path reaches Conditions > Add condition in the Exchange policy wizard. | Found: On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. | Fix: In controls[0].ui.path and the rendered table, use 'Data loss prevention > Policies > + Create policy > Enterprise applications & devices > Custom > Custom > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > Conditions > Add condition'. Retain the note that the cited page does not list the new condition. | Source: https://learn.microsoft.com/purview/dlp-create-policy-cc-email
 - [supported, minor] controls[1].ui; Governance controls / admin-path: The printed Microsoft Purview portal path reaches Run the policy in simulation mode after creating a rule. | Found: On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. | Fix: In controls[1].ui.path and the rendered table, use 'Data loss prevention > Policies > + Create policy > Enterprise applications & devices > Custom > Custom > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > Run the policy in simulation mode'. Retain the note that the rule is saved before choosing simulation mode. | Source: https://learn.microsoft.com/purview/dlp-create-policy-cc-email
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist's instruction to check sensitivity-label publication and usage has a corresponding control row. | Found: Check which sensitivity labels are published and in use; the table instead covers whether an Exchange DLP rule uses the labelled-attachment count condition and whether a policy runs in simulation mode or enforces its actions. | Fix: Remove the Before rollout bullet beginning 'Check which sensitivity labels are published and in use'. Retain the factual explanation of matching labels elsewhere; do not add a control row.
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist's instruction to confirm administrator role-group membership has a corresponding control row. | Found: Confirm which of the role groups listed under Scope your DLP administrators belong to; the table instead covers the attachment-count condition and policy simulation or enforcement state. | Fix: Remove the Before rollout bullet beginning 'Confirm which of the role groups listed under Scope'. Retain the documented permission requirements under Scope; do not add a control row.
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist's instruction to check sensitivity-label publication and usage has a corresponding control row. | Found: Check which sensitivity labels are published and in use; the controls table instead covers whether an Exchange DLP rule uses the labelled-attachment count condition and whether a policy runs in simulation mode or enforces its actions. | Fix: Remove the Before rollout bullet beginning 'Check which sensitivity labels are published and in use'. Retain the factual explanation of matching labels elsewhere; do not add a control row.
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist's instruction to confirm administrator role-group membership has a corresponding control row. | Found: Confirm which of the role groups listed under Scope your DLP administrators belong to; the controls table instead covers the attachment-count condition and policy simulation or enforcement state. | Fix: Remove the Before rollout bullet beginning 'Confirm which of the role groups listed under Scope'. Retain the documented permission requirements under Scope; do not add a control row.
 -->

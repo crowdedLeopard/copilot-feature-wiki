@@ -78,15 +78,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-24"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -189,9 +191,9 @@ cost: Variable. DLM for non-Microsoft 365 AI apps is metered pay-as-you-go throu
 impact: Low. Compliance administrators and whoever owns the Azure bill notice; the roadmap item describes no change for end users or for how policies retain and delete.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls; Governance guidance / Before rollout / admin-path: Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy opens the relevant wizard in the Purview portal. | Found: Sign in to the Microsoft Purview portal > Solutions > Data Lifecycle Management > Policies > Retention policies. | Fix: Extend controls[0].ui.path and the rendered path to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy'. The cited page documents this static-policy route to the location selector; the current path correctly opens the wizard but stops early. | Source: https://learn.microsoft.com/purview/create-retention-policies
-- [supported, minor] controls[0].note; Governance controls; Governance guidance / Before rollout / behaviour: The existing application-retention locations include Microsoft Copilot experiences, Enterprise AI apps and Other AI apps. | Found: Microsoft Copilot experiences: Currently in Preview. ... Enterprise AI apps: Currently in Preview. ... Other AI apps: Currently in Preview. | Fix: Add 'The cmdlet reference currently marks these three AI application location groups as Preview.' to controls[0].note and the rendered row, citing https://learn.microsoft.com/powershell/module/exchangepowershell/new-appretentioncompliancepolicy. This qualification concerns the existing retention locations, not the roadmap meter's General Availability release phase. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-appretentioncompliancepolicy
+- [supported, minor] controls[0].ui; Governance controls; Governance guidance / Before rollout / admin-path: Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy opens the relevant wizard in the Microsoft Purview portal. | Found: Sign in to the Microsoft Purview portal > Solutions > Data Lifecycle Management > Policies > Retention policies. Select New retention policy to start the Create retention policy configuration | Fix: Extend controls[0].ui.path and the rendered path to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy'. This is the documented static-policy route to the location selector at https://learn.microsoft.com/purview/create-retention-policies; the existing path correctly opens the wizard but stops early. | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [supported, minor] controls[0].note; Governance controls; Governance guidance / Before rollout / behaviour: The AI application retention locations include Microsoft Copilot experiences, Enterprise AI apps and Other AI apps. | Found: Microsoft Copilot experiences: Currently in Preview. ... Enterprise AI apps: Currently in Preview. ... Other AI apps: Currently in Preview. | Fix: Add 'The cmdlet reference currently marks these three AI application location groups as Preview.' to controls[0].note and the rendered row. The existing cited reference, https://learn.microsoft.com/powershell/module/exchangepowershell/new-appretentioncompliancepolicy, supplies this qualification; it does not change the roadmap meter's General Availability release phase. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-appretentioncompliancepolicy
 -->

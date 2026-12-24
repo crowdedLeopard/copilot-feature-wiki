@@ -86,15 +86,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 62
+  claims: 73
+  confirmed: 71
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -188,9 +190,10 @@ cost: Low. The roadmap item names no new licence or meter; the cost visible in t
 impact: Medium. Users who sign in with only Windows Hello for Business or macOS Platform SSO can satisfy step-up prompts without registering an additional credential and are no longer automatically prompted to register another method, per the roadmap; users with other methods see no described change.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist directs readers to inspect registered authentication methods, but that control has no controls-table row. | Found: Identify which users hold only WHfB or macOS PSSO ... from each user's registered authentication methods in the Microsoft Entra admin center. The only control row covers custom authentication strengths. | Fix: The first Before rollout step inspects users' registered authentication methods, but no controls-table row covers that step. Remove that bullet to resolve the mismatch without adding a control row.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist directs readers to review Conditional Access authentication-strength and sign-in-frequency policy controls, but neither has a controls-table row. | Found: Review Conditional Access policies that use Require authentication strength or a sign-in frequency ... The only control row covers creating a custom authentication strength. | Fix: Replace the second Before rollout bullet with 'Decide whether WHfB or macOS PSSO alone is acceptable for each protected app.'
+- [supported, minor] controls[0].scope; Governance controls / applicability: Custom authentication strengths are tenant-defined policies. | Found: An authentication strength may be built-in or custom (defined by the tenant) | Fix: Add https://learn.microsoft.com/graph/api/resources/authenticationstrengthpolicy?view=graph-rest-1.0 to sources to document the tenant scope. Keep the existing scope and control text. | Source: https://learn.microsoft.com/graph/api/resources/authenticationstrengthpolicy?view=graph-rest-1.0
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist directs readers to inspect users' registered authentication methods, but the controls table has no corresponding row. | Found: Identify which users hold only WHfB or macOS PSSO ... from each user's registered authentication methods in the Microsoft Entra admin center. / The only controls row covers custom authentication strengths. | Fix: Remove the first Before rollout bullet beginning 'Identify which users hold only WHfB or macOS PSSO' to resolve the missing-row inconsistency without adding a control.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist directs readers to review Conditional Access authentication-strength and sign-in-frequency policy settings, but those settings have no corresponding controls-table rows. | Found: Review Conditional Access policies that use Require authentication strength or a sign-in frequency / The only controls row covers which combinations a custom authentication strength accepts. | Fix: Replace the second Before rollout bullet with 'Decide whether WHfB or macOS PSSO alone is acceptable for each protected app.'
 -->

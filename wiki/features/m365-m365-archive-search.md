@@ -4,7 +4,7 @@ slug: "m365-m365-archive-search"
 roadmapId: 494999
 topic: "modern-work"
 products: ["Microsoft 365"]
-summary: "Users can include archived files and sites in SharePoint and OneDrive web search, permission-trimmed, to find which site needs reactivating. No admin switch is documented; set a reactivation request URL and brief users."
+summary: "Users can include archived files and sites in SharePoint and OneDrive web search, permission-trimmed, to find which site to reactivate. No dedicated tenant-wide Archived-filter switch is documented as of December 2026; set a reactivation URL."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -81,7 +81,7 @@ controls:
       kind: "powershell"
       call: "Set-SPOTenant -AllowFileArchive $false"
       docs: "https://learn.microsoft.com/microsoft-365/archive/archive-manage"
-    note: "Overrides the site-level -AllowFileArchive. Admin-defined policies can still archive eligible files automatically."
+    note: "Overrides the site-level -AllowFileArchive. Admin-defined policies can still archive eligible files automatically. Automatic file archive policies are currently in preview."
   - governs: "Reactivation of an archived site that users found in search"
     scope: "site"
     ui:
@@ -92,7 +92,7 @@ controls:
       kind: "powershell"
       call: "Set-SPOSiteArchiveState -Identity <site-url> -ArchiveState Active"
       docs: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate"
-    note: "Cmdlet needs a SharePoint Online administrator who is also a site collection administrator."
+    note: "Cmdlet needs a SharePoint Online administrator who is also a site collection administrator. Shared or private Teams channel sites (public preview, Worldwide): use the cmdlet, not the admin UI."
   - governs: "Where users are sent to request reactivation of archived content"
     scope: "tenant"
     ui: null
@@ -103,7 +103,7 @@ controls:
     note: "Shows a Request to reactivate button. Set per geo location in multi-geo tenants; no button appears if no URL is set."
 confidence: "high"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-24"
 roadmapModified: "2026-07-28T22:43:45"
 changes:
   - date: "2026-12-10"
@@ -122,19 +122,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-24"
+    note: "Corrected site reactivation: shared or private Teams channel sites (public preview, Worldwide) are reactivated with Set-SPOSiteArchiveState, not the admin UI; noted automatic file archive policies are in preview; narrowed the summary."
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-24"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "837e6b2d548b5c176b815005b1fd1b26"
+  contradicted: 0
+  attempts: 0
+  hash: "3e4b9137f10e5387593ec79eec319d00"
 ---
 
 ## What's changing
@@ -195,7 +199,7 @@ The pricing page describes storage as what Archive charges for and publishes no 
 - Decide whether users should archive files themselves, and set `Set-SPOTenant -AllowFileArchive $false` if not.
 
 ### After rollout
-- Track reactivation requests arriving through the redirect URL and reactivate approved sites from **Active sites** in the SharePoint admin center or with `Set-SPOSiteArchiveState`.
+- Track reactivation requests arriving through the redirect URL and reactivate approved sites from **Active sites** in the SharePoint admin center or with `Set-SPOSiteArchiveState`. For shared or private Teams channel sites (public preview for Worldwide tenants), use `Set-SPOSiteArchiveState -Identity <site-url> -ArchiveState Active` instead of the admin UI.
 - Watch active storage after reactivations, since reactivated sites count against the tenant quota again.
 
 ## Governance controls
@@ -207,13 +211,13 @@ The pricing page describes storage as what Archive charges for and publishes no 
 <tbody>
 <tr><td data-label="Control"><strong>Whether Microsoft 365 Archive is turned on for the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Billing-node flow for new configurations after October 2026. SharePoint Administrator or Global Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Pay-as-you-go › Services › Microsoft 365 Archive › Connect a policy › Connection status <a href="https://learn.microsoft.com/microsoft-365/archive/archive-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Dedicated tenant-wide switch for the Archived filter in end-user SharePoint and OneDrive search</strong><br><small>Tenant</small><br><small class="controls__note">Users choose the Archived filter themselves; results are permission-trimmed.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether users can archive files manually across the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Overrides the site-level -AllowFileArchive. Admin-defined policies can still archive eligible files automatically.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -AllowFileArchive $false</code> <a href="https://learn.microsoft.com/microsoft-365/archive/archive-manage" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Reactivation of an archived site that users found in search</strong><br><small>Site</small><br><small class="controls__note">Cmdlet needs a SharePoint Online administrator who is also a site collection administrator.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Active sites › site › Archive › Reactivate <a href="https://learn.microsoft.com/microsoft-365/archive/archive-manage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSiteArchiveState -Identity &lt;site-url&gt; -ArchiveState Active</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can archive files manually across the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Overrides the site-level -AllowFileArchive. Admin-defined policies can still archive eligible files automatically. Automatic file archive policies are currently in preview.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -AllowFileArchive $false</code> <a href="https://learn.microsoft.com/microsoft-365/archive/archive-manage" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Reactivation of an archived site that users found in search</strong><br><small>Site</small><br><small class="controls__note">Cmdlet needs a SharePoint Online administrator who is also a site collection administrator. Shared or private Teams channel sites (public preview, Worldwide): use the cmdlet, not the admin UI.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Active sites › site › Archive › Reactivate <a href="https://learn.microsoft.com/microsoft-365/archive/archive-manage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSiteArchiveState -Identity &lt;site-url&gt; -ArchiveState Active</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Where users are sent to request reactivation of archived content</strong><br><small>Tenant</small><br><small class="controls__note">Shows a Request to reactivate button. Set per geo location in multi-geo tenants; no button appears if no URL is set.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -ArchiveRedirectUrl &lt;url&gt;</code> <a href="https://learn.microsoft.com/microsoft-365/archive/archive-end-user" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-No dedicated tenant-wide Archived-filter switch is documented as of December 2026. [Restricted Content Discovery](https://learn.microsoft.com/sharepoint/restricted-content-discovery) limits discovery of content from selected SharePoint sites in organisation-wide search; it does not affect site-context searches or OneDrive sites. The Microsoft Search API's `includeHiddenContent` property is a per-query option for apps using delegated permissions; it is automatically false with application permissions, set to false by default, not a tenant control. Sites can also be reactivated with the Microsoft Graph beta call `POST /beta/sites/{site-id}/unarchive`, for which SharePoint Administrator is the least privileged role in delegated work or school account scenarios. `Set-SPOSiteArchiveState` needs a SharePoint Online administrator who is also a site collection administrator. `-AllowFileArchive` on `Set-SPOTenant` overrides the site-level property of the same name, and admin-defined policies can still archive files when it is off.
+No dedicated tenant-wide Archived-filter switch is documented as of December 2026. [Restricted Content Discovery](https://learn.microsoft.com/sharepoint/restricted-content-discovery) limits discovery of content from selected SharePoint sites in organisation-wide search; it does not affect site-context searches or OneDrive sites. The Microsoft Search API's `includeHiddenContent` property is a per-query option for apps using delegated permissions; it is automatically false with application permissions, set to false by default, not a tenant control. Sites can also be reactivated with the Microsoft Graph beta call `POST /beta/sites/{site-id}/unarchive`, for which SharePoint Administrator is the least privileged role in delegated work or school account scenarios. `Set-SPOSiteArchiveState` needs a SharePoint Online administrator who is also a site collection administrator. For shared or private Teams channel sites (public preview for Worldwide tenants), use `Set-SPOSiteArchiveState -Identity <site-url> -ArchiveState Active` instead of the admin UI. `-AllowFileArchive` on `Set-SPOTenant` overrides the site-level property of the same name, and admin-defined policies can still archive files when it is off. Automatic file archive policies are currently in preview.
 
 ## Open questions
 
@@ -228,11 +232,9 @@ cost: Low. Microsoft publishes no charge for searching archived content. The cos
 impact: Medium. SharePoint and OneDrive web users in tenants that archive content gain an Archived filter, and SharePoint administrators handle the site reactivation requests it leads to.
 -->
 
-<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[3].ui; Governance controls; Governance guidance: After rollout / admin-path: Archived sites can be reactivated through SharePoint admin center > Active sites > site > Archive > Reactivate, without a channel-site exception. | Found: To reactivate a shared or private Teams channel site, follow the PowerShell steps for channel sites. | Fix: Keep the documented UI path, but append to controls[3].note and qualify the After rollout reactivation instruction: 'For shared or private Teams channel sites (public preview for Worldwide tenants), use Set-SPOSiteArchiveState -Identity <site-url> -ArchiveState Active instead of the admin UI.' Cite https://learn.microsoft.com/microsoft-365/archive/archive-manage. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-manage
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; controls[1].ui; controls[1].api; Why it matters; Governance controls; Open questions / absence: No dedicated tenant-wide Archived-filter switch is documented as of December 2026. | Found: Searched: Microsoft 365 Archive search Archived filter tenant disable admin switch Set-SPOTenant. Read search overview, setup, manage, Search API and Restricted Content Discovery; no dedicated tenant-wide filter switch found. | Fix: In the summary replace 'No admin switch is documented' with 'No dedicated tenant-wide Archived-filter switch is documented as of December 2026'. The broader wording obscures the documented Archive enablement and Restricted Content Discovery controls.
-- [supported, minor] controls[2].note; Governance controls / behaviour: Admin-defined policies can still archive eligible files automatically when manual archiving is disabled. | Found: Automatically archive inactive files (preview) SharePoint Advanced Management inactive files policies automatically archive eligible files based on their recorded last human access date without archiving the entire site. | Fix: Append 'Automatic file archive policies are currently in preview.' to controls[2].note and the corresponding Governance controls explanation, citing https://learn.microsoft.com/microsoft-365/archive/archive-manage. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-manage
+- [supported, minor] controls[0].ui; Governance guidance: Before rollout / admin-path: Archive is enabled in the Microsoft 365 admin center through Billing > Pay-as-you-go > Services > Microsoft 365 Archive > Connect a policy > Connection status. | Found: connect Microsoft 365 Archive to a pay-as-you-go billing policy in Billing > Pay-as-you-go. Connecting the policy turns on Archive in this flow. ... go to the Services tab and find Microsoft 365 Archive. Select Connect a policy, turn on the Connection status toggle for the billing policy | Fix: Keep the path. Add this sentence to Governance controls: 'The Archive overview separately says to enable SharePoint Site Archive from the Settings page after connecting the billing policy, whereas the setup page says connecting the policy turns on Archive in the post-October 2026 flow.' Cite https://learn.microsoft.com/microsoft-365/archive/archive-overview and https://learn.microsoft.com/microsoft-365/archive/archive-setup. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-setup
+- [supported, minor] controls[3].note; Governance guidance: After rollout; Governance controls / command: Shared or private Teams channel sites are reactivated with Set-SPOSiteArchiveState -Identity <site-url> -ArchiveState Active rather than the admin UI. | Found: To reactivate a shared or private Teams channel site, follow the PowerShell steps for channel sites. ... Set-SPOSiteArchiveState -Identity "https://contoso.sharepoint.com/sites/ChannelSite" -ArchiveState Active | Fix: Keep the documented preview command. Add this sentence to Governance controls: 'The Archive overview still lists channel sites as unsupported and says they cannot be archived directly; the manage page documents shared and private channel site archiving and reactivation in public preview for Worldwide tenants.' Cite https://learn.microsoft.com/microsoft-365/archive/archive-overview and https://learn.microsoft.com/microsoft-365/archive/archive-manage. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-manage
 -->

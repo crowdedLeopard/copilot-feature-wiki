@@ -84,17 +84,19 @@ changes:
     note: "Corrected the audit-scope control: it is now described as whether JIT protection audits covered user activities, and its path is linked to Microsoft's notice MC1387575, which gives the Devices tab and setting."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-15"
+  status: "verified-with-gaps"
+  date: "2026-12-24"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 59
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "22020c4a8ffec10d43933a3e7a81386b"
 ---
@@ -190,4 +192,10 @@ The path in the table follows the Learn page's route to Just-in-time protection 
 risk: Medium. Microsoft's notice says users outside the audit and block scope will have no JIT activity recorded, so an unreviewed tenant could lose audit visibility; existing admin controls cover this once configured.
 cost: Low. The only cost the sources show is admin time and client updates; Endpoint DLP is listed as included in the Microsoft 365 E5-level plans on the Purview service description, and no charge specific to this setting is published.
 impact: Low. Admins who manage Endpoint DLP and just-in-time protection notice first; users in block scope see JIT blocking as before, and out-of-scope users see no change on their device.
+-->
+
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The checklist's Activity explorer validation and Advanced hunting or Diagnostics checks have matching controls-table rows. | Found: Checklist: "using the Learn Advanced hunting query or the Diagnostics page" and "Validate in Activity explorer". Table rows: "Whether just-in-time protection audits covered user activities" and "Whether just-in-time protection monitors Devices". | Fix: The Before rollout client-version diagnostic check and Before/After rollout Activity explorer checks name controls with no table row. Do not add rows in this correction; remove 'using the Learn Advanced hunting query or the Diagnostics page' and remove the separate Activity explorer checklist checks, retaining the notice's review and validation recommendations in Why it matters.
 -->
