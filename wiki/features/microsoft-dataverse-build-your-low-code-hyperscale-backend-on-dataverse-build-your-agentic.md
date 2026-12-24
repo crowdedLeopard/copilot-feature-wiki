@@ -159,15 +159,17 @@ changes:
     note: "Removed the unsupported sentence on which licences let users create custom tables, and its source link; the OAuth licensing statements are unchanged."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 97
+  claims: 96
+  confirmed: 96
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -279,8 +281,8 @@ cost: Low. The SDK is open source and its Learn pages name no SDK-specific Micro
 impact: Low. Developers, data scientists and makers who choose to install the package notice it; most users and administrators see no change unless a script runs against their environment.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Application-user creation is reached through Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > + Add an app. | Found: Select + New app user to open the Create a new app user pane. ... Select + Add an app to choose the registered Microsoft Entra application ... Select the edit icon to select security roles for the new application user. | Fix: Extend controls[1].ui.path to 'Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > + Add an app > app > Add > Business Unit > security roles edit icon'. This follows https://learn.microsoft.com/power-platform/admin/manage-application-users through role selection; email entry and final Save/Create remain procedural details. | Source: https://learn.microsoft.com/power-platform/admin/manage-application-users
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Application-user creation is reached through Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > + Add an app. | Found: Select + New app user to open the Create a new app user pane. ... Select + Add an app to choose the registered Microsoft Entra application ... Select the edit icon to select security roles for the new application user. | Fix: Extend controls[1].ui.path and the corresponding table cell to 'Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > + Add an app > app > Add > Business Unit > security roles edit icon'. The cited page continues to role selection; the current path stops early inside the correct creation pane. | Source: https://learn.microsoft.com/power-platform/admin/manage-application-users
 -->

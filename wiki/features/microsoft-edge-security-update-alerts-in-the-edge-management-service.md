@@ -80,15 +80,17 @@ changes:
     note: "Corrected after verification: the severity threshold's scope is now shown as not yet documented rather than tenant-wide, and the unsupported remark about offline devices dropping out of alert counts was removed."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0

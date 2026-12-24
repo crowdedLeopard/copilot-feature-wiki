@@ -135,18 +135,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 85 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-14"
+  status: "held"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 92
+  claims: 85
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "d751b6b81c7b2bec1d19be2f6ab7a790"
 ---
 
@@ -246,9 +248,12 @@ cost: Variable. DSPM needs Microsoft 365 E5 or Microsoft Purview Suite, and ever
 impact: Low. Only data security staff who hold a DSPM role and Security Copilot access see the gallery; end users notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[4].governs; controls[4].scope; Governance controls table / applicability: The Number of overage units control sets the maximum overage SCUs the tenant can consume. | Found: SCUs, whether Provisioned or Overage, can't be shared between Workspaces. For example, if an organization has Workspace A (1 provisioned, three overage) and Workspace B (2 provisioned, five overage) | Fix: Replace the row's governs text with 'Maximum overage SCUs for the selected capacity', change scope to 'other', and add 'This is not an aggregate tenant spending cap: different workspaces can have separate provisioned and overage allocations.' Cite https://learn.microsoft.com/copilot/security/faq-security-copilot and retain the existing Manage usage reference, whose capacity tabs select the capacity being managed. | Source: https://learn.microsoft.com/copilot/security/faq-security-copilot
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; summary; Cost and licensing: Meter; rationale: cost / cost: Every prompt and promptbook run is billed in SCUs. | Found: Provisioned capacity is billed by the hour while the overage capacity is billed on usage. ... Runs a prompt | 3.0 SCUs ... Runs a promptbook | 3.7 SCUs | Fix: Replace 'Every prompt and promptbook run is billed in SCUs' with 'Every prompt and promptbook run consumes SCUs.' Add to the Meter paragraph: 'For enabled Microsoft 365 E5 and E7 inclusion tenants, usage deducts from included monthly capacity rather than generating hourly capacity charges.' Cite https://learn.microsoft.com/copilot/security/security-copilot-inclusion, which states that default capacity 'isn't billed hourly' and its UI cost values are 'informational only, not charges'. | Source: https://learn.microsoft.com/copilot/security/security-compute-units-capacity
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Security Copilot role assignment is reached through Home menu > Owner > Role assignment > Add members. | Found: Select the ... home menu. ... Select Role assignment > Add members. ... Select the Security Copilot role to assign (Copilot owner or Copilot contributor). | Fix: Extend the path to 'Home menu > Owner > Role assignment > Add members > Copilot owner or Copilot contributor'. The existing path reaches the correct dialog but stops before choosing the role; the cited https://learn.microsoft.com/copilot/security/navigating-security-copilot supplies the Owner menu step. | Source: https://learn.microsoft.com/copilot/security/authentication
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Security Copilot role assignment is reached through Home menu > Owner > Role assignment > Add members. | Found: Select Role assignment > Add members. ... Select the Security Copilot role to assign (Copilot owner or Copilot contributor). | Fix: Extend the path to 'Home menu > Owner > Role assignment > Add members > Copilot owner or Copilot contributor'. The existing path reaches the correct dialog but stops before the role selection. The cited Navigate Security Copilot page supplies the Owner step. | Source: https://learn.microsoft.com/copilot/security/authentication
+- [supported, minor] Why it matters; front matter: licensing.notes; Cost and licensing: Meter / cost: Every prompt and promptbook run is billed in SCUs. | Found: Runs a prompt | 3.0 SCUs ... Runs a promptbook | 3.7 SCUs ... Provisioned capacity is billed by the hour while the overage capacity is billed on usage. | Fix: Replace 'Every prompt and promptbook run is billed in SCUs' with 'Every prompt and promptbook run consumes SCUs.' Add to the Meter paragraph: 'For enabled Microsoft 365 E5 and E7 inclusion tenants, usage deducts from included monthly capacity rather than generating hourly capacity charges.' Cite https://learn.microsoft.com/copilot/security/security-copilot-inclusion, which states that default capacity 'isn't billed hourly' and its displayed cost values are 'informational only, not charges'. | Source: https://learn.microsoft.com/copilot/security/security-compute-units-capacity
+- [supported, minor] Cost and licensing: Cap; Governance guidance: Before rollout / cost: Overage capacity can be set to a maximum or unlimited. | Found: Can be configured with a maximum limit or set to unlimited | Fix: After this sentence, add: 'Microsoft's Security Copilot FAQ instead describes overage SCUs as configurable from 0 to 999.' Cite https://learn.microsoft.com/copilot/security/faq-security-copilot. The cited capacity page supports the unlimited option, but the FAQ gives a different limit. | Source: https://learn.microsoft.com/copilot/security/security-compute-units-capacity
 -->

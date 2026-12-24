@@ -97,15 +97,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -210,11 +212,11 @@ cost: Low. Users already need a Demand planning licence; a separate licence or m
 impact: Medium. Demand planners and managers in tenants that run Demand planning notice it; other users of Supply Chain Management do not.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Who / role: Demand planning users need a Power Platform account with security roles for the features they use, attributed here to the install page. | Found: To be able to access Demand planning, users must sign in a Power Platform user account that has the security roles for the features they need. | Fix: Replace 'the install page says users need the Power Platform roles for the features they use' with 'the security roles page says users need a Power Platform account with the security roles for the features they need'. The supporting users-access page is already cited. | Source: https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access
-- [supported, minor] controls[0].api; Governance controls: first row / command: POST /v1.0/users/{id | userPrincipalName}/assignLicense assigns or removes user licences. | Found: POST /users/{id | userPrincipalName}/assignLicense addLicenses ... objects that specify the licenses to add. removeLicenses ... skuIds that identify the licenses to remove. | Fix: Keep the endpoint. Add to controls[0].note and the rendered note: 'The request body uses addLicenses with skuId to assign licenses and removeLicenses to remove them.' | Source: https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0
-- [supported, minor] Governance controls: tenant AI setting / admin-path: The tenant AI setting is under Settings in the Power Platform admin center. | Found: On the navigation pane, select Settings. ... select the row where the Name field is set to Publish bots with AI features. ... In the Publish Copilots with AI features dialog box, set the option to Enabled or Disabled | Fix: Replace '(Power Platform admin center, Settings)' with '(Power Platform admin center, Settings > Publish bots with AI features > Publish Copilots with AI features > Enabled or Disabled)'. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot
-- [supported, minor] Governance controls: row-level access / admin-path: Row-level access rules are set up inside Demand planning under Configuration > Row level access. | Found: On the navigation pane, select Configuration > Row level access. ... To add a new row-level access rule, select New ... On the Conditions tab ... On the Users tab ... On the Activation tab | Fix: Replace the sentence with: 'A system admin account manages row-level access rules on the Configuration > Row level access page inside Demand planning, as described on the security roles page.' This describes the location the abbreviated route actually reaches. | Source: https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access
+- [supported, minor] Governance controls: tenant AI setting location / admin-path: The Publish bots with AI features setting is reached through Settings in the Power Platform admin center. | Found: On the navigation pane, select Settings. ... select the row where the Name field is set to Publish bots with AI features. ... In the Publish Copilots with AI features dialog box, set the option to Enabled or Disabled | Fix: Replace '(Power Platform admin center, Settings)' with '(Power Platform admin center, Settings > Publish bots with AI features > Publish Copilots with AI features > Enabled or Disabled)'. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot
+- [supported, minor] Scope: Who / role: Users need a Power Platform account with security roles for the features they use, attributed to the install page. | Found: To be able to access Demand planning, users must sign in a Power Platform user account that has the security roles for the features they need. | Fix: Replace 'the install page says users need the Power Platform roles for the features they use' with 'the security roles page says users need a Power Platform account with the security roles for the features they need'. That source is already cited. | Source: https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access
+- [supported, minor] controls[0].api; Governance controls: first row / command: POST /v1.0/users/{id | userPrincipalName}/assignLicense is the Microsoft Graph operation for assigning or removing user licences. | Found: POST /users/{id | userPrincipalName}/assignLicense ... addLicenses ... objects that specify the licenses to add. ... removeLicenses ... A collection of skuIds that identify the licenses to remove. | Fix: Keep the endpoint. Add to controls[0].note and the rendered note: 'The request body uses addLicenses with skuId to assign licenses and removeLicenses to remove them.' The reference is the v1.0 reference; the pre-check's missing literal /v1.0 prefix is not an endpoint error. | Source: https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0
+- [supported, minor] Governance controls: row-level access location / admin-path: Row-level access rules are set up in Demand planning under Configuration > Row level access. | Found: On the navigation pane, select Configuration > Row level access. ... To add a new row-level access rule, select New ... To edit an existing row-level access rule, select the rule in the list, and then select Edit | Fix: Replace the sentence with: 'A system admin account manages row-level access rules on the Configuration > Row level access page inside Demand planning, as described on the security roles page.' This describes the location the route reaches without presenting it as the complete setup procedure. | Source: https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access
 -->

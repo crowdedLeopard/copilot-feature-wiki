@@ -76,15 +76,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 66 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 66
+  confirmed: 65
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -183,11 +185,11 @@ cost: Low. Learning Zone has no additional cost with an eligible Microsoft 365 E
 impact: Medium. Educators who build Minecraft-based lessons and the students they assign them to notice; nothing reaches other staff.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; rationale: risk / behaviour: Minecraft classroom activity data flows into Learning Zone's existing reports. | Found: Searched: "Learning Zone" "Minecraft" participation completion reports data. Read roadmap and Deploy Microsoft Learning Zone; the roadmap promises visibility, while Learn documents existing reports but does not state that Minecraft activity feeds them. | Fix: Replace the first sentence of Why it matters with 'The roadmap promises educators visibility into participation, completion and student understanding for connected lessons.' Replace the risk rationale's first clause with 'The roadmap promises visibility into student participation, completion and understanding'. Replace 'the extra student activity data in Learning Zone reports' with 'any additional student activity reporting'. Keep the reporting integration as an open question, not an asserted data flow.
+- [unsupported, major] Why it matters; rationale: risk / behaviour: Minecraft classroom activity data will flow into Learning Zone's existing reports. | Found: Searched: "Learning Zone" "Minecraft" "participation" "reports"; "Learning Zone" "Minecraft" "data collection". Read roadmap and Deploy Microsoft Learning Zone: visibility is promised, but an integration with existing reports is not described. | Fix: Replace the first sentence of Why it matters with 'The roadmap promises educators visibility into participation, completion and student understanding for connected lessons.' Replace 'the extra student activity data in Learning Zone reports' with 'any additional student activity reporting'. Replace the risk rationale's first clause with 'The roadmap promises visibility into student participation, completion and understanding'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope: Licences; rationale: cost / licensing: Minecraft Education needs a Minecraft Education, A1 for device or A3/A5 licence. | Found: Add the relevant Minecraft Education, A1 for device or A3/A5 license if it is not assigned already | Fix: Narrow the repeated requirement to: 'The deployment guide lists Minecraft Education, A1 for device and A3/A5 licences; Microsoft's updated Education portfolio also includes Minecraft Education in Microsoft 365 Education A2 (MA2), available from 1 December 2026.' Cite https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-portfolio alongside the existing deployment guide. | Source: https://learn.microsoft.com/education/windows/get-minecraft-for-education
-- [supported, minor] Cost and licensing: Device limit for generation / behaviour: Each Learning Zone generation on a Windows 11 PC other than a Copilot+ PC is limited to 10 slides. | Found: On other Windows 11 PCs, each generation is limited to 10 slides. | Fix: Attribute this device guidance explicitly to 'Deploy Microsoft Learning Zone'. Add: 'The updated Education portfolio table separately says Learning Zone requires an eligible Copilot+ PC and access to Microsoft Copilot.' Cite https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-portfolio#review-the-new-microsoft-365-education-portfolio for that differing guidance. | Source: https://learn.microsoft.com/microsoft-365/education/guide/1-reference/baseline-reference-deploy-learning-zone
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope: Licences; rationale: cost / licensing: Minecraft Education needs a Minecraft Education, A1 for device or A3/A5 licence. | Found: Add the relevant Minecraft Education, A1 for device or A3/A5 license if it is not assigned already | Fix: Narrow the repeated requirement to 'The deployment guide lists Minecraft Education, A1 for device and A3/A5 licences; Microsoft's updated Education portfolio also includes Minecraft Education in Microsoft 365 Education A2 (MA2), available from 1 December 2026.' Cite https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-portfolio alongside the deployment guide. | Source: https://learn.microsoft.com/education/windows/get-minecraft-for-education
+- [supported, minor] Cost and licensing: Device limit for generation / behaviour: Each Learning Zone generation on a Windows 11 PC other than a Copilot+ PC is limited to 10 slides. | Found: On other Windows 11 PCs, each generation is limited to 10 slides. | Fix: Attribute the device guidance to 'Deploy Microsoft Learning Zone'. Add 'The updated Education portfolio table separately says Learning Zone requires an eligible Copilot+ PC and access to Microsoft Copilot.' Cite https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-portfolio#review-the-new-microsoft-365-education-portfolio for the differing guidance. | Source: https://learn.microsoft.com/microsoft-365/education/guide/1-reference/baseline-reference-deploy-learning-zone
 -->

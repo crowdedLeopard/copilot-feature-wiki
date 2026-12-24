@@ -3,7 +3,7 @@
   "roadmapId": 172016,
   "title": "Microsoft Purview Communication Compliance: policy insights columns withdrawn from the roadmap",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-24",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 60,
-    "confirmed": 60,
+    "claims": 63,
+    "confirmed": 63,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing accurately distinguishes the withdrawn roadmap proposal from the documented Policies page counters. The paths, command and licensing are supported. One minor qualification is needed: the permissions page also allows the combined Communication Compliance role group to investigate alerts, although the investigation page names only Analysts and Investigators.",
+  "summary": "The briefing correctly distinguishes the withdrawn roadmap proposal from the existing Policies page counters. The documented access controls, command and licensing are supported; a minor clarification should acknowledge that Microsoft's permissions table also permits the combined Communication Compliance role group to investigate alerts.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope; Governance guidance; rationales",
+      "where": "title; summary; What's changing; Scope; rationales",
       "type": "record",
-      "claim": "Microsoft says the roadmap item is no longer accurate and is being removed.",
+      "claim": "Microsoft says the item is no longer accurate and is being removed from the roadmap.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "This item is no longer accurate and is being removed from the roadmap.  We apologize for the inconvenience.",
+      "quote": "This item is no longer accurate and is being removed from the roadmap.",
       "severity": null,
       "fix": null
     },
@@ -39,10 +39,10 @@
       "n": 2,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The item proposed two policy-performance columns on the Communication Compliance home page.",
+      "claim": "The proposal was for two columns on the Communication Compliance home page.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "The Communication Compliance homepage will provide two columns that offer a quick overview of policy performance",
+      "quote": "The Communication\nCompliance homepage will provide two columns that offer a quick overview of\npolicy performance",
       "severity": null,
       "fix": null
     },
@@ -50,10 +50,10 @@
       "n": 3,
       "where": "What's changing; Why it matters; Governance guidance",
       "type": "record",
-      "claim": "The first proposed column would show scanned parent-item counts in real time.",
+      "claim": "The first proposed column would show scanned parent items in real time.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "the first column shows the number of scanned parent items in real time, giving visibility into scanning progress",
+      "quote": "the first column shows the number of scanned parent items\nin real time, giving visibility into scanning progress",
       "severity": null,
       "fix": null
     },
@@ -64,18 +64,18 @@
       "claim": "The second proposed column would show parent items meeting policy conditions.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "the second column keeps you informed about parent items that meet policy conditions",
+      "quote": "the second column keeps\nyou informed about parent items that meet policy conditions",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "front matter: status; What's changing; Why it matters; Scope; Risk assessment",
+      "where": "front matter: status; What's changing; Scope; Governance guidance",
       "type": "record",
-      "claim": "The roadmap record lists the status as Launched despite its withdrawal description.",
+      "claim": "The record still lists Launched despite its withdrawal description.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"; \"This item is no longer accurate and is being removed from the roadmap.\"",
       "severity": null,
       "fix": null
     },
@@ -92,20 +92,9 @@
     },
     {
       "n": 7,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The record lists July CY2025 as the preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"July CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The record lists November CY2025 as the target date.",
+      "claim": "The record's target date is November CY2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"November CY2025\"",
@@ -113,10 +102,21 @@
       "fix": null
     },
     {
+      "n": 8,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The record's preview date is July CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"July CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists GCC, GCC High and DoD.",
+      "claim": "The record lists GCC.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
@@ -125,9 +125,31 @@
     },
     {
       "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Web as the platform.",
+      "claim": "The platform in the record is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -135,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 13,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
-      "claim": "The supplied record was last modified on 23 June 2026.",
+      "claim": "The record was last modified on 23 June 2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-06-23T23:15:39\"",
@@ -146,43 +168,43 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: defaultState; What's changing",
-      "type": "default",
-      "claim": "Microsoft has not stated the default state of the withdrawn policy-insights columns.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Learn for \"Communication Compliance\" \"policy insights\" \"default\" and \"Communication Compliance\" \"172016\" \"default\" \"columns\"; opened the roadmap record, Get started, Investigate and remediate, and permissions pages. No default for these columns was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "No source found says this withdrawn item changes the existing pages.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Communication Compliance\" \"policy insights\" and \"Communication Compliance\" \"scanned parent items\"; opened the roadmap record, Get started and Investigate and remediate. Found existing counters, not a documented change to existing pages from this withdrawn item.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 14,
-      "where": "What's changing; Open questions",
+      "where": "front matter: defaultState; What's changing",
       "type": "absence",
-      "claim": "Learn does not document the proposed real-time parent-item columns or define the daily scan count as parent-only.",
+      "claim": "Microsoft has not stated the arrival default of the withdrawn policy-insights columns.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Communication Compliance\" \"scanned parent items\" and \"Communication Compliance\" \"real-time\" \"parent\" \"columns\"; read Investigate and remediate and searched it for parent/real-time. It defines Messages scanned today as messages, not parent-only real-time counts.",
+      "quote": "Searched: Communication Compliance \"policy insights\" default enabled licence price 172016; opened the roadmap record, investigation, permissions and Get started pages; no default for the withdrawn columns was stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "summary; What's changing; Why it matters",
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "No source reviewed says this withdrawn item changes the existing pages.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Communication Compliance \"policy insights\" \"parent\" \"real time\" default licensing; opened investigation, permissions and Get started pages and the roadmap record; no replacement or change to the existing pages was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not document the proposed real-time parent-item columns as this item's delivery.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Communication Compliance \"policy insights\" \"parent\" \"real time\" default licensing; searched the investigation page for parent, real.time and insights; its Policies section documents hourly message counts, not the proposed columns.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "summary; What's changing; Scope",
       "type": "behaviour",
-      "claim": "The documented scan and match counts are per-policy columns on the Communication Compliance Policies page.",
+      "claim": "The Communication Compliance Policies page in the Microsoft Purview portal lists configured policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "select the Communication Compliance solution, then select the Policies page. This page shows Communication Compliance policies configured for your Microsoft 365 organization",
@@ -190,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing",
+      "n": 18,
+      "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "Messages scanned today counts messages scanned on the current day for users and locations in the policy scope.",
+      "claim": "Messages scanned today counts messages scanned that day for the policy's in-scope users and locations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "Messages scanned today: The total number of messages that the policy scanned on the current day for users and locations that are in scope of the policy.",
@@ -201,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 19,
       "where": "What's changing; Why it matters; Risk assessment",
       "type": "behaviour",
       "claim": "Messages scanned today refreshes automatically once per hour.",
@@ -212,8 +234,8 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "Risk assessment / Change & support",
+      "n": 20,
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Refreshing the page does not update Messages scanned today.",
       "status": "supported",
@@ -223,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Messages scanned today resets to zero at the end of the UTC day.",
@@ -234,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "New pending today shows the number of policy matches for the current day.",
+      "claim": "New pending today shows the current day's policy matches.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "New pending today: Shows the number of policy matches for the current day.",
@@ -245,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "New pending today updates when the page is opened.",
@@ -256,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Selecting Refresh gets the latest New pending today count.",
@@ -267,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Policies page lists Total pending.",
+      "claim": "The Policies page also lists Total pending.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "Total pending: The count of policy matches that need review.",
@@ -278,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Policies page lists Total resolved.",
+      "claim": "The Policies page also lists Total resolved.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "Total resolved: The total number of resolved policy matches.",
@@ -289,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Policies page lists Status.",
+      "claim": "The Policies page also lists Status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "Status: The status of the policy (Active or Deactivated).",
@@ -300,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 28,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Policies page lists Last modified.",
+      "claim": "The Policies page also lists Last modified.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "Last modified: The date and Coordinated Universal Time (UTC) of the last policy modification.",
@@ -311,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Policies page lists Last policy scan.",
+      "claim": "The Policies page also lists Last policy scan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "Last policy scan: The UTC date for the last policy scan.",
@@ -322,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Why it matters; Governance guidance / After rollout",
+      "n": 30,
+      "where": "Why it matters; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Microsoft says a zero or low scan count may mean a policy is too strict.",
+      "claim": "Microsoft says a zero or low Messages scanned today count might mean the policy is too strict.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "If the value in the column is 0 or a low number, it might be because the policy is too strict.",
@@ -333,206 +355,140 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Microsoft gives a policy focused on one user as an example behind a low scan count.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
-      "quote": "For example, the policy might be focused on just one user",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Microsoft gives a policy focused on a location its scoped user does not use as another example.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
-      "quote": "or on just one location that the in-scope user doesn't use.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 31,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Administrators must verify that the organization has a supported subscription to use Communication Compliance.",
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft gives a policy focused on one user as an example explaining a low scan count.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "To access and use Communication Compliance, administrators need to verify that their organization has a supported subscription",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
+      "quote": "For example, the policy might be focused on just one user or on just one location that the in-scope user doesn't use.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Users must have appropriate licences assigned for Communication Compliance.",
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft gives a location the scoped user does not use as another example explaining a low scan count.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "and that users have the appropriate licenses assigned.",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
+      "quote": "the policy might be focused on just one user or on just one location that the in-scope user doesn't use.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "front matter: licensing.model and licensing.notes",
-      "type": "licensing",
-      "claim": "The included licensing model reflects Communication Compliance being included in the supported product plans.",
+      "where": "controls[0].governs; Risk assessment: Security & identity; rationale: risk",
+      "type": "applicability",
+      "claim": "Communication Compliance access is governed by the roles and role groups on its permissions page.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Communication Compliance | Included | Included | Included | Included |",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "To make Communication Compliance available as a menu option in Microsoft Purview portal and to continue with these configuration steps, you must be assigned to one of the following roles or role groups",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The service description includes Communication Compliance in Microsoft 365 E5 + Microsoft Copilot.",
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Role-group membership is edited in Microsoft Purview portal at Settings > Roles and groups > Role groups > role group > Edit > Choose users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5 + Microsoft Copilot; | Communication Compliance | Included | Included | Included | Included |",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "Select Settings in the upper-right corner of the page, select Roles and groups, then select Role groups in the left navigation pane. ... Select the Communication Compliance role group, then select Edit. ... Select Choose users",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The service description includes Communication Compliance in Microsoft 365 Purview Suite + Microsoft Copilot.",
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to a role group.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 Purview Suite + Microsoft Copilot; | Communication Compliance | Included | Included | Included | Included |",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... User ID or user principal name (UPN)",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The service description includes Communication Compliance in Microsoft 365 E5/A5/G5.",
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Role-group permission changes can take up to 30 minutes to apply.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5; | Communication Compliance | Included | Included | Included | Included |",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "After configuring your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The service description includes Communication Compliance in Microsoft Purview Suite/EDU/GOV/FLW.",
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "The Identity parameter is listed as applicable to Security & Compliance.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft Purview Suite/EDU/GOV/FLW; | Communication Compliance | Included | Included | Included | Included |",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "-Identity ... Applicable: Exchange Server 2010, Exchange Server 2013, Exchange Server 2016, Exchange Server 2019, Exchange Server SE, Exchange Online, Security & Compliance, Built-in security add-on for on-premises mailboxes",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The service description includes Communication Compliance in Microsoft Defender + Purview Suite FLW.",
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "The Member parameter is listed as applicable to Security & Compliance.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft Defender + Purview Suite FLW; | Communication Compliance | Included | Included | Included | Included |",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "-Member ... Applicable: Exchange Server 2010, Exchange Server 2013, Exchange Server 2016, Exchange Server 2019, Exchange Server SE, Exchange Online, Security & Compliance, Built-in security add-on for on-premises mailboxes",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The service description includes Communication Compliance in Microsoft 365 E5/A5/F5/G5 Insider Risk Management.",
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The permissions page lists Microsoft Entra ID Global Administrator as making the solution available as a menu option.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/F5/G5 Insider Risk Management; | Communication Compliance | Included | Included | Included | Included |",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "To make Communication Compliance available as a menu option ... Microsoft Entra ID Global Administrator role",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The service description includes Communication Compliance in Office 365 E5/A5/G5.",
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The permissions page lists Microsoft Entra ID Compliance Administrator as making the solution available as a menu option.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Office 365 E5/A5/G5; | Communication Compliance | Included | Included | Included | Included |",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "To make Communication Compliance available as a menu option ... Microsoft Entra ID Compliance Administrator role",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No licensing or price specific to the withdrawn policy-insights item was found.",
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The permissions page lists the Organization Management role group as making the solution available as a menu option.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Communication Compliance\" \"policy insights\" \"license\" and \"Communication Compliance\" \"policy insights\" \"pricing\"; opened the Purview service description, Get started and Investigate and remediate. Found product licensing, not terms specific to the withdrawn columns.",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "To make Communication Compliance available as a menu option ... Microsoft Purview portal Organization Management role group",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "front matter: cost; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "The none cost rating concerns the withdrawn change and the existing counters inside licensed Communication Compliance, not the whole product being free.",
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The permissions page lists the Compliance Administrator role group as making the solution available as a menu option.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Communication Compliance | Included | Included | Included | Included |",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "To make Communication Compliance available as a menu option ... Microsoft Purview portal Compliance Administrator role group",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "Scope / Roles",
-      "type": "role",
-      "claim": "The permissions page lists the Microsoft Entra ID Global Administrator role as making Communication Compliance available as a menu option.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "To make Communication Compliance available as a menu option in Microsoft Purview portal ... Microsoft Entra ID Global Administrator role",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Scope / Roles",
-      "type": "role",
-      "claim": "The permissions page lists the Microsoft Entra ID Compliance Administrator role as making Communication Compliance available as a menu option.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "To make Communication Compliance available as a menu option in Microsoft Purview portal ... Microsoft Entra ID Compliance Administrator role",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Scope / Roles",
-      "type": "role",
-      "claim": "The permissions page lists the Organization Management role group as making Communication Compliance available as a menu option.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "To make Communication Compliance available as a menu option in Microsoft Purview portal ... Microsoft Purview portal Organization Management role group",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Scope / Roles",
-      "type": "role",
-      "claim": "The permissions page lists the Microsoft Purview Compliance Administrator role group as making Communication Compliance available as a menu option.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "To make Communication Compliance available as a menu option in Microsoft Purview portal ... Microsoft Purview portal Compliance Administrator role group",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Scope / Roles",
+      "where": "Scope: Roles",
       "type": "role",
       "claim": "The permissions page lists the Communication Compliance role group as making the solution available as a menu option.",
       "status": "supported",
@@ -542,8 +498,8 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Scope / Roles",
+      "n": 44,
+      "where": "Scope: Roles",
       "type": "role",
       "claim": "The permissions page lists the Communication Compliance Admins role group as making the solution available as a menu option.",
       "status": "supported",
@@ -553,107 +509,41 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Scope / Admin units; Governance controls",
-      "type": "applicability",
-      "claim": "Administrative-unit scoping restricts which policies a role-group member can view and manage on the Policies page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
-      "quote": "If your role group is scoped by one or more admin units, you see a message at the top of the page that you can only view and manage the policies that you're scoped for.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "Communication Compliance role-group membership is edited in Microsoft Purview portal at Settings > Roles and groups > Role groups > role group > Edit > Choose users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "Select Settings in the upper-right corner of the page, select Roles and groups, then select Role groups in the left navigation pane. ... Select the Communication Compliance role group, then select Edit. ... Select Choose users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds the identified user to the identified role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "The Identity parameter specifies the role group to add a member to. ... The Member parameter specifies who you want to add to the role group. ... User ID or user principal name (UPN)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Role-group permissions can take up to 30 minutes to apply.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "After configuring your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[0].note",
-      "type": "command",
-      "claim": "The Add-RoleGroupMember Identity parameter is applicable to Security & Compliance.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "-Identity ... Applicable: Exchange Server 2010, Exchange Server 2013, Exchange Server 2016, Exchange Server 2019, Exchange Server SE, Exchange Online, Security & Compliance, Built-in security add-on for on-premises mailboxes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[0].note",
-      "type": "command",
-      "claim": "The Add-RoleGroupMember Member parameter is applicable to Security & Compliance.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "-Member ... Applicable: Exchange Server 2010, Exchange Server 2013, Exchange Server 2016, Exchange Server 2019, Exchange Server SE, Exchange Online, Security & Compliance, Built-in security add-on for on-premises mailboxes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
+      "n": 45,
       "where": "Governance controls",
       "type": "role",
       "claim": "The Communication Compliance role group can configure policies and settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "| Actions | Communication Compliance | Communication Compliance Admins | Communication Compliance Analysts | Communication Compliance Investigators | Communication Compliance Viewers | ... | Configure policies and settings | Yes | Yes | No | No | No |",
+      "quote": "| Actions | Communication Compliance | Communication Compliance Admins | ... Configure policies and settings | Yes | Yes | No | No | No |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 46,
       "where": "Governance controls",
       "type": "role",
       "claim": "The Communication Compliance Admins role group can configure policies and settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "| Actions | Communication Compliance | Communication Compliance Admins | Communication Compliance Analysts | Communication Compliance Investigators | Communication Compliance Viewers | ... | Configure policies and settings | Yes | Yes | No | No | No |",
+      "quote": "| Actions | Communication Compliance | Communication Compliance Admins | ... Configure policies and settings | Yes | Yes | No | No | No |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Governance controls / alert-access role",
+      "n": 47,
+      "where": "Governance controls: alert-access role",
       "type": "role",
       "claim": "The investigation page requires the Communication Compliance Analysts or Communication Compliance Investigators role group to view and act on alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "To view and act on alerts, assign users the following permissions: ... The Communication Compliance Analysts or the Communication Compliance Investigators role group",
       "severity": "minor",
-      "fix": "After the alert-access sentence, add: \"The permissions page also lists the combined Communication Compliance role group as able to access and investigate alerts, although the investigation page names only Analysts and Investigators.\" Cite https://learn.microsoft.com/purview/communication-compliance-permissions, whose Access and investigate alerts row says Yes for Communication Compliance."
+      "fix": "After the alert-access sentence add: \"The permissions page also lists the combined Communication Compliance role group as able to access and investigate alerts, although the investigation page names only Analysts and Investigators.\" Cite https://learn.microsoft.com/purview/communication-compliance-permissions; its Access and investigate alerts row says Yes for Communication Compliance."
     },
     {
-      "n": 58,
-      "where": "Governance controls / alert-access reviewer",
+      "n": 48,
+      "where": "Governance controls: reviewer assignment",
       "type": "role",
       "claim": "Viewing and acting on alerts also requires reviewer assignment in the policy associated with the alert.",
       "status": "supported",
@@ -663,37 +553,180 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[0].governs; Risk assessment / Security & identity; Scope; rationale: risk",
+      "n": 49,
+      "where": "Scope: Admin units; Governance controls",
       "type": "applicability",
-      "claim": "Communication Compliance solution access, including its Policies page, is governed by the documented roles and role-group permissions.",
+      "claim": "Admin-unit scoping restricts the Policies page to policies the member is scoped for.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
+      "quote": "If your role group is scoped by one or more admin units, you see a message at the top of the page that you can only view and manage the policies that you're scoped for.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Administrators must verify that the organisation has a supported Communication Compliance subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "To use any of the Communication Compliance-related tools in the Microsoft Purview portal, users need the appropriate permissions. The easiest way to assign roles is to add the user to the appropriate role group",
+      "quote": "To access and use Communication Compliance, administrators need to verify that their organization has a supported subscription",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Users must have appropriate licences assigned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "administrators need to verify that their organization has a supported subscription and that users have the appropriate licenses assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Communication Compliance is included in Microsoft 365 E5/A5/G5, supporting an included licensing model for this product option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management ... | Communication Compliance | Included | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists Communication Compliance as included in Microsoft 365 E5 + Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5 + Microsoft Copilot | ... | Communication Compliance | Included | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists Communication Compliance as included in Microsoft 365 Purview Suite + Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5 + Microsoft Copilot | Microsoft 365 Purview Suite + Microsoft Copilot | ... | Communication Compliance | Included | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists Communication Compliance as included in Microsoft Purview Suite/EDU/GOV/FLW.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management ... | Communication Compliance | Included | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists Communication Compliance as included in Microsoft Defender + Purview Suite FLW.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management ... | Communication Compliance | Included | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists Communication Compliance as included in Microsoft 365 E5/A5/F5/G5 Insider Risk Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management ... | Communication Compliance | Included | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Communication Compliance is included in Office 365 E5/A5/G5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | ... | Office 365 E5/A5/G5 | ... | Communication Compliance | Included | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licensing or pricing specific to the withdrawn policy-insights item is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Communication Compliance \"policy insights\" default enabled licence price 172016; opened Get started and the Purview service description; they state product entitlements and AI billing, but no withdrawn-column-specific licence or price.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "Risk assessment / Data exposure and Autonomy & actions; rationale: risk",
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The withdrawn proposal described displaying policy-performance counts, rather than a message-content view or a remediation operation.",
+      "claim": "The proposal described informational counts rather than displaying message content.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "two columns that offer a quick overview of policy performance: the first column shows the number of scanned parent items in real time, giving visibility into scanning progress; the second column keeps you informed about parent items that meet policy conditions",
+      "quote": "the first column shows the number of scanned parent items\nin real time ... the second column keeps\nyou informed about parent items that meet policy conditions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The withdrawn proposal described read-only counts rather than actions on messages.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "two columns that offer a quick overview of\npolicy performance: the first column shows the number of scanned parent items\nin real time",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "summary",
+      "type": "record",
+      "claim": "There is nothing to configure to implement this withdrawn roadmap proposal.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This item is no longer accurate and is being removed from the roadmap.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Cost and licensing; front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The withdrawn proposal introduces no implementation expenditure to budget for.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This item is no longer accurate and is being removed from the roadmap.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T19:48:49.177Z",
+    "at": "2026-12-24T08:07:48.887Z",
     "summary": {
       "links": 6,
-      "unreachable": 0,
+      "unreachable": 5,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -704,28 +737,28 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-configure",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -734,7 +767,7 @@
         "side": "ui",
         "governs": "Membership of the Communication Compliance role groups, which decides who can open the solution and its Policies page",
         "docs": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Roles and groups",
@@ -743,16 +776,23 @@
           "Edit",
           "Choose users"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Roles and groups",
+          "Role groups",
+          "role group",
+          "Edit",
+          "Choose users"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Membership of the Communication Compliance role groups, which decides who can open the solution and its Policies page",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-RoleGroupMember",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -766,6 +806,12 @@
     },
     {
       "date": "2026-11-27",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

@@ -111,17 +111,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 65
+  claims: 75
+  confirmed: 73
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 2
   attempts: 0
   hash: "c0cf4b078998d0c8485de624dd7629c5"
 ---
@@ -224,9 +226,10 @@ cost: Low. Communication Compliance is included in Microsoft 365 E5/A5/G5 and Of
 impact: Low. Compliance administrators and reviewers notice; the change is to how a policy's users are chosen.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; What's changing; Governance guidance: At rollout; Governance controls table / admin-path: Settings > Roles and scopes > Adaptive scopes > + Create scope opens scope creation in the Microsoft Purview portal. | Found: Settings > Roles and scopes > Adaptive scopes. ... select + Create scope. ... first asked to assign an administrative unit. ... Select the type of scope, and then select the attributes or properties | Fix: Keep the printed route and append to the scope row's note: 'In the wizard, keep Full directory or select an assigned administrative unit, then select Users or Microsoft 365 Groups and the attributes and values that define membership.' The path correctly reaches creation but stops before its configuration choices. Source: https://learn.microsoft.com/purview/purview-adaptive-scopes. | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist instruction to confirm assigned user licences has a corresponding governance-controls row. | Found: 'Confirm that matched users hold a licence that includes Communication Compliance'; the table covers policy scope selection, scope creation, role-group membership and scope-member reporting, not licence assignment. | Fix: Remove the After rollout bullet 'Confirm that matched users hold a licence that includes Communication Compliance, since unlicensed users do not have the policy applied.' Retain the verified licensing requirement in Cost and licensing and the unlicensed-user limitation in Risk assessment; do not add a control row.
+- [supported, minor] controls[1].ui; What's changing; Governance guidance: At rollout; Governance controls table / admin-path: Settings > Roles and scopes > Adaptive scopes > + Create scope reaches scope creation in the Microsoft Purview portal. | Found: **Settings** > **Roles and scopes** > **Adaptive scopes**. ... select **+ Create scope**. ... first asked to assign an administrative unit. ... Select the type of scope, and then select the attributes or properties | Fix: Keep the printed route and append to the scope row's note: 'In the wizard, keep Full directory or select an assigned administrative unit, then select Users or Microsoft 365 Groups and the attributes and values that define membership.' The route stops at creation before these configuration choices. | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist instruction to confirm assigned user licences is represented by a governance-controls row. | Found: 'Confirm that matched users hold a licence that includes Communication Compliance'; the table covers policy scope selection, scope creation, role-group membership and scope-member reporting, not licence assignment. | Fix: Remove the After rollout bullet 'Confirm that matched users hold a licence that includes Communication Compliance, since unlicensed users do not have the policy applied.' Retain the licensing requirement and unlicensed-user limitation elsewhere; do not add a control row.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist instruction to take stock of who can change Entra ID attributes is represented by a governance-controls row. | Found: 'Agree with identity owners which Microsoft Entra ID attributes ... reliably mark supervised staff, and who can change them'; no table row covers Entra ID attribute-write permissions. | Fix: Remove ', and who can change them' from the first Before rollout bullet. Keep the attribute-selection advice and the security risk discussion; do not add a control row.
 -->

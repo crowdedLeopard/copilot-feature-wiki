@@ -3,7 +3,7 @@
   "roadmapId": 392839,
   "title": "Microsoft Purview Data Lifecycle Management: automatic preservation of deleted content for high-risk users",
   "status": "verified",
-  "date": "2026-12-14",
+  "date": "2026-12-24",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,19 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 63,
-    "confirmed": 63,
+    "claims": 62,
+    "confirmed": 62,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing matches the roadmap and Microsoft's documented preview behaviour, controls and licensing context. It correctly distinguishes the fixed 120-day preservation period from the still-unpublished general availability default and reports the conflicting setup instructions.",
+  "summary": "The briefing matches the roadmap and Microsoft's documented preview behaviour, controls, retention period and audit events. The cited pages are accessible; the briefing appropriately distinguishes the documented preview from the unpublished general availability default and integration-specific licensing.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title; summary",
+      "where": "What's changing; title",
       "type": "record",
       "claim": "The roadmap plans automatic retention labels to preserve deleted emails and files based on a user's insider risk level.",
       "status": "supported",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "What's changing",
       "type": "record",
-      "claim": "Adaptive Protection moves users into and out of policies as their insider risk levels change.",
+      "claim": "Adaptive Protection moves users in and out of policies as their insider risk levels change.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "integrating dynamic insider risk levels, determined by data related activities, with various policy engines to automatically moving users in and out of policies as their risk levels change over time",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The roadmap item is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is January CY2027, presented as a target rather than a commitment.",
+      "claim": "The roadmap target is January CY2027, not a committed release date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\"",
@@ -70,23 +70,23 @@
     },
     {
       "n": 5,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap lists General Availability and Preview as release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is June CY2024.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"June CY2024\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview as release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
@@ -114,64 +114,174 @@
     },
     {
       "n": 9,
-      "where": "front matter: products; title",
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The change belongs to Microsoft Purview.",
+      "claim": "The roadmap record was modified on 2026-11-17T18:36:41.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Purview\"]",
+      "quote": "\"modified\": \"2026-11-17T18:36:41\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing; controls[0].note",
-      "type": "availability",
-      "claim": "Microsoft Learn describes the Data Lifecycle Management integration as preview.",
+      "where": "front matter: defaultState; Why it matters; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "The general availability default is not stated, and no source says existing tenants' behaviour changes without admin action.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "In preview, you can use this solution with Insider Risk Management so that retention labels are automatically applied with Adaptive Protection.",
+      "source": null,
+      "quote": "Searched: \"Adaptive protection\" \"data lifecycle\" \"general availability\" default. Read roadmap 392839, learn.microsoft.com/purview/retention and /purview/insider-risk-management-adaptive-protection: preview setup is documented, not a GA arrival default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing; summary; Scope; rationale: impact",
-      "type": "behaviour",
-      "claim": "The documented preservation trigger is content deleted by a user identified as Elevated risk when Adaptive Protection is enabled.",
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Adaptive Protection is included in Microsoft 365 E5, supporting the included licensing model.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "When you enable Adaptive Protection for your tenant, retention labels are automatically applied to unlabeled content if it's deleted by users who have been identified as an elevated risk.",
+      "source": "https://learn.microsoft.com/copilot/plan/compare-copilot-e3-e5-e7",
+      "quote": "Microsoft 365 E5\n[Insider Risk Management](/en-us/purview/insider-risk-management-adaptive-protection), [Communication Compliance](/en-us/purview/communication-compliance), [Adaptive Protection](/en-us/purview/insider-risk-management-adaptive-protection), and related advanced controls.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing; summary; Risk assessment; Scope",
-      "type": "applicability",
-      "claim": "The preservation applies to deleted SharePoint content.",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "A licensing requirement specific to the automatic preservation integration is not published on the checked Microsoft pages.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "If these users delete content from SharePoint, OneDrive, or Exchange, a retention label is automatically applied to that content to retain it for 120 days.",
+      "source": null,
+      "quote": "Searched: \"Adaptive Protection\" \"data lifecycle\" \"licensing\" \"E5\". Read retention, Adaptive Protection, the E3/E5/E7 comparison and Microsoft Purview service description; none states a separate integration-specific requirement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; summary; Risk assessment; Scope",
-      "type": "applicability",
-      "claim": "The preservation applies to deleted OneDrive content.",
+      "where": "Cost and licensing; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "The Adaptive Protection article directs readers to the subscriptions page for licensing requirements covering DLP, data lifecycle management and Conditional Access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "If these users delete content from SharePoint, OneDrive, or Exchange, a retention label is automatically applied to that content to retain it for 120 days.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "To learn about licensing requirements for using Adaptive Protection with data loss prevention, data lifecycle management, and Conditional Access, see [Microsoft 365, Office 365, Enterprise Mobility + Security, and Windows 11 Subscriptions](https://aka.ms/M365EnterprisePlans).",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing; summary; Risk assessment; Scope",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Adaptive Protection article does not itself name the required licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Adaptive Protection\" \"data lifecycle\" \"licensing\" \"E5\". Read learn.microsoft.com/purview/insider-risk-management-adaptive-protection, including Permissions and Quick setup: it refers to subscriptions and a trial, without naming a required SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "The checked Learn pages publish no separate price, meter or per-use charge for the automatic retention label.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Adaptive Protection\" \"data lifecycle\" \"price\" \"meter\". Read retention, Adaptive Protection, the E3/E5/E7 comparison and Microsoft Purview service description; no automatic-preservation-specific meter or price was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The Purview portal path is Solutions > Settings > Solution settings > Data lifecycle management > Adaptive protection > Adaptive protection in Data Lifecycle Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "**Solutions** > **Settings** > **Solution settings**> **Data lifecycle management** > **Adaptive protection**.\n2. For **Adaptive protection in Data Lifecycle Management**, turn the setting off",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph operation is documented for the Adaptive protection in Data Lifecycle Management switch.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Adaptive protection\" \"Data Lifecycle Management\" \"PowerShell\"; site:learn.microsoft.com/powershell/module/exchange \"AdaptiveProtection\"; site:learn.microsoft.com/graph \"adaptive protection\" settings. Read retention, retention-cmdlets and Adaptive Protection; no switch operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The Purview portal path is Insider Risk Management > Adaptive protection > Adaptive Protection settings > Adaptive Protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "Go to the **Insider Risk Management** solution.\n3. Select **Adaptive protection** in the left navigation\nTo enable Adaptive Protection, select the **Adaptive Protection settings** tab, and then turn **Adaptive Protection** to *On*.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "An automation operation for turning tenant-wide Adaptive Protection on or off is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Adaptive Protection\" \"Set-\" \"Graph\" settings; site:learn.microsoft.com/powershell/module/exchange \"AdaptiveProtection\"; site:learn.microsoft.com/graph \"adaptive protection\" settings. Read Adaptive Protection configuration and disable instructions; only portal toggles found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The Purview portal Audit > Search page searches the retained-item audit records.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "1. Sign in to the [Microsoft Purview portal](https://purview.microsoft.com).\n2. Select the **Audit** solution card.\n3. On the **Search** page, configure the following search criteria as applicable:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].api; Governance controls",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog is the PowerShell operation for searching the unified audit log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "The underlying cmdlet used to search the audit log is an Exchange Online cmdlet, which is **Search-UnifiedAuditLog**. That means you can use this cmdlet to search the audit log instead of using the search tool on the **Audit** page in the Microsoft Purview portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; controls[0].note",
+      "type": "availability",
+      "claim": "Learn documents the integration as a preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "In preview, you can use this solution with Insider Risk Management so that retention labels are automatically applied with [Adaptive Protection](insider-risk-management-adaptive-protection).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "summary; What's changing; Scope; rationale: impact",
       "type": "applicability",
-      "claim": "The preservation applies to deleted Exchange content.",
+      "claim": "The automatic preservation integration targets users assigned the Elevated insider risk level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "For data lifecycle management, the data lifecycle management policy monitors users that assign an *Elevated risk level* by Insider Risk Management Adaptive Protection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "summary; What's changing; Risk assessment; Scope",
+      "type": "applicability",
+      "claim": "The preserved deletions are from SharePoint, OneDrive and Exchange.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention",
       "quote": "If these users delete content from SharePoint, OneDrive, or Exchange, a retention label is automatically applied to that content to retain it for 120 days.",
@@ -179,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 25,
       "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "Preserved content is retained for 120 days.",
+      "claim": "The integration retains the deleted content for 120 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention",
       "quote": "a retention label is automatically applied to that content to retain it for 120 days",
@@ -190,21 +300,32 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Scope",
+      "n": 26,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The automatic retention label is applied only to unlabelled content.",
+      "claim": "Retention labels are applied automatically on qualifying deletions, without per-deletion admin approval.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "retention labels are automatically applied to unlabeled content if it's deleted by users who have been identified as an elevated risk",
+      "quote": "When you enable Adaptive Protection for your tenant, retention labels are automatically applied to unlabeled content if it's deleted by users who have been identified as an [elevated risk](insider-risk-management-adaptive-protection#insider-risk-levels).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 27,
+      "where": "What's changing; Scope: Content",
+      "type": "applicability",
+      "claim": "Learn specifies that this automatic label is applied to unlabelled content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "retention labels are automatically applied to unlabeled content if it's deleted by users who have been identified as an [elevated risk](insider-risk-management-adaptive-protection#insider-risk-levels)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "What's changing; rationale: impact",
       "type": "behaviour",
-      "claim": "Users do not see the automatic retention label.",
+      "claim": "Users do not see the retention label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention",
       "quote": "Unlike other labeling scenarios, users don't see the retention label",
@@ -212,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 29,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Items become eligible for permanent deletion after the 120 days expire.",
+      "claim": "After 120 days, the retained items become eligible for permanent deletion.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention",
       "quote": "After the 120 days expire, the items then become eligible for permanent deletion.",
@@ -223,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 30,
       "where": "What's changing; Risk assessment; Governance guidance; Open questions; rationale: risk",
       "type": "behaviour",
       "claim": "The retention period cannot currently be changed.",
@@ -234,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 31,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "Administrators cannot currently assign different preservation policies for different risk levels.",
+      "claim": "Different preservation policies cannot currently be assigned for different risk levels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention",
       "quote": "At this time, you can't change the retention period or assign different policies based on the different risk levels, or for different locations.",
@@ -245,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 32,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "Administrators cannot currently assign different preservation policies for different locations.",
+      "claim": "Different preservation policies cannot currently be assigned for different locations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention",
       "quote": "At this time, you can't change the retention period or assign different policies based on the different risk levels, or for different locations.",
@@ -256,95 +377,7 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Preserved content remains accessible for search from the workload's secured locations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "As a result, that content remains accessible for search and eDiscovery from the secured locations used by the workload.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Why it matters; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Preserved content remains accessible for eDiscovery from the workload's secured locations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "As a result, that content remains accessible for search and eDiscovery from the secured locations used by the workload.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "front matter: defaultState; Why it matters; Open questions; rationale: risk",
-      "type": "default",
-      "claim": "Microsoft has not stated the general availability arrival default, so defaultState is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Adaptive Protection data lifecycle general availability default'; read roadmap record, learn.microsoft.com/purview/retention and /purview/insider-risk-management-adaptive-protection. These document preview setup, not the general availability arrival default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Why it matters; Open questions",
-      "type": "behaviour",
-      "claim": "Learn's quick setup and retention instructions describe automatic application, while its custom setup note requires explicit opt-in.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "the policy is automatically created and applied when you turn on Adaptive Protection. ... If you turn on Adaptive Protection for your organization, you need to explicitly opt in to apply the data lifecycle management policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "The sources do not say existing tenants' behaviour will change if administrators do nothing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Adaptive Protection data lifecycle general availability default'; read roadmap record, learn.microsoft.com/purview/retention and /purview/insider-risk-management-adaptive-protection. Existing Adaptive Protection tenants are told to opt in.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Insider Risk Management assigns insider risk levels based on the activity and insights evaluated by the policies selected for Adaptive Protection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "Depending on the Insider Risk Management policy assigned in Adaptive Protection, different criteria (users, groups, indicators, thresholds, etc.) are used to determine applicable insider risk levels.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[0].note; Risk assessment; Governance guidance; Governance controls",
-      "type": "behaviour",
-      "claim": "Turning off Adaptive protection in Data Lifecycle Management removes the retention labels it applied.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "Any retention labels that were applied as a result of Adaptive Protection are removed",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Security & identity; Governance guidance; Governance controls",
-      "type": "behaviour",
-      "claim": "Removing these labels by turning off the setting makes the items eligible for permanent deletion.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "Any retention labels that were applied as a result of Adaptive Protection are removed so that the items can then become eligible for permanent deletion.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
+      "n": 33,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The integration uses a single retention label for the tenant.",
@@ -355,18 +388,18 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 34,
+      "where": "Risk assessment: Autonomy & actions; controls[0].scope",
       "type": "behaviour",
-      "claim": "The integration uses a single auto-labeling retention policy for the tenant.",
+      "claim": "The integration uses one tenant-wide auto-labeling retention policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "The single retention label and auto-labeling retention policy for your tenant aren't visible in the Microsoft Purview portal.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "An organization-wide autoapply label policy that monitors users assigned the *Elevated risk level*.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 35,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The integration's retention label is not visible in the Microsoft Purview portal.",
@@ -377,7 +410,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 36,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The integration's auto-labeling retention policy is not visible in the Microsoft Purview portal.",
@@ -388,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Why it matters",
+      "n": 37,
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Preservation does not require an administrator to write the retention policy.",
+      "claim": "Admins do not need to create or manage the automatic retention label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention",
       "quote": "you don't need to create or manage the retention label or auto-labeling retention policy",
@@ -399,19 +432,151 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 38,
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Retention labeling is automatic rather than individually approved or manually managed by administrators.",
+      "claim": "Admins do not need to create or manage the automatic retention policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "a retention label is automatically applied to that content ... you don't need to create or manage the retention label or auto-labeling retention policy",
+      "quote": "you don't need to create or manage the retention label or auto-labeling retention policy",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Change & support; Governance guidance; Open questions",
+      "n": 39,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Preserved content remains accessible for search and eDiscovery from the workload's secured locations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "As a result, that content remains accessible for search and eDiscovery from the secured locations used by the workload.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off Adaptive protection in Data Lifecycle Management removes the retention labels that Adaptive Protection applied.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "Any retention labels that were applied as a result of Adaptive Protection are removed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Removing those labels makes the held items eligible for permanent deletion rather than immediately deleting them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "Any retention labels that were applied as a result of Adaptive Protection are removed so that the items can then become eligible for permanent deletion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The data lifecycle management off switch does not affect other Adaptive Protection policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "you can turn off the auto-labeling policy without affecting other Adaptive Protection policies",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].note; Scope: Prerequisite; Governance controls",
+      "type": "behaviour",
+      "claim": "Adaptive protection in Data Lifecycle Management cannot be enabled unless Adaptive Protection is on for the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "You won't be able to turn on this setting unless Adaptive Protection is turned on for your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].note; Risk assessment; Scope; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "Configuring Adaptive Protection and updating its settings requires the Insider Risk Management or Insider Risk Management Admins role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "| Configure Adaptive Protection and update settings | *Insider Risk Management* or *Insider Risk Management Admins* |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off tenant-wide Adaptive Protection stops sharing insider risk levels with data lifecycle management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "If you turn off Adaptive Protection after it's been on and active, the system stops assigning insider risk levels to users and stops sharing them with data loss prevention, data lifecycle management, and Conditional Access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].note; Risk assessment: Autonomy & actions; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The SharePoint and OneDrive preservation audit event is Retained file proactively.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "For SharePoint and OneDrive: **Retained file proactively**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].note; Risk assessment: Autonomy & actions; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The Exchange preservation audit event is Retained email item proactively.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "For Exchange: **Retained email item proactively**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The preservation audit events identify the user and retained item.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "When these items are retained with Adaptive Protection, the following auditing events are generated and identify the user and item:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "Searching the audit log requires the Audit Logs or View-Only Audit Logs role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "You must be assigned the *Audit Logs* or *View-Only Audit Logs* roles in the Microsoft Purview portal to search the audit log.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].note; Governance controls",
+      "type": "admin-path",
+      "claim": "The proactive retention events are selected under Retention policy and retention label activities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "For SharePoint and OneDrive, from **Retention policy and retention label activities**, select **Retained file proactively**\nFor Exchange, from **Retention policy and retention label activities**, select **Retained email item proactively**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "default",
       "claim": "Tenants that enabled and configured Adaptive Protection before this integration released must opt in to create its auto-labeling policy.",
       "status": "supported",
@@ -421,117 +586,29 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Adaptive Protection is included in Microsoft 365 E5, supporting the included licensing model.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/compare-copilot-e3-e5-e7",
-      "quote": "| Manage insider risk and communication compliance | Foundational compliance and protection controls. | Insider Risk Management, Communication Compliance, Adaptive Protection, and related advanced controls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "The pages describing the integration do not publish a licence requirement specific to this integration beyond the documented product entitlement.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Adaptive Protection data lifecycle management licensing requirements'; read Learn's retention and Adaptive Protection articles, the cited E3/E5/E7 comparison and Microsoft Purview service description. No integration-specific requirement found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The pages describing this integration do not publish an integration-specific price.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Adaptive Protection automatic retention pricing charge meter'; read learn.microsoft.com/purview/retention, /purview/insider-risk-management-adaptive-protection and the Microsoft Purview service description. No integration-specific price found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Cost and licensing; Governance guidance",
-      "type": "licensing",
-      "claim": "The Adaptive Protection article directs readers to the subscriptions comparison for licensing requirements with DLP, Data Lifecycle Management and Conditional Access.",
+      "n": 52,
+      "where": "Why it matters; Open questions",
+      "type": "default",
+      "claim": "The quick setup documentation says the data lifecycle management policy is automatically created and applied when a tenant that has not enabled Adaptive Protection turns it on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "To learn about licensing requirements for using Adaptive Protection with data loss prevention, data lifecycle management, and Conditional Access, see Microsoft 365, Office 365, Enterprise Mobility + Security, and Windows 11 Subscriptions.",
+      "quote": "If you haven't already turned on Adaptive Protection, the policy is automatically created and applied when you turn on Adaptive Protection.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The Adaptive Protection article itself does not name a particular licence for this integration.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: licensing and licence names in learn.microsoft.com/purview/insider-risk-management-adaptive-protection; read its licensing notices, permissions and setup sections. It refers to the subscriptions comparison rather than naming a plan.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "The Learn pages read publish no separate meter or per-use charge for the automatic retention label.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Adaptive Protection automatic retention pricing charge meter'; read learn.microsoft.com/purview/retention, /purview/insider-risk-management-adaptive-protection and the Microsoft Purview service description. No separate retention-label meter or per-use charge found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Retained SharePoint and OneDrive content counts against the site's storage quota.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "Because the Preservation Hold library is included in the site's storage quota, you might need to increase your storage when you use retention settings for SharePoint, OneDrive, and Microsoft 365 groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Microsoft says storage might need to be increased when using retention for SharePoint and OneDrive.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "you might need to increase your storage when you use retention settings for SharePoint, OneDrive, and Microsoft 365 groups",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[0].note; Scope; Governance controls",
-      "type": "behaviour",
-      "claim": "Adaptive protection in Data Lifecycle Management cannot be enabled unless Adaptive Protection is enabled for the tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "You won't be able to turn on this setting unless Adaptive Protection is turned on for your tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[1].note; Risk assessment; Scope; Governance guidance; Governance controls",
-      "type": "role",
-      "claim": "Configuring Adaptive Protection and updating its settings requires Insider Risk Management or Insider Risk Management Admins.",
+      "n": 53,
+      "where": "Why it matters; Open questions",
+      "type": "default",
+      "claim": "The custom setup note instead says explicitly opting in is necessary to apply the data lifecycle management policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "| Configure Adaptive Protection and update settings | Insider Risk Management or Insider Risk Management Admins |",
+      "quote": "If you turn on Adaptive Protection for your organization, you need to [explicitly opt in to apply the data lifecycle management policy](retention).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 54,
       "where": "Scope: Rollout",
       "type": "behaviour",
       "claim": "Quick setup can take up to 72 hours to complete.",
@@ -542,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 55,
       "where": "Scope: Rollout; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Adaptive Protection actions can take up to 36 hours to apply after Adaptive Protection is enabled.",
+      "claim": "Adaptive Protection actions can take up to 36 hours to appear after enabling Adaptive Protection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "It might take up to 36 hours before you can expect to see Adaptive Protection insider risk levels and data loss prevention, data lifecycle management, and Conditional Access actions applied to applicable user activities.",
@@ -553,153 +630,10 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[0].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The tenant retention switch is in Microsoft Purview portal > Solutions > Settings > Solution settings > Data lifecycle management > Adaptive protection > Adaptive protection in Data Lifecycle Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "Solutions > Settings > Solution settings> Data lifecycle management > Adaptive protection. ... For Adaptive protection in Data Lifecycle Management, turn the setting off",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[0].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No PowerShell or Graph operation is documented for the Adaptive protection in Data Lifecycle Management switch.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Adaptive protection in Data Lifecycle Management PowerShell'; 'Adaptive Protection Graph settings insider'; site:learn.microsoft.com/powershell/module/exchange AdaptiveProtection. Read retention, retention-cmdlets and Adaptive Protection articles; no switch operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The tenant-wide switch is in Microsoft Purview portal > Insider Risk Management > Adaptive protection > Adaptive Protection settings > Adaptive Protection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "Go to the Insider Risk Management solution. ... Select Adaptive protection in the left navigation ... To enable Adaptive Protection, select the Adaptive Protection settings tab, and then turn Adaptive Protection to On.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[1].api; Governance controls",
-      "type": "absence",
-      "claim": "No API or PowerShell operation is documented for the tenant-wide Adaptive Protection enablement switch.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Insider Risk Management Adaptive Protection enable disable PowerShell cmdlet Graph API settings'; site:learn.microsoft.com/graph 'adaptive protection' 'insider'. Read Adaptive Protection setup/disable instructions and Exchange cmdlet search results; no enablement operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Turning off Adaptive Protection stops sharing insider risk levels with Data Lifecycle Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "If you turn off Adaptive Protection after it's been on and active, the system stops assigning insider risk levels to users and stops sharing them with data loss prevention, data lifecycle management, and Conditional Access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[2].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Audit searches are available in Microsoft Purview portal > Audit > Search.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "Sign in to the Microsoft Purview portal. ... Select the Audit solution card. ... On the Search page, configure the following search criteria as applicable:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[2].api; Governance controls",
-      "type": "command",
-      "claim": "Search-UnifiedAuditLog is the PowerShell command for searching the unified audit log.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "The underlying cmdlet used to search the audit log is an Exchange Online cmdlet, which is Search-UnifiedAuditLog. ... You have to run this cmdlet in Exchange Online PowerShell.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 56,
-      "where": "controls[2].note; Risk assessment; Governance guidance; Governance controls",
-      "type": "behaviour",
-      "claim": "Adaptive Protection retention generates the Retained file proactively audit event for SharePoint and OneDrive.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "When these items are retained with Adaptive Protection, the following auditing events are generated and identify the user and item: ... For SharePoint and OneDrive: Retained file proactively",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[2].note; Risk assessment; Governance guidance; Governance controls",
-      "type": "behaviour",
-      "claim": "Adaptive Protection retention generates the Retained email item proactively audit event for Exchange.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "When these items are retained with Adaptive Protection, the following auditing events are generated and identify the user and item: ... For Exchange: Retained email item proactively",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[2].note; Governance controls",
-      "type": "admin-path",
-      "claim": "The proactive retention events are selected under Retention policy and retention label activities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "For SharePoint and OneDrive, from Retention policy and retention label activities, select Retained file proactively ... For Exchange, from Retention policy and retention label activities, select Retained email item proactively",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[2].note; Governance controls",
-      "type": "role",
-      "claim": "Searching audit logs requires the Audit Logs or View-Only Audit Logs role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log. ... To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The proactive retention audit events identify the user and item.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "When these items are retained with Adaptive Protection, the following auditing events are generated and identify the user and item:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The Data Lifecycle Management preservation policy can be turned off without affecting other Adaptive Protection policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "If you're using Adaptive Protection but don't want to automatically retain content in this way, you can turn off the auto-labeling policy without affecting other Adaptive Protection policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Data Lifecycle Management metrics do not currently appear on the Adaptive Protection dashboard.",
+      "claim": "Data lifecycle management metrics do not currently appear on the Adaptive Protection dashboard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "Data lifecycle management metrics don't currently appear on the dashboard.",
@@ -707,24 +641,79 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 57,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "Audit search is the only item-level retention monitoring route given by the pages read for this feature.",
+      "claim": "The checked feature pages give audit search, rather than a dedicated data lifecycle management metrics view, as the route for monitoring preserved items.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Adaptive Protection data lifecycle monitoring audit dashboard'; read Learn's retention and Adaptive Protection articles. Audit events identify retained items; the dashboard offers a protection-status message but no Data Lifecycle Management metrics.",
+      "quote": "Searched: \"Adaptive Protection\" \"data lifecycle management\" \"monitor\" \"audit\". Read learn.microsoft.com/purview/retention auditing instructions and /purview/insider-risk-management-adaptive-protection Manage section; no additional retained-item monitoring view is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Retained SharePoint and OneDrive content counts against the site's storage quota.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "Because the Preservation Hold library is included in the site's storage quota",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Microsoft says storage might need to be increased when using retention for SharePoint and OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "you might need to increase your storage when you use retention settings for SharePoint, OneDrive, and Microsoft 365 groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Insider Risk Management assigns the risk level from policy activity and configured insider risk level conditions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "The Insider Risk Management policy starts looking for user activity matching your insider risk level conditions. If detected, the insider risk levels are assigned to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A user can delete the content while a retained copy is preserved out of ordinary view.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "if they edit or delete content that's included in the retention policy, a copy of the content is automatically retained.\nThese secure locations and the retained content aren't visible to most people.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "The roadmap item belongs to Microsoft Purview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Purview\"]",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T19:48:50.366Z",
+    "at": "2026-12-24T08:07:49.178Z",
     "summary": {
       "links": 5,
-      "unreachable": 0,
+      "unreachable": 3,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 1,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -732,13 +721,13 @@
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/retention",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-search",
@@ -747,8 +736,8 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/compare-copilot-e3-e5-e7",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=392839",
@@ -762,7 +751,7 @@
         "side": "ui",
         "governs": "Whether Adaptive Protection applies automatic retention to deleted content",
         "docs": "https://learn.microsoft.com/purview/retention",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Solutions",
           "Settings",
@@ -771,21 +760,33 @@
           "Adaptive protection",
           "Adaptive protection in Data Lifecycle Management"
         ],
-        "missing": []
+        "missing": [
+          "Solutions",
+          "Settings",
+          "Solution settings",
+          "Data lifecycle management",
+          "Adaptive protection",
+          "Adaptive protection in Data Lifecycle Management"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether Adaptive Protection is turned on for the tenant",
         "docs": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Insider Risk Management",
           "Adaptive protection",
           "Adaptive Protection settings",
           "Adaptive Protection"
         ],
-        "missing": []
+        "missing": [
+          "Insider Risk Management",
+          "Adaptive protection",
+          "Adaptive Protection settings",
+          "Adaptive Protection"
+        ]
       },
       {
         "index": 2,
@@ -832,6 +833,12 @@
     },
     {
       "date": "2026-11-27",
+      "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified",
       "version": 3,
       "model": "gpt-6.1-sol"

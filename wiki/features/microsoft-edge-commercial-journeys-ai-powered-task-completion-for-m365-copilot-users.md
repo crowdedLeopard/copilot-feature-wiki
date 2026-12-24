@@ -120,15 +120,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 80 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 78 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 77 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 76
+  claims: 77
+  confirmed: 75
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -238,11 +240,11 @@ cost: Variable. Users need a Microsoft 365 Copilot (Premium) licence or higher, 
 impact: Low. Learn says the feature is off by default, and it reaches only users with a Premium licence or higher whose tenant also has the Copilot new tab page and Work IQ access in place.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: The Copilot new tab page is the page users see most often. | Found: Searched: "Commercial Journeys" "most often" "new tab". Read Commercial Journeys, Configure the Copilot new tab page and returned User data and privacy in Microsoft Edge excerpts; none establishes comparative page-view frequency. | Fix: Replace 'on the page users see most often' with 'on the Copilot new tab page' in the first sentence of Why it matters.
+- [unsupported, major] Why it matters / behaviour: The Copilot new tab page is the page users see most often. | Found: Searched: "Commercial Journeys" "most often" "new tab". Read feature and Configure the Copilot new tab page; returned User data and privacy in Microsoft Edge excerpts discuss frequent sites, not comparative page-view frequency. | Fix: Replace 'on the page users see most often' with 'on the Copilot new tab page' in the first sentence of Why it matters.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].scope; Governance guidance: At rollout / applicability: Commercial Journeys can be configured through a policy assigned to a pilot group. | Found: select the Copilot tab, then use each dropdown to select Enabled or Disabled and assign the changes to either a new or existing configuration policy. ... Commerical Journeys | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features to sources for the existing Commercial Journeys configuration-policy guidance. The cited configuration-policies article already documents assignment to Microsoft Entra groups. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist names the user opt-out control, but the controls table has no corresponding row. | Found: Tell pilot users they can turn off Get things done in Microsoft Edge settings. ... The table lists feature availability, the Copilot new tab page, Work IQ spending and licence assignment, not user opt-out. | Fix: Remove the Before rollout bullet 'Tell pilot users they can turn off Get things done in Microsoft Edge settings.' Keep the documented user opt-out information in the prose; do not add a controls row.
+- [supported, minor] controls[0].scope; Governance guidance: At rollout, After rollout / applicability: Commercial Journeys can be enabled or disabled through a configuration policy assigned to a pilot group. | Found: In the Microsoft Edge management service, select the Copilot tab, then use each dropdown to select Enabled or Disabled and assign the changes to either a new or existing configuration policy. | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features to sources for the existing Commercial Journeys configuration-policy guidance. The already cited configuration-policies article documents assignment to Microsoft Entra groups. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist names a user opt-out control that has no row in the controls table. | Found: Tell pilot users they can turn off Get things done in Microsoft Edge settings. ... The table lists Commercial Journeys availability, the Copilot new tab page, Work IQ spending and licence assignment, but no user opt-out row. | Fix: Remove the Before rollout bullet 'Tell pilot users they can turn off Get things done in Microsoft Edge settings.' Retain the documented user opt-out information in the prose; do not add a control row.
 -->

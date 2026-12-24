@@ -3,7 +3,7 @@
   "roadmapId": 577817,
   "title": "Dynamics 365 Supply Chain Management: generative insights in Demand planning, with a trends metric at general availability",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-24",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,29 +14,84 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 65,
-    "confirmed": 65,
+    "claims": 69,
+    "confirmed": 69,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 4
   },
-  "summary": "The briefing's rollout, licensing, access controls and preview limitations are supported by the roadmap and Microsoft documentation. Minor corrections should complete two abbreviated navigation paths, name the licence API's request-body properties and correct a source attribution.",
+  "summary": "The briefing passes: its roadmap facts, licensing requirement and access controls are supported. Minor corrections should identify the Graph request-body properties, complete two abbreviated navigation descriptions and attribute the account-role requirement to the security roles page.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products",
+      "where": "What's changing: opening sentence",
       "type": "record",
-      "claim": "The roadmap lists Microsoft Copilot (Microsoft 365) and Dynamics 365 Supply Chain Management.",
+      "claim": "Generative insights for Demand planning analyze sales history.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Supply Chain Management\"]",
+      "quote": "Generative insights for Demand planning in Dynamics 365 Supply Chain Management help you analyze sales history and forecast data across dimensions like product and location.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "What's changing: opening sentence",
+      "type": "record",
+      "claim": "Generative insights analyze forecast data across dimensions such as product and location.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Generative insights for Demand planning in Dynamics 365 Supply Chain Management help you analyze sales history and forecast data across dimensions like product and location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; summary; What's changing; Risk assessment; Scope: When",
+      "type": "record",
+      "claim": "The roadmap plans to add a trends metric at general availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With general availability, generative insights now include a new metric: trends.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing: first paragraph",
+      "type": "record",
+      "claim": "The planned trends metric clusters data into patterns such as high trending, medium trending, relative flat and declining trend.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The system dynamically clusters data based on detected patterns, such as high trending, medium trending, relative flat, and declining trend.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing: first paragraph",
+      "type": "record",
+      "claim": "Planners can view aggregated values by selected dimensions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can view aggregated values by selected dimensions or drill down into detailed values for each planning object.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing: first paragraph",
+      "type": "record",
+      "claim": "Planners can drill down to detailed values for each planning object.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can view aggregated values by selected dimensions or drill down into detailed values for each planning object.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: status; What's changing; Scope: When",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -47,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "summary; front matter: targetDate; What's changing; Scope: When",
+      "n": 8,
+      "where": "front matter: targetDate; summary; What's changing; Scope: When",
       "type": "record",
-      "claim": "The roadmap target is January CY2027, not a committed delivery date.",
+      "claim": "The roadmap target is January CY2027, not a committed release date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\"",
@@ -58,7 +113,18 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -69,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope: Where",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in this roadmap record.",
+      "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant) as the cloud.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -80,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 12,
       "where": "front matter: platforms; What's changing; Scope: Where",
       "type": "record",
-      "claim": "Web is the only platform listed in this roadmap record.",
+      "claim": "The roadmap lists only Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -91,21 +157,21 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: previewDate",
+      "n": 13,
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap publishes no preview date.",
+      "claim": "The roadmap associates the item with Microsoft Copilot (Microsoft 365) and Dynamics 365 Supply Chain Management.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Supply Chain Management\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 8,
+      "n": 14,
       "where": "front matter: defaultState; What's changing; Why it matters; Scope: Who; rationale: risk",
       "type": "default",
-      "claim": "The roadmap says the change is enabled for end users automatically, supporting defaultState on.",
+      "claim": "The default state is on: the roadmap says end users receive the feature automatically without an administrator enabling it.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enabled for:\n\nEnabled for end users automatically",
@@ -113,62 +179,7 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Generative insights analyze sales history and forecast data across dimensions such as product and location.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Generative insights for Demand planning in Dynamics 365 Supply Chain Management help you analyze sales history and forecast data across dimensions like product and location.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "title; summary; What's changing; Risk assessment: Change & support",
-      "type": "record",
-      "claim": "The roadmap plans a new trends metric at general availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "With general availability, generative insights now include a new metric: trends.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The planned trends metric dynamically clusters data into detected patterns such as high trending, medium trending, relative flat and declining trend.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The system dynamically clusters data based on detected patterns, such as high trending, medium trending, relative flat, and declining trend.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Planners can view aggregated values by selected dimensions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "You can view aggregated values by selected dimensions or drill down into detailed values for each planning object.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Planners can drill into detailed values for each planning object.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "You can view aggregated values by selected dimensions or drill down into detailed values for each planning object.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
+      "n": 15,
       "where": "What's changing; Scope: When",
       "type": "behaviour",
       "claim": "Microsoft Learn currently describes generative insights as a production-ready preview.",
@@ -179,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "What's changing; Risk assessment: Change & support; Scope: When",
       "type": "behaviour",
-      "claim": "The documented preview currently supports two metrics, seasonality and signal correlation.",
+      "claim": "The preview documentation lists two metrics, seasonality and signal correlation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/generative-insights",
       "quote": "It currently supports two metrics: seasonality and signal correlation.",
@@ -190,21 +201,21 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing",
+      "n": 17,
+      "where": "What's changing: second paragraph",
       "type": "absence",
       "claim": "The feature's Learn page does not mention trends.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"generative insights\" \"license\" \"Demand planning\"'; read the complete generative-insights article and its FAQ. The feature article names seasonality and signal correlation but contains no trends metric.",
+      "quote": "Searched: Demand planning generative insights seasonality signal correlation trends; read the full Generative insights for Demand planning page. It lists seasonality and signal correlation and contains no trends metric.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing",
-      "type": "admin-path",
-      "claim": "A planner opens a time series, for example through Planning data > Forecasts, and selects Generate insights.",
+      "n": 18,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "A planner starts by opening a time series, for example through Planning data > Forecasts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/generative-insights",
       "quote": "Open the time series that you want to analyze. For example, on the navigation pane, select Planning data > Forecasts, and then select a time series.",
@@ -212,21 +223,21 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Selecting Generate insights runs the AI model on the current time series.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/generative-insights",
-      "quote": "select the Generate insights button available here. The system then runs the AI model to generate insights for the current time series.",
+      "quote": "If you've never generated insights for the current time series, then select the Generate insights button available here. The system then runs the AI model to generate insights for the current time series.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
+      "n": 20,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The feature presents confidence scores for detected insights.",
+      "claim": "The insight details can show confidence scores.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/generative-insights",
       "quote": "A confidence score that indicates how confident the system is about each detected insight.",
@@ -234,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing",
+      "n": 21,
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
-      "claim": "The feature presents relevant key figures for each insight.",
+      "claim": "The insight details can show relevant key figures.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/generative-insights",
       "quote": "Various relevant KPI values for each insight.",
@@ -245,19 +256,30 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 22,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The feature presents natural-language descriptions of insights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/generative-insights",
-      "quote": "A description of each insight, which is written in natural language.",
+      "quote": "A description of each insight, which is written in natural language. This description typically explains the detected pattern and its significance.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing",
+      "n": 23,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature presents graphs for the planner to read.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/generative-insights",
+      "quote": "Several graphs of relevant data, with tabs that organize the data by insight type (Signal correlation and Seasonality).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
       "claim": "Production-ready previews are subject to supplemental terms of use.",
       "status": "supported",
@@ -267,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Why it matters; Governance guidance: Before rollout",
+      "n": 25,
+      "where": "Why it matters; Governance guidance: Before rollout; Cost and licensing",
       "type": "behaviour",
-      "claim": "The Responsible AI FAQ says AI-generated content should not be used without manual review or supervision.",
+      "claim": "Microsoft advises against using AI-generated content without manual review or supervision.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/faq-demand-planning-generative-insights",
       "quote": "AI-generated content should not be used without manual review or supervision.",
@@ -278,21 +300,32 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Why it matters; Governance controls; Open questions",
+      "n": 26,
+      "where": "Why it matters; Governance controls; Open questions: feature-specific switch",
       "type": "absence",
-      "claim": "Microsoft's Copilot enablement page lists no setting specific to generative insights.",
+      "claim": "Microsoft's Copilot enablement page lists no switch specific to generative insights.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Dynamics 365 Demand planning generative insights disable enable setting feature management' and '\"generative insights\" \"disable\"'; read enable-copilot, generative-insights and install-demand-planning. Found the tenant-wide setting, not a dedicated insights switch.",
+      "quote": "Searched: \"generative insights\" \"disable\" and \"generative insights\" \"Demand planning\" disable setting row-level security; read Enable Copilot capabilities, the feature page and its FAQ. Found the general tenant setting, not a feature-specific switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
       "where": "summary; Why it matters; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Microsoft documents a tenant-level Publish bots with AI features setting for Copilot capabilities in finance and operations apps.",
+      "claim": "The enablement page documents a tenant-level AI setting for Copilot features in finance and operations apps, with generative insights included in its feature table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot",
+      "quote": "By default, the tenant-level setting that enables the deployment of Copilot bots in Dataverse environments is enabled. ... Generative insights for Demand planning",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance controls: tenant AI setting",
+      "type": "default",
+      "claim": "The documented tenant-level AI setting is enabled by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot",
       "quote": "By default, the tenant-level setting that enables the deployment of Copilot bots in Dataverse environments is enabled.",
@@ -300,32 +333,54 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Why it matters; Governance controls",
+      "n": 29,
+      "where": "Why it matters; Governance controls: tenant AI setting",
       "type": "applicability",
-      "claim": "If a tenant administrator disables that setting, Copilot features in finance and operations apps cannot be used.",
+      "claim": "The enablement page says disabling that setting prevents use of Copilot features in finance and operations apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot",
-      "quote": "However, a tenant admin can disable this setting. If the setting is disabled, you can't use Copilot features in finance and operations apps.",
+      "quote": "If the setting is disabled, you can't use Copilot features in finance and operations apps.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Why it matters; Governance controls",
+      "n": 30,
+      "where": "Governance controls: tenant AI setting",
+      "type": "role",
+      "claim": "A tenant admin can disable the tenant-level setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot",
+      "quote": "However, a tenant admin can disable this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance controls: tenant AI setting location",
+      "type": "admin-path",
+      "claim": "The Publish bots with AI features setting is reached through Settings in the Power Platform admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot",
+      "quote": "On the navigation pane, select Settings. ... select the row where the Name field is set to Publish bots with AI features. ... In the Publish Copilots with AI features dialog box, set the option to Enabled or Disabled",
+      "severity": "minor",
+      "fix": "Replace '(Power Platform admin center, Settings)' with '(Power Platform admin center, Settings > Publish bots with AI features > Publish Copilots with AI features > Enabled or Disabled)'."
+    },
+    {
+      "n": 32,
+      "where": "Governance controls: feature table description",
       "type": "default",
-      "claim": "The enablement page lists Generative insights for Demand planning as automatically installed and enabled when Demand planning is installed.",
+      "claim": "The enablement table says generative insights are automatically installed and enabled when Demand planning is installed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot",
-      "quote": "| Dynamics 365 Supply Chain Management | Generative insights for Demand planning | Automatically installed and enabled when you install Demand planning. |",
+      "quote": "Generative insights for Demand planning | Automatically installed and enabled when you install Demand planning.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 33,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Detailed insight graphs can show dimension breakdowns identifying contributing products or locations.",
+      "claim": "Detailed graphs can identify contributing dimensions such as products and locations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/generative-insights",
       "quote": "Some detailed graphs provide a dimension breakdown that lets you review the major contributors to the detected insights. For example, you can see which products or locations contributed most to the detected seasonality or signal correlation.",
@@ -333,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 34,
       "where": "Risk assessment: Data exposure; Scope: Who",
-      "type": "role",
-      "claim": "Contributors without Demand Planning Manager or System Administrator can view and edit only data granted through row-level security.",
+      "type": "applicability",
+      "claim": "Contributors without Demand Planning Manager or System Administrator can view and edit only data granted through row-level access rules.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
       "quote": "Users who have the Demand Planning Contributor role (but not Demand Planning Manager or System Administrator) can access Demand planning, but they can only view and edit data that they're granted access to.",
@@ -344,21 +399,21 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Data exposure; Open questions",
+      "n": 35,
+      "where": "Risk assessment: Data exposure; Open questions: row-level access",
       "type": "absence",
       "claim": "The feature page does not describe whether generated insights are limited to the contributor's permitted rows in every view.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Demand planning generative insights row level security permissions dimension breakdown' and '\"generative insights\" \"row-level\"'; read generative-insights, its FAQ and users-access. The feature page does not describe generated-insight row filtering.",
+      "quote": "Searched: \"generative insights\" \"row-level\"; read the complete generative-insights page, its FAQ and users-access. The feature page explains dimension breakdowns but does not describe their row-level filtering.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 36,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The FAQ recommends controlling data permissions to prevent manipulation of business data influencing AI processing.",
+      "claim": "The FAQ recommends controlling data permissions to prevent manipulation that undesirably influences AI processing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/faq-demand-planning-generative-insights",
       "quote": "Make sure that your company has enough control over data permissions to ensure that business data can't be manipulated to influence AI data processing in an undesirable way.",
@@ -366,76 +421,54 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Security & identity; Scope: Who",
+      "n": 37,
+      "where": "Scope: Who",
       "type": "role",
-      "claim": "Demand Planning Contributor grants access to Demand planning and permits editing data the contributor can access.",
+      "claim": "Users need a Power Platform account with security roles for the features they use, attributed to the install page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
-      "quote": "Controlled by row-level access and can edit data they have access to.",
+      "quote": "To be able to access Demand planning, users must sign in a Power Platform user account that has the security roles for the features they need.",
+      "severity": "minor",
+      "fix": "Replace 'the install page says users need the Power Platform roles for the features they use' with 'the security roles page says users need a Power Platform account with the security roles for the features they need'. That source is already cited."
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity; Scope: Who; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Demand Planning Contributor grants access to Demand planning, including viewing worksheets and editing accessible data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
+      "quote": "Demand Planning Contributor ... Grants access to Demand planing. ... View worksheets (see shared worksheets and save their own views). ... Controlled by row-level access and can edit data they have access to.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Security & identity; Scope: Who",
+      "n": 39,
+      "where": "Risk assessment: Security & identity; Scope: Who; Governance guidance: Before rollout",
       "type": "role",
       "claim": "Demand Planning Manager grants access to Demand planning.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
-      "quote": "Grants access to Demand planning and all features that are available to the Demand Planning Contributor role.",
+      "quote": "Demand Planning Manager ... Grants access to Demand planning and all features that are available to the Demand Planning Contributor role.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Risk assessment: Security & identity; Scope: Who",
+      "n": 40,
+      "where": "Risk assessment: Security & identity; Scope: Who; Governance guidance: Before rollout",
       "type": "role",
       "claim": "System Administrator grants access to Demand planning.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
-      "quote": "Grants access to Demand planning and all features that are available to the Demand Planning Manager, Demand Planning Contributor, and Basic User roles.",
+      "quote": "System Administrator ... Grants access to Demand planning and all features that are available to the Demand Planning Manager, Demand Planning Contributor, and Basic User roles.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Scope: Prerequisites; rationale: cost",
-      "type": "licensing",
-      "claim": "Demand planning requires a licence for each relevant production user, supporting the per-user licensing model.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/demand-planning-licensing",
-      "quote": "To use Demand planning in Microsoft Dynamics 365 Supply Chain Management in a production environment, each relevant user must have a license for it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The documented feature presents graphs for the planner to read.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/generative-insights",
-      "quote": "Several graphs of relevant data, with tabs that organize the data by insight type (Signal correlation and Seasonality).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The FAQ advises reviewing generated responses and comparing them with actual demand plan data before deciding to modify a plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/faq-demand-planning-generative-insights",
-      "quote": "Before you make decisions about modifying a demand plan, always review and study the generated response, and compare it with actual demand plan data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
+      "n": 41,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The preview's AI-generated results are always presented in US English.",
+      "claim": "The FAQ says AI-generated results are always presented in US English.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/faq-demand-planning-generative-insights",
       "quote": "The AI-generated results are always presented in US English.",
@@ -443,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 42,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The preview can detect a maximum of fifteen seasonal patterns.",
+      "claim": "The preview FAQ states that at most fifteen seasonal patterns can be detected.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/faq-demand-planning-generative-insights",
       "quote": "A maximum of fifteen seasonal patterns can be detected.",
@@ -454,7 +487,7 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 43,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Products with insufficient data are grouped under Insufficient data.",
@@ -465,10 +498,21 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 44,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The FAQ advises reviewing generated responses against actual demand plan data before deciding to modify a plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/faq-demand-planning-generative-insights",
+      "quote": "Before you make decisions about modifying a demand plan, always review and study the generated response, and compare it with actual demand plan data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft might disable Copilot-driven features for selected customers if abuse is detected.",
+      "claim": "Microsoft might disable Copilot-driven features for selected customers if it detects abuse.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/faq-demand-planning-generative-insights",
       "quote": "Microsoft might disable Copilot-driven features for selected customers if the abuse of the functionality is detected.",
@@ -476,10 +520,21 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Cost and licensing",
+      "n": 46,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope: Prerequisites; rationale: cost",
       "type": "licensing",
-      "claim": "An administrator must assign a purchased Demand planning licence to each user who needs it.",
+      "claim": "The per-user model reflects the requirement that every relevant production user have a Demand planning licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/demand-planning-licensing",
+      "quote": "To use Demand planning in Microsoft Dynamics 365 Supply Chain Management in a production environment, each relevant user must have a license for it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "An administrator must assign a purchased licence to each user who needs it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/demand-planning-licensing",
       "quote": "After purchasing the required licenses, an administrator must assign one to each user that needs it.",
@@ -487,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Cost and licensing",
+      "n": 48,
+      "where": "Cost and licensing: first paragraph",
       "type": "licensing",
-      "claim": "The Demand planning licensing page links Supply Chain Management pricing and the Dynamics 365 Licensing Guide for plans, prices and licensing details.",
+      "claim": "The Demand planning licensing page points to Supply Chain Management pricing for plans and prices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/demand-planning-licensing",
       "quote": "For an overview of Supply Chain Management and Demand planning licensing plans and prices, see Supply Chain Management pricing.",
@@ -498,54 +553,65 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "A licence or meter specific to generative insights has not been published.",
+      "n": 49,
+      "where": "Cost and licensing: first paragraph",
+      "type": "licensing",
+      "claim": "The licensing page links the Dynamics 365 Licensing Guide for complete licensing details.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Dynamics 365 Demand planning generative insights licensing price meter Copilot Credits' and '\"generative insights\" \"license\" \"Demand planning\"'; read licensing, feature, FAQ and SCM pricing pages. No feature-specific licence or meter was stated.",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/demand-planning-licensing",
+      "quote": "For complete licensing details for all Dynamics 365 products, including Supply Chain Management and Demand planning, see the Dynamics 365 Licensing Guide.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Cost and licensing",
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "The Demand planning licensing page mentions neither generative insights nor Copilot Credits.",
+      "claim": "A licence or meter specific to generative insights is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Dynamics 365 Demand planning generative insights licensing price meter Copilot Credits'; read the complete demand-planning-licensing page. Neither 'generative insights' nor 'Copilot Credits' occurs.",
+      "quote": "Searched: \"generative insights\" \"license\", \"generative insights\" \"Copilot Credits\", and \"generative insights\" \"Demand planning\" license credits pricing meter; read licensing, feature and FAQ pages and Supply Chain Management pricing. Found no feature-specific licence or meter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Cost and licensing",
+      "n": 51,
+      "where": "Cost and licensing: second paragraph",
       "type": "absence",
-      "claim": "The feature page names no licence.",
+      "claim": "The Demand planning licensing page does not mention generative insights or Copilot Credits.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"generative insights\" \"license\" \"Demand planning\"'; read the complete generative-insights article. It describes preview terms and usage, without naming a licence.",
+      "quote": "Searched: \"generative insights\" \"Demand planning\" license credits pricing meter; read the full Demand planning license requirements page. Neither generative insights nor Copilot Credits appears there.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Scope: Who",
-      "type": "role",
-      "claim": "Demand planning users need a Power Platform account with security roles for the features they use, attributed here to the install page.",
+      "n": 52,
+      "where": "Cost and licensing: second paragraph",
+      "type": "absence",
+      "claim": "The generative insights feature page names no licence.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
-      "quote": "To be able to access Demand planning, users must sign in a Power Platform user account that has the security roles for the features they need.",
-      "severity": "minor",
-      "fix": "Replace 'the install page says users need the Power Platform roles for the features they use' with 'the security roles page says users need a Power Platform account with the security roles for the features they need'. The supporting users-access page is already cited."
+      "source": null,
+      "quote": "Searched: \"generative insights\" \"license\"; read the full Generative insights for Demand planning page. It documents the preview and viewing steps but names no licence.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 48,
+      "n": 53,
       "where": "Scope: Where",
       "type": "behaviour",
-      "claim": "Demand planning is installed on Power Platform through the Power Platform admin center.",
+      "claim": "Demand planning is an app on Power Platform.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
+      "quote": "When you install Demand planning on Power Platform, it creates and updates several security roles to control access to its various features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Where",
+      "type": "behaviour",
+      "claim": "Demand planning is installed using the Power Platform admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/install-demand-planning",
       "quote": "It explains how to use Power Platform admin center to install Demand planning in your tenant and set up the feature in Supply Chain Management.",
@@ -553,32 +619,32 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 55,
       "where": "Scope: Where",
       "type": "behaviour",
       "claim": "Demand planning is linked to Supply Chain Management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/install-demand-planning",
-      "quote": "On the General tab, in the Demand planning app URL field, enter the URL where Demand planning is installed.",
+      "quote": "Go to System administration > Setup > Demand planning app parameters. ... On the General tab, in the Demand planning app URL field, enter the URL where Demand planning is installed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 56,
       "where": "Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "Using the feature requires Demand planning to be installed and enabled.",
+      "type": "applicability",
+      "claim": "Using the feature presupposes installed and enabled Demand planning.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot",
-      "quote": "| Dynamics 365 Supply Chain Management | Generative insights for Demand planning | Automatically installed and enabled when you install Demand planning. |",
+      "quote": "Generative insights for Demand planning | Automatically installed and enabled when you install Demand planning.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Scope: Prerequisites; Governance controls",
+      "n": 57,
+      "where": "Scope: Prerequisites",
       "type": "default",
-      "claim": "The Demand Planning feature in Feature management is on by default as of Supply Chain Management 10.0.40.",
+      "claim": "The Demand Planning feature in Feature management is on by default as of Supply Chain Management version 10.0.40.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/install-demand-planning",
       "quote": "In the Feature management workspace, turn on the Demand Planning feature. (As of Supply Chain Management version 10.0.40, it's turned on by default.)",
@@ -586,32 +652,32 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[0].ui; Governance controls: first row; Governance guidance: Before rollout",
+      "n": 58,
+      "where": "controls[0].ui; Governance controls: first row",
       "type": "admin-path",
-      "claim": "Licence assignment is at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "claim": "General user licence assignment is available at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the Billing > Licenses page.\n2. Select a product.\n3. On the product details page, select Assign licenses.",
+      "quote": "In the admin center, go to the Billing > Licenses page. ... Select a product. ... On the product details page, select Assign licenses.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 59,
       "where": "controls[0].api; Governance controls: first row",
       "type": "command",
-      "claim": "POST /v1.0/users/{id | userPrincipalName}/assignLicense assigns or removes user licences.",
+      "claim": "POST /v1.0/users/{id | userPrincipalName}/assignLicense is the Microsoft Graph operation for assigning or removing user licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0",
-      "quote": "POST /users/{id | userPrincipalName}/assignLicense\naddLicenses ... objects that specify the licenses to add.\nremoveLicenses ... skuIds that identify the licenses to remove.",
+      "quote": "POST /users/{id | userPrincipalName}/assignLicense ... addLicenses ... objects that specify the licenses to add. ... removeLicenses ... A collection of skuIds that identify the licenses to remove.",
       "severity": "minor",
-      "fix": "Keep the endpoint. Add to controls[0].note and the rendered note: 'The request body uses addLicenses with skuId to assign licenses and removeLicenses to remove them.'"
+      "fix": "Keep the endpoint. Add to controls[0].note and the rendered note: 'The request body uses addLicenses with skuId to assign licenses and removeLicenses to remove them.' The reference is the v1.0 reference; the pre-check's missing literal /v1.0 prefix is not an endpoint error."
     },
     {
-      "n": 54,
+      "n": 60,
       "where": "controls[1].ui; Governance controls: second row",
       "type": "admin-path",
-      "claim": "Direct user role assignment is at Power Platform admin center > Manage > Environments > environment > Settings > Users + permissions > Users > user > Manage security roles.",
+      "claim": "Direct user security roles are managed through Power Platform admin center > Manage > Environments > environment > Settings > Users + permissions > Users > user > Manage security roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
       "quote": "select Manage. ... select Environments, and then select an environment ... Select Settings. ... Select Users + permissions, and then select Users. ... select a user, and then select Manage security roles.",
@@ -619,21 +685,21 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[1].api; Governance controls: second row",
+      "n": 61,
+      "where": "controls[1].api; Governance controls: second row and note",
       "type": "command",
-      "claim": "POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref assigns a security role to a user.",
+      "claim": "The printed Dataverse v9.0 POST systemuserroles_association/$ref operation assigns a role to the identified user, with @odata.id naming the role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
-      "quote": "POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref",
+      "quote": "POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref ... \"@odata.id\":\"[Organization URI]/api/data/v9.0/roles(<role ID>)\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[0].note; Governance controls: licence assignment role",
+      "n": 62,
+      "where": "controls[0].note; Governance controls: licence assignment permissions",
       "type": "role",
-      "claim": "Licence assignment in the Microsoft 365 admin center requires at least License Administrator or User Administrator.",
+      "claim": "Licence assignment through the admin center requires at least License Administrator or User Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "You must be at least a License or User Administrator to assign licenses.",
@@ -641,87 +707,65 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[1].note; Governance controls: second row",
-      "type": "command",
-      "claim": "The Dataverse role-assignment request identifies the role through @odata.id.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
-      "quote": "\"@odata.id\":\"[Organization URI]/api/data/v9.0/roles(<role ID>)\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Governance controls: tenant AI setting",
-      "type": "admin-path",
-      "claim": "The tenant AI setting is under Settings in the Power Platform admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot",
-      "quote": "On the navigation pane, select Settings. ... select the row where the Name field is set to Publish bots with AI features. ... In the Publish Copilots with AI features dialog box, set the option to Enabled or Disabled",
-      "severity": "minor",
-      "fix": "Replace '(Power Platform admin center, Settings)' with '(Power Platform admin center, Settings > Publish bots with AI features > Publish Copilots with AI features > Enabled or Disabled)'."
-    },
-    {
-      "n": 59,
-      "where": "Governance controls: tenant AI setting",
-      "type": "default",
-      "claim": "The tenant setting permitting publication of AI-enabled Copilot bots is enabled by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot",
-      "quote": "By default, the tenant-level setting that enables the deployment of Copilot bots in Dataverse environments is enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Governance controls: Demand Planning feature switch",
-      "type": "absence",
-      "claim": "The Demand Planning feature switch covers Demand planning generally, without Learn explaining its specific effect on generative insights.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Dynamics 365 Demand planning generative insights disable enable setting feature management'; read install-demand-planning, enable-copilot and generative-insights. The install article documents Demand Planning enablement, not the switch's specific effect on insights.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Governance controls: security-role assignment privileges",
+      "n": 63,
+      "where": "Governance controls: security-role assignment permissions",
       "type": "role",
-      "claim": "Assigning Dataverse roles requires System Administrator or the privileges documented on the assignment page.",
+      "claim": "Assigning security roles requires System Administrator or the appropriate privileges documented on the assignment page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-      "quote": "By default, the System Administrator security role has all the required privileges to assign security roles to any user, including assigning the System Administrator security role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Governance controls: row-level access",
-      "type": "admin-path",
-      "claim": "Row-level access rules are set up inside Demand planning under Configuration > Row level access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
-      "quote": "On the navigation pane, select Configuration > Row level access. ... To add a new row-level access rule, select New ... On the Conditions tab ... On the Users tab ... On the Activation tab",
-      "severity": "minor",
-      "fix": "Replace the sentence with: 'A system admin account manages row-level access rules on the Configuration > Row level access page inside Demand planning, as described on the security roles page.' This describes the location the abbreviated route actually reaches."
-    },
-    {
-      "n": 63,
-      "where": "Governance controls: row-level access",
-      "type": "role",
-      "claim": "The documented row-level security procedure uses a system admin account.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
-      "quote": "Sign in to Demand planning using a system admin account.",
+      "quote": "To assign security roles to a user, you need to have the appropriate privileges ... By default, the System Administrator security role has all the required privileges to assign security roles to any user",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "controls[0].note; Governance controls: first row",
+      "where": "Governance controls: row-level access",
+      "type": "role",
+      "claim": "Row-level security setup is performed while signed in to Demand planning with a system admin account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
+      "quote": "To set up row-level security, follow these steps: ... Sign in to Demand planning using a system admin account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls: row-level access location",
+      "type": "admin-path",
+      "claim": "Row-level access rules are set up in Demand planning under Configuration > Row level access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
+      "quote": "On the navigation pane, select Configuration > Row level access. ... To add a new row-level access rule, select New ... To edit an existing row-level access rule, select the rule in the list, and then select Edit",
+      "severity": "minor",
+      "fix": "Replace the sentence with: 'A system admin account manages row-level access rules on the Configuration > Row level access page inside Demand planning, as described on the security roles page.' This describes the location the route reaches without presenting it as the complete setup procedure."
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: Demand Planning feature switch",
+      "type": "applicability",
+      "claim": "The Demand Planning switch in Feature management enables Demand planning as a whole.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/install-demand-planning",
+      "quote": "Follow these steps to enable and configure Demand planning in Supply Chain Management. ... In the Feature management workspace, turn on the Demand Planning feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls: Demand Planning feature switch",
+      "type": "absence",
+      "claim": "Learn does not say whether the Supply Chain Management Demand Planning feature switch governs generative insights.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"generative insights\" \"disable\"; read install-demand-planning, enable-copilot and generative-insights. The install page describes the SCM feature switch; the enablement table says insights are enabled on installation, without linking them to that switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[0].note; Governance controls: first row note",
       "type": "licensing",
-      "claim": "The Demand planning licensing page links Power Platform and Microsoft 365 licence-assignment instructions.",
+      "claim": "The Demand planning licensing page links both general licence-assignment pages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/demand-planning-licensing",
       "quote": "For details about how to assign licenses to users, see Assign licenses and Assign or unassign licenses for users in the Microsoft 365 admin center.",
@@ -729,24 +773,24 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[0].note; Governance controls: first row",
+      "n": 69,
+      "where": "controls[0].note; Governance controls: first row note",
       "type": "absence",
-      "claim": "The Demand planning licensing page does not itself name the Graph assignLicense call.",
+      "claim": "The Demand planning licensing page does not name the Graph assignLicense call.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"generative insights\" \"license\" \"Demand planning\"'; read the complete demand-planning-licensing page and the Graph user-assignlicense reference. The licensing page links assignment guidance but contains no Graph call.",
+      "quote": "Searched: assignLicense and Graph in the full Demand planning license requirements page read in this run. It links the two general assignment pages but does not name a Graph operation.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T10:22:05.323Z",
+    "at": "2026-12-24T08:07:44.446Z",
     "summary": {
       "links": 11,
-      "unreachable": 9,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
       "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
@@ -759,48 +803,48 @@
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/generative-insights",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/supply-chain/faq-demand-planning-generative-insights",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/demand-planning-licensing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/install-demand-planning",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
@@ -814,26 +858,21 @@
         "side": "ui",
         "governs": "Which users hold a Demand planning licence",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Billing",
           "Licenses",
           "product",
           "Assign licenses"
         ],
-        "missing": [
-          "Billing",
-          "Licenses",
-          "product",
-          "Assign licenses"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which users hold a Demand planning licence",
         "docs": "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/users/{id",
         "found": false
       },
@@ -842,7 +881,7 @@
         "side": "ui",
         "governs": "Which users hold the Demand planning security roles",
         "docs": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environments",
@@ -851,14 +890,7 @@
           "Users",
           "Manage security roles"
         ],
-        "missing": [
-          "Manage",
-          "Environments",
-          "Settings",
-          "Users + permissions",
-          "Users",
-          "Manage security roles"
-        ]
+        "missing": []
       },
       {
         "index": 1,
@@ -887,6 +919,12 @@
     },
     {
       "date": "2026-11-26",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

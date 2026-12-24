@@ -2,41 +2,58 @@
   "slug": "microsoft-purview-compliance-portal-copilot-prompt-gallery-in-data-security-posture-manage",
   "roadmapId": 492618,
   "title": "Microsoft Purview DSPM: Copilot Prompt Gallery of built-in Security Copilot prompts",
-  "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "status": "held",
+  "date": "2026-12-24",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 92,
-    "confirmed": 92,
-    "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 0,
-    "minor": 2
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-24",
+    "reasons": [
+      "1 blocking finding (claim 32)"
+    ]
   },
-  "summary": "The briefing passes: the roadmap facts, DSPM prerequisites and documented governance controls are supported. Two minor corrections would distinguish SCU consumption from charges for included capacity and complete the role-assignment path.",
+  "counts": {
+    "claims": 85,
+    "confirmed": 84,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: the overage control is described as a tenant-wide spending limit, but Microsoft documents separate provisioned and overage allocations for different workspaces. The feature description, roadmap details and documented control routes otherwise check out; billing wording and the role-assignment path need small clarifications.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "DSPM (classic) includes a gallery of built-in Security Copilot prompts.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
+      "quote": "Data Security Posture Management also offers built-in prompts to help you investigate sensitive areas, potentially risky users, potentially suspicious activity, and more in your organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is August CY2025.",
@@ -47,7 +64,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is October CY2025.",
@@ -58,373 +75,65 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap lists General Availability as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 5,
       "where": "front matter: releasePhase; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap also lists Preview as a release phase.",
+      "claim": "The roadmap lists both General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "front matter: clouds; Scope",
+      "where": "front matter: clouds; Scope: Clouds",
       "type": "record",
       "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "front matter: platforms; Scope",
+      "where": "front matter: platforms; Scope: Where",
       "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "\"platforms\": [ \"Web\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "DSPM helps identify unprotected sensitive data assets and potentially risky user activities.",
+      "where": "front matter: defaultState; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "default",
+      "claim": "The gallery is user-opt-in: qualified analysts choose prompts to run, with no documented gallery-specific admin switch.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
-      "quote": "Use Data Security Posture Management (DSPM) to quickly identify unprotected sensitive data assets and potentially risky user activities in your organization.",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
+      "quote": "You can customize the built-in prompt or immediately run the prompt directly in Copilot. Searched: Security Copilot DSPM prompt gallery disable enable admin setting PowerShell API; opened the classic Copilot and get-started pages.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "title; summary; What's changing",
-      "type": "behaviour",
-      "claim": "DSPM (classic) includes a gallery of built-in Security Copilot prompts.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, combining licensed DSPM access with Security Copilot capacity.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-      "quote": "Choose from the following Security Copilot promptbooks or built-in prompts in the Copilot Prompt Gallery:",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "Depending on your scenario and licenses, you might need to provision or purchase SCUs to use Security Copilot.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "An analyst can browse and customize built-in gallery prompts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-      "quote": "To view these built-in Copilot prompts, select View more in prompt gallery ... You can customize the built-in prompt or immediately run the prompt directly in Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "A gallery prompt can be run directly in Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-      "quote": "You can customize the built-in prompt or immediately run the prompt directly in Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Scope: Where",
-      "type": "admin-path",
-      "claim": "In the Purview portal, the gallery is on DSPM (classic) > Overview under Get started with Security Copilot featured promptbooks > View more in prompt gallery.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-      "quote": "Select the Data Security Posture Management (classic) solution card, then select Overview in the left nav. ... select View more in prompt gallery in the Get started with Security Copilot featured promptbooks section on the Overview page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Gallery categories are Alerts and policies, Data at risk, Potentially risky users, Potentially suspicious activity, and Sensitive data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-      "quote": "Select built-in Copilot prompts from the following categories: Alerts and policies; Data at risk; Potentially risky users; Potentially suspicious activity; Sensitive data",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Risky user investigation is a featured six-prompt promptbook.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-      "quote": "Risky user investigation promptbook ... This promptbook is a six-prompt sequence that helps you investigate users handling sensitive data and shows their data activities, anomalies, and related alerts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Sensitive data protection is a featured six-prompt promptbook.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-      "quote": "Sensitive data protection promptbook ... This promptbook is a sequence of six prompts that helps you identify and protect sensitive data across your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "DSPM insights draw on scanned data across DLP, Information Protection and Insider Risk Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-      "quote": "Data security insights come from scanned data across Data Loss Prevention (DLP), Information Protection, and Insider Risk Management solutions in Microsoft Purview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "default",
-      "claim": "Responses include the last 10 days when a prompt specifies no date period.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-      "quote": "If you don't specify a date period, only data from the last 10 days from current date is included.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The maximum lookback is 30 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-      "quote": "The maximum lookback is 30 days from the current date.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The cited gallery documentation covers DSPM (classic), which Microsoft says has been replaced by a new version.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-      "quote": "This article is for the classic version of Data Security Posture Management, now replaced with a new version",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft says the new version's improvements will not be added to DSPM (classic).",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-      "quote": "These improvements won't be added to this classic version so we invite you to try the new Data Security Posture Management.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Prompts can ask for a named user's sensitive data activities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-      "quote": "Show all sensitive data activities performed by <upn> in the last <duration> days",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Prompts can investigate a named user's potential sensitive data exfiltration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-      "quote": "Was <upn> involved in any potential sensitive data exfiltration (for example, email forwarding, external file sharing, USB transfers, cloud uploads) in the last <duration> days?",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Prompts can return information about a named user's alerts and current risk level.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-      "quote": "Are there any alerts associated with <upn> in the last <duration> days, and what is the user's current risk level?",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Why it matters; summary; Cost and licensing: Meter; rationale: cost",
-      "type": "cost",
-      "claim": "Every prompt and promptbook run is billed in SCUs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
-      "quote": "Provisioned capacity is billed by the hour while the overage capacity is billed on usage. ... Runs a prompt | 3.0 SCUs ... Runs a promptbook | 3.7 SCUs",
-      "severity": "minor",
-      "fix": "Replace 'Every prompt and promptbook run is billed in SCUs' with 'Every prompt and promptbook run consumes SCUs.' Add to the Meter paragraph: 'For enabled Microsoft 365 E5 and E7 inclusion tenants, usage deducts from included monthly capacity rather than generating hourly capacity charges.' Cite https://learn.microsoft.com/copilot/security/security-copilot-inclusion, which states that default capacity 'isn't billed hourly' and its UI cost values are 'informational only, not charges'."
-    },
-    {
-      "n": 25,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "A six-prompt DSPM promptbook runs six prompt calls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-      "quote": "This promptbook is a six-prompt sequence ... this promptbook automatically runs the following prompts in order:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0]; Why it matters; Governance controls table",
-      "type": "absence",
-      "claim": "Microsoft documents no separate UI switch or API to show or hide the DSPM prompt gallery itself.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Security Copilot DSPM Copilot prompt gallery disable hide setting PowerShell. Opened Microsoft Learn: data-security-posture-management-copilot and manage-plugins. No gallery-specific setting found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "front matter: defaultState; Why it matters; Risk assessment: Autonomy & actions",
-      "type": "default",
-      "claim": "The gallery is user-opt-in: eligible analysts choose which built-in prompts to run.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-      "quote": "To view these built-in Copilot prompts, select View more in prompt gallery ... You can customize the built-in prompt or immediately run the prompt directly in Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].governs; Why it matters; Risk assessment: Data exposure; Scope",
-      "type": "role",
-      "claim": "Data Security Viewer is required to use Security Copilot in DSPM.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
-      "quote": "Data Security Viewer role. If the DSPM dashboard is opted in, this role grants permission to view all the insights. This role is required to use Security Copilot in DSPM.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[2].governs; Risk assessment: Data exposure; Scope: Security Copilot access; rationale: impact",
-      "type": "role",
-      "claim": "Security Copilot owner or contributor access is needed in addition to the service's DSPM permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/authentication",
-      "quote": "Security Copilot introduces two roles ... Security Copilot owner; Security Copilot contributor ... In addition to the Copilot contributor role, verify the requirements for each Security Copilot embedded experience",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "behaviour",
-      "claim": "Security Copilot uses on-behalf-of authentication to access security data through Microsoft plugins.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/authentication",
-      "quote": "Copilot uses on-behalf-of authentication to access security-related data through active Microsoft plugins.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "behaviour",
-      "claim": "Security Copilot querying does not grant access beyond the user's existing service permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/authentication",
-      "quote": "Security Copilot doesn't go beyond the access you have ... Each Microsoft plugin has its own role requirements that remain in effect to access the plugin's service and its data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[2].note; Risk assessment: Security & identity; Governance guidance: Before rollout",
-      "type": "default",
-      "claim": "Some existing tenants retain the broad Everyone contributor assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/authentication",
-      "quote": "Existing customers who have the everyone group assigned may continue to use the assignment. If the everyone group is removed though, it can't be assigned again.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The Sensitive data protection promptbook suggests policy changes and DLP rules.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-      "quote": "It suggests recommended policy changes and data loss prevention rules.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The DSPM promptbook documentation does not state that the promptbooks apply their suggested policy changes.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: DSPM classic promptbook automatically apply policy changes DLP rules Security Copilot. Opened Microsoft Learn: data-security-posture-management-copilot. It describes suggestions and responses, not applying policy changes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Change & support; Cost and licensing: Cap",
-      "type": "behaviour",
-      "claim": "When provisioned and overage capacity are exhausted, analysts cannot submit more prompts until capacity becomes available the next hour.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
-      "quote": "When the provisioned and overage SCUs is crossed ... Analysts can't submit more prompts at this time. More capacity would become available in the next hour.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "Capacity-limit notifications also apply to Security Copilot embedded experiences such as DSPM.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
-      "quote": "The capacity limit notifications are also shown in Security Copilot embedded experiences",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
       "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
       "type": "licensing",
-      "claim": "DSPM (classic) requires Microsoft 365 E5 or Microsoft Purview Suite.",
+      "claim": "DSPM (classic) requires Microsoft 365 E5 or Microsoft Purview Suite, formerly Microsoft 365 E5 Compliance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
       "quote": "To access and use DSPM, you need a Microsoft 365 E5 or Microsoft Purview Suite (formerly known as Microsoft 365 E5 Compliance) license.",
@@ -432,43 +141,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Microsoft Purview Suite was formerly known as Microsoft 365 E5 Compliance.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
-      "quote": "Microsoft Purview Suite (formerly known as Microsoft 365 E5 Compliance)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Cost and licensing: Licence; Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "The organization must be configured and onboarded for Security Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
-      "quote": "To access Copilot in DSPM, you must configure your organization for Security Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: cost; summary; Cost and licensing: Meter; rationale: cost",
-      "type": "cost",
-      "claim": "Security Compute Units meter Security Copilot embedded experiences, supporting the variable cost classification.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
-      "quote": "Security Compute Units (SCUs) represent the compute capacity required to run Security Copilot workloads. ... You consume SCUs in the following scenarios: ... Running embedded Security Copilot experiences",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
+      "n": 11,
       "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
       "type": "licensing",
-      "claim": "Eligible Microsoft 365 E5 and E7 tenants that have been enabled receive automatically provisioned Security Copilot capacity.",
+      "claim": "Eligible Microsoft 365 E5 and E7 customers whose tenants are enabled receive automatically provisioned Security Copilot capacity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/auto-provisioning-security-copilot",
       "quote": "If Security Copilot is included in your Microsoft 365 E5 or E7 license and your tenant has been enabled, Microsoft will automatically provision and onboard",
@@ -476,43 +152,32 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 12,
       "where": "front matter: licensing.notes; Cost and licensing: Meter",
       "type": "licensing",
       "claim": "Customers without Security Copilot inclusion must provision SCUs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
-      "quote": "Non-Microsoft 365 E5 and E7 customers ... You must provision this capacity before you can use Security Copilot.",
+      "quote": "Non-Microsoft 365 E5 and E7 customers\n\nProvisioned capacity is the baseline allocation of SCUs that you set up to support your organization’s ongoing use of Security Copilot. You must provision this capacity before you can use Security Copilot.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Cost and licensing: Meter",
+      "n": 13,
+      "where": "summary; Cost and licensing: Meter; Governance guidance: At rollout; rationale: cost",
       "type": "cost",
-      "claim": "Provisioned capacity is set up in advance with a minimum of one SCU.",
+      "claim": "Running embedded Security Copilot experiences, including DSPM prompts, consumes SCUs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
-      "quote": "SCUs are provisioned in advance (minimum of one SCU)",
+      "quote": "You consume SCUs in the following scenarios:\n\n- Using the Security Copilot standalone portal\n- Running embedded Security Copilot experiences",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Cost and licensing: Meter",
+      "n": 14,
+      "where": "front matter: cost; rationale: cost",
       "type": "cost",
-      "claim": "Provisioned SCU capacity is billed per hour.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
-      "quote": "Provisioned capacity is billed per hour and is best for steady, predictable usage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "Overage SCUs are billed on usage.",
+      "claim": "Variable cost is appropriate because Security Copilot uses the SCU capacity meter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
       "quote": "Provisioned capacity is billed by the hour while the overage capacity is billed on usage.",
@@ -520,128 +185,95 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "Overage billing measures consumed units to one decimal place.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
-      "quote": "For overage units, SCUs are billed up to one decimal increments for the exact consumed units. Consumed units aren't rounded up to whole numbers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "Generally available capabilities are charged under the SCU charging table.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
-      "quote": "SCUs are charged based on the capability release stage: ... Generally available (GA) | Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "Public preview capabilities are also charged under that table.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
-      "quote": "Capability stage | Charged? ... Public preview | Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "Microsoft directs readers to its Security Copilot pricing page for pricing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
-      "quote": "For more information, see Microsoft Security Copilot pricing and the Pricing calculator page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing: Cap; Governance guidance: Before rollout",
-      "type": "cost",
-      "claim": "Overage capacity can have a maximum limit or be unlimited.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
-      "quote": "Overage capacity ... Can be configured with a maximum limit or set to unlimited",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "behaviour",
-      "claim": "Opting into DSPM enables Insider Risk Management analytics if not already active.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
-      "quote": "When you opt into DSPM, the system automatically enables analytics in Insider Risk Management and analytics in DLP if they're not already active.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "behaviour",
-      "claim": "Opting into DSPM enables DLP analytics if not already active.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
-      "quote": "When you opt into DSPM, the system automatically enables analytics in Insider Risk Management and analytics in DLP if they're not already active.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "behaviour",
-      "claim": "The automated initial scan and processing can take up to three days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
-      "quote": "When you complete the opt-in process, the system starts an automated scan ... It might take up to three days for this processing to complete.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Cost and licensing: Not yet published; Open questions",
+      "n": 15,
+      "where": "controls[0]; Governance controls table; Why it matters",
       "type": "absence",
-      "claim": "Microsoft publishes no gallery-specific SCU consumption figure; the capacity page instead gives worked examples.",
+      "claim": "Microsoft documents no separate UI or automation switch to show or hide the DSPM prompt gallery itself.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: DSPM Copilot prompt gallery Security Compute Units per prompt. Opened Microsoft Learn: data-security-posture-management-copilot and security-compute-units-capacity. Found generic examples, no gallery-specific consumption figure.",
+      "quote": "Searched: Security Copilot DSPM prompt gallery disable enable admin setting PowerShell API; \"DSPM\" \"prompt gallery\" \"disable\". Opened classic DSPM Copilot/get-started, Security Copilot authentication/plugin management and Graph workspace pages; no gallery-specific switch documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Scope: Who; rationale: impact",
+      "n": 16,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Purview role-group membership is managed through Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Go to Settings > Roles and scopes ... Select Role groups. ... On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit ... On Edit members of the role group, select Choose users or Choose groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to the chosen role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... User ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1]; Why it matters; Risk assessment: Data exposure; Scope: Who",
       "type": "role",
-      "claim": "Access to DSPM requires an appropriate DSPM role or role group.",
+      "claim": "The Data Security Viewer role is required to use Security Copilot in DSPM.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
-      "quote": "To continue with these configuration steps, you must be assigned to one of the following roles or role groups:",
+      "quote": "Data Security Viewer role. If the DSPM dashboard is opted in, this role grants permission to view all the insights. This role is required to use Security Copilot in DSPM.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Scope: Who",
+      "n": 19,
+      "where": "controls[1].note; Governance controls table",
       "type": "role",
-      "claim": "Users whose permissions are restricted to administrative units cannot access DSPM (classic).",
+      "claim": "Data Security Viewers is a role group providing the Data Security Viewer role.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
-      "quote": "If your permissions are restricted in specific administrative units in your organization, you can't access DSPM.",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-permissions",
+      "quote": "Data Security Viewers role group and Data Security Viewer role",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 20,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "Managing Purview role-group membership through the portal requires Role management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Sign in to the Microsoft Purview portal by using credentials for an admin account assigned the Role management role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Security Copilot role assignment is reached through Home menu > Owner > Role assignment > Add members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "Select Role assignment > Add members. ... Select the Security Copilot role to assign (Copilot owner or Copilot contributor).",
+      "severity": "minor",
+      "fix": "Extend the path to 'Home menu > Owner > Role assignment > Add members > Copilot owner or Copilot contributor'. The existing path reaches the correct dialog but stops before the role selection. The cited Navigate Security Copilot page supplies the Owner step."
+    },
+    {
+      "n": 22,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation is documented for assigning Security Copilot owner or contributor access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Security Copilot\" \"role assignment\" \"API\"; \"securityCopilot\" \"workspace\" \"roleAssignments\". Opened authentication and Graph securityCopilot workspace reference; the workspace reference lists only a List method and no role-assignment operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
       "where": "controls[2].note; Scope: Security Copilot access",
       "type": "default",
       "claim": "Recommended Microsoft Security roles is the default contributor assignment for new Security Copilot instances.",
@@ -652,153 +284,54 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Scope: Security Copilot access",
-      "type": "role",
-      "claim": "Several Microsoft Purview roles automatically inherit Copilot owner access.",
+      "n": 24,
+      "where": "controls[2].note; Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "Some existing tenants still have Everyone assigned as a Security Copilot contributor.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/authentication",
-      "quote": "Microsoft Purview roles: Purview Compliance Administrator; Purview Data Governance Administrator; Purview Organization Management",
+      "quote": "Existing customers who have the everyone group assigned may continue to use the assignment. If the everyone group is removed though, it can't be assigned again.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "DSPM must be configured and opted into analytics processing before its Copilot experience is used.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
-      "quote": "Step 2: Opt in to analytics processing and scanning ... To get started with DSPM, you need to enable analytics in Insider Risk Management and data loss prevention (DLP).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "The automated scan must be complete before using the documented Copilot promptbooks and gallery.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-      "quote": "After you configure DSPM, onboard your organization to Security Copilot, and complete the automated scanning, use Security Copilot featured promptbooks and the new prompt gallery",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[1].note; Governance controls table",
-      "type": "role",
-      "claim": "Data Security Viewers is an example of a role group associated with the Data Security Viewer role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-posture-management-permissions",
-      "quote": "Data Security Viewers role group and Data Security Viewer role",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[1].note; Governance controls",
-      "type": "role",
-      "claim": "The documented Purview role-group management procedure requires Role management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Sign in to the Microsoft Purview portal by using credentials for an admin account assigned the Role management role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Purview role-group members are added through Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Go to Settings > Roles and scopes ... Select Role groups. ... On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit ... On Edit members of the role group, select Choose users or Choose groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to a management role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... User ID or user principal name (UPN)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Security Copilot role assignment is reached through Home menu > Owner > Role assignment > Add members.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/authentication",
-      "quote": "Select the ... home menu. ... Select Role assignment > Add members. ... Select the Security Copilot role to assign (Copilot owner or Copilot contributor).",
-      "severity": "minor",
-      "fix": "Extend the path to 'Home menu > Owner > Role assignment > Add members > Copilot owner or Copilot contributor'. The existing path reaches the correct dialog but stops before choosing the role; the cited https://learn.microsoft.com/copilot/security/navigating-security-copilot supplies the Owner menu step."
-    },
-    {
-      "n": 66,
-      "where": "controls[2].api; Governance controls table",
-      "type": "absence",
-      "claim": "A direct API for assigning Security Copilot owner or contributor roles is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Security Copilot role assignment owner contributor API PowerShell role assignable. Opened Microsoft Learn: authentication and activity-export-api. Found UI role assignment and group-membership references, no direct Copilot role-assignment operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "Security groups used for Security Copilot role assignment must be role-assignable groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/authentication",
-      "quote": "Security Copilot only supports assigning permissions to Role-assignable groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
+      "n": 25,
       "where": "controls[3].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Preinstalled plugin availability is set through Owner > Plugin settings > preinstalled plugin > All users or Owners only.",
+      "claim": "Preinstalled plugin restrictions are managed in Security Copilot through Owner > Plugin settings > preinstalled plugin > All users or Owners only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/manage-plugins",
-      "quote": "On the left navigation, navigate to Owner. Select Plugin settings. ... Choose to manage preinstalled plugin availability and restrict access. ... there are two options for plugin availability: All users; Owners only",
+      "quote": "On the left navigation, navigate to Owner. Select Plugin settings. ... Choose to manage preinstalled plugin availability and restrict access. ... All users ... Owners only",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
+      "n": 26,
       "where": "controls[3].api; Governance controls table",
       "type": "absence",
-      "claim": "Microsoft does not document an API or PowerShell operation for the preinstalled-plugin availability restriction.",
+      "claim": "No automation operation is documented for changing preinstalled plugin availability between all users and owners only.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Security Copilot Security Compliance PowerShell preinstalled plugin restriction API. Opened Microsoft Learn: manage-plugins and authentication. Found UI restrictions, no matching automation operation.",
+      "quote": "Searched: \"Security Copilot\" \"plugin\" \"restrictions\" \"API\"; site:learn.microsoft.com/graph/api \"securityCopilot\" \"settings\". Opened Manage plugins and Graph securityCopilot plugin reference; the reference documents listing plugins, not updating these restrictions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
+      "n": 27,
       "where": "controls[3].note; Governance controls table",
       "type": "role",
-      "claim": "Only Copilot owners can change tenant availability of preinstalled plugins.",
+      "claim": "Owners manage preinstalled plugin restrictions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/authentication",
-      "quote": "Change availability of preinstalled plugins for the tenant | Yes | No",
+      "source": "https://learn.microsoft.com/copilot/security/manage-plugins",
+      "quote": "When an owner toggles plugin availability and restricts access, there are two options for plugin availability",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
+      "n": 28,
       "where": "controls[3].note; Governance controls",
       "type": "applicability",
-      "claim": "Preinstalled-plugin restrictions apply to standalone and embedded Security Copilot experiences.",
+      "claim": "Preinstalled plugin availability restrictions apply to standalone and embedded Security Copilot experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/manage-plugins",
       "quote": "These settings apply to both standalone and embedded Security Copilot experiences.",
@@ -806,10 +339,10 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 29,
       "where": "controls[3].note; Governance controls",
       "type": "behaviour",
-      "claim": "Restricting preinstalled-plugin access takes effect immediately.",
+      "claim": "Restricting preinstalled plugin access takes effect immediately.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/manage-plugins",
       "quote": "Restricting access is an immediate change impacting all users of Security Copilot and embedded experiences.",
@@ -817,10 +350,10 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 30,
       "where": "controls[4].ui; Governance controls table; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "The overage control is reached through Home menu > Owner > Owner settings > Number of overage units > Change.",
+      "claim": "Overage units can be changed through Home menu > Owner > Owner settings > Number of overage units > Change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/manage-usage",
       "quote": "Through the owner settings page: Under Security compute units or Number of overage units, select Change.",
@@ -828,21 +361,32 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 31,
       "where": "controls[4].api; Governance controls table",
       "type": "absence",
-      "claim": "Microsoft does not document an automation operation that sets the Security Copilot maximum overage SCUs.",
+      "claim": "No automation operation is documented for setting the maximum overage SCUs.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft.SecurityCopilot capacities update overage API properties; \"Microsoft.SecurityCopilot/capacities\" overage. Opened Microsoft Learn: manage-usage and security-compute-units-capacity. Found UI procedures, no overage-setting API reference.",
+      "quote": "Searched: Microsoft SecurityCopilot capacities update REST API overage amount; \"Microsoft.SecurityCopilot/capacities\"; site:learn.microsoft.com/azure \"SecurityCopilot\" \"overage\". Opened Manage usage, SCU capacity, owner settings and Graph workspace references; no overage-setting call found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
+      "n": 32,
+      "where": "controls[4].governs; controls[4].scope; Governance controls table",
+      "type": "applicability",
+      "claim": "The Number of overage units control sets the maximum overage SCUs the tenant can consume.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/security/faq-security-copilot",
+      "quote": "SCUs, whether Provisioned or Overage, can't be shared between Workspaces. For example, if an organization has Workspace A (1 provisioned, three overage) and Workspace B (2 provisioned, five overage)",
+      "severity": "blocker",
+      "fix": "Replace the row's governs text with 'Maximum overage SCUs for the selected capacity', change scope to 'other', and add 'This is not an aggregate tenant spending cap: different workspaces can have separate provisioned and overage allocations.' Cite https://learn.microsoft.com/copilot/security/faq-security-copilot and retain the existing Manage usage reference, whose capacity tabs select the capacity being managed."
+    },
+    {
+      "n": 33,
       "where": "controls[4].note; Governance controls",
       "type": "role",
-      "claim": "Changing capacity in the Security Copilot portal needs Azure capacity owner or contributor rights together with Security Copilot owner access.",
+      "claim": "Changing capacity through Security Copilot requires Azure capacity owner or contributor rights together with Security Copilot owner rights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/manage-usage",
       "quote": "Security Copilot portal required role: Azure capacity owner or contributor who are also Security Copilot owners.",
@@ -850,10 +394,10 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 34,
       "where": "controls[4].note; Governance controls table",
       "type": "behaviour",
-      "claim": "Provisioned and overage SCUs can also be updated through the Azure portal.",
+      "claim": "Provisioned and overage capacity can also be changed in the Azure portal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/manage-usage",
       "quote": "You can update provisioned security compute units and overage units in the Azure portal and the Security Copilot portal.",
@@ -861,29 +405,29 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 35,
       "where": "controls[5].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The manage-usage documentation gives Home menu > Owner settings > Usage monitoring as the dashboard route.",
+      "claim": "The Manage usage page documents Home menu > Owner settings > Usage monitoring.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/manage-usage",
-      "quote": "Sign in to Security Copilot ... and go to the Home menu > Owner settings. ... Select Usage monitoring.",
+      "quote": "Sign in to Security Copilot (https://securitycopilot.microsoft.com) and go to the Home menu > Owner settings.\n2. Select Usage monitoring.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 78,
+      "n": 36,
       "where": "controls[5].api; Governance controls table",
       "type": "absence",
-      "claim": "An API equivalent for the dashboard's SCU consumption by user, plugin and experience is not documented.",
+      "claim": "No automation equivalent is documented for the SCU usage dashboard's user, plugin and experience breakdown.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Security Copilot usage monitoring consumption export API. Opened Microsoft Learn: manage-usage and activity-export-api. The latter exports prompts and evaluations but specifies no SCU consumption report schema.",
+      "quote": "Searched: \"Security Copilot\" \"usage\" \"API\" \"SCU\"; Microsoft SecurityCopilot capacities update REST API overage amount usage monitoring API. Opened Manage usage and Graph workspace and session references; session properties do not expose SCU consumption.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
+      "n": 37,
       "where": "controls[5].note; Governance controls table",
       "type": "role",
       "claim": "Copilot owners can view the usage monitoring dashboard.",
@@ -894,10 +438,10 @@
       "fix": null
     },
     {
-      "n": 80,
+      "n": 38,
       "where": "controls[5].note; Governance controls table",
       "type": "behaviour",
-      "claim": "The dashboard includes up to 90 days of data.",
+      "claim": "The usage dashboard includes up to 90 days of data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/manage-usage",
       "quote": "The dashboard includes up to 90 days of data, offering a robust window into recent activity.",
@@ -905,7 +449,7 @@
       "fix": null
     },
     {
-      "n": 81,
+      "n": 39,
       "where": "controls[5].note; Governance controls table",
       "type": "behaviour",
       "claim": "Usage dashboard data can be exported to Excel.",
@@ -916,65 +460,43 @@
       "fix": null
     },
     {
-      "n": 82,
-      "where": "controls[5].note; Governance controls",
+      "n": 40,
+      "where": "controls[5].note; Governance controls table",
       "type": "admin-path",
-      "claim": "The navigation article instead places Usage monitoring directly under Home menu > Owner, alongside Owner settings.",
+      "claim": "Navigate Security Copilot instead lists Usage monitoring under Home menu > Owner, alongside Owner settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/navigating-security-copilot",
-      "quote": "Owner - This menu is available only if you have the Security Copilot Owner role. ... Owner settings ... Plugin settings ... Role assignment ... Usage monitoring",
+      "quote": "Owner - This menu is available only if you have the Security Copilot Owner role.\n\n- Owner settings ...\n- Plugin settings ...\n- Role assignment ...\n- Usage monitoring",
       "severity": null,
       "fix": null
     },
     {
-      "n": 83,
-      "where": "controls[5].governs; Governance controls table",
-      "type": "behaviour",
-      "claim": "The usage dashboard reports SCU consumption with user, plugin and Copilot experience dimensions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
-      "quote": "Units used | Number of SCUs used in the session. ... Initiated by | The user that initiated the session. ... Copilot experience | The user interface where the session was initiated from. ... Plugin used | The plugin used in the session.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The usage dashboard supports Copilot experience and Category filters for examining embedded and promptbook usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
-      "quote": "The following filters are available: Copilot experience; Users; Plugins used; Type; Category ... Promptbook: A session related to a promptbook. ... Copilot in Microsoft products (Embedded experience)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
+      "n": 41,
       "where": "controls[6].ui; Governance controls table; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "Audit logging is controlled through Home menu > Owner > Owner settings > Logging audit data in Microsoft Purview.",
+      "claim": "Audit logging is configured through Home menu > Owner > Owner settings > Logging audit data in Microsoft Purview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/audit-log",
-      "quote": "Select the home menu icon. ... Navigate to the Owner > Owner settings > Logging audit data in Microsoft Purview. ... You can turn the toggle on or off.",
+      "quote": "Select the home menu icon.\n3. Navigate to the Owner > Owner settings > Logging audit data in Microsoft Purview. ... You can turn the toggle on or off.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 86,
+      "n": 42,
       "where": "controls[6].api; Governance controls table",
       "type": "absence",
-      "claim": "An API or PowerShell operation to change Security Copilot's Logging audit data in Microsoft Purview setting is not documented.",
+      "claim": "No automation operation is documented for the Security Copilot Logging audit data in Microsoft Purview setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Security Copilot logging audit data Microsoft Purview enable setting API PowerShell. Opened Microsoft Learn: audit-log. Found the logging toggle procedure, not an API or PowerShell operation to change it.",
+      "quote": "Searched: \"Security Copilot\" \"Logging audit data\" \"PowerShell\"; Security Copilot role assignment plugin restrictions audit logging settings API PowerShell Microsoft.SecurityCopilot. Opened Audit log, owner settings and Graph workspace reference; no operation setting this toggle found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 87,
+      "n": 43,
       "where": "controls[6].note; Governance controls table",
       "type": "role",
-      "claim": "A Security Administrator can change the audit logging option.",
+      "claim": "A Security Administrator can configure the audit logging option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/audit-log",
       "quote": "A Security Administrator can also access this option through the Owner settings page.",
@@ -982,21 +504,10 @@
       "fix": null
     },
     {
-      "n": 88,
-      "where": "Risk assessment: Data exposure; Governance guidance: At rollout; controls[6].governs",
-      "type": "applicability",
-      "claim": "Security Copilot must be opted into allowing Purview access for its audit records to reach the unified audit log.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/audit-log",
-      "quote": "Verify that you have opted to allow Microsoft Purview access inside Security Copilot. ... Verify that the audit log feature is active within Microsoft Purview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
-      "where": "controls[6].note; Risk assessment: Data exposure; Governance controls table",
+      "n": 44,
+      "where": "controls[6].note; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Prompt and response content is captured only through DSPM for AI rather than in the unified audit log metadata.",
+      "claim": "Prompt and response content is captured for audit through DSPM for AI rather than the unified audit log metadata.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/audit-log",
       "quote": "Customer content such as that contained within the prompt and response pair is currently only included through Microsoft Purview DSPM for AI.",
@@ -1004,21 +515,219 @@
       "fix": null
     },
     {
-      "n": 90,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "The Owner menu containing owner settings, plugin settings, role assignment and usage monitoring is visible only to Security Copilot owners.",
+      "n": 45,
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Security Copilot logging must be enabled for its activity to reach the Purview unified audit log.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/navigating-security-copilot",
-      "quote": "Owner - This menu is available only if you have the Security Copilot Owner role. ... Owner settings ... Plugin settings ... Role assignment ... Usage monitoring",
+      "source": "https://learn.microsoft.com/copilot/security/audit-log",
+      "quote": "To enable Purview DSPM for AI and UAL solutions for Security Copilot, the capability must be enabled within Security Copilot and configured within the respective Purview solutions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 91,
-      "where": "Governance controls; Risk assessment: Data exposure",
+      "n": 46,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "DSPM reports on unprotected sensitive data and potentially risky user activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
+      "quote": "Use Data Security Posture Management (DSPM) to quickly identify unprotected sensitive data assets and potentially risky user activities in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing; Scope: Where",
+      "type": "admin-path",
+      "claim": "In the Purview portal, the gallery is opened from Data Security Posture Management (classic) > Overview > Get started with Security Copilot featured promptbooks > View more in prompt gallery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
+      "quote": "Select the Data Security Posture Management (classic) solution card, then select Overview in the left nav. ... select View more in prompt gallery in the Get started with Security Copilot featured promptbooks section on the Overview page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can customise a built-in gallery prompt or run it directly in Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
+      "quote": "You can customize the built-in prompt or immediately run the prompt directly in Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The gallery has five categories: Alerts and policies, Data at risk, Potentially risky users, Potentially suspicious activity, and Sensitive data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
+      "quote": "Select built-in Copilot prompts from the following categories:\n\n- Alerts and policies\n- Data at risk\n- Potentially risky users\n- Potentially suspicious activity\n- Sensitive data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The featured Risky user investigation promptbook contains six prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
+      "quote": "Risky user investigation promptbook\n\nThis promptbook is a six-prompt sequence that helps you investigate users handling sensitive data and shows their data activities, anomalies, and related alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The featured Sensitive data protection promptbook contains six prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
+      "quote": "Sensitive data protection promptbook\n\nThis promptbook is a sequence of six prompts that helps you identify and protect sensitive data across your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "DSPM Security Copilot insights draw on scanned DLP, Information Protection and Insider Risk Management data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
+      "quote": "Data security insights come from scanned data across Data Loss Prevention (DLP), Information Protection, and Insider Risk Management solutions in Microsoft Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "default",
+      "claim": "Without a specified date period, results include the last 10 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
+      "quote": "If you don't specify a date period, only data from the last 10 days from current date is included.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The maximum data lookback is 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
+      "quote": "The maximum lookback is 30 days from the current date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The cited feature documentation concerns DSPM (classic), which Microsoft says has been replaced by a new version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
+      "quote": "This article is for the classic version of Data Security Posture Management, now replaced with a new version",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft says the new version's improvements will not be added to DSPM (classic).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
+      "quote": "These improvements won't be added to this classic version",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "DSPM prompts can ask about a named user's sensitive-data activities, possible exfiltration, alerts and risk level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
+      "quote": "Show all sensitive data activities performed by <upn> in the last <duration> days ... Are there any alerts associated with <upn> in the last <duration> days, and what is the user's current risk level?",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Why it matters; front matter: licensing.notes; Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Every prompt and promptbook run is billed in SCUs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "Runs a prompt | 3.0 SCUs ... Runs a promptbook | 3.7 SCUs ... Provisioned capacity is billed by the hour while the overage capacity is billed on usage.",
+      "severity": "minor",
+      "fix": "Replace 'Every prompt and promptbook run is billed in SCUs' with 'Every prompt and promptbook run consumes SCUs.' Add to the Meter paragraph: 'For enabled Microsoft 365 E5 and E7 inclusion tenants, usage deducts from included monthly capacity rather than generating hourly capacity charges.' Cite https://learn.microsoft.com/copilot/security/security-copilot-inclusion, which states that default capacity 'isn't billed hourly' and its displayed cost values are 'informational only, not charges'."
+    },
+    {
+      "n": 59,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "A six-prompt promptbook runs six prompt calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
+      "quote": "By providing the User Principal Name (UPN) for a user and a duration (in days), this promptbook automatically runs the following prompts in order:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The DSPM promptbook documentation does not say these promptbooks apply their suggested policy changes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"DSPM\" \"promptbook\" \"apply\" \"policy changes\". Read DSPM (classic) Copilot, get-started, Use promptbooks and deployment step 4 excerpts. Promptbooks suggest changes; policy creation is a separate administrator workflow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The Sensitive data protection promptbook suggests policy changes and DLP rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
+      "quote": "It suggests recommended policy changes and data loss prevention rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "behaviour",
+      "claim": "Security Copilot uses on-behalf-of authentication for security data accessed through Microsoft plugins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "Copilot uses on-behalf-of authentication to access security-related data through active Microsoft plugins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "behaviour",
+      "claim": "Security Copilot does not go beyond the prompting user's existing access to the underlying services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "Security Copilot doesn't go beyond the access you have ... Each Microsoft plugin has its own role requirements that remain in effect to access the plugin's service and its data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls; Risk assessment: Data exposure; Scope: Security Copilot access",
       "type": "role",
-      "claim": "Security Copilot roles grant platform access but do not by themselves grant security-data access.",
+      "claim": "Security Copilot owner or contributor access grants platform access, not security-data access; the appropriate underlying Purview role is also needed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/authentication",
       "quote": "Security Copilot introduces two roles ... they only control access to the capabilities of the Security Copilot platform and provide no access by themselves to security data.",
@@ -1026,26 +735,246 @@
       "fix": null
     },
     {
-      "n": 92,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The mixed licensing classification reflects a DSPM license requirement together with Security Copilot SCU capacity.",
+      "n": 65,
+      "where": "Risk assessment: Change & support; Cost and licensing: Cap",
+      "type": "behaviour",
+      "claim": "When provisioned and overage SCUs are exhausted, further prompts are blocked until more capacity becomes available in the next hour, including embedded experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "The capacity limit notifications are also shown in Security Copilot embedded experiences ... When the provisioned and overage SCUs is crossed ... Analysts can't submit more prompts at this time. More capacity would become available in the next hour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Provisioned SCUs are set up in advance with a minimum of one SCU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "SCUs are provisioned in advance (minimum of one SCU)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Provisioned capacity is billed per hour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "Provisioned capacity is billed per hour and is best for steady, predictable usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Overage SCUs are billed on actual usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "Overage units are billed on-demand",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Overage usage is billed to one decimal place.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "For overage units, SCUs are billed up to one decimal increments for the exact consumed units. Consumed units aren't rounded up to whole numbers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Generally available capabilities are charged.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "Capability stage | Charged? ... Generally available (GA) | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Public preview capabilities are charged.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "Public preview | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Microsoft directs readers to its Security Copilot pricing page for pricing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "For more information, see Microsoft Security Copilot pricing and the Pricing calculator page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Cost and licensing: Cap; Governance guidance: Before rollout",
+      "type": "cost",
+      "claim": "Overage capacity can be set to a maximum or unlimited.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "Can be configured with a maximum limit or set to unlimited",
+      "severity": "minor",
+      "fix": "After this sentence, add: 'Microsoft's Security Copilot FAQ instead describes overage SCUs as configurable from 0 to 999.' Cite https://learn.microsoft.com/copilot/security/faq-security-copilot. The cited capacity page supports the unlimited option, but the FAQ gives a different limit."
+    },
+    {
+      "n": 74,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Opting into DSPM enables Insider Risk Management and DLP analytics if they are not already active.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
-      "quote": "To access and use DSPM, you need a Microsoft 365 E5 or Microsoft Purview Suite ... license. ... To access Copilot in DSPM, you must configure your organization for Security Copilot.",
+      "quote": "When you opt into DSPM, the system automatically enables analytics in Insider Risk Management and analytics in DLP if they're not already active.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "The initial scan and processing can take up to three days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
+      "quote": "When you complete the opt-in process, the system starts an automated scan ... It might take up to three days for this processing to complete.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Scope: Who",
+      "type": "role",
+      "claim": "Users with permissions restricted to administrative units cannot access DSPM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
+      "quote": "If your permissions are restricted in specific administrative units in your organization, you can't access DSPM.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Scope: Prerequisites; Why it matters",
+      "type": "behaviour",
+      "claim": "DSPM must be configured and opted into analytics before its Security Copilot experience is used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
+      "quote": "To get started with DSPM, you need to enable analytics in Insider Risk Management and data loss prevention (DLP).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "The automated DSPM scan must complete before using the gallery and featured promptbooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
+      "quote": "After you configure DSPM, onboard your organization to Security Copilot, and complete the automated scanning, use Security Copilot featured promptbooks and the new prompt gallery to help you get started.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Cost and licensing: Licence; Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "The organisation must be configured for Security Copilot to access Copilot in DSPM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
+      "quote": "To access Copilot in DSPM, you must configure your organization for Security Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Scope: Security Copilot access",
+      "type": "role",
+      "claim": "Several Microsoft Purview roles automatically inherit Security Copilot owner access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "The following ... roles automatically inherit Copilot owner access ... Microsoft Purview roles:\n\n- Purview Compliance Administrator\n- Purview Data Governance Administrator\n- Purview Organization Management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Groups assigned Security Copilot permissions must be role-assignable groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "Security Copilot only supports assigning permissions to Role-assignable groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[5].governs; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Usage monitoring breaks down SCU use by user, plugin, experience and category, including promptbooks and embedded sessions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "The following filters are available:\n\n- Copilot experience\n- Users\n- Plugins used\n- Type\n- Category",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The Owner menu containing owner settings, plugin settings, role assignment and usage monitoring is visible only to Security Copilot owners.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/navigating-security-copilot",
+      "quote": "Owner - This menu is available only if you have the Security Copilot Owner role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "rationale: impact; Scope: Who",
+      "type": "role",
+      "claim": "The gallery is aimed at data-security staff with DSPM permissions and Security Copilot access, not ordinary end users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
+      "quote": "Go to the Microsoft Purview portal and sign in with the credentials for a user account assigned DSPM permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Cost and licensing: Not yet published; Open questions",
+      "type": "absence",
+      "claim": "Microsoft publishes no fixed SCU figure for these gallery prompts; the capacity page provides worked examples instead.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"DSPM\" \"prompt\" \"SCUs\"; \"Security Copilot\" \"usage\" \"API\" \"SCU\". Opened DSPM (classic) Copilot, SCU capacity and Security Copilot FAQ. The capacity examples are not DSPM rates; the FAQ says prompt and workflow SCU consumption isn't fixed.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T19:48:49.924Z",
+    "at": "2026-12-24T08:07:49.090Z",
     "summary": {
       "links": 13,
-      "unreachable": 0,
+      "unreachable": 12,
       "uiPaths": 6,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 6,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1056,63 +985,63 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-posture-management-copilot",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-posture-management-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/security/auto-provisioning-security-copilot",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/security/manage-usage",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/security/authentication",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/security/navigating-security-copilot",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/security/audit-log",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/security/manage-plugins",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/purview-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1121,7 +1050,7 @@
         "side": "ui",
         "governs": "Who holds the Data Security Viewer role needed for Security Copilot in DSPM",
         "docs": "https://learn.microsoft.com/purview/purview-permissions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Roles and scopes",
@@ -1132,37 +1061,51 @@
           "Edit members of the role group",
           "Choose users"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Roles and scopes",
+          "Role groups",
+          "Role groups for Microsoft Purview solutions",
+          "role group",
+          "Edit",
+          "Edit members of the role group",
+          "Choose users"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Who holds the Data Security Viewer role needed for Security Copilot in DSPM",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-RoleGroupMember",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Who can use Security Copilot (Copilot owner or contributor)",
         "docs": "https://learn.microsoft.com/copilot/security/authentication",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Home menu",
           "Owner",
           "Role assignment",
           "Add members"
         ],
-        "missing": []
+        "missing": [
+          "Home menu",
+          "Owner",
+          "Role assignment",
+          "Add members"
+        ]
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Which preinstalled plugins are available to all users or owners only",
         "docs": "https://learn.microsoft.com/copilot/security/manage-plugins",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Owner",
           "Plugin settings",
@@ -1170,6 +1113,9 @@
           "All users or Owners only"
         ],
         "missing": [
+          "Owner",
+          "Plugin settings",
+          "preinstalled plugin",
           "All users or Owners only"
         ]
       },
@@ -1178,7 +1124,7 @@
         "side": "ui",
         "governs": "Maximum overage SCUs the tenant can consume beyond provisioned capacity",
         "docs": "https://learn.microsoft.com/copilot/security/manage-usage",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Home menu",
           "Owner",
@@ -1186,34 +1132,49 @@
           "Number of overage units",
           "Change"
         ],
-        "missing": []
+        "missing": [
+          "Home menu",
+          "Owner",
+          "Owner settings",
+          "Number of overage units",
+          "Change"
+        ]
       },
       {
         "index": 5,
         "side": "ui",
         "governs": "SCU consumption by user, plugin and Copilot experience",
         "docs": "https://learn.microsoft.com/copilot/security/manage-usage",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Home menu",
           "Owner settings",
           "Usage monitoring"
         ],
-        "missing": []
+        "missing": [
+          "Home menu",
+          "Owner settings",
+          "Usage monitoring"
+        ]
       },
       {
         "index": 6,
         "side": "ui",
         "governs": "Whether Security Copilot activity is logged to the Purview unified audit log",
         "docs": "https://learn.microsoft.com/copilot/security/audit-log",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Home menu",
           "Owner",
           "Owner settings",
           "Logging audit data in Microsoft Purview"
         ],
-        "missing": []
+        "missing": [
+          "Home menu",
+          "Owner",
+          "Owner settings",
+          "Logging audit data in Microsoft Purview"
+        ]
       }
     ],
     "roadmapDrift": []
@@ -1227,6 +1188,12 @@
     },
     {
       "date": "2026-11-27",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

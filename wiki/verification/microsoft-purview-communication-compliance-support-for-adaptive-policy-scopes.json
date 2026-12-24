@@ -3,7 +3,7 @@
   "roadmapId": 98186,
   "title": "Microsoft Purview Communication Compliance: scope policies to users with adaptive scopes",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-24",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -17,28 +17,39 @@
   "hold": null,
   "counts": {
     "claims": 59,
-    "confirmed": 57,
-    "unconfirmed": 1,
+    "confirmed": 56,
+    "unconfirmed": 2,
     "contradicted": 1,
     "blocker": 0,
-    "major": 0,
+    "major": 1,
     "minor": 4
   },
-  "summary": "The policy-scoping option, licensing model and administrative controls are supported by Microsoft's documentation. The claim that monitored users see nothing different is unconfirmed; minor corrections should complete the scope-creation guidance and acknowledge conflicting Microsoft wording about SharePoint.",
+  "summary": "The policy controls, commands, opt-in configuration and licensing are supported, and the roadmap details match. Two descriptive assertions need narrowing: the documentation does not explicitly establish the effect of editing a scope on every referencing policy or that monitored users see nothing different. Minor corrections should complete the scope-creation guidance, acknowledge conflicting SharePoint documentation and remove a checklist instruction without a corresponding control row.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "This roadmap item concerns Microsoft Purview Communication Compliance support for adaptive policy scopes.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"title\": \"Microsoft Purview | Communication Compliance: Support for adaptive policy scopes\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is April CY2025.",
@@ -49,7 +60,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is January CY2023.",
@@ -60,46 +71,35 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "claim": "The roadmap lists General Availability and Preview as release phases.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "front matter: platforms; Scope",
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Web\" ]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "summary; What's changing",
-      "type": "behaviour",
-      "claim": "Communication Compliance policies can select adaptive scopes instead of All users or specific users and groups.",
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "Web is the platform listed for this feature.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
-      "quote": "You can select **All users**, define specific users in a Communication Compliance policy, or select an adaptive scope.",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
@@ -107,18 +107,29 @@
       "n": 8,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Adaptive scope queries can use Entra attributes including department, country or region, job title and Exchange custom attributes.",
+      "claim": "Communication Compliance policies can select all users, specific users and groups, or adaptive scopes.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
-      "quote": "Job title  Department ... Country or region ... Exchange custom attributes: CustomAttribute1 - CustomAttribute15",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "In the **Choose users and groups** section, select one of the following options: ... **All users** ... **Select users** ... **Select adaptive scopes**",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "summary; What's changing; Risk assessment; Open questions",
+      "where": "summary; What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Adaptive scope membership queries run daily.",
+      "claim": "Adaptive scopes define user or group membership through queries against directory attributes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
+      "quote": "An adaptive scope uses a query that you specify, so you can define the membership of users or groups included in that query.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "type": "behaviour",
+      "claim": "Adaptive-scope queries run daily.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
       "quote": "These dynamic queries run daily against the attributes or properties that you specify for the selected scope.",
@@ -126,35 +137,24 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "Adaptive policy scoping is admin-opt-in: an administrator creates a scope and selects it for a policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "To use an adaptive policy, create the adaptive scope before you create your policy, then select the scope when you choose this option.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 11,
-      "where": "controls[0].ui; What's changing; Governance guidance: At rollout; Governance controls table",
-      "type": "admin-path",
-      "claim": "The policy choice is at Communication Compliance > Policies > Create policy > Custom policy > Choose users and reviewers > Choose users and groups > Select adaptive scopes in the Microsoft Purview portal.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Supported user attributes include department, country or region, job title and Exchange custom attributes.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "Select **Create policy**, then select **Custom policy**. ... On the **Choose users and reviewers** page: ... In the **Choose users and groups** section ... **Select adaptive scopes**",
+      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
+      "quote": "Job title ... Department ... Country or region ... Exchange custom attributes: CustomAttribute1 - CustomAttribute15",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing; Scope",
+      "where": "What's changing; Scope: Who it affects",
       "type": "applicability",
-      "claim": "Users and Microsoft 365 Groups adaptive scope types apply to Communication Compliance.",
+      "claim": "Users and Microsoft 365 Groups adaptive-scope types apply to Communication Compliance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
-      "quote": "Adaptive scope type ... **Users** ... **SharePoint sites** ... **Microsoft 365 Groups** ... For communication compliance policies: SharePoint sites and OneDrive accounts aren't supported.",
+      "quote": "There are three different types of adaptive scopes ... **Users** ... **SharePoint sites** ... **Microsoft 365 Groups** ... For communication compliance policies: ... SharePoint sites and OneDrive accounts aren't supported.",
       "severity": null,
       "fix": null
     },
@@ -165,15 +165,15 @@
       "claim": "SharePoint sites and OneDrive accounts are unsupported for Communication Compliance adaptive scopes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
-      "quote": "For communication compliance policies: SharePoint sites and OneDrive accounts aren't supported.",
+      "quote": "For communication compliance policies: ... SharePoint sites and OneDrive accounts aren't supported.",
       "severity": "minor",
-      "fix": "Keep the exclusion, but append: 'The Communication Compliance permissions page inconsistently says SharePoint sites can only be segmented through adaptive scopes; the adaptive scopes page explicitly excludes them.' Cite https://learn.microsoft.com/purview/communication-compliance-permissions."
+      "fix": "Keep the exclusion and append: 'The Communication Compliance permissions page inconsistently says SharePoint sites can only be segmented through adaptive scopes; the adaptive scopes page explicitly excludes them.' Cite https://learn.microsoft.com/purview/communication-compliance-permissions."
     },
     {
       "n": 14,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Communication Compliance supports exclusions for users and Microsoft 365 groups when using adaptive scopes.",
+      "claim": "Users and Microsoft 365 groups can be excluded from Communication Compliance adaptive policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
       "quote": "For communication compliance policies: ... Excluded users and Microsoft 365 groups are supported.",
@@ -182,31 +182,53 @@
     },
     {
       "n": 15,
-      "where": "controls[0].note; What's changing; Risk assessment; Scope; Governance controls; Open questions",
+      "where": "What's changing; Risk assessment; Scope; Governance controls; Open questions",
       "type": "applicability",
-      "claim": "Communication Compliance cannot currently combine adaptive scopes with administrative units, and admin-unit-scoped policies hide Select adaptive scopes.",
+      "claim": "Adaptive scopes cannot currently be used together with administrative units in Communication Compliance.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "If the policy is scoped by one or more admin units the **Select adaptive scopes** option doesn't appear. At this time, you can't use adaptive scopes together with admin units.",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "At this time, you can't use administrative units together with adaptive scopes in Communication Compliance.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "Why it matters; Risk assessment: Change & support",
+      "where": "controls[0].note; What's changing; Governance controls table",
       "type": "behaviour",
-      "claim": "Adaptive scope queries do not run immediately.",
+      "claim": "Select adaptive scopes is hidden when a Communication Compliance policy is scoped by administrative units.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
-      "quote": "Because the query doesn't run immediately, there's no validation that you typed in the value correctly.",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "If the policy is scoped by one or more admin units the **Select adaptive scopes** option doesn't appear.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "where": "controls[0].note; What's changing; Scope: Prerequisite",
       "type": "behaviour",
-      "claim": "The adaptive scope builder does not immediately validate whether attribute values were typed correctly.",
+      "claim": "Adaptive scopes must exist before they are selected during policy creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "To use an adaptive policy, create the adaptive scope before you create your policy, then select the scope when you choose this option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Adaptive scoping is admin-opt-in: an administrator creates scopes and selects them in a policy rather than existing policies switching automatically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "**Select adaptive scopes**: An adaptive scope uses a query that you specify to define the membership of users or groups. To use an adaptive policy, create the adaptive scope before you create your policy, then select the scope when you choose this option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The scope query does not run immediately after configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
       "quote": "Because the query doesn't run immediately, there's no validation that you typed in the value correctly.",
@@ -214,10 +236,21 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 20,
+      "where": "Why it matters; Risk assessment: Change & support; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "The adaptive-scope configuration does not immediately validate whether query values were typed correctly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
+      "quote": "Because the query doesn't run immediately, there's no validation that you typed in the value correctly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "Why it matters; Open questions",
       "type": "behaviour",
-      "claim": "Adaptive scope queries can take up to five days to fully populate.",
+      "claim": "Adaptive-scope queries can take up to five days to fully populate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
       "quote": "It can take up to five days for the queries to fully populate and changes aren't immediate.",
@@ -225,230 +258,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Why it matters; Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "Policy coverage automatically follows matching directory attributes rather than requiring repeated updates to static user lists.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "policies are automatically updated to include users that match defined risk criteria rather than requiring admins to repeatedly update static lists of users to include in the policy scope.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The policy wizard configures communication locations and conditions separately from user selection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "On the **Choose locations to detect communications** page, choose the communication channels to check ... On the **Choose conditions and review percentage** page",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[1].note; Risk assessment; Scope; Governance guidance",
-      "type": "role",
-      "claim": "The Scope Manager role permits creating adaptive scopes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
-      "quote": "Any role group with the *Scope Manager* role can create an adaptive scope.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 22,
-      "where": "controls[3].note; Risk assessment: Security & identity; Governance guidance",
-      "type": "role",
-      "claim": "Scope Manager is included in Compliance Administrator, Compliance Data Administrator, Organization Management, Records Management, Communication Compliance and Communication Compliance Admins role groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
-      "quote": "The *Scope Manger* role is included in the following built-in role groups: Compliance Administrator; Compliance Data Administrator; Organization Management; Records Management; Communication Compliance; Communication Compliance Admins",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Remediation requires human investigator review rather than automatic actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-solution-overview",
-      "quote": "Investigators have a range of actions they can take to address the displayed message and no automatic actions are taken without manual investigator review.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "Microsoft documents Get-Recipient in Exchange Online PowerShell for validating advanced adaptive scope queries.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
-      "quote": "Use either Get-Recipient, Get-Mailbox, or Get-User with the *-Filter* parameter and your OPATH query for the adaptive scope enclosed in curly brackets",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "Microsoft also documents Get-Mailbox as an option for validating advanced scope queries.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
-      "quote": "You can determine whether to use Get-Mailbox, Get-Recipient, or Get-User for validation by identifying which cmdlet is supported by the OPATH property that you choose for your query.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Communication Compliance is included in Microsoft 365 E5/A5/G5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5 ... | Communication Compliance | Included | Included | Included | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Communication Compliance is included in Office 365 E5/A5/G5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Office 365 E5/A5/G5 | ... | Communication Compliance | Included | Included | Included | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Communication Compliance is included in the Microsoft Purview Suite plans listed by the service description.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW ... | Communication Compliance | Included | Included | Included | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Communication Compliance is included in Microsoft 365 E5/A5/F5/G5 Insider Risk Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/F5/G5 Insider Risk Management ... | Communication Compliance | Included | Included | Included | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Communication Compliance is included in Microsoft 365 E5 + Microsoft Copilot bundles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5 + Microsoft Copilot | ... | Communication Compliance | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "front matter: licensing.model; Cost and licensing",
-      "type": "licensing",
-      "claim": "The licensing model is included because adaptive scoping is an option within licensed Communication Compliance policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Communication Compliance | Included | Included | Included | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The service description publishes no separate licence for adaptive scopes within Communication Compliance.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"adaptive scopes\" \"communication compliance\" license price billing. Read the Purview service description, adaptive scopes and Communication Compliance setup pages; separate adaptive-scope licensing passages concern retention, not Communication Compliance.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate charge for Communication Compliance adaptive scopes.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"adaptive scopes\" \"communication compliance\" license price billing. Read the service description, adaptive scopes, Communication Compliance setup and Purview billing models; no separate charge for this scoping option is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance: After rollout",
-      "type": "licensing",
-      "claim": "Users without a valid licence for adaptive scopes do not have policy settings applied.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
-      "quote": "it includes users who don't have a valid license for adaptive scopes. These users don't have the policy settings applied to them.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Cost and licensing; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Exchange query-validation results can include users without a valid adaptive-scope licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
-      "quote": "When you use these commands to validate a user scope, if the number of recipients returned is higher than expected, it might be because it includes users who don't have a valid license for adaptive scopes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Detecting risky interactions in non-Microsoft 365 AI data requires pay-as-you-go billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "to detect inappropriate or risky interactions for non-Microsoft 365 AI data, you need to enable pay-as-you-go billing in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The documented pay-as-you-go requirement concerns the AI data checked, rather than choosing adaptive user scoping.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "Non-Microsoft 365 AI data includes information from other generative AI applications from Microsoft and connected external AI applications.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[0].note; What's changing; Scope",
-      "type": "behaviour",
-      "claim": "Adaptive scopes must exist before creating the policy that selects them.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "create the adaptive scope before you create your policy, then select the scope when you choose this option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
       "where": "Scope: Prerequisite; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Microsoft advises waiting a few days before adding a newly created scope to a policy.",
+      "claim": "Microsoft advises waiting a few days before adding a new scope to a policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
       "quote": "Factor in this delay by waiting a few days before you add a newly created scope to a policy.",
@@ -456,140 +269,85 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[1].ui; Governance guidance: At rollout; Governance controls table",
-      "type": "admin-path",
-      "claim": "Settings > Roles and scopes > Adaptive scopes > + Create scope opens scope creation in the Microsoft Purview portal.",
+      "n": 23,
+      "where": "controls[1].note; Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Creating adaptive scopes requires the Scope Manager role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
-      "quote": "Sign in to the Microsoft Purview portal > **Settings** > **Roles and scopes** > **Adaptive scopes**. ... On the **Adaptive scopes** page, select **+ Create scope**.",
-      "severity": "minor",
-      "fix": "Keep the path and append to controls[1].note and the rendered row: 'In the wizard, keep Full directory when not restricting by administrative units, select Users or Microsoft 365 Groups, then select attributes and enter their values to build membership.' The printed route stops at scope creation rather than the query control."
-    },
-    {
-      "n": 41,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "New-AdaptiveScope -Name <String> -LocationType <DynamicBoundaryLocationType> -RawQuery <String> creates an adaptive scope using an advanced query.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-adaptivescope",
-      "quote": "New-AdaptiveScope -Name <String> -LocationType <DynamicBoundaryLocationType> -RawQuery <String> ... The RawQuery parameter switches the scope to advanced query mode.",
+      "quote": "You need to assign the correct role groups to admins to create an adaptive scope. Any role group with the *Scope Manager* role can create an adaptive scope.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[1].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "The New-AdaptiveScope reference describes adaptive scopes in terms of retention policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-adaptivescope",
-      "quote": "Adaptive scopes (or static scopes) are used in retention policies and retention label policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[2].ui; Risk assessment: Data exposure; Governance controls table",
-      "type": "admin-path",
-      "claim": "Settings > Roles and scopes > Adaptive scopes > scope > Details > Scope details displays scope members in the Microsoft Purview portal.",
+      "n": 24,
+      "where": "controls[1].note; controls[3].note; Risk assessment: Security & identity; Governance guidance",
+      "type": "role",
+      "claim": "Scope Manager is included in the six built-in role groups listed in the briefing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
-      "quote": "Select **Settings** > **Roles and scopes** > **Adaptive scopes**. ... Select an existing adaptive scope from the list. ... From the **Details** flyout pane, select **Scope details**.",
+      "quote": "The *Scope Manger* role is included in the following built-in role groups: ... Compliance Administrator ... Compliance Data Administrator ... Organization Management ... Records Management ... Communication Compliance ... Communication Compliance Admins",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "State Added in Scope details identifies current scope members.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
-      "quote": "Review the **State** column in the list that shows **Added** for members within the adaptive scope or **Removed** if the member was previously in the adaptive scope but removed now they no longer match the scope query.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[2].api; Governance guidance: At rollout; Governance controls",
-      "type": "command",
-      "claim": "Get-AdaptiveScopeMembers -Identity <ComplianceRuleIdParameter> -State Added retrieves current scope members as a read-only check.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-adaptivescopemembers",
-      "quote": "Get-AdaptiveScopeMembers -Identity \"US Finance Users\" -State Added ... This example retrieves the current members of the adaptive scope US Finance Users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[2].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "Query changes can take up to five days to appear in scope details.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
-      "quote": "adaptive scope query changes can take up to five days to become effective and reflected in the scope details view of the Adaptive Scopes page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[2].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "The membership cmdlet's default result page contains at most 10,000 members.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-adaptivescopemembers",
-      "quote": "For larger scopes, only the first 10,000 current members are included ... -PageResultSize ... Default value: 10000",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[2].note; Governance controls table",
-      "type": "command",
-      "claim": "Passing the returned Watermark through -PageCookie retrieves subsequent membership pages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-adaptivescopemembers",
-      "quote": "To retrieve the next page, pass the Watermark value to the PageCookie parameter in your next invocation of the cmdlet.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[3].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Settings > Roles and groups > Role groups > role group > Edit > Choose users is the Purview route for assigning Communication Compliance role-group members.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "Select **Settings** ... **Roles and groups**, then ... **Role groups** ... Select the *Communication Compliance* role group, then select **Edit**. ... Select **Choose users**",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[3].api; Governance controls table",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to a role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "The Identity parameter specifies the role group to add a member to. ... The Member parameter specifies who you want to add to the role group. ... User ID or user principal name (UPN)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
+      "n": 25,
       "where": "controls[3].note; Scope: Who configures it; Governance controls table",
       "type": "role",
       "claim": "The Communication Compliance and Communication Compliance Admins role groups can configure policies and settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "| Actions | Communication Compliance | Communication Compliance Admins | ... | Configure policies and settings | Yes | Yes |",
+      "quote": "| Configure policies and settings | Yes | Yes | No | No | No |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Governance controls",
+      "n": 26,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Remediation requires human investigator review rather than automatic action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-solution-overview",
+      "quote": "Investigators have a range of actions they can take to address the displayed message and no automatic actions are taken without manual investigator review.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The policy wizard configures locations and conditions separately from user selection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "On the **Choose users and reviewers** page: ... On the **Choose locations to detect communications** page ... On the **Choose conditions and review percentage** page",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; What's changing",
+      "type": "behaviour",
+      "claim": "Attribute-based adaptive targeting avoids maintaining groups or repeatedly editing static user lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
+      "quote": "You can assign different policy settings to users according to their department by using existing Microsoft Entra attributes without the administrative overhead of creating and maintaining groups for this purpose.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls: paragraph after table",
+      "type": "applicability",
+      "claim": "Administrative units can segment investigators' visibility by geography or department.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "A global company that has subsidiaries throughout the world might want to create an admin unit that provides a German scope for investigators so that they only see user activity for German users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls: paragraph after table",
       "type": "behaviour",
       "claim": "Role-group permissions can take up to 30 minutes to apply.",
       "status": "supported",
@@ -599,59 +357,301 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "An adaptive scope is reusable across Communication Compliance, retention and auto-labeling policies.",
+      "n": 31,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included within the named Communication Compliance entitlements.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
-      "quote": "When you create a communication compliance policy, a policy for retention, or an auto-labeling policy, you can add an adaptive scope ... As a reusable configuration element, the same adaptive scope can be used for other compliance policies.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Communication Compliance | Included | Included | Included | Included |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Editing a shared scope's membership query affects the policies that use that scope.",
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Communication Compliance is included in the E5/A5/G5, Purview Suite, Insider Risk Management and Copilot bundle plans named in the briefing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
-      "quote": "An adaptive scope uses a query that you specify, so you can define the membership of users or groups included in that query. ... As a reusable configuration element, the same adaptive scope can be used for other compliance policies.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5 + Microsoft Copilot | Microsoft 365 Purview Suite + Microsoft Copilot | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management | Office 365 E5/A5/G5",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[0].api; Governance controls table",
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Users without a valid adaptive-scopes licence do not have the policy settings applied.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
+      "quote": "It might be because it includes users who don't have a valid license for adaptive scopes. These users don't have the policy settings applied to them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Exchange query-validation results can contain unlicensed users and therefore do not prove policy applicability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
+      "quote": "When you use these commands to validate a user scope, if the number of recipients returned is higher than expected, it might be because it includes users who don't have a valid license for adaptive scopes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Detecting inappropriate or risky interactions in non-Microsoft 365 AI data requires pay-as-you-go billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "To detect inappropriate or risky interactions for non-Microsoft 365 AI data, you need to enable pay-as-you-go billing in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing",
+      "type": "applicability",
+      "claim": "Adaptive scopes are a user-scoping option within a Communication Compliance policy, not a separate product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "You can select **All users**, define specific users in a Communication Compliance policy, or select an adaptive scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No documented automation behaviour establishes how to select adaptive scopes for a Communication Compliance policy.",
+      "claim": "The cited service description publishes no separate licence or charge for the adaptive-scoping option in Communication Compliance.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: communication compliance adaptive scopes IncludeAdaptiveScopes Set-SupervisoryReviewRule PowerShell policy. Read setup and New-SupervisoryReviewRule; searched Set-SupervisoryReviewRule. IncludeAdaptiveScopes has no behaviour description; setup requires the portal.",
+      "quote": "Searched: communication compliance adaptive scopes licensing separate charge license. Read the service description's Communication Compliance table, adaptive scopes and setup billing sections; no separate Communication Compliance adaptive-scope licence or charge was stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 38,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Low describes the incremental cost of choosing adaptive scopes: administrative work rather than a separately documented adaptive-scoping purchase or meter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Communication Compliance | Included | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].ui; Governance controls table; What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The printed custom-policy route reaches Select adaptive scopes under Choose users and reviewers in the Microsoft Purview portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "Go to the **Communication Compliance** solution. ... Select **Policies** ... Select **Create policy**, then select **Custom policy**. ... **Choose users and reviewers** ... **Choose users and groups** ... **Select adaptive scopes**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented the behaviour of an automation call for selecting adaptive scopes in a Communication Compliance policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: communication compliance adaptive scopes IncludeAdaptiveScopes PowerShell policy New-SupervisoryReviewRule Set-SupervisoryReviewRule. Read setup and both rule references/search excerpts: the parameter is listed without behaviour; setup directs policy management to the portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "controls[0].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "The PowerShell reference lists IncludeAdaptiveScopes without describing its behaviour.",
+      "type": "command",
+      "claim": "The New-SupervisoryReviewRule reference lists IncludeAdaptiveScopes but leaves its behaviour undocumented.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-supervisoryreviewrule",
-      "quote": "### -IncludeAdaptiveScopes ... {{ Fill IncludeAdaptiveScopes Description }} ... Type: String[]",
+      "quote": "### -IncludeAdaptiveScopes ... {{ Fill IncludeAdaptiveScopes Description }} ... | Type: | String[] |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 42,
       "where": "controls[0].note; Governance controls table",
       "type": "behaviour",
-      "claim": "The setup guide directs administrators to manage Communication Compliance policies in the portal rather than PowerShell.",
+      "claim": "The Communication Compliance setup guide directs policy creation and management to the portal rather than PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
       "quote": "You can't use PowerShell to create and manage Communication Compliance policies. You must use the Communication Compliance solution.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Settings > Roles and scopes > Adaptive scopes > + Create scope opens adaptive-scope creation in the Microsoft Purview portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
+      "quote": "Sign in to the Microsoft Purview portal > **Settings** > **Roles and scopes** > **Adaptive scopes**. ... On the **Adaptive scopes** page, select **+ Create scope**.",
+      "severity": "minor",
+      "fix": "Keep the path and append to controls[1].note and the rendered row: 'In the wizard, keep Full directory when not restricting by administrative units, select Users or Microsoft 365 Groups, then select attributes and enter their values to build membership.' The printed route stops before the query configuration."
+    },
+    {
+      "n": 44,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "New-AdaptiveScope -Name <String> -LocationType <DynamicBoundaryLocationType> -RawQuery <String> creates a scope using an advanced query.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-adaptivescope",
+      "quote": "New-AdaptiveScope -Name <String> -LocationType <DynamicBoundaryLocationType> -RawQuery <String> ... The RawQuery parameter switches the scope to advanced query mode. You use OPATH filter syntax for advanced query mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The scope-creation cmdlet reference describes retention use, while the adaptive-scopes article also covers Communication Compliance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-adaptivescope",
+      "quote": "Use the New-AdaptiveScope cmdlet to create adaptive scopes in your organization. Adaptive scopes (or static scopes) are used in retention policies and retention label policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].ui; Governance controls table; Risk assessment: Data exposure",
+      "type": "admin-path",
+      "claim": "Settings > Roles and scopes > Adaptive scopes > scope > Details > Scope details reaches the membership view in the Microsoft Purview portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
+      "quote": "Select **Settings** > **Roles and scopes** > **Adaptive scopes**. ... Select an existing adaptive scope from the list. ... From the **Details** flyout pane, select **Scope details**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].api; Governance controls table; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Get-AdaptiveScopeMembers -Identity <ComplianceRuleIdParameter> -State Added retrieves current members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-adaptivescopemembers",
+      "quote": "Get-AdaptiveScopeMembers -Identity \"US Finance Users\" -State Added ... This example retrieves the current members of the adaptive scope US Finance Users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The membership cmdlet is a read-only retrieval operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-adaptivescopemembers",
+      "quote": "Use this cmdlet to retrieve existing and past members (users, groups, or sites) of an adaptive scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Added in the Scope details State column denotes current scope membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
+      "quote": "Review the **State** column in the list that shows **Added** for members within the adaptive scope or **Removed** if the member was previously in the adaptive scope but removed now they no longer match the scope query.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Scope details can take up to five days to reflect query and membership changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
+      "quote": "Adaptive scope query changes can take up to five days to become effective and reflected in the scope details view of the Adaptive Scopes page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The default membership command page returns at most 10,000 members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-adaptivescopemembers",
+      "quote": "For larger scopes, only the first 10,000 current members are included, and the first object in the response contains metadata with a watermark that can be used to request subsequent pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "The returned Watermark is passed to PageCookie to retrieve subsequent membership pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-adaptivescopemembers",
+      "quote": "To retrieve the next page, pass the Watermark value to the PageCookie parameter in your next invocation of the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Settings > Roles and groups > Role groups > role group > Edit > Choose users reaches role-group membership assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "Select **Settings** ... select **Roles and groups**, then select **Role groups** ... Select the *Communication Compliance* role group, then select **Edit**. ... Select **Choose users**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" assigns a user to a role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "The Identity parameter specifies the role group to add a member to. ... The Member parameter specifies who you want to add to the role group. ... User ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Advanced user and group queries can be validated independently with Get-Recipient or Get-Mailbox in Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
+      "quote": "Use either Get-Recipient, Get-Mailbox, or Get-User with the *-Filter* parameter and your OPATH query for the adaptive scope enclosed in curly brackets ... You can determine whether to use Get-Mailbox, Get-Recipient, or Get-User ...",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls: paragraph after table",
+      "type": "behaviour",
+      "claim": "A scope is configured separately from policies and is reusable, including for retention and auto-labeling policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
+      "quote": "When you create a communication compliance policy, a policy for retention, or an auto-labeling policy, you can add an adaptive scope for your policy. ... As a reusable configuration element, the same adaptive scope can be used for other compliance policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls: paragraph after table",
+      "type": "behaviour",
+      "claim": "Editing a scope's query changes every policy that uses it.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"adaptive scope\" \"changes\" \"policies\" \"edit\"; \"purview\" \"adaptive scopes\" \"edit\" \"policies\"; \"adaptive scope\" \"all policies\". Read adaptive scopes and policy settings; reuse is documented, but no passage explicitly states this universal editing effect.",
+      "severity": "major",
+      "fix": "Replace 'so editing a scope's query changes every policy that uses it' with 'so check other policies that reuse a scope before editing its query'. This retains the supported reuse premise and makes the consequence administrative advice rather than an undocumented universal behaviour."
     },
     {
       "n": 58,
@@ -660,31 +660,31 @@
       "claim": "Monitored users see nothing different when adaptive scoping is used.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: communication compliance adaptive scopes monitored users notification experience. Read adaptive scopes, policy settings, setup and solution overview; none states that monitored users see nothing different when adaptive scoping is selected.",
+      "quote": "Searched: communication compliance adaptive scopes monitored users notification experience. Read adaptive scopes, setup, policy settings and solution overview; no passage states that monitored users see nothing different when adaptive scoping is selected.",
       "severity": "minor",
-      "fix": "Remove '; monitored users see nothing different' from the impact rationale. Retain the low-impact judgement and its administrator-focused explanation."
+      "fix": "Remove '; monitored users see nothing different' from the impact rationale. Retain the low-impact judgement and the administrator-focused explanation."
     },
     {
       "n": 59,
       "where": "Governance guidance: Before rollout, third bullet",
       "type": "consistency",
-      "claim": "Every control the governance checklist instructs readers to use is represented in the controls table.",
+      "claim": "Every control the governance checklist tells readers to use is represented in the controls table.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Validate each advanced query in Exchange Online PowerShell with Get-Recipient or Get-Mailbox before creating the scope. ... Controls cover policy selection, scope creation, membership retrieval and role-group assignment, not independent query validation.",
+      "quote": "Validate each advanced query in Exchange Online PowerShell with Get-Recipient or Get-Mailbox before creating the scope. ... Controls cover policy scope selection, scope creation, membership retrieval and role-group assignment, not independent query validation.",
       "severity": "minor",
-      "fix": "The third Before rollout bullet instructs independent query validation with Get-Recipient or Get-Mailbox, which has no controls-table row. Remove that checklist bullet; retain the existing query-validation advice in Risk assessment."
+      "fix": "Remove the third Before rollout bullet, which instructs independent query validation with Get-Recipient or Get-Mailbox without a corresponding controls-table row. Retain the existing query-validation advice in Risk assessment."
     }
   ],
   "precheck": {
-    "at": "2026-12-14T19:48:46.543Z",
+    "at": "2026-12-24T08:07:48.302Z",
     "summary": {
       "links": 11,
-      "unreachable": 0,
+      "unreachable": 10,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 4,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 3,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -695,53 +695,53 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-policies",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-configure",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-supervisoryreviewrule",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-solution-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-adaptivescope",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-adaptivescopemembers",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -750,7 +750,7 @@
         "side": "ui",
         "governs": "Whether a Communication Compliance policy covers users through adaptive scopes",
         "docs": "https://learn.microsoft.com/purview/communication-compliance-configure",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Communication Compliance",
           "Policies",
@@ -760,37 +760,50 @@
           "Choose users and groups",
           "Select adaptive scopes"
         ],
-        "missing": []
+        "missing": [
+          "Communication Compliance",
+          "Policies",
+          "Create policy",
+          "Custom policy",
+          "Choose users and reviewers",
+          "Choose users and groups",
+          "Select adaptive scopes"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which users or groups an adaptive scope's query matches",
         "docs": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Roles and scopes",
           "Adaptive scopes",
           "+ Create scope"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Roles and scopes",
+          "Adaptive scopes",
+          "+ Create scope"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which users or groups an adaptive scope's query matches",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-adaptivescope",
-        "reachable": true,
+        "reachable": false,
         "token": "New-AdaptiveScope",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Current membership of an adaptive scope",
         "docs": "https://learn.microsoft.com/purview/purview-adaptive-scopes",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Roles and scopes",
@@ -799,23 +812,30 @@
           "Details",
           "Scope details"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Roles and scopes",
+          "Adaptive scopes",
+          "scope",
+          "Details",
+          "Scope details"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Current membership of an adaptive scope",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-adaptivescopemembers",
-        "reachable": true,
+        "reachable": false,
         "token": "Get-AdaptiveScopeMembers",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Who can configure Communication Compliance policies and settings",
         "docs": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Roles and groups",
@@ -824,16 +844,23 @@
           "Edit",
           "Choose users"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Roles and groups",
+          "Role groups",
+          "role group",
+          "Edit",
+          "Choose users"
+        ]
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Who can configure Communication Compliance policies and settings",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-RoleGroupMember",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -853,6 +880,12 @@
     },
     {
       "date": "2026-11-27",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

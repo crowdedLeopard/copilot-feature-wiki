@@ -82,15 +82,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 65 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 63
+  claims: 68
+  confirmed: 66
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -196,10 +198,10 @@ cost: Low. The only cost the sources show is analyst and admin time; Defender fo
 impact: Low. Security analysts who investigate identities in the Microsoft Defender portal notice it; nothing in the sources reaches end users.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: There is no change to autonomy or actions from this timeline update. | Found: Searched: '"identity" "timeline" "remediation" "no change"'; read roadmap, investigate-users and the January 2026 what's-new excerpt. They describe the view and remediation actions but do not establish unchanged action behaviour across this update. | Fix: Remove 'No change:' from the Autonomy & actions bullet, retaining the descriptions of the Timeline tab and the separate Overview Actions menu.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: There is no change to autonomy or actions from this timeline update. | Found: Searched: '"identity" "timeline" "remediation" "no change"'; read roadmap, investigate-users and the January 2026 what's-new excerpt. They describe the timeline and remediation actions but do not establish unchanged action behavior across this update. | Fix: Remove 'No change:' from the Autonomy & actions bullet, retaining the descriptions of the Timeline tab and the separate Overview Actions menu.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: Every control the governance checklist asks readers to review has a corresponding controls-table row. | Found: Checklist: 'Check the data sources and Defender for Identity scopes in each unified RBAC assignment.' Table: role/data-source assignment and timeline on/off switch; no identity-scoping row. | Fix: Replace the checklist sentence with 'Check the data sources in each unified RBAC assignment.' Retain the following sentences about custom-role limitations.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: Every control that the governance checklist asks readers to review has a corresponding controls-table row. | Found: Checklist: 'Check the data sources and Defender for Identity scopes in each unified RBAC assignment.' Table: role/data-source assignment and timeline on/off switch; no identity-scoping row. | Fix: Replace the checklist sentence with 'Check the data sources in each unified RBAC assignment.' Retain the following sentences about custom-role limitations.
 -->

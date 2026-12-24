@@ -118,16 +118,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 61 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 59 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 59
-  confirmed: 57
-  unconfirmed: 1
+  confirmed: 56
+  unconfirmed: 2
   contradicted: 1
   attempts: 0
   hash: "b081dbb95482ba892b5033bac3e64b59"
@@ -226,11 +228,13 @@ cost: Low. Communication Compliance is included in Microsoft 365 E5 and the othe
 impact: Low. Only compliance administrators building Communication Compliance policies notice it; monitored users see nothing different.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Governance controls: paragraph after table / behaviour: Editing a scope's query changes every policy that uses it. | Found: Searched: "adaptive scope" "changes" "policies" "edit"; "purview" "adaptive scopes" "edit" "policies"; "adaptive scope" "all policies". Read adaptive scopes and policy settings; reuse is documented, but no passage explicitly states this universal editing effect. | Fix: Replace 'so editing a scope's query changes every policy that uses it' with 'so check other policies that reuse a scope before editing its query'. This retains the supported reuse premise and makes the consequence administrative advice rather than an undocumented universal behaviour.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Out of scope / applicability: SharePoint sites and OneDrive accounts are unsupported for Communication Compliance adaptive scopes. | Found: For communication compliance policies: SharePoint sites and OneDrive accounts aren't supported. | Fix: Keep the exclusion, but append: 'The Communication Compliance permissions page inconsistently says SharePoint sites can only be segmented through adaptive scopes; the adaptive scopes page explicitly excludes them.' Cite https://learn.microsoft.com/purview/communication-compliance-permissions. | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
-- [supported, minor] controls[1].ui; Governance guidance: At rollout; Governance controls table / admin-path: Settings > Roles and scopes > Adaptive scopes > + Create scope opens scope creation in the Microsoft Purview portal. | Found: Sign in to the Microsoft Purview portal > **Settings** > **Roles and scopes** > **Adaptive scopes**. ... On the **Adaptive scopes** page, select **+ Create scope**. | Fix: Keep the path and append to controls[1].note and the rendered row: 'In the wizard, keep Full directory when not restricting by administrative units, select Users or Microsoft 365 Groups, then select attributes and enter their values to build membership.' The printed route stops at scope creation rather than the query control. | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
-- [unsupported, minor] rationale: impact / behaviour: Monitored users see nothing different when adaptive scoping is used. | Found: Searched: communication compliance adaptive scopes monitored users notification experience. Read adaptive scopes, policy settings, setup and solution overview; none states that monitored users see nothing different when adaptive scoping is selected. | Fix: Remove '; monitored users see nothing different' from the impact rationale. Retain the low-impact judgement and its administrator-focused explanation.
-- [contradicted, minor] Governance guidance: Before rollout, third bullet / consistency: Every control the governance checklist instructs readers to use is represented in the controls table. | Found: Validate each advanced query in Exchange Online PowerShell with Get-Recipient or Get-Mailbox before creating the scope. ... Controls cover policy selection, scope creation, membership retrieval and role-group assignment, not independent query validation. | Fix: The third Before rollout bullet instructs independent query validation with Get-Recipient or Get-Mailbox, which has no controls-table row. Remove that checklist bullet; retain the existing query-validation advice in Risk assessment.
+- [supported, minor] What's changing; Scope: Out of scope / applicability: SharePoint sites and OneDrive accounts are unsupported for Communication Compliance adaptive scopes. | Found: For communication compliance policies: ... SharePoint sites and OneDrive accounts aren't supported. | Fix: Keep the exclusion and append: 'The Communication Compliance permissions page inconsistently says SharePoint sites can only be segmented through adaptive scopes; the adaptive scopes page explicitly excludes them.' Cite https://learn.microsoft.com/purview/communication-compliance-permissions. | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: At rollout / admin-path: Settings > Roles and scopes > Adaptive scopes > + Create scope opens adaptive-scope creation in the Microsoft Purview portal. | Found: Sign in to the Microsoft Purview portal > **Settings** > **Roles and scopes** > **Adaptive scopes**. ... On the **Adaptive scopes** page, select **+ Create scope**. | Fix: Keep the path and append to controls[1].note and the rendered row: 'In the wizard, keep Full directory when not restricting by administrative units, select Users or Microsoft 365 Groups, then select attributes and enter their values to build membership.' The printed route stops before the query configuration. | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
+- [unsupported, minor] rationale: impact / behaviour: Monitored users see nothing different when adaptive scoping is used. | Found: Searched: communication compliance adaptive scopes monitored users notification experience. Read adaptive scopes, setup, policy settings and solution overview; no passage states that monitored users see nothing different when adaptive scoping is selected. | Fix: Remove '; monitored users see nothing different' from the impact rationale. Retain the low-impact judgement and the administrator-focused explanation.
+- [contradicted, minor] Governance guidance: Before rollout, third bullet / consistency: Every control the governance checklist tells readers to use is represented in the controls table. | Found: Validate each advanced query in Exchange Online PowerShell with Get-Recipient or Get-Mailbox before creating the scope. ... Controls cover policy scope selection, scope creation, membership retrieval and role-group assignment, not independent query validation. | Fix: Remove the third Before rollout bullet, which instructs independent query validation with Get-Recipient or Get-Mailbox without a corresponding controls-table row. Retain the existing query-validation advice in Risk assessment.
 -->

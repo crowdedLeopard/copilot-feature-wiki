@@ -3,7 +3,7 @@
   "roadmapId": 336046,
   "title": "Microsoft Purview Communication Compliance: external address conditions, OR logic and condition testing",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-24",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,62 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 67,
-    "confirmed": 67,
+    "claims": 66,
+    "confirmed": 66,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The roadmap facts, licensing and documented policy capabilities are supported. Minor corrections should fill out the wizard routes and acknowledge conflicting Microsoft documentation about PowerShell; no automation for selecting the new builder or running its tests was established.",
+  "summary": "The briefing passes: its roadmap facts, licensing, condition controls and preview limitations are supported. Minor corrections should expand the two wizard routes and acknowledge conflicting Microsoft documentation about PowerShell management.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; title",
+      "where": "title; front matter: products; What's changing",
       "type": "record",
-      "claim": "Microsoft plans conditions detecting messages sent to external email addresses.",
+      "claim": "This item concerns enhanced policy conditions in Microsoft Purview Communication Compliance.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "our updated policy conditions enable the detection of messages sent and received both to and from external email addresses",
+      "quote": "Microsoft Purview compliance portal: Communication Compliance - Enhanced Policy Conditions",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; title",
-      "type": "record",
-      "claim": "Microsoft plans conditions detecting messages received from external email addresses.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "our updated policy conditions enable the detection of messages sent and received both to and from external email addresses",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; What's changing; title",
-      "type": "record",
-      "claim": "The planned OR capability combines multiple conditions within one policy.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "with the new OR condition capability, you can combine multiple conditions within the same policy",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "summary; What's changing; title",
-      "type": "record",
-      "claim": "The roadmap describes testing conditions with sample messages before implementing them.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "we've introduced the ability to test conditions before implementing them. By using sample messages, you can evaluate how your conditions will perform",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -80,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: targetDate; summary; What's changing; Open questions",
+      "n": 3,
+      "where": "summary; front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "December CY2026 is the roadmap target, not a committed rollout date.",
+      "claim": "The roadmap target is December CY2026, not a committed rollout date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"December CY2026\"",
@@ -91,40 +58,7 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: clouds; summary; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [ \"GCC\", \"GCC High\", \"DoD\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Web\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
+      "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -135,10 +69,43 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 5,
+      "where": "summary; front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"GCC\",\n    \"GCC High\",\n    \"DoD\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified on 2026-10-28T23:04:31.",
+      "claim": "The roadmap record was modified on October 28, 2026 at 23:04:31.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-10-28T23:04:31\"",
@@ -146,19 +113,129 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Scope",
-      "type": "absence",
-      "claim": "The cited Communication Compliance guidance describes the conditions without identifying their cloud availability.",
+      "n": 9,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans conditions detecting messages sent to and received from external email addresses.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Communication Compliance enhanced policy conditions GCC High DoD default condition builder licensing meter; read condition-builder sections in communication-compliance-policies and test-conditions section in communication-compliance-configure; neither specifies government-cloud availability.",
+      "source": "roadmap record",
+      "quote": "our updated policy conditions enable the detection of messages sent and received both to and from external email addresses",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "Microsoft plans OR logic for combining multiple conditions within one policy.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "with the new OR condition capability, you can combine multiple conditions within the same policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans testing conditions with sample messages before implementation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "we've introduced the ability to test conditions before implementing them. By using sample messages, you can evaluate how your conditions will perform",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: final paragraph",
+      "type": "record",
+      "claim": "The roadmap description uses the word introduced for condition testing despite its In development status.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "we've introduced the ability to test conditions before implementing them.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; Scope",
+      "where": "front matter: defaultState; summary; Why it matters; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not stated the arrival default for these changes in the government clouds, so defaultState is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Communication Compliance enhanced policy conditions GCC GCC High DoD default existing policies rollout. Read roadmap, policies, configure and GCC High planning pages; no government-cloud arrival default was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The conditions are options within licensed Communication Compliance policies, making included the applicable licensing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-plan",
+      "quote": "Users covered by Communication Compliance policies must have either a Microsoft Purview Suite (formerly known as Microsoft 365 E5 Compliance) license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Learn names Microsoft Purview Suite, formerly Microsoft 365 E5 Compliance, as one qualifying licence for covered users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-plan",
+      "quote": "Users covered by Communication Compliance policies must have either a Microsoft Purview Suite (formerly known as Microsoft 365 E5 Compliance) license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Learn names Office 365 Enterprise E3 with the Advanced Compliance add-on as another qualifying licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-plan",
+      "quote": "an Office 365 Enterprise E3 license with the Advanced Compliance add-on",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Learn names an Office 365 Enterprise E5 subscription as another qualifying entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-plan",
+      "quote": "or be included in an Office 365 Enterprise E5 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a licence specific to the enhanced conditions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Communication Compliance condition builder testing conditions license price meter. Read communication-compliance-plan and communication-compliance-configure subscription requirements; neither names a licence specific to these conditions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a meter specific to these enhanced policy conditions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Communication Compliance condition builder testing conditions license price meter. Read policies, plan and configure, including Subscriptions and billing; no separate condition-builder or sample-message-test meter was identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope: Which policies",
       "type": "behaviour",
       "claim": "Learn recommends the condition builder for new policies.",
       "status": "supported",
@@ -168,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 21,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
       "claim": "The condition builder supports compound conditions using AND, OR and NOT.",
@@ -179,51 +256,29 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing",
+      "n": 22,
+      "where": "What's changing; Scope: Which policies",
       "type": "behaviour",
-      "claim": "The new-policy condition for external senders is named Sender is.",
+      "claim": "Sender is corresponds to Message is received from any of these external email addresses in existing policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
-      "quote": "Sender is | Apply the policy to include or exclude messages received or not received from specific external email addresses",
+      "quote": "| **Message is received from any of these external email addresses** **Message is not received from any of these external email addresses** | **Sender is** |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing",
+      "n": 23,
+      "where": "What's changing; Scope: Which policies",
       "type": "behaviour",
-      "claim": "The new-policy condition for external recipients is named Recipient is.",
+      "claim": "Recipient is corresponds to Message is sent to any of these external email addresses in existing policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
-      "quote": "Recipient is | Apply the policy to include or exclude messages sent or not sent to specific external email addresses",
+      "quote": "| **Message is sent to any of these external email addresses** **Message is not sent to any of these external email addresses** | **Recipient is** |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Scope",
-      "type": "behaviour",
-      "claim": "The existing-policy equivalent is Message is received from any of these external email addresses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
-      "quote": "Message is received from any of these external email addresses",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Scope",
-      "type": "behaviour",
-      "claim": "The existing-policy equivalent is Message is sent to any of these external email addresses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
-      "quote": "Message is sent to any of these external email addresses",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
+      "n": 24,
       "where": "What's changing; controls[1].note; Open questions",
       "type": "behaviour",
       "claim": "Learn labels condition testing as preview.",
@@ -234,54 +289,43 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Why it matters; controls[1].note; Governance guidance",
+      "n": 25,
+      "where": "What's changing; controls[1].note; Governance guidance: At rollout; Open questions",
       "type": "behaviour",
       "claim": "Testing currently supports only Content matches any of these classifiers and Content contains any of these sensitive info types.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "Currently, you can only test the following conditions: Content matches any of these classifiers; Content contains any of these sensitive info types",
+      "quote": "Currently, you can only test the following conditions:\n\n- Content matches any of these classifiers\n- Content contains any of these sensitive info types",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "front matter: defaultState; summary; Why it matters; Open questions; rationale: risk",
+      "n": 26,
+      "where": "What's changing; Scope: Clouds and platform; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated the arrival behaviour of this government-cloud roadmap release, so its default state is unknown.",
+      "claim": "The cited feature documentation and GCC High Communication Compliance table do not establish which government clouds have these three changes.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Communication Compliance enhanced policy conditions default GCC; read roadmap, communication-compliance-policies, communication-compliance-configure and GCC High planning table. General opt-in/template behaviour is documented, but no government-cloud arrival or migration default is stated.",
+      "quote": "Searched: Communication Compliance enhanced policy conditions GCC GCC High DoD default existing policies rollout. Read policies, configure and the GCC High planning table; none assigns these enhanced conditions to specific clouds.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Why it matters; rationale: risk",
+      "n": 27,
+      "where": "Why it matters: second paragraph; rationale: risk",
       "type": "absence",
-      "claim": "No cited source says this release changes existing policies automatically.",
+      "claim": "No source found says arrival of these changes automatically alters existing policies.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Communication Compliance enhanced policy conditions default GCC; read roadmap and new/existing policy and condition-builder sections of communication-compliance-policies. They distinguish new and existing conditions but describe no automatic conversion for this release.",
+      "quote": "Searched: Communication Compliance enhanced policy conditions GCC GCC High DoD default existing policies rollout. Read roadmap, policies and configure; documentation distinguishes existing and new policies without announcing automatic conversion.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Risk assessment: Data exposure",
+      "n": 28,
+      "where": "Risk assessment: Data exposure; Why it matters",
       "type": "behaviour",
-      "claim": "External sender conditions detect messages coming from outside the organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
-      "quote": "Use this condition to detect only messages that come from outside the organization (messages that cross the firewall).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "External recipient conditions detect messages sent outside the organisation.",
+      "claim": "The external sent-to condition detects only messages sent outside the organization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
       "quote": "Use this condition to detect only messages that are sent outside the organization (messages that cross the firewall).",
@@ -289,19 +333,30 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 29,
+      "where": "Risk assessment: Data exposure; Why it matters",
+      "type": "behaviour",
+      "claim": "The external received-from condition detects only messages coming from outside the organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "Use this condition to detect only messages that come from outside the organization (messages that cross the firewall).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "default",
-      "claim": "Communication Compliance usernames are pseudonymised by default.",
+      "claim": "Communication Compliance usernames are pseudonymized by default.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-plan",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
       "quote": "Usernames are pseudonymized by default, role-based access controls are built in, investigators are opted in by an admin",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Risk assessment: Data exposure; Scope",
+      "n": 31,
+      "where": "Risk assessment: Data exposure; Scope: Prerequisites",
       "type": "role",
       "claim": "Reviewers must be assigned in each policy they investigate.",
       "status": "supported",
@@ -311,18 +366,18 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "controls[0].note; Scope; Governance controls",
+      "n": 32,
+      "where": "controls[0].note; Scope: Who configures; Governance controls",
       "type": "role",
-      "claim": "Communication Compliance and Communication Compliance Admins role groups can configure policies and settings.",
+      "claim": "The Communication Compliance and Communication Compliance Admins role groups can configure policies and settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "Configure policies and settings | Yes | Yes | No | No | No",
+      "quote": "| Configure policies and settings | Yes | Yes | No | No | No |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 33,
       "where": "controls[1].note; Risk assessment: Security & identity; Scope; Governance controls",
       "type": "role",
       "claim": "Condition testing requires membership of Communication Compliance Admins or Communication Compliance.",
@@ -333,30 +388,30 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 34,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Authors can type sample messages into the Test policy conditions pane.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "In the Test policy conditions pane ... Select the Enter messages to test option, then enter some messages that you expect the policy to detect.",
+      "quote": "In the Test policy conditions pane that appears on the right side of the page, do one of the following actions:\n\n- Select the Enter messages to test option, then enter some messages that you expect the policy to detect.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 35,
       "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Authors can upload sample messages as a .txt file.",
+      "claim": "Authors can upload a .txt file containing sample messages for condition testing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "If you have a .txt file that includes a list of messages to detect ... select Upload file to upload your text file.",
+      "quote": "If you have a .txt file that includes a list of messages to detect, select the Upload a file to test whether the trainable classifiers detects the matching elements you specified option, then select Upload file to upload your text file.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 36,
+      "where": "Risk assessment: Autonomy & actions; Why it matters",
       "type": "behaviour",
       "claim": "Communication Compliance policies identify communications for analysis by internal or external reviewers.",
       "status": "supported",
@@ -366,21 +421,21 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 37,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "The sources describe no automatic remediation tied to these enhanced conditions.",
+      "claim": "The sources describe no automatic remediation newly tied to these enhanced conditions.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Communication Compliance enhanced policy conditions default GCC; examined automatic/remediation passages in communication-compliance-policies and testing/remediation steps in communication-compliance-configure. These condition changes identify matches; no automatic remediation is specified.",
+      "quote": "Searched: Communication Compliance automatic remediation conditions. Read policies and configure and search excerpts for investigate-remediate and workflow; remediation follows reviewer actions, with no autonomous remediation introduced by these conditions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 38,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Exceptions in the condition builder are replaced with a NOT condition.",
+      "claim": "The condition builder replaces exceptions with NOT conditions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
       "quote": "All exceptions in the condition builder are replaced with a NOT condition.",
@@ -388,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 39,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "A NOT condition must be inside a nested group.",
+      "claim": "A NOT condition must be included within a nested group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
       "quote": "You must include the NOT condition within a nested group.",
@@ -399,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 40,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Using both AND and OR in a condition requires a separate group for each operator.",
+      "claim": "Using AND and OR in the same condition requires a separate group for each operator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
       "quote": "To use multiple operators (both AND and OR) in the same condition, you must create a separate group for each operator.",
@@ -410,7 +465,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 41,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Quick Summary displays a simplified summary of a built condition.",
@@ -421,7 +476,7 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 42,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Learn says email messages can take approximately 24 hours to fully process in a policy.",
@@ -432,87 +487,21 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The planning page names Microsoft Purview Suite, formerly Microsoft 365 E5 Compliance, as a qualifying licence for covered users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-plan",
-      "quote": "Users covered by Communication Compliance policies must have either a Microsoft Purview Suite (formerly known as Microsoft 365 E5 Compliance) license",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The planning page also qualifies Office 365 Enterprise E3 with the Advanced Compliance add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-plan",
-      "quote": "an Office 365 Enterprise E3 license with the Advanced Compliance add-on",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The planning page also qualifies users included in an Office 365 Enterprise E5 subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-plan",
-      "quote": "or be included in an Office 365 Enterprise E5 subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The conditions use the product's qualifying licensing, represented as included rather than an independently licensed new product.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-plan",
-      "quote": "Users covered by Communication Compliance policies must have either a Microsoft Purview Suite ... license, an Office 365 Enterprise E3 license with the Advanced Compliance add-on, or be included in an Office 365 Enterprise E5 subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No licence or meter specific to these enhanced policy conditions is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Communication Compliance conditions licensing billing; Communication Compliance enhanced policy conditions GCC High DoD default condition builder licensing meter. Read communication-compliance-plan and communication-compliance-configure subscriptions/billing; no conditions-specific entitlement or meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 43,
       "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The cited Communication Compliance subscription and billing section does not mention these enhanced conditions.",
+      "type": "cost",
+      "claim": "Detecting inappropriate or risky interactions for non-Microsoft 365 AI data requires enabling pay-as-you-go billing.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Communication Compliance conditions licensing billing; read Subscriptions and billing in communication-compliance-configure. It names supported subscriptions and non-Microsoft 365 AI pay-as-you-go, not enhanced policy conditions.",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "Additionally, to detect inappropriate or risky interactions for non-Microsoft 365 AI data, you need to enable pay-as-you-go billing in your organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
       "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Detecting inappropriate or risky interactions in non-Microsoft 365 AI data requires enabling pay-as-you-go billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "to detect inappropriate or risky interactions for non-Microsoft 365 AI data, you need to enable pay-as-you-go billing in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Microsoft 365 Copilot data has no corresponding pay-as-you-go billing requirement.",
+      "claim": "Learn states no pay-as-you-go requirement for detecting inappropriate or risky interactions in Microsoft 365 Copilot data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
       "quote": "There aren't any pay-as-you-go billing requirements or charges for Microsoft 365 detecting inappropriate or risky interaction for Microsoft 365 Copilot data.",
@@ -520,32 +509,21 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 45,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The cited billing guidance does not link that AI-data charge to the enhanced condition builder or its tests.",
+      "claim": "No source found attaches that AI-data billing requirement to the enhanced policy conditions themselves.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Communication Compliance conditions licensing billing; read communication-compliance-configure billing and test-conditions sections and communication-compliance-policies builder section. Billing is stated for non-Microsoft 365 AI data, not for selecting or testing the enhanced conditions.",
+      "quote": "Searched: Communication Compliance condition builder testing conditions license price meter. Read configure Subscriptions and billing, plan licensing and policies condition-builder sections; billing is described for non-Microsoft 365 AI data, not for selecting these conditions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "The Communication Compliance rows of the cited GCC High planning table do not name these enhanced conditions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Communication Compliance enhanced policy conditions GCC High DoD default condition builder licensing meter; read all Communication Compliance rows of plan-for-microsoft-purview-gcc-high-deployments. No external-address, OR-builder or sample-condition-testing row appears.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Scope; Governance controls; Open questions",
+      "n": 46,
+      "where": "Scope: Which policies; Governance controls; Open questions",
       "type": "default",
-      "claim": "The general Learn instructions require opting into the condition builder by turning on Condition builder in Conditions.",
+      "claim": "The general Learn instructions require opting into the condition builder in the Conditions section for a new custom policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
       "quote": "To use the condition builder, you must first opt in. To do this, in the Conditions section, above the existing condition builder, turn the Condition builder option on.",
@@ -553,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[0].note; Scope; Governance controls",
+      "n": 47,
+      "where": "controls[0].note; Scope: Which policies; Governance controls",
       "type": "default",
-      "claim": "New policies created from templates automatically use the condition builder.",
+      "claim": "New policies based on templates use the condition builder automatically.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
       "quote": "If you create a new policy by using a template, you don't have to opt in to the condition builder. Communication Compliance automatically uses the condition builder for new policies based on templates.",
@@ -564,84 +542,73 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 48,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
       "claim": "Communication Compliance requires the audit log to be enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "Step 2 (required): Enable the audit log. Communication Compliance requires audit logs to show alerts and log remediation actions that reviewers take.",
+      "quote": "Step 2 (required): Enable the audit log\n\nCommunication Compliance requires audit logs to show alerts and log remediation actions that reviewers take.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Prerequisites",
+      "type": "role",
+      "claim": "Reviewers must have mailboxes hosted on Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "Reviewers are individual users and all reviewers must have mailboxes hosted on Exchange Online.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The builder is at Communication Compliance > Policies > Create policy > Custom policy > Choose conditions and review percentage > Conditions > Condition builder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "in the Conditions section, above the existing condition builder, turn the Condition builder option on.",
+      "severity": "minor",
+      "fix": "Expand the path to 'Communication Compliance > Policies > Create policy > Custom policy > Name and describe your policy > Choose users and reviewers > Choose locations to detect communications > Choose conditions and review percentage > Conditions > Condition builder'. The omitted wizard pages are documented at https://learn.microsoft.com/purview/communication-compliance-configure. Note that 'Admin units (preview)' appears before 'Choose users and reviewers' when the organization has admin units. Keep the existing docs link for the final control."
     },
     {
       "n": 51,
-      "where": "Scope: Prerequisites",
-      "type": "role",
-      "claim": "Reviewers must have Exchange Online mailboxes.",
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Testing is at Communication Compliance > Policies > Create policy > Custom policy > Conditions and percentage > Test your conditions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-plan",
-      "quote": "All reviewers must have mailboxes hosted on Exchange Online",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "Select Create policy, then select Custom policy.\nOn the Conditions and percentage page, after entering your conditions, select Test your conditions.",
+      "severity": "minor",
+      "fix": "Expand the path to 'Communication Compliance > Policies > Create policy > Custom policy > Name and describe your policy > Choose users and reviewers > Choose locations to detect communications > Conditions and percentage > Test your conditions'. Note that 'Admin units (preview)' appears before 'Choose users and reviewers' when the organization has admin units. Retain the explanation that Learn uses different names for the conditions page. Source: https://learn.microsoft.com/purview/communication-compliance-configure."
     },
     {
       "n": 52,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Learn describes testing a pilot policy for several days before wider deployment.",
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft documents no automation operation for selecting the new condition builder for a policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "Typically, you need to create a pilot policy and test it for several days before rolling the policy out to the wider organization.",
+      "source": null,
+      "quote": "Searched: Communication Compliance condition builder Test your conditions API Graph PowerShell supervisoryreviewrule; Communication Compliance Graph conditions. Read policies, TCM overview/resources and Set-SupervisoryReviewRule; no operation selects the new builder.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The condition builder is reached through Communication Compliance > Policies > Create policy > Custom policy > Choose conditions and review percentage > Conditions > Condition builder.",
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft documents no automation operation for the policy sample-message condition test.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
-      "quote": "in the Conditions section, above the existing condition builder, turn the Condition builder option on.",
-      "severity": "minor",
-      "fix": "Expand the path to 'Communication Compliance > Policies > Create policy > Custom policy > Name and describe your policy > Choose users and reviewers > Choose locations to detect communications > Choose conditions and review percentage > Conditions > Condition builder'. Note that 'Admin units (preview)' appears before 'Choose users and reviewers' when admin units exist. The intervening wizard pages are in https://learn.microsoft.com/purview/communication-compliance-configure, already cited; keep the existing docs link for the final control."
+      "source": null,
+      "quote": "Searched: Communication Compliance test API; Communication Compliance condition builder Test your conditions API Graph PowerShell supervisoryreviewrule. Read configure, policies, TCM overview/resources and Set-SupervisoryReviewRule; no sample-message test operation found.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 54,
-      "where": "controls[0].api; Governance controls table",
-      "type": "absence",
-      "claim": "No documented automation was established for selecting the new condition builder and configuring its enhanced condition groups.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Communication Compliance condition builder Graph API PowerShell; Communication Compliance condition builder Test your conditions PowerShell Set-SupervisoryReviewRule Condition Microsoft Graph API. Read Set-SupervisoryReviewRule and TCM resources/overview; no new-builder selection is documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Condition testing is reached through Communication Compliance > Policies > Create policy > Custom policy > Conditions and percentage > Test your conditions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "Select Create policy, then select Custom policy. ... On the Conditions and percentage page, after entering your conditions, select Test your conditions.",
-      "severity": "minor",
-      "fix": "Expand the path to 'Communication Compliance > Policies > Create policy > Custom policy > Name and describe your policy > Choose users and reviewers > Choose locations to detect communications > Conditions and percentage > Test your conditions'. Note that 'Admin units (preview)' appears before 'Choose users and reviewers' when admin units exist. Retain the explanation that Learn uses differing names for the conditions page."
-    },
-    {
-      "n": 56,
-      "where": "controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "No documented API or PowerShell operation runs the sample-message condition tests.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Communication Compliance Test your conditions API PowerShell; Communication Compliance condition builder Test your conditions PowerShell Set-SupervisoryReviewRule Condition Microsoft Graph API. Read configure testing steps, Set-SupervisoryReviewRule and TCM reference; no test operation is documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
       "where": "Governance controls; Open questions",
       "type": "behaviour",
       "claim": "The cited product guidance says PowerShell cannot create or manage Communication Compliance policies.",
@@ -649,35 +616,46 @@
       "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
       "quote": "PowerShell isn't supported for creating and managing Communication Compliance policies. To create and manage these policies, use the policy management controls in the Communication Compliance solution.",
       "severity": "minor",
-      "fix": "Add: 'Microsoft documentation is not fully consistent: the Security & Compliance PowerShell reference documents Set-SupervisoryReviewRule with -Condition for modifying supervisory review rules, but does not document selecting the new condition builder or running its sample-message tests.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-supervisoryreviewrule?view=exchange-ps. Keep the narrowly scoped null automation sides; the older rule reference does not establish new-builder support."
+      "fix": "Add: 'Microsoft documentation is not fully consistent: the Security & Compliance PowerShell reference documents Set-SupervisoryReviewRule with -Condition for modifying supervisory review rules, but does not document selecting the new condition builder or running its sample-message tests.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-supervisoryreviewrule?view=exchange-ps. Keep the narrowly scoped null automation sides."
+    },
+    {
+      "n": 55,
+      "where": "Governance controls: first paragraph after table",
+      "type": "absence",
+      "claim": "No documented Graph operation was found that edits Communication Compliance policy conditions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Communication Compliance Graph conditions. Read TCM overview, supported Security and Compliance resources and policies; TCM lists a Condition field but its documented operations are snapshots and monitoring, not an operation applying condition edits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls: first paragraph after table",
+      "type": "behaviour",
+      "claim": "The TCM Security and Compliance reference lists a supervisoryReviewRule resource.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-securityandcompliance-resources",
+      "quote": "supervisoryReviewRule resource type\n\nThis resource configures a Supervision Review Rule in Security and Compliance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls: first paragraph after table",
+      "type": "behaviour",
+      "claim": "The supervisoryReviewRule resource has a Condition parameter for rule conditions and exceptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-securityandcompliance-resources",
+      "quote": "| Condition | Write | String | The Condition parameter specifies the conditions and exceptions for the rule. | - |",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 58,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "No Microsoft Graph operation is documented for editing these Communication Compliance policy conditions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Communication Compliance condition builder Graph API PowerShell; Communication Compliance condition builder Test your conditions PowerShell Set-SupervisoryReviewRule Condition Microsoft Graph API. Read TCM overview and supervisoryReviewRule reference; snapshots/monitors, not an editing operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Governance controls",
+      "where": "Governance controls: first paragraph after table",
       "type": "behaviour",
-      "claim": "The TCM reference lists supervisoryReviewRule with a Condition parameter.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-securityandcompliance-resources",
-      "quote": "supervisoryReviewRule resource type ... Condition | Write | String | The Condition parameter specifies the conditions and exceptions for the rule.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The TCM overview describes baselines, snapshots and drift monitoring.",
+      "claim": "The TCM API overview describes baselines, snapshots and configuration-drift monitoring.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/unified-tenant-configuration-management-api-overview",
       "quote": "The snapshot APIs in TCM allow administrators to extract the current tenant configuration settings. This process allows administrators to get a baseline that represents the desired tenant configuration and serves as the foundation for periodic tenant monitoring.",
@@ -685,32 +663,32 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Governance controls",
+      "n": 59,
+      "where": "Governance controls: first paragraph after table; Open questions",
       "type": "absence",
-      "claim": "The TCM reference does not state whether supervisoryReviewRule handles new condition-builder conditions.",
+      "claim": "The TCM documentation does not establish support for the new condition-builder conditions.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Communication Compliance condition builder Graph API PowerShell; searched TCM Security and Compliance resources text for supervisoryReviewRule, Condition and condition builder, and read TCM overview. Condition is listed, but new-builder support is not specified.",
+      "quote": "Searched: Communication Compliance condition builder Test your conditions API Graph PowerShell supervisoryreviewrule. Read supervisoryReviewRule parameters in utcm-securityandcompliance-resources and the TCM API overview; neither describes new-builder support.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Governance controls: role group membership",
+      "n": 60,
+      "where": "Governance controls: second paragraph after table",
       "type": "admin-path",
-      "claim": "Role group membership is edited in Microsoft Purview portal under Settings > Roles and groups > Role groups > role group > Edit > Choose users.",
+      "claim": "Role group membership is edited in the Purview portal through Settings > Roles and groups > Role groups > role group > Edit > Choose users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "Select Settings ... select Roles and groups, then select Role groups ... Select the Communication Compliance role group, then select Edit. ... Select Choose users",
+      "quote": "Select Settings in the upper-right corner of the page, select Roles and groups, then select Role groups in the left navigation pane.\nSelect the Communication Compliance role group, then select Edit.\nSelect Choose users",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Governance controls",
+      "n": 61,
+      "where": "Governance controls: second paragraph after table",
       "type": "behaviour",
-      "claim": "Role group permissions can take up to 30 minutes to apply.",
+      "claim": "Role group permission changes can take up to 30 minutes to apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
       "quote": "After configuring your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
@@ -718,57 +696,68 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Governance controls",
+      "n": 62,
+      "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Learn uses both Choose conditions and review percentage and Conditions and percentage for the policy conditions page.",
+      "claim": "Learn describes testing a pilot policy for several days before wider rollout.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "On the Choose conditions and review percentage page: ... On the Conditions and percentage page, after entering your conditions, select Test your conditions.",
+      "quote": "Typically, you need to create a pilot policy and test it for several days before rolling the policy out to the wider organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "rationale: impact",
+      "type": "absence",
+      "claim": "Neither the roadmap nor the cited Learn descriptions announces a scoped-user-facing change from these policy-authoring enhancements.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Communication Compliance enhanced policy conditions GCC GCC High DoD default existing policies rollout. Read roadmap, policies and configure; the described changes concern policy conditions and author testing, not a new scoped-user experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Communication Compliance subscription and billing section does not name these enhanced conditions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Communication Compliance condition builder testing conditions license price meter. Read communication-compliance-configure Subscriptions and billing; it discusses product licensing, AI-data billing and usage management, not these condition options.",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "rationale: risk",
-      "type": "absence",
-      "claim": "This roadmap item describes new ways to write conditions, not a new data source.",
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The condition builder selection is per policy rather than a tenant-wide switch.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Communication Compliance enhanced policy conditions users data sources. Read roadmap, communication-compliance-policies builder section and configure testing section; searched channel guidance excerpts. No added data source is described for these condition enhancements.",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "To use the condition builder, you must first opt in. To do this, in the Conditions section, above the existing condition builder, turn the Condition builder option on.",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
-      "where": "rationale: impact",
-      "type": "absence",
-      "claim": "The roadmap and Learn describe no change to the experience scoped users see from these enhancements.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Communication Compliance enhanced policy conditions users data sources. Read roadmap and policy-builder/test instructions in communication-compliance-policies and communication-compliance-configure. These describe policy-author controls, not a new scoped-user experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[0].note; Governance controls",
+      "where": "Governance controls: second paragraph after table",
       "type": "behaviour",
-      "claim": "The documented condition-builder selection is per policy rather than a tenant-wide selection.",
+      "claim": "Learn uses Choose conditions and review percentage in the creation steps and Conditions and percentage in the test instructions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
-      "quote": "To use the condition builder, you must first opt in. ... turn the Condition builder option on. If you create a new policy by using a template, you don't have to opt in to the condition builder.",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "On the Choose conditions and review percentage page:\nOn the Conditions and percentage page, after entering your conditions, select Test your conditions.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T19:48:48.514Z",
+    "at": "2026-12-24T08:07:48.751Z",
     "summary": {
       "links": 8,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -781,38 +770,38 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-policies",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-configure",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-plan",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/utcm-securityandcompliance-resources",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/unified-tenant-configuration-management-api-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/plan-for-microsoft-purview-gcc-high-deployments",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -821,7 +810,7 @@
         "side": "ui",
         "governs": "Whether a policy uses the condition builder (OR logic and external sender or recipient conditions)",
         "docs": "https://learn.microsoft.com/purview/communication-compliance-policies",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Communication Compliance",
           "Policies",
@@ -832,8 +821,13 @@
           "Condition builder"
         ],
         "missing": [
+          "Communication Compliance",
+          "Policies",
           "Create policy",
-          "Choose conditions and review percentage"
+          "Custom policy",
+          "Choose conditions and review percentage",
+          "Conditions",
+          "Condition builder"
         ]
       },
       {
@@ -841,7 +835,7 @@
         "side": "ui",
         "governs": "Testing policy conditions with sample messages before saving a policy",
         "docs": "https://learn.microsoft.com/purview/communication-compliance-configure",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Communication Compliance",
           "Policies",
@@ -850,7 +844,14 @@
           "Conditions and percentage",
           "Test your conditions"
         ],
-        "missing": []
+        "missing": [
+          "Communication Compliance",
+          "Policies",
+          "Create policy",
+          "Custom policy",
+          "Conditions and percentage",
+          "Test your conditions"
+        ]
       }
     ],
     "roadmapDrift": []
@@ -870,6 +871,12 @@
     },
     {
       "date": "2026-11-27",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"
