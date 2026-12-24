@@ -93,15 +93,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -197,8 +199,8 @@ cost: Low. Process mining is licensed as part of Power Automate, and no separate
 impact: Medium. Makers and analysts who build process mining dashboards see a new formula editor and new metrics in their cards.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table / command: PATCH to the versioned msdyn_pminferredtasks record endpoint with Content-Type application/json and ownerid@odata.bind set to a systemusers record updates ownership. | Found: Entity set path: [organization URI]/api/data/v9.2/msdyn_pminferredtasks; Operations supported: POSTGETPATCHDELETE; ownerid | principal | owner_msdyn_pminferredtask | Fix: Set controls[0].api.call and the rendered call to 'PATCH <organization-uri>/api/data/v9.2/msdyn_pminferredtasks(<msdyn_pminferredtaskid>)'. Add to controls[0].note and the rendered note: 'The request body sets ownerid through ownerid@odata.bind to systemusers(<new-owner-systemuserid>).'. The existing endpoint, header and body key are valid: the already-cited update guide documents Content-Type: application/json, the association guide documents @odata.bind, and the entity table reference documents updating ownerid as Assign. The pre-check's missing Content-Type match is not an API error. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/msdyn_pminferredtask
+- [supported, minor] controls[0].api; Governance controls table / command: PATCH to the versioned msdyn_pminferredtasks record endpoint with Content-Type application/json and an ownerid@odata.bind user reference changes ownership. | Found: Entity set path: [organization URI]/api/data/v9.2/msdyn_pminferredtasks; Operations supported: POSTGETPATCHDELETE; ownerid | principal | owner_msdyn_pminferredtask | Fix: Set controls[0].api.call and the rendered call to 'PATCH <organization-uri>/api/data/v9.2/msdyn_pminferredtasks(<msdyn_pminferredtaskid>)'. Add to controls[0].note and the rendered note: 'The request body sets ownerid through ownerid@odata.bind to systemusers(<new-owner-systemuserid>).'. The existing keys and JSON header are valid: the cited update guide documents Content-Type: application/json, the cited association guide documents @odata.bind, and the cited table reference documents updating ownerid as Assign. The pre-check's missing Content-Type match is not an API error. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/msdyn_pminferredtask
 -->

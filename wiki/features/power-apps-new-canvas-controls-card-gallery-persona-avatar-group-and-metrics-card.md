@@ -80,15 +80,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -195,9 +197,10 @@ cost: Low. Microsoft Learn lists no licence or meter for these controls, so the 
 impact: Medium. Makers building canvas apps notice first, and end users see the controls only in apps that makers choose to update.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model; summary; Cost and licensing; Open questions; rationale: cost / licensing: The licensing model is unknown because no licence specific to these controls is published. | Found: While Power Apps Premium, Power Apps per app plans, and the Power Apps per app pay-as-you-go meter that give premium Power Apps usage rights satisfy the requirement generally, use rights differ by license and by the context the app runs in. | Fix: Set licensing.model to included. Replace the broad licensing gap in the summary, licensing notes, Cost and licensing and cost rationale with: 'The controls follow the app's existing Power Apps entitlement; no licence or meter specific to these four controls is published.' Name Power Apps Premium, Power Apps per app plans and the Power Apps per app pay-as-you-go meter as the FAQ's general premium usage-rights options, retaining its qualification that use rights depend on licence and app context. Retain the premium-connector and pay-as-you-go explanations. Narrow the licensing open question to whether Microsoft will publish a control-specific entitlement. Use the existing source https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq. | Source: https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq
+- [supported, minor] What's changing; Risk assessment: Change & support; Governance guidance; Open questions / availability: The Metrics card control page carries a preview notice. | Found: This is a preview feature. Preview features aren’t meant for production use and might have restricted functionality. | Fix: Retain the preview-page observation and add: 'Microsoft's Studio release notes also say the modern Metric Card control is now generally available, while its control reference page still carries a preview notice and this roadmap item remains In development.' Cite and add to sources https://learn.microsoft.com/power-platform/released-versions/powerapps-studio-players/3.26122, whose Fixes and improvements says: 'The modern Metric Card control is now generally available, allowing makers to display key metrics and trends in canvas apps.' Do not use the release note's inconsistent rollout-date field. | Source: https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-metrics-card
 - [supported, minor] Risk assessment: Data exposure; Governance guidance; rationale: risk / behaviour: The User() defaults display details associated with the user signed in to the canvas app. | Found: In Power Apps, show the full name, the email address, and the picture that's associated with the user who's signed in to a canvas app. | Fix: Add https://learn.microsoft.com/power-apps/maker/canvas-apps/show-current-user to sources for the explanation of whose details Persona's User() defaults display. | Source: https://learn.microsoft.com/power-apps/maker/canvas-apps/show-current-user
-- [supported, minor] front matter: licensing.model; summary; Cost and licensing; Open questions; rationale: cost / licensing: The licensing model is unknown because licensing for the controls themselves is not yet published. | Found: While Power Apps Premium, Power Apps per app plans, and the Power Apps per app pay-as-you-go meter that give premium Power Apps usage rights satisfy the requirement generally, use rights differ by license and by the context the app runs in. | Fix: Set licensing.model to included. Replace the broad licensing gap in the summary, licensing notes, Cost and licensing and cost rationale with: 'The controls follow the app's existing Power Apps entitlement; no licence or meter specific to these four controls is published.' Retain the premium-connector and pay-as-you-go explanations. Narrow the licensing open question to whether Microsoft will publish a control-specific entitlement. The existing cited source is https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq. | Source: https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq
 -->

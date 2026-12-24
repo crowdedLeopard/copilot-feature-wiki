@@ -18,7 +18,7 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "Microsoft's licensing page says Teams Rooms devices should be assigned Teams Rooms Basic or Teams Rooms Pro licences. The release note entry for this feature carries no Pro-only marker. No separate price or meter is published."
+  notes: "Microsoft says Teams Rooms devices should only be assigned Teams Rooms Basic or Teams Rooms Pro licences; Teams Rooms legacy licences are also valid. The release note entry for this feature carries no Pro-only marker. No separate price or meter is published."
 audiences: ["m365-admin","change-adoption","end-user"]
 tags: ["teams","teams-rooms","pro-management-portal","user-experience","mobile"]
 sources:
@@ -53,7 +53,7 @@ controls:
     note: "Learn documents this switch for Teams Rooms on Windows only. Language options on Android are described as controlled by the device manufacturer."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-24"
 roadmapModified: "2026-11-04T00:02:09"
 changes:
   - date: "2026-11-22"
@@ -66,19 +66,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-24"
+    note: "Corrected the licence statement to add that Teams Rooms legacy licences are also valid, and removed the checklist step about recording each room's default language."
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-24"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 60
-  confirmed: 58
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "c9c6479149faf8fff46134a841e7d195"
+  contradicted: 0
+  attempts: 0
+  hash: "14bf0abbffb0941308c67ac8d98c5419"
 ---
 
 ## What's changing
@@ -114,7 +118,7 @@ The practical consequence is expectation management. A selected language reverts
 
 ## Cost and licensing
 
-The Learn licensing page says Teams Rooms devices should only be assigned Teams Rooms Basic or Teams Rooms Pro licences, so the room's existing licence is the one that applies. The release notes mark Pro-only features with an icon, and the entry for this feature carries none; the roadmap record and MC1461164 name no licence for it.
+Microsoft says Teams Rooms devices should only be assigned Teams Rooms Basic or Teams Rooms Pro licences; Teams Rooms legacy licences are also valid ([Microsoft Teams Rooms licenses](https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing)). The release notes mark Pro-only features with an icon, and the entry for this feature carries none; the roadmap record and MC1461164 name no licence for it.
 
 Microsoft has published no separate price, meter or add-on for this feature at the time of writing (November 2026). The indirect cost is admin and communications time: updating room signage and user documentation, as Microsoft's notice recommends.
 
@@ -128,7 +132,6 @@ MC1461164 says the feature is available by default on Teams Rooms on Android dev
 
 ### Before rollout
 - Confirm with your device manufacturer when the Teams Rooms app update reaches each Teams Rooms on Android model, since Learn says availability on a make and model can lag Microsoft's release.
-- Record each room's current default Teams app language, because rooms return to it after every app restart (MC1461164).
 - Update room signage and user documentation to say language selection is temporary and applies only to the current session.
 
 ### At rollout
@@ -165,12 +168,4 @@ Microsoft's notice states that the selection does not permanently override admin
 risk: Low. The choice is temporary, covers only the Teams Rooms app, and Microsoft's notice says it does not override the administrator-configured language or touch device settings.
 cost: Low. The only cost the sources show is admin time to update room guidance. Microsoft has published no separate price or meter for this feature; the room already needs a Teams Rooms licence.
 impact: Medium. Anyone using a Teams Rooms on Android device will see a new Language option on the console, and the feature is on by default on eligible app versions.
--->
-
-<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing; front matter: licensing.notes / licensing: Teams Rooms devices should only be assigned Teams Rooms Basic or Teams Rooms Pro licences. | Found: Teams Rooms devices should only be assigned Teams Rooms Basic or Teams Rooms Pro licenses (Teams Rooms legacy licenses are also valid). | Fix: In Cost and licensing and licensing.notes, replace the licence-requirement sentence with: 'Microsoft says Teams Rooms devices should only be assigned Teams Rooms Basic or Teams Rooms Pro licences; Teams Rooms legacy licences are also valid.' Preserve the existing citation to https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks administrators to take stock of each room's configured default language without a corresponding controls-table row. | Found: Record each room's current default Teams app language ... The sole controls row governs: Whether room users can change the Teams Rooms app language on Android. | Fix: Remove the Before rollout bullet beginning 'Record each room's current default Teams app language'. Retain the verified Microsoft recommendation in Why it matters; do not add a control row.
 -->

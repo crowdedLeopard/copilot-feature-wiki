@@ -112,15 +112,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 107 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 109 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 107
-  confirmed: 107
+  claims: 109
+  confirmed: 109
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -228,7 +230,7 @@ cost: Low. Learn lists "Create and manage skills" among the capabilities include
 impact: Medium. Site owners and members of sites that use skills notice it; it reaches users with a Microsoft 365 Copilot licence on sites where Copilot in SharePoint is available, not every user.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] controls[1].ui; What's changing; Scope; Governance guidance; Governance controls table / admin-path: Site owners reach site-skills management through the SharePoint site's Settings > Site skills. | Found: To manage the skills associated with a site, select Settings > Site skills. | Fix: Keep Settings > Site skills. Add to controls[1].note: 'Select skills in the list for Enable, Disable, Copy to sites or Delete. Select a skill name or Open for the Skill detail page; select Versions there to review or restore an earlier version.' | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills

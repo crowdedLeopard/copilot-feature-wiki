@@ -3,7 +3,7 @@
   "roadmapId": 568074,
   "title": "SharePoint News: cross-post published news posts to Viva Engage communities and storylines",
   "status": "verified",
-  "date": "2026-12-14",
+  "date": "2026-12-24",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,84 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 72,
-    "confirmed": 72,
+    "claims": 71,
+    "confirmed": 71,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing agrees with the roadmap record and Microsoft's tenant notice. Microsoft Learn supports the publishing workflow, permissions, licensing qualifications and storyline control; targeted searches found no documented cross-posting tenant switch or automation for the storyline-creator setting.",
+  "summary": "The briefing matches the roadmap and Microsoft's rollout notice. Microsoft Learn supports the publishing workflow, permissions, licensing qualifications and storyline control; targeted searches found no documented tenant-wide cross-posting switch or automation for restricting storyline creators.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: roadmapId; title",
-      "type": "record",
-      "claim": "Roadmap item 568074 concerns cross-posting SharePoint News to Engage.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 568074, \"title\": \"SharePoint: Cross-post SharePoint News to Engage\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap lists SharePoint and Microsoft Viva as the products.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"SharePoint\", \"Microsoft Viva\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platforms are Android, Desktop, iOS, Mac and Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
+      "n": 2,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is September CY2026.",
@@ -102,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 3,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -113,7 +58,51 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Android\",\n    \"Desktop\",\n    \"iOS\",\n    \"Mac\",\n    \"Web\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap products are SharePoint and Microsoft Viva.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\n    \"SharePoint\",\n    \"Microsoft Viva\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-11-19T21:32:07.",
@@ -124,118 +113,30 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "title; summary; What's changing; Scope",
-      "type": "behaviour",
-      "claim": "Publishers can distribute a published SharePoint news post to a Viva Engage community or storyline.",
+      "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1466762 was published on 3 September 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "SharePoint News to Engage cross-posting lets creators distribute a published SharePoint News post to a Viva Engage community or storyline.",
+      "source": "Message Center post MC1466762",
+      "quote": "Published 2026-09-03; last updated 2026-09-08",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1466762 was updated on 8 September 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1466762",
+      "quote": "Updated September 8, 2026: We have updated the content.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "A cross-post preserves the full SharePoint News layout.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "The cross-post preserves the full SharePoint News layout while creating one conversation that people can join from either product.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The cross-post appears in Engage feeds as a SharePoint news post.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "The cross-post appears in Engage feeds as a SharePoint news post, not as a separate copy of the content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "View full news opens the complete SharePoint news post without leaving Engage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "An in-feed reading experience; users can select **View full news** to open the complete SharePoint news post without leaving Engage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "summary; What's changing; Why it matters; Governance guidance; rationale: impact",
-      "type": "behaviour",
-      "claim": "Comments are synchronized across SharePoint and Engage as one discussion.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "Comments and reactions are synchronized across SharePoint and Engage. A person can engage from either product, and participate in the same discussion for the news post.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Reactions are synchronized across SharePoint and Engage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "Comments and reactions are synchronized across SharePoint and Engage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap says distribution replaces the SharePoint News comments module with the Engage conversation module.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When distributed, the SharePoint News comments module is replaced with the richer Engage conversation module, ensuring a single, shared discussion thread across surfaces.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes distribution across Engage feeds, digests, Outlook, Teams, desktop, web and mobile apps.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "SharePoint News post will appear consistently in Engage across feeds, digests, Outlook, Teams, desktop, web and mobile apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Microsoft's notice MC1466762 was published on 3 September 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1466762",
-      "quote": "Published 2026-09-03; last updated 2026-09-08; Microsoft's end date 2026-12-28",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Microsoft's notice MC1466762 was updated on 8 September 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1466762",
-      "quote": "Updated September 8, 2026: We have updated the content. Thank you for your patience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; Scope; front matter: changes",
+      "where": "What's changing; Scope; changes",
       "type": "record",
       "claim": "MC1466762 said rollout would begin in late September 2026.",
       "status": "supported",
@@ -245,8 +146,8 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Scope; front matter: changes",
+      "n": 12,
+      "where": "What's changing; Scope; changes",
       "type": "record",
       "claim": "MC1466762 expected rollout completion by late October 2026.",
       "status": "supported",
@@ -256,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 13,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1466762 sets no act-by date.",
@@ -267,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Cost and licensing; rationale: cost",
+      "n": 14,
+      "where": "What's changing; Cost and licensing",
       "type": "record",
-      "claim": "MC1466762 suggests administrators may want to tell users about the change.",
+      "claim": "MC1466762 suggests administrators tell users about the change.",
       "status": "supported",
       "source": "Message Center post MC1466762",
       "quote": "Admins may want to let users know about this change or refresh any training on distributing content from SharePoint to Engage.",
@@ -278,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 15,
       "where": "What's changing; Cost and licensing; rationale: cost",
       "type": "record",
       "claim": "MC1466762 suggests refreshing training on distributing content from SharePoint to Engage.",
@@ -289,24 +190,123 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions; Governance guidance",
+      "n": 16,
+      "where": "title; summary; What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The publisher starts cross-posting in SharePoint after publishing the news post.",
+      "claim": "Publishers can distribute a published SharePoint news post to a Viva Engage community or storyline.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "The cross-posting action starts in SharePoint after the news post is published. The publisher then chooses Engage from the SharePoint amplification experience and configures the Engage destination.",
+      "quote": "SharePoint News to Engage cross-posting lets creators distribute a published SharePoint News post to a Viva Engage community or storyline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Engage feed presents the cross-post as a SharePoint news post with the full SharePoint layout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
+      "quote": "The cross-post appears in Engage feeds as a SharePoint news post, not as a separate copy of the content. The card carries the news post into Engage while preserving the full SharePoint layout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "View full news opens the complete post without leaving Engage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
+      "quote": "An in-feed reading experience; users can select View full news to open the complete SharePoint news post without leaving Engage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "summary; What's changing; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Comments are synchronized across SharePoint and Engage as the same discussion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
+      "quote": "Comments and reactions are synchronized across SharePoint and Engage. A person can engage from either product, and participate in the same discussion for the news post.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Reactions are synchronized across SharePoint and Engage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
+      "quote": "Comments and reactions are synchronized across SharePoint and Engage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap says distribution replaces the SharePoint News comments module with the Engage conversation module.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When distributed, the SharePoint News comments module is replaced with the richer Engage conversation module, ensuring a single, shared discussion thread across surfaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment: Data exposure; rationales",
+      "type": "record",
+      "claim": "The roadmap describes distribution across Engage feeds, digests, Outlook, Teams and desktop, web and mobile apps.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "SharePoint News post will appear consistently in Engage across feeds, digests, Outlook, Teams, desktop, web and mobile apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Users can see cross-posted content and receive notifications through Engage integrations including Teams and Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
+      "quote": "The cross-post appears across all Engage integrations. Users can see the content and receive notifications in Teams, Outlook, and other experiences across mobile and SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "behaviour",
+      "claim": "Cross-posting starts in SharePoint after the news post has been published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
+      "quote": "The cross-posting action starts in SharePoint after the news post is published.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The publisher opens a published post and selects Amplify or Promote on its command bar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
+      "quote": "Open the published news post and select Amplify or Promote on the command bar.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The documented workflow opens the published news post and selects Amplify or Promote on its command bar.",
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Amplify or Promote label depends on the publisher's assigned license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "Open the published news post and select **Amplify** or **Promote** on the command bar.",
+      "quote": "Depending on the publisher's assigned license, the command may be labeled Amplify or Promote. The workflow is the same.",
       "severity": null,
       "fix": null
     },
@@ -317,18 +317,18 @@
       "claim": "The publisher selects the Engage card in the amplification panel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "In the panel, select the **Engage** card.",
+      "quote": "In the panel, select the Engage card.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
-      "type": "licensing",
-      "claim": "The Amplify or Promote command label depends on the publisher's assigned license.",
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "admin-path",
+      "claim": "The publisher confirms the posting identity under Post as.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "Depending on the publisher’s assigned license, the command may be labeled **Amplify** or **Promote**. The workflow is the same.",
+      "quote": "Under Post as, confirm the publisher's identity.",
       "severity": null,
       "fix": null
     },
@@ -336,40 +336,29 @@
       "n": 29,
       "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance",
       "type": "admin-path",
-      "claim": "Post as is where the publisher confirms the posting identity.",
+      "claim": "The publisher chooses a permitted community or storyline under Post to.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "Under **Post as**, confirm the publisher's identity.",
+      "quote": "Under Post to, select an Engage community or storyline where the posting identity has permission to publish.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance",
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "Post to is where the publisher selects a permitted Engage community or storyline destination.",
+      "claim": "The publisher selects Distribute to share the post.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "Under **Post to**, select an Engage community or storyline where the posting identity has permission to publish.",
+      "quote": "Select Distribute to share the post.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The documented configuration flow uses Distribute to share the post.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "Select **Distribute** to share the post.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Learn instructs publishers to keep the distribution window open until the success screen appears.",
+      "claim": "Microsoft instructs publishers to keep the window open until the successful distribution screen appears.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
       "quote": "Keep this window open until the successful distribution screen appears.",
@@ -377,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Why it matters; Risk assessment: Security & identity; Cost and licensing; Scope; Governance controls",
-      "type": "role",
-      "claim": "A publisher can cross-post only to an Engage destination where they have permission to publish.",
+      "n": 32,
+      "where": "Why it matters; Risk assessment; Cost and licensing; Scope; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Cross-posting is limited to Engage destinations where the publisher has permission to publish.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
       "quote": "A publisher can cross-post only to an Engage storyline or community where they have permission to publish.",
@@ -388,9 +377,9 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Why it matters; Risk assessment: Security & identity; Scope; Governance controls; rationale: risk",
-      "type": "role",
+      "n": 33,
+      "where": "Why it matters; Risk assessment; Scope; Governance controls; rationale: risk",
+      "type": "applicability",
       "claim": "Cross-posting requires create or edit permissions on the SharePoint site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
@@ -399,18 +388,7 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Security & identity; Cost and licensing",
-      "type": "behaviour",
-      "claim": "A publisher can post as themselves.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "The publisher can post as themselves or on behalf of a person for whom they are an Engage delegate.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
+      "n": 34,
       "where": "Risk assessment: Security & identity; Cost and licensing",
       "type": "role",
       "claim": "Posting as another person requires the publisher to be that person's Engage delegate.",
@@ -421,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 35,
       "where": "Cost and licensing",
       "type": "role",
       "claim": "Sending an announcement requires the applicable Engage role.",
@@ -432,41 +410,52 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Publishers can post as themselves.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
+      "quote": "The publisher can post as themselves or on behalf of a person for whom they are an Engage delegate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "Risk assessment: Change & support; Scope",
       "type": "behaviour",
       "claim": "Cross-posting fails when Require Check Out is turned on for the site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "If **Require Check Out** is turned on for your site, cross-posting to Engage fails.",
+      "quote": "If Require Check Out is turned on for your site, cross-posting to Engage fails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Change & support",
+      "type": "admin-path",
+      "claim": "The failure message links to the site library's Versioning settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
+      "quote": "The error message includes a link to the site library's Versioning settings, where a site owner can turn off the setting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
       "where": "Risk assessment: Change & support",
-      "type": "admin-path",
-      "claim": "The cross-posting failure message links to the site library's Versioning settings.",
+      "type": "role",
+      "claim": "A site owner can turn off Require Check Out in the linked Versioning settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "The error message includes a link to the site library's **Versioning settings**, where a site owner can turn off the setting.",
+      "quote": "The error message includes a link to the site library's Versioning settings, where a site owner can turn off the setting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Risk assessment: Change & support",
-      "type": "role",
-      "claim": "A site owner can turn off Require Check Out through those Versioning settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "The error message includes a link to the site library's **Versioning settings**, where a site owner can turn off the setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "where": "Risk assessment: Change & support; Governance guidance",
       "type": "role",
       "claim": "Other site members can edit a news post cross-posted to a community.",
       "status": "supported",
@@ -476,8 +465,8 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "n": 41,
+      "where": "Risk assessment: Change & support; Governance guidance",
       "type": "role",
       "claim": "Other site members can republish a news post cross-posted to a community.",
       "status": "supported",
@@ -487,8 +476,8 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "n": 42,
+      "where": "Risk assessment: Change & support; Governance guidance",
       "type": "role",
       "claim": "Other site members can delete a news post cross-posted to a community.",
       "status": "supported",
@@ -498,7 +487,7 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 43,
       "where": "Risk assessment: Change & support",
       "type": "role",
       "claim": "Only the storyline owner, their delegates and Engage network admins can republish a post cross-posted to that storyline.",
@@ -509,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 44,
       "where": "Risk assessment: Change & support",
       "type": "role",
       "claim": "Only the storyline owner, their delegates and Engage network admins can delete a post cross-posted to that storyline.",
@@ -520,29 +509,18 @@
       "fix": null
     },
     {
+      "n": 45,
+      "where": "Risk assessment: Change & support",
+      "type": "role",
+      "claim": "Other site members can edit a post cross-posted to a storyline and save it as a draft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
+      "quote": "Only the storyline owner, their delegates and Engage network admins can republish or delete it, while other site members can still edit it and save it as a draft.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 46,
-      "where": "Risk assessment: Change & support",
-      "type": "role",
-      "claim": "Other site members can still edit a news post cross-posted to someone's storyline.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "Only the storyline owner, their delegates and Engage network admins can republish or delete it, while other site members can still edit it and save it as a draft.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Risk assessment: Change & support",
-      "type": "role",
-      "claim": "Other site members can save their edits to a storyline-cross-posted news post as a draft.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "Only the storyline owner, their delegates and Engage network admins can republish or delete it, while other site members can still edit it and save it as a draft.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
       "where": "Risk assessment: Data exposure",
       "type": "availability",
       "claim": "Storyline content is visible to any internal user with access to Viva Engage.",
@@ -553,7 +531,7 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 47,
       "where": "Risk assessment: Data exposure",
       "type": "availability",
       "claim": "Guests cannot see storyline content.",
@@ -564,63 +542,41 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 48,
       "where": "Scope: Prerequisites and limits",
       "type": "availability",
       "claim": "Storyline requires a Viva Engage network that enforces Microsoft 365 identity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/eac-storyline",
+      "quote": "Storyline is supported in Viva Engage networks that enforce Microsoft 365 identity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Prerequisites and limits",
+      "type": "availability",
+      "claim": "Storyline is unavailable in a Viva Engage Basic network.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-storyline",
       "quote": "If your network doesn't enforce Microsoft 365 (formerly Office 365) identity, or if you have a Viva Engage Basic network, storyline isn't available to your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The storyline creator control is in Engage admin center > Feature management > Storyline > Advanced Settings > Edit > Specify storyline creators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-storyline",
+      "quote": "from the Engage admin center, go to Feature management > Storyline.\n2. Select Edit in Advanced Settings.\n3. Switch Specify storyline creators to Eligible users from selected group.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Scope: Prerequisites and limits",
-      "type": "availability",
-      "claim": "Storyline is not available to a Viva Engage Basic network.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/eac-storyline",
-      "quote": "If your network doesn't enforce Microsoft 365 (formerly Office 365) identity, or if you have a Viva Engage Basic network, storyline isn't available to your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[0].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The storyline-creator control is in Engage admin center > Feature management > Storyline > Advanced Settings > Edit > Specify storyline creators.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/eac-storyline",
-      "quote": "from the Engage admin center, go to **Feature management > Storyline**.\n2. Select **Edit** in **Advanced Settings**.\n3. Switch **Specify storyline creators** to **Eligible users from selected group**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No automation operation for configuring Specify storyline creators is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage \"Specify storyline creators\" API PowerShell Microsoft Graph; Viva Engage \"storyline\" \"Specify storyline creators\" \"PowerShell\". Opened eac-storyline, Graph engagement-api-overview (beta), feature-access-management; no operation sets this control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[1].ui and controls[1].api; summary; Why it matters; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no tenant-wide on/off switch for SharePoint News to Engage cross-posting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint News Engage cross-post tenant disable enable administrator switch PowerShell; \"cross-post\" \"Engage\" \"disable\"; \"cross-post\" \"Engage\" \"tenant\". Opened cross-post-sharepoint-news-viva-engage and feature-access-management; no feature-wide switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[0].note; Governance guidance: Before rollout; Governance controls",
+      "where": "controls[0].note; Governance guidance; Governance controls",
       "type": "applicability",
       "claim": "Specify storyline creators controls who has a storyline feed on their user profile.",
       "status": "supported",
@@ -630,51 +586,51 @@
       "fix": null
     },
     {
+      "n": 52,
+      "where": "controls[0].governs; controls[0].note; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Specify storyline creators controls who can create new storyline posts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-storyline",
+      "quote": "This setting controls who has a storyline feed on their user profile and who can create new storyline posts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The storyline creator restriction does not restrict viewing other people's storyline posts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-storyline",
+      "quote": "It doesn't restrict who can view, react, or reply to storyline posts made by others.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The storyline creator restriction does not restrict reacting to other people's storyline posts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-storyline",
+      "quote": "It doesn't restrict who can view, react, or reply to storyline posts made by others.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The storyline creator restriction does not restrict replying to other people's storyline posts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-storyline",
+      "quote": "It doesn't restrict who can view, react, or reply to storyline posts made by others.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 56,
-      "where": "controls[0].governs and note; Governance guidance: Before rollout; Governance controls",
-      "type": "applicability",
-      "claim": "Specify storyline creators controls who can create new storyline posts in the organization.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/eac-storyline",
-      "quote": "Admins can override the default and limit this option to specific users. This setting controls who has a storyline feed on their user profile and who can create new storyline posts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The storyline-creator setting does not restrict who can view others' storyline posts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/eac-storyline",
-      "quote": "It doesn’t restrict who can view, react, or reply to storyline posts made by others.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The storyline-creator setting does not restrict who can react to others' storyline posts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/eac-storyline",
-      "quote": "It doesn’t restrict who can view, react, or reply to storyline posts made by others.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The storyline-creator setting does not restrict who can reply to others' storyline posts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/eac-storyline",
-      "quote": "It doesn’t restrict who can view, react, or reply to storyline posts made by others.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
       "where": "controls[0].note; Scope; Governance controls",
       "type": "role",
       "claim": "Network Administrators can manage storylines for the tenant, including storyline creation access.",
@@ -685,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 57,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Viva Engage checks the selected storyline-creator group's membership daily.",
+      "claim": "Engage checks the selected storyline creator group's membership daily.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/eac-storyline",
       "quote": "When a group is selected, Viva Engage checks the group membership on a daily basis to assign storyline privileges.",
@@ -696,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 58,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Selected-group membership changes can take up to 24 hours to affect storyline privileges.",
+      "claim": "Membership changes in the selected group can take up to 24 hours to apply to storyline privileges.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/eac-storyline",
       "quote": "Backend membership changes in the selected group can take up to 24 hours to apply to storyline privileges.",
@@ -707,98 +663,32 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "The included licensing model rests on the cross-post page stating that the feature is available to all users with a Microsoft 365 license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "The feature is available to all users with a Microsoft 365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "If Viva Engage licensing is enforced, each user needs both a Microsoft 365 license and a Viva Engage Core Service Plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "If you *do* enforce Viva Engage licensing**, users access the Viva Engage Core experience, but each user must have the following:\n\n- a Microsoft 365 license.\n- a Viva Engage Core Service Plan.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The Engage setup page lists delegation among premium Viva Engage experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "Engage premium experiences *Examples:* Leadership corner, AMAs (Ask Me Anything), storyline announcements, delegation, analytics, and campaigns",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The Engage setup page lists storyline announcements among premium Viva Engage experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "Engage premium experiences *Examples:* Leadership corner, AMAs (Ask Me Anything), storyline announcements, delegation, analytics, and campaigns",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The setup page says premium Viva Engage experiences come with Microsoft Viva Suite or Microsoft Viva Employee Communications and Communities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "Your organization can use premium Viva Engage experiences if your tenant owns either of these plans:\n\n- Microsoft Viva Suite\n- Microsoft Viva Employee Communications and Communities",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Cost and licensing",
+      "n": 59,
+      "where": "controls[0].api; Governance controls",
       "type": "absence",
-      "claim": "The cross-post page's Licensing and access section names no other license besides Microsoft 365.",
+      "claim": "Microsoft has not documented automation that sets the storyline creator restriction.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint News Engage cross-post licensing premium delegation announcement meter price. Opened cross-post-sharepoint-news-viva-engage and read Licensing and access: it names Microsoft 365, publishing permissions, delegates and announcement roles, but no other license.",
+      "quote": "Searched: 'Specify storyline creators PowerShell API'; 'Viva Engage storyline creators configuration REST API PowerShell Yammer'. Opened eac-storyline, Graph storyline beta and engagement-api-overview beta, and Yammer Core APIs; no creator-restriction operation found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Cost and licensing",
+      "n": 60,
+      "where": "controls[1]; summary; Why it matters; Governance controls; rationale: risk",
       "type": "absence",
-      "claim": "The cross-post page's Licensing and access section names no meter for cross-posting itself.",
+      "claim": "No tenant-wide SharePoint News to Engage cross-posting switch is documented on the admin UI or automation surface.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint News Engage cross-post licensing premium delegation announcement meter price. Opened cross-post-sharepoint-news-viva-engage, including Licensing and access, and setup; neither names a cross-posting meter.",
+      "quote": "Searched: 'cross-post SharePoint disable Engage'; 'Set-SPOTenant SharePoint news Engage cross posting disable'. Opened cross-post guide, Set-SPOTenant, Graph engagement overview and Yammer Core APIs; searched Set-SPOTenant text for Engage, Yammer, CrossPost, Amplify and News; no switch found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Cost and licensing; Governance guidance: After rollout; rationale: cost",
-      "type": "absence",
-      "claim": "The cross-post page does not specify whether posting as a delegate and sending an announcement from SharePoint require premium licensing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint News Engage cross-post licensing premium delegation announcement meter price. Opened cross-post-sharepoint-news-viva-engage and setup: the former specifies delegate/role permissions, not premium licensing for these options; the latter lists premium Engage experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
+      "n": 61,
       "where": "front matter: defaultState; Why it matters; Risk assessment: Autonomy & actions",
       "type": "default",
-      "claim": "The feature is user-opt-in: distribution starts when a publisher chooses Engage after publishing, rather than automatically distributing every news post.",
+      "claim": "Cross-posting is user-opt-in: the publisher chooses Engage after publishing rather than every news post being distributed automatically.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
       "quote": "The cross-posting action starts in SharePoint after the news post is published. The publisher then chooses Engage from the SharePoint amplification experience and configures the Engage destination.",
@@ -806,19 +696,118 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk and impact",
-      "type": "behaviour",
-      "claim": "Cross-posted news reaches Engage integrations including Teams and Outlook, where users can see the content and receive notifications.",
+      "n": 62,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The cross-posting feature is included for users with a Microsoft 365 license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
-      "quote": "The cross-post appears across all Engage integrations. Users can see the content and receive notifications in Teams, Outlook, and other experiences across mobile and SharePoint.",
+      "quote": "The feature is available to all users with a Microsoft 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "If Viva Engage licensing is enforced, each user needs both a Microsoft 365 license and a Viva Engage Core Service Plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "If you do enforce Viva Engage licensing, users access the Viva Engage Core experience, but each user must have the following:\n- a Microsoft 365 license.\n- a Viva Engage Core Service Plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Engage setup page lists delegation among premium Viva Engage experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Engage premium experiences Examples: Leadership corner, AMAs (Ask Me Anything), storyline announcements, delegation, analytics, and campaigns",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Engage setup page lists storyline announcements among premium Viva Engage experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Engage premium experiences Examples: Leadership corner, AMAs (Ask Me Anything), storyline announcements, delegation, analytics, and campaigns",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Viva Suite includes premium Viva Engage experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Your organization can use premium Viva Engage experiences if your tenant owns either of these plans:\n- Microsoft Viva Suite\n- Microsoft Viva Employee Communications and Communities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Viva Employee Communications and Communities includes premium Viva Engage experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Your organization can use premium Viva Engage experiences if your tenant owns either of these plans:\n- Microsoft Viva Suite\n- Microsoft Viva Employee Communications and Communities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The cross-post guide's Licensing and access section names no license other than Microsoft 365.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'cross-post SharePoint Engage license premium delegate announcement meter'. Opened cross-post guide and Engage setup. The guide's Licensing and access section names Microsoft 365 and publishing permissions, but no other license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The cross-post guide's Licensing and access section names no meter for cross-posting itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'cross-post SharePoint Engage license premium delegate announcement meter'. Opened cross-post guide and Engage setup. No cross-posting meter is named in the guide's Licensing and access section.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Cost and licensing; Governance guidance; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "The cross-post guide does not state whether posting as a delegate or sending an announcement from SharePoint requires a premium license.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'cross-post SharePoint Engage license premium delegate announcement meter'. Opened cross-post guide and Engage setup. The guide specifies delegate status and announcement roles, not option-specific premium licensing; setup separately lists premium experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The chosen community or storyline is the destination through which a cross-post reaches its Engage audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/cross-post-sharepoint-news-viva-engage",
+      "quote": "The SharePoint news post is then distributed to the selected Engage destination.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T15:56:19.436Z",
+    "at": "2026-12-24T11:42:14.590Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -894,6 +883,12 @@
     },
     {
       "date": "2026-11-26",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"

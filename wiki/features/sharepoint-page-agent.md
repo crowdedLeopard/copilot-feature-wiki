@@ -72,16 +72,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-14"
+  status: "verified-with-gaps"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
+  claims: 47
   confirmed: 46
-  unconfirmed: 0
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "53e2a58cddb6d36aa3eefacae47d8777"
@@ -169,4 +171,10 @@ The Graph side is a beta API and, per its reference, needs a Microsoft Agent 365
 risk: Medium. The roadmap describes an agent that creates pages in SharePoint from chat, but Microsoft has not said which content it reads, where it saves pages or under whose identity, so rating assumes existing SharePoint permissions and the agent block apply.
 cost: Low. The only cost the sources show is admin time to review and communicate; a licence or meter for the Page Agent is not yet published.
 impact: Medium. The people who would notice are those who author SharePoint pages, such as site owners and communicators; Microsoft has not stated who gets the agent or when.
+-->
+
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: The roadmap says the agent generates meeting recap content from conversations. | Found: Searched: SharePoint Page Agent BizChat create refine pages. Read roadmap and Copilot in SharePoint get-started. The roadmap names meeting recaps and a chat interface, but does not identify conversations as input. | Fix: Replace the first Data exposure sentence with: "The roadmap says the agent generates content such as meeting recaps and creates pages from chat." Keep the following sentence about confirming input sources and save locations.
 -->

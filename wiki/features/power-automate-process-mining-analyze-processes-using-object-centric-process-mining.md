@@ -121,15 +121,17 @@ changes:
     note: "Corrected after verification: the controls notes now cite the Dataverse Organization column isprocessminingenabled for Process Mining as a whole, and an after-rollout checklist item without a matching control row was removed."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
   contradicted: 0
   attempts: 0
