@@ -3085,3 +3085,12 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-23 lint: 1961 briefings ok, 0 errors (0 quarantined), 27 warnings, 2395 notes; 2072 checked, 0 awaiting correction, 13 held
 - 2026-12-23 index: 1941 briefings, 20 archived, 111 concepts indexed
 - 2026-12-23 digest: 2026-w52 written (231 updated briefings)
+- 2026-12-24 message-center: 831 posts read (federated credential (GitHub Actions OIDC)), 576 in scope and published, 3 new, 0 changed, 233 outside the topics, 22 withheld by the tenant screen (11 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 5 guid); 799 in the ledger, 25 with an act-by date ahead (5s)
+- 2026-12-24 ingest: 2429 roadmap items fetched, 1877 in scope, 2 new, 1 changed, 12 queued for compile (copilot-studio 4, power-platform 3, governance 2, m365-copilot 1, modern-work 2; 0 review due; 0 refresh after a Message Center post), 268 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 0 archived, 77 briefed item(s) missing from the feed (2s)
+- 2026-12-24 source watch: 800 of 4609 Microsoft pages cited by 2052 live pages re-read in 220s, 8 changed (48 briefings queued for a re-check), 3809 not reached (SOURCE_WATCH_LIMIT)
+- 2026-12-24 compile: 4 briefings written, 0 rejected by schema, 0 not reached, 4 attempted (copilot, claude-opus-5.5, 516 AI credits)
+- 2026-12-24 verify: 28 checked (9 verified, 12 verified with gaps, 7 held, 0 not reached, 6 live page(s) held on re-check (source-changed 6; blockers: absence 3, applicability 3, default 1)) on copilot gpt-6.1-sol; 19 page(s) held in total
+- 2026-12-24 spend: 2,077 AI credits this run (516 writing, 1,561 checking); 2,077 of 15,000 today over 1 run; next run starts when this one finishes
+- 2026-12-24 lint: 1958 briefings ok, 0 errors (0 quarantined), 36 warnings, 2565 notes; 2068 checked, 0 awaiting correction, 19 held
+- 2026-12-24 index: 1938 briefings, 20 archived, 110 concepts indexed
+- 2026-12-24 digest: 2026-w52 written (187 updated briefings)

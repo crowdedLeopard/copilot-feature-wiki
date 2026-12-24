@@ -5,7 +5,7 @@ roadmapId: 506743
 topic: "modern-work"
 products: ["Microsoft 365"]
 summary: "An opt-in, Azure-billed meter charges per GB for SharePoint storage above the tenant quota instead of Extra File Storage packs. Nothing changes until an admin connects it; the budget only alerts."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -28,7 +28,7 @@ sources:
   - title: "MC1330893: (Updated) Pay-as-you-go consumption-based meter for your extra SharePoint storage needs"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1330893"
     kind: "message-center"
-  - title: "Add more OneDrive and SharePoint storage to your Microsoft 365 subscription"
+  - title: "Add more SharePoint and OneDrive storage to your Microsoft 365 subscription"
     url: "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space"
     kind: "learn"
   - title: "Set up and manage pay-as-you-go billing in the Billing node of the Microsoft 365 admin center"
@@ -41,7 +41,7 @@ sources:
     url: "https://learn.microsoft.com/graph/api/reportroot-getsharepointsiteusagestorage?view=graph-rest-1.0"
     kind: "learn"
 videos: []
-related: ["m365-pay-as-you-go-storage-for-onedrive"]
+related: ["m365-archive"]
 controls:
   - governs: "Whether SharePoint storage above the tenant quota is billed"
     scope: "tenant"
@@ -55,7 +55,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Billing > Pay-as-you-go > Billing policies > Add a billing policy"
+      path: "Billing > Pay-as-you-go > Billing policies > Add a billing policy > Billing details"
       docs: "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node"
     api: null
     note: "A subscription or resource group cannot be edited once associated with a billing policy. Owner or Contributor rights on both are required."
@@ -63,7 +63,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Billing > Pay-as-you-go > Billing policies > policy > Budget > Settings"
+      path: "Billing > Pay-as-you-go > Billing policies > policy > Budget > Settings > Set a budget for this policy"
       docs: "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node"
     api: null
     note: "Set at billing policy level only. Alerts only: reaching 100% of the budget does not stop the service or billing."
@@ -87,14 +87,14 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Billing > Add more products > Office 365 > Office 365 Extra File Storage > Details"
+      path: "Billing > Add more products > View by category > Office 365 > Office 365 Extra File Storage > Details"
       docs: "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space"
     api: null
     note: "Existing add-on, not a control over the new meter. Path is for Simplified view with an MCA billing account; the MOSA path differs."
 confidence: "high"
 created: "2026-11-16"
-updated: "2026-11-16"
-roadmapModified: "2026-10-27T23:05:02"
+updated: "2026-12-24"
+roadmapModified: "2026-12-23T23:59:36"
 changes:
   - date: "2026-11-16"
     note: "First briefing for this item; reflects Microsoft's 9 November 2026 notice moving General Availability to January 2027 and the pricing and billing steps documented on Learn."
@@ -108,19 +108,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
-version: 2
+  - date: "2026-12-24"
+    note: "Correction: completed three admin paths (Billing details, Set a budget for this policy, View by category) and narrowed the first After rollout step to the policy's Budget tab; status now reads Rolling out."
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-21"
-  version: 2
+  status: "verified"
+  date: "2026-12-24"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 82
-  confirmed: 81
+  confirmed: 82
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "68a591b85b536e9a435ecd1ea834b2f1"
+  hash: "2020777d50ff1a7b434a03066b884111"
 ---
 
 ## What's changing
@@ -129,7 +133,7 @@ Microsoft is adding a pay-as-you-go meter for SharePoint storage. Once an admini
 
 Microsoft's notice MC1330893 says the feature is opt-in and off by default, that administrators enable it in the Microsoft 365 admin center, and that storage used above the included tenant quota is then billed automatically. It says there is no impact to users and that the Office 365 Extra File Storage add-on remains available. Learn calls the service Microsoft 365 SharePoint Storage and says that while a tenant is enrolled it does not receive quota-related email or banner notifications in the SharePoint admin center, because the tenant is considered within quota. For a multi-geo tenant, billing is based on the tenant's storage quota, not each geo's quota, and starts when total usage across all geos exceeds the tenant quota.
 
-The roadmap item is In development, with a preview date of June CY2026 and a General Availability target of January CY2027; it lists the Worldwide (Standard Multi-Tenant) cloud and the Web platform. MC1330893, updated 9 November 2026, says Public Preview rollout completed in June 2026 and that General Availability is expected to begin in early January 2027 (previously early November) and complete by late January 2027 (previously end of November). Learn states that, as of June 2026, the service is in public preview for all commercial tenants. Microsoft's notice sets no act-by date.
+The roadmap item is Rolling out, with a preview date of June CY2026 and a General Availability target of January CY2027; it lists the Worldwide (Standard Multi-Tenant) cloud and the Web platform. MC1330893, updated 9 November 2026, says Public Preview rollout completed in June 2026 and that General Availability is expected to begin in early January 2027 (previously early November) and complete by late January 2027 (previously end of November). Learn states that, as of June 2026, the service is in public preview for all commercial tenants. Microsoft's notice sets no act-by date.
 
 ## Why it matters
 
@@ -184,7 +188,7 @@ Nothing happens if nobody acts: the meter stays off and the existing quota behav
 - Connect Microsoft 365 SharePoint Storage to the policy only when you are ready for overage to be billed.
 
 ### After rollout
-- Review spending on the policy's Budget tab and in Microsoft Cost Management; consumption data can take up to four hours to appear.
+- Review spending on the policy's Budget tab; consumption data can take up to four hours to appear.
 - Check the Active sites page regularly, since quota emails and banners are suppressed while the tenant is enrolled.
 - Disconnect the service if overage should stop being billed, remembering that quota enforcement then resumes immediately.
 
@@ -196,11 +200,11 @@ Nothing happens if nobody acts: the meter stays off and the existing quota behav
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether SharePoint storage above the tenant quota is billed</strong><br><small>Tenant</small><br><small class="controls__note">Select Microsoft 365 SharePoint Storage as the service. Roles: SharePoint, Billing, AI or Global Administrator. Disconnect with the same toggle.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Pay-as-you-go › Services › Connect a policy › Connection status <a href="https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which Azure subscription, resource group and region receive the charges</strong><br><small>Tenant</small><br><small class="controls__note">A subscription or resource group cannot be edited once associated with a billing policy. Owner or Contributor rights on both are required.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Pay-as-you-go › Billing policies › Add a billing policy <a href="https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Spending budget and alert thresholds for the billing policy</strong><br><small>Tenant</small><br><small class="controls__note">Set at billing policy level only. Alerts only: reaching 100% of the budget does not stop the service or billing.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Pay-as-you-go › Billing policies › policy › Budget › Settings <a href="https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which Azure subscription, resource group and region receive the charges</strong><br><small>Tenant</small><br><small class="controls__note">A subscription or resource group cannot be edited once associated with a billing policy. Owner or Contributor rights on both are required.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Pay-as-you-go › Billing policies › Add a billing policy › Billing details <a href="https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Spending budget and alert thresholds for the billing policy</strong><br><small>Tenant</small><br><small class="controls__note">Set at billing policy level only. Alerts only: reaching 100% of the budget does not stop the service or billing.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Pay-as-you-go › Billing policies › policy › Budget › Settings › Set a budget for this policy <a href="https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Hard spending cap that stops SharePoint storage billing</strong><br><small>Tenant</small><br><small class="controls__note">No such control is documented; disconnect the service to stop this meter. The budget does not stop billing.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Storage used against the tenant quota</strong><br><small>Tenant</small><br><small class="controls__note">Active sites excludes changes from the last 24-48 hours. The Graph report gives storage trends and needs Reports.Read.All; it is not a live PAYGO billing balance.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Active sites <a href="https://learn.microsoft.com/microsoft-365/commerce/add-storage-space" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>GET https://graph.microsoft.com/v1.0/reports/getSharePointSiteUsageStorage(period='D7')</code> <a href="https://learn.microsoft.com/graph/api/reportroot-getsharepointsiteusagestorage?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Prepaid extra storage as an alternative to the meter</strong><br><small>Tenant</small><br><small class="controls__note">Existing add-on, not a control over the new meter. Path is for Simplified view with an MCA billing account; the MOSA path differs.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Add more products › Office 365 › Office 365 Extra File Storage › Details <a href="https://learn.microsoft.com/microsoft-365/commerce/add-storage-space" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Prepaid extra storage as an alternative to the meter</strong><br><small>Tenant</small><br><small class="controls__note">Existing add-on, not a control over the new meter. Path is for Simplified view with an MCA billing account; the MOSA path differs.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Add more products › View by category › Office 365 › Office 365 Extra File Storage › Details <a href="https://learn.microsoft.com/microsoft-365/commerce/add-storage-space" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -218,13 +222,4 @@ Connect the service to start billing and disconnect it to stop this meter; the b
 risk: Low. Microsoft's notice says the meter is opt-in and off by default, so nothing is billed until an administrator connects a billing policy; once connected, the budget raises alerts but does not stop billing.
 cost: Variable. This is a metered pay-as-you-go service billed through an Azure subscription on the gigabytes of SharePoint data above the tenant quota; Learn's pricing page lists $0.20/GB/month.
 impact: Low. Administrators, finance and procurement notice it; Microsoft's notice MC1330893 says there is no impact to users.
--->
-
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: At rollout / admin-path: Billing > Pay-as-you-go > Billing policies > Add a billing policy reaches setup for the Azure subscription, resource group and region. | Found: On the Billing policies tab, select Add a billing policy. 3. On the Billing details page, enter a name for the billing policy. | Fix: Set controls[1].ui.path and the corresponding rendered path to 'Billing > Pay-as-you-go > Billing policies > Add a billing policy > Billing details'. The cited Billing-node guide places the subscription, resource group and region fields on Billing details. | Source: https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Billing > Pay-as-you-go > Billing policies > policy > Budget > Settings reaches budget configuration. | Found: In the policy panel, select the Budget tab. 4. To view current expenses for services linked to the policy, select Spending. Consumption data can take up to four hours to appear in the graph. 5. To configure your budget and alert preferences, select Settings. | Fix: Set controls[2].ui.path and the rendered path to 'Billing > Pay-as-you-go > Billing policies > policy > Budget > Settings > Set a budget for this policy'. The cited guide documents that checkbox immediately after Settings; the existing path stops on the right page. | Source: https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node
-- [supported, minor] controls[5].ui; controls[5].note; Governance controls table / admin-path: In Simplified view with an MCA billing account, Billing > Add more products > Office 365 > Office 365 Extra File Storage > Details reaches the purchase details. | Found: If you have an MCA billing account type: ... If you're using the Simplified view, select Billing, and then select Add more products. ... Under View by category, select Office 365. ... Find Office 365 Extra File Storage, and then select Details. | Fix: Set controls[5].ui.path and the rendered path to 'Billing > Add more products > View by category > Office 365 > Office 365 Extra File Storage > Details'. Retain the Simplified view/MCA qualification. The omitted View by category is a heading, not a missing selection. | Source: https://learn.microsoft.com/microsoft-365/commerce/add-storage-space
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The monitoring checklist names Microsoft Cost Management, but the controls table has no row for that monitoring surface. | Found: Review spending on the policy's Budget tab and in Microsoft Cost Management; ... Spending budget and alert thresholds for the billing policy ... Storage used against the tenant quota ... Prepaid extra storage as an alternative to the meter | Fix: Replace the first After rollout bullet with 'Review spending on the policy's Budget tab; consumption data can take up to four hours to appear.' This removes the checklist/table mismatch without adding a control row; retain the supported Cost Management advice elsewhere.
 -->

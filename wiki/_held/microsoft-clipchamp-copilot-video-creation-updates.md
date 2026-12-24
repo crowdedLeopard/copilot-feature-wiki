@@ -100,18 +100,20 @@ changes:
     note: "Corrected after the independent check: the Anthropic path now ends at Choose which users can access Anthropic models, and the EU Data Boundary statement now reflects Claude Opus 5.5 and Sonnet 5.5 processing within the boundary from December 9, 2026; the outdated regional default is removed."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 79 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-14"
+  status: "held"
+  date: "2026-12-24"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 87
+  claims: 79
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "ebf59d4885859199459711950fe62da6"
 ---
 
@@ -225,8 +227,15 @@ cost: Variable. Microsoft's notice MC1560920 says each video and each refinement
 impact: Low. Per Microsoft's notice, users covered by a spending policy that includes the feature can create videos; Learn says Auto-apply new services can cover newly supported services automatically, so check which users your policies already reach.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: defaultState / default: The default state of Copilot AI video creation is unknown. | Found: AI video creation is turned off by default and must also be enabled by your IT administrator. | Fix: Set defaultState to "admin-opt-in". Add: "The support guide linked from Microsoft's billing overview says AI video creation is turned off by default and must be enabled by an IT administrator." Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot. Keep the separately documented Anthropic and Auto-apply defaults, but do not use them to imply that the video-creation default is unstated. | Source: https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Why it matters; Risk assessment: Change & support; Governance guidance / behaviour: The preview notice says editing individual scenes or elements in Clipchamp is not supported yet. | Found: Editing individual scenes or elements in Clipchamp isn't supported yet. | Fix: After the preview editing limitation, add: "The support guide linked from Microsoft's billing overview instead describes opening the video in the Clipchamp editor to edit the script, change the voice and replace stock footage; confirm which workflow your tenant exposes." Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot, which states those editing steps. Retain the limitation's attribution to the preview notice.
+- [supported, minor] What's changing; Risk assessment: Data exposure / record: The preview notice supports Word, PowerPoint, images, video and PDF from OneDrive, and also web search. | Found: Add a Word document, PowerPoint presentation, images, video or PDF from OneDrive ... WorkIQ, Web search, Word, PowerPoint, images (up to 3 per prompt), Videos (under 50mb) and PDF are supported. | Fix: Retain the preview notice's source list, but add: "The support guide linked from Microsoft's billing overview instead documents PowerPoint conversion and says conversion from other document types isn't supported; confirm which workflow your tenant exposes." Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot.
+- [supported, minor] What's changing; Scope / record: The notice directs users to Video Hub and Create video in the left menu. | Found: Open Clipchamp Video Hub - [CompanyName].sharepoint.com/_layouts/15/videohub.aspx?vhnav=video-agent-home- Go to Create video in the left menu | Fix: After the notice's entry instructions, add: "The support guide linked from Microsoft's billing overview instead directs users to the prompt box in Clipchamp Home, reached from https://m365.cloud.microsoft through the app launcher > More apps > Clipchamp; confirm which entry your tenant exposes." Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot.
+- [supported, minor] What's changing; Risk assessment: Data exposure; Governance guidance: At rollout / record: The preview notice says videos based on documents labeled above General can be viewed but not downloaded. | Found: Sensitivity labels: Videos created from documents with a sensitivity label above General can't be downloaded yet but can be viewed. | Fix: Retain the notice's attributed preview limitation and add: "The linked support guide instead distinguishes protected from unprotected PowerPoint labels: unprotected labeled files are supported, while protected files cannot be uploaded. Confirm which workflow your tenant exposes." Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot.
+- [supported, minor] What's changing; Why it matters; Risk assessment: Change & support; Governance guidance / record: The preview notice says editing individual scenes or elements in Clipchamp is not supported yet. | Found: Editing individual scenes or elements in Clipchamp isn't supported yet. | Fix: After the preview editing limitation, add: "The support guide linked from Microsoft's billing overview instead describes opening the video in the Clipchamp editor to edit the script, change the voice and replace stock footage; confirm which workflow your tenant exposes." Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot. Retain the limitation's attribution to the preview notice.
+- [supported, minor] Cost and licensing / absence: Neither the usage-based billing services table nor the supplied notice names a seat licence for this feature. | Found: Searched: read the usage-based-billing-overview-copilot-credits services table and supplied MC1560920 for a seat licence. The Clipchamp row has no licence note, and the notice specifies Copilot Credits rather than a seat licence. | Fix: After this narrowly accurate comparison, add: "The support guide linked from that table requires a work account (Microsoft Entra ID), a Microsoft 365 plan and access to Copilot Chat." Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot. Keep licensing.model as "consumption" because the notice explicitly meters this feature.
+- [supported, minor] Risk assessment: Security & identity / applicability: Access has two gates: Anthropic access and a spending policy that includes the feature. | Found: To enable access, admins must enable Anthropic models and configure Copilot Credits spending policies for intended users. | Fix: Replace "Access has two gates" with "Microsoft's preview notice names Anthropic access and spending-policy coverage as prerequisites". Add: "The support guide linked from the billing overview separately requires Clipchamp and AI video creation to be enabled by an administrator; confirm which workflow your tenant exposes." Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot.
 -->

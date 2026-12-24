@@ -86,15 +86,17 @@ changes:
     note: "Corrected after verification: added the CC User Prompt table's PATCH Update request as the control's automation, qualified the summary's credit statement, extended the path to Channel and Apply to, and removed checklist steps that had no control row."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 98 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-21"
+  date: "2026-12-24"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 98
+  claims: 94
+  confirmed: 94
   unconfirmed: 0
   contradicted: 0
   attempts: 0

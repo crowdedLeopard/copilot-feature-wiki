@@ -89,15 +89,17 @@ changes:
     note: "Roadmap status is now Launched; the summary now says no feature-specific admin switch is documented and that licence assignment controls entitlement, rather than implying the licence is the only control."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -188,8 +190,8 @@ cost: Medium. Users who do not already hold Microsoft 365 Copilot need the add-o
 impact: Medium. Licensed GCC users who build decks, plus brand managers, will notice it; unlicensed users are not named as in scope by the roadmap.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: Microsoft's government-cloud overview says Copilot prompts, responses and generated content stay in the government cloud. | Found: Prompts, responses, and generated content stay in the government cloud. | Fix: Qualify this general statement with: 'Separate Microsoft guidance documents an exception for optional Anthropic-operated models enabled by non-federal GCC customers: Customer Data is processed outside Microsoft's FedRAMP-authorized U.S. Government cloud. That guidance currently limits the model-picker option to Copilot Chat in the Microsoft Copilot app and on the web, not PowerPoint.' Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc, which states both the exception and the currently supported surfaces; do not infer that PowerPoint uses those models. | Source: https://learn.microsoft.com/copilot/plan/gov-overview
+- [supported, minor] Risk assessment: Data exposure / behaviour: Microsoft's government-cloud overview says Copilot prompts, responses and generated content stay in the government cloud. | Found: Prompts, responses, and generated content stay in the government cloud. | Fix: After this sentence, add: 'Separate Microsoft guidance documents an exception for optional Anthropic-operated models enabled by non-federal GCC customers: Customer Data is processed outside Microsoft's FedRAMP-authorized U.S. Government cloud. That guidance currently limits the model-picker option to Copilot Chat in the Microsoft Copilot app and on the web, not PowerPoint.' Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc. Do not imply that PowerPoint uses these models. | Source: https://learn.microsoft.com/copilot/plan/gov-overview
 -->

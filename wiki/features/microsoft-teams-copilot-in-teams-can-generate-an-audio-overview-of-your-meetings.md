@@ -18,7 +18,7 @@ defaultState: "on"
 action: "act-now"
 licensing:
   model: "included"
-  notes: "Microsoft Learn states that audio recap requires a Microsoft Copilot licence, on top of a Microsoft 365 subscription that includes Teams. No separate price or meter for audio recap is published."
+  notes: "Microsoft Learn states that audio recap requires a Microsoft Copilot licence, plus either a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams licence. No separate price or meter for audio recap is published."
 audiences: ["m365-admin","compliance","change-adoption"]
 tags: ["teams","m365-copilot","intelligent-recap","meeting-transcripts","meeting-policy","onedrive","licensing","powershell"]
 sources:
@@ -103,7 +103,7 @@ controls:
     note: "Not documented at the time of writing (November 2026)."
 confidence: "high"
 created: "2026-11-29"
-updated: "2026-12-13"
+updated: "2026-12-24"
 roadmapModified: "2026-03-03T00:00:03"
 changes:
   - date: "2026-11-29"
@@ -128,19 +128,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 59 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-24"
+    note: "Corrected: licensing notes and user scope now give the Teams alternative (a Microsoft 365 (no Teams) subscription with a separate Teams licence); removed the open question on whether OneDrive retention and eDiscovery holds keep audio recap files."
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+version: 5
 verification:
-  status: "held"
-  date: "2026-12-23"
-  version: 4
+  status: "verified"
+  date: "2026-12-24"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 57
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "ed2d326a9039a31f7f9996d5d3318985"
+  contradicted: 0
+  attempts: 0
+  hash: "6ecabcd6132b4c5f6e898d1aa470ea79"
 ---
 
 ## What's changing
@@ -183,7 +187,7 @@ The controls an administrator has are the broad ones: the intelligent recap swit
 
 ## Scope
 
-- **Users:** those assigned a Microsoft Copilot licence and a Microsoft 365 subscription that includes Teams.
+- **Users:** those assigned a Microsoft Copilot licence and either a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams licence.
 - **Meetings:** transcribed (or recorded) scheduled meetings only, per Learn; up to eight per recap. Microsoft Support says only meetings with transcripts can be used, and meetings older than 120 days cannot be included.
 - **Policies:** audio recap requires meetings with transcripts, according to Microsoft Support; the intelligent recap setting (`-AllowIntelligentRecap`) defaults to True.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists it.
@@ -222,7 +226,6 @@ Microsoft Learn documents no switch for audio recap alone at the time of writing
 
 ## Open questions
 
-- Does a retention policy, retention label or eDiscovery hold on a user's OneDrive keep files in **Recordings > AudioRecaps** beyond the 60-day storage period? Watch the intelligent recap privacy page.
 - Can an administrator change the 60-day storage period, as the meeting policy allows for AI summary .docx files from meetings without a saved transcript ([Learn](https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents))? Watch the intelligent recap admin page.
 - Will Microsoft add a meeting-policy setting for audio recap separate from intelligent recap? Watch Message center and the Set-CsTeamsMeetingPolicy reference.
 - When will audio recap leave public preview on Learn, given the roadmap lists it as launched?
@@ -232,11 +235,4 @@ Microsoft Learn documents no switch for audio recap alone at the time of writing
 risk: Medium. Each recap is a new AI-generated audio copy of meeting content in the user's OneDrive, kept for 60 days, which records, legal and privacy teams have to account for in their OneDrive retention and eDiscovery practice.
 cost: Low. Audio recap needs the Microsoft Copilot licence and no separate charge for it is published; the known extra costs are OneDrive storage for the audio files and time spent on communication.
 impact: Medium. Users with a Microsoft Copilot licence who attend transcribed scheduled meetings see the option; other users do not.
--->
-
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Scope: Users; Cost and licensing / licensing: The licensing notes and user scope require a Microsoft 365 subscription that includes Teams, although Cost and licensing also gives the separately licensed Teams alternative. | Found: You must assign your users a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams license. | Fix: Replace the first sentence of licensing.notes with 'Microsoft Learn states that audio recap requires a Microsoft Copilot licence, plus either a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams licence.' Replace Scope's Users bullet with 'Users: those assigned a Microsoft Copilot licence and either a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams licence.' Keep the correctly qualified Cost and licensing paragraph. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
-- [contradicted, blocker] Open questions: retention policy, label or eDiscovery hold beyond 60 days / absence: Whether OneDrive retention policies, labels or eDiscovery holds preserve audio recap files beyond their 60-day storage period remains undocumented. | Found: When a user ... deletes any item subject to retention, the original content is copied to the Preservation Hold library. This behavior lets the user change or delete the content in their app, while keeping a copy of the original for compliance reasons. | Fix: Remove the first Open questions bullet, beginning 'Does a retention policy, retention label or eDiscovery hold'. The Risk assessment already correctly states that retention covers all OneDrive files and that an eDiscovery hold can preserve all content in the account; the cited retention page explains preservation when files are deleted. | Source: https://learn.microsoft.com/purview/retention-policies-sharepoint
 -->

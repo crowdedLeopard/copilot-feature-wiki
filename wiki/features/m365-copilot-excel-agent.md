@@ -94,15 +94,17 @@ changes:
     note: "Corrected after the independent check: EU Data Boundary now covers Claude Opus 5.5 and Sonnet 5.5 only; the agent-store note names Office Agent; the Anthropic access path and No users option use Learn's current labels; removed the licence-check step."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -212,8 +214,8 @@ cost: Medium. Budgeting on Learn's stricter entitlement statement may require pa
 impact: Medium. Licensed Copilot users see the agent in the Tools menu and under All Agents when Anthropic models are enabled for the tenant, so analysts and finance users notice it first.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; Governance guidance: Before rollout; rationale: risk / availability: As of 9 December 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary. | Found: If you want all processing to occur in the EU Data Boundary, select Models hosted within the EU and disable flex routing. | Fix: After the EU Data Boundary availability sentence, add: 'To keep all processing within the EU Data Boundary, Microsoft says to select Models hosted within the EU and disable flex routing; EU model eligibility alone does not enforce that boundary.' Source: https://learn.microsoft.com/microsoft-365/copilot/connect-to-ai-subprocessor. | Source: https://learn.microsoft.com/microsoft-365/copilot/connect-to-ai-subprocessor
+- [supported, minor] Risk assessment: Data exposure; Governance guidance: Before rollout; rationale: risk / availability: As of 9 December 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the boundary. | Found: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. | Fix: After the EU Data Boundary availability sentence, add: 'To keep all processing within the EU Data Boundary, Microsoft says to select Models hosted within the EU and disable flex routing; eligible model availability alone does not enforce that boundary.' Source: https://learn.microsoft.com/microsoft-365/copilot/connect-to-ai-subprocessor. | Source: https://learn.microsoft.com/microsoft-365/copilot/connect-to-ai-subprocessor
 -->

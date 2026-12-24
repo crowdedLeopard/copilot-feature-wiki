@@ -1,0 +1,608 @@
+{
+  "slug": "power-automate-auto-recovery-of-desktop-flows",
+  "roadmapId": 580473,
+  "title": "Power Automate for desktop: automatic recovery of unsaved desktop flow work after unexpected failures",
+  "status": "verified-with-gaps",
+  "date": "2026-12-24",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 48,
+    "confirmed": 47,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 0
+  },
+  "summary": "The briefing passes: its roadmap details and administrative guidance are supported. The statement that recovery keeps copies of unsaved flow definitions should be narrowed because Microsoft has not documented that mechanism.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "Microsoft plans automatic recovery of desktop flows after unexpected failures.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Power Automate will automatically recover desktop flows after unexpected failures",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "The planned recovery helps preserve makers' work in progress and unsaved changes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "helping preserve work in progress and minimize the loss of unsaved changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says makers can resume without recreating changes made before the failure.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Makers can quickly resume their work without having to recreate changes made before the failure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap target is March CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The planned release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-12-23T23:59:08.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-23T23:59:08\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the planned auto-recovery feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"desktop flows\" \"auto-recovery\"'; '\"Power Automate for desktop\" recovery unsaved default prerequisites storage retention version control'. Opened Flow designer, Version control, build 2604 and Governance; found background recovery features, not this planned feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not specify whether failures include designer crashes, machine restarts or lost connections.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Power Automate will automatically recover desktop flows after unexpected failures, helping preserve work in progress and minimize the loss of unsaved changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not stated where recovered desktop-flow work is stored.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Power Automate for desktop\" recovery unsaved default prerequisites storage retention version control'. Opened Flow designer, Version control, build 2604, Governance and Prerequisites and limitations; none specifies storage for planned auto-recovery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published retention for recovered unsaved desktop-flow work.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Power Automate for desktop\" recovery unsaved default prerequisites storage retention version control'. Opened Version control, Governance, Flow designer and build 2604; the 12-month policy is for version control, not planned auto-recovery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not said whether makers approve replacement of saved work by recovered work.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"desktop flows\" \"auto-recovery\"'; '\"Power Automate for desktop\" recovery unsaved default prerequisites storage retention version control'. Opened Flow designer, Version control and build 2604; none documents approval for this planned recovery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state on arrival is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Power Automate for desktop\" recovery unsaved default prerequisites storage retention version control'. Read the roadmap, Flow designer, Governance and List tenant settings. Automatic recovery describes the operation; none states rollout enablement or an on/off default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Why it matters; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Version control provides a documented way to save desktop-flow drafts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/version-control",
+      "quote": "you can now save drafts, publish stable versions, and restore previous versions, all backed by Microsoft Dataverse.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "With version control enabled, every draft and published flow version is stored in Dataverse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/version-control",
+      "quote": "When version control is enabled, every draft and published version of a flow is stored in Dataverse.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Saved desktop-flow versions are accessible through the designer's version history pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/version-control",
+      "quote": "You can access these versions through the version history pane in the designer, making it easy to track changes and revert when necessary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Version control supports restoring earlier desktop-flow versions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/version-control",
+      "quote": "Use version history for rollback: Use the restore option. Don't recreate flows, which wastes time and increases risk.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft recommends saving drafts frequently during development.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/version-control",
+      "quote": "Save drafts frequently during development: Capture incremental changes as you build your flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Build 2604 release notes say designer changes now create an unsaved version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/released-versions/power-automate-desktop/2604",
+      "quote": "When changes are made to a flow in the designer, an unsaved version is now created, and the previously active published version is no longer treated as the current working state.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The new cloud flows designer automatically saves a copy to browser storage when saving fails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/flows-designer",
+      "quote": "The new designer automatically saves a copy of the flow to browser storage when a save fails, even if there are errors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The cloud flows designer offers a Recover flow button for the unsaved copy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/flows-designer",
+      "quote": "You can recover the unsaved copy through the Recover flow command bar button.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not said desktop auto-recovery uses the cloud designer's recovery mechanism.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"desktop flows\" \"auto-recovery\"'; '\"Power Automate for desktop\" recovery unsaved default prerequisites storage retention version control'. Opened Explore the cloud flows designer, Flow designer and build 2604; no passage equates the desktop plan with browser-storage recovery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Auto-recovery keeps copies of flow definitions that a maker has not saved.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Power Automate for desktop\" recovery unsaved default prerequisites storage retention version control'. Read the roadmap, Flow designer, Version control and build 2604. They do not specify a copy-keeping mechanism for planned auto-recovery.",
+      "severity": "major",
+      "fix": "Replace 'Recovery keeps copies of flow definitions that a maker has not saved.' with 'The roadmap describes preserving work in progress and minimizing the loss of unsaved changes.'"
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Saved desktop flows use Dataverse storage for work or school accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/requirements",
+      "quote": "| - | Microsoft account | Work or school account | Organization premium account |\n| **Storage** | OneDrive Personal account | Dataverse of default environment | Dataverse across environments |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Saved desktop flows use OneDrive storage for Microsoft accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/requirements",
+      "quote": "| - | Microsoft account | Work or school account | Organization premium account |\n| **Storage** | OneDrive Personal account | Dataverse of default environment | Dataverse across environments |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap names no new sign-in requirement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Power Automate will automatically recover desktop flows after unexpected failures, helping preserve work in progress and minimize the loss of unsaved changes. Makers can quickly resume their work without having to recreate changes made before the failure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap names no new connection requirement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Power Automate will automatically recover desktop flows after unexpected failures, helping preserve work in progress and minimize the loss of unsaved changes. Makers can quickly resume their work without having to recreate changes made before the failure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap names no new permission requirement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Power Automate will automatically recover desktop flows after unexpected failures, helping preserve work in progress and minimize the loss of unsaved changes. Makers can quickly resume their work without having to recreate changes made before the failure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Autonomy & actions; Scope: Who; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap describes preserving makers' desktop-flow work, rather than describing autonomous flow execution.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "helping preserve work in progress and minimize the loss of unsaved changes. Makers can quickly resume their work without having to recreate changes made before the failure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether planned auto-recovery also covers interrupted desktop-flow runs.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"desktop flows\" \"auto-recovery\"'; '\"Power Automate for desktop\" recovery unsaved default prerequisites storage retention version control'. Read the roadmap, Flow designer and build 2604; runtime self-healing results do not establish this feature's runtime coverage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described how auto-recovery interacts with saved drafts and published versions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Power Automate for desktop\" recovery unsaved default prerequisites storage retention version control'. Opened Version control, build 2604 and Flow designer; none connects the planned recovery operation to draft or published-version selection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Easy-to-use designer is available with Microsoft, work or school, and organization premium accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/requirements",
+      "quote": "| **Easy-to-use designer**: Use the drag-and-drop visual designer to organize your flow logically, while using desktop and web recorders to capture core logic of your automation in a single desktop flow. | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included within the desktop designer's existing account entitlements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/requirements",
+      "quote": "| **Easy-to-use designer**: Use the drag-and-drop visual designer to organize your flow logically, while using desktop and web recorders to capture core logic of your automation in a single desktop flow. | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a licence requirement specific to auto-recovery.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Power Automate\" \"auto-recovery\" licensing price credits'. Opened Prerequisites and limitations and Types of Power Automate licenses; neither names auto-recovery or a feature-specific entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a separate price for auto-recovery.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Power Automate\" \"auto-recovery\" licensing price credits'. Opened Prerequisites and limitations and Types of Power Automate licenses; licensing FAQ search excerpts give product prices, not an auto-recovery price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a meter specific to auto-recovery.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Power Automate\" \"auto-recovery\" licensing price credits'. Read Types of Power Automate licenses, including consumptive credits and storage entitlements, and AI Builder rate-table search excerpts; none names desktop-flow auto-recovery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope: Prerequisites; Open questions",
+      "type": "absence",
+      "claim": "Auto-recovery prerequisites, including any dependency on version control or v2 schema, are not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Power Automate for desktop\" recovery unsaved default prerequisites storage retention version control'. Opened Flow designer, Version control, build 2604 and Prerequisites and limitations; none identifies prerequisites for the planned feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Version control requires the environment to use v2 schema.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/version-control",
+      "quote": "The environment and flow use the v2 schema.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Version control requires the flow to use v2 schema.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/version-control",
+      "quote": "The environment and flow use the v2 schema.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Restore saves the selected version as a draft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/version-control",
+      "quote": "Restore saves the selected version as draft and flags it as the latest version.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Restore flags the selected version as the latest version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/version-control",
+      "quote": "Restore saves the selected version as draft and flags it as the latest version.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Windows registry entries provide machine-side governance for Power Automate for desktop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/governance",
+      "quote": "Use the Windows registry to control user permissions in Power Automate for desktop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0] (ui and api); summary; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI, registry entry, tenant setting or automation operation is documented to toggle desktop-flow auto-recovery.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"desktop\" recovery unsaved registry Power Platform API tenant settings'; '\"desktop flow\" \"recovery\" \"API\" \"Dataverse\" PowerShell pac admin'. Read Governance and List tenant settings in full, plus pac admin and PowerShell search excerpts; no auto-recovery toggle found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Version control rolls out gradually by environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/version-control",
+      "quote": "The rollout of the Version control for desktop flows feature is gradual. When an environment receives the version control feature as part of the gradual rollout, the feature is enabled for all installed versions of Power Automate for desktop that support it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Version-control versions are retained for 12 months, with the latest published version excepted from deletion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/version-control",
+      "quote": "Versions are retained for 12 months. Any version older than 12 months is automatically deleted, except for the latest published version.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-24T01:49:13.832Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=580473",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/desktop-flows/version-control",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/released-versions/power-automate-desktop/2604",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/desktop-flows/requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/desktop-flows/governance",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/flows-designer",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/list-tenantsettings",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -115,17 +115,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 92 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-22"
+  status: "held"
+  date: "2026-12-24"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 96
+  claims: 92
+  confirmed: 91
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "5cf6fb13c6fff5de003817fcbdb6141d"
 ---
 
@@ -198,9 +200,11 @@ These controls govern web queries outside the DPA, access to Anthropic models, a
 - Which EDP controls apply under each subscription plan? The EDP page says they vary but does not list them.
 - Is there a Microsoft Graph or PowerShell way to set the Allow web search in Copilot policy for groups, or the Anthropic subprocessor setting? Microsoft documents tenant-level web-search configuration through the TCM Microsoft Graph beta preview using microsoft.copilot.allowwebsearch. It does not support this setting when configured in a group-level policy. No Graph or PowerShell operation for the Anthropic subprocessor setting is documented at the time of writing (November 2026).
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].governs; controls[2].governs; Why it matters; Governance controls / applicability: The listed Anthropic subprocessor controls govern tenant availability and user access to Anthropic models generally. | Found: different terms apply to Anthropic models with Data Retention, and these models must always be separately enabled even where other Claude models are on by default. | Fix: Narrow controls[1].governs to 'Whether Anthropic models operating as Microsoft subprocessors are available to the tenant' and controls[2].governs to 'Which users or groups can use Anthropic models operating as Microsoft subprocessors'; mirror those labels in the table. In Governance controls replace 'access to Anthropic models' with 'access to Anthropic models operating as Microsoft subprocessors'. Replace 'Each has its own admin control, listed below' in Why it matters with 'The Anthropic controls listed below cover Microsoft subprocessor use, not separately enabled Anthropic models with Data Retention. For those models, Anthropic acts as an independent processor under its own commercial terms and data processing addendum, outside Microsoft's Product Terms and DPA.' Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor. Do not add a control row. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table; What to check / admin-path: Tenant Anthropic access is configured at Microsoft 365 admin center > Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic. | Found: under **Available subprocessors for your organization**, select **Anthropic**. ... Under **Choose which users can access Anthropic models**, select **No users**, and then select **Save**. | Fix: Extend controls[1].ui.path and its rendered table entry to 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'. The current route reaches the correct page but stops before its access control. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-- [supported, minor] Risks and limits / Web search / behaviour: Queries are sent to Bing without user or tenant identifiers. | Found: Queries are sent via a secure connection to Bing and don't include any user or tenant identifiers. | Fix: Replace 'Queries are sent without user or tenant identifiers, but terms from a prompt or an uploaded file can still reach Bing' with 'Microsoft Entra identifiers such as username, domain and tenant ID are removed from generated queries, but Bing also receives the user's client IP address to localize results; terms from a prompt or an uploaded file can still reach Bing.' The cited privacy overview supports the existing wording, but https://learn.microsoft.com/copilot/plan/manage-public-web-access explicitly states that the client IP address is also sent. | Source: https://learn.microsoft.com/copilot/plan/privacy-and-protections
+- [supported, minor] Risks and limits / Web search / behaviour: Queries are sent to Bing without user or tenant identifiers. | Found: Queries are sent via a secure connection to Bing and don't include any user or tenant identifiers. | Fix: Replace 'Queries are sent without user or tenant identifiers, but terms from a prompt or an uploaded file can still reach Bing' with 'Microsoft Entra identifiers such as username, domain and tenant ID are removed from generated queries, but Bing also receives the user's client IP address to localize results; terms from a prompt or an uploaded file can still reach Bing.' The already cited https://learn.microsoft.com/copilot/plan/manage-public-web-access states that the client IP address is also sent. | Source: https://learn.microsoft.com/copilot/plan/privacy-and-protections
+- [supported, minor] controls[1].ui; Governance controls table; What to check / admin-path: The tenant Anthropic path is Microsoft 365 admin center > Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic. | Found: under **Available subprocessors for your organization**, select **Anthropic**. | Fix: Extend controls[1].ui.path and the corresponding rendered table path to 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'. The current path reaches the correct page but stops before its access setting. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 -->

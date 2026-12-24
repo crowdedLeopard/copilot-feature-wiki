@@ -96,15 +96,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-23"
+  status: "verified-with-gaps"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -210,4 +212,10 @@ Microsoft Learn documents no API for the AI providers setting at the time of wri
 risk: Medium. The agent reads what the licensed user can reach and shares relevant context with Anthropic models; Learn says only Claude Opus 5.5 and Sonnet 5.5 are covered by the EU Data Boundary. Admin controls exist but need a decision.
 cost: Low. The Learn page names a paid Microsoft 365 Copilot licence as the requirement and mentions no separate meter, so the cost it shows is the licence plus admin time. The roadmap says with or without a licence.
 impact: Medium. Learn says users with a paid Microsoft 365 Copilot licence see the agents in the Copilot app when Anthropic models are enabled; the roadmap also says users without that licence can use it.
+-->
+
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: The agents create Word, Excel and PowerPoint files from users' requests. | Found: Word, Excel, and PowerPoint Agents in Microsoft Copilot let users create Office documents simply by describing what they need in chat. | Fix: Add https://learn.microsoft.com/copilot/manage/faq-wordexcelppt-agents to sources to support creation from user requests in chat. | Source: https://learn.microsoft.com/copilot/manage/faq-wordexcelppt-agents
 -->

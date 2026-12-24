@@ -119,18 +119,20 @@ changes:
     note: "Roadmap status moved from Rolling out to Launched; the service description still shows Not currently available for GCCH. Added the connected experiences policy and brand kit policies, and E7 from the updated licensing page."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 79 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-15"
+  status: "held"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
-  unconfirmed: 0
+  claims: 79
+  confirmed: 78
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "25bfa581f86b4c71f7f5cced3960d5a3"
 ---
 
@@ -233,4 +235,10 @@ The two brand kit policies are independent: publishing a brand kit as official n
 risk: Medium. Copilot generates and rewrites slide content in users' decks, and the controls are the Copilot licence and an Office privacy policy that removes all Copilot features at once; the roadmap and the service description disagree on availability in GCC High.
 cost: Medium. The service description says a Microsoft 365 Copilot licence is required, and Microsoft sells Microsoft Copilot as an add-on for eligible US Government plans or with Microsoft 365 E7; no price is published on the licensing page.
 impact: Medium. Licensed Copilot users in GCC High who build or revise decks will notice it; users without the licence will not, and Microsoft has not stated what happens on arrival.
+-->
+
+<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Scope: Brand kit prerequisites; Governance guidance: Before rollout / applicability: An organization assets library is a prerequisite for brand kits, so administrators should create one if brand kits are wanted. | Found: Searched: "brand kits" "organization assets library" prerequisites GCC High. Older search excerpts retain the requirement, but both current fetches of brand kit governance omit it; the PowerPoint brand-images guide lists OAL as Option 2, conditional on storing images there. | Fix: Remove 'an organization assets library and' from Scope's Brand kit prerequisites bullet. Replace the Before rollout bullet with 'Create the two mail-enabled security groups the brand kit page lists, if brand kits are wanted.' The current prerequisites at https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets do not require a library. https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot presents linking an existing SharePoint library as an optional asset source, not a universal prerequisite.
 -->

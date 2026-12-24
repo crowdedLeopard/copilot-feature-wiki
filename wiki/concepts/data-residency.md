@@ -148,14 +148,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 105 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 105
-  confirmed: 105
+  claims: 103
+  confirmed: 103
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -248,8 +250,9 @@ Several processing settings are on for some tenants without an administrator cho
 - Will the flex routing and AI subprocessor settings get a Microsoft Graph or PowerShell equivalent?
 - Will the UK default or the in-country processing exclusion for Claude models change?
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is, storage commitments table, Product Terms / applicability: Product Terms residency commitments cover Copilot and Copilot Chat for tenants whose sign-up country is on Microsoft's list. | Found: Data Residency Commitments Available for Microsoft 365 Copilot and Microsoft 365 Copilot Chat ... Product Terms ... Tenant has a sign-up country/region included in Australia, Brazil, Canada, the European Union | Fix: Append to the Product Terms coverage description: 'For eligible commercial tenants, the Store Microsoft 365 customer data in-country setting controls whether the in-country Product Terms commitment is active.' The cited comparison page qualifies the Copilot residency page's country-only condition: https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-compare-offerings. Cite the setting's detailed guidance as well: https://learn.microsoft.com/microsoft-365/data-residency/m365-dr-product-terms-dr-setting. | Source: https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-service-copilot-offerings
+- [supported, minor] What it is, storage commitments table, Product Terms / applicability: Product Terms residency commitments cover Copilot and Copilot Chat for tenants whose sign-up country is on Microsoft's list. | Found: Data Residency Commitments Available for Microsoft 365 Copilot and Microsoft 365 Copilot Chat ... Product Terms ... Tenant has a sign-up country/region included in Australia, Brazil, Canada, the European Union | Fix: Append to the Product Terms coverage description: 'For eligible commercial tenants, the Store Microsoft 365 customer data in-country setting controls whether the in-country Product Terms commitment is active.' The cited https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-compare-offerings states this qualification, while the Copilot service page gives only the sign-up-country condition. | Source: https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-service-copilot-offerings
+- [supported, minor] Governance controls, At scale / admin-path: The environment-group rule is reached at Manage > Environment groups > group > Rules > Generative AI settings. | Found: Select Manage in the navigation pane. ... select Environment groups. ... select the group you created. ... Select the Rules tab for that group. ... Select a rule to open its configuration panel. | Fix: Add https://learn.microsoft.com/power-platform/admin/environment-groups-rules to sources for the rule label: its rules table lists 'Generative AI settings'. Keep the existing path; the already-cited environment-groups page documents the route to Rules. | Source: https://learn.microsoft.com/power-platform/admin/environment-groups
 -->

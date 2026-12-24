@@ -84,18 +84,20 @@ changes:
     note: "Corrected the playbook deletion route to start at Customer support > Conversation Orchestration, extended the queues path to Channel and Apply to, and removed four checklist steps that had no control row."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 97 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-16"
+  status: "held"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 95
+  claims: 97
+  confirmed: 96
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "627167c776cc6171010c32ec78a81b76"
 ---
 
@@ -197,4 +199,12 @@ The credit allocation governs every Copilot Credits consumer in the Power Platfo
 risk: Medium. A published playbook can transfer, end or hold customer conversations without anyone approving each run, and a language model converts its text, so runtime behaviour can differ from what the administrator wrote.
 cost: Variable. Copilot Credits are consumed each time a playbook is published, billed through prepaid capacity or a pay-as-you-go plan; Learn points to the Copilot Credits Estimator rather than giving a fixed number.
 impact: Medium. Contact centre administrators configure it, and representatives and customers in the queues a playbook covers notice changed priority, overflow and assignment.
+-->
+
+<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].api; Governance controls: first table row / absence: Microsoft has not documented automation for the control that includes a playbook's channel. | Found: Update ... PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid) ... Writable columns/attributes ... msdyn_channel ... Description | Channel type for the policy (Voice or Messaging) | Fix: Replace controls[0].api null with kind 'rest', call 'PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid)', and docs 'https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt'. Add to the row note: 'This operation updates msdyn_channel, documented as the policy channel (Voice or Messaging); the reference does not document publishing a playbook through this operation.' Keep the API's limitation explicit rather than presenting it as publication automation. | Source: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] summary; licensing.notes; Cost and licensing: Meter; rationale: cost / cost: Publishing a playbook consumes Copilot Credits, including each re-publication as described in the cost rationale. | Found: Conversation orchestration consumes Copilot credits only when you publish a playbook, which makes the configured orchestration logic active for use. | Fix: Qualify the publishing-cost statements and cost rationale with: 'The configuration page describes publish-time charging. The overflow documentation exempts upgraded or newly created overflow playbooks with one branch, only the waiting-time-in-queue-exceeds condition, and no context variables.' Cite https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow#understand-copilot-credit-usage, which states those three conditions and says other conditions, multiple branches or context variables use credits. Replace 'each time a playbook is published' with 'when a chargeable playbook is published'. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration
 -->

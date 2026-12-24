@@ -133,18 +133,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 100 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-22"
+  status: "held"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 100
-  confirmed: 100
+  confirmed: 98
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "9fb35c2c568612ce15dbb21a6c3b1b0b"
 ---
 
@@ -251,9 +253,12 @@ cost: Variable. The 10 December 2026 announcement says ERP MCP calls move to usa
 impact: Medium. Finance and operations users who are given access notice a new Copilot switcher and pane; other Microsoft 365 users are not affected unless the agent is deployed to them.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Open questions: MCP prerequisites / absence: Whether this pane needs an Allowed MCP Clients entry is still an open question. | Found: Copilot in Dynamics 365 ERP apps connects to your environment through the **Finance Agent (Sydney)** client. When you set **Allowed** to `true` for this client, Copilot in Dynamics 365 ERP apps can connect to the Dynamics 365 ERP MCP server on behalf of signed-in users. | Fix: Replace the MCP-prerequisites question with: 'The pane uses the Dynamics 365 ERP MCP server. Its prerequisites require the Dynamics 365 ERP Model Context Protocol server feature to be enabled (it is enabled by default), and the pane connects through the Finance Agent (Sydney) client, which must have Allowed set to true in Allowed MCP clients.' Cite https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp and https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable
+- [contradicted, blocker] Open questions: MCP prerequisites / absence: Whether the pane needs the Dynamics 365 ERP Model Context Protocol server feature is still an open question. | Found: Enable the **Dynamics 365 ERP Model Context Protocol server** feature in [Feature Management](../../fin-ops/get-started/feature-management/feature-management-overview) if not already enabled. The MCP server is enabled by default. | Fix: Replace the same MCP-prerequisites question once with: 'The pane uses the Dynamics 365 ERP MCP server. Its prerequisites require the Dynamics 365 ERP Model Context Protocol server feature to be enabled (it is enabled by default), and the pane connects through the Finance Agent (Sydney) client, which must have Allowed set to true in Allowed MCP clients.' Cite https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp and https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; controls[1].note; Governance controls / command: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage imports a prepared Feature management package to configure pane availability. | Found: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage string packageUrl | The URL of the data package bool execute | Set this parameter to **True** to run the target step. | Fix: Append to controls[1].note: 'The request body sets packageUrl to the prepared Feature management data package URL and execute to True; the package sets Enabled to Yes for M365 Copilot Chat.' The entity behavior is documented at https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/get-started/feature-management/feature-management-overview#data-entities. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-api#importfrompackage
-- [supported, minor] controls[3].api; controls[3].note; Governance controls / command: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage imports a prepared security customization package for pane access. | Found: Use the **ImportFromPackage** API to start an import from the data package you upload to the Blob storage associated with your implementation. bool execute | Set this parameter to **True** to run the target step. | Fix: Append to controls[3].note: 'The request body sets packageUrl to the prepared security configuration data package URL and execute to True; the package contains the role customization and any required duty or privilege customizations.' The entities are documented at https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/import-export-customized-security. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-api#importfrompackage
+- [supported, minor] controls[1].api; controls[1].note; Governance controls / command: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage imports a prepared Feature management package to configure pane availability. | Found: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage | Fix: Append to controls[1].note: 'The request body sets packageUrl to the prepared Feature management data package URL and execute to True; the package sets Enabled to Yes for M365 Copilot Chat.' The entity is documented at https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/get-started/feature-management/feature-management-overview#data-entities. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-api#importfrompackage
+- [supported, minor] controls[3].api; controls[3].note; Governance controls / command: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage imports a prepared security customization package for pane access. | Found: Use the **ImportFromPackage** API to start an import from the data package you upload to the Blob storage associated with your implementation. | Fix: Append to controls[3].note: 'The request body sets packageUrl to the prepared security configuration data package URL and execute to True; the package contains the role customization and any required duty or privilege customizations.' The entities are documented at https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/import-export-customized-security. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-api#importfrompackage
 -->

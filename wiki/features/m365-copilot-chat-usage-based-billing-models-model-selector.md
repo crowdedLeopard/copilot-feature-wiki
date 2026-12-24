@@ -198,10 +198,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
 version: 11
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-24"
   version: 11
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -310,7 +312,7 @@ cost: Variable. The meter is Copilot Credits, on top of the Microsoft 365 Copilo
 impact: Medium. Licensed users covered by a spending policy see extra model choices in Chat, Word, Excel and PowerPoint; users without a policy have no access until an admin provides one.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Risk assessment: Data exposure / behaviour: The processor differs by model. | Found: Generative Pre-Trained Transformers (GPT) models provided by Microsoft (Azure OpenAI Service) ... Claude Opus and Claude Sonnet models provided by Anthropic ... GPT models provided by OpenAI | Fix: Cite https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card#models-and-training-data after 'the processor differs by model' and add that page to sources. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card#models-and-training-data

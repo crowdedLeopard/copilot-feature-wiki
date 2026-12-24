@@ -3,7 +3,7 @@
   "roadmapId": 558538,
   "title": "Microsoft 365 Copilot: Critique in Researcher, with Claude reviewing GPT drafts",
   "status": "verified",
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 57,
-    "confirmed": 57,
+    "claims": 58,
+    "confirmed": 58,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its roadmap facts, licensing, default experience and administrator controls are supported. It correctly distinguishes Frontier availability from the roadmap target and leaves Critique-specific pricing, controls and fallback behaviour unresolved.",
+  "summary": "The briefing passes: the roadmap facts, default experience, licensing and governance controls are supported. The updated Anthropic documentation still supports the stated EU processing qualifications and provider-access controls.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Microsoft plans Critique in the Microsoft 365 Copilot Researcher agent.",
+      "claim": "Microsoft plans Critique in Researcher.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft Copilot (Microsoft 365): Critique in Researcher",
+      "quote": "\"title\": \"Microsoft Copilot (Microsoft 365): Critique in Researcher\"",
       "severity": null,
       "fix": null
     },
@@ -48,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "What's changing; Risk assessment; rationale: risk",
+      "where": "summary; What's changing; Risk assessment; Governance controls; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes Claude reviewing the response for increased accuracy.",
+      "claim": "The roadmap describes Claude reviewing the draft for accuracy, completeness and citation integrity.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Claude reviewing for increased response accuracy, completeness, and citation integrity.",
@@ -60,27 +60,93 @@
     {
       "n": 4,
       "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes Claude reviewing for completeness.",
+      "type": "behaviour",
+      "claim": "Researcher is Microsoft's Copilot agent for deep, multi-step research.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Claude reviewing for increased response accuracy, completeness, and citation integrity.",
+      "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
+      "quote": "Researcher is designed for deep, multi-step research tasks, unlike standard Copilot chat, which handles quick Q&A.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
       "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes Claude reviewing for citation integrity.",
+      "type": "availability",
+      "claim": "Microsoft Learn's May 2026 announcements describe Critique as live in the Frontier program.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Claude reviewing for increased response accuracy, completeness, and citation integrity.",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-may#2026-agents-move-into-action",
+      "quote": "Now live in the Frontier program, three new capabilities expand Microsoft 365 Copilot from assistance to execution",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The May announcement describes Critique using multiple leading models to cross-check drafting, accuracy and citations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-may#2026-agents-move-into-action",
+      "quote": "Critique (in Researcher) uses multiple leading models to cross check drafting, accuracy, and citations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The cited multi-model Researcher announcement was published on March 30, 2026.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-multi-model-intelligence-in-researcher/4506011",
+      "quote": "Published Mar 30, 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The March announcement announces Critique's availability in Frontier.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-multi-model-intelligence-in-researcher/4506011",
+      "quote": "Today, Critique and Council are broadly available in the Frontier program.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "Critique is announced as Researcher's default experience when Auto is selected, supporting defaultState on.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-multi-model-intelligence-in-researcher/4506011",
+      "quote": "Critique will be the default experience in Researcher, available when Auto is selected in the model picker.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can choose the model and mode in the top-right model picker on the Researcher page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
+      "quote": "Yes, you can pick the model and mode in the model picker on the top right corner of the page when in the Researcher Agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Anthropic subprocessor page says users can select Claude in Researcher.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "In capabilities such as Edit with Copilot in Microsoft 365 apps or Researcher, users can select Claude.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -91,18 +157,7 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: targetDate; summary; What's changing; Why it matters",
-      "type": "record",
-      "claim": "The roadmap general availability target is December CY2026, not a committed release date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"December CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
+      "n": 13,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview target is March CY2026.",
@@ -113,54 +168,54 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: clouds; What's changing; Scope",
+      "n": 14,
+      "where": "front matter: targetDate; summary; What's changing; Why it matters; Governance guidance",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap general availability target is December CY2026, presented as a target rather than a commitment.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"targetDate\": \"December CY2026\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Desktop.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
+      "n": 15,
       "where": "front matter: releasePhase",
       "type": "record",
       "claim": "The roadmap lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 16,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Web platforms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-08-04T22:45:42.",
+      "claim": "The roadmap modification timestamp is 2026-08-04T22:45:42.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-08-04T22:45:42\"",
@@ -168,87 +223,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Researcher is designed for deep, multi-step research.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
-      "quote": "Researcher is designed for deep, multi-step research tasks, unlike standard Copilot chat, which handles quick Q&A.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "Microsoft Learn's May 2026 announcements describe Critique in Researcher as live in Frontier.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/partner-center/announcements/2026-may",
-      "quote": "Now live in the Frontier program, three new capabilities expand Microsoft 365 Copilot from assistance to execution",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The May announcement says Critique uses multiple leading models to cross-check drafting, accuracy and citations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/partner-center/announcements/2026-may",
-      "quote": "Critique (in Researcher) uses multiple leading models to cross check drafting, accuracy, and citations",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "Microsoft's March 30, 2026 announcement announced Frontier availability for Critique.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-multi-model-intelligence-in-researcher/4506011",
-      "quote": "Today, Critique and Council are broadly available in the Frontier program. ... Published Mar 30, 2026",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "Critique is the announced default Researcher experience when Auto is selected, supporting defaultState on.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-multi-model-intelligence-in-researcher/4506011",
-      "quote": "Critique will be the default experience in Researcher, available when Auto is selected in the model picker.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 19,
-      "where": "What's changing",
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Users can pick Researcher's model and mode in the model picker at the top right of the Researcher page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
-      "quote": "Yes, you can pick the model and mode in the model picker on the top right corner of the page when in the Researcher Agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Users can select Claude in Researcher.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "In capabilities such as Edit with Copilot in Microsoft 365 apps or Researcher, users can select Claude.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Why it matters; Risk assessment",
-      "type": "behaviour",
-      "claim": "Anthropic provides models in Microsoft Online Services as a Microsoft subprocessor.",
+      "claim": "Anthropic supplies models in Microsoft's services as a Microsoft subprocessor.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "To enable this, Anthropic has onboarded as a Microsoft subprocessor.",
@@ -256,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 20,
       "where": "Why it matters; Risk assessment; rationale: risk",
-      "type": "availability",
-      "claim": "As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within that boundary.",
+      "type": "date",
+      "claim": "The documented EU Data Boundary processing availability begins December 9, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary.",
@@ -267,7 +245,18 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 21,
+      "where": "Why it matters; Risk assessment; rationale: risk",
+      "type": "availability",
+      "claim": "Eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within that boundary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "Why it matters; Risk assessment; rationale: risk",
       "type": "availability",
       "claim": "Other Claude models are not yet covered by the EU Data Boundary processing commitment.",
@@ -278,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 23,
       "where": "Why it matters; Risk assessment",
       "type": "applicability",
-      "claim": "Microsoft says to select Models hosted within the EU for EU Data Boundary processing.",
+      "claim": "Selecting Models hosted within the EU restricts available Claude models to those included in the EU Data Boundary.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "If you select Models hosted within the EU, only Claude models that are included in the EU Data Boundary will be available to your users.",
@@ -289,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 24,
       "where": "Why it matters; Risk assessment",
       "type": "applicability",
-      "claim": "Keeping all processing within the EU Data Boundary also requires disabling flex routing.",
+      "claim": "Microsoft says to select Models hosted within the EU and disable flex routing for all processing to remain inside the boundary.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "If you want all processing to occur in the EU Data Boundary, select Models hosted within the EU and disable flex routing.",
@@ -300,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 25,
       "where": "Why it matters",
       "type": "availability",
-      "claim": "Claude models deployed in Microsoft offerings are excluded from in-country processing commitments when applicable.",
+      "claim": "Claude models deployed in Microsoft offerings are excluded from applicable in-country processing commitments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "Claude models deployed in Microsoft offerings are excluded from in-country processing commitments when applicable.",
@@ -311,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "controls[0].note; Why it matters; Scope; Governance controls",
+      "n": 26,
+      "where": "controls[0].note; Why it matters; Scope",
       "type": "default",
-      "claim": "Microsoft enables Claude models by default for most commercial-cloud customers.",
+      "claim": "Claude models are enabled by default for most commercial-cloud customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "Microsoft enables Claude models on by default for most customers in commercial cloud.",
@@ -322,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Governance guidance: Before rollout",
+      "n": 27,
+      "where": "Why it matters; Governance guidance",
       "type": "date",
-      "claim": "The All users for Microsoft 365 apps only option was retired on December 9, 2026.",
+      "claim": "Microsoft retired All users for Microsoft 365 apps only on December 9, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
       "quote": "On December 9, 2026, we retired the All users for Microsoft 365 apps only option that was available for eligible tenants when Anthropic is enabled as a subprocessor.",
@@ -333,21 +322,21 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Why it matters; Governance guidance",
+      "n": 28,
+      "where": "Why it matters",
       "type": "default",
-      "claim": "Tenants with no previous Anthropic selection were set to All users on December 9, 2026.",
+      "claim": "Tenants with no previous selection were set to All users by the December 9 change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
-      "quote": "The following changes took effect on December 9, 2026: ... If you hadn't previously made any selection, the option is now set to All users.",
+      "quote": "If you hadn't previously made any selection, the option is now set to All users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 29,
       "where": "Why it matters; Governance guidance",
       "type": "default",
-      "claim": "Tenants with All users for Microsoft 365 apps only selected were changed to All users on December 9, 2026.",
+      "claim": "A previous All users for Microsoft 365 apps only selection became All users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
       "quote": "If the All users for Microsoft 365 apps only option was previously selected, the selection is now set to the All users option.",
@@ -355,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 30,
       "where": "Why it matters",
       "type": "default",
-      "claim": "An existing No users selection was unchanged by the December 9 change.",
+      "claim": "An existing No users selection was unchanged by the retirement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
       "quote": "If you had selected any other option, including No users, your selection hasn't changed.",
@@ -366,32 +355,32 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The Anthropic assignment is provider-level and enforced across Microsoft Copilot and Copilot Studio.",
+      "n": 31,
+      "where": "Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document whether Researcher falls back to GPT alone or hides Critique for users without Anthropic access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "These assignments are applied at the provider level and enforced across Microsoft Copilot and Copilot Studio experiences.",
+      "source": null,
+      "quote": "Searched: Researcher Critique fallback unassigned Anthropic. Read faq-researcher, connect-to-ai-subprocessor, copilot-ai-provider-user-sec-group-access and the multi-model announcement; none specifies GPT fallback versus hiding Critique.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The Anthropic assignment is at Microsoft 365 admin center > Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models",
+      "quote": "select Copilot > Settings > View all. ... Select AI providers operating as Microsoft subprocessors. ... under Available subprocessors for your organization, select Anthropic. ... Under Choose which users can access Anthropic models",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "controls[0].governs; Risk assessment; Scope; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "Only assigned users can use Copilot features or agents that rely on the provider, covering Critique's roadmap-described reliance on Claude.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "When access is limited by user or group membership, only the assigned users can use Copilot features or agents that rely on that AI provider.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
       "where": "controls[0].note; Scope; Governance guidance; Governance controls",
       "type": "role",
-      "claim": "The Anthropic setting requires AI Administrator or Global Administrator.",
+      "claim": "An AI Administrator or Global Administrator can manage the Anthropic subprocessor setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "You must be a member of the AI Administrator or Global Administrator role to perform this task.",
@@ -399,10 +388,32 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Governance guidance: Before rollout; After rollout",
+      "n": 34,
+      "where": "controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "Anthropic provider access can be restricted through Microsoft Entra ID security-group assignments.",
+      "claim": "AI provider assignments apply at provider level across Microsoft Copilot and Copilot Studio.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "These assignments are applied at the provider level and enforced across Microsoft Copilot and Copilot Studio experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].governs; Risk assessment; Scope; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Only assigned users can use Copilot features and agents that rely on the AI provider, covering Critique's roadmap-described reliance on Claude.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "When access is limited by user or group membership, only the assigned users can use Copilot features or agents that rely on that AI provider.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Administrators can restrict Anthropic access to a security group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "You can restrict user access to AI provider subprocessors by assigning permissions to specific users or Microsoft Entra ID security groups in the Microsoft 365 admin center.",
@@ -410,7 +421,18 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 37,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "An API or automation operation for the Anthropic provider assignment is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Anthropic\" \"Microsoft Graph\" subprocessor settings API. Read connect-to-ai-subprocessor, copilot-ai-provider-user-sec-group-access and copilotpolicysetting supported settings; no provider-assignment operation documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Microsoft warns that disabling Anthropic as a subprocessor can make some features inaccessible.",
@@ -421,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 39,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap item names no new sign-in, permission or identity for Critique.",
+      "claim": "The roadmap description names no new sign-in, permission or identity for Critique.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Responses are generated by GPT and Claude working together, with GPT drafting an initial response and Claude reviewing for increased response accuracy, completeness, and citation integrity.",
@@ -432,7 +454,7 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 40,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "The roadmap describes response review rather than new actions.",
@@ -443,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 41,
       "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "Researcher is part of the core default experience for Microsoft Copilot licensed users, supporting the included model for its new capability.",
+      "claim": "Researcher is included in the core default experience for Microsoft Copilot licensed users, supporting the included licensing model for this Researcher capability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
       "quote": "Researcher is part of the core default experience for Microsoft Copilot licensed users.",
@@ -454,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 42,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft Copilot users need a Microsoft Copilot licence.",
+      "claim": "Users need a Microsoft Copilot licence for Microsoft Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "Users need a Microsoft Copilot license.",
@@ -465,7 +487,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 43,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription.",
@@ -476,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 44,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Users need licences for the Microsoft 365 apps and services where they plan to use Copilot.",
+      "claim": "Users need licences for the Microsoft 365 apps and services where they intend to use Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot.",
@@ -487,98 +509,65 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 45,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "A licence specific to Critique is not yet published.",
+      "claim": "A licence requirement specific to Critique is not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Critique\" \"Researcher\" \"licensing\"; Researcher Critique licensing pricing meter queries limits. Opened Researcher FAQ, Microsoft Copilot requirements, Copilot licence options and May 2026 announcements; no Critique-specific licence stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "A price specific to Critique is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Researcher Critique licensing pricing meter queries limits; \"Critique\" \"Researcher\" \"licensing\". Opened Microsoft Copilot licence options, requirements, Researcher FAQ and the multi-model announcement; no Critique-specific price found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "A meter specific to Critique is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Researcher Critique licensing pricing meter queries limits. Opened Researcher FAQ, Copilot licence options, Copilot requirements and multi-model announcement; no Critique-specific meter found.",
+      "quote": "Searched: \"Researcher\" \"Critique\" license price queries limit; Critique Researcher pricing licensing. Read faq-researcher, microsoft-copilot-requirements, copilot-license-options and the multi-model announcement; no Critique-specific licence stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The Researcher FAQ gives a maximum of 25 queries per user per month.",
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A price specific to Critique is not published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
-      "quote": "Are there any usage limits for Researcher agent in Microsoft 365? ... A maximum of 25 queries per user per month.",
+      "source": null,
+      "quote": "Searched: \"Researcher\" \"Critique\" license price queries limit; Critique Researcher pricing licensing. Read faq-researcher, microsoft-copilot-requirements, copilot-license-options and the multi-model announcement; no Critique-specific price stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Cost and licensing",
+      "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not said whether Critique counts against the Researcher query limit differently.",
+      "claim": "A meter specific to Critique is not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Critique\" \"Researcher\" \"queries\"; Researcher Critique licensing pricing meter queries limits. Opened Researcher FAQ and multi-model announcement; neither specifies different Critique query accounting.",
+      "quote": "Searched: \"Researcher\" \"Critique\" license price queries limit; Critique Researcher pricing licensing. Read faq-researcher, microsoft-copilot-requirements, copilot-license-options and the multi-model announcement; no Critique-specific consumption meter stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "controls[1].note; Cost and licensing; Governance controls",
-      "type": "licensing",
-      "claim": "Access to the Graph Package Management API used for blocking requires a Microsoft Agent 365 licence.",
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The Researcher FAQ gives a limit of 25 queries per user per month.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
+      "quote": "A maximum of 25 queries per user per month.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "controls[0].ui; Governance controls; Governance guidance",
-      "type": "admin-path",
-      "claim": "The Microsoft 365 admin center path is Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models.",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether Critique counts differently against Researcher's query limit.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models",
-      "quote": "select Copilot > Settings > View all. ... Select AI providers operating as Microsoft subprocessors. ... under Available subprocessors for your organization, select Anthropic. ... Under Choose which users can access Anthropic models",
+      "source": null,
+      "quote": "Searched: \"Researcher\" \"Critique\" license price queries limit. Read faq-researcher usage limits and the multi-model Researcher announcement; neither specifies different query accounting for Critique.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No API or automation operation is documented for setting Anthropic provider user assignments.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Anthropic provider access models Graph API PowerShell copilotPolicySetting. Opened copilotPolicySetting supported settings, Anthropic subprocessor settings and Assign AI provider access to users and groups; no assignment-writing API or cmdlet found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[1].ui; Governance controls; Governance guidance",
+      "where": "controls[1].ui; Governance controls table; Governance guidance: After rollout",
       "type": "admin-path",
-      "claim": "The Microsoft 365 admin center path for blocking Researcher is Agents > All agents > agent > Block.",
+      "claim": "An administrator can block an agent through Microsoft 365 admin center > Agents > All agents > agent > Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "Select Agents > All agents. ... In the All agents page, select an agent from the list of agents. ... In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
@@ -586,10 +575,21 @@
       "fix": null
     },
     {
+      "n": 51,
+      "where": "controls[1].governs and note; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Blocking Researcher manages availability for the entire tenant, rather than switching off Critique alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "For the Researcher and Analyst agents, the Edit users panel is disabled. To manage their availability, block the agent for the entire tenant by using the Block action in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 52,
-      "where": "controls[1].api; controls[1].note; Governance controls",
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "The beta Graph operation POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package to prevent its usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
@@ -598,17 +598,28 @@
     },
     {
       "n": 53,
-      "where": "controls[1].governs and note; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "The Block action manages Researcher's availability for the entire tenant, rather than only Critique.",
+      "where": "controls[1].note; Governance controls table",
+      "type": "availability",
+      "claim": "The documented Graph block operation is a beta API.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "For the Researcher and Analyst agents, the Edit users panel is disabled. To manage their availability, block the agent for the entire tenant by using the Block action in the Microsoft 365 admin center.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
+      "where": "controls[1].note; Cost and licensing; Governance controls",
+      "type": "licensing",
+      "claim": "Access to the Graph Package Management API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "The Edit users panel is disabled for Researcher and Analyst.",
@@ -619,29 +630,29 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[2].ui and api; controls[2].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No tenant UI or API setting specific to Critique, separate from Researcher blocking and Anthropic access, is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Critique\" \"Researcher\" \"setting\"; Researcher Critique admin setting disable Anthropic fallback model prompt sources. Opened Researcher FAQ, agent-actions, copilotPolicySetting, Anthropic settings and multi-model announcement; no separate Critique control found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 56,
-      "where": "Why it matters; Governance controls; Open questions",
+      "where": "controls[2].ui and api; Governance controls table; Open questions",
       "type": "absence",
-      "claim": "Researcher's exact fallback or Critique visibility for a user without Anthropic access is not documented.",
+      "claim": "Microsoft Learn does not document a tenant setting for Critique separate from Researcher and the Anthropic provider control.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Critique\" \"Researcher\" \"Anthropic\" \"disabled\"; Researcher Critique admin setting disable Anthropic fallback model prompt sources. Opened Researcher FAQ, multi-model announcement and AI provider access guidance; none specifies GPT fallback versus hiding Critique.",
+      "quote": "Searched: \"Researcher\" \"Critique\" disable admin control; Critique Researcher settings disable. Read faq-researcher, connect-to-ai-subprocessor, agent-actions and copilotpolicysetting supported settings; no Critique-specific UI or API setting documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The low cost rating reflects admin effort for a capability within the existing Copilot-licensed Researcher experience, with feature-specific pricing unpublished.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
+      "quote": "Researcher is part of the core default experience for Microsoft Copilot licensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The Researcher FAQ says Researcher adheres to the EU and Microsoft 365 boundaries.",
@@ -653,7 +664,7 @@
     }
   ],
   "precheck": {
-    "at": "2026-12-23T10:33:25.289Z",
+    "at": "2026-12-24T01:49:24.563Z",
     "summary": {
       "links": 11,
       "unreachable": 0,
@@ -784,6 +795,12 @@
     },
     {
       "date": "2026-12-13",
+      "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-23",
       "status": "verified",
       "version": 3,
       "model": "gpt-6.1-sol"

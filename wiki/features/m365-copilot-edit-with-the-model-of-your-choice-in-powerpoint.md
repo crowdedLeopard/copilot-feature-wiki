@@ -101,15 +101,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -209,9 +211,9 @@ cost: Low. The roadmap item makes it available to Microsoft 365 Copilot-licensed
 impact: Medium. Microsoft 365 Copilot-licensed users who create or edit presentations with Copilot in PowerPoint see the model choice; other users notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: The selected model processes the prompt and presentation content provided to it. | Found: The prompt can include text from input files or other content discovered by Microsoft Copilot using Microsoft Graph, and Microsoft Copilot sends this prompt to the LLM for processing. | Fix: Add https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card#performance to sources for the explanation that presentation content can be included in the prompt sent to the model. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card#performance
-- [supported, minor] Open questions: model identification in audit logs / absence: Whether the specific model selected in PowerPoint is recorded in audit logs remains an open question. | Found: ModelName is the name of the model used. Not available in Microsoft 365 Copilot scenarios. ... Audit logs for Microsoft Copilot and Microsoft Copilot Chat include the model provider and model name when a request is processed. | Fix: Replace this open question with: 'Microsoft's audit documentation is inconsistent about model names: its ModelTransparencyDetails table says ModelName is unavailable in Microsoft 365 Copilot scenarios, while Accessing Copilot audit logs says audit logs include the provider and model name. Which statement applies to PowerPoint? Watch https://learn.microsoft.com/purview/audit-copilot.' Cite that page in sources. | Source: https://learn.microsoft.com/purview/audit-copilot
+- [supported, minor] Open questions: audit logs and usage reports / absence: Whether PowerPoint's specific selected model is recorded in audit logs remains an open question. | Found: ModelName is the name of the model used. Not available in Microsoft 365 Copilot scenarios. ... Audit logs for Microsoft Copilot and Microsoft Copilot Chat include the model provider and model name when a request is processed. | Fix: Replace the audit-log open question with: 'Microsoft's audit documentation is inconsistent about model names: its ModelTransparencyDetails table says ModelName is unavailable in Microsoft 365 Copilot scenarios, while Accessing Copilot audit logs says audit logs include the provider and model name. Which statement applies to PowerPoint? Watch https://learn.microsoft.com/purview/audit-copilot.' Add that URL to sources. | Source: https://learn.microsoft.com/purview/audit-copilot
 -->

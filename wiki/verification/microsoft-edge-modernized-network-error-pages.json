@@ -1,0 +1,703 @@
+{
+  "slug": "microsoft-edge-modernized-network-error-pages",
+  "roadmapId": 583239,
+  "title": "Microsoft Edge: redesigned network error pages with accessibility improvements",
+  "status": "held",
+  "date": "2026-12-24",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-24",
+    "reasons": [
+      "1 blocking finding (claim 35)"
+    ]
+  },
+  "counts": {
+    "claims": 50,
+    "confirmed": 49,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the description of the connectivity-probing policy omits Microsoft's operating-system exception. Outside Windows 8 and later, Edge always uses native APIs, so the briefing must not imply that this policy determines web-service probing on every platform. The roadmap facts and the listed policy names and registry locations are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing; title; summary",
+      "type": "record",
+      "claim": "Microsoft plans updated visual styling for built-in Edge network error pages using the latest Edge UI design system.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Edge is modernizing its built-in network error pages with updated visual styling and accessibility improvements using the latest Edge UI design system.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; title; summary",
+      "type": "record",
+      "claim": "The planned redesign includes accessibility improvements.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Edge is modernizing its built-in network error pages with updated visual styling and accessibility improvements",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; summary; rationale: impact",
+      "type": "behaviour",
+      "claim": "Network error pages are shown for connectivity failures when a webpage cannot be reached.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alternateerrorpagesenabled",
+      "quote": "Allow Microsoft Edge to issue a connection to a web service to generate URL and search suggestions for connectivity issues such as DNS errors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; summary; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap states that existing error page functionality remains unchanged.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Existing error page functionality, offline behavior, and enterprise policies remain unchanged.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap states that offline behaviour remains unchanged.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Existing error page functionality, offline behavior, and enterprise policies remain unchanged.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; summary; Why it matters; Governance controls; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap states that enterprise policies remain unchanged.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Existing error page functionality, offline behavior, and enterprise policies remain unchanged.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is February CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Scope: Who",
+      "type": "record",
+      "claim": "The roadmap describes Microsoft Edge without restricting the redesign to work profiles or Edge for Business.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Edge is modernizing its built-in network error pages with updated visual styling and accessibility improvements using the latest Edge UI design system.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new sign-in, permission or identity behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Edge is modernizing its built-in network error pages with updated visual styling and accessibility improvements using the latest Edge UI design system.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes no new action taken on the user's behalf.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Existing error page functionality, offline behavior, and enterprise policies remain unchanged.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this network error page redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge modernized network error pages redesign policy default version accessibility. Opened Edge Beta and Stable release notes and searched their full text for error page, network error and moderniz; no matching redesign.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope: Rollout; Open questions",
+      "type": "absence",
+      "claim": "The Edge version and release channel for this redesign are not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge modernized network error pages redesign policy default version accessibility. Opened and searched Edge Beta and Stable release notes; no network error page redesign entry. The roadmap names neither version nor channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Scope: Platforms; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified which desktop or mobile versions receive the redesigned pages.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge modernized network error pages redesign policy default version accessibility. Opened Edge Beta and Stable release notes; no redesign entry. Roadmap platforms lists only Web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not detailed the planned accessibility improvements.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge modernized network error pages redesign policy default version accessibility. Opened and searched Edge Beta and Stable release notes; no redesign details. Roadmap says only accessibility improvements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Scope: Prerequisites and roles",
+      "type": "absence",
+      "claim": "No prerequisites or configuring roles are stated for the design change itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge modernized network error pages license price prerequisites roles February 2027; no feature-specific prerequisites or roles. Opened Edge for Business and Beta and Stable release notes; roadmap names none.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state and delivery mechanics for the redesign are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge network error pages previous design policy modernized default; Microsoft Edge modernized network error pages redesign policy default version accessibility. Opened policy reference and Beta and Stable notes; roadmap states no default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Feature-specific licensing and charges for the redesign are not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge for Business browser licensing free cost requirements network error pages; Microsoft Edge browser free licensing; Microsoft Edge modernized network error pages license price prerequisites roles February 2027. Opened Edge for Business; no redesign licence or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The cited Edge for Business article names no licence or charge for the browser itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge for Business browser licensing free cost requirements network error pages. Read the full Edge for Business article: it describes Entra ID sign-in and MAM prerequisites but names no browser licence or browser charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0]; summary; Risk assessment: Change & support; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no policy or automation control to retain the previous network error page design.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge network error pages previous design policy modernized default. Opened Edge policy index and all three cited error-related policies; searched index for error, redesign, moderniz and visual. None controls retention of the previous network error page design.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The Group Policy path is Administrative Templates > Microsoft Edge > Suggest similar pages when a webpage can't be found.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alternateerrorpagesenabled",
+      "quote": "GP name: Suggest similar pages when a webpage can't be found\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "AlternateErrorPagesEnabled is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alternateerrorpagesenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: AlternateErrorPagesEnabled\nValue type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].governs; Why it matters; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "AlternateErrorPagesEnabled governs web-service URL and search suggestions for network errors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alternateerrorpagesenabled",
+      "quote": "If you enable this policy, a web service is used to generate url and search suggestions for network errors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "Disabling AlternateErrorPagesEnabled prevents calls to its web service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alternateerrorpagesenabled",
+      "quote": "If you disable this policy, no calls to the web service are made and a standard error page is shown.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "Disabling AlternateErrorPagesEnabled displays a standard error page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alternateerrorpagesenabled",
+      "quote": "If you disable this policy, no calls to the web service are made and a standard error page is shown.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "If AlternateErrorPagesEnabled is unconfigured, Edge follows the user's toggle under Services at edge://settings/privacy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alternateerrorpagesenabled",
+      "quote": "If you don't configure this policy, Microsoft Edge respects the user preference that's set under Services at edge://settings/privacy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note",
+      "type": "applicability",
+      "claim": "AlternateErrorPagesEnabled does not apply to profiles signed in with a Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alternateerrorpagesenabled",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Setting AlternateErrorPagesEnabled as mandatory policy locks the corresponding user toggle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alternateerrorpagesenabled",
+      "quote": "If you disable this policy, the Suggest similar pages when a webpage can't be found setting is turned off, and the user can't change the setting by using the toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The Group Policy path is Administrative Templates > Microsoft Edge > Enable resolution of navigation errors using a web service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice",
+      "quote": "GP name: Enable resolution of navigation errors using a web service\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "ResolveNavigationErrorsUseWebService is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: ResolveNavigationErrorsUseWebService\nValue type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].governs; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "ResolveNavigationErrorsUseWebService determines whether Edge probes connectivity using a web service, without an operating-system qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice",
+      "quote": "Note: Except on Windows 8 and later versions of Windows, Microsoft Edge always uses native APIs to resolve connectivity issues.",
+      "severity": "blocker",
+      "fix": "Add to controls[2].note and the Data exposure bullet: 'The web-service versus native-API choice applies on Windows 8 and later; on other operating systems, Edge always uses native APIs to resolve connectivity issues.' Keep this qualification with the policy's applicability in the rendered table and prose. Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice."
+    },
+    {
+      "n": 36,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "When ResolveNavigationErrorsUseWebService is disabled, Edge uses native APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice",
+      "quote": "If you disable this policy, Microsoft Edge uses native APIs to try to resolve network connectivity and navigation issues.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "If ResolveNavigationErrorsUseWebService is unconfigured, Edge respects the user's toggle under Services at edge://settings/privacy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice",
+      "quote": "If you don't configure this policy, Microsoft Edge respects the user preference that's set under Services at edge://settings/privacy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].note",
+      "type": "applicability",
+      "claim": "ResolveNavigationErrorsUseWebService does not apply to profiles signed in with a Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Setting ResolveNavigationErrorsUseWebService as mandatory policy locks the corresponding user toggle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice",
+      "quote": "If you have disabled this policy, the Use a web service to help resolve navigation errors setting is turned off, and the user can't change the setting by using the toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The Group Policy path is Administrative Templates > Microsoft Edge > Allow surf game.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowsurfgame",
+      "quote": "GP name: Allow surf game\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "AllowSurfGame is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowsurfgame",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: AllowSurfGame\nValue type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[3].governs; controls[3].note; Why it matters",
+      "type": "applicability",
+      "claim": "Enabling AllowSurfGame permits the offline surf game.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowsurfgame",
+      "quote": "If you disable this policy, users won't be able to play the surf game when the device is offline or if the user navigates to edge://surf.\n\nIf you enable or don't configure this policy, users can play the surf game.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[3].note",
+      "type": "default",
+      "claim": "If AllowSurfGame is unconfigured, users can play the surf game.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowsurfgame",
+      "quote": "If you enable or don't configure this policy, users can play the surf game.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "AllowSurfGame supports mandatory policy but not recommended policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowsurfgame",
+      "quote": "Can be mandatory: Yes\nCan be recommended: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "AllowSurfGame requires a browser restart.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowsurfgame",
+      "quote": "Dynamic Policy Refresh: No - Requires browser restart",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].scope",
+      "type": "applicability",
+      "claim": "AlternateErrorPagesEnabled can be scoped to users and applies per profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alternateerrorpagesenabled",
+      "quote": "Per Profile: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].scope",
+      "type": "applicability",
+      "claim": "ResolveNavigationErrorsUseWebService can be scoped to users and applies per profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice",
+      "quote": "Per Profile: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[3].scope",
+      "type": "applicability",
+      "claim": "AllowSurfGame can be scoped to users and applies per profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowsurfgame",
+      "quote": "Per Profile: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Administrators can inspect configured policy values at edge://policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/configure-edge-with-edge-management-service#verify-that-the-settings-apply",
+      "quote": "Go to edge://policy and confirm that the configured policies appear with the expected values. Check whether any errors or policy conflicts are reported.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/deployedge/configure-edge-with-edge-management-service to sources to support inspection of configured values at edge://policy."
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Alt + Shift + I opens Edge's Send feedback dialog.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-for-business",
+      "quote": "you can press alt + shift + I in the browser to open the Send feedback dialog where you can share your thoughts.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-24T01:49:15.744Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=583239",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-for-business",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alternateerrorpagesenabled",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowsurfgame",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether Edge uses a web service to suggest URLs and searches on network errors",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alternateerrorpagesenabled",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Suggest similar pages when a webpage can't be found"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether Edge uses a web service to suggest URLs and searches on network errors",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alternateerrorpagesenabled",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether Edge uses a web service to probe network connectivity for navigation errors",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Enable resolution of navigation errors using a web service"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether Edge uses a web service to probe network connectivity for navigation errors",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether users can play the surf game when the device is offline",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowsurfgame",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Allow surf game"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether users can play the surf game when the device is offline",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowsurfgame",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}
