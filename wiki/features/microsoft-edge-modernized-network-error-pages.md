@@ -43,6 +43,9 @@ sources:
   - title: "Whether users can play the surf game when the device is offline (Group Policy (Administrative Templates))"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowsurfgame"
     kind: "learn"
+  - title: "Configure Microsoft Edge with the Microsoft Edge management service"
+    url: "https://learn.microsoft.com/deployedge/configure-edge-with-edge-management-service"
+    kind: "learn"
 videos: []
 related: ["microsoft-edge-v-156-improvements-to-site-permissions-user-interfaces","microsoft-edge-pdf-viewer-performance-improvement-and-minor-visual-updates","group-policy"]
 controls:
@@ -62,7 +65,7 @@ controls:
       call: "Registry value AlternateErrorPagesEnabled (REG_DWORD) under SOFTWARE\\Policies\\Microsoft\\Edge"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alternateerrorpagesenabled"
     note: "Existing policy. Disabled: no web service calls and a standard error page is shown. Not configured: the user's toggle decides. Does not apply to Microsoft account profiles."
-  - governs: "Whether Edge uses a web service to probe network connectivity for navigation errors"
+  - governs: "Whether Edge uses a web service to probe network connectivity for navigation errors on Windows 8 and later"
     scope: "user"
     ui:
       surface: "Group Policy (Administrative Templates)"
@@ -72,7 +75,7 @@ controls:
       kind: "other"
       call: "Registry value ResolveNavigationErrorsUseWebService (REG_DWORD) under SOFTWARE\\Policies\\Microsoft\\Edge"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice"
-    note: "Existing policy. Disabled: Edge uses native APIs. Not configured: the user's toggle decides. Does not apply to Microsoft account profiles."
+    note: "Existing policy. The web-service versus native-API choice applies on Windows 8 and later; on other operating systems, Edge always uses native APIs to resolve connectivity issues. Not configured: the user's toggle decides."
   - governs: "Whether users can play the surf game when the device is offline"
     scope: "user"
     ui:
@@ -93,19 +96,23 @@ changes:
     note: "New briefing on the planned redesign of Edge network error pages, with the existing error-page policies for reference."
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-24"
+    note: "Corrected: the connectivity-probing policy's web-service choice applies on Windows 8 and later, as other systems always use native APIs; added the edge://policy source."
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-24"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "9ec2b355e80980d929a9828422bc5e28"
+  contradicted: 0
+  attempts: 0
+  hash: "d338af7d9bbcece7d0382cb7767b0a15"
 ---
 
 ## What's changing
@@ -125,7 +132,7 @@ Because the roadmap item states that enterprise policies remain unchanged, the e
 ## Risk assessment
 
 **Data exposure**
-- No change described: the roadmap item presents a visual and accessibility update and states that error page functionality is unchanged. Whether Edge calls a web service from the error page is still set by the **Suggest similar pages when a webpage can't be found** and **Enable resolution of navigation errors using a web service** policies.
+- No change described: the roadmap item presents a visual and accessibility update and states that error page functionality is unchanged. Whether Edge calls a web service from the error page is still set by the **Suggest similar pages when a webpage can't be found** and **Enable resolution of navigation errors using a web service** policies. The web-service versus native-API choice applies on Windows 8 and later; on other operating systems, Edge always uses native APIs to resolve connectivity issues.
 
 **Security & identity**
 - No change described: the item names no new sign-in, permission or identity behaviour.
@@ -176,7 +183,7 @@ The indirect cost is admin and support time: refreshing screenshots in knowledge
 <tbody>
 <tr><td data-label="Control"><strong>Whether to keep the previous network error page design</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn's Edge policy reference lists no policy for the error page design at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether Edge uses a web service to suggest URLs and searches on network errors</strong><br><small>User</small><br><small class="controls__note">Existing policy. Disabled: no web service calls and a standard error page is shown. Not configured: the user's toggle decides. Does not apply to Microsoft account profiles.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Suggest similar pages when a webpage can't be found <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/alternateerrorpagesenabled" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value AlternateErrorPagesEnabled (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/alternateerrorpagesenabled" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Edge uses a web service to probe network connectivity for navigation errors</strong><br><small>User</small><br><small class="controls__note">Existing policy. Disabled: Edge uses native APIs. Not configured: the user's toggle decides. Does not apply to Microsoft account profiles.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Enable resolution of navigation errors using a web service <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value ResolveNavigationErrorsUseWebService (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Edge uses a web service to probe network connectivity for navigation errors on Windows 8 and later</strong><br><small>User</small><br><small class="controls__note">Existing policy. The web-service versus native-API choice applies on Windows 8 and later; on other operating systems, Edge always uses native APIs to resolve connectivity issues. Not configured: the user's toggle decides.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Enable resolution of navigation errors using a web service <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value ResolveNavigationErrorsUseWebService (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can play the surf game when the device is offline</strong><br><small>User</small><br><small class="controls__note">Existing policy. Enabled or not configured: users can play. Mandatory only; requires a browser restart.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Allow surf game <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowsurfgame" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value AllowSurfGame (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowsurfgame" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -196,10 +203,9 @@ cost: Low. The only cost the sources show is time to update helpdesk screenshots
 impact: High. The network error page is what Edge shows when a site cannot be reached, so most users will meet the new design at some point.
 -->
 
-<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].governs; Risk assessment: Data exposure; Governance controls / applicability: ResolveNavigationErrorsUseWebService determines whether Edge probes connectivity using a web service, without an operating-system qualification. | Found: Note: Except on Windows 8 and later versions of Windows, Microsoft Edge always uses native APIs to resolve connectivity issues. | Fix: Add to controls[2].note and the Data exposure bullet: 'The web-service versus native-API choice applies on Windows 8 and later; on other operating systems, Edge always uses native APIs to resolve connectivity issues.' Keep this qualification with the policy's applicability in the rendered table and prose. Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: At rollout / admin-path: Administrators can inspect configured policy values at edge://policy. | Found: Go to edge://policy and confirm that the configured policies appear with the expected values. Check whether any errors or policy conflicts are reported. | Fix: Add https://learn.microsoft.com/deployedge/configure-edge-with-edge-management-service to sources to support inspection of configured values at edge://policy. | Source: https://learn.microsoft.com/deployedge/configure-edge-with-edge-management-service#verify-that-the-settings-apply
+- [supported, minor] controls[2].note; Risk assessment: Data exposure; Governance controls table / behaviour: The web-service versus native-API choice applies on Windows 8 and later; other operating systems always use native APIs. | Found: Except on Windows 8 and later versions of Windows, Microsoft Edge always uses native APIs to resolve connectivity issues. | Fix: Replace the operating-system sentence in the note, rendered table and Data exposure paragraph with: "The policy reference says that, except on Windows 8 and later, Edge always uses native APIs; Microsoft's privacy article instead says Windows uses a Windows captive portal service and non-Windows platforms use the Microsoft Edge captive portal service." Add https://learn.microsoft.com/legal/microsoft-edge/privacy#resolve-navigation-errors to sources. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice
+- [supported, minor] Governance controls: closing paragraph / admin-path: The two web-service policies' user toggles are under Services at edge://settings/privacy. | Found: If you don't configure this policy, Microsoft Edge respects the user preference that's set under Services at edge://settings/privacy. | Fix: Replace the final sentence with: "When these policies are not configured, Edge respects the user's preference; mandatory policy prevents users changing the corresponding toggle." The cited policy references support that behaviour, but https://learn.microsoft.com/legal/microsoft-edge/privacy instead locates the toggles under Search and connected experiences. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice
 -->

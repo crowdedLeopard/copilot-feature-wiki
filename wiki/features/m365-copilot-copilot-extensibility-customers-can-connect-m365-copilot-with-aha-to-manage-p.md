@@ -117,15 +117,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 69 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 69 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 87 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-24"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 68
+  claims: 87
+  confirmed: 86
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -232,12 +234,12 @@ cost: Low. Microsoft's prerequisites page says indexing synced connector data co
 impact: Medium. Only tenants that create an Aha! connection see a change; there, product managers and engineering teams find Aha! features and ideas in Copilot and Microsoft Search.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Once indexed, Copilot can summarise Aha! content across releases. | Found: Searched: Aha Copilot connector summarize across releases write actions create update features ideas. Read aha-overview, aha-deployment and Copilot release-notes excerpts; these describe search and retrieval, not cross-release summarisation. | Fix: Replace 'Once indexed, Copilot can summarise that across releases for anyone the connection lets see it.' with 'Once indexed, Aha! features and ideas are discoverable in Copilot by users with appropriate permissions.' The existing aha-overview source supports this wording.
+- [unsupported, major] Why it matters: first paragraph / behaviour: Once indexed, Copilot can summarise Aha! content across releases. | Found: Searched: "Aha" "Copilot" "summarize" "releases". Read Aha! overview, deployment and Microsoft 365 Copilot release-note search excerpts: they document search, retrieval and release-related properties, but not cross-release summarisation. | Fix: Replace 'Once indexed, Copilot can summarise that across releases for anyone the connection lets see it.' with 'Once indexed, those features and ideas can be found in Copilot by users with appropriate permissions.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table; What's changing / admin-path: Create an Aha! connection in Microsoft 365 admin center at Copilot > Connectors > Gallery > Aha! > Create. | Found: choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Aha!. ... Roll out ... Choose Create to deploy the connection. | Fix: Set controls[0].ui.path and the corresponding rendered path to 'Copilot > Connectors > Gallery > Aha! > Roll out > Create', including the omitted section heading. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment
-- [supported, minor] controls[2].ui; Governance controls table; Governance guidance / admin-path: Set initial staged rollout in Microsoft 365 admin center at Copilot > Connectors > Gallery > Aha! > Rollout to limited audience. | Found: choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Aha!. ... Roll out ... choose the toggle next to Rollout to limited audience | Fix: Set controls[2].ui.path and the corresponding rendered path to 'Copilot > Connectors > Gallery > Aha! > Roll out > Rollout to limited audience', including the omitted section heading. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment
-- [supported, minor] controls[5].note; Governance controls table and closing paragraph / applicability: Graph guidance says an application can manage only connections it created or was explicitly authorised to manage. | Found: You can only view and manage the connections that you created or were explicitly authorized to manage. | Fix: Replace the restriction in controls[5].note, its rendered note and the closing paragraph with 'The Graph overview limits management to connections the application created or was authorised to manage; the delete reference also lists ExternalConnection.ReadWrite.All as a higher-privileged permission.' The already cited delete reference and https://learn.microsoft.com/graph/permissions-reference#all-permissions document that broader permission as allowing read and write of all external connections. | Source: https://learn.microsoft.com/graph/connecting-external-content-manage-connections
+- [supported, minor] controls[0].ui; Governance controls table; What's changing / admin-path: Create an Aha! connection at Microsoft 365 admin center > Copilot > Connectors > Gallery > Aha! > Create. | Found: choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Aha!. ... Roll out ... Choose Create to deploy the connection. | Fix: Set controls[0].ui.path and its rendered table path to 'Copilot > Connectors > Gallery > Aha! > Roll out > Create'; the omitted Roll out text is a section heading, not an additional selection. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment
+- [supported, minor] controls[2].ui; Governance controls table; Governance guidance / admin-path: Set initial staged rollout at Microsoft 365 admin center > Copilot > Connectors > Gallery > Aha! > Rollout to limited audience. | Found: choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Aha!. ... Roll out ... choose the toggle next to Rollout to limited audience | Fix: Set controls[2].ui.path and its rendered table path to 'Copilot > Connectors > Gallery > Aha! > Roll out > Rollout to limited audience', including the omitted section heading. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment
+- [supported, minor] controls[5].note; Governance controls table and closing paragraph / applicability: The Graph overview limits application management to connections the application created or was explicitly authorised to manage. | Found: You can only view and manage the connections that you created or were explicitly authorized to manage. | Fix: Replace controls[5].note, its rendered note and the closing paragraph's restriction with 'The Graph overview limits management to connections the application created or was authorised to manage; the delete reference also lists ExternalConnection.ReadWrite.All, which the permissions reference says allows reading and writing all external connections.' Cite https://learn.microsoft.com/graph/permissions-reference#all-permissions alongside the already cited delete reference. | Source: https://learn.microsoft.com/graph/connecting-external-content-manage-connections
 -->

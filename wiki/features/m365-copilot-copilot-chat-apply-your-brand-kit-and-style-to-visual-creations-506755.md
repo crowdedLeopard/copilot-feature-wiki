@@ -117,15 +117,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -223,8 +225,9 @@ cost: Low. The roadmap item ties applying a brand kit to a Microsoft 365 Copilot
 impact: Medium. iPhone and iPad users who make posters, infographics or images in Copilot Chat see new choices, and the people your organisation names as brand managers gain a publishing role.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Generating a visual in response to a mobile user's prompt is existing behaviour, rather than a new autonomous action introduced by this feature. | Found: Image generation in mobile Copilot chat [Android, iOS] ... Create images using natural language to visualize concepts and ideas within the flow of work, directly in Copilot on Microsoft 365, Teams, and Outlook mobile apps. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes to sources and cite its May 13, 2025 mobile image-generation entry after 'No change: the feature makes a visual when a user asks for one.' | Source: https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Generating a visual when prompted is existing mobile Copilot Chat behaviour, rather than a new autonomous action introduced here. | Found: Image generation in mobile Copilot chat [Android, iOS] Create images using natural language to visualize concepts and ideas within the flow of work, directly in Copilot on Microsoft 365, Teams, and Outlook mobile apps. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes to sources and cite its May 13, 2025 mobile image-generation entry after 'No change: the feature makes a visual when a user asks for one.' | Source: https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes
+- [supported, minor] Cost and licensing: Indirect costs; Scope: Prerequisites for brand kits / applicability: The cited governance documentation lists a SharePoint organisation assets library as a prerequisite for brand kits. | Found: Before users can create and publish brand kits, complete the following prerequisites: 1. Create an organization assets library to connect to Copilot. | Fix: Older Learn search excerpts still state the quoted prerequisite, but the article fetched in this run no longer includes it, and https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot describes OAL linking conditionally as Option 2. Remove 'an organisation assets library in SharePoint (a prerequisite on Microsoft's brand kit governance page), and' from Indirect costs, leaving 'and brand managers' time' after the Cloud Policy settings; remove 'an organisation assets library, ' from Scope: Prerequisites for brand kits. Do not retain an unconditional library requirement on the strength of the older indexed wording. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
 -->

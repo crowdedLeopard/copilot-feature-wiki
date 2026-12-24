@@ -68,7 +68,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
     kind: "learn"
 videos: []
-related: ["m365-copilot-copilot-chat-agent-mode-in-word-enables-conversational-support-to-create-edit","m365-copilot-copilot-chat-agent-mode-in-excel","m365-copilot-copilot-in-powerpoint-for-government-clouds","m365-copilot-access-copilot-chat-in-your-m365-apps","data-residency"]
+related: ["m365-copilot-copilot-chat-agent-mode-in-word-enables-conversational-support-to-create-edit","m365-copilot-copilot-chat-agent-mode-in-excel","m365-copilot-access-copilot-chat-in-your-m365-apps","data-residency"]
 controls:
   - governs: "Setting that turns Edit with Copilot in PowerPoint on the web on or off on its own"
     scope: "tenant"
@@ -96,7 +96,7 @@ controls:
     note: "Governs this feature only if the service description is right; the roadmap item says users without this licence get it."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-12-13"
+updated: "2026-12-24"
 roadmapModified: "2026-04-29T23:15:48"
 changes:
   - date: "2026-11-28"
@@ -123,19 +123,9 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
-verification:
-  status: "held"
-  date: "2026-12-24"
-  version: 3
-  model: "gpt-6.1-sol"
-  engine: "copilot"
-  claims: 76
-  confirmed: 75
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "9f2b65321af99043f042dcd0e71e1903"
+  - date: "2026-12-24"
+    note: "Corrected the EU Data Boundary statement for Claude: keeping all processing in the boundary needs Models hosted within the EU with flex routing disabled; the Claude checklist step now says so."
+version: 4
 ---
 
 ## What's changing
@@ -156,7 +146,7 @@ If the service description is right, users without a licence will not see edit m
 
 **Data exposure**
 - Microsoft's overview says Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) users can't use organisational data through Microsoft Graph when interacting with Copilot Chat; they upload content or work with open content. For users without the add-on, Copilot works from the deck and what they supply.
-- Users can select Claude in Edit with Copilot in Microsoft 365 apps. As of December 9, 2026, Microsoft documents EU Data Boundary support for Claude Opus 5.5 and Claude Sonnet 5.5 for eligible customers; other Claude models are not yet covered. Microsoft now says Claude models are on by default for most commercial-cloud customers. The Anthropic access setting (table) decides who can use them.
+- Users can select Claude in Edit with Copilot in Microsoft 365 apps. As of December 9, 2026, Microsoft documents EU Data Boundary support for Claude Opus 5.5 and Claude Sonnet 5.5 for eligible customers; other Claude models are not yet covered. To keep all processing within the EU Data Boundary, select **Models hosted within the EU** and disable flex routing; with flex routing enabled, LLM inferencing may occur outside the boundary during peak demand. Microsoft now says Claude models are on by default for most commercial-cloud customers. The Anthropic access setting (table) decides who can use them.
 
 **Security & identity**
 - Prompts and responses are covered by Enterprise Data Protection when users sign in with Microsoft Entra accounts, as for other Copilot use. No new connector or permission is described for this feature.
@@ -186,7 +176,7 @@ If the service description is right, users without a licence will not see edit m
 ### Before rollout
 - Open a presentation in PowerPoint on the web with a test account that has no Microsoft 365 Copilot licence and try to start edit with Copilot, to settle which licence statement applies in your tenant.
 - Check which users hold a Microsoft 365 Copilot licence in the Microsoft 365 admin center, since the service description ties Edit with Copilot to it.
-- Decide, with your data protection lead, who may use Claude models, and set **Choose which users can access Anthropic models** to match, taking account of Microsoft's model-specific EU Data Boundary commitments.
+- Decide, with your data protection lead, who may use Claude models, and set **Choose which users can access Anthropic models** to match, taking account of Microsoft's model-specific EU Data Boundary commitments; select **Models hosted within the EU** and disable flex routing if all processing must stay within the boundary.
 
 ### At rollout
 - Tell PowerPoint on the web users that Copilot can now change slides, layout and design directly, and ask owners of branded or shared decks to try it on a copy first.
@@ -226,12 +216,4 @@ If the service description is right, users without a licence will not see edit m
 risk: Medium. Copilot changes slide content and design in the presentation a user has open, and Microsoft Learn documents no admin setting that turns this editing on or off on its own.
 cost: Low. The roadmap item makes it available to Copilot Chat users without a Microsoft 365 Copilot licence and Microsoft names no meter for it, so the known cost is support and communication; the Copilot service description, however, lists Edit with Copilot as needing that licence.
 impact: Medium. PowerPoint on the web users who open Copilot, including those without a Copilot licence, gain a way to have Copilot rewrite and restyle their decks; users who never open Copilot notice nothing.
--->
-
-<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; Governance guidance: Before rollout / applicability: Claude Opus 5.5 and Sonnet 5.5 have EU Data Boundary support for eligible customers as of December 9, 2026, without stating the configuration qualifications. | Found: If you want all processing to occur in the EU Data Boundary, select Models hosted within the EU and disable flex routing. | Fix: After the EU Data Boundary sentence in Risk assessment, add: "To keep all processing within the EU Data Boundary, select Models hosted within the EU and disable flex routing; with flex routing enabled, LLM inferencing may occur outside the boundary during peak demand." Add "select Models hosted within the EU and disable flex routing if all processing must stay within the boundary" to the existing Claude checklist bullet. Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: final bullet / applicability: The Anthropic row governs Claude access, not the general availability of editing presentations with Copilot. | Found: You can choose between different AI models, including Claude from Anthropic and ChatGPT from OpenAI, to power your Copilot experience when making changes directly in your presentation. | Fix: Cite https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7 beside the final Governance controls statement and add that URL to sources. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
 -->

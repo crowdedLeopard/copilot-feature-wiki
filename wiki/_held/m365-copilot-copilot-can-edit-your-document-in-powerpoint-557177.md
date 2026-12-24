@@ -152,18 +152,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 98 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 100 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-22"
+  status: "held"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 98
+  claims: 100
+  confirmed: 99
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "6dc09f0a706e55ecada9876dc56d9053"
 ---
 
@@ -260,4 +262,10 @@ The brand kit part shifts work to administrators. What Copilot inserts as brand-
 risk: Medium. Copilot rewrites and restyles slides in the open deck with no admin step and inserts assets from brand kits. Administrators can govern who creates personal kits and who publishes official kits through two independent Cloud Policy settings.
 cost: Medium. The roadmap item ties the brand kit experience to the Microsoft 365 Copilot licence, an add-on plan; Microsoft's service description lists Edit with Copilot in PowerPoint as needing that licence.
 impact: Medium. PowerPoint users on Mac who hold a Microsoft 365 Copilot licence notice it, along with the brand managers who publish the kits Copilot draws on.
+-->
+
+<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Scope: Prerequisites for brand kits / applicability: An organisation assets library is a prerequisite for brand kits. | Found: Option 1: Brand Kit in Microsoft 365. ... Option 2: SharePoint Organizational Asset Library (OAL) ... If your organization stores approved images in a SharePoint Organizational Asset Library (OAL), you can link those images to a Brand Kit in Microsoft 365. | Fix: In Scope, remove 'an organisation assets library, and ' from the prerequisites bullet. The current brand kit governance page no longer lists that prerequisite; the enterprise brand images page presents a SharePoint library as an alternative asset source, not a requirement for every brand kit. | Source: https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot
 -->

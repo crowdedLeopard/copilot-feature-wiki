@@ -113,10 +113,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-24"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -231,9 +233,9 @@ cost: Medium. The service description requires the Microsoft 365 Copilot add-on 
 impact: Medium. Analysts and finance staff with a Copilot licence notice it in Excel; no source documents a change for other users.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] licensing.notes; Cost and licensing: Licence; sources / licensing: The license-options page lists Copilot as an add-on in GCC, GCC High and DoD for the US Government plans it lists. | Found: Microsoft Copilot is available as an add-on in Government Community Cloud (GCC), Government Community Cloud High (GCC High), and Department of Defense (DoD) environments for the following plans. | Fix: The Learn search excerpt supports this wording, but the fetched page is now titled 'What you need to use Microsoft Copilot' and no longer lists government plans. Replace this attribution in licensing.notes and Cost and licensing with 'Microsoft Copilot is available as an add-on for eligible US Government Microsoft 365 subscription plans.' Update the source title at https://learn.microsoft.com/copilot/plan/copilot-license-options to 'What you need to use Microsoft Copilot'. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Anthropic route reaches non-federal GCC Anthropic user-access configuration. | Found: Review the information in the **Terms and conditions** section, and if they're acceptable, select the **I acknowledge and agree to the above terms** checkbox. | Fix: Add the omitted section heading in controls[1].ui.path and the rendered table: 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Terms and conditions > I acknowledge and agree to the above terms > Choose which users can access Anthropic models'. The cited page supports the remaining steps. | Source: https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc
+- [supported, minor] licensing.notes; Cost and licensing: Licence; sources / licensing: The licence options page lists Copilot as an add-on in GCC, GCC High and DoD for the government plans it lists. | Found: Microsoft Copilot is available as an add-on in Government Community Cloud (GCC), Government Community Cloud High (GCC High), and Department of Defense (DoD) environments for the following plans. | Fix: The search excerpt supports the statement, but the fetched page no longer lists those plans. Replace this attribution in licensing.notes and Cost and licensing with 'Microsoft Copilot is available as an add-on for eligible US Government Microsoft 365 subscription plans.' Change that source's title to 'What you need to use Microsoft Copilot'. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Anthropic route reaches the non-federal GCC model access control. | Found: Review the information in the Terms and conditions section, and if they're acceptable, select the I acknowledge and agree to the above terms checkbox. | Fix: Add the omitted heading in controls[1].ui.path and the rendered table: 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Terms and conditions > I acknowledge and agree to the above terms > Choose which users can access Anthropic models'. The cited page supports the remaining steps. | Source: https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc
 -->

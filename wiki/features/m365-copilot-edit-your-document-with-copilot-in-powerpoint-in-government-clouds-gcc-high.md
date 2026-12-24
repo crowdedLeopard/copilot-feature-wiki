@@ -100,7 +100,7 @@ controls:
     note: "Set Configuration setting to Enabled with a mail-enabled security group's email address; users outside the group don't see the option to create a brand kit."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-15"
+updated: "2026-12-24"
 roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-11-20"
@@ -121,19 +121,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 79 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-24"
+    note: "Removed the organization assets library from the brand kit prerequisites in Scope and Before rollout; the brand kit governance page lists only the two mail-enabled security groups."
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-24"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 79
   confirmed: 78
-  unconfirmed: 1
-  contradicted: 0
-  attempts: 1
-  hash: "25bfa581f86b4c71f7f5cced3960d5a3"
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "668fbb832ee8fe04903f04b27979ddd3"
 ---
 
 ## What's changing
@@ -183,7 +187,7 @@ The licensing page publishes no price and points to the Product Terms and Micros
 - **Users:** Microsoft 365 Copilot (Premium) users, per the roadmap item; the service description says a Microsoft 365 Copilot licence is required.
 - **Rollout:** status Launched, target October CY2026, General Availability. The service description shows Edit with Copilot as not currently available for GCCH.
 - **Roles:** at least License Administrator or User Administrator to assign licences.
-- **Brand kit prerequisites:** an organization assets library and mail-enabled security groups, per the brand kit governance page; availability in GCC High is not stated.
+- **Brand kit prerequisites:** mail-enabled security groups, per the brand kit governance page; availability in GCC High is not stated.
 
 ## Governance guidance
 
@@ -191,7 +195,7 @@ The licensing page publishes no price and points to the Product Terms and Micros
 - Check the GCCH column of the Edit with Copilot row in the Microsoft Copilot service description, and Message center, since it conflicts with the roadmap's Launched status.
 - Review who holds the Microsoft 365 Copilot licence in the Microsoft 365 admin center under Billing > Licenses, then the Microsoft 365 Copilot product.
 - Decide whether the policy Allow the use of connected experiences in Office that analyze content stays unconfigured; disabling it removes Copilot features from PowerPoint and the other listed desktop apps, not only editing.
-- Create the organization assets library and the two mail-enabled security groups the brand kit page lists, if brand kits are wanted.
+- Create the two mail-enabled security groups the brand kit page lists, if brand kits are wanted.
 
 ### At rollout
 - Assign the Microsoft 365 Copilot licence to pilot users through Billing > Licenses > product > Assign licenses, or with Set-MgUserLicense.
@@ -237,8 +241,10 @@ cost: Medium. The service description says a Microsoft 365 Copilot licence is re
 impact: Medium. Licensed Copilot users in GCC High who build or revise decks will notice it; users without the licence will not, and Microsoft has not stated what happens on arrival.
 -->
 
-<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Scope: Brand kit prerequisites; Governance guidance: Before rollout / applicability: An organization assets library is a prerequisite for brand kits, so administrators should create one if brand kits are wanted. | Found: Searched: "brand kits" "organization assets library" prerequisites GCC High. Older search excerpts retain the requirement, but both current fetches of brand kit governance omit it; the PowerPoint brand-images guide lists OAL as Option 2, conditional on storing images there. | Fix: Remove 'an organization assets library and' from Scope's Brand kit prerequisites bullet. Replace the Before rollout bullet with 'Create the two mail-enabled security groups the brand kit page lists, if brand kits are wanted.' The current prerequisites at https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets do not require a library. https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot presents linking an existing SharePoint library as an optional asset source, not a universal prerequisite.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: After rollout / admin-path: Licences can be removed through Billing > Licenses > product > Unassign licenses. | Found: Select a product. Select the check boxes of the users or groups for whom you want to unassign licenses. Select Unassign licenses. | Fix: Replace the removal path with 'Billing > Licenses > product > users or groups > Unassign licenses', making the target selection explicit as documented at https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
+- [supported, minor] controls[1].note; Governance guidance; Governance controls; rationale: risk / applicability: Turning off content-analyzing connected experiences removes Copilot features in Excel, OneNote, Outlook, PowerPoint and Word on Windows, Mac, iOS and Android. | Found: If you turn off connected experiences that analyze your content ... Microsoft Copilot features won't be available ... Excel ... OneNote ... Outlook ... PowerPoint ... Word. This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Add 'when running the most current version of these apps' to controls[1].note and the corresponding Governance controls sentence, preserving the qualification at https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist's instruction to create the two mail-enabled security groups has no corresponding group-management row in the controls table. | Found: Before rollout: 'Create the two mail-enabled security groups the brand kit page lists, if brand kits are wanted.' The five table rows cover licence assignment, connected experiences, an editing-only switch and the two brand kit policies, not group creation. | Fix: Remove 'Create the two mail-enabled security groups the brand kit page lists, if brand kits are wanted.' from Before rollout. Keep the supported group prerequisites in Scope; do not add a control row as part of this correction.
 -->

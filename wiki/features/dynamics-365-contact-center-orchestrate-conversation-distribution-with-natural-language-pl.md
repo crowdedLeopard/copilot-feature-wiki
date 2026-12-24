@@ -4,7 +4,7 @@ slug: "dynamics-365-contact-center-orchestrate-conversation-distribution-with-na
 roadmapId: 582055
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)","Dynamics 365 Contact Center"]
-summary: "GCC Contact Center administrators will be able to write playbooks that reprioritise, overflow and assign queued conversations. A playbook acts only once an administrator publishes it, and publishing uses Copilot Credits."
+summary: "GCC Contact Center administrators will be able to write playbooks that reprioritise, overflow and assign queued conversations. A playbook acts only once an administrator publishes it, and publishing a chargeable playbook uses Copilot Credits."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["GCC"]
@@ -18,7 +18,7 @@ defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "Learn says specific licensing requirements apply and points to the Dynamics 365 Licensing Guide without naming the licence. Publishing a playbook consumes Copilot Credits under consumption-based billing (prepaid capacity or pay-as-you-go)."
+  notes: "Learn says specific licensing requirements apply and points to the Dynamics 365 Licensing Guide without naming the licence. Publishing a chargeable playbook consumes Copilot Credits under consumption-based billing (prepaid capacity or pay-as-you-go)."
 audiences: ["service-owner","power-platform-admin","finops","change-adoption"]
 tags: ["dynamics-365","contact-center","conversation-orchestration","unified-routing","copilot-credits","pay-as-you-go","power-platform-admin-center","ai","gcc"]
 sources:
@@ -46,6 +46,9 @@ sources:
   - title: "CC User Prompt (msdyn_ccuserprompt) table/entity reference"
     url: "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt"
     kind: "learn"
+  - title: "Manage overflow of work items in queues"
+    url: "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow"
+    kind: "learn"
   - title: "Copilot Credits allocated to an environment, and whether it draws on tenant capacity once used (Power Platform admin center)"
     url: "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations"
     kind: "learn"
@@ -58,8 +61,11 @@ controls:
       surface: "Copilot Service admin center"
       path: "Customer support > Conversation Orchestration > Prompt gallery > scenario category > playbook template > Queues > Edit > Channel > Apply to"
       docs: "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration"
-    api: null
-    note: "Needs System administrator or Omnichannel administrator. Apply to sets the queues; Publish activates. Learn names the CC User Prompt table only for moving playbooks by solution, not as a way to publish."
+    api:
+      kind: "rest"
+      call: "PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid)"
+      docs: "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt"
+    note: "Needs System administrator or Omnichannel administrator. The PATCH updates msdyn_channel, the policy channel (Voice or Messaging); the reference does not document publishing a playbook through this operation."
   - governs: "Copilot Credits allocated to an environment, and whether it draws on tenant capacity once used"
     scope: "environment"
     ui:
@@ -73,7 +79,7 @@ controls:
     note: "The request body's enforcementRules entry with ruleType TenantPool sets the overage behaviour. Needs Power Platform Administrator or Global Administrator, or an equivalent role."
 confidence: "medium"
 created: "2026-12-16"
-updated: "2026-12-16"
+updated: "2026-12-24"
 roadmapModified: "2026-12-16T00:03:16"
 changes:
   - date: "2026-12-16"
@@ -86,19 +92,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 97 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-24"
+    note: "Added the CC User Prompt table's PATCH operation, which updates a playbook's channel, to the playbook control row, and noted that single-condition overflow playbooks publish without Copilot Credits."
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-24"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 96
+  claims: 98
+  confirmed: 98
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "627167c776cc6171010c32ec78a81b76"
+  contradicted: 0
+  attempts: 0
+  hash: "f44b6047a515e3f8ce5421b9239c0e7e"
 ---
 
 ## What's changing
@@ -139,7 +149,7 @@ Plan for the cost at publish time, not per conversation: Learn says a published 
 
 **Licence.** The configuration page's prerequisites say specific licensing requirements apply to configure and use conversation orchestration in Dynamics 365 Contact Center, and point to the Dynamics 365 Licensing Guide. The page does not name the licence.
 
-**Meter.** The same page says conversation orchestration consumes Copilot Credits only when a playbook is published; saving a draft or enabling the feature does not, and a published playbook processes any number of conversations without extra credits. Editing an active playbook uses **Save & publish**, so expect each re-publish to be charged as a publish; confirm this, as Learn does not say it in those words. Learn gives no fixed credit count per publish and points to the Copilot Credits Estimator (Contact Center Intelligence, **Service Operations Agent**, **Orchestration**). The consumption-based billing page refers to the Power Platform Licensing Guide for rates.
+**Meter.** The same page says conversation orchestration consumes Copilot Credits only when a playbook is published; saving a draft or enabling the feature does not, and a published playbook processes any number of conversations without extra credits. The [overflow documentation](https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow#understand-copilot-credit-usage) exempts upgraded or newly created overflow playbooks with one branch, only the waiting time in queue exceeds condition, and no context variables; playbooks with other conditions, multiple branches or any context variables use credits. Editing an active playbook uses **Save & publish**, so expect each re-publish to be charged as a publish; confirm this, as Learn does not say it in those words. Learn gives no fixed credit count per publish and points to the Copilot Credits Estimator (Contact Center Intelligence, **Service Operations Agent**, **Orchestration**). The consumption-based billing page refers to the Power Platform Licensing Guide for rates.
 
 **Billing set-up.** Consumption-based billing is a prerequisite. Dynamics 365 supports prepaid capacity (Copilot Studio message packs bought in the Microsoft 365 admin center and assigned to a Power Platform environment) and pay-as-you-go (an Azure subscription linked to the Power Platform environment); both require linking the Dynamics 365 environment to a Power Platform environment. That page says that when the quota is depleted, the AI capability is unavailable until more capacity is added.
 
@@ -178,7 +188,7 @@ Plan for the cost at publish time, not per conversation: Learn says a published 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which queues and channel a playbook applies to, and whether it is published</strong><br><small>Environment</small><br><small class="controls__note">Needs System administrator or Omnichannel administrator. Apply to sets the queues; Publish activates. Learn names the CC User Prompt table only for moving playbooks by solution, not as a way to publish.</small></td><td data-label="Admin UI"><strong>Copilot Service admin center</strong><br>Customer support › Conversation Orchestration › Prompt gallery › scenario category › playbook template › Queues › Edit › Channel › Apply to <a href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which queues and channel a playbook applies to, and whether it is published</strong><br><small>Environment</small><br><small class="controls__note">Needs System administrator or Omnichannel administrator. The PATCH updates msdyn_channel, the policy channel (Voice or Messaging); the reference does not document publishing a playbook through this operation.</small></td><td data-label="Admin UI"><strong>Copilot Service admin center</strong><br>Customer support › Conversation Orchestration › Prompt gallery › scenario category › playbook template › Queues › Edit › Channel › Apply to <a href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid)</code> <a href="https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Copilot Credits allocated to an environment, and whether it draws on tenant capacity once used</strong><br><small>Environment</small><br><small class="controls__note">The request body's enforcementRules entry with ruleType TenantPool sets the overage behaviour. Needs Power Platform Administrator or Global Administrator, or an equivalent role.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Licensing › Products › Copilot Studio › Manage Copilot Credits › environment › Capacity overages › Draw from the available capacity in my tenant <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01</code> <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -197,14 +207,12 @@ The credit allocation governs every Copilot Credits consumer in the Power Platfo
 
 <!-- rationale
 risk: Medium. A published playbook can transfer, end or hold customer conversations without anyone approving each run, and a language model converts its text, so runtime behaviour can differ from what the administrator wrote.
-cost: Variable. Copilot Credits are consumed each time a playbook is published, billed through prepaid capacity or a pay-as-you-go plan; Learn points to the Copilot Credits Estimator rather than giving a fixed number.
+cost: Variable. Copilot Credits are consumed when a chargeable playbook is published, billed through prepaid capacity or a pay-as-you-go plan; Learn points to the Copilot Credits Estimator rather than giving a fixed number.
 impact: Medium. Contact centre administrators configure it, and representatives and customers in the queues a playbook covers notice changed priority, overflow and assignment.
 -->
 
-<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls: first table row / absence: Microsoft has not documented automation for the control that includes a playbook's channel. | Found: Update ... PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid) ... Writable columns/attributes ... msdyn_channel ... Description | Channel type for the policy (Voice or Messaging) | Fix: Replace controls[0].api null with kind 'rest', call 'PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid)', and docs 'https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt'. Add to the row note: 'This operation updates msdyn_channel, documented as the policy channel (Voice or Messaging); the reference does not document publishing a playbook through this operation.' Keep the API's limitation explicit rather than presenting it as publication automation. | Source: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; licensing.notes; Cost and licensing: Meter; rationale: cost / cost: Publishing a playbook consumes Copilot Credits, including each re-publication as described in the cost rationale. | Found: Conversation orchestration consumes Copilot credits only when you publish a playbook, which makes the configured orchestration logic active for use. | Fix: Qualify the publishing-cost statements and cost rationale with: 'The configuration page describes publish-time charging. The overflow documentation exempts upgraded or newly created overflow playbooks with one branch, only the waiting-time-in-queue-exceeds condition, and no context variables.' Cite https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow#understand-copilot-credit-usage, which states those three conditions and says other conditions, multiple branches or context variables use credits. Replace 'each time a playbook is published' with 'when a chargeable playbook is published'. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration
+- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: Copilot Service admin center > Customer support > Conversation Orchestration > Prompt gallery > scenario category > playbook template > Queues > Edit > Channel > Apply to reaches queue and channel selection. | Found: In Copilot Service admin center, go to Customer support > Conversation Orchestration. ... select Prompt gallery. ... select a scenario category, and then select a playbook template. ... Select Queues > Edit ... Channel ... Apply to | Fix: Change controls[0].governs and the rendered first-row label to 'Which queues and channel a playbook applies to'. The displayed route reaches those controls; publication is a later action in the editor. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration
 -->

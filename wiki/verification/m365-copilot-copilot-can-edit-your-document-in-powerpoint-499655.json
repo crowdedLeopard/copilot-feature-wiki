@@ -3,7 +3,7 @@
   "roadmapId": 499655,
   "title": "PowerPoint for desktop: Copilot edits presentations through chat for Microsoft 365 Copilot licence holders",
   "status": "verified-with-gaps",
-  "date": "2026-12-17",
+  "date": "2026-12-24",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 86,
-    "confirmed": 86,
+    "claims": 84,
+    "confirmed": 84,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 4
+    "minor": 5
   },
-  "summary": "The briefing passes: the roadmap facts, licence requirement and documented controls are supported. Minor corrections should acknowledge the newer licensing guidance and cite the PowerPoint support article for the default state and model choice.",
+  "summary": "The briefing passes: its rollout facts, control paths and commands are supported by the roadmap and Microsoft documentation. Minor corrections should make the brand-manager group's mail-enabled requirement explicit, acknowledge the newer licensing guidance, and cite the PowerPoint support article for the default and editing behaviour.",
   "claims": [
     {
       "n": 1,
@@ -59,7 +59,7 @@
     },
     {
       "n": 4,
-      "where": "title; summary; front matter: platforms; What's changing; Scope; rationale: impact",
+      "where": "front matter: platforms; title; summary; Scope",
       "type": "record",
       "claim": "This roadmap item covers Desktop.",
       "status": "supported",
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record gives no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -92,39 +92,17 @@
     },
     {
       "n": 7,
-      "where": "front matter: products",
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale",
       "type": "record",
-      "claim": "The listed products are PowerPoint and Microsoft Copilot (Microsoft 365).",
+      "claim": "Copilot creates, edits and refines presentations through conversation directly in the presentation.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"PowerPoint\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "Copilot in PowerPoint lets you create, edit, and refine presentations through natural conversation, directly in your presentation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "Copilot creates presentations through natural conversation directly in the presentation.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Copilot in PowerPoint lets you create, edit, and refine presentations through natural conversation, directly in your presentation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "title; summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationales",
-      "type": "record",
-      "claim": "Copilot edits and refines the open presentation rather than only drafting alongside it.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Copilot in PowerPoint lets you create, edit, and refine presentations through natural conversation, directly in your presentation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "What's changing",
       "type": "record",
       "claim": "Users can start a new presentation or build on an existing presentation.",
@@ -135,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 9,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "Users can ask Copilot to generate slides.",
@@ -146,18 +124,18 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 10,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "Users can ask Copilot to update presentation content.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "asking Copilot to generate slides, update content",
+      "quote": "update content",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 11,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "Users can ask Copilot to improve layouts.",
@@ -168,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 12,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "Users can ask Copilot to polish presentation design.",
@@ -179,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 13,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes preserving formatting.",
+      "claim": "The roadmap describes preserving formatting, structure and branding while editing.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "while preserving formatting, structure, and branding.",
@@ -190,54 +168,21 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes preserving presentation structure.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "while preserving formatting, structure, and branding.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes preserving branding.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "while preserving formatting, structure, and branding.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
+      "n": 14,
       "where": "summary; What's changing; Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap says Copilot connects to the user's brand kit.",
+      "claim": "The roadmap says Copilot connects to the user's brand kit to apply branded templates.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Copilot connects to your brand kit",
+      "quote": "Copilot connects to your brand kit so you can apply branded templates",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The brand kit connection can apply branded templates.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "so you can apply branded templates",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
+      "n": 15,
       "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "The brand kit connection can insert brand-approved images.",
+      "claim": "The roadmap says Copilot can insert brand-approved images through the brand kit connection.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "insert brand-approved images",
@@ -245,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 16,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap describes checking for brand compliance.",
+      "claim": "The roadmap describes a brand compliance check.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "check for brand compliance.",
@@ -256,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "title; summary; What's changing; Why it matters; Cost and licensing; Scope; Governance guidance",
+      "n": 17,
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "This roadmap listing is available to Microsoft 365 Copilot-licensed users.",
+      "claim": "The roadmap describes this item as available to Microsoft 365 Copilot-licensed users.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Available to Microsoft 365 Copilot–licensed users.",
@@ -267,29 +212,29 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "front matter: licensing.notes; controls[0].note; What's changing; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "The service description lists Edit with Copilot in Word, Excel, PowerPoint and OneNote as a Premium feature requiring a Microsoft 365 Copilot licence.",
+      "n": 18,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The item lists PowerPoint and Microsoft Copilot (Microsoft 365).",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... ^2^ ... Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"PowerPoint\", \"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "n": 19,
+      "where": "front matter: licensing.model, licensing.notes; What's changing; Cost and licensing; controls[0].note",
       "type": "licensing",
-      "claim": "This editing capability is included in the Microsoft 365 Copilot licence.",
+      "claim": "Edit with Copilot in PowerPoint is included as a Premium feature requiring the Microsoft 365 Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... Yes ... Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
+      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote; Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 20,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "The service description describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites.",
@@ -297,10 +242,10 @@
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
       "severity": "minor",
-      "fix": "Keep the attribution, and append in licensing.notes and Cost and licensing: 'The licensing page also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users still need licences for the Microsoft 365 apps and services where they use Copilot.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options."
+      "fix": "Keep the attribution, but append in licensing.notes and Cost and licensing: 'The licensing page also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users still need licences for the Microsoft 365 apps and services where they use Copilot.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options."
     },
     {
-      "n": 26,
+      "n": 21,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "The licensing page lists Microsoft 365 E7 as including Copilot.",
@@ -311,32 +256,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "The service description publishes no separate feature-specific meter for Edit with Copilot.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Edit with Copilot PowerPoint feature-specific meter Copilot Credits licensing'; read the full Copilot service description and usage-based billing overview. The service description names the licence, not a feature-specific meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "The usage-based billing overview separately lists Models with usage-based billing in Copilot Chat and Office.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits",
-      "quote": "Services managed by usage-based billing in the Microsoft admin center now include: ... Models with usage-based billing in Copilot Chat and Office",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
+      "n": 22,
       "where": "front matter: defaultState; Why it matters",
       "type": "default",
-      "claim": "Editing with Copilot in PowerPoint is on by default.",
+      "claim": "Edit with Copilot in PowerPoint is on by default.",
       "status": "supported",
       "source": "https://support.microsoft.com/en-us/topic/edit-with-copilot-in-powerpoint-008f17aa-8e5f-4cda-ba6c-0588000bdad7",
       "quote": "It can be accessed by opening Copilot Chat using the Copilot icon at the bottom-right corner of the screen. It is on by default in the prompt box.",
@@ -344,10 +267,76 @@
       "fix": "Keep defaultState as on. Add 'Edit with Copilot in PowerPoint', https://support.microsoft.com/en-us/topic/edit-with-copilot-in-powerpoint-008f17aa-8e5f-4cda-ba6c-0588000bdad7, to sources and cite it for the default in Why it matters."
     },
     {
-      "n": 30,
-      "where": "controls[1].note; Why it matters; Governance controls",
+      "n": 23,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "User licences are managed in Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the Users > Active users page. Select the row of the user ... select Licenses and Apps. Expand the Licenses section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a product licence to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The analyze-content connected-experiences policy is under Group Policy Management > User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "Allow the use of connected experiences in Office that analyze content; all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "Setting UserContentDisabled to 2 under HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy disables the analyze-content policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled 2=Disabled; [HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].governs, controls[1].note; Scope; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Turning off connected experiences that analyze content makes Copilot unavailable in Excel, OneNote, Outlook, PowerPoint and Word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps: Excel; OneNote; Outlook; PowerPoint; Word",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The connected-experiences policy can also be implemented through Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "These policy settings can be implemented by using either Group Policy or Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Why it matters",
       "type": "default",
-      "claim": "Connected experiences that analyse content remain available when their policy is not configured.",
+      "claim": "Connected experiences that analyze content remain available when the policy is not configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
       "quote": "If you don’t configure this policy setting, these connected experiences will be available to your users.",
@@ -355,32 +344,109 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing",
+      "n": 30,
+      "where": "controls[1].scope; Governance controls",
       "type": "behaviour",
-      "claim": "Brand kits can contain logos, colour palettes, fonts, images and templates.",
+      "claim": "The connected-experiences policy is user-scoped.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Brand kits can include logos, color palettes, fonts, images, and templates.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].ui; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI is documented for setting the label's BlockContentAnalysisServices exclusion.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: BlockContentAnalysisServices sensitivity label admin portal UI only PowerShell. Opened Manage sensitivity labels in Office apps: configuration isn't available in the Microsoft Purview portal and must use PowerShell.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "What's changing; Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft provides two independent brand kit governance policies.",
+      "where": "controls[2].api; Governance guidance; Governance controls",
+      "type": "command",
+      "claim": "Set-Label -Identity <label GUID> -AdvancedSettings @{BlockContentAnalysisServices=\"True\"} configures the label exclusion.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Microsoft Copilot provides two independent policies for brand kit governance",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Set-Label -Identity \"8faca7b8-8d20-48a3-8ea2-0f96310a848e\" -AdvancedSettings @{BlockContentAnalysisServices=\"True\"}",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "controls[3].governs; Why it matters; Governance controls",
+      "where": "controls[2].governs; Risk assessment: Data exposure; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "The Enterprise Brand Manager policy governs who can publish, edit and manage official brand kits.",
+      "claim": "The label setting excludes labelled content from Microsoft 365 Copilot in the named Office apps, including PowerPoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "The setting lets you prevent content in Word, Excel, PowerPoint, and Outlook ... Although content with the configured sensitivity label will be excluded from Microsoft 365 Copilot in the named Office apps",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].note; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "The label setting does not exclude that content from Copilot in Teams or Microsoft 365 Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "the content remains available to Microsoft 365 Copilot for other scenarios. For example, in Teams, and in Microsoft 365 Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].note; Risk assessment: Data exposure",
+      "type": "availability",
+      "claim": "Support for the label setting differs by client and app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Support for this setting differs for clients and apps. Identify the minimum versions of Office that support this setting by using the capabilities tables",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].note; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "This label setting must be configured through Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "You must use the PowerShell advanced setting BlockContentAnalysisServices with the Set-Label or New-Label cmdlet after you've connected to Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[3].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The official-brand-manager setting is in Microsoft 365 Apps admin center > Customization > Policy Management > policy > Policies > Elevated role for Brand Managers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "select Customization > Policy Management. Select an existing tenant-level policy ... Select the Policies tab. Search for Brand Manager, and then select Elevated role for Brand Managers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[3].api; Governance controls",
+      "type": "absence",
+      "claim": "No API or automation operation is documented for setting the Enterprise Brand Manager policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Elevated role for Brand Managers PowerShell; brand kits Elevated role Restrict brand kit creation API PowerShell Graph Cloud Policy; Cloud Policy API policy configurations. Opened brand governance and Cloud Policy overview; no setting operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[3].governs; What's changing; Why it matters",
+      "type": "applicability",
+      "claim": "The Enterprise Brand Manager policy controls who can publish, edit and manage official brand kits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "Enterprise Brand Manager policy | Who can publish, edit, and manage official brand kits. | Members of the brand manager mail-enabled security group specified in the policy.",
@@ -388,29 +454,7 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[4].governs; Governance controls",
-      "type": "applicability",
-      "claim": "Restrict brand kit creation governs who can create and edit personal brand kits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Restrict brand kit creation policy | Who can create and edit personal brand kits. | Members of the mail-enabled security group specified in the policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "The brand kit policies require an administrator with privileges to manage groups and policy configurations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Make sure that you're an administrator with the privileges required to manage groups and policy configurations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
+      "n": 40,
       "where": "controls[3].note; Why it matters; Risk assessment: Change & support",
       "type": "default",
       "claim": "The Enterprise Brand Manager policy is Not configured by default.",
@@ -421,29 +465,29 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[3].note; Governance guidance: At rollout",
+      "n": 41,
+      "where": "controls[3].note; Governance controls",
       "type": "behaviour",
-      "claim": "The official brand manager policy is enabled using the brand manager security group's email address.",
+      "claim": "The Enterprise Brand Manager policy is enabled using the brand manager security group's email address.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Set the policy to Enabled. ... In Security group email address, enter the email address of the brand manager security group.",
+      "quote": "After you create the mail-enabled security group for brand managers ... Set the policy to Enabled ... In Security group email address, enter the email address of the brand manager security group.",
+      "severity": "minor",
+      "fix": "In controls[3].note and its rendered table note, replace 'brand manager security group' with 'brand manager mail-enabled security group'. The existing requirement to supply the group's email is correct; this makes Microsoft's clarified group type explicit."
+    },
+    {
+      "n": 42,
+      "where": "controls[3].scope, controls[3].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The Enterprise Brand Manager policy must be in a tenant-scope policy configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Verify that the policy has the following configuration: The policy scope is set to Tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[3].scope; controls[3].note; Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "The Enterprise Brand Manager policy configuration must have Tenant scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "The policy scope is set to Tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
+      "n": 43,
       "where": "controls[3].note; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "The Enterprise Brand Manager policy configuration must have priority 0.",
@@ -454,54 +498,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[4].scope; controls[4].note; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Restrict brand kit creation is configured in a tenant-level policy by setting Configuration setting to Enabled and supplying a mail-enabled security group's email address.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Before you configure this policy, create a mail-enabled security group ... Select an existing tenant-level policy ... set Configuration setting to Enabled ... enter the email address of the security group",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[4].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Users outside the personal brand kit creation group do not see the option to create a brand kit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Users outside this group don't see the option to create a brand kit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "A user must satisfy both brand kit policy checks to create a personal kit and publish it as official.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "To publish a personal brand kit as an official brand kit, a user must satisfy both policy checks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "A user in neither group can use published official kits but cannot create or edit kits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "A | No | No | Can use published official brand kits but can't create or edit brand kits.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 44,
-      "where": "Risk assessment: Change & support",
+      "where": "Risk assessment: Change & support; Governance controls",
       "type": "behaviour",
-      "claim": "Brand managers see a publish button after the Enterprise Brand Manager policy is configured.",
+      "claim": "Configured brand managers see a publish button for sharing official brand kits, subject to the two policy checks described later in the briefing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "After the policy is configured, brand managers see a publish button in their brand kits that they can use to share brand kits with the organization.",
@@ -521,50 +521,127 @@
     },
     {
       "n": 46,
-      "where": "Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "An organisation assets library must exist before it is connected to Copilot.",
+      "where": "controls[4].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The personal-brand-kit policy is under Microsoft 365 Apps admin center > Customization > Policy Management > policy > Start with the basics > Choose the scope > Configure Settings > Restrict brand kit creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "You must create an organization assets library before you connect an organizational asset library to Copilot.",
+      "quote": "Customization > Policy Management ... Select an existing tenant-level policy ... Start with the basics ... Choose the scope ... Configure Settings ... Select Restrict brand kit creation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "controls[5].governs; Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "applicability",
-      "claim": "A connected organisation image library supplies searchable images in PowerPoint that Copilot can use.",
+      "where": "controls[4].api; Governance controls",
+      "type": "absence",
+      "claim": "No API or automation operation is documented for setting Restrict brand kit creation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "After an administrator connects the library to Copilot and configures it as searchable, users in the organization can discover and use the assets in Microsoft Copilot. ... Copilot Chat in PowerPoint and Word: Users can access approved brand assets through Copilot Chat.",
+      "source": null,
+      "quote": "Searched: Restrict brand kit creation registry; brand kits Elevated role Restrict brand kit creation API PowerShell Graph Cloud Policy; Cloud Policy API policy configurations. Opened brand governance and Cloud Policy overview; no setting operation found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The release notes document PowerPoint Copilot using images across multiple SharePoint organisational asset libraries.",
+      "where": "controls[4].governs; What's changing; Governance controls",
+      "type": "applicability",
+      "claim": "Restrict brand kit creation controls who can create and edit personal brand kits.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "It can now access enterprise assets stored across multiple SharePoint OALs, enabling richer and more flexible content generation.",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Restrict brand kit creation policy | Who can create and edit personal brand kits. | Members of the mail-enabled security group specified in the policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "Users need at least read permission on the organisation's root site for the assets library to appear in desktop apps.",
+      "where": "controls[4].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The personal-brand-kit policy specifies a mail-enabled security group by email address.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
-      "quote": "Users need at least read permissions on the root site for your organization for the organization assets library to appear in the desktop apps.",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Before you configure this policy, create a mail-enabled security group that includes the users who can create and edit personal brand kits.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
+      "where": "controls[4].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The personal-brand-kit policy's Configuration setting must be Enabled to apply the restriction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "In the Restrict brand kit creation pane, set Configuration setting to Enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[4].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Users outside the personal-brand-kit creation group do not see the option to create a brand kit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Users outside this group don't see the option to create a brand kit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "The two brand kit governance policies are independent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Microsoft Copilot provides two independent policies for brand kit governance",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "A user needs to satisfy both policy checks to create a personal brand kit and publish it as official.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "To publish a personal brand kit as an official brand kit, a user must satisfy both policy checks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "A user in neither policy group can use published official kits but cannot create or edit kits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "A | No | No | Can use published official brand kits but can't create or edit brand kits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[5].api; Governance guidance: At rollout; Governance controls",
+      "type": "command",
+      "claim": "Add-SPOOrgAssetsLibrary -LibraryUrl <URL> -OrgAssetType ImageDocumentLibrary designates the image library for the PowerPoint organization-assets experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
+      "quote": "Run the following command to designate a document library as an organization image library and enable Brand Images in PowerPoint. Add-SPOOrgAssetsLibrary -LibraryUrl <URL> [-ThumbnailUrl <URL>] [-OrgAssetType ImageDocumentLibrary] [-CdnType <Public or Private>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[5].ui; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI is documented for designating the organization image library for this PowerPoint integration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: organizational asset library searchable PowerPoint admin center UI Add-SPOOrgAssetsLibrary. Opened Connect organizational asset libraries to PowerPoint and Create an organization assets library; designation is documented through PowerShell, not an admin UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
       "where": "controls[5].note; Scope: Roles",
       "type": "role",
       "claim": "Connecting the image library requires SharePoint Administrator or higher.",
@@ -575,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 58,
       "where": "controls[5].note; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "An organisation assets library can take up to 24 hours to appear in desktop apps.",
+      "claim": "An organization assets library can take up to 24 hours to appear in the desktop apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
       "quote": "Allow up to 24 hours for the organization assets library to appear to a user in the desktop apps.",
@@ -586,98 +663,98 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[2].governs; Risk assessment: Data exposure; Governance guidance; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "BlockContentAnalysisServices excludes labelled content from Microsoft 365 Copilot in the named Office apps, including PowerPoint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
-      "quote": "The setting lets you prevent content in Word, Excel, PowerPoint, and Outlook ... Although content with the configured sensitivity label will be excluded from Microsoft 365 Copilot in the named Office apps",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[2].note; Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Support for the label setting differs by client and app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
-      "quote": "Support for this setting differs for clients and apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[2].note; Risk assessment: Data exposure; Governance controls",
-      "type": "applicability",
-      "claim": "Content excluded by that label setting remains available to Copilot in Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
-      "quote": "the content remains available to Microsoft 365 Copilot for other scenarios. For example, in Teams, and in Microsoft 365 Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[2].note; Risk assessment: Data exposure; Governance controls",
-      "type": "applicability",
-      "claim": "Content excluded by that label setting remains available to Microsoft 365 Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
-      "quote": "the content remains available to Microsoft 365 Copilot for other scenarios. For example, in Teams, and in Microsoft 365 Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[2].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The sensitivity label advanced setting is configured through Security & Compliance PowerShell rather than the Purview portal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
-      "quote": "This configuration isn't available in the Microsoft Purview portal. You must use the PowerShell advanced setting BlockContentAnalysisServices with the Set-Label or New-Label cmdlet after you've connected to Security & Compliance PowerShell.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[1].governs; controls[1].note; Scope: Prerequisites; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "Turning off connected experiences that analyse content disables Copilot features in Excel, OneNote, Outlook, PowerPoint and Word, not only presentation editing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps: ... Excel ... OneNote ... Outlook ... PowerPoint ... Word",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The privacy page describes this Copilot restriction for the most current versions of the apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 59,
-      "where": "controls[1].scope; controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The connected-experiences policy is user-based and can be configured through Group Policy, Cloud Policy or the user's registry.",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Users need at least read permission on the organization's root site for the assets library to appear in desktop apps.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "These policy settings can be implemented by using either Group Policy or Cloud Policy. ... located under User Configuration ... Some admins prefer to change settings directly in the registry",
+      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
+      "quote": "Users need at least read permissions on the root site for your organization for the organization assets library to appear in the desktop apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
+      "where": "Risk assessment: Data exposure; controls[5].governs",
+      "type": "behaviour",
+      "claim": "Assigning an organization image library lets PowerPoint search and retrieve its images.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
+      "quote": "Assigning an organization image library allows PowerPoint to search and download content directly from the library.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Why it matters; Risk assessment: Data exposure; controls[5].governs; rationale: risk",
+      "type": "applicability",
+      "claim": "Copilot in PowerPoint can use organization assets made available through the connected libraries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "After an administrator connects the library to Copilot and configures it as searchable ... Copilot Chat in PowerPoint and Word: Users can access approved brand assets through Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft's release notes say PowerPoint Copilot can access images across multiple organizational asset libraries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot for PowerPoint can now access images stored across multiple Organizational Asset Libraries when creating presentations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "An assets library must exist before its assets can be connected for use in Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
+      "quote": "If you don’t already have an organization asset library created, use Microsoft PowerShell to specify an existing library as an organization asset library.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Brand kit policy administration requires privileges to manage groups and policy configurations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Make sure that you're an administrator with the privileges required to manage groups and policy configurations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Brand kits can contain logos, colour palettes, fonts, images and templates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Brand kits can include logos, color palettes, fonts, images, and templates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot reads the presentation's context when editing it.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/topic/edit-with-copilot-in-powerpoint-008f17aa-8e5f-4cda-ba6c-0588000bdad7",
+      "quote": "It understands document context, can perform multi-step tasks, and generates or edits content directly within PowerPoint",
+      "severity": "minor",
+      "fix": "Add https://support.microsoft.com/en-us/topic/edit-with-copilot-in-powerpoint-008f17aa-8e5f-4cda-ba6c-0588000bdad7 to sources and cite it for the statement that Copilot understands the presentation's context."
+    },
+    {
+      "n": 67,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Microsoft warns that generative AI responses are not guaranteed to be completely factual and users should review the output before sharing.",
+      "claim": "Microsoft says generative AI responses are not guaranteed to be completely factual and users should review the output before sharing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "The responses that generative AI produces aren't guaranteed to be 100% factual. While we continue to improve responses, users should still use their judgment when reviewing the output before sending them to others.",
@@ -685,18 +762,18 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 68,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Cloud Policy configuration creation is recorded in Microsoft Purview auditing when auditing is enabled.",
+      "claim": "Cloud Policy configuration creation is recorded in Microsoft Purview audit logs when auditing is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Cloud Policy service supports the Microsoft Purview auditing solutions. When auditing is enabled, events such as the creation, deletion, modification of policy configurations",
+      "quote": "Cloud Policy service supports the Microsoft Purview auditing solutions. When auditing is enabled, events such as the creation, deletion, modification of policy configurations ... are tracked.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 69,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Cloud Policy configuration and setting changes are audited when auditing is enabled.",
@@ -707,10 +784,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 70,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Cloud Policy priority-order adjustments are audited when auditing is enabled.",
+      "claim": "Cloud Policy priority adjustments are audited when auditing is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "When auditing is enabled ... adjustments to priority order are tracked.",
@@ -718,268 +795,169 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "PowerPoint supports model choice including Anthropic models.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/en-us/topic/edit-with-copilot-in-powerpoint-008f17aa-8e5f-4cda-ba6c-0588000bdad7",
-      "quote": "You can choose between different AI models, including Claude from Anthropic and ChatGPT from OpenAI, to power your Copilot experience when making changes directly in your presentation.",
-      "severity": "minor",
-      "fix": "Add 'Edit with Copilot in PowerPoint', https://support.microsoft.com/en-us/topic/edit-with-copilot-in-powerpoint-008f17aa-8e5f-4cda-ba6c-0588000bdad7, to sources for this statement. The cited copilot-anthropic-apps page now documents retirement of the apps-only subprocessor option rather than this feature's model choice."
-    },
-    {
-      "n": 65,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The roadmap description does not specify an identity or permission mechanism for editing or brand kit connections.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: read the complete roadmap item 499655 description for an identity, account or permission mechanism. It describes editing and the brand kit connection without specifying such a mechanism.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "What's changing; Scope: Platform",
-      "type": "record",
-      "claim": "Roadmap item 557277 separately covers the desktop editing experience.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Item 557277: \"title\": \"Microsoft Copilot (Microsoft 365): Copilot can edit your document in PowerPoint\"; \"platforms\": [\"Desktop\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "What's changing; Scope: Platform; Open questions",
-      "type": "record",
-      "claim": "Item 557277 describes availability to Copilot Chat users without a Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Item 557277: Available to Copilot Chat users (without a Microsoft 365 Copilot license).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Item 557277 has an April CY2026 target.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Item 557277: \"targetDate\": \"April CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "What's changing; Scope: Platform",
-      "type": "record",
-      "claim": "The web experience has a separate roadmap item.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Item 548520: \"title\": \"Microsoft Copilot (Microsoft 365): Copilot can edit your document in PowerPoint\"; \"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "What's changing; Scope: Platform",
-      "type": "record",
-      "claim": "The Mac experience has a separate roadmap item.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Item 557177: \"title\": \"Microsoft Copilot (Microsoft 365): Copilot can edit your document in PowerPoint\"; \"platforms\": [\"Mac\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 71,
-      "where": "Scope: Cloud",
-      "type": "availability",
-      "claim": "The service description marks Edit with Copilot as not currently available in GCC.",
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The connected-experiences policy is broader than editing alone.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Feature | Commercial/Worldwide | GCC | GCCH | DoD ... Edit with Copilot in Word, Excel, PowerPoint, and OneNote | Yes | Not currently available | Not currently available | Not currently available",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:",
       "severity": null,
       "fix": null
     },
     {
       "n": 72,
-      "where": "Scope: Cloud",
-      "type": "availability",
-      "claim": "The service description marks Edit with Copilot as not currently available in GCCH.",
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes editing and the brand kit connection without specifying an identity or permission mechanism.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Feature | Commercial/Worldwide | GCC | GCCH | DoD ... Edit with Copilot in Word, Excel, PowerPoint, and OneNote | Yes | Not currently available | Not currently available | Not currently available",
+      "source": "roadmap record",
+      "quote": "Copilot in PowerPoint lets you create, edit, and refine presentations through natural conversation, directly in your presentation. ... Copilot connects to your brand kit",
       "severity": null,
       "fix": null
     },
     {
       "n": 73,
-      "where": "Scope: Cloud",
-      "type": "availability",
-      "claim": "The service description marks Edit with Copilot as not currently available in DoD.",
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "Roadmap item 557277 describes the same conversational presentation-editing capability.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Feature | Commercial/Worldwide | GCC | GCCH | DoD ... Edit with Copilot in Word, Excel, PowerPoint, and OneNote | Yes | Not currently available | Not currently available | Not currently available",
+      "source": "roadmap record",
+      "quote": "557277: Copilot in PowerPoint lets you create, edit, and refine presentations through natural conversation, directly in your presentation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 74,
-      "where": "controls[0].ui; Governance controls; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "User licences are managed in Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Roadmap item 557277 has target April CY2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section",
+      "source": "roadmap record",
+      "quote": "\"id\": 557277, \"targetDate\": \"April CY2026\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 75,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence to a user.",
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "Roadmap item 557277 covers Desktop.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. ... Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "source": "roadmap record",
+      "quote": "\"id\": 557277, \"platforms\": [\"Desktop\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 76,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Group Policy Management exposes Allow the use of connected experiences in Office that analyze content under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
+      "where": "What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "Roadmap item 557277 describes availability to Copilot Chat users without a Microsoft 365 Copilot licence.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "Allow the use of connected experiences in Office that analyze content ... If you’re using the Group Policy Management tool, all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
+      "source": "roadmap record",
+      "quote": "557277: Available to Copilot Chat users (without a Microsoft 365 Copilot license).",
       "severity": null,
       "fix": null
     },
     {
       "n": 77,
-      "where": "controls[1].api; Governance controls",
-      "type": "command",
-      "claim": "UserContentDisabled = 2 under HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy disables connected experiences that analyse content.",
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "Web availability is covered by a separate roadmap item.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled 2=Disabled ... [HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy]",
+      "source": "roadmap record",
+      "quote": "\"id\": 548520, \"title\": \"Microsoft Copilot (Microsoft 365): Copilot can edit your document in PowerPoint\", \"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 78,
-      "where": "controls[2].ui; Governance controls",
-      "type": "absence",
-      "claim": "No admin UI is documented for setting BlockContentAnalysisServices on a sensitivity label.",
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "Mac availability is covered by a separate roadmap item.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"BlockContentAnalysisServices\" \"portal\"'; read Manage sensitivity labels in Office apps, Prevent connected experiences that analyze content. It explicitly says the configuration is unavailable in the Microsoft Purview portal and requires PowerShell.",
+      "source": "roadmap record",
+      "quote": "\"id\": 557177, \"title\": \"Microsoft Copilot (Microsoft 365): Copilot can edit your document in PowerPoint\", \"platforms\": [\"Mac\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 79,
-      "where": "controls[2].api; Governance controls; Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "Set-Label -Identity <label GUID> -AdvancedSettings @{BlockContentAnalysisServices=\"True\"} configures the label exclusion through Security & Compliance PowerShell.",
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The service description publishes no separate feature-specific meter for Edit with Copilot.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
-      "quote": "Set-Label -Identity \"8faca7b8-8d20-48a3-8ea2-0f96310a848e\" -AdvancedSettings @{BlockContentAnalysisServices=\"True\"}",
+      "source": null,
+      "quote": "Searched: Edit with Copilot PowerPoint meter; Edit with Copilot in PowerPoint pricing credits. Opened the Copilot service description and usage-based billing overview: the service description lists a Premium licence requirement, not a feature-specific meter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 80,
-      "where": "controls[3].ui; Governance controls; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The official brand kit policy path is Microsoft 365 Apps admin center > Customization > Policy Management > policy > Policies > Elevated role for Brand Managers.",
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The usage-based billing overview separately lists Models with usage-based billing in Copilot Chat and Office.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "select Customization > Policy Management. ... Select an existing tenant-level policy ... Select the Policies tab. ... select Elevated role for Brand Managers.",
+      "source": "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits",
+      "quote": "Services managed by usage-based billing in the Microsoft admin center now include: ... Models with usage-based billing in Copilot Chat and Office",
       "severity": null,
       "fix": null
     },
     {
       "n": 81,
-      "where": "controls[3].api; Governance controls",
-      "type": "absence",
-      "claim": "An API or automation operation for configuring the official brand manager policy is not documented.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "PowerPoint supports a choice of editing models including Anthropic models.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Elevated role for Brand Managers\" \"PowerShell\"', '\"Elevated role for Brand Managers\" \"API\"'; read brand kit governance and Cloud Policy overview. Found the admin-centre procedure, not an operation configuring this policy.",
-      "severity": null,
-      "fix": null
+      "source": "https://support.microsoft.com/en-us/topic/edit-with-copilot-in-powerpoint-008f17aa-8e5f-4cda-ba6c-0588000bdad7",
+      "quote": "You can choose between different AI models, including Claude from Anthropic and ChatGPT from OpenAI, to power your Copilot experience when making changes directly in your presentation.",
+      "severity": "minor",
+      "fix": "Add https://support.microsoft.com/en-us/topic/edit-with-copilot-in-powerpoint-008f17aa-8e5f-4cda-ba6c-0588000bdad7 to sources for model choice. The cited copilot-anthropic-apps page now documents retirement of the apps-only subprocessor option rather than this feature's model choice."
     },
     {
       "n": 82,
-      "where": "controls[4].ui; Governance controls; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The personal brand kit policy path is Microsoft 365 Apps admin center > Customization > Policy Management > policy > Start with the basics > Choose the scope > Configure Settings > Restrict brand kit creation.",
+      "where": "Scope: Cloud",
+      "type": "availability",
+      "claim": "The service description marks Edit with Copilot as not currently available in GCC, GCCH and DoD.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Customization > Policy Management. ... Select an existing tenant-level policy ... Start with the basics ... Choose the scope ... Configure Settings ... Select Restrict brand kit creation.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote | Yes | Not currently available | Not currently available | Not currently available",
       "severity": null,
       "fix": null
     },
     {
       "n": 83,
-      "where": "controls[4].api; Governance controls",
-      "type": "absence",
-      "claim": "An API or automation operation for configuring Restrict brand kit creation is not documented.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-04-07T23:15:03.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Restrict brand kit creation\" \"API\"', '\"Restrict brand kit creation\" \"Graph\"'; read brand kit governance and Cloud Policy overview. Results document the policy UI; Advertising BrandKit APIs do not configure this Microsoft 365 policy.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-07T23:15:03\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 84,
-      "where": "controls[5].ui; Governance controls",
-      "type": "absence",
-      "claim": "An admin UI for designating the organisation image library for PowerPoint is not documented.",
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft documents the connected-experiences privacy control's Copilot effect for the most current versions of the listed apps.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"organization image library\" \"admin center\" \"Add-SPOOrgAssetsLibrary\"'; read Connect organizational asset libraries to PowerPoint and the Create an organization assets library search excerpt. They specify PowerShell, not a designation UI.",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 85,
-      "where": "controls[5].api; Governance controls; Governance guidance: At rollout",
-      "type": "command",
-      "claim": "Add-SPOOrgAssetsLibrary -LibraryUrl <URL> -OrgAssetType ImageDocumentLibrary designates the organisation image library used by PowerPoint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
-      "quote": "Run the following command to designate a document library as an organization image library and enable Brand Images in PowerPoint. ... Add-SPOOrgAssetsLibrary -LibraryUrl <URL> ... -OrgAssetType ImageDocumentLibrary",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Copilot reads the context of the presentation when editing it.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/en-us/topic/edit-with-copilot-in-powerpoint-008f17aa-8e5f-4cda-ba6c-0588000bdad7",
-      "quote": "It understands document context, can perform multi-step tasks, and generates or edits content directly within PowerPoint",
-      "severity": "minor",
-      "fix": "Add https://support.microsoft.com/en-us/topic/edit-with-copilot-in-powerpoint-008f17aa-8e5f-4cda-ba6c-0588000bdad7 to sources for the statement that Copilot understands the presentation's context."
     }
   ],
   "precheck": {
-    "at": "2026-12-17T10:08:15.836Z",
+    "at": "2026-12-24T03:15:59.846Z",
     "summary": {
       "links": 17,
-      "unreachable": 8,
+      "unreachable": 0,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 4,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1010,13 +988,13 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
@@ -1025,8 +1003,8 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
@@ -1040,28 +1018,28 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
@@ -1075,35 +1053,30 @@
         "side": "ui",
         "governs": "Which users hold a Microsoft 365 Copilot licence, which Edit with Copilot requires",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Users",
           "Active users",
           "Licenses and Apps",
           "Licenses"
         ],
-        "missing": [
-          "Users",
-          "Active users",
-          "Licenses and Apps",
-          "Licenses"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which users hold a Microsoft 365 Copilot licence, which Edit with Copilot requires",
         "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-MgUserLicense",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether Copilot features, editing included, are available in PowerPoint and the other Office apps",
         "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "User Configuration",
           "Policies",
@@ -1113,22 +1086,14 @@
           "Trust Center",
           "Allow the use of connected experiences in Office that analyze content"
         ],
-        "missing": [
-          "User Configuration",
-          "Policies",
-          "Administrative Templates",
-          "Microsoft Office 2016",
-          "Privacy",
-          "Trust Center",
-          "Allow the use of connected experiences in Office that analyze content"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether Copilot features, editing included, are available in PowerPoint and the other Office apps",
         "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-        "reachable": false,
+        "reachable": true,
         "token": "Registry value",
         "found": false
       },
@@ -1137,9 +1102,9 @@
         "side": "api",
         "governs": "Whether content under a sensitivity label is excluded from Microsoft 365 Copilot in PowerPoint",
         "docs": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-Label",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
@@ -1216,6 +1181,12 @@
     },
     {
       "date": "2026-12-13",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

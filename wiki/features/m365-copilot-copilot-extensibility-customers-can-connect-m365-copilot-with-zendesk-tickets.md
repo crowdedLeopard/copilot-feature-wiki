@@ -111,15 +111,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 94
+  claims: 85
+  confirmed: 84
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -216,8 +218,8 @@ cost: Low. Microsoft says synced connector indexing costs nothing extra for tena
 impact: Low. Only administrators are involved until a connection is deployed; after that, support staff and others granted access see Zendesk tickets in Copilot and search results.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The rollout checklist asks readers to choose indexed properties, but Manage properties has no controls-table row. | Found: Agree with the support team's data owner whether ticket data may enter the Microsoft 365 index and which properties may be indexed. | The controls table covers creation, access permissions, identity mapping and staged rollout, but not Manage properties. | Fix: Replace the first Before rollout bullet with: "Agree with the support team's data owner whether ticket data may enter the Microsoft 365 index."
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist asks readers to choose indexed properties, but the controls table has no Manage properties row. | Found: Checklist: "Agree with the support team's data owner whether ticket data may enter the Microsoft 365 index and which properties may be indexed." Controls table: creation, access permissions, identity mapping and staged rollout; no Manage properties row. | Fix: Replace the first Before rollout bullet with: "Agree with the support team's data owner whether ticket data may enter the Microsoft 365 index."
 -->

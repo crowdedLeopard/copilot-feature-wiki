@@ -118,10 +118,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-20"
+  status: "verified-with-gaps"
+  date: "2026-12-24"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -234,4 +236,10 @@ For the first row, [the Proactive Callback Config table reference](https://learn
 risk: Medium. Nothing starts until an admin enables it, but enabling cannot be undone, and it places outbound AI-agent calls to customers and applies the first callback profile to queues that already use direct callback.
 cost: Variable. Microsoft's page says AI agent use can consume available Copilot or Microsoft service credits (the Copilot Credits meter); a rate specific to callback agents is not yet published.
 impact: Medium. Callers on voice queues that use direct callback, and the representatives who take those calls, notice the changed callback flow; other users are unaffected.
+-->
+
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters: cannot revert to direct callback / behaviour: Microsoft's direct callback page says that once customer-first callback is enabled, administrators cannot revert to direct callback. | Found: If you enable customer-first direct callback, it becomes the default callback experience and you can't revert to direct callback. | Fix: Keep the enablement warning, but append: "Microsoft's overflow documentation separately says that an in-queue playbook uses legacy representative-first direct callback if no callback profile is configured; it does not describe this as reversing feature enablement." Cite https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow, whose Offer direct callback action says: "To offer customer-first direct callback, select a callback profile. If no callback profile is configured, the system uses legacy representative-first direct callback." | Source: https://learn.microsoft.com/dynamics365/customer-service/administer/voice-channel-direct-callback
 -->

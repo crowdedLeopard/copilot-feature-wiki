@@ -137,17 +137,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 120 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 115 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 120 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-23"
+  status: "held"
+  date: "2026-12-24"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 115
-  confirmed: 115
+  claims: 120
+  confirmed: 119
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "ebfb59c798d6d27c213f4ecaa9c741e5"
 ---
 
@@ -228,8 +230,11 @@ Creating restricted management units, changing their members and changing roles 
 - Will Microsoft document a PowerShell or Graph operation for assigning units to Purview role-group members, or for SharePoint site queries? Not yet documented at the time of writing (December 2026).
 - When does administrative unit support for the Microsoft Copilot, Copilot Chat, and Copilot Cowork DLP location leave preview?
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What it is: How it works, Restricted management units / behaviour: Only administrators explicitly assigned at the restricted unit's scope can change members' Microsoft Entra properties. | Found: The cross-tenant synchronization service, `Microsoft.Azure.SyncFabric`, is exempt from restricted management administrative unit checks in app-only flows. Its authorized synchronization operations can include deleting protected users and removing users from protected security groups. | Fix: Replace the first sentence of the Restricted management units bullet with: 'For administrators, changing members’ Microsoft Entra properties requires an explicit role assignment at the restricted unit’s scope. The cross-tenant synchronization service, Microsoft.Azure.SyncFabric, is exempt in app-only flows and can perform authorized synchronization operations that delete protected users or change protected security-group membership, including removing users.' Cite https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-restricted-management#cross-tenant-synchronization. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-restricted-management
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What it is: In Microsoft Purview / applicability: Supporting Purview solutions restrict role-group members' visibility and management permissions to members of their assigned units. | Found: Microsoft Purview solutions that support administrative units restrict visibility and management permissions to members of the assigned unit. | Fix: After the general scoping description in 'In Microsoft Purview', add: 'In Insider Risk Management, administrative units do not scope Content explorer access, global settings or notice templates.' The task-by-role table at https://learn.microsoft.com/purview/insider-risk-management-permissions#effect-of-admin-unit-scoping-on-insider-risk-management-roles marks those capabilities Unrestricted. That page is already in sources. | Source: https://learn.microsoft.com/purview/purview-admin-units
+- [supported, minor] summary; What it is: In Microsoft Purview; Why it matters / applicability: Supporting Purview solutions restrict role-group members' visibility and management permissions to assigned unit members. | Found: Microsoft Purview solutions that support administrative units restrict visibility and management permissions to members of the assigned unit. | Fix: After the general Purview scoping description, add: 'In Insider Risk Management, administrative units do not scope Content explorer access, global settings or notice templates.' The task-by-role table at the already-cited https://learn.microsoft.com/purview/insider-risk-management-permissions#effect-of-admin-unit-scoping-on-insider-risk-management-roles marks those capabilities Unrestricted. | Source: https://learn.microsoft.com/purview/purview-admin-units
+- [supported, minor] Risks and limits: Restricted management is fixed at creation / behaviour: Microsoft Graph application permissions do not apply to restricted-unit objects. | Found: Assigning [Microsoft Graph application permissions](/en-us/graph/permissions-reference) alone doesn't grant access to restricted objects. | Fix: Replace 'Microsoft Graph application permissions don’t apply to their objects' with 'Microsoft Graph application permissions alone do not grant access to restricted objects; an application needs a Microsoft Entra role assigned at the restricted unit’s scope, apart from the cross-tenant synchronization exception.' This preserves the distinction between Graph application permissions and an application's explicit scoped role assignment documented at https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-restricted-management#programmability. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-restricted-management
 -->

@@ -99,15 +99,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-22"
+  status: "verified-with-gaps"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -197,4 +199,10 @@ The two brand kit policies are Cloud Policy settings in the Microsoft 365 Apps a
 risk: Medium. A skill is a file of instructions that is available to everyone who has shared access to the brand kit holding it; adding one requires ownership or shared editing access to the kit, and only brand managers can edit official kits.
 cost: Low. Beyond the licence, the cost the sources show is admin time to set the brand kit policies and review skill content. Brand Kits require Copilot Premium; budget for licences where intended users do not already have them.
 impact: Medium. Brand managers and the people who build presentations with Copilot in PowerPoint on desktop notice it; other users are unaffected.
+-->
+
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Scope: Prerequisites for brand kits / behaviour: The governance page lists an organization assets library as a prerequisite for brand kits. | Found: Search excerpt: "Before users can create and publish brand kits, complete the following prerequisites: ... Create an organization assets library ... to connect to Copilot." The fetched page's prerequisites omit that entry. | Fix: In Scope, remove 'an organisation assets library, ' from the prerequisites bullet. The current fetched governance page at https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets no longer lists it; indexed excerpts still return the earlier list. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
 -->

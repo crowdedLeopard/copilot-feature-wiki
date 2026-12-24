@@ -110,15 +110,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -219,9 +221,8 @@ cost: Low. The roadmap item ties applying a brand kit to a Microsoft 365 Copilot
 impact: Medium. Android users who make posters, infographics or images in Copilot Chat see new choices, and the people your organisation names as brand managers gain a publishing role.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Platforms / record: Roadmap item 506755 is the corresponding iOS feature. | Found: 506755: "title": "Microsoft Copilot (Microsoft 365): [Copilot Chat] Apply your brand kit and style to visual creations"; "platforms": [ "iOS" ] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=506755 to sources for the existing iOS comparison.
-- [supported, minor] Scope: Roles; Governance controls; Governance guidance: Before rollout / role: The Copilot settings page says Cloud Policy configuration requires the Office Apps admin role. | Found: For example, creating Cloud Policy settings for Microsoft 365 apps requires the Office Apps admin role. | Fix: Replace the unqualified role requirement in Governance controls with: 'Use the Office Apps admin role for Cloud Policy configuration; the Cloud Policy overview also lists Security Administrator and Global Administrator as supported roles.' The overview is already cited at https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
+- [supported, minor] Cost and licensing: Indirect costs; Scope: Prerequisites for brand kits / behaviour: Microsoft's brand-kit prerequisites include creating an organisation assets library in SharePoint. | Found: Search excerpt: Before users can create and publish brand kits, complete the following prerequisites: ... Create an organization assets library to connect to Copilot. | Fix: Remove 'Microsoft's prerequisites include creating an organisation assets library in SharePoint.' from Cost and licensing and remove 'an organisation assets library,' from Scope's prerequisites bullet. Search returned older supporting excerpts, but the current page fetched twice no longer lists this prerequisite. Its separate library-connection section should not be presented as a general brand-kit requirement. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
 -->

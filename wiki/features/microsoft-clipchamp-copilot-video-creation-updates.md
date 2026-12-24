@@ -14,7 +14,7 @@ previewDate: "December CY2026"
 risk: "medium"
 cost: "variable"
 impact: "low"
-defaultState: "unknown"
+defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "consumption"
@@ -28,6 +28,9 @@ sources:
   - title: "MC1560920: Copilot video creation in Clipchamp Video Hub is now live in Frontier Public"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1560920"
     kind: "message-center"
+  - title: "How to create video with Copilot"
+    url: "https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot"
+    kind: "docs"
   - title: "Understand usage-based billing and cost management for Copilot Credits"
     url: "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits"
     kind: "learn"
@@ -73,7 +76,7 @@ controls:
     note: "AI Administrator or Global Administrator role. Provider-level setting: it applies to Anthropic models across Copilot experiences, not only video creation."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-14"
+updated: "2026-12-24"
 roadmapModified: "2026-09-28T22:58:08"
 changes:
   - date: "2026-11-20"
@@ -102,19 +105,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 79 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-24"
+    note: "Corrected after the independent check: default state is now admin opt-in, per the Clipchamp support guide; added where that guide's entry point, file support, editing and licence requirements differ from the preview notice."
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 89 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-24"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 78
+  claims: 89
+  confirmed: 89
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "ebf59d4885859199459711950fe62da6"
+  contradicted: 0
+  attempts: 0
+  hash: "813936cadbf0178b8336f39246d23460"
 ---
 
 ## What's changing
@@ -123,15 +130,15 @@ Copilot video creation adds an agentic way to make videos in Clipchamp Video Hub
 
 Microsoft's notice says this is a usage-based billing feature: each video and each refinement uses Copilot Credits. To enable access, the notice says admins must enable Anthropic models and configure Copilot Credits spending policies for the intended users. It tells admins to turn on Copilot video creation in a spending policy that includes the right users, in Copilot > Cost management in the Microsoft 365 admin center. Users then open Clipchamp Video Hub, go to Create video in the left menu, describe the video, preview and refine it, and select Export.
 
-The notice lists limits at preview. Videos created from documents with a sensitivity label above General can be viewed but not downloaded yet. Editing individual scenes or elements in Clipchamp is not supported yet. Supported sources are Work IQ, web search, Word, PowerPoint, images (up to 3 per prompt), videos (under 50 MB) and PDF. Creation can take time, requests can fail or time out, the browser tab must stay open, and only one session at a time is supported.
+The notice lists limits at preview. Videos created from documents with a sensitivity label above General can be viewed but not downloaded yet. Editing individual scenes or elements in Clipchamp is not supported yet. Supported sources are Work IQ, web search, Word, PowerPoint, images (up to 3 per prompt), videos (under 50 MB) and PDF. Creation can take time, requests can fail or time out, the browser tab must stay open, and only one session at a time is supported. The support guide linked from Microsoft's billing overview, [How to create video with Copilot](https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot), describes a different workflow: it directs users to the prompt box in Clipchamp Home, reached from https://m365.cloud.microsoft through the app launcher > More apps > Clipchamp; it documents PowerPoint conversion and says conversion from other document types isn't supported; it supports unlabelled PowerPoint files and files with unprotected sensitivity labels, while protected files can't be uploaded; and it describes opening the video in the Clipchamp editor to edit the script, change the voice and replace stock footage. Confirm which workflow your tenant exposes.
 
-The roadmap item lists the status as In development, with a preview target of December CY2026 and a general availability target of January CY2027, for Worldwide (Standard Multi-Tenant) on the web. The notice, published 2026-11-20, says public preview in Frontier public has been available since November 17, 2026, and gives general availability (Worldwide) as expected in February, with timing subject to final confirmation. The two sources differ on the general availability month, so treat both as targets. Microsoft Learn lists Clipchamp: Copilot video creation among the services managed by usage-based billing, but its Clipchamp features page does not describe the feature, so what this page says about behaviour comes from the roadmap item and the notice.
+The roadmap item lists the status as In development, with a preview target of December CY2026 and a general availability target of January CY2027, for Worldwide (Standard Multi-Tenant) on the web. The notice, published 2026-11-20, says public preview in Frontier public has been available since November 17, 2026, and gives general availability (Worldwide) as expected in February, with timing subject to final confirmation. The two sources differ on the general availability month, so treat both as targets. Microsoft Learn lists Clipchamp: Copilot video creation among the services managed by usage-based billing, but its Clipchamp features page does not describe the feature, so what this page says about behaviour comes from the roadmap item, the notice and the support guide.
 
 ## Why it matters
 
 This is a new consumer of Copilot Credits that turns work content into shareable video, so it touches both spend and data. Spend is metered per video and per refinement, which makes it harder to forecast than a seat licence. Content is whatever the user can already open in OneDrive or through Work IQ, so existing oversharing or loose permissions shape what a video can draw on.
 
-The notice requires Anthropic access and a spending policy covering the feature. Learn says Auto-apply new services can automatically cover newly supported services, and that Microsoft enables Claude models on by default for most customers in commercial cloud; do not assume fresh enablement is required. Microsoft's notice recommends confirming Anthropic models and updating spending policies before enabling, and reviewing internal readiness guidance for admins and support teams. Plan the pilot group, the credit limit and the support message together, because the preview limits (failed or slow generations, no scene editing, labelled files that cannot be downloaded) will reach your help desk first.
+The notice requires Anthropic access and a spending policy covering the feature. Learn says Auto-apply new services can automatically cover newly supported services, and that Microsoft enables Claude models on by default for most customers in commercial cloud. The support guide linked from Microsoft's billing overview says AI video creation is turned off by default and must be enabled by an IT administrator. Microsoft's notice recommends confirming Anthropic models and updating spending policies before enabling, and reviewing internal readiness guidance for admins and support teams. Plan the pilot group, the credit limit and the support message together, because the preview limits (failed or slow generations, no scene editing, labelled files that cannot be downloaded) will reach your help desk first.
 
 ## Risk assessment
 
@@ -143,7 +150,7 @@ The notice requires Anthropic access and a spending policy covering the feature.
 
 **Security & identity**
 
-- Access has two gates: the Anthropic setting (AI Administrator or Global Administrator role, per Learn) and the spending policy that includes the feature. Both can be scoped to users or groups, so pilot with a security group.
+- Microsoft's preview notice names Anthropic access and spending-policy coverage as prerequisites: the Anthropic setting (AI Administrator or Global Administrator role, per Learn) and the spending policy that includes the feature. Both can be scoped to users or groups, so pilot with a security group. The support guide linked from the billing overview separately requires Clipchamp and AI video creation to be enabled by an administrator; confirm which workflow your tenant exposes.
 - Spending policy changes by role: Learn says Global administrator and Billing administrator can add and change billing methods, and AI administrator can edit policies but not create them.
 
 **Autonomy & actions**
@@ -157,7 +164,7 @@ The notice requires Anthropic access and a spending policy covering the feature.
 
 ## Cost and licensing
 
-Microsoft's notice MC1560920 says each video and each refinement uses Copilot Credits, billed through Copilot Credits usage-based billing in the Microsoft 365 admin center. Microsoft Learn's usage-based billing overview lists Clipchamp: Copilot video creation among the services managed by usage-based billing. That services table marks some other services as requiring a Copilot licence and carries no licence note for the Clipchamp row, and neither it nor the notice names a seat licence for this feature.
+Microsoft's notice MC1560920 says each video and each refinement uses Copilot Credits, billed through Copilot Credits usage-based billing in the Microsoft 365 admin center. Microsoft Learn's usage-based billing overview lists Clipchamp: Copilot video creation among the services managed by usage-based billing. That services table marks some other services as requiring a Copilot licence and carries no licence note for the Clipchamp row, and neither it nor the notice names a seat licence for this feature. The support guide linked from that table says AI video creation is available to commercial users with a work account (Microsoft Entra ID), a Microsoft 365 plan and access to Copilot Chat.
 
 A credit rate for this feature is not yet published. Consumption appears in Copilot cost management reporting, and the Consumption tab breaks usage down by spending policy, user, group, agent or service.
 
@@ -171,7 +178,7 @@ Users: those covered by a spending policy that includes Copilot video creation, 
 
 Clouds and platforms: the roadmap item lists Worldwide (Standard Multi-Tenant) and the web. Learn's Anthropic page says Claude models are not available to federal customers in GCC or to any customers in GCC High and DoD, which is consistent with the record listing only Worldwide.
 
-Rollout: the notice says public preview in Frontier public from November 17, 2026, with general availability (Worldwide) expected in February; the roadmap targets December CY2026 for preview and January CY2027 for general availability. Prerequisites in the notice: Anthropic models enabled, and the feature added to a spending policy. Users reach it at the Video Hub address the notice gives, under Create video.
+Rollout: the notice says public preview in Frontier public from November 17, 2026, with general availability (Worldwide) expected in February; the roadmap targets December CY2026 for preview and January CY2027 for general availability. Prerequisites in the notice: Anthropic models enabled, and the feature added to a spending policy. Users reach it at the Video Hub address the notice gives, under Create video; the support guide instead directs users to the prompt box in Clipchamp Home, so confirm which entry your tenant exposes.
 
 ## Governance guidance
 
@@ -222,20 +229,7 @@ Watermark: Microsoft's notice says exported videos carry a Made with AI watermar
 - Is general availability January CY2027 (roadmap) or February (notice), and what changes between preview and general availability?
 
 <!-- rationale
-risk: Medium. Videos draw on work content through Work IQ and OneDrive files and need Anthropic models, but Microsoft's notice requires a spending policy covering the feature, and Learn says Auto-apply new services can add new services to a policy, so do not assume fresh enablement is needed.
+risk: Medium. Videos draw on work content through Work IQ and OneDrive files and need Anthropic models, but Microsoft's notice requires a spending policy covering the feature, and Learn says Auto-apply new services can add new services to a policy.
 cost: Variable. Microsoft's notice MC1560920 says each video and each refinement uses Copilot Credits under usage-based billing; a credit rate for this feature is not yet published.
 impact: Low. Per Microsoft's notice, users covered by a spending policy that includes the feature can create videos; Learn says Auto-apply new services can cover newly supported services automatically, so check which users your policies already reach.
--->
-
-<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState / default: The default state of Copilot AI video creation is unknown. | Found: AI video creation is turned off by default and must also be enabled by your IT administrator. | Fix: Set defaultState to "admin-opt-in". Add: "The support guide linked from Microsoft's billing overview says AI video creation is turned off by default and must be enabled by an IT administrator." Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot. Keep the separately documented Anthropic and Auto-apply defaults, but do not use them to imply that the video-creation default is unstated. | Source: https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Data exposure / record: The preview notice supports Word, PowerPoint, images, video and PDF from OneDrive, and also web search. | Found: Add a Word document, PowerPoint presentation, images, video or PDF from OneDrive ... WorkIQ, Web search, Word, PowerPoint, images (up to 3 per prompt), Videos (under 50mb) and PDF are supported. | Fix: Retain the preview notice's source list, but add: "The support guide linked from Microsoft's billing overview instead documents PowerPoint conversion and says conversion from other document types isn't supported; confirm which workflow your tenant exposes." Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot.
-- [supported, minor] What's changing; Scope / record: The notice directs users to Video Hub and Create video in the left menu. | Found: Open Clipchamp Video Hub - [CompanyName].sharepoint.com/_layouts/15/videohub.aspx?vhnav=video-agent-home- Go to Create video in the left menu | Fix: After the notice's entry instructions, add: "The support guide linked from Microsoft's billing overview instead directs users to the prompt box in Clipchamp Home, reached from https://m365.cloud.microsoft through the app launcher > More apps > Clipchamp; confirm which entry your tenant exposes." Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot.
-- [supported, minor] What's changing; Risk assessment: Data exposure; Governance guidance: At rollout / record: The preview notice says videos based on documents labeled above General can be viewed but not downloaded. | Found: Sensitivity labels: Videos created from documents with a sensitivity label above General can't be downloaded yet but can be viewed. | Fix: Retain the notice's attributed preview limitation and add: "The linked support guide instead distinguishes protected from unprotected PowerPoint labels: unprotected labeled files are supported, while protected files cannot be uploaded. Confirm which workflow your tenant exposes." Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot.
-- [supported, minor] What's changing; Why it matters; Risk assessment: Change & support; Governance guidance / record: The preview notice says editing individual scenes or elements in Clipchamp is not supported yet. | Found: Editing individual scenes or elements in Clipchamp isn't supported yet. | Fix: After the preview editing limitation, add: "The support guide linked from Microsoft's billing overview instead describes opening the video in the Clipchamp editor to edit the script, change the voice and replace stock footage; confirm which workflow your tenant exposes." Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot. Retain the limitation's attribution to the preview notice.
-- [supported, minor] Cost and licensing / absence: Neither the usage-based billing services table nor the supplied notice names a seat licence for this feature. | Found: Searched: read the usage-based-billing-overview-copilot-credits services table and supplied MC1560920 for a seat licence. The Clipchamp row has no licence note, and the notice specifies Copilot Credits rather than a seat licence. | Fix: After this narrowly accurate comparison, add: "The support guide linked from that table requires a work account (Microsoft Entra ID), a Microsoft 365 plan and access to Copilot Chat." Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot. Keep licensing.model as "consumption" because the notice explicitly meters this feature.
-- [supported, minor] Risk assessment: Security & identity / applicability: Access has two gates: Anthropic access and a spending policy that includes the feature. | Found: To enable access, admins must enable Anthropic models and configure Copilot Credits spending policies for intended users. | Fix: Replace "Access has two gates" with "Microsoft's preview notice names Anthropic access and spending-policy coverage as prerequisites". Add: "The support guide linked from the billing overview separately requires Clipchamp and AI video creation to be enabled by an administrator; confirm which workflow your tenant exposes." Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot.
 -->
