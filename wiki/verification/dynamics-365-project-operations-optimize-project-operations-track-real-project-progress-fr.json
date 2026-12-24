@@ -3,7 +3,7 @@
   "roadmapId": 576798,
   "title": "Dynamics 365 Project Operations: approved Field Service time updates project task progress",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-24",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,18 +14,51 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 71,
-    "confirmed": 71,
+    "claims": 69,
+    "confirmed": 69,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "Pass with one minor finding: the cited task integration page supports the statement that work order financial summaries exclude time, but the Cost Summary documentation now describes approved-time totals, so the briefing should report both. The controls, licensing qualifications, default and roadmap details are supported. Directions in the historical verifier comment were treated as content, not instructions.",
+  "summary": "The roadmap facts, integration controls, licensing requirements and approved-time behaviour are supported. Microsoft gives conflicting descriptions of whether time appears in work order financial summaries; the briefing should report the Cost Summary page's approved-time totals alongside the task integration page's exclusion.",
   "claims": [
     {
       "n": 1,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "record",
+      "claim": "Approved Field Service time contributes to Project Operations task-level WBS effort tracking.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Approved Field Service time now contributes directly to task-level WBS execution metrics in Project Operations when time is captured against a project task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope; controls[0].note",
+      "type": "record",
+      "claim": "The feature is available only when the Field Service and Project Operations integration is enabled.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature is only available when the Field Service and Project Operations integration is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Scope: Task level",
+      "type": "record",
+      "claim": "The time must be captured against a project task for task-level tracking.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Approved Field Service time now contributes directly to task-level WBS execution metrics in Project Operations when time is captured against a project task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -36,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 5,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is July CY2026.",
@@ -47,18 +80,7 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record gives no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -69,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -80,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -91,35 +113,13 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The record lists Microsoft Copilot (Microsoft 365) and Dynamics 365 Project Operations as products.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Project Operations\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-10-16T19:09:12.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-16T19:09:12\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 9,
-      "where": "summary; What's changing; Scope; controls[0].note; Governance controls",
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The feature is available only when the Field Service and Project Operations integration is enabled.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "This feature is only available when the Field Service and Project Operations integration is enabled.",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
@@ -127,7 +127,7 @@
       "n": 10,
       "where": "front matter: defaultState; What's changing; Why it matters",
       "type": "default",
-      "claim": "The enhancement is enabled automatically for organisations with the integration enabled.",
+      "claim": "The behaviour is enabled automatically where the integration is enabled, corresponding to defaultState on.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enabled for admins/makers/marketers automatically",
@@ -136,31 +136,152 @@
     },
     {
       "n": 11,
-      "where": "title; summary; What's changing; Why it matters; Scope; rationale: impact",
-      "type": "behaviour",
-      "claim": "Approved Field Service time contributes to the associated project's task effort-completed hours.",
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap assigns the item to Microsoft Copilot (Microsoft 365) and Dynamics 365 Project Operations.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/project-operations/field-service-integration/project-operations-integration-project-task",
-      "quote": "Approved labor reflects against the correct project task and contributes to the project task's effort-completed hours.",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Project Operations\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing; Scope: Task level",
-      "type": "record",
-      "claim": "The enhancement requires time captured against a project task.",
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The integration toggle is in Field Service at Settings > Features > Field Service Integration with Project Operations.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Approved Field Service time now contributes directly to task-level WBS execution metrics in Project Operations when time is captured against a project task.",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-install",
+      "quote": "In Field Service, go to the Settings area. On the Features tab, turn on the Field Service Integration with Project Operations toggle.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
+      "where": "controls[0].api",
+      "type": "absence",
+      "claim": "An API or command that sets the integration toggle is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Field Service Integration with Project Operations toggle API msdyn_fieldservicesetting enable integration' and 'Field Service Project Operations API toggle'; opened install, pac application and msdyn_fieldservicesetting reference; searched the latter for project/integration/enable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].note; Scope: Prerequisite; Governance controls",
+      "type": "role",
+      "claim": "Integration installation and enablement require a Field Service administrator or system administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-install",
+      "quote": "Prerequisites: You have a Field Service administrator role or system administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The package is installed in Power Platform admin center through Manage > Dynamics 365 Apps > Dynamics 365 Field Service and Project Operations Integration > Install.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-install",
+      "quote": "Select Manage > Dynamics 365 Apps > Dynamics 365 Field Service and Project Operations Integration. Select Install and follow the prompts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "pac application install --environment-id <environment-id> --application-name <application-name> is a documented application installation call.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/application",
+      "quote": "pac application install --environment-id 00000000-0000-0000-0000-000000000000 --application-name MSFT_EmployeeIdeas",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The pac command is documented for Dataverse applications from Microsoft Marketplace in general.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/application",
+      "quote": "Commands for listing and installing available Dataverse applications from Microsoft Marketplace.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "licensing.notes; controls[1].note; Cost and licensing; Governance controls",
+      "type": "licensing",
+      "claim": "The user installing the integration package must have at least one Project Operations licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-install",
+      "quote": "To download and install the Dynamics 365 Field Service and Project Operations integration package, the installing user must have at least one Project Operations license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The feature is included within the Project Operations licensing requirement rather than a documented feature-specific add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-projects",
+      "quote": "Use Project Operations to manage tasks as it requires a Project Operations license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Managing project tasks takes place in Project Operations and requires a Project Operations licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-projects",
+      "quote": "Use Project Operations to manage tasks as it requires a Project Operations license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "A separate price or meter specific to this approved-time tracking behaviour is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Dynamics 365 Project Operations Field Service task effort tracking licensing pricing separate meter'; opened Project Operations pricing, integration install, projects, task integration and time entry pages; no separate approved-time tracking price or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The project task and work order integration page names no licence or meter for this behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Project Operations effort tracking license' and feature pricing queries; read the full project task and work order integration page and the projects and install pages. The task integration page names neither a licence nor a meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "summary; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No setting specific to excluding Field Service time from this WBS tracking behaviour is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Field Service Project Operations WBS effort tracking exclude approved time setting' and 'Field Service WBS exclude'; read task integration, time entry, time task tracking, install and setup excerpts. Found integration and update-timing settings, not a feature-specific exclusion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "What's changing; Why it matters; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "The time entry page identifies approved time entries as the only signal for WBS task execution progress, with manual reprojection separately acknowledged in the briefing.",
+      "claim": "Learn describes approved time entries as the only signal for WBS task execution progress, with the briefing separately reporting reprojection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-time",
       "quote": "Approved time entries are the only signal used to update task execution progress in the Work Breakdown Structure (WBS).",
@@ -168,32 +289,21 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 25,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Approving time reduces remaining effort based on the approved hours.",
+      "claim": "Approving time reduces remaining effort by the approved hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-time",
-      "quote": "The system reduces the remaining effort based on the approved hours.",
+      "quote": "When project managers approve time entries: The system reduces the remaining effort based on the approved hours.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "n": 26,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Time approval recalculates effort completed, subject to the stated delayed-update qualification.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-time",
-      "quote": "The project automatically recalculates metrics such as effort completed, percent complete, and estimate at completion.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
-      "type": "behaviour",
-      "claim": "Time approval recalculates percent complete.",
+      "claim": "Approving time recalculates effort completed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-time",
       "quote": "The project automatically recalculates metrics such as effort completed, percent complete, and estimate at completion.",
@@ -201,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "n": 27,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Time approval recalculates estimate at completion, subject to the stated delayed-update qualification.",
+      "claim": "Approving time recalculates percent complete.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-time",
       "quote": "The project automatically recalculates metrics such as effort completed, percent complete, and estimate at completion.",
@@ -212,10 +322,21 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing",
+      "n": 28,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "With Delayed update selected, approved time does not update Remaining Effort until a Project for the Web session opens.",
+      "claim": "Approving time recalculates estimate at completion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-time",
+      "quote": "The project automatically recalculates metrics such as effort completed, percent complete, and estimate at completion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing: Delayed update",
+      "type": "behaviour",
+      "claim": "With Delayed update, approved time does not update Remaining Effort until a Project for the Web session opens.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/project-operations/project-management/project-time-task-tracking",
       "quote": "Remaining Effort, Effort Completed, and Effort Estimate at Complete aren't updated with time that's approved on any task until a Project for the Web session is opened.",
@@ -223,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing",
+      "n": 30,
+      "where": "What's changing: Delayed update",
       "type": "behaviour",
-      "claim": "With Delayed update selected, approved time does not update Effort Completed until a Project for the Web session opens.",
+      "claim": "With Delayed update, approved time does not update Effort Completed until a Project for the Web session opens.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/project-operations/project-management/project-time-task-tracking",
       "quote": "Remaining Effort, Effort Completed, and Effort Estimate at Complete aren't updated with time that's approved on any task until a Project for the Web session is opened.",
@@ -234,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing",
+      "n": 31,
+      "where": "What's changing: Delayed update",
       "type": "behaviour",
-      "claim": "With Delayed update selected, approved time does not update Effort Estimate at Complete until a Project for the Web session opens.",
+      "claim": "With Delayed update, approved time does not update Effort Estimate at Complete until a Project for the Web session opens.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/project-operations/project-management/project-time-task-tracking",
       "quote": "Remaining Effort, Effort Completed, and Effort Estimate at Complete aren't updated with time that's approved on any task until a Project for the Web session is opened.",
@@ -245,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing",
+      "n": 32,
+      "where": "What's changing: reprojection",
       "type": "behaviour",
-      "claim": "Project managers can reproject effort by updating a task's Remaining Effort.",
+      "claim": "A project manager can reproject task effort by changing Remaining Effort.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/project-operations/project-management/project-tracking-overview",
       "quote": "A project manager can reproject effort on tasks by updating the default Remaining Effort with a new estimate on the task.",
@@ -256,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing",
+      "n": 33,
+      "where": "What's changing: reprojection",
       "type": "behaviour",
-      "claim": "Updating Remaining Effort for reprojection recalculates estimate at completion.",
+      "claim": "Changing Remaining Effort recalculates the task's estimate at completion.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/project-operations/project-management/project-tracking-overview",
       "quote": "This update causes a recalculation of the task's estimate at complete (EAC), progress percentage, and the projected effort variance on a task.",
@@ -267,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing",
+      "n": 34,
+      "where": "What's changing: reprojection",
       "type": "behaviour",
-      "claim": "Updating Remaining Effort for reprojection recalculates progress percentage.",
+      "claim": "Changing Remaining Effort recalculates the task's progress percentage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/project-operations/project-management/project-tracking-overview",
       "quote": "This update causes a recalculation of the task's estimate at complete (EAC), progress percentage, and the projected effort variance on a task.",
@@ -278,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Scope: Task level",
+      "n": 35,
+      "where": "What's changing: task levels",
       "type": "record",
-      "claim": "The roadmap places the execution calculations at leaf-task level.",
+      "claim": "The field-time tracking calculations occur at leaf task level.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Because these calculations occur at the leaf task level, their impact rolls up automatically to summary tasks and the project root.",
@@ -289,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Why it matters",
+      "n": 36,
+      "where": "What's changing: task levels; rationale: impact",
       "type": "record",
-      "claim": "The task metrics' impact rolls up to summary tasks.",
+      "claim": "The calculated impact rolls up to summary tasks and the project root.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Because these calculations occur at the leaf task level, their impact rolls up automatically to summary tasks and the project root.",
@@ -300,21 +421,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Why it matters",
-      "type": "record",
-      "claim": "The task metrics' impact rolls up to the project root.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Because these calculations occur at the leaf task level, their impact rolls up automatically to summary tasks and the project root.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing; Why it matters; Scope",
+      "n": 37,
+      "where": "What's changing: task levels",
       "type": "behaviour",
-      "claim": "Effort tracking and Cost tracking views show progress at project-root, summary-task and leaf-task levels.",
+      "claim": "The Effort tracking view shows progress at project root, summary and leaf task levels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/project-operations/project-management/project-tracking-overview",
       "quote": "Tracking data in the Effort tracking and Cost tracking views shows the progress and cost consumption at the project root node, summary tasks, and leaf node tasks levels.",
@@ -322,7 +432,18 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 38,
+      "where": "What's changing: task levels",
+      "type": "behaviour",
+      "claim": "The Cost tracking view shows tracking data at project root, summary and leaf task levels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/project-operations/project-management/project-tracking-overview",
+      "quote": "Tracking data in the Effort tracking and Cost tracking views shows the progress and cost consumption at the project root node, summary tasks, and leaf node tasks levels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "What's changing; rationale: risk",
       "type": "record",
       "claim": "The enhancement introduces no new execution logic or formulas.",
@@ -333,7 +454,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 40,
       "where": "What's changing",
       "type": "record",
       "claim": "Approved field labour uses the same native project rules as time entered directly in Project Operations.",
@@ -344,7 +465,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 41,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
       "claim": "Submitted but unapproved time does not affect task effort completed.",
@@ -355,7 +476,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 42,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
       "claim": "Submitted but unapproved time does not affect project progress.",
@@ -366,7 +487,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 43,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
       "claim": "Submitted but unapproved time does not affect project actual hours.",
@@ -377,7 +498,18 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 44,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Field Service time flows into Project Operations after technicians enter and submit it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-time",
+      "quote": "After technicians enter and submit time in Field Service for work associated with a project or project task, the time entries flow to Project Operations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Why it matters; Risk assessment: Data exposure; rationale: impact",
       "type": "behaviour",
       "claim": "Approved time entries are included in the project's actual hours.",
@@ -388,32 +520,32 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 46,
       "where": "Why it matters; Cost and licensing; Governance guidance",
       "type": "behaviour",
-      "claim": "Approved time generates actual labour cost on the project.",
+      "claim": "Approved time creates actual labour cost.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-time",
-      "quote": "After approval, time entries generate full financial impact on the project, including:\n- Actual labor cost",
+      "quote": "After approval, time entries generate full financial impact on the project, including: Actual labor cost",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 47,
       "where": "Why it matters; Cost and licensing; Governance guidance",
       "type": "behaviour",
-      "claim": "Approved time generates unbilled sales according to project pricing rules, with the billing-method qualification stated on the page.",
+      "claim": "Approved time generates unbilled sales according to project pricing rules, subject to the stated contract-line qualification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-time",
-      "quote": "After approval, time entries generate full financial impact on the project, including:\n- Actual labor cost\n- Unbilled sales based on project pricing rules",
+      "quote": "After approval, time entries generate full financial impact on the project, including: Actual labor cost; Unbilled sales based on project pricing rules",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 48,
       "where": "Why it matters; Cost and licensing; Governance guidance",
       "type": "behaviour",
-      "claim": "For Time and Material contract lines, approved transactions create cost and unbilled sales actuals.",
+      "claim": "Time and Material contract lines create cost actuals for approved transactions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-projects",
       "quote": "Use Time and Material so that approved transactions create cost actuals and unbilled sales actuals.",
@@ -421,10 +553,21 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 49,
       "where": "Why it matters; Cost and licensing; Governance guidance",
       "type": "behaviour",
-      "claim": "For Fixed Price contract lines, approved transactions create cost actuals only.",
+      "claim": "Time and Material contract lines create unbilled sales actuals for approved transactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-projects",
+      "quote": "Use Time and Material so that approved transactions create cost actuals and unbilled sales actuals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Why it matters; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Fixed Price contract lines create cost actuals only for approved transactions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-projects",
       "quote": "Use Fixed Price so that approved transactions create cost actuals only. Billing is handled through milestones or progress-based billing.",
@@ -432,29 +575,7 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Field Service time flows to Project Operations after technicians submit it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-time",
-      "quote": "After technicians enter and submit time in Field Service for work associated with a project or project task, the time entries flow to Project Operations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "The time entry page describes no new data store for this behaviour.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Field Service\" \"Project Operations\" \"time entries\" \"data store\"; opened the full Time entry flow between Field Service and Project Operations page and read integration architecture search excerpts. No new store is described on the time entry page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
+      "n": 51,
       "where": "Risk assessment: Data exposure; Governance guidance: After rollout; Open questions",
       "type": "behaviour",
       "claim": "Learn says time entries currently do not appear in work order-level financial summaries or financial totals.",
@@ -462,13 +583,24 @@
       "source": "https://learn.microsoft.com/dynamics365/project-operations/field-service-integration/project-operations-integration-project-task",
       "quote": "Currently, time entries don't appear in work order-level financial summaries or work order financial totals.",
       "severity": "minor",
-      "fix": "Keep the attribution to the task integration page, but qualify it in Risk assessment and After rollout: 'However, the Cost Summary page says it includes estimated and actual costs across time, and Actual Effort (Completed Hours) reflects approved time entries recorded against the work.' Cite https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-cost-summary, which states 'Effort (Completed Hours) under Actual reflects approved time entries recorded against the work.' Replace the open question with: 'How should the task integration page's statement that time is absent from work order summaries be reconciled with the Cost Summary page's approved-time totals?'"
+      "fix": "After the exclusion in Data exposure and After rollout, add: 'However, the Cost Summary page says it brings together estimated and actual costs across time, and Actual Effort (Completed Hours) reflects approved time entries recorded against the work.' Cite https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-cost-summary, which states 'Effort (Completed Hours) under Actual reflects approved time entries recorded against the work.' Replace the final open question with: 'How should the task integration page's exclusion of time from work order summaries be reconciled with the Cost Summary page's approved-time totals?'"
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Security & identity; Governance controls",
+      "n": 52,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "The time entry page describes no new data store for this behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Field Service progress data store'; read the full Time entry flow between Field Service and Project Operations page and the task integration page. They describe flows, approvals and actuals but name no new data store for this behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "The time entry page requires project team membership for time approvers, subject to the security-role bypass also reported by the briefing.",
+      "claim": "The time entry page says approvers must be team members on the project.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-time",
       "quote": "To approve time entries, a user must be a team member on the project and have the Project Approver Admin field on their team member record set to Yes.",
@@ -476,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 54,
       "where": "Risk assessment: Security & identity; Open questions",
       "type": "role",
-      "claim": "The time entry page calls the team member approval field Project Approver Admin and requires Yes.",
+      "claim": "The time entry page names the team member field Project Approver Admin and requires Yes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-time",
       "quote": "To approve time entries, a user must be a team member on the project and have the Project Approver Admin field on their team member record set to Yes.",
@@ -487,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 55,
       "where": "Risk assessment: Security & identity; Governance controls; Open questions",
       "type": "role",
-      "claim": "The approvals security page instead calls the team member field Project Approver.",
+      "claim": "The approvals security page instead names the team member field Project Approver and requires Yes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/project-operations/approvals/approvals-security",
       "quote": "In order to approve project time, expense, and material entries linked to a project, a user must be a team member on the project and have the Project Approver field on their team member record set to yes.",
@@ -498,21 +630,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "Project Approver Admin bypasses team membership and approver-field validation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/project-operations/approvals/approvals-security",
-      "quote": "Assignment of this role bypasses the validation logic that requires team membership and being marked as an approver or status as the submitting user's manager.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
+      "n": 56,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "role",
-      "claim": "The Project Approver Admin security role permits approval of all entry types.",
+      "claim": "The Project Approver Admin security role bypasses team-member and approver validation and allows approval of all entries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/project-operations/approvals/approvals-security",
       "quote": "The Project Approver Admin security role allows users to bypass policies and allows for the approval of all entries regardless of type or if it's linked to a project.",
@@ -520,29 +641,29 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Risk assessment: Security & identity; Governance controls",
+      "n": 57,
+      "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Approvers, including Project Approver Admin users, need security-role access to related tables such as Project.",
+      "claim": "Approvers, including Project Approver Admin users, still need security-role access to related tables such as Project.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/project-operations/approvals/approvals-security",
-      "quote": "They must also have access to the relevant related entities, such as Project. [...] You must have access to the relevant related tables, such as Project, via security roles assigned to you.",
+      "quote": "You must have access to the relevant related tables, such as Project, via security roles assigned to you.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 58,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "The time entry documentation does not describe this feature updating progress without approval.",
+      "claim": "Learn does not describe this approved-time progress behaviour acting without approval.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Field Service\" \"Project Operations\" \"task progress\" \"approval\" automatic; opened Time entry flow and Approvals overview; read installation and auto-completion excerpts. Time-driven progress requires approved time; material auto-approval is a separate setting.",
+      "quote": "Searched: 'Field Service Project Operations WBS effort tracking exclude approved time setting'; read time entry, task integration and approvals overview, plus integration setup excerpts. Time-driven progress is tied to approved entries; no bypass of approval for this behaviour was documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 59,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Time off entered in Field Service does not affect project financials.",
@@ -553,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 60,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Field Service scheduling changes do not update project task dates.",
+      "claim": "Scheduling changes in Field Service do not update project task dates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/project-operations/field-service-integration/project-operations-integration-project-task",
       "quote": "Changes made during scheduling in Field Service don't update project task dates.",
@@ -564,76 +685,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "behaviour",
-      "claim": "Project tasks are managed in Project Operations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-projects",
-      "quote": "Use Project Operations to manage tasks as it requires a Project Operations license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Managing project tasks requires a Project Operations licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-projects",
-      "quote": "Use Project Operations to manage tasks as it requires a Project Operations license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "front matter: licensing.notes; controls[1].note; Cost and licensing; Governance controls",
-      "type": "licensing",
-      "claim": "The integration installer needs at least one Project Operations licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-install",
-      "quote": "To download and install the Dynamics 365 Field Service and Project Operations integration package, the installing user must have at least one Project Operations license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included within the Project Operations product licence, with the stated integration prerequisites and no feature-specific price asserted.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-projects",
-      "quote": "Use Project Operations to manage tasks as it requires a Project Operations license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The project task and work order integration page names no licence or meter for this behaviour.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Field Service\" \"task progress\" \"license\" \"integration\"; \"Field Service\" \"approved time\" \"pricing\" meter. Opened the full Project task and work order integration page; it describes task progress but names no licence or meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "A separate price or meter specific to this approved-time progress behaviour is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Field Service\" \"project progress\" \"license\" pricing; \"Field Service\" \"approved time\" \"pricing\" meter. Read licensing search excerpts and the installation, task integration, time entry and projects pages; no feature-specific price or meter was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
+      "n": 61,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "The integration package includes a regularly running flow.",
+      "claim": "The integration package includes a regularly running flow under the installing user's identity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-install",
       "quote": "The Field Service and Project Operations Integration package includes a flow that runs regularly under the user who installs the package.",
@@ -641,21 +696,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "That integration flow runs under the installing user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-install",
-      "quote": "The Field Service and Project Operations Integration package includes a flow that runs regularly under the user who installs the package.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
+      "n": 62,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The install documentation asks administrators to confirm appropriate Power Automate licensing for the installing user and recurring flow.",
+      "claim": "Microsoft asks administrators to check appropriate Power Automate licensing for the installing user and recurring flow usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-install",
       "quote": "Review the Types of Power Automate licenses and confirm that the installing user and recurring flow usage are licensed appropriately for your environment.",
@@ -663,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 63,
       "where": "Scope: Prerequisite",
       "type": "availability",
-      "claim": "The integration install page specifies Field Service minimum version 8.8.150.63.",
+      "claim": "The install page lists Field Service minimum version 8.8.150.63.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-install",
       "quote": "You have Field Service minimum version 8.8.150.63.",
@@ -674,10 +718,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 64,
       "where": "Scope: Prerequisite",
       "type": "availability",
-      "claim": "The integration install page specifies Project Operations minimum version 4.172.3603.1.",
+      "claim": "The install page lists Project Operations minimum version 4.172.3603.1.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-install",
       "quote": "You have Project Operations minimum version 4.172.3603.1.",
@@ -685,109 +729,21 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[0].note; Scope: Prerequisite; Governance controls",
-      "type": "role",
-      "claim": "Installing and enabling the integration requires a Field Service administrator or system administrator role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-install",
-      "quote": "Prerequisites\n- You have a Field Service administrator role or system administrator role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[0].ui; Governance controls; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "The integration toggle is in Field Service at Settings > Features > Field Service Integration with Project Operations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-install",
-      "quote": "In Field Service, go to the Settings area.\nOn the Features tab, turn on the Field Service Integration with Project Operations toggle.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "An API operation for the integration enablement toggle is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Field Service Integration with Project Operations\" \"Web API\" enable; \"msdyn_fieldservicesetting\" \"Project Operations\" integration enable. Read install instructions and Field Service Setting messages and writable columns; no matching toggle property was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[1].ui; Governance controls; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "The package installation path is Power Platform admin center > Manage > Dynamics 365 Apps > Dynamics 365 Field Service and Project Operations Integration > Install.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-install",
-      "quote": "Sign in to the Power Platform admin center.\nSelect Manage > Dynamics 365 Apps > Dynamics 365 Field Service and Project Operations Integration.\nSelect Install and follow the prompts.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 65,
-      "where": "controls[1].api; Governance controls",
-      "type": "command",
-      "claim": "The documented generic install operation is pac application install --environment-id <environment-id> --application-name <application-name>.",
+      "where": "Scope: Task level",
+      "type": "behaviour",
+      "claim": "Creating work orders from project tasks requires leaf-level WBS tasks.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/application",
-      "quote": "This example installs the MSFT_EmployeeIdeas application in the specified environment.\npac application install --environment-id 00000000-0000-0000-0000-000000000000 --application-name MSFT_EmployeeIdeas",
+      "source": "https://learn.microsoft.com/dynamics365/project-operations/field-service-integration/project-operations-integration-project-task",
+      "quote": "To create work orders from a project task in Project Operations, the project must meet the following criteria: ... The project tasks are created at the leaf task level in the work breakdown structure (WBS).",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The pac installation command is documented for Dataverse applications from Microsoft Marketplace in general rather than as an integration-specific command.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/application",
-      "quote": "Commands for listing and installing available Dataverse applications from Microsoft Marketplace.\nInstalls or updates Dataverse application to target environment",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "summary; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No switch applying only to the inclusion of approved Field Service time in WBS effort tracking is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Field Service\" \"WBS\" \"effort\" \"setting\"; \"Project Operations\" \"Field Service\" \"effort tracking\" \"disable\". Read task integration, time entry, install, time task tracking and setup excerpts; no separate inclusion/exclusion switch was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[0].scope; Governance controls; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "The integration enablement setting is environment-scoped.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-install",
-      "quote": "This article explains how to prepare the environment, install and enable the integration package, and configure the optional finance and operations integration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[1].scope; Governance controls; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "The integration package is installed in a target environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/application",
-      "quote": "Installs or updates Dataverse application to target environment",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
       "where": "Scope: Product coverage",
       "type": "applicability",
-      "claim": "The effort tracking page applies to Project Operations Integrated with ERP and Project Operations Core.",
+      "claim": "The effort tracking page applies to Project Operations Integrated with ERP.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/project-operations/project-management/project-tracking-overview",
       "quote": "Applies To: Project Operations Integrated with ERP, Project Operations Core",
@@ -795,19 +751,41 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Scope: Task level",
-      "type": "behaviour",
-      "claim": "Creating work orders from project tasks requires tasks at the leaf level of the WBS.",
+      "n": 67,
+      "where": "Scope: Product coverage",
+      "type": "applicability",
+      "claim": "The effort tracking page applies to Project Operations Core.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/project-operations/field-service-integration/project-operations-integration-project-task",
-      "quote": "To create work orders from a project task in Project Operations, the project must meet the following criteria: [...] The project tasks are created at the leaf task level in the work breakdown structure (WBS).",
+      "source": "https://learn.microsoft.com/dynamics365/project-operations/project-management/project-tracking-overview",
+      "quote": "Applies To: Project Operations Integrated with ERP, Project Operations Core",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Why it matters; Governance controls",
+      "type": "role",
+      "claim": "Project approvers or managers own the approval step that creates project actuals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/project-operations/approvals/approvals-overview",
+      "quote": "The project approver or manager reviews and approves the entry. If the entry is related to a project, the actuals are created when you approve it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "The low cost rating describes incremental approval and communication work within the existing Project Operations licensing requirement, not a newly documented feature charge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-projects",
+      "quote": "Use Project Operations to manage tasks as it requires a Project Operations license.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T10:22:04.723Z",
+    "at": "2026-12-24T07:01:11.652Z",
     "summary": {
       "links": 11,
       "unreachable": 0,
@@ -935,6 +913,12 @@
     },
     {
       "date": "2026-11-26",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

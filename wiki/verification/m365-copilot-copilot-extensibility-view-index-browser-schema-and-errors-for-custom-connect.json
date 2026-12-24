@@ -3,7 +3,7 @@
   "roadmapId": 498898,
   "title": "Microsoft 365 Copilot connectors: index browser, schema and errors for custom connectors in the admin centre",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-24",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 75,
-    "confirmed": 75,
+    "claims": 74,
+    "confirmed": 74,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The roadmap facts, administrator paths, commands and licensing basis are supported. The cited documentation was accessible despite the earlier throttling findings. One minor correction should acknowledge conflicting Microsoft guidance about general connector indexing costs.",
+  "summary": "The briefing passes: its administrator paths, role-assignment API, error script and diagnostic capabilities are supported. Its attributed indexing-cost statement is accurate, but should also acknowledge Microsoft's conflicting general connector-cost guidance in the Copilot Search FAQ.",
   "claims": [
     {
       "n": 1,
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "summary; What's changing; title",
       "type": "record",
-      "claim": "Microsoft plans error views for custom connectors in the Microsoft 365 admin center.",
+      "claim": "Microsoft plans custom-connector error details in the Microsoft 365 admin center to improve troubleshooting.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "View index browser, schema, and the errors for custom connectors from the M365 Admin center for better troubleshooting.",
@@ -59,17 +59,116 @@
     },
     {
       "n": 4,
-      "where": "summary; What's changing",
+      "where": "front matter: status; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap describes the change as improving troubleshooting.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "from the M365 Admin center for better troubleshooting.",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is August CY2025, which has passed by the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "General Availability is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "Targeted Release is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Web is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Developer\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Developer is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Developer\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2025-08-18T23:00:53.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-08-18T23:00:53\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Developers build custom connectors using the Copilot connectors REST API.",
@@ -80,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Custom connectors bring external content into the Microsoft Graph index.",
@@ -91,164 +190,109 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Copilot uses indexed connector content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
-      "quote": "Synced connectors crawl and index content from external sources into Microsoft Graph. You can discover this indexed data in Copilot and Microsoft Search experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft Search uses indexed connector content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
-      "quote": "Synced connectors crawl and index content from external sources into Microsoft Graph. You can discover this indexed data in Copilot and Microsoft Search experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing; Why it matters; Scope",
-      "type": "behaviour",
-      "claim": "The documented index browser looks up indexed content using an item's unique identifier.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
-      "quote": "To search for indexed content, enter the unique identifier of the item in the index browser.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing; Scope; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "For a custom connector, the index browser takes the item ID.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
-      "quote": "| Custom connector | Item ID | Admin configured details. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The index browser shows the indexed item's name.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
-      "quote": "Name of the Content - The name of the indexed item.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "The index browser shows an item's indexing status.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
-      "quote": "Status - The current status of the item and its last refresh time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The index browser shows an item's last refresh time.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
-      "quote": "Status - The current status of the item and its last refresh time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Why it matters; Risk assessment",
-      "type": "behaviour",
-      "claim": "The index browser shows the status of the item's configured properties.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
-      "quote": "Properties - Indicates the status of all properties defined during configuration for the item.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Why it matters; Risk assessment",
-      "type": "behaviour",
-      "claim": "The index browser's permissions view lists individual users associated with the item.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
-      "quote": "Permissions - Lists all groups and individual users associated with the item.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 16,
-      "where": "What's changing; Why it matters; Risk assessment",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The index browser's permissions view lists groups associated with the item.",
+      "claim": "Copilot and Microsoft Search use indexed connector content.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
-      "quote": "Permissions - Lists all groups and individual users associated with the item.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
+      "quote": "Synced connectors crawl and index content from external sources into Microsoft Graph. You can discover this indexed data in Copilot and Microsoft Search experiences.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing; Risk assessment: Data exposure; Open questions; rationale: risk",
-      "type": "behaviour",
-      "claim": "Check user access accepts a named user and displays that user's group memberships.",
+      "where": "summary; controls[0].governs; Risk assessment; Scope; Governance controls; rationale: risk",
+      "type": "role",
+      "claim": "Microsoft's connector pages require the AI administrator role to access and manage connector pages.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
-      "quote": "Check user access - Search for a specific user to verify their access to the item. Enter the user name or email address to display a list of groups to which the user belongs.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/view-details",
+      "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your tenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing; Governance guidance: At rollout; controls[1]",
-      "type": "behaviour",
-      "claim": "The documented Error tab lists error codes.",
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "AI Administrator assignments are managed in Microsoft 365 admin center at Roles > Role assignments > Microsoft Entra ID > AI Administrator > Assigned > Add users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses",
-      "quote": "Error codes - Lists the error codes for errors that occurred.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/assign-admin-roles",
+      "quote": "go to Roles > Role assignments. ... choose the Microsoft Entra ID, Exchange, Intune, or Billing tab. ... Select the administrator role ... On the Assigned tab, select Add users or Add groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing; Governance guidance: At rollout; controls[1]",
-      "type": "behaviour",
-      "claim": "The Error tab shows an occurrence count for each error code.",
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses",
-      "quote": "Counts - Displays the number of occurrences for each error code.",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "Create a new unifiedRoleAssignment object. ... POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing; controls[1]",
-      "type": "behaviour",
-      "claim": "The Error tab provides a download log option.",
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The role-assignment request body sets roleDefinitionId.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses",
-      "quote": "Download log - An option to download a file that lists the errors.",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "The following example shows a request. Note the use of the roleTemplateId for roleDefinitionId. roleDefinitionId can be either the service-wide template Id or the directory-specific roleDefinitionId.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing; Risk assessment: Change & support; controls[1].note; Open questions",
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The role-assignment request body sets principalId.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "principalId | String | Required. Identifier of the principal to which the assignment is granted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "For delegated work or school access, Privileged Role Administrator is the least privileged supported role for creating a role assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "For delegated access using work or school accounts, the signed-in user must be assigned a supported Microsoft Entra role or a custom role ... Privileged Role Administrator is the least privileged role supported for this operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Connection errors are reviewed at Microsoft 365 admin center > Connectors > Your connections > connection > Error.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses",
+      "quote": "To monitor errors, go to Connectors > Your connections in the Microsoft 365 admin center, select the connection, and choose Error in the connection details pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].api; What's changing; Risk assessment; Governance guidance; Open questions",
+      "type": "command",
+      "claim": "DownloadErrorScript.ps1 is the documented PowerShell script for downloading a comprehensive connection-error list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses",
+      "quote": "To view a comprehensive list of connection errors, use the following steps to run a PowerShell script. ... Install-Script -Name DownloadErrorScript ... Run the script. ... DownloadErrorScript.ps1",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "The admin center shows a limited set of connector errors.",
+      "claim": "The admin center displays only a limited set of connector errors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses",
       "quote": "You can view a limited set of Microsoft 365 Copilot connector errors in the Microsoft 365 admin center UI.",
@@ -256,428 +300,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
-      "type": "behaviour",
-      "claim": "Microsoft documents a PowerShell script for a comprehensive list of connection errors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses",
-      "quote": "To view a comprehensive list of connection errors, use the following steps to run a PowerShell script.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Scope; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The admin center already provides schema recommendations for published custom connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "the Microsoft 365 admin center provides schema recommendations for published custom connectors.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Schema recommendations flag a missing title semantic label.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Schema recommendations currently check for four missing semantic labels:\n- **`title`**",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Schema recommendations flag a missing url semantic label.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "**`url`** – Identifies the canonical link to the source item.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 26,
-      "where": "What's changing; Governance guidance: After rollout",
+      "where": "controls[1].note; Governance controls table",
       "type": "behaviour",
-      "claim": "Schema recommendations flag a missing lastModifiedBy semantic label.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "**`lastModifiedBy`** – Identifies who last updated an item.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Schema recommendations flag a missing lastModifiedDateTime semantic label.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "**`lastModifiedDateTime`** – Indicates when an item was last updated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: status; What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap still gives the status as In development despite the documented views.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "front matter: targetDate; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap target is August CY2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"August CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists General Availability as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Targeted Release as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists the Web platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Developer\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists the Developer platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Developer\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap's August CY2025 target has passed as of the run date, 2026-12-14.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"August CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "front matter: defaultState; What's changing; Why it matters",
-      "type": "absence",
-      "claim": "Microsoft has not stated the arrival default for the custom-connector diagnostic views.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: custom Copilot connector index browser schema recommendations error views enable disable rollout default; \"Copilot\" \"index browser\" \"default\". Read roadmap, indexed-content, error-responses, manage-connector and view-details; no arrival default stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Allow everyone makes all indexed items visible to everyone rather than enforcing specific source permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
-      "quote": "If you configure access permissions as **Allow everyone** instead of **Only people with access** for the connection, everyone can see all items in the index, and no specific permissions are enforced.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Why it matters; Governance controls: final note",
-      "type": "behaviour",
-      "claim": "Microsoft states that updating a connection's access permissions after creation is not currently supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
-      "quote": "Updating access permissions after you create the connection isn't currently supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Microsoft's documented remedy for unintended connection access permissions is to delete and recreate the connection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
-      "quote": "In the connector pane, choose **Delete** to delete the existing connection.\n2. Recreate the connection using the **Custom setup** flow and explicitly configure access permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "summary; Risk assessment: Data exposure; Scope; Governance controls; rationale: risk",
-      "type": "role",
-      "claim": "Microsoft's connector documentation requires AI Administrator to access and manage connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "AI Administrator is a privileged Microsoft Entra role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#ai-administrator",
-      "quote": "This is a privileged role. Assign the AI Administrator role to users who need to do the following tasks:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "AI Administrator can manage all aspects of Microsoft Copilot, beyond connector troubleshooting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#ai-administrator",
-      "quote": "Manage all aspects of Microsoft Copilot",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Permission changes can take up to 24 hours to reach Microsoft Search and Microsoft 365 Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
-      "quote": "Changes to user or group permissions (ACLs) might take up to 24 hours to reflect in Microsoft Search and Microsoft 365 Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Permission updates occur during a full crawl.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
-      "quote": "Permissions updates occur during a full crawl, not an incremental crawl.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Permission updates are not applied by an incremental crawl.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
-      "quote": "Permissions updates occur during a full crawl, not an incremental crawl.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The connector prerequisites require Microsoft 365 licenses in the tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Your tenant must have Microsoft 365 licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "cost",
-      "claim": "The prerequisites page states that synced connector indexing incurs no extra cost for tenants with Microsoft 365 licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
-      "severity": "minor",
-      "fix": "After this sentence, add: \"Microsoft's Copilot Search FAQ gives different general guidance: connectors may incur additional costs and may require Microsoft 365 E5, Microsoft Viva or additional capacity units depending on the volume and type of data indexed.\" Cite and add https://learn.microsoft.com/copilot/manage/copilot-search-faq#where-can-i-access-microsoft-copilot-search to sources. Keep the existing attribution to the prerequisites page; neither page specifies a charge for these diagnostic views."
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The prerequisites table includes synced-connector Copilot grounding and agents with Microsoft 365 plus the Microsoft 365 Copilot add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The prerequisites table includes synced-connector Copilot grounding and agents with Microsoft 365 E7.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| Microsoft 365 E7 | ✅ | ✅ | ✅ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "A Microsoft 365 plan alone provides Microsoft Search, but not synced-connector Copilot grounding and agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| Microsoft 365 (any plan) | ✅ | ❌ | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "A license, price or meter specific to the index browser, schema and error views is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot connectors index browser schema errors default enabled rollout license pricing custom connector admin center; \"Copilot\" \"index browser\" \"license\". Read prerequisites, indexed-content, manage-connector, error-responses and Copilot Search FAQ; none prices these views separately.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Scope: Indexed content",
-      "type": "behaviour",
-      "claim": "Federated connectors do not index content, so an indexed-item lookup concerns synced connections.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Unlike synced connectors, federated connectors don't require admin access to the data source for ingestion, and they don't index content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[0].ui; Governance controls: row 1; Governance guidance: role assignments",
-      "type": "admin-path",
-      "claim": "AI Administrator assignment uses Microsoft 365 admin center > Roles > Role assignments > Microsoft Entra ID > AI Administrator > Assigned > Add users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/assign-admin-roles",
-      "quote": "go to **Roles** > **Role assignments**. ... choose the **Microsoft Entra ID**, **Exchange**, **Intune**, or **Billing** tab. ... Select the administrator role ... On the Assigned tab, select **Add users** or **Add groups**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[0].api; Governance controls: row 1",
-      "type": "command",
-      "claim": "POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[0].note; Governance controls: row 1",
-      "type": "command",
-      "claim": "The role assignment request body identifies the role using roleDefinitionId.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-      "quote": "roleDefinitionId can be either the service-wide template Id or the directory-specific roleDefinitionId.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[0].note; Governance controls: row 1",
-      "type": "command",
-      "claim": "The role assignment request body identifies the recipient using principalId.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-      "quote": "| principalId | String | Required. Identifier of the principal to which the assignment is granted. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[0].note; Governance controls: row 1 and delegated-access note",
-      "type": "role",
-      "claim": "For delegated work or school access, Privileged Role Administrator is the least privileged supported role for the Graph role-assignment operation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-      "quote": "For delegated access using work or school accounts, the signed-in user must be assigned a supported Microsoft Entra role or a custom role that grants the permissions required for this operation. Privileged Role Administrator is the least privileged role supported for this operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[1].ui; Governance controls: row 2 and navigation note; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Connection errors are reached through Microsoft 365 admin center > Connectors > Your connections > connection > Error.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses",
-      "quote": "To monitor errors, go to **Connectors** > **Your connections** in the Microsoft 365 admin center, select the connection, and choose **Error** in the connection details pane.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[1].api; Governance controls: row 2; Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "DownloadErrorScript.ps1 is the documented PowerShell script, installed as DownloadErrorScript, for downloading connector errors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses",
-      "quote": "Install-Script -Name DownloadErrorScript\n...\nRun the script.\n...\nDownloadErrorScript.ps1",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[1].note; Governance controls: row 2",
-      "type": "command",
-      "claim": "The error download script prompts for the connection ID.",
+      "claim": "The error script asks for the connection ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses",
       "quote": "Provide the connection ID of the connection for which you want to download the error report.",
@@ -685,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[1].note; Governance controls: row 2",
-      "type": "command",
-      "claim": "The script's error-download batch size has a maximum of 5,000 errors.",
+      "n": 27,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The error script accepts a batch size of up to 5,000 errors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses",
       "quote": "Define the batch size for downloading errors. ... The maximum batch size is 5,000 errors.",
@@ -696,65 +322,76 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[2].ui; Governance controls: row 3 and navigation note",
+      "n": 28,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Error tab lists error codes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses",
+      "quote": "Error codes - Lists the error codes for errors that occurred.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Error tab lists the count for each error code.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses",
+      "quote": "Counts - Displays the number of occurrences for each error code.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Error tab offers a downloadable error log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses",
+      "quote": "Download log - An option to download a file that lists the errors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Copilot Visibility is reached through Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
+      "claim": "Copilot Visibility is at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Go to **Copilot** > **Connectors** > **Your Connections**.\n- Select the connection that you want to modify.\n- Under **Copilot Visibility**, select the toggle to turn the connector on or off, and choose **Save**.",
+      "quote": "Go to Copilot > Connectors > Your Connections. ... Select the connection that you want to modify. ... Under Copilot Visibility, select the toggle to turn the connector on or off, and choose Save.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[2].api; Governance controls: row 3",
+      "n": 32,
+      "where": "controls[2].api; Governance controls table",
       "type": "absence",
-      "claim": "An API or automation equivalent for the Copilot Visibility toggle is not documented.",
+      "claim": "An API or automation operation for the Copilot Visibility toggle is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot Visibility\" \"API\"; Microsoft Graph externalConnection Copilot Visibility toggle API enabled searchSettings partner connector. Read manage-connector and Graph beta externalConnection, Update connection and searchSettings references; no equivalent toggle operation documented.",
+      "quote": "Searched: 'Copilot Visibility API'; 'graph externalConnection Copilot Visibility API custom connector visibility'. Opened manage-connector, externalConnection beta resource, and Update externalConnection v1.0/beta; no documented visibility operation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
-      "where": "controls[2].note; Risk assessment: Data exposure; Governance controls",
+      "n": 33,
+      "where": "controls[2].note; Risk assessment; Governance controls",
       "type": "applicability",
       "claim": "Microsoft describes Copilot Visibility for partner connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Manage visibility of partner data sources in Copilot\n\nAdmins can control the visibility of partner connectors in Copilot and Copilot Search via a simple toggle.",
+      "quote": "Manage visibility of partner data sources in Copilot ... Admins can control the visibility of partner connectors in Copilot and Copilot Search via a simple toggle.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[2]; Risk assessment: Data exposure; Governance controls",
-      "type": "behaviour",
-      "claim": "Turning partner-connector visibility off excludes the connection from Copilot Search results.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[2]; Risk assessment: Data exposure; Governance controls",
-      "type": "behaviour",
-      "claim": "Turning partner-connector visibility off excludes the connection from Copilot Chat results and responses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[2].note; Governance controls: row 3",
+      "n": 34,
+      "where": "controls[2].note; Governance controls table",
       "type": "default",
-      "claim": "The documented partner-connector visibility default is visible.",
+      "claim": "Partner connector visibility is on by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "The default behavior is visible by default, with changes syncing automatically with search, without affecting declarative agents and their data.",
@@ -762,18 +399,40 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[2].note; Risk assessment: Data exposure; Governance controls",
-      "type": "behaviour",
-      "claim": "The visibility toggle does not affect declarative agents and their data.",
+      "n": 35,
+      "where": "controls[2].governs; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Turning off Copilot Visibility excludes the connection from Copilot Search results.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "without affecting declarative agents and their data.",
+      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
+      "n": 36,
+      "where": "controls[2].governs; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Turning off Copilot Visibility excludes the connection from Copilot Chat results and responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note; Risk assessment; Governance controls table",
+      "type": "applicability",
+      "claim": "Copilot Visibility does not affect declarative agents and their data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "The default behavior is visible by default, with changes syncing automatically with search, without affecting declarative agents and their data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "controls[2].note; Governance controls",
       "type": "behaviour",
       "claim": "A connection can continue crawling when its Copilot visibility is off.",
@@ -784,8 +443,8 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Governance controls: final note",
+      "n": 39,
+      "where": "Governance controls",
       "type": "behaviour",
       "claim": "Visibility changes can take up to 30 minutes to propagate across Copilot experiences.",
       "status": "supported",
@@ -795,10 +454,318 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Governance controls: AI Reader note",
+      "n": 40,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not stated the arrival default for these diagnostic views.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot index browser default enable'; scoped connector search; 'schema recommendations license price default'. Read roadmap, indexed-content, error-responses, manage-connector and view-details; no diagnostic-view arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The views are classified as included under the existing product's licensing requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Your tenant must have Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Copilot connectors require Microsoft 365 licenses in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Your tenant must have Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "cost",
+      "claim": "The prerequisites page states that synced connector indexing incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "severity": "minor",
+      "fix": "Keep the attribution to the prerequisites page. Add: \"Microsoft's Copilot Search FAQ gives different general guidance: connectors may incur additional costs and may require Microsoft 365 E5, Microsoft Viva or additional capacity units depending on the volume and type of data indexed.\" Cite and add https://learn.microsoft.com/copilot/manage/copilot-search-faq#where-can-i-access-microsoft-copilot-search to sources. Neither page specifies a charge for these diagnostic views."
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A license, price or meter specific to the index browser, schema and error views has not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot index browser license price'; 'schema recommendations license price default'; 'connector Error view licensing'. Read prerequisites, indexed-content, manage-connector, error-responses and Copilot Search FAQ; no view-specific license, price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 plus the Microsoft 365 Copilot add-on supports synced connector grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 E7 supports synced connector grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 E7 | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "A Microsoft 365 plan alone supports Microsoft Search but not synced connector Copilot grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors ... Microsoft 365 (any plan) | ✅ | ❌ | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What's changing; Scope; Governance guidance; Cost and licensing",
+      "type": "behaviour",
+      "claim": "The index browser takes an item's unique identifier, which is an admin-configured item ID for a custom connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
+      "quote": "To search for indexed content, enter the unique identifier of the item in the index browser. ... Custom connector | Item ID | Admin configured details.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "For an indexed item, the index browser shows the item's name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
+      "quote": "When you enter an item ID to check its index status, you can view the following details if the item is indexed: ... Name of the Content - The name of the indexed item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The index browser shows the item's indexing status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
+      "quote": "Status - The current status of the item and its last refresh time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The index browser shows the item's last refresh time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
+      "quote": "Status - The current status of the item and its last refresh time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "The index browser shows the status of each configured property for the item.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
+      "quote": "Properties - Indicates the status of all properties defined during configuration for the item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "The index browser lists the groups and individual users associated with the item's permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
+      "quote": "Permissions - Lists all groups and individual users associated with the item. If the status is allow, all users in those groups can view the item. If the status is deny, users in those groups can't access the item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "What's changing; Risk assessment; Open questions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Check user access accepts a user's name or email and displays that user's group memberships.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
+      "quote": "Check user access - Search for a specific user to verify their access to the item. Enter the user name or email address to display a list of groups to which the user belongs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "When a connection uses Allow everyone instead of Only people with access, everyone can see all items in the index.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
+      "quote": "If you configure access permissions as Allow everyone instead of Only people with access for the connection, everyone can see all items in the index, and no specific permissions are enforced.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft states that updating connection access permissions after creation is not currently supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "Updating access permissions after you create the connection isn't currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "Microsoft's documented remedy for unintended connector access permissions is to delete and recreate the connection with explicitly configured permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "In the connector pane, choose Delete to delete the existing connection. ... Recreate the connection using the Custom setup flow and explicitly configure access permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "The admin roles page says AI Reader can view the admin-center features and settings that AI Administrator can view.",
+      "claim": "AI Administrator is a privileged Microsoft Entra role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#ai-administrator",
+      "quote": "AI Administrator ... This is a privileged role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "AI Administrator manages all aspects of Microsoft Copilot, giving troubleshooting staff wider authority than connector diagnostics alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#ai-administrator",
+      "quote": "Assign the AI Administrator role to users who need to do the following tasks: ... Manage all aspects of Microsoft Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "User or group permission changes can take up to 24 hours to appear in Microsoft Search and Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
+      "quote": "Changes to user or group permissions (ACLs) might take up to 24 hours to reflect in Microsoft Search and Microsoft 365 Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Permission updates occur during full rather than incremental crawls, so a check immediately after a source change can reflect old permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
+      "quote": "Permissions updates occur during a full crawl, not an incremental crawl. ... If your data source permissions change after the last full crawl, you must trigger a new full crawl on-demand or schedule it to update the index.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "What's changing; Scope; Open questions",
+      "type": "behaviour",
+      "claim": "The admin center already provides schema recommendations for published custom connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "To help you get started, the Microsoft 365 admin center provides schema recommendations for published custom connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Schema recommendations flag the missing title semantic label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Schema recommendations currently check for four missing semantic labels: ... title",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Schema recommendations flag the missing url semantic label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Schema recommendations currently check for four missing semantic labels: ... url",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Schema recommendations flag the missing lastModifiedBy semantic label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Schema recommendations currently check for four missing semantic labels: ... lastModifiedBy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Schema recommendations flag the missing lastModifiedDateTime semantic label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Schema recommendations currently check for four missing semantic labels: ... lastModifiedDateTime",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Scope: Indexed content",
+      "type": "behaviour",
+      "claim": "Federated connectors do not index content, so an indexed-item lookup concerns synced connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Unlike synced connectors, federated connectors don't require admin access to the data source for ingestion, and they don't index content. Content stays in the source system and is queried at runtime.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls; Open questions",
+      "type": "role",
+      "claim": "The administrator-roles page describes AI Reader as able to view features and settings in the admin centers that AI Administrator can view.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/about-admin-roles?view=o365-worldwide",
       "quote": "Assign the AI Reader role to users who need to view the features and settings in the admin centers that the AI Administrator can view.",
@@ -806,10 +773,10 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Governance controls: AI Reader note",
+      "n": 69,
+      "where": "Governance controls; Open questions",
       "type": "role",
-      "claim": "The admin roles page says AI Reader cannot edit settings.",
+      "claim": "AI Reader cannot edit settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/about-admin-roles?view=o365-worldwide",
       "quote": "The AI Reader can't edit any settings.",
@@ -817,105 +784,127 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Risk assessment: Data exposure; Open questions",
+      "n": 70,
+      "where": "Why it matters; rationale: risk",
       "type": "absence",
-      "claim": "The Copilot Visibility toggle's availability for API-built custom synced connectors is not established by the documentation.",
+      "claim": "No source states that the arrival of these views changes what users see through existing connections.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot Visibility\" \"custom\"; Microsoft Graph externalConnection Copilot Visibility toggle API enabled searchSettings partner connector. Read manage-connector and externalConnection references; the UI description names partner connectors, not API-built custom synced connectors.",
+      "quote": "Searched: 'Copilot index browser default enable'; 'schema recommendations license price default'; broader connector diagnostic/default search. Read roadmap, indexed-content, manage-connector, view-details and error-responses; no existing-result change stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Availability of the partner Copilot Visibility toggle for API-built custom synced connectors is not established.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'graph externalConnection Copilot Visibility API custom connector visibility'; 'Copilot Visibility custom'. Read manage-connector, API overview, externalConnection beta and Update externalConnection v1.0/beta; no explicit API-built custom-connector toggle coverage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Risk assessment: Autonomy & actions; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "The documented diagnostic views inspect indexed items, properties, permissions and errors rather than introducing autonomous actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
+      "quote": "When you test a Microsoft 365 Copilot connection, use the index browser to verify connector content indexing. To verify properties and user access, review the metadata and access control lists (ACLs) of indexed items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "Learn already documents the index browser and Error tab, despite the roadmap's In development status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
+      "quote": "When you test a Microsoft 365 Copilot connection, use the index browser to verify connector content indexing. ... If an item is discovered but not indexed, check the Errors tab for any issues that prevented the indexing process.",
       "severity": null,
       "fix": null
     },
     {
       "n": 74,
-      "where": "Why it matters; rationale: risk",
-      "type": "absence",
-      "claim": "No source states that introducing these diagnostic views changes what users see through existing connections.",
+      "where": "Scope: Connections",
+      "type": "applicability",
+      "claim": "The index browser's connector list includes custom connectors alongside ServiceNow, Jira and Salesforce.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: custom Copilot connector index browser schema recommendations error views enable disable rollout default. Read roadmap, indexed-content, error-responses, view-details and manage-connector; no change to existing end-user connection visibility is stated for these views.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The diagnostic views use the connector product's existing Microsoft 365 licensing basis, so the licensing model is included rather than an independently published add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Your tenant must have Microsoft 365 licenses.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
+      "quote": "ServiceNow KB | Article numberSys ID of the knowledge base ... Salesforce | ID | Found in the URL. ... Jira | Issue ID ... Custom connector | Item ID | Admin configured details.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T10:22:10.015Z",
+    "at": "2026-12-24T07:01:15.507Z",
     "summary": {
       "links": 15,
-      "unreachable": 14,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/view-details",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-beta",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#ai-administrator",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/add-users/about-admin-roles?view=o365-worldwide",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=498898",
@@ -924,18 +913,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/add-users/assign-admin-roles",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector#view-schema-recommendations-for-custom-copilot-connectors",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -944,7 +933,7 @@
         "side": "ui",
         "governs": "Who can open Copilot connector pages, including the index browser, schema and errors",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/add-users/assign-admin-roles",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Roles",
           "Role assignments",
@@ -954,12 +943,7 @@
           "Add users"
         ],
         "missing": [
-          "Roles",
-          "Role assignments",
-          "Microsoft Entra ID",
-          "AI Administrator",
-          "Assigned",
-          "Add users"
+          "AI Administrator"
         ]
       },
       {
@@ -967,44 +951,39 @@
         "side": "api",
         "governs": "Who can open Copilot connector pages, including the index browser, schema and errors",
         "docs": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/roleManagement/directory",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Where a connection's error codes and counts are reviewed and downloaded",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Connectors",
           "Your connections",
           "connection",
           "Error"
         ],
-        "missing": [
-          "Connectors",
-          "Your connections",
-          "connection",
-          "Error"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Where a connection's error codes and counts are reviewed and downloaded",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses",
-        "reachable": false,
+        "reachable": true,
         "token": "DownloadErrorScript.ps1",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether a connection's indexed content is used in Copilot Search and Copilot Chat",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Copilot",
           "Connectors",
@@ -1012,13 +991,7 @@
           "connection",
           "Copilot Visibility"
         ],
-        "missing": [
-          "Copilot",
-          "Connectors",
-          "Your Connections",
-          "connection",
-          "Copilot Visibility"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -1033,6 +1006,12 @@
     {
       "date": "2026-11-26",
       "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
+      "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

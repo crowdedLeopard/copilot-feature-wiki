@@ -74,17 +74,19 @@ changes:
     note: "Corrected after verification: removed an unsupported statement that the billing policy does not limit who an account can email and the claim that no person approves each message; added the Billing policies tab step to the control note."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-14"
+  status: "verified-with-gaps"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 53
+  confirmed: 52
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "bc479e8e020cfb01b83689431f151bf4"
 ---
@@ -173,4 +175,10 @@ Set-HVEAccountSettings is documented with only a Reply-To parameter at the time 
 risk: Medium. Once an HVE account is enabled, an app or device can send mail outside the organisation; the roadmap names throttling and suppression as protections, but their values are not yet published.
 cost: Variable. The roadmap says billing will be per external recipient; HVE is billed through Microsoft 365 pay-as-you-go, and no external-recipient rate is yet published.
 impact: Low. Admins and the owners of the apps and devices that send through HVE accounts notice it; ordinary users see no change.
+-->
+
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] front matter: risk; rationale: risk / consistency: The medium risk rating assesses the enabled capability rather than the exposure when nobody has opted in. | Found: risk: "medium"; defaultState: "admin-opt-in"; summary: "nothing changes until they do"; rationale: "Medium. Once an HVE account is enabled, an app or device can send mail outside the organisation". | Fix: Set risk to "low" under the standard's definition for a change that does nothing until an admin opts in. Replace the risk rationale with: "Low. External sending changes nothing until an administrator enables it for a specific HVE account." Keep the conditional post-enablement risks in the body.
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 568937,
   "title": "Microsoft 365 admin center: data quality report for people profile data",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-24",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,43 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 57,
-    "confirmed": 54,
+    "claims": 59,
+    "confirmed": 56,
     "unconfirmed": 2,
     "contradicted": 1,
     "blocker": 0,
     "major": 2,
     "minor": 1
   },
-  "summary": "The roadmap details, service entry point and product-level licensing are supported. Two descriptive statements overreach the documentation: that the report is exclusively read-only and that highly fragmented attributes cannot be used for grouping. The checklist also names a precedence control missing from the controls table.",
+  "summary": "Pass with gaps: Microsoft does not establish that the report is exclusively read-only, and describes highly fragmented attributes as difficult to segment, not impossible to group. The roadmap facts and documented service-entry path match; the checklist also asks administrators to check a control missing from its table.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Microsoft 365 Organizational Data Service introduces an admin-center report assessing the coverage and health of people profile attributes.",
+      "claim": "Microsoft 365 Organizational Data Services is introducing a data quality report for profile data.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft 365 Organizational Data Services is introducing a new data quality report that helps administrators assess the coverage and health of people data used across Microsoft 365 experiences.",
+      "quote": "Microsoft 365 Organizational Data Services is introducing a new data quality report",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; rationale: risk",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The people data supports People Card, Org Explorer, Microsoft 365 Copilot and Microsoft 365 Cowork.",
+      "claim": "The report helps administrators assess the coverage, completeness and health of people attributes in Microsoft 365.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "a new data quality report that helps administrators assess the coverage and health of people data used across Microsoft 365 experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; summary; Why it matters",
+      "type": "record",
+      "claim": "The roadmap links high-quality people data to People Card, Org Explorer, Microsoft 365 Copilot and Microsoft 365 Cowork.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "High-quality people data enables users to more effectively discover and learn about colleagues through experiences such as the People Card, Org Explorer, Microsoft 365 Copilot, and Microsoft 365 Cowork.",
@@ -47,21 +58,10 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "What's changing; Risk assessment: Security & identity; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap makes the report available to Organizational Data Administrators.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This feature is available to Organizational Data Administrators, People Administrators, and AI Administrators through Microsoft 365 Organizational Data Services.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 4,
-      "where": "What's changing; Risk assessment: Security & identity; Scope; rationale: impact",
+      "where": "What's changing; Security & identity; Scope; rationale: impact",
       "type": "record",
-      "claim": "The roadmap makes the report available to People Administrators.",
+      "claim": "The roadmap names Organizational Data Administrators as users of the report.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature is available to Organizational Data Administrators, People Administrators, and AI Administrators through Microsoft 365 Organizational Data Services.",
@@ -70,9 +70,9 @@
     },
     {
       "n": 5,
-      "where": "What's changing; Risk assessment: Security & identity; Scope; rationale: impact",
+      "where": "What's changing; Security & identity; Scope; rationale: impact",
       "type": "record",
-      "claim": "The roadmap makes the report available to AI Administrators.",
+      "claim": "The roadmap names People Administrators as users of the report.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature is available to Organizational Data Administrators, People Administrators, and AI Administrators through Microsoft 365 Organizational Data Services.",
@@ -81,6 +81,17 @@
     },
     {
       "n": 6,
+      "where": "What's changing; Security & identity; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap names AI Administrators as users of the report.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature is available to Organizational Data Administrators, People Administrators, and AI Administrators through Microsoft 365 Organizational Data Services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -91,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is October CY2026.",
@@ -102,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is October CY2026.",
@@ -113,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview as release phases.",
+      "claim": "The roadmap lists General Availability as a release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
@@ -124,7 +135,18 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap also lists Preview as a release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
@@ -135,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 13,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -146,32 +168,21 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on 2026-11-05T23:59:28.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-05T23:59:28\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
+      "n": 14,
       "where": "controls[0].ui; Governance controls",
       "type": "admin-path",
       "claim": "The service entry point is Microsoft 365 admin center > Settings > Viva > Data management > Microsoft 365 Organizational Data Service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
-      "quote": "On the left, under Settings, select Viva.\nUnder Data management, select Microsoft 365 Organizational Data Service.",
+      "quote": "On the left, under Settings, select Viva. ... Under Data management, select Microsoft 365 Organizational Data Service.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope",
+      "n": 15,
+      "where": "controls[0].note; Security & identity; Scope; Governance controls",
       "type": "role",
-      "claim": "Learn names Microsoft 365 Global Administrator or Organizational Data Source Administrator for signing in to the service.",
+      "claim": "The getting-started page names Microsoft 365 Global Administrator as a role that can sign in to the service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "First, sign in to the Microsoft 365 admin center with an account that has the required administrative permissions (Microsoft 365 Global Administrator or Organizational Data Source Administrator).",
@@ -179,54 +190,54 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "controls[0].scope; Governance controls",
-      "type": "behaviour",
-      "claim": "Organizational Data Service is an organizational, tenant-level service entry point.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/how-org-data-service-works",
-      "quote": "Public data is organizational data that describes people in your tenant and is appropriate to be available broadly across the organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 16,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No API or automation equivalent to this admin-center service entry point is documented.",
+      "where": "controls[0].note; Security & identity; Scope; Governance controls",
+      "type": "role",
+      "claim": "The getting-started page names Organizational Data Source Administrator as a role that can sign in to the service.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Organizational Data Service\" \"data quality\" API export PowerShell Graph; site:learn.microsoft.com/graph \"organizational\" \"quality report\". Read get-started and orgdata-data-usage; ingestion/export APIs are not a report entry-point equivalent.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "First, sign in to the Microsoft 365 admin center with an account that has the required administrative permissions (Microsoft 365 Global Administrator or Organizational Data Source Administrator).",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "front matter: defaultState; Why it matters; Open questions; rationale: risk",
-      "type": "default",
-      "claim": "Microsoft has not stated the report's arrival default or a change to existing behavior, so defaultState is unknown.",
+      "where": "controls[0].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not document the report's location within Organizational Data Service.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Organizational Data Service\" \"data quality report\" \"default\" enable disable. Read the roadmap record, data-quality-metrics, get-started and organizational-data; none specifies report enablement or an arrival default.",
+      "quote": "Searched: \"Organizational Data Service\" \"data quality report\" \"enable\"; \"Organizational Data Service\" \"data quality\" report Microsoft Graph API export admin center. Read get-started, data-quality-metrics and organizational-data; no report-specific navigation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The report is classified as included under the service's existing app-dependent licensing requirements, with no report-specific licence published.",
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No API operation equivalent to the documented service-entry UI is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
-      "quote": "Licensing requirements vary based on the Microsoft 365 or Viva app that will consume organizational data from Microsoft 365 Organizational Data Service.",
+      "source": null,
+      "quote": "Searched: \"Organizational Data Service\" \"data quality\" report Microsoft Graph API export admin center; \"Organizational Data Service\" \"data quality report\" \"Graph\" \"beta\". Read get-started and returned Graph reporting excerpts; none documents this operation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "front matter: defaultState; Why it matters; Open questions; rationale: risk",
+      "type": "default",
+      "claim": "Microsoft has not stated the report's default state on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Organizational Data Service\" \"data quality\" report default enable licensing price roles; \"Organizational Data Service\" \"data quality report\" \"enable\". Read roadmap, get-started, organizational-data and data-quality-metrics; no report default stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.model; licensing.notes",
       "type": "licensing",
-      "claim": "Organizational Data Service licensing requirements depend on the app consuming the data.",
+      "claim": "The included licensing model refers to the service's existing consuming-app requirements, not a published report-specific licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "Licensing requirements vary based on the Microsoft 365 or Viva app that will consume organizational data from Microsoft 365 Organizational Data Service.",
@@ -234,10 +245,21 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Organizational Data Service licensing requirements vary by the consuming Microsoft 365 or Viva app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Licensing requirements vary based on the Microsoft 365 or Viva app that will consume organizational data from Microsoft 365 Organizational Data Service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The service's licensing table requires at least one Exchange Online licence in the tenant for Microsoft 365 Profile.",
+      "claim": "The service's licensing table lists at least one Exchange Online licence in the tenant for Microsoft 365 Profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "| Microsoft 365 Profile | At least one Exchange Online license in the tenant |",
@@ -245,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The table lists a Viva Insights licence or a Microsoft 365 licence that includes Insights.",
+      "claim": "The table lists a Microsoft Viva Insights licence or a Microsoft 365 licence that includes Insights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "| Insights | A Microsoft Viva Insights license, or a Microsoft 365 license that includes Insights |",
@@ -256,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The table lists a Viva Glint licence or a Microsoft 365 licence that includes Viva Glint.",
+      "claim": "The table lists a Microsoft Viva Glint licence or a Microsoft 365 licence that includes Viva Glint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "| Viva Glint | A Microsoft Viva Glint license, or a Microsoft 365 license that includes Viva Glint |",
@@ -267,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The table lists Microsoft 365 Copilot or Viva for People Skills.",
@@ -278,51 +300,51 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has published no licence requirement specific to the data quality report.",
+      "claim": "Microsoft has not published a licence specific to the data quality report.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"data quality report\" \"Organizational\" licensing price meter individuals admin center. Read get-started licensing, data-quality-metrics and organizational-data; only consuming-app licensing requirements were found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has published no meter specific to this report.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"data quality report\" \"Organizational\" licensing price meter individuals admin center. Read get-started licensing, organizational-data and data-quality-metrics; no report meter was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft has published no price specific to this report.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"data quality report\" \"Organizational\" licensing price meter individuals admin center. Read get-started licensing, organizational-data and data-quality-metrics; no report-specific price was found.",
+      "quote": "Searched: \"Organizational Data Service\" \"data quality\" report default enable licensing price roles. Read get-started licensing table, organizational-data and data-quality-metrics; consuming-app licences are stated, but no report-specific licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Learn describes two kinds of quality measurements: manager hierarchy health and user attribute health.",
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a meter or price for the report itself.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics",
-      "quote": "Microsoft 365 Organizational Data Service measures the quality of two kinds of data:\n1. The health of the manager hierarchy\n2. The health of each user attribute",
+      "source": null,
+      "quote": "Searched: \"Organizational Data Service\" \"data quality\" report default enable licensing price roles. Read get-started, organizational-data and data-quality-metrics; no report-specific price or meter was stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The metrics page says Organizational Data Service measures manager hierarchy health.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics",
+      "quote": "Microsoft 365 Organizational Data Service measures the quality of two kinds of data: 1. The health of the manager hierarchy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The metrics page also says the service measures the health of each user attribute.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics",
+      "quote": "2. The health of each user attribute",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Hierarchy completeness is the percentage of employees with a complete, resolved manager chain.",
@@ -333,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 31,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Missing manager is one hierarchy issue category and means the person has no manager value.",
+      "claim": "Missing manager is one hierarchy issue category and means a person has no manager value.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics",
       "quote": "| Missing manager | The person has no manager value at all. |",
@@ -344,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing; Governance guidance: Before rollout; Governance guidance: After rollout",
+      "n": 32,
+      "where": "What's changing; Governance guidance: Before rollout, After rollout",
       "type": "behaviour",
-      "claim": "Unresolved manager means a manager value does not resolve to a person in Microsoft Entra ID.",
+      "claim": "Unresolved manager is a hierarchy issue where a manager value does not resolve to a person in Microsoft Entra ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics",
       "quote": "| Unresolved manager | A manager value exists, but it doesn't resolve to a person in Microsoft Entra ID. |",
@@ -355,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 33,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Reporting loops are a hierarchy issue category in which people report to each other in a cycle.",
+      "claim": "Reporting loop is a hierarchy issue where people report to each other in a cycle.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics",
       "quote": "| Reporting loop | Two or more people report to each other in a cycle, so the chain never reaches the top. |",
@@ -366,7 +388,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 34,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Tree count measures the number of separate hierarchy trees.",
@@ -377,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 35,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The metrics include the share of employees in the largest hierarchy tree.",
+      "claim": "The hierarchy metrics include the share of employees in the largest tree.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics",
       "quote": "Share of employees in the largest tree — what fraction of your people the main hierarchy contains.",
@@ -388,21 +410,21 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: At rollout",
+      "n": 36,
+      "where": "What's changing; Data exposure; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Attribute coverage is the percentage of people with a value, including aggregate metrics such as job-title coverage.",
+      "claim": "Attribute coverage is the percentage of people who have a value for an attribute.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics",
-      "quote": "Coverage is the percentage of people for whom an attribute has a value. A job title attribute with 89 percent coverage means 89 out of every 100 people in the measured population have a job title.",
+      "quote": "Coverage is the percentage of people for whom an attribute has a value.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 37,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Unique values measures the number of distinct values in an attribute.",
+      "claim": "Unique values is the number of distinct values an attribute holds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics",
       "quote": "Unique values, sometimes called \"cardinality,\" is the number of distinct values an attribute holds.",
@@ -410,7 +432,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 38,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "An attribute with one value for everyone is not useful for segmentation.",
@@ -421,32 +443,32 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 39,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Attributes with too many distinct values cannot be used to group people.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: \"Organizational Data Service\" \"data quality\" automatic remediation unique values segmentation. Read data-quality-metrics, Fragmented attributes: it says difficult to use for segmentation, not that grouping is impossible.",
+      "quote": "Searched: \"Organizational Data Service\" \"data quality\" report individual read-only automatic remediation unique values segmentation. Read data-quality-metrics, Fragmented attributes: it says difficult to use for segmentation, not impossible.",
       "severity": "major",
       "fix": "Replace 'so many values that they cannot be used to group people' with 'so many values that they become difficult to use for segmentation', matching https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics."
     },
     {
-      "n": 38,
+      "n": 40,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Learn does not explicitly identify the metrics article as documentation of the new roadmap report's admin-center screen.",
+      "claim": "The metrics page does not explicitly identify itself as the documentation for this new admin-center report.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: site:learn.microsoft.com/microsoft-365-apps/org-data-service \"data quality\". Read data-quality-metrics, get-started and organizational-data; they do not explicitly map the metrics article to the newly announced admin-center report.",
+      "quote": "Searched: \"Organizational Data Service\" \"data quality\" report Microsoft Graph API export admin center. Read data-quality-metrics and organizational-data; they describe service metrics without explicitly tying them to the new roadmap report's admin-center screen.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 41,
+      "where": "What's changing; Autonomy & actions",
       "type": "behaviour",
-      "claim": "The quality report tells administrators what is wrong, not where to correct it.",
+      "claim": "Learn says a quality report tells administrators what is wrong, not where to correct it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics",
       "quote": "A quality report tells you what's wrong, not where to correct it.",
@@ -454,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 42,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The report does not identify which source supplied a particular value.",
+      "claim": "A data quality report does not identify which source supplied a particular value.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics",
       "quote": "A data quality report doesn't identify which source supplied any particular value.",
@@ -465,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "What's changing; Cost and licensing; Governance guidance: After rollout",
+      "n": 43,
+      "where": "What's changing; Cost and licensing; Governance guidance",
       "type": "behaviour",
-      "claim": "Corrections generally belong in the authoritative source supplying the attribute and should involve the people-data pipeline owner.",
+      "claim": "Corrections generally belong in the authoritative source supplying the attribute, with the people-data pipeline owner involved.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics",
       "quote": "Corrections generally belong in the authoritative source that supplies the attribute. The first step, therefore, is to talk to the team that owns your people-data pipeline rather than making an edit yourself.",
@@ -476,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 44,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Copilot uses the manager hierarchy to determine who belongs to 'my team' or 'my organization'.",
+      "claim": "Copilot uses the manager hierarchy to determine who belongs in answers about my team or my organization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics",
       "quote": "When someone asks Microsoft 365 Copilot about \"my team\" or \"my organization,\" the agent uses the manager hierarchy to determine who to include.",
@@ -487,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 45,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Org Explorer draws the manager hierarchy when showing someone's reporting structure.",
+      "claim": "Org Explorer uses the manager hierarchy when showing a person's reporting structure.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics",
       "quote": "When Org Explorer shows where a person sits in their reporting structure, it's drawing the manager hierarchy.",
@@ -498,73 +520,62 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 46,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "A broken senior manager link can remove a whole branch from the organization-wide tree, so correcting it can benefit many people.",
+      "claim": "A senior leader's broken manager link can remove a whole branch, and fixing it can restore the hierarchy for many people.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics",
-      "quote": "When a senior leader's manager link is broken, everyone who reports up through that leader falls out of the org-wide tree. A single bad value can create a missing branch representing hundreds or thousands of people.",
+      "quote": "When a senior leader's manager link is broken, everyone who reports up through that leader falls out of the org-wide tree. A single bad value can create a missing branch representing hundreds or thousands of people. Fixing that value resolves the hierarchy for everyone impacted.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Data exposure; Governance guidance: At rollout; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether this report lists named individuals.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Organizational Data Service\" \"data quality\" \"report\" \"individual\" \"read-only\". Read data-quality-metrics and organizational-data; aggregate metrics are described, but named-person visibility in this report is not specified.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "summary; Governance controls; rationale: risk",
-      "type": "behaviour",
-      "claim": "The report is exclusively read-only, changes nothing and cannot itself change people data.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"Organizational Data Service\" \"data quality\" \"report\" \"individual\" \"read-only\". Read data-quality-metrics, organizational-data and Suggested Rules; general source-correction advice does not establish an exclusively read-only report.",
-      "severity": "major",
-      "fix": "In the summary replace 'It is read-only and aimed at admins' with 'It is aimed at admins'. Replace the final Governance controls sentence with 'Corrections generally belong in the authoritative source that supplies the attribute.' In the risk rationale replace 'and, on the page Microsoft documents, changes nothing' with 'and Learn directs corrections to the authoritative source'. The narrower wording is supported by https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics."
     },
     {
       "n": 47,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "Learn describes no automatic fix performed by the report.",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The measured people attributes and manager relationships are organizational data already used by Microsoft 365 apps.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Organizational Data Service\" \"data quality\" automatic remediation unique values segmentation. Read data-quality-metrics and suggested-rules-data-privacy-security; neither documents automatic report remediation, and Suggested Rules requires admin review.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics",
+      "quote": "Your organizational data describes the people at your organization, what they do, where they sit, and who they report to. Microsoft 365 apps use that data to answer questions about people and teams.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "Risk assessment: Change & support; rationale: impact",
-      "type": "behaviour",
-      "claim": "Fixes to underlying people data can affect what People Card, Org Explorer and Copilot show.",
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not say whether this report lists named individuals.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/how-org-data-service-works",
-      "quote": "Ingested data is available to Microsoft 365 apps and services including but not limited to:\n- Microsoft 365 Profile\n- Microsoft Copilot experiences",
+      "source": null,
+      "quote": "Searched: \"Organizational Data Service\" \"data quality report\" \"individual\"; \"Organizational Data Service\" \"data quality\" report individual read-only automatic remediation unique values segmentation. Read data-quality-metrics; it describes aggregate metrics, not named-person drill-down.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
-      "type": "default",
-      "claim": "Microsoft Entra ID takes precedence over Organizational Data Service by default for overlapping profile attributes, so an ODS correction may not appear when Entra already has a value.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The metrics page describes no automatic fix performed by the report.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/how-org-data-service-works",
-      "quote": "By default, Microsoft Entra ID takes precedence over Microsoft 365 Organizational Data Service. This means Microsoft 365 Organizational Data Service commonly acts as a supporting or fallback source for overlapping attributes.",
+      "source": null,
+      "quote": "Searched: \"Organizational Data Service\" \"data quality\" \"automatic\" \"Suggested Rules\". Read data-quality-metrics and Suggested Rules search excerpts; neither documents an automatic fix performed by this report.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "By default Entra ID takes precedence over Organizational Data Service for overlapping profile attributes, so an existing Entra value can mask a service-side correction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/how-org-data-service-works",
+      "quote": "By default, Microsoft Entra ID takes precedence over Microsoft 365 Organizational Data Service. ... If Microsoft Entra ID has a value for a property, the Entra ID value is used.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Confirming a fix requires a refreshed assessment after corrected data flows through the source.",
@@ -575,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 52,
       "where": "Scope; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "People-data sources include Microsoft Entra ID, Copilot connectors for people data, Organizational Data Service and SharePoint User Profile.",
+      "claim": "Organizational data can reach Microsoft 365 through Entra ID, Copilot connectors for people data, Organizational Data Service and SharePoint User Profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics",
       "quote": "Organizational data reaches Microsoft 365 from several possible sources, including Microsoft Entra ID, Copilot connectors for people data, the Microsoft 365 Organizational Data Service, and SharePoint User Profile.",
@@ -586,51 +597,73 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[0].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Learn does not give the report's location inside Organizational Data Service.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/microsoft-365-apps/org-data-service \"data quality\"; \"Organizational Data Service\" \"data quality\" \"report\" \"People Administrator\" access. Read get-started and data-quality-metrics; no report navigation was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 53,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "No setting switching this report on or off is documented.",
-      "status": "supported",
+      "where": "summary; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "The report is exclusively read-only, changes nothing and cannot itself change people data.",
+      "status": "unsupported",
       "source": null,
-      "quote": "Searched: \"Organizational Data Service\" \"data quality report\" \"default\" enable disable. Read get-started, data-quality-metrics and set-access-policies; none gives a report on/off setting.",
-      "severity": null,
-      "fix": null
+      "quote": "Searched: \"Organizational Data Service\" \"data quality\" report individual read-only automatic remediation unique values segmentation. Read data-quality-metrics, organizational-data and Suggested Rules excerpts; general source-correction advice does not establish an exclusively read-only report.",
+      "severity": "major",
+      "fix": "In the summary replace 'It is read-only and aimed at admins' with 'It is aimed at admins'. Replace the final Governance controls sentence with 'Corrections generally belong in the authoritative source that supplies the attribute.' In the risk rationale replace 'and, on the page Microsoft documents, changes nothing' with 'and Learn directs corrections to the authoritative source'. The narrower wording is supported by https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/data-quality-metrics."
     },
     {
       "n": 54,
-      "where": "Governance controls",
+      "where": "Why it matters",
       "type": "absence",
-      "claim": "No separate setting limiting who can see this report is documented on the reviewed pages.",
+      "claim": "No source examined says this report changes existing user behaviour on arrival.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Organizational Data Service\" \"data quality\" \"report\" \"People Administrator\" access. Read get-started and set-access-policies; they document service roles and downstream attribute access, not a separate report-visibility setting.",
+      "quote": "Searched: \"Organizational Data Service\" \"data quality report\" \"enable\". Read roadmap, get-started, organizational-data, how-org-data-service-works and data-quality-metrics; no report-triggered change to existing user behaviour is stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Open questions",
+      "where": "Security & identity; Scope; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Learn documents no API or export for the data quality report itself.",
+      "claim": "Microsoft Learn does not reconcile the roadmap's report roles with the getting-started page's service sign-in roles.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Organizational Data Service\" \"data quality\" API export PowerShell Graph; site:learn.microsoft.com/graph \"organizational\" \"quality report\". Read data-quality-metrics and orgdata-data-usage; raw-data exports are documented, not report exports or an API.",
+      "quote": "Searched: \"Organizational Data Service\" \"data quality\" \"People Administrator\". Read roadmap, get-started, data-quality-metrics and returned role excerpts; none explains how the report-role list relates to the service sign-in list.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The pages examined document no setting that turns this report on or off.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Organizational Data Service\" \"data quality report\" \"enable\"; \"Organizational Data Service\" \"data quality\" report default enable licensing price roles. Read get-started, organizational-data and data-quality-metrics; no report on/off setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The pages examined document no report-specific setting to limit who sees it beyond their stated role information.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Organizational Data Service\" \"data quality\" \"People Administrator\"; \"Organizational Data Service\" \"data quality report\" \"enable\". Read get-started and data-quality-metrics; no report-specific access-setting procedure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API or export for this data quality report.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Organizational Data Service\" \"data quality\" report Microsoft Graph API export admin center; \"Organizational Data Service\" \"data quality report\" \"Graph\" \"beta\". Read data-quality-metrics and orgdata-data-usage export excerpt; source-data exports are not report exports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
       "where": "Governance guidance: After rollout; Governance controls",
       "type": "consistency",
       "claim": "Every control the governance checklist asks administrators to check is represented in the controls table.",
@@ -639,21 +672,10 @@
       "quote": "Checklist: 'Check profile source precedence if a corrected value does not appear'. The only controls row is 'Entry point to Microsoft 365 Organizational Data Service in the admin centre'.",
       "severity": "minor",
       "fix": "Remove the After rollout bullet beginning 'Check profile source precedence if a corrected value does not appear'. Keep the supported factual explanation under Change & support."
-    },
-    {
-      "n": 57,
-      "where": "Risk assessment: Security & identity; Scope; Open questions",
-      "type": "absence",
-      "claim": "Learn does not reconcile the roadmap's report-access role list with the service sign-in role list.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Organizational Data Service\" \"data quality\" \"report\" \"People Administrator\" access. Read get-started, organizational-data and data-quality-metrics; none explains how the report roles relate to the service sign-in roles.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T19:48:27.465Z",
+    "at": "2026-12-24T07:01:13.926Z",
     "summary": {
       "links": 5,
       "unreachable": 0,
@@ -717,6 +739,12 @@
     },
     {
       "date": "2026-11-27",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

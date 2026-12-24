@@ -3,7 +3,7 @@
   "roadmapId": 470140,
   "title": "Microsoft 365 admin center: manage Viva feature access policies on a page as well as in PowerShell",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-24",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -12,113 +12,25 @@
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "pass",
   "notes": [
-    "claim 80: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+    "claim 77: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
   ],
   "hold": null,
   "counts": {
-    "claims": 80,
-    "confirmed": 79,
+    "claims": 78,
+    "confirmed": 77,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The admin-center paths, PowerShell operations, licensing requirements and roadmap facts are supported. The sources do not establish the narrower assertion that only administrators who manage Viva features can see the new page.",
+  "summary": "The control paths, PowerShell calls, licensing requirements and roadmap facts are supported. Microsoft still gives conflicting guidance about People Skills, which the briefing reports accurately. One descriptive claim remains unconfirmed: the documentation does not establish that only administrators managing Viva features can see the new page.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products",
+      "where": "title; What's changing; rationale: risk",
       "type": "record",
-      "claim": "The roadmap product is Microsoft Viva.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Viva\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "front matter: status; What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap status is In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap target is January CY2025, a target already past on the run date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The record publishes no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: clouds; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: clouds; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap lists GCC.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: platforms; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "The change adds a feature access management interface in the Microsoft 365 admin center.",
+      "claim": "This roadmap change adds a feature access management interface in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Through the new Feature Access management user interface, admins will be able to manage feature access settings directly in Microsoft 365 admin center.",
@@ -126,10 +38,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 2,
       "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap says these policies could previously be managed only with PowerShell cmdlets.",
+      "claim": "The roadmap states that these policies could previously be managed only with PowerShell cmdlets.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Previously, these policies could only be managed with Microsoft PowerShell cmdlets.",
@@ -137,21 +49,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "summary; What's changing; Governance controls",
-      "type": "record",
-      "claim": "After rollout, admins can choose the admin center or PowerShell to manage feature access.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "After this rollout, admins can choose to use either Microsoft 365 admin center or PowerShell to manage feature access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
+      "n": 3,
       "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "Existing organizational policies persist and can be managed in both places.",
+      "claim": "Existing policies persist after the rollout, according to the roadmap.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Existing policies set for an organization will persist and can be managed in both places.",
@@ -159,10 +60,109 @@
       "fix": null
     },
     {
+      "n": 4,
+      "where": "summary; What's changing; Why it matters; Governance controls",
+      "type": "record",
+      "claim": "The roadmap says administrators can manage the same existing policies in the admin center or PowerShell.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "After this rollout, admins can choose to use either Microsoft 365 admin center or PowerShell to manage feature access. Existing policies set for an organization will persist and can be managed in both places.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap record lists the feature as In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is January CY2025, not a committed availability date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is listed in the roadmap scope.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; Scope; Open questions",
+      "type": "record",
+      "claim": "GCC is listed in the roadmap scope.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "Web is the platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Viva.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\n    \"Microsoft Viva\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 13,
       "where": "summary; What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Access policies enable or disable individual features for users, groups or the whole tenant.",
+      "claim": "Feature access policies enable or disable individual features for a whole tenant, groups or users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
       "quote": "Policies are used to restrict or grant access to the specified feature for specific users, groups, or the entire tenant.",
@@ -171,18 +171,18 @@
     },
     {
       "n": 14,
-      "where": "controls[0].ui; Governance controls row 1",
+      "where": "controls[0].ui; Governance controls: first row; What's changing",
       "type": "admin-path",
-      "claim": "Settings > Viva > Settings > Manage feature access > Create a policy > app > feature > Access setting reaches the feature enablement control.",
+      "claim": "The feature setting is at Microsoft 365 admin center > Settings > Viva > Settings > Manage feature access > Create a policy > app > feature > Access setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/control-access-admin-center",
-      "quote": "select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy. ... select the app and feature ... Select the Access setting option",
+      "quote": "Name the policy and select the app and feature for which you'd like to set the policy.\n5. Select the **Access setting** option and choose **On** or **Off** to enable or disable the feature.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "controls[0].api; Governance controls row 1",
+      "where": "controls[0].api; Governance controls: first row",
       "type": "command",
       "claim": "Add-VivaModuleFeaturePolicy with ModuleId, FeatureId, Name, -IsFeatureEnabled $false and -Everyone creates a policy disabling the feature tenant-wide.",
       "status": "supported",
@@ -193,42 +193,42 @@
     },
     {
       "n": 16,
-      "where": "controls[1].ui; Governance controls row 2",
+      "where": "controls[1].ui; Governance controls: second row; What's changing",
       "type": "admin-path",
-      "claim": "Settings > Viva > Settings > Manage feature access > Create a policy > app > feature > Apply access settings to reaches the policy audience control.",
+      "claim": "Policy targeting is at Microsoft 365 admin center > Settings > Viva > Settings > Manage feature access > Create a policy > app > feature > Apply access settings to.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/control-access-admin-center",
-      "quote": "Name the policy and select the app and feature for which you'd like to set the policy. ... Select Everyone or Specific people and groups under Apply access settings to.",
+      "quote": "Select **Everyone** or **Specific people and groups** under **Apply access settings to**. If you didn't select Everyone, add the specific people and groups you want to apply the policy to.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "controls[1].api; Governance controls row 2",
+      "where": "controls[1].api; Governance controls: second row",
       "type": "command",
-      "claim": "Add-VivaModuleFeaturePolicy with ModuleId, FeatureId, Name, IsFeatureEnabled, GroupIds and UserIds creates an access policy for the named users and groups.",
+      "claim": "Add-VivaModuleFeaturePolicy accepts the printed ModuleId, FeatureId, Name, IsFeatureEnabled, GroupIds and UserIds parameters, targeting group email addresses or object IDs and user UPNs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-      "quote": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Reflection -Name UsersAndGroups -IsFeatureEnabled $false -GroupIds group1@contoso.com,group2@contoso.com,57680382-61a5-4378-85ad-f72095d4e9c3 -UserIds user1@contoso.com,user2@contoso.com",
+      "quote": "The GroupIds parameter specifies the email addresses or security group object IDs (GUIDs) of groups that the updated policy applies to. ... The UserIds parameter specifies the user principal names (UPNs) of the users that the policy applies to.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "controls[2].ui; Governance controls row 3",
+      "where": "controls[2].ui; Governance controls: third row",
       "type": "admin-path",
-      "claim": "Settings > Viva > Settings > Manage feature access > More actions > Edit policy reaches policy editing.",
+      "claim": "An existing policy is edited at Microsoft 365 admin center > Settings > Viva > Settings > Manage feature access > More actions > Edit policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/control-access-admin-center",
-      "quote": "select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select the vertical ellipses (More actions) and choose Edit policy.",
+      "quote": "Select the Settings tab and select **Manage feature access**.\n3. Select the vertical ellipses (More actions) and choose **Edit policy**.\n4. Edit the desired fields.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "controls[2].api; Governance controls row 3",
+      "where": "controls[2].api; Governance controls: third row",
       "type": "command",
-      "claim": "Update-VivaModuleFeaturePolicy -ModuleId <ModuleId> -FeatureId <FeatureId> -PolicyId <PolicyId> -GroupIds <groups> updates the groups covered by an existing policy.",
+      "claim": "Update-VivaModuleFeaturePolicy -ModuleId <ModuleId> -FeatureId <FeatureId> -PolicyId <PolicyId> -GroupIds <groups> changes the groups on an existing policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/manage-access-policies",
       "quote": "Update-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Reflection -PolicyId xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx -GroupIds group1@contoso.com,group2@contoso.com",
@@ -237,18 +237,18 @@
     },
     {
       "n": 20,
-      "where": "controls[3].ui; Governance controls row 4",
+      "where": "controls[3].ui; Governance controls: fourth row",
       "type": "admin-path",
-      "claim": "Settings > Viva > Settings > Manage feature access > policy > Delete policy reaches policy deletion.",
+      "claim": "Policy deletion is at Microsoft 365 admin center > Settings > Viva > Settings > Manage feature access > policy > Delete policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/control-access-admin-center",
-      "quote": "select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select the policy you'd like to delete. ... Select Delete policy.",
+      "quote": "Select the **Settings** tab and select **Manage feature access**.\n3. Select the policy you'd like to delete.\n4. Select **Delete policy**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "controls[3].api; Governance controls row 4",
+      "where": "controls[3].api; Governance controls: fourth row",
       "type": "command",
       "claim": "Remove-VivaModuleFeaturePolicy -ModuleId <ModuleId> -FeatureId <FeatureId> -PolicyId <PolicyId> deletes an access policy.",
       "status": "supported",
@@ -259,207 +259,42 @@
     },
     {
       "n": 22,
-      "where": "front matter: defaultState; Why it matters; Risk assessment; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not explicitly stated the new interface's default state on arrival, so defaultState is unknown.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Policies can be viewed on the Manage feature access page.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Manage feature access admin center new interface default rollout enabled default. Read roadmap, control-access-admin-center, feature-access-management and manage-access-policies; none states the new interface's arrival default.",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "Select the Settings tab and select **Manage feature access**.\n3. Select the policy name to view the details.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Policy creation requires a supported version of Microsoft 365 or a Viva Suite license, supporting the included licensing model.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Access setting options On and Off enable and disable the feature respectively.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "Before you can create an access policy, you need: ... A supported version of Microsoft 365 or a Viva Suite license",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "Select the **Access setting** option and choose **On** or **Off** to enable or disable the feature.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The Viva features governed by policies remain subject to their own licensing requirements.",
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Only some features support policies allowing users to opt out.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description",
-      "quote": "Some personal insights are available to all Microsoft 365 users, and others are available to those who have a Viva Insights subscription. ... Available only as a standalone SKU or as part of the Viva Suite.",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "Only some features have the controls available for admins to provide users with the option to opt out.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "controls[0].note; Why it matters; Risk assessment; Scope",
-      "type": "role",
-      "claim": "The Who can manage access column specifies the roles permitted to manage each feature's policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "Admins with correct permissions in the Microsoft 365 admin center or in PowerShell can create and manage access policies. For more information, see the Who can manage access column in the following feature table.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].note; Governance controls row 1",
-      "type": "command",
-      "claim": "-IsUserControlEnabled $true allows users to opt out where the feature supports policy-controlled user controls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-      "quote": "$true: User control is enabled by the policy. Users can opt out of the feature. ... Only features that allow admins to enable and disable user controls by policy can use this parameter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[0].note; Governance controls row 1",
-      "type": "command",
-      "claim": "IsUserControlEnabled requires module version 3.3.0-Preview1 or later.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-      "quote": "-IsUserControlEnabled ... This parameter is available in module version 3.3.0-Preview1 or later.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[0].note; Scope: Limits",
-      "type": "behaviour",
-      "claim": "Only one tenant-wide policy is supported per feature.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "only one tenant-wide policy is supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[1].note; Scope: Limits",
-      "type": "behaviour",
-      "claim": "Up to 10 policies per feature may be assigned to users and groups, in addition to the tenant-wide policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "You can assign a maximum of 10 policies per feature to users and groups. ... You can assign one additional policy per feature to the entire tenant by using the -Everyone parameter",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[1].note; Scope: Limits",
-      "type": "behaviour",
-      "claim": "A policy can target at most 20 users or groups in total.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-      "quote": "You can specify a maximum of 20 total users or groups (20 users and no groups, 10 users and 10 groups, etc.).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[1].note; Governance controls row 2",
-      "type": "command",
-      "claim": "GroupIds accepts security group object IDs starting in module v3.5.1-Preview2.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-      "quote": "In v3.5.1-Preview2 or later of the module, this parameter supports security group object IDs (GUIDs).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[1].note; Governance controls row 2",
-      "type": "command",
-      "claim": "Earlier module versions accept only email addresses for GroupIds.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-      "quote": "Previous versions of the module accept only email addresses for this parameter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "UserIds takes user principal names.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-      "quote": "The UserIds parameter specifies the user principal names (UPNs) of the users that the policy applies to.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[2].note; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "UserIds, GroupIds or Everyone values in a PowerShell update overwrite existing policy membership.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "Values that you specify for the -UserIds and -GroupIds parameters or the -Everyone parameter overwrite any existing users or groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[3].note; Governance controls row 4",
-      "type": "command",
-      "claim": "Get-VivaModuleFeaturePolicy retrieves the policy identifier used for deletion.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "start by getting the specific UID for the access policy - you can get that by running Get-VivaModuleFeaturePolicy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Access setting offers On and Off, with a user opt-out option for some features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
-      "quote": "Select the Access setting option and choose On or Off to enable or disable the feature. Some features also allow the option for users to opt out.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The interface can apply a policy to Everyone or Specific people and groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
-      "quote": "Select Everyone or Specific people and groups under Apply access settings to.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The admin-center page supports viewing policy details as well as creation, editing and deletion.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
-      "quote": "View policy details ... Select the policy name to view the details.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "What's changing; Open questions",
-      "type": "behaviour",
-      "claim": "Learn already documents operational admin-center steps despite the roadmap's In development status.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
-      "quote": "To control who has access to specific Microsoft 365 features and tailor your deployments to meet your local regulatory or business requirements, you can create and update policies in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "What's changing; Governance guidance; Open questions",
-      "type": "behaviour",
-      "claim": "The admin-center Learn page says People Skills policies can only be created via PowerShell.",
+      "where": "What's changing; Governance guidance: At rollout; Open questions",
+      "type": "availability",
+      "claim": "The admin center documentation says People Skills policies can only be created through PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/control-access-admin-center",
       "quote": "Policies for People Skills can only be created via PowerShell at this time. You cannot use the interface in Microsoft 365 admin center to create policies for People Skills features.",
@@ -467,10 +302,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "What's changing; Governance guidance; Open questions",
-      "type": "behaviour",
-      "claim": "The PowerShell Learn page instead says People Skills policies can be created and managed in the admin center or PowerShell.",
+      "n": 26,
+      "where": "What's changing; Governance guidance: At rollout; Open questions",
+      "type": "availability",
+      "claim": "The PowerShell documentation instead says People Skills policies can be created and managed in either the admin center or PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/manage-access-policies",
       "quote": "You can create and manage People Skills feature access policies in the Microsoft 365 admin center or by using PowerShell.",
@@ -478,21 +313,21 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 27,
       "where": "Why it matters",
       "type": "command",
-      "claim": "The PowerShell capability requires Exchange Online PowerShell version 3.2.0 or later.",
+      "claim": "Policy management through PowerShell requires Exchange Online PowerShell version 3.2.0 or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "Access to Exchange Online PowerShell Version 3.2.0 or later.",
+      "quote": "Access to [Exchange Online PowerShell Version 3.2.0](https://www.powershellgallery.com/packages/ExchangeOnlineManagement/3.2.0) or later.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 28,
       "where": "Why it matters",
       "type": "command",
-      "claim": "Non-mail-enabled groups require Exchange PowerShell version 3.5.1 or later.",
+      "claim": "Using non-mail-enabled groups requires Exchange PowerShell version 3.5.1 or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/manage-access-policies",
       "quote": "If you need to use non-mail-enabled groups you must have access to Exchange PowerShell version 3.5.1 or later.",
@@ -500,10 +335,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 29,
       "where": "Why it matters",
       "type": "command",
-      "claim": "Soft-disable policies require Exchange PowerShell version 3.8.0 or later.",
+      "claim": "Setting up soft-disable policies requires Exchange PowerShell version 3.8.0 or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/manage-access-policies",
       "quote": "If you need to setup policies with the user opted-out by default (soft-disable), you must have access to Exchange PowerShell version 3.8.0 or later.",
@@ -511,76 +346,109 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 30,
+      "where": "Why it matters; Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Reflection is a managed Viva Insights feature whose policies can be managed by the Insights admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "|  | [Reflection](https://support.microsoft.com/topic/reflect-in-viva-insights-55379cb7-cf2a-408d-b740-2b2082eb3743) | No | Insights admin | Viva Insights |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Global admin is a documented managing role for Copilot in Viva Insights and several other Viva Insights features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "The Global admin controls all Copilot features in Viva Goals and Viva Insights. Individual app admins also can control the Copilot features users can access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
       "where": "Why it matters; Scope",
-      "type": "applicability",
-      "claim": "The feature table includes Reflection in Viva Insights.",
+      "type": "role",
+      "claim": "AI Summarization in Viva Engage is managed through feature access management by the Engage admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "| Reflection | No | Insights admin | Viva Insights |",
+      "quote": "|  | [AI Summarization](/en-us/viva/engage/configure-microsoft-365-copilot-in-viva-engage) | Yes | Engage admin | Viva Engage |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Why it matters; Risk assessment; Scope",
-      "type": "applicability",
-      "claim": "The feature table includes Copilot in Viva Insights.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "| Copilot in Viva Insights | No | Global admin** | Viva Insights |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Why it matters; Scope",
-      "type": "applicability",
-      "claim": "The feature table includes AI Summarization in Viva Engage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "| AI Summarization | Yes | Engage admin | Viva Engage |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
+      "n": 33,
       "where": "Risk assessment: Security & identity; Scope",
       "type": "role",
-      "claim": "Insights admin is the listed role for Reflection.",
+      "claim": "Viva Pulse admin is the managing role for the listed Pulse features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "| Reflection | No | Insights admin | Viva Insights |",
+      "quote": "| Pulse | [Customization](/en-us/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience#customization) | No | Viva Pulse admin | Viva Pulse |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Risk assessment: Security & identity; Scope",
+      "n": 34,
+      "where": "Scope: Who configures it",
       "type": "role",
-      "claim": "Viva Pulse admin is the listed role for Pulse features.",
+      "claim": "AI admin is one of the managing roles, depending on the feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "| Pulse | Customization | No | Viva Pulse admin | Viva Pulse |",
+      "quote": "| Insights | [Agent Dashboard](/en-us/viva/insights/advanced/admin/manage-settings-copilot-dashboard#enable-or-disable-the-agent-dashboard) | No | Global admin or AI admin | Viva Insights |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Risk assessment: Security & identity; Scope",
+      "n": 35,
+      "where": "Scope: Who configures it",
       "type": "role",
-      "claim": "Global admin is the listed role for several Viva Insights features.",
+      "claim": "Viva Insights admin is one of the managing roles, depending on the feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "| Agent Metrics Export (Preview) | No | Global admin | Viva Insights | ... | Copilot Assisted Value | No | Global admin | Viva Insights |",
+      "quote": "|  | [Analyst Report Publish](/en-us/viva/insights/advanced/analyst/publish-reports) | No | Viva Insights admin | Viva Insights |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 36,
+      "where": "Scope: Who configures it",
+      "type": "role",
+      "claim": "Goals admin is a documented managing role for Copilot in Viva Goals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "| Goals | [Copilot in Viva Goals](/en-us/viva/goals/copilot-intro) | No | Goals admin | Viva Goals |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Who configures it",
+      "type": "role",
+      "claim": "Knowledge admin is the managing role documented for People Skills features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "| People Skills | [Skills Inferencing](/en-us/viva/skills/skills-manage-inferencing-visibility) | Yes\\_\\_*\\_\\_ | Knowledge admin | People Skills |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].note; Why it matters; Scope",
+      "type": "role",
+      "claim": "The feature table's Who can manage access column specifies which role may manage each feature's policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "For more information, see the **Who can manage access** column in the following feature table.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "The policy cmdlet reference requires Global Administrators membership or the roles assigned at feature level.",
+      "claim": "The cmdlet documentation requires Global Administrators membership or the roles assigned at feature level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
       "quote": "Currently, you need to be a member of the Global Administrators role or the roles that have been assigned at the feature level to run this cmdlet.",
@@ -588,21 +456,21 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Risk assessment: Change & support; Governance controls",
-      "type": "behaviour",
-      "claim": "Custom user or group policies override the organization-wide setting, including allowing access when organization-wide access is off.",
+      "n": 40,
+      "where": "front matter: defaultState; Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly stated the new interface's default state on arrival, so defaultState is unknown.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
-      "quote": "Custom policies take precedence over your org-wide settings. For example, if you have organization-wide access turned off, a custom policy could still allow access for specific users or groups.",
+      "source": null,
+      "quote": "Searched: Viva feature access management new admin center interface default state rollout enabled. Read the roadmap record and Learn's control-access-admin-center, feature-access-management and manage-access-policies; none explicitly states the new interface's arrival default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 41,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Where no custom policy applies to a user or group, the organizational setting applies.",
+      "claim": "The organisation-wide setting applies when no custom policy applies to a user or group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/control-access-admin-center",
       "quote": "If there are no custom policies set for a user or group, the organizational setting will apply.",
@@ -610,10 +478,21 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Risk assessment: Change & support; Governance guidance",
+      "n": 42,
+      "where": "Risk assessment: Change & support; Governance controls",
       "type": "behaviour",
-      "claim": "Policy changes generally take effect within 24 hours, with feature-specific exceptions.",
+      "claim": "Custom user or group policies override the organisation-wide setting, including allowing access when organisation-wide access is off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "Custom policies take precedence over your org-wide settings. For example, if you have organization-wide access turned off, a custom policy could still allow access for specific users or groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Policy changes normally take effect within 24 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/control-access-admin-center",
       "quote": "Changes to access policies take effect for the user within 24 hours, unless noted for a specific feature.",
@@ -621,10 +500,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Risk assessment: Change & support; Governance guidance",
+      "n": 44,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Copilot in Viva Engage policy changes can take up to 48 hours.",
+      "claim": "Changes for Copilot in Viva Engage can take up to 48 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/control-access-admin-center",
       "quote": "Changes for Copilot in Viva Engage might take up to 48 hours.",
@@ -632,10 +511,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 45,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Changing an opt-out-enabled policy's Access setting to On or Off resets user opt-out preferences.",
+      "claim": "Changing an opt-out-enabled policy's Access setting to On or Off resets users' opt-out preferences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/control-access-admin-center",
       "quote": "When you have a policy enabled with the option for users to opt out of a feature, and then you change the Access setting to on or off, the ability for users to opt out is removed. In this case, a user's opt out preference is not preserved and is reset to the default state.",
@@ -643,29 +522,117 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Risk assessment: Change & support; Governance guidance",
+      "n": 46,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Multiple access-setting changes within 24 hours may prevent preference resets.",
+      "claim": "Multiple access-setting changes within 24 hours may prevent user preferences from resetting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/control-access-admin-center",
-      "quote": "if there are multiple changes to access settings within a 24-hour period, the user's preference may not reset to the default state.",
+      "quote": "However, it is important to know that if there are multiple changes to access settings within a 24-hour period, the user's preference may not reset to the default state.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
+      "n": 47,
+      "where": "controls[2].note; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "UserIds, GroupIds or Everyone values specified in a PowerShell update overwrite the existing users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "Values that you specify for the *-UserIds* and *-GroupIds* parameters or the *-Everyone* parameter overwrite any existing users or groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Policy creation is included within the documented requirement for a supported version of Microsoft 365 or a Viva Suite license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "Policy creation requires the following elements:\n\n- A [supported version of Microsoft 365 or a Viva Suite license](https://www.microsoft.com/microsoft-viva/pricing).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Viva features governed by these policies have their own licensing requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description",
+      "quote": "Some personal insights are available to all Microsoft 365 users, and others are available to those who have a Viva Insights subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The published policy requirements name no separate price or meter for managing policies on the admin-center page.",
+      "claim": "The policy creation requirements publish no separate price or meter for managing policies through the new admin interface.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva feature access management policy licensing price meter admin center. Read control-access-admin-center, feature-access-management and manage-access-policies requirements; they name Microsoft 365 or Viva Suite licensing, not a separate policy-management price or meter.",
+      "quote": "Searched: Viva feature access management admin center policies licensing price meter charge soft disable. Read control-access-admin-center, feature-access-management, manage-access-policies and the Viva service description; no separate admin-interface price or meter found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 51,
+      "where": "Scope: Apps covered",
+      "type": "applicability",
+      "claim": "The feature table covers features in Viva Engage, Glint, Goals, Insights, Pulse and People Skills.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "| Glint | [Copilot in Viva Glint](/en-us/viva/glint/copilot/admin-enable) | No | Global admin | Viva Glint |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope: Apps covered",
+      "type": "applicability",
+      "claim": "Learn says these settings also apply to Agent 365 Business Analytics, qualified as Frontier preview and where applicable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "The settings described below also apply to Agent 365 Business Analytics (Frontier preview) where applicable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].note; Scope: Limits; Governance controls: second row",
+      "type": "behaviour",
+      "claim": "At most 10 policies per feature can be assigned to users and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "You can assign a maximum of 10 policies per feature to users and groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].note; Scope: Limits; Governance controls: second row",
+      "type": "behaviour",
+      "claim": "Each policy can target at most 20 users or groups in total.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
+      "quote": "You can specify a maximum of 20 total users or groups (20 users and no groups, 10 users and 10 groups, etc.).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].note; Scope: Limits; Governance controls: first row",
+      "type": "behaviour",
+      "claim": "One additional tenant-wide policy per feature is supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "You can assign one additional policy per feature to the entire tenant by using the *-Everyone* parameter, which will function as a global default state for that feature across your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
       "where": "Scope: Limits",
       "type": "behaviour",
       "claim": "Policy names must be unique.",
@@ -676,109 +643,10 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Scope: Who configures it",
-      "type": "role",
-      "claim": "Viva Insights admin and AI admin are listed roles for appropriate Insights features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "| Copilot Chat in Viva Insights | No | Viva Insights admin or AI admin | Viva Insights |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Scope: Who configures it",
-      "type": "role",
-      "claim": "Engage admin is the listed role for AI Summarization.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "| AI Summarization | Yes | Engage admin | Viva Engage |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Scope: Who configures it",
-      "type": "role",
-      "claim": "Goals admin is the listed role for Copilot in Viva Goals.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "| Goals | Copilot in Viva Goals | No | Goals admin | Viva Goals |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Scope: Who configures it",
-      "type": "role",
-      "claim": "Knowledge admin is the listed role for People Skills features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "| People Skills | Skills Inferencing | Yes__*__ | Knowledge admin | People Skills |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Scope: Apps covered",
-      "type": "applicability",
-      "claim": "The feature table includes Viva Glint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "| Glint | Copilot in Viva Glint | No | Global admin | Viva Glint |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Scope: Apps covered",
-      "type": "applicability",
-      "claim": "The feature table includes Viva Goals.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "| Goals | Copilot in Viva Goals | No | Goals admin | Viva Goals |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Scope: Apps covered",
-      "type": "applicability",
-      "claim": "The feature table includes Viva Pulse.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "| Pulse | Customization | No | Viva Pulse admin | Viva Pulse |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Scope: Apps covered",
-      "type": "applicability",
-      "claim": "The feature table includes People Skills.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "| People Skills | Skills Inferencing | Yes__*__ | Knowledge admin | People Skills |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Scope: Apps covered",
-      "type": "applicability",
-      "claim": "Learn says the settings also apply to Agent 365 Business Analytics (Frontier preview) where applicable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "The settings described below also apply to Agent 365 Business Analytics (Frontier preview) where applicable.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
+      "n": 57,
       "where": "Scope: Clouds",
       "type": "availability",
-      "claim": "Learn says the access controls are unavailable in GCC-High and DoD.",
+      "claim": "The documented access controls are not available in GCC-High.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/feature-access-management",
       "quote": "The access controls described in this document aren't available in GCC-High or DoD.",
@@ -786,10 +654,21 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 58,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The documented access controls are not available in DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "The access controls described in this document aren't available in GCC-High or DoD.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
       "where": "Scope: Clouds; Open questions",
       "type": "availability",
-      "claim": "For GCC availability, Learn refers administrators to the specific app's documentation.",
+      "claim": "Learn directs GCC administrators to the specific app's documentation for availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/feature-access-management",
       "quote": "For GCC (Government Community Cloud), see the documentation for your specific app for availability.",
@@ -797,10 +676,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 60,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Policy prerequisites include user accounts created in or synchronized to Microsoft Entra ID.",
+      "claim": "User accounts must be created in or synchronized to Microsoft Entra ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/manage-access-policies",
       "quote": "User accounts created in or synchronized to Microsoft Entra ID",
@@ -808,10 +687,10 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 61,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Supported groups are Microsoft 365 groups, Entra security groups created in or synchronized to Entra ID, or distribution groups.",
+      "claim": "Supported groups include Microsoft 365 groups, Entra security groups created in or synchronized to Entra ID, and distribution groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/manage-access-policies",
       "quote": "Microsoft 365 groups, Microsoft Entra security groups created in or synchronized to Microsoft Entra ID, or distribution groups.",
@@ -819,110 +698,209 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 62,
       "where": "Governance controls: closing paragraph",
       "type": "behaviour",
-      "claim": "A user has one effective policy per feature, with user/group policies above tenant policies, tenant policies above defaults, and the most restrictive policy winning within a level.",
+      "claim": "A user has one effective policy per feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "A user has one effective policy for each feature. ... User or Group Policies ... Tenant Policy ... Defaults ... The most restrictive Policy Scope Level takes precedence first. Then within a single Policy Scope Level, the most restrictive Enablement Policy takes precedence.",
+      "quote": "A user has one effective policy for each feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "A user or group policy outranks a tenant policy, which outranks the feature default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "Policy Scope Levels (Most to Least Restrictive):\n\n    - User or Group Policies\n    - Tenant Policy\n    - Defaults",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "Within a scope level, the most restrictive policy wins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "The most restrictive **Policy Scope Level** takes precedence first. Then within a single **Policy Scope Level**, the most restrictive **Enablement Policy** takes precedence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "Some features support only tenant-wide policies, not user or group policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
+      "quote": "Some features only support policies that apply to the entire tenant, not specific users or groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: closing paragraph",
+      "type": "command",
+      "claim": "Get-VivaModuleFeature provides each feature's supported policy scopes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
+      "quote": "You can refer to supported policy scopes for a feature using the [Get-VivaModuleFeature](/en-us/powershell/module/exchangepowershell/get-vivamodulefeature) cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "Copilot policies can also be managed through Copilot settings in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "You can manage Copilot policies through [Copilot settings in the Microsoft 365 admin center](/en-us/viva/copilot/copilot-access-management).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "Copilot settings policies stay synchronized with those managed through the feature access admin page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "These policies remain in sync with policies managed through the admin page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "VFAM change logs in Microsoft Purview provide the history of policy creation, updates and deletions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "For a history of policy creation, updates, and deletions, see the Viva Feature Access Management (VFAM) change logs for your organization in [Microsoft Purview](/en-us/purview/tutorial-purview-audit-logs-diagnostics).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[0].note; Governance controls: first row",
+      "type": "command",
+      "claim": "IsUserControlEnabled set to $true enables user opt-out where the feature supports this policy control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
+      "quote": "$true: User control is enabled by the policy. Users can opt out of the feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[0].note; Governance controls: first row",
+      "type": "command",
+      "claim": "IsUserControlEnabled requires module version 3.3.0-Preview1 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
+      "quote": "**Note**: This parameter is available in module version 3.3.0-Preview1 or later.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[1].note; Governance controls: second row",
+      "type": "command",
+      "claim": "GroupIds accepts security group object IDs in module version 3.5.1-Preview2 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
+      "quote": "**Note**: In v3.5.1-Preview2 or later of the module, this parameter supports security group object IDs (GUIDs).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[1].note; Governance controls: second row",
+      "type": "command",
+      "claim": "Earlier module versions accept only email addresses for GroupIds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
+      "quote": "Previous versions of the module accept only email addresses for this parameter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 74,
-      "where": "Governance controls: closing paragraph",
-      "type": "behaviour",
-      "claim": "Some features support only tenant-wide policies, and Get-VivaModuleFeature identifies supported policy scopes.",
+      "where": "controls[3].note; Governance controls: fourth row",
+      "type": "command",
+      "claim": "Get-VivaModuleFeaturePolicy supplies the policy identifier used for deletion.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-      "quote": "Some features only support policies that apply to the entire tenant, not specific users or groups. You can refer to supported policy scopes for a feature using the Get-VivaModuleFeature cmdlet.",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/get-vivamodulefeaturepolicy",
+      "quote": "This cmdlet provides details about the policies, including the policy's identifier, name, and creation date.",
       "severity": null,
       "fix": null
     },
     {
       "n": 75,
-      "where": "Governance controls: closing paragraph",
-      "type": "behaviour",
-      "claim": "Only some features support administrator-enabled user opt-out controls.",
+      "where": "Open questions: soft-disable policy",
+      "type": "command",
+      "claim": "The PowerShell combination -IsFeatureEnabled $true -IsUserControlEnabled $true -IsUserOptedInByDefault $false creates a soft-disable policy, with users opted out by default and able to opt in.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "Only some features have the controls available for admins to provide users with the option to opt out.",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
+      "quote": "Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId ShowAISkills -Name SoftDisableShowAISkillsPolicy -IsFeatureEnabled $true -IsUserControlEnabled $true -IsUserOptedInByDefault $false -UserIds user1@contoso.com,user2@contoso.com",
       "severity": null,
       "fix": null
     },
     {
       "n": 76,
-      "where": "Governance controls: closing paragraph",
-      "type": "behaviour",
-      "claim": "Copilot policies can also be managed through Copilot settings in the Microsoft 365 admin center and remain synchronized with the admin page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "You can manage Copilot policies through Copilot settings in the Microsoft 365 admin center. These policies remain in sync with policies managed through the admin page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Governance controls: closing paragraph",
-      "type": "behaviour",
-      "claim": "Policy creation, updates and deletions are recorded in VFAM change logs in Microsoft Purview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "For a history of policy creation, updates, and deletions, see the Viva Feature Access Management (VFAM) change logs for your organization in Microsoft Purview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "Open questions: soft-disable policy",
-      "type": "command",
-      "claim": "PowerShell expresses soft disable with -IsFeatureEnabled $true -IsUserControlEnabled $true -IsUserOptedInByDefault $false.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-      "quote": "-IsFeatureEnabled $true -IsUserControlEnabled $true -IsUserOptedInByDefault $false ... allows user controls, and opted out users by default (Soft Disable policy).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
       "where": "Open questions: soft-disable policy",
       "type": "command",
       "claim": "IsUserOptedInByDefault requires module version 3.8.0-Preview2 or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-      "quote": "-IsUserOptedInByDefault ... This parameter is available in module version 3.8.0-Preview2 or later.",
+      "quote": "**Note**: This parameter is available in module version 3.8.0-Preview2 or later.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
+      "n": 77,
       "where": "rationale: impact",
       "type": "behaviour",
       "claim": "Only administrators who manage Viva features see the new page.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Viva feature access management admin center visible only administrators roles. Read control-access-admin-center, feature-access-management and manage-access-policies; they specify management permissions, not this exclusive page-visibility rule.",
+      "quote": "Searched: Viva manage feature access admin center page visible only administrators roles. Read control-access-admin-center, feature-access-management and manage-access-policies; these document management permissions, not this exclusive visibility rule.",
       "severity": "minor",
       "fix": "Replace the impact rationale with: \"Low. This change adds an administrative interface; users notice when an admin changes a policy that applies to them.\""
+    },
+    {
+      "n": 78,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The roadmap's January CY2025 target has passed as of the December 24, 2026 run.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2025\"",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T10:22:08.648Z",
+    "at": "2026-12-24T07:01:14.214Z",
     "summary": {
       "links": 7,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 4,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 4,
-      "apiCallsNotOnPage": 4,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/viva/control-access-admin-center",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/feature-access-management",
@@ -931,23 +909,23 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/manage-access-policies",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchange/get-vivamodulefeaturepolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=470140",
@@ -961,7 +939,7 @@
         "side": "ui",
         "governs": "Whether a Viva feature is on or off for the people a policy covers",
         "docs": "https://learn.microsoft.com/viva/control-access-admin-center",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Viva",
@@ -971,31 +949,23 @@
           "feature",
           "Access setting"
         ],
-        "missing": [
-          "Settings",
-          "Viva",
-          "Settings",
-          "Manage feature access",
-          "Create a policy",
-          "feature",
-          "Access setting"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether a Viva feature is on or off for the people a policy covers",
         "docs": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-        "reachable": false,
+        "reachable": true,
         "token": "Add-VivaModuleFeaturePolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which users and groups a new policy applies to",
         "docs": "https://learn.microsoft.com/viva/control-access-admin-center",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Viva",
@@ -1005,31 +975,23 @@
           "feature",
           "Apply access settings to"
         ],
-        "missing": [
-          "Settings",
-          "Viva",
-          "Settings",
-          "Manage feature access",
-          "Create a policy",
-          "feature",
-          "Apply access settings to"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which users and groups a new policy applies to",
         "docs": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-        "reachable": false,
+        "reachable": true,
         "token": "Add-VivaModuleFeaturePolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Changes to an existing policy's setting or the people it applies to",
         "docs": "https://learn.microsoft.com/viva/control-access-admin-center",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Viva",
@@ -1038,30 +1000,23 @@
           "More actions",
           "Edit policy"
         ],
-        "missing": [
-          "Settings",
-          "Viva",
-          "Settings",
-          "Manage feature access",
-          "More actions",
-          "Edit policy"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Changes to an existing policy's setting or the people it applies to",
         "docs": "https://learn.microsoft.com/viva/manage-access-policies",
-        "reachable": false,
+        "reachable": true,
         "token": "Update-VivaModuleFeaturePolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Removal of an access policy",
         "docs": "https://learn.microsoft.com/viva/control-access-admin-center",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Viva",
@@ -1069,22 +1024,16 @@
           "Manage feature access",
           "Delete policy"
         ],
-        "missing": [
-          "Settings",
-          "Viva",
-          "Settings",
-          "Manage feature access",
-          "Delete policy"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Removal of an access policy",
         "docs": "https://learn.microsoft.com/viva/manage-access-policies",
-        "reachable": false,
+        "reachable": true,
         "token": "Remove-VivaModuleFeaturePolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1099,6 +1048,12 @@
     {
       "date": "2026-11-26",
       "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
+      "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

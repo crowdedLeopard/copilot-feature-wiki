@@ -98,15 +98,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -202,8 +204,8 @@ cost: Low. The Learn page for this behaviour names no separate licence or meter;
 impact: Medium. Project managers and time approvers on projects that use the integration see task progress and project actual hours change as field time is approved.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; Governance guidance: After rollout; Open questions / behaviour: Learn says time entries currently do not appear in work order-level financial summaries or financial totals. | Found: Currently, time entries don't appear in work order-level financial summaries or work order financial totals. | Fix: Keep the attribution to the task integration page, but qualify it in Risk assessment and After rollout: 'However, the Cost Summary page says it includes estimated and actual costs across time, and Actual Effort (Completed Hours) reflects approved time entries recorded against the work.' Cite https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-cost-summary, which states 'Effort (Completed Hours) under Actual reflects approved time entries recorded against the work.' Replace the open question with: 'How should the task integration page's statement that time is absent from work order summaries be reconciled with the Cost Summary page's approved-time totals?' | Source: https://learn.microsoft.com/dynamics365/project-operations/field-service-integration/project-operations-integration-project-task
+- [supported, minor] Risk assessment: Data exposure; Governance guidance: After rollout; Open questions / behaviour: Learn says time entries currently do not appear in work order-level financial summaries or financial totals. | Found: Currently, time entries don't appear in work order-level financial summaries or work order financial totals. | Fix: After the exclusion in Data exposure and After rollout, add: 'However, the Cost Summary page says it brings together estimated and actual costs across time, and Actual Effort (Completed Hours) reflects approved time entries recorded against the work.' Cite https://learn.microsoft.com/dynamics365/field-service/project-operations-integration-cost-summary, which states 'Effort (Completed Hours) under Actual reflects approved time entries recorded against the work.' Replace the final open question with: 'How should the task integration page's exclusion of time from work order summaries be reconciled with the Cost Summary page's approved-time totals?' | Source: https://learn.microsoft.com/dynamics365/project-operations/field-service-integration/project-operations-integration-project-task
 -->

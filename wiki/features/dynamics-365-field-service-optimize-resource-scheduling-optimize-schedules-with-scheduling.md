@@ -132,15 +132,17 @@ changes:
     note: "Corrected after verification: replaced the open question that said Learn does not describe where the agent's data is processed, completed the user and team role paths, added the Field Service booking status reference and trimmed the rollout checklist's profile step."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 122 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 109 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-14"
+  status: "verified-with-gaps"
+  date: "2026-12-24"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 122
-  confirmed: 122
+  claims: 109
+  confirmed: 109
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -247,4 +249,10 @@ Credit capacity and usage are viewed in the Power Platform admin center (the set
 risk: Medium. Once an administrator turns it on, the agent can move or delete bookings, and a batch plan set to Apply automatically applies its results without review; the toggle, security roles and booking status settings cover this.
 cost: Variable. The setup page says the agent uses Copilot Studio credits, and one optimisation request consumes credits according to the number of resources it includes. A per-request credit rate is not given on that page.
 impact: Medium. Dispatchers who run optimisations and the technicians whose bookings change notice it; other Field Service users are unaffected until an administrator enables it.
+-->
+
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Change & support / behaviour: Multiday requirements are supported with Field Service 8.8.152.24 and Universal Resource Scheduling 3.12.4005.55 or newer, subject to the stated dependency restriction. | Found: Some capabilities, such as multiday requirements, Generic and Equipment resources, the newest objectives and built-in goals, and Update priority values, require Field Service version 8.8.152.24 or newer and Universal Resource Scheduling version 3.12.4005.55 or newer. | Fix: After the version-qualified support sentence, add: "The general scheduling comparison still lists multiday requirements as unsupported, while the agent-specific setup and limits pages document support on these newer versions." Cite https://learn.microsoft.com/dynamics365/field-service/universal-resource-scheduling-for-field-service#choose-a-scheduling-option, whose Scheduling Operations Agent row says "it doesn't support pools, requirement groups, or multiday requirements". | Source: https://learn.microsoft.com/dynamics365/field-service/soa-setup
 -->

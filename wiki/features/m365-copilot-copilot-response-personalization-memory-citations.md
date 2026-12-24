@@ -78,15 +78,17 @@ changes:
     note: "Corrected: Enhanced personalization is now described as the admin control the notice names for memory citations, not the only memory control; added the custom-instructions eDiscovery caveat and the delegated-access qualifier on the Graph role."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0

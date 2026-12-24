@@ -135,15 +135,17 @@ changes:
     note: "Correction: role pairings now name the Field Service security roles and separately assigned column security profiles; agent team path corrected; Equipment and multiday support narrowed to version and dependency limits; one checklist step removed."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 107 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 101
-  confirmed: 100
+  claims: 107
+  confirmed: 106
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -251,8 +253,8 @@ cost: Variable. Learn says the agent bills in Copilot Studio credits (prepaid ca
 impact: Medium. Dispatchers and the admins who build goals, scopes and plans notice it. It does not change anything for tenants that have not turned the agent on.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, first bullet; Governance controls / consistency: The checklist's location and map settings check has a matching controls-table row. | Found: Check each environment against the setup prerequisites (Field Service and Universal Resource Scheduling versions, location and map settings) before deciding whether to turn the agent on. | Fix: Remove the first Before rollout checklist bullet, which asks readers to check location and map settings without a matching controls-table row. Keep the documented prerequisites in Scope unchanged; do not add a control row.
+- [contradicted, minor] Governance guidance: Before rollout, first bullet; Governance controls / consistency: Every control the rollout checklist asks administrators to check has a corresponding controls-table row. | Found: Checklist: "Check each environment against the setup prerequisites (Field Service and Universal Resource Scheduling versions, location and map settings)". The table covers agent enablement, user roles, booking statuses and plan Apply method, but not location and map settings. | Fix: Remove the first Before rollout checklist bullet, which asks readers to check location and map settings without a corresponding controls-table row. Keep the prerequisites in Scope unchanged; do not add a control row.
 -->

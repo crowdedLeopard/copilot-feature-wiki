@@ -3,7 +3,7 @@
   "roadmapId": 499153,
   "title": "Microsoft 365 Copilot: communication memory and the Enhanced personalization control",
   "status": "verified",
-  "date": "2026-12-14",
+  "date": "2026-12-24",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 68,
-    "confirmed": 68,
+    "claims": 77,
+    "confirmed": 77,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing is supported by the roadmap record, Microsoft's tenant notice and the cited documentation. The Graph control, default state and licensing statements check out, and the briefing explicitly preserves the sources' differences over licensing, preview status and government-cloud availability.",
+  "summary": "The briefing accurately reports Microsoft's communication-memory notice and the roadmap record. The documented control, permissions, default state and memory-governance limitations are supported, and the briefing explicitly preserves the differences between the sources on licensing, clouds and preview status.",
   "claims": [
     {
       "n": 1,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Rolling out.",
+      "claim": "Roadmap item 499153 is Rolling out.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
@@ -48,18 +48,7 @@
     },
     {
       "n": 3,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: releasePhase; What's changing; Open questions",
+      "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
@@ -69,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -80,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platforms are Android, Desktop, iOS, Linux, Mac, Teams and Surface Devices, and Web.",
@@ -91,21 +80,43 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: products, roadmapModified",
+      "n": 6,
+      "where": "front matter: products",
       "type": "record",
-      "claim": "This Microsoft Copilot (Microsoft 365) roadmap item was modified on 2026-09-09T19:34:47.",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-09-09T19:34:47\", \"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-09-09T19:34:47.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-09T19:34:47\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "summary; What's changing",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says the memories are private to the user.",
+      "claim": "The roadmap describes improving the relevance and quality of Copilot responses using previous communications.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft 365 Copilot will improve memory in Copilot by increasing the relevance and quality of Copilot responses based on previous communications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Communication memories are private to the user.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "These memories are private to the user.",
@@ -113,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "summary; What's changing; Why it matters; rationale: risk",
+      "n": 10,
+      "where": "title; What's changing; Why it matters",
       "type": "record",
-      "claim": "Copilot is expanding memory to remember highlights from person-to-person chats, emails and meetings.",
+      "claim": "Communication memory remembers key highlights from person-to-person chats, emails and meetings.",
       "status": "supported",
       "source": "Message Center post MC1127234",
       "quote": "Starting September 1, 2025, Microsoft 365 Copilot will start remembering key highlights from your person-to-person communications in chats, emails, and meetings.",
@@ -124,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "title; What's changing",
+      "n": 11,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The notice calls this communication memory and describes it as an expanded capability of existing memory in Copilot.",
+      "claim": "The notice identifies communication memory as an expanded capability of existing memory in Copilot.",
       "status": "supported",
       "source": "Message Center post MC1127234",
       "quote": "We previously stated that this is a new feature when it is an expanded capability of the existing feature memory in Copilot.",
@@ -135,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "Initially communication memories improve Copilot responses to people-related questions.",
+      "claim": "Initially these memories improve answers to people-related questions.",
       "status": "supported",
       "source": "Message Center post MC1127234",
       "quote": "Initially these memories will be used to improve the quality of Copilot responses to people-related questions.",
@@ -146,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "What's changing; Why it matters; rationale: risk",
       "type": "record",
-      "claim": "Copilot uses AI to analyze and summarize emails, chats and meeting transcripts into live memory.",
+      "claim": "Copilot uses AI to analyse and summarise emails, chats and meeting transcripts into a live memory.",
       "status": "supported",
       "source": "Message Center post MC1127234",
       "quote": "Copilot builds user memory by using AI to analyze and summarize digital communications—such as emails, chats, and meeting transcripts—to build a live memory of key highlights.",
@@ -157,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "What's changing",
       "type": "record",
-      "claim": "Communication-memory summaries are stored in the user's mailbox.",
+      "claim": "The communication-memory summaries are stored in the user's mailbox.",
       "status": "supported",
       "source": "Message Center post MC1127234",
       "quote": "These summaries are stored securely and privately per user in the users’ mailbox",
@@ -168,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
       "where": "What's changing",
       "type": "record",
-      "claim": "Communication-memory summaries are stored for as long as their source data is available.",
+      "claim": "The notice says communication-memory summaries remain for as long as their source data is available.",
       "status": "supported",
       "source": "Message Center post MC1127234",
       "quote": "for as long as the source data from which the memory was extracted is available.",
@@ -179,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "record",
       "claim": "Each communication memory includes source links for user review.",
@@ -190,21 +201,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The summaries are generated by large language models.",
-      "status": "supported",
-      "source": "Message Center post MC1127234",
-      "quote": "Summaries are generated by large language models (LLMs)",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 17,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The notice warns that the generated summaries may occasionally be inaccurate.",
+      "claim": "Communication-memory summaries may occasionally be inaccurate.",
       "status": "supported",
       "source": "Message Center post MC1127234",
       "quote": "Summaries are generated by large language models (LLMs) and may occasionally be inaccurate",
@@ -226,7 +226,7 @@
       "n": 19,
       "where": "What's changing",
       "type": "default",
-      "claim": "The Learn page says Enhanced personalization is turned on by default.",
+      "claim": "The Learn memory page says Enhanced personalization is turned on by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "By default, Enhanced personalization is turned on.",
@@ -235,40 +235,7 @@
     },
     {
       "n": 20,
-      "where": "front matter: licensing.model, licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "Communication memory is included for Copilot-licensed enterprise users, as the notice describes.",
-      "status": "supported",
-      "source": "Message Center post MC1127234",
-      "quote": "This feature is available to Copilot-licensed enterprise users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
-      "type": "licensing",
-      "claim": "The Learn memory page says Copilot memory is available to Copilot Chat users with and without a Microsoft Copilot license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
-      "quote": "Copilot memory is available to Copilot Chat users with and without a Microsoft Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "The notice's rollout window is for General Availability in Worldwide.",
-      "status": "supported",
-      "source": "Message Center post MC1127234",
-      "quote": "General Availability (Worldwide): Rollout begins early September 2025",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Scope",
+      "where": "What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The notice gives early September 2025 as the rollout start.",
       "status": "supported",
@@ -278,21 +245,21 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 21,
       "where": "What's changing; Why it matters; Scope; Governance guidance",
       "type": "record",
       "claim": "The notice expects rollout completion by the end of December 2026.",
       "status": "supported",
       "source": "Message Center post MC1127234",
-      "quote": "is expected to complete by end of December 2026 (previously late January).",
+      "quote": "is expected to complete by end of December 2026",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 22,
       "where": "What's changing; Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "record",
-      "claim": "The notice says the completion date was previously late January.",
+      "claim": "The notice says the completion estimate was previously late January.",
       "status": "supported",
       "source": "Message Center post MC1127234",
       "quote": "expected to complete by end of December 2026 (previously late January).",
@@ -300,7 +267,18 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 23,
+      "where": "What's changing; Scope: Clouds and platforms; Open questions",
+      "type": "record",
+      "claim": "The notice's General Availability rollout window is for Worldwide.",
+      "status": "supported",
+      "source": "Message Center post MC1127234",
+      "quote": "General Availability (Worldwide): Rollout begins early September 2025",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "What's changing",
       "type": "record",
       "claim": "The supplied notice sets no act-by date.",
@@ -311,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 25,
       "where": "What's changing; Open questions",
       "type": "availability",
-      "claim": "The Learn memory page labels Copilot personalization and memory as preview and subject to change.",
+      "claim": "The Learn page marks Copilot personalization and memory as preview and subject to change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "Copilot personalization and memory are in preview and subject to change.",
@@ -322,175 +300,32 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 26,
       "where": "What's changing; Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "The cited Manage Copilot personalization and memory page does not name communication memory.",
+      "claim": "The Learn memory page describes general memory and does not name communication memory.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"communication memory\" retention disabled Enhanced personalization; read all of learn.microsoft.com/copilot/manage/copilot-personalization-memory, which describes custom instructions, saved memories and chat history but does not name communication memory.",
+      "quote": "Searched: '\"communication memory\" \"Copilot personalization and memory\"'; read https://learn.microsoft.com/copilot/manage/copilot-personalization-memory in full. It discusses custom instructions, saved memories and chat history, not communication memory by name.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Why it matters; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "The notice says disabling Enhanced personalization turns off all Copilot memory and personalization features for the affected scope.",
-      "status": "supported",
-      "source": "Message Center post MC1127234",
-      "quote": "Disabling Enhanced Personalization will turn off all Copilot memory and personalization features across your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "summary; controls[0].scope; Why it matters; Scope",
-      "type": "applicability",
-      "claim": "Enhanced personalization is an organizational control administrators can manage through Microsoft Graph.",
-      "status": "supported",
-      "source": "Message Center post MC1127234",
-      "quote": "Admins can manage memory in Copilot through the Enhanced Personalization admin control, available via Microsoft Graph.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "summary; controls[0].governs; Scope; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "The control can exclude users in one Microsoft Entra group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/enhancedpersonalizationsetting?view=graph-rest-beta",
-      "quote": "disabledForGroup | String | The ID of a Microsoft Entra group to which the value is used to disable the control for populated users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0].api; Governance guidance: At rollout; Governance controls table",
-      "type": "command",
-      "claim": "PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization updates the Enhanced personalization setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
-      "quote": "PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[0].note; Governance guidance: At rollout; Governance controls table",
-      "type": "command",
-      "claim": "The update request's isEnabledInOrganization Boolean enables the control and is documented as required.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
-      "quote": "isEnabledInOrganization | Boolean | If true, enables the enhanced personalization control and therefore related features as defined in control enhanced personalization privacy Required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[0].note; Governance guidance; Governance controls",
-      "type": "command",
-      "claim": "The optional disabledForGroup request property takes a Microsoft Entra group ID.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
-      "quote": "disabledForGroup | String | The ID of a Microsoft Entra group to which the value is used to disable the control for populated users. Optional.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance",
-      "type": "role",
-      "claim": "Updating the setting requires PeopleSettings.ReadWrite.All.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
-      "quote": "Delegated (work or school account) | PeopleSettings.ReadWrite.All | Not available. ... Application | PeopleSettings.ReadWrite.All | Not available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance",
-      "type": "role",
-      "claim": "For delegated access, the caller needs a supported Microsoft Entra role, with People Administrator the least privileged.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
-      "quote": "For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role. People Administrator is the least privileged role supported for this operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[0].note; Why it matters; Governance controls",
-      "type": "command",
-      "claim": "The documented Enhanced personalization update operation uses Microsoft Graph beta.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
-      "quote": "Update enhancedPersonalizationSetting - Microsoft Graph beta",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft Graph beta APIs are subject to change.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
-      "quote": "APIs under the /beta version in Microsoft Graph are subject to change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft does not support beta APIs in production applications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
-      "quote": "Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[0].ui; summary; Why it matters; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no admin-center UI for the Enhanced personalization memory-generation control.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Enhanced personalization\" \"admin center\" memory control. Opened the cited memory-management page, Graph control overview and update reference, and Copilot admin-center settings page; none documents an admin UI for this control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
+      "n": 27,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The control's processing description lists Teams chats, Outlook emails, meeting transcripts, profile information and connector data as possible inputs.",
+      "claim": "The control's processing description includes Teams chats, Outlook emails, meeting transcripts, profile information and connector data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy",
-      "quote": "Processed data may include: Microsoft Teams chats Outlook emails Microsoft meeting transcripts User profile information, such as job title Data from connectors",
+      "quote": "Processed data may include: Microsoft Teams chats; Outlook emails; Microsoft meeting transcripts; User profile information, such as job title; Data from connectors",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 28,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The processing description says generated memory is not shared with other users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy",
-      "quote": "Generated memory remains confidential and is not shared with other users, ensuring user privacy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The Learn memory page says memories are stored in a hidden folder in the user's Exchange mailbox.",
+      "claim": "General Copilot memories are stored in a hidden folder in the user's Exchange mailbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "Memories, which include saved memories, details inferred from chat history and custom instructions, are stored in the user's Exchange mailbox in a hidden folder.",
@@ -498,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 29,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "The Learn page says memories follow the same security and compliance policies as other mailbox data.",
+      "claim": "The memory page says memories follow the same security and compliance policies as other mailbox data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "Thus, memories follow the same security and compliance policies as other mailbox data, such as Customer Lockbox and encryption at rest.",
@@ -509,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 30,
       "where": "Risk assessment: Data exposure; Governance guidance; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Purview retention policies and retention labels do not apply to Copilot memory.",
+      "claim": "Purview retention policies do not apply to Copilot memory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "Retention policies and retention labels configured in Purview by organization admins don't apply to Copilot memory.",
@@ -520,10 +355,21 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 31,
+      "where": "Risk assessment: Data exposure; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Purview retention labels do not apply to Copilot memory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "Retention policies and retention labels configured in Purview by organization admins don't apply to Copilot memory.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "The Learn page says there are no admin controls to enforce retention rules specifically for Copilot memory.",
+      "claim": "There are no admin controls to enforce retention rules specifically for Copilot memory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "There are no admin controls to enforce retention rules specifically for Copilot memory.",
@@ -531,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 33,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "applicability",
-      "claim": "Administrators cannot restrict which type of information is added to Copilot memory.",
+      "claim": "Admins cannot restrict the type of information added to Copilot memory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "No, admins can't restrict what type of information is added to Copilot memory.",
@@ -542,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "behaviour",
-      "claim": "Administrators can search users' memory through Microsoft Purview eDiscovery or Content Search.",
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Admins can search users' memory with Microsoft Purview eDiscovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "Admins can search their users' memory in Microsoft Copilot via Microsoft Purview eDiscovery or Content Search.",
@@ -553,10 +399,32 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 35,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Admins can search users' memory with Content Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "Admins can search their users' memory in Microsoft Copilot via Microsoft Purview eDiscovery or Content Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The Learn page locates exported Copilot memory in the CopilotMemory folder.",
+      "claim": "The item class to search for Copilot memory is IPM.Contact.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "For Copilot memory, you need to search the item class <IPM.Contact>.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Exported memory is located in the CopilotMemory folder.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "If you export all items in this item class <IPM.Contact> for a user, their Copilot memory is located in the <'CopilotMemory'> folder.",
@@ -564,20 +432,9 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Copilot memory uses item class IPM.Contact.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-search-copilot-data",
-      "quote": "Copilot memories are stored as the IPM.Contact item class and they match as contacts in the eDiscovery condition builder.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
+      "n": 38,
       "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "behaviour",
+      "type": "applicability",
       "claim": "Custom instructions are not yet discoverable in eDiscovery or Content Search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
@@ -586,7 +443,7 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 39,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "admin-path",
       "claim": "Users can manually export their custom instructions through Settings > Personalization.",
@@ -597,7 +454,40 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 40,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Updating the setting requires PeopleSettings.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
+      "quote": "Delegated (work or school account) | PeopleSettings.ReadWrite.All | Not available. ... Application | PeopleSettings.ReadWrite.All | Not available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "role",
+      "claim": "People Administrator is the least privileged supported Microsoft Entra role for delegated updates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
+      "quote": "For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role. People Administrator is the least privileged role supported for this operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "The notice says a user deletes a communication memory only by deleting its source message or email.",
+      "status": "supported",
+      "source": "Message Center post MC1127234",
+      "quote": "A user can delete their communication memory only by deleting the original source (message or email).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "Risk assessment: Change & support; Governance guidance; Governance controls",
       "type": "behaviour",
       "claim": "Memory and personalization actions do not generate Purview audit log entries.",
@@ -608,43 +498,76 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 44,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "record",
-      "claim": "The notice says a user can delete a communication memory only by deleting its source message or email.",
-      "status": "supported",
-      "source": "Message Center post MC1127234",
-      "quote": "A user can delete their communication memory only by deleting the original source (message or email).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "With Enhanced personalization disabled, the Custom instructions, Saved memories and Chat history settings appear off and users cannot enable them.",
+      "type": "admin-path",
+      "claim": "With Enhanced personalization off, Custom instructions, Saved memories and Chat history appear off in Settings > Personalization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
-      "quote": "End-users that have the Enhanced personalization control turned off see the user-level controls for Custom instructions, Saved memories, and Chat history in Settings > Personalization as turned off. They can't turn on these settings.",
+      "quote": "End-users that have the Enhanced personalization control turned off see the user-level controls for Custom instructions, Saved memories, and Chat history in Settings > Personalization as turned off.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 45,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Users cannot turn those personalization settings on while the administrator control is off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "They can't turn on these settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost",
+      "type": "licensing",
+      "claim": "The notice says communication memory is available to Copilot-licensed enterprise users.",
+      "status": "supported",
+      "source": "Message Center post MC1127234",
+      "quote": "This feature is available to Copilot-licensed enterprise users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "The Learn page says general Copilot memory is available to Copilot Chat users with and without a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "Copilot memory is available to Copilot Chat users with and without a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included within the Copilot entitlement named by the notice.",
+      "status": "supported",
+      "source": "Message Center post MC1127234",
+      "quote": "This feature is available to Copilot-licensed enterprise users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "The sources read publish no separate price, credit rate or meter for this communication-memory feature.",
+      "claim": "The referenced pages publish no separate price, credit rate or meter for communication memory.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"communication memory\" pricing license credits meter; Copilot memory personalization additional cost license billing meter pricing. Read memory/Graph pages, Copilot overview and pay-as-you-go meters excerpt; no communication-memory price or meter stated.",
+      "quote": "Searched: 'Copilot communication memory enhanced personalization pricing licensing meter credits'; '\"communication memory\" \"price\"'. Read the cited memory and Graph pages, supplied notice, and learn.microsoft.com/microsoft-365/copilot/pay-as-you-go/meters; no communication-memory rate.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 50,
       "where": "Cost and licensing: Indirect cost; Governance controls",
-      "type": "behaviour",
-      "claim": "The Learn page documents eDiscovery and Microsoft Graph Explorer for searching, exporting and deleting memory data.",
+      "type": "applicability",
+      "claim": "The memory page documents eDiscovery and Microsoft Graph Explorer as a workflow to search users' memory data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "Admins can use eDiscovery and Microsoft Graph Explorer to search, export, and delete users' memory data.",
@@ -652,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 51,
       "where": "Cost and licensing: Indirect cost",
       "type": "availability",
-      "claim": "Step 5 of the deletion guide names GCC High and DOD as clouds where Graph Explorer is unavailable and PowerShell is required.",
+      "claim": "Step 5 of the deletion guide says GCC High and DOD require PowerShell because Graph Explorer is unavailable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-search-copilot-data",
       "quote": "Because Microsoft Graph Explorer isn't available in some US Government clouds (GCC High and DOD), you must use PowerShell to accomplish these tasks.",
@@ -663,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 52,
       "where": "Cost and licensing: Indirect cost",
       "type": "availability",
-      "claim": "The deletion guide's PowerShell section also includes GCC in its Graph Explorer unavailability statement.",
+      "claim": "The same deletion guide's PowerShell section also lists GCC in its Graph Explorer unavailability statement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-search-copilot-data",
       "quote": "Because Microsoft Graph Explorer isn't available in the US Government cloud (GCC, GCC High, and DOD), you must use PowerShell to accomplish these tasks.",
@@ -674,32 +597,87 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 53,
+      "where": "summary; controls[0].governs; Why it matters; Scope; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Administrators can turn off Enhanced personalization tenant-wide, which the notice says disables all Copilot memory and personalization features.",
+      "status": "supported",
+      "source": "Message Center post MC1127234",
+      "quote": "Disabling Enhanced Personalization will turn off all Copilot memory and personalization features across your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "summary; controls[0].governs; Scope; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "The control supports excluding one Microsoft Entra group through its group ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/enhancedpersonalizationsetting",
+      "quote": "disabledForGroup | String | The ID of a Microsoft Entra group to which the value is used to disable the control for populated users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
       "where": "Scope: Clouds and platforms; Open questions",
       "type": "availability",
-      "claim": "The Enhanced personalization update API lists US Government L4 and L5 (DOD) as unavailable.",
+      "claim": "The Graph update API is listed as unavailable in US Government L4 and L5 (DOD).",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet | ... | ✅ | ❌ | ❌ | ❌ |",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ❌ | ❌ | ❌ |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
+      "n": 56,
+      "where": "controls[0].api; Governance guidance: At rollout; Governance controls table",
+      "type": "command",
+      "claim": "PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization updates the Enhanced personalization setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
+      "quote": "Update the properties of an enhancedPersonalizationSetting object.\nPATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].note; Governance guidance: At rollout; Governance controls table",
+      "type": "command",
+      "claim": "The update request uses the required Boolean property isEnabledInOrganization to enable the control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
+      "quote": "isEnabledInOrganization | Boolean | If true, enables the enhanced personalization control and therefore related features as defined in control enhanced personalization privacy Required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[0].note; Governance guidance; Governance controls",
+      "type": "command",
+      "claim": "The update request accepts the optional disabledForGroup property as a Microsoft Entra group ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
+      "quote": "disabledForGroup | String | The ID of a Microsoft Entra group to which the value is used to disable the control for populated users. Optional.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
       "where": "Governance guidance: At rollout",
       "type": "command",
-      "claim": "The Get method reads the Enhanced personalization setting back from the same Graph beta resource.",
+      "claim": "The setting can be read back using the Get method on the same resource.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-get?view=graph-rest-beta",
-      "quote": "Read the properties and relationships of an enhancedPersonalizationSetting object. ... GET https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization",
+      "quote": "Read the properties and relationships of an enhancedPersonalizationSetting object.\nGET https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 60,
       "where": "Governance guidance: At rollout",
       "type": "record",
-      "claim": "Users can download their complete communication memory through profile card export.",
+      "claim": "A user's complete communication memory can be downloaded through the profile card export.",
       "status": "supported",
       "source": "Message Center post MC1127234",
       "quote": "Your complete Communication memory can be downloaded through the profile card export.",
@@ -707,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 61,
       "where": "Governance guidance: After rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Turning off Enhanced personalization stops Copilot applying saved memories but does not remove them.",
+      "claim": "Turning off Enhanced personalization does not remove saved memories.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "If the Enhanced personalization control is turned off at the admin-level, or if the Saved memories control is turned off at the end-user level, Copilot is stopped from applying saved memories to the chat, but doesn't remove saved memories.",
@@ -718,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 62,
       "where": "Governance guidance: After rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Turning off Enhanced personalization stops Copilot applying custom instructions but does not remove them.",
+      "claim": "Turning off Enhanced personalization does not remove custom instructions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "If the Enhanced personalization control is turned off at the admin-level, or if the Custom instruction control is turned off at the end-user level, Copilot is stopped from applying custom instructions, but doesn't remove those custom instructions.",
@@ -729,10 +707,32 @@
       "fix": null
     },
     {
+      "n": 63,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off Enhanced personalization stops Copilot applying saved memories.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "If the Enhanced personalization control is turned off at the admin-level, or if the Saved memories control is turned off at the end-user level, Copilot is stopped from applying saved memories to the chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off Enhanced personalization stops Copilot applying custom instructions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "If the Enhanced personalization control is turned off at the admin-level, or if the Custom instruction control is turned off at the end-user level, Copilot is stopped from applying custom instructions",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 65,
       "where": "Governance guidance: After rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Turning off Enhanced personalization deletes chat history details after 30 days.",
+      "claim": "Chat history details are deleted after 30 days when Enhanced personalization is turned off at admin level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "If the Enhanced personalization control is turned off at the admin-level, or if the Chat history control is turned off at the end-user level, then all details from chat history are deleted after 30 days.",
@@ -743,7 +743,7 @@
       "n": 66,
       "where": "Why it matters; Governance controls",
       "type": "applicability",
-      "claim": "Enhanced personalization governs consent to the data processing that generates memory.",
+      "claim": "Enhanced personalization governs organisational consent to the data processing required to generate memory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy",
       "quote": "The enhanced personalization control governs the organization's consent to the data processing required to generate memory.",
@@ -754,27 +754,126 @@
       "n": 67,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "The control does not by itself determine agent access to memory through Work IQ MCP, which can have additional organizational policies.",
+      "claim": "Enhanced personalization does not by itself determine which agents can access memory through Work IQ MCP.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy",
-      "quote": "It does not, by itself, determine which agents can access memory through Work IQ MCP. Such access can be subject to additional organizational policies.",
+      "quote": "It does not, by itself, determine which agents can access memory through Work IQ MCP.",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
-      "where": "Open questions",
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Agent access to memory through Work IQ MCP can be governed by additional organisational policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy",
+      "quote": "Access to memory for agents through Work IQ MCP can be governed by additional organizational policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Graph beta APIs are subject to change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
+      "quote": "APIs under the /beta version in Microsoft Graph are subject to change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft does not support using Graph beta APIs in production applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
+      "quote": "Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[0].ui; summary; Governance controls; Open questions",
       "type": "absence",
-      "claim": "The cited Learn memory-retention page does not explicitly explain existing communication memories when Enhanced personalization is disabled.",
+      "claim": "Microsoft Learn documents no admin centre setting for Enhanced personalization.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"communication memory\" retention disabled Enhanced personalization. Read the cited memory-management page and Graph overview; retention guidance covers custom instructions, saved memories and chat history, without naming communication memory.",
+      "quote": "Searched: '\"Enhanced personalization\" \"admin center\" memory control'; '\"Copilot memory\" \"admin center\" \"Enhanced\"'. Read Learn's configure-copilot-admin-center, copilot-personalization-memory and control-enhanced-personalization-privacy pages; no admin UI route documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "The documented tenant memory-generation control is available through Microsoft Graph beta rather than a documented stable API.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Enhanced personalization\" \"v1.0\"'. Read enhancedPersonalizationSetting resource, update and get references and the memory management page. The references document /beta; no stable-version setting operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "front matter: roadmapId",
+      "type": "record",
+      "claim": "The briefing concerns roadmap item 499153.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 499153",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Communication-memory summaries are generated by large language models.",
+      "status": "supported",
+      "source": "Message Center post MC1127234",
+      "quote": "Summaries are generated by large language models (LLMs)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Cost and licensing: Indirect cost; Governance controls",
+      "type": "applicability",
+      "claim": "The memory page documents eDiscovery and Microsoft Graph Explorer as a workflow to export users' memory data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "Admins can use eDiscovery and Microsoft Graph Explorer to search, export, and delete users' memory data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Cost and licensing: Indirect cost; Governance controls",
+      "type": "applicability",
+      "claim": "The memory page documents eDiscovery and Microsoft Graph Explorer as a workflow to delete users' memory data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "Admins can use eDiscovery and Microsoft Graph Explorer to search, export, and delete users' memory data.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T03:13:37.069Z",
+    "at": "2026-12-24T07:01:17.026Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -867,6 +966,12 @@
       "date": "2026-12-14",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

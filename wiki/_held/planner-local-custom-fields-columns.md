@@ -112,18 +112,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 84 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-20"
+  status: "held"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 84
+  confirmed: 83
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "e35cbbd6e47397f62998f1c9f9df6f0b"
 ---
 
@@ -219,8 +221,11 @@ cost: Medium. Users who need to create fields need a qualifying licence beyond M
 impact: Medium. Plan owners with a qualifying Planner licence will use the fields; users with only a Microsoft 365 licence will see and export the values but not edit them.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Scope / absence: Microsoft Learn names no role that manages custom fields. | Found: Local custom fields let plan owners add their own columns, such as text, number, date, or choice, to capture plan-specific information on tasks beyond standard attributes. | Fix: Replace "Microsoft Learn names no role that manages custom fields; the notice names none either" with "Microsoft Learn describes local custom fields as columns that plan owners add; MC1492955 names no dedicated administrative role." Cite https://learn.microsoft.com/planner/microsoft-planner-feature-details and add it to sources. | Source: https://learn.microsoft.com/planner/microsoft-planner-feature-details
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Data exposure / behaviour: Text fields accept user-entered free text. | Found: | Text | Short free text. | | Fix: Add https://support.microsoft.com/planner/custom-fields-in-microsoft-planner to sources for the Text-field description. | Source: https://support.microsoft.com/planner/custom-fields-in-microsoft-planner
 - [supported, minor] Risk assessment: Data exposure; rationale: risk / record: The notice says eDiscovery covers custom field data. | Found: Existing compliance capabilities cover custom field data, including Unified Audit Log, eDiscovery, Microsoft Information Protection through inherited plan-level labels, and Data Lifecycle Management. | Fix: Keep the notice attribution and add: "However, Microsoft's Planner compliance page says Purview eDiscovery and history are supported for basic plans contained by groups; premium plans and non-group plans are not currently supported." Cite https://learn.microsoft.com/planner/planner-security-privacy-compliance and add it to sources.
 -->

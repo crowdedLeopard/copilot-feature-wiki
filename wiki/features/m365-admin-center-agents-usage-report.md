@@ -100,15 +100,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 89
+  claims: 94
+  confirmed: 93
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -214,9 +216,9 @@ cost: Medium. The Microsoft Agent 365 service description lists basic active-use
 impact: Low. Administrators and report readers see it; end users notice nothing because the report observes usage and changes no agent's availability.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Who and where; Open questions / availability: The usage reports overview lists Agent usage as public-cloud available and GCC/GCC High as future releases. | Found: Microsoft Copilot Agent usage | Yes | N/A^1^ | N/A^1^ | N/A^2^ | N/A^2^ N/A^1^: The report will be released in the future. | Fix: After the overview's cloud statement add: 'The Microsoft Agent 365 service description separately marks GCC availability Yes for basic active-user insights in the MAC agent usage report for both Microsoft Services (1P) and Non-Microsoft Services (3P) agents; these Microsoft pages differ.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports
+- [supported, minor] Scope: Who and where; Open questions: government clouds / availability: The usage reports overview lists Agent usage in GCC as a future release. | Found: Microsoft Copilot Agent usage | Yes | N/A^1^ | N/A^1^ | N/A^2^ | N/A^2^ ... N/A^1^: The report will be released in the future. | Fix: After the overview's cloud statement add: 'The Microsoft Agent 365 service description separately marks GCC availability Yes for basic active-user insights in the MAC agent usage report for both Microsoft Services (1P) and Non-Microsoft Services (3P) agents; these Microsoft pages differ.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports
 - [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist recommends deciding report-reader role access, but the controls table has no role-assignment row. | Found: Decide which of the roles Learn lists for usage reports will read this report ... [The controls table contains only name concealment and agent blocking.] | Fix: Remove the first Before rollout checklist bullet ('Decide which of the roles Learn lists for usage reports will read this report, and whether any reader needs user details; two of the listed roles see none.'). Keep the documented role information in Scope and Risk assessment; do not add a controls row.
 -->

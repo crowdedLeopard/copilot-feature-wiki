@@ -105,15 +105,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 80 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 78 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 79
+  claims: 78
+  confirmed: 77
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -208,8 +210,8 @@ cost: Low. The only cost the sources show is admin time; Learn names a supported
 impact: Low. Only administrators who manage Viva features see the new page; users notice when an admin changes a policy that applies to them.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Only administrators who manage Viva features see the new page. | Found: Searched: Viva feature access management admin center visible only administrators roles. Read control-access-admin-center, feature-access-management and manage-access-policies; they specify management permissions, not this exclusive page-visibility rule. | Fix: Replace the impact rationale with: "Low. This change adds an administrative interface; users notice when an admin changes a policy that applies to them."
+- [unsupported, minor] rationale: impact / behaviour: Only administrators who manage Viva features see the new page. | Found: Searched: Viva manage feature access admin center page visible only administrators roles. Read control-access-admin-center, feature-access-management and manage-access-policies; these document management permissions, not this exclusive visibility rule. | Fix: Replace the impact rationale with: "Low. This change adds an administrative interface; users notice when an admin changes a policy that applies to them."
 -->

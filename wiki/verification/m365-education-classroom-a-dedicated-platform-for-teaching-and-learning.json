@@ -3,7 +3,7 @@
   "roadmapId": 580883,
   "title": "Microsoft Classroom: a standalone Microsoft 365 Education app for teaching and learning",
   "status": "verified",
-  "date": "2026-12-14",
+  "date": "2026-12-24",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 56,
-    "confirmed": 56,
+    "claims": 65,
+    "confirmed": 65,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its roadmap dates, licensing statements and Learning Activities controls are supported. Searches found no published Classroom-specific availability control or default, and all cited documentation opened successfully.",
+  "summary": "The briefing is supported by the roadmap record and Microsoft's documentation. Its Learning Activities controls and licensing statements check out, and it correctly leaves Classroom's default availability and specific administration controls open.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Microsoft plans Microsoft Classroom as a new standalone Microsoft 365 teaching and learning experience.",
+      "claim": "Microsoft plans Classroom as a new standalone Microsoft 365 teaching and learning experience.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Classroom is a new, standalone Microsoft 365 experience for teaching and learning",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Classroom brings together Assignments, Classwork, Grades, OneNote Class Notebook, Learning Accelerators and Insights.",
+      "claim": "Classroom is planned as a front door to Assignments, Classwork, Grades, OneNote Class Notebook, Learning Accelerators and Insights.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "It's a front door to familiar Microsoft education tools — Assignments, Classwork, Grades, OneNote Class Notebook, Learning Accelerators and Insights — in one place",
@@ -70,7 +70,7 @@
     },
     {
       "n": 5,
-      "where": "What's changing: personal Home",
+      "where": "What's changing",
       "type": "record",
       "claim": "A personal Home shows educators and students what needs attention across their classes.",
       "status": "supported",
@@ -81,9 +81,9 @@
     },
     {
       "n": 6,
-      "where": "What's changing: Class Home",
+      "where": "What's changing",
       "type": "record",
-      "claim": "A shared Class Home set up by the educator gives each class a common starting point.",
+      "claim": "An educator sets up a shared Class Home as a common starting point for the class.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "a shared Class Home, set up by the educator, gives every class a recognizable starting point.",
@@ -103,29 +103,7 @@
     },
     {
       "n": 8,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: previewDate; summary; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "The preview is targeted for February CY2027.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"February CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: targetDate; What's changing; Scope",
+      "where": "front matter: targetDate; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "General availability is targeted for June CY2027.",
       "status": "supported",
@@ -135,10 +113,32 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: platforms; What's changing; Scope",
+      "n": 9,
+      "where": "front matter: previewDate; summary; What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The roadmap platforms are Android, Desktop, iOS, Mac and Web.",
+      "claim": "Preview is targeted for February CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"February CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "The listed platforms are Android, Desktop, iOS, Mac and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
@@ -147,7 +147,7 @@
     },
     {
       "n": 12,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
@@ -158,152 +158,31 @@
     },
     {
       "n": 13,
-      "where": "front matter: products",
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap product is Microsoft 365.",
+      "claim": "The roadmap record was modified on 2026-11-17T18:36:41.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft 365\"]",
+      "quote": "\"modified\": \"2026-11-17T18:36:41\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: defaultState; Why it matters; Open questions; rationale: impact",
-      "type": "default",
-      "claim": "Microsoft has not stated whether Classroom appears automatically or requires institutional enablement.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft Learn describes Classroom's capabilities and licensing.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft Classroom\" \"default\"; \"Microsoft Classroom\" \"enable\". Read the roadmap, announcement blog, Education portfolio, Education FAQ and Education AI features page; none specifies Classroom's arrival default.",
+      "source": "https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-portfolio",
+      "quote": "It includes capabilities used in Teams today—such as Assignments, Gradebook, Classwork, Learning Accelerators, and Class Notebook ... Microsoft Classroom is included in Microsoft 365 Education A2 through A7.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "Classroom is included in Microsoft 365 Education A2 through A7, supporting the included licensing model.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-portfolio",
-      "quote": "Microsoft Classroom is included in Microsoft 365 Education A2 through A7.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "The announcement blog says Classroom will be available in current A1/A3/A5/A7 at no additional cost starting in 2027.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
-      "quote": "Nov 11, 2026\nMicrosoft Classroom will be available in current A1/A3/A5/A7 at no additional cost starting next year",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The blog says Classroom is included in A2 and above for future SKUs starting in January 2028.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
-      "quote": "included in A2 and above for future SKUs starting in Jan 2028.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "Cost and licensing: Licence; Scope: Licences",
-      "type": "licensing",
-      "claim": "The portfolio comparison table lists Classroom for MA2, MA3, MA5 and MA7 but not MA0.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-portfolio",
-      "quote": "| Learning and instruction | MA0 | MA2 | MA3 | MA5 | MA7 |\n| Microsoft Classroom |  | ✅ | ✅ | ✅ | ✅ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[0]; What's changing; Why it matters; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no Classroom-specific availability control for the tenant or selected users or groups.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft Classroom\" availability admin enable disable default policy controls Graph PowerShell 2027; \"Microsoft Classroom\" \"enable\"; \"Microsoft Classroom\" \"Graph\" availability. Read Education AI features, portfolio, FAQ and announcement; no Classroom switch or availability API found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[0].note; Why it matters; Governance controls",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The blog says Classroom will use familiar Microsoft 365 Education administration experiences for supported availability and policy controls.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
-      "quote": "For IT administrators, Microsoft Classroom will use familiar Microsoft 365 Education administration experiences for supported availability and policy controls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
-      "type": "admin-path",
-      "claim": "Learning Activities is controlled in Microsoft 365 admin center at Settings > Org settings > Services > Learning Activities > Turn on Learning Activities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
-      "quote": "go to Settings > Org settings.\n2. In the Services tab, select Learning Activities.\n3. In the Learning Activities panel, check or uncheck Turn on Learning Activities.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "PATCH /v1.0/servicePrincipals/{id} sets the Learning Activities service principal's accountEnabled property.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
-      "quote": "Invoke-MgGraphRequest -Uri \"/v1.0/servicePrincipals/$($ServicePrincipal.value.id)\" -Method PATCH -Body @{ 'accountEnabled' = $false }",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "The Learning Activities service principal has AppId 22d27567-b3f0-4dc2-9ec2-46ed368ba538.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
-      "quote": "$ServicePrincipal = Invoke-MgGraphRequest -Uri \"/v1.0/servicePrincipals?`$filter=AppId eq '22d27567-b3f0-4dc2-9ec2-46ed368ba538'\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "Setting accountEnabled to false on that service principal disables Learning Activities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
-      "quote": "To disable Learning Activities:\nAdmins can disable access for all users in PowerShell.\nInvoke-MgGraphRequest -Uri \"/v1.0/servicePrincipals/$($ServicePrincipal.value.id)\" -Method PATCH -Body @{ 'accountEnabled' = $false }",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[1].note; Governance controls table",
-      "type": "absence",
-      "claim": "The Education AI features page does not list Classroom among Learning Activities entry points.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft Classroom\" \"enable\". Read the Education AI features page's complete Learning Activities list: web app, Teach, Teams Classwork and Assignments, Study Guide in Copilot Notebooks, Study and Learn agent, direct URL; Classroom is not listed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "The planned Classroom experience includes Reflect, Teach in Copilot and Learning Activities.",
+      "claim": "The announcement includes Reflect among the tools Classroom will bring together.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
       "quote": "Classroom will bring together Assignments, Classwork, Grades, OneNote Class Notebook, Learning Accelerators, Insights, Reflect, Teach in Copilot, and Learning Activities.",
@@ -311,21 +190,43 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Why it matters",
+      "n": 16,
+      "where": "What's changing; Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "Educators can use the Study and Learn Agent directly in Assignments in the planned experience.",
+      "claim": "Teach in Copilot is planned inside Classroom.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
-      "quote": "Educators can also use the Study and Learn Agent directly in Assignments, and students will have access to Learning Activities in Classroom as well.",
+      "quote": "Teach, Microsoft's AI-powered planning workspace for educators, will be available inside Microsoft Classroom alongside the classroom tools educators already use.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing: web and apps",
+      "n": 17,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "behaviour",
+      "claim": "Classroom will include Learning Activities for students.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
+      "quote": "students will have access to Learning Activities in Classroom as well.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The announcement says educators can use the Study and Learn Agent directly in Assignments.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
+      "quote": "Educators can also use the Study and Learn Agent directly in Assignments",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
       "type": "availability",
-      "claim": "The blog plans web access and dedicated mobile and desktop apps for Classroom.",
+      "claim": "The blog plans web availability for Classroom.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
       "quote": "It will be available on the web and with dedicated mobile and desktop apps.",
@@ -333,7 +234,18 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 20,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The blog plans dedicated mobile and desktop Classroom apps.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
+      "quote": "It will be available on the web and with dedicated mobile and desktop apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Classroom does not replace Teams for Education or Microsoft 365 LTI.",
@@ -344,18 +256,7 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Learn says customers can continue using Teams Assignments and other education experiences as today.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-portfolio",
-      "quote": "Microsoft Classroom doesn't replace Teams education capabilities; customers can continue using Teams Assignments and other education experiences as they do today.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
+      "n": 22,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Classroom builds on Microsoft 365 Education identity foundations.",
@@ -366,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 23,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Classroom builds on existing Microsoft 365 Education class-membership foundations.",
+      "claim": "Classroom builds on Microsoft 365 Education class membership foundations.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
       "quote": "It builds on familiar Microsoft 365 Education foundations for identity, class membership, storage, and administration",
@@ -377,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 24,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Classroom builds on existing Microsoft 365 Education storage foundations.",
+      "claim": "Classroom builds on Microsoft 365 Education storage foundations.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
       "quote": "It builds on familiar Microsoft 365 Education foundations for identity, class membership, storage, and administration",
@@ -388,10 +289,21 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What's changing; Risk assessment: Data exposure; Scope; Governance guidance",
+      "n": 25,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The blog names School Data Sync for Classroom class and roster provisioning.",
+      "claim": "Classroom builds on Microsoft 365 Education administration foundations.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
+      "quote": "It builds on familiar Microsoft 365 Education foundations for identity, class membership, storage, and administration",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Risk assessment: Data exposure; Scope: Prerequisites; Governance guidance",
+      "type": "behaviour",
+      "claim": "The blog names School Data Sync for class and roster provisioning.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
       "quote": "including class and roster provisioning through School Data Sync.",
@@ -399,8 +311,19 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing; Scope; Governance guidance: Before rollout",
+      "n": 27,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Customers can continue using Teams Assignments and other existing education experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-portfolio",
+      "quote": "Microsoft Classroom doesn't replace Teams education capabilities; customers can continue using Teams Assignments and other education experiences as they do today.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Scope: Rollout; Governance guidance: Before rollout",
       "type": "availability",
       "claim": "Administrators can register for the Classroom preview at https://aka.ms/classroompreview.",
       "status": "supported",
@@ -410,32 +333,87 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "What's changing: blog preview timing",
+      "n": 29,
+      "where": "What's changing",
       "type": "date",
-      "claim": "The blog describes the preview as planned for early 2027.",
+      "claim": "The announcement describes the preview as planned for early 2027.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
-      "quote": "join the Microsoft Classroom preview, planned for early 2027.",
+      "quote": "Sign up for the Microsoft Classroom preview, planned for early 2027",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not described storage for Classroom-specific content such as Class Home layouts.",
+      "n": 30,
+      "where": "front matter: defaultState; Why it matters; Open questions; rationale: impact",
+      "type": "default",
+      "claim": "Microsoft has not stated whether Classroom appears automatically or requires institution enablement.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Microsoft Classroom\" Class Home storage administrator roles audit; \"Microsoft Classroom\" \"Class Home\" storage. Read portfolio, FAQ and announcement including the SharePoint Groups reply; none specifies storage of Class Home layouts.",
+      "quote": "Searched: \"Microsoft Classroom\" \"default\" \"availability\"; read the roadmap, announcement, Education portfolio and FAQ. None states automatic availability or required admin enablement for Classroom.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 31,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The sources do not say existing Teams for Education behaviour changes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Classroom availability admin controls default enable disable Graph PowerShell Class Home storage roles; read roadmap, announcement and portfolio. They describe another option and continued Teams use, not a change to existing Teams behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0]; What's changing; Why it matters; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "Learn does not document a Classroom-specific UI or API availability control for the tenant, users or groups.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft Classroom\" enable disable Microsoft Graph PowerShell admin center; read Education AI features, portfolio, FAQ, and announcement. No Classroom-specific availability path, API or application identifier was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].note; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "The blog says Classroom will use familiar Microsoft 365 Education administration experiences for availability and policy controls.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
+      "quote": "For IT administrators, Microsoft Classroom will use familiar Microsoft 365 Education administration experiences for supported availability and policy controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described the storage location for Classroom-specific content such as Class Home layouts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft Classroom\" \"Class Home\" storage admin roles; read announcement, portfolio and FAQ. The blog names storage foundations and, in a Microsoft reply, SharePoint Groups, but not where Class Home layouts are stored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "Classroom-specific admin roles are not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft Classroom\" \"Class Home\" storage admin roles; Microsoft Classroom availability admin controls default enable disable Graph PowerShell Class Home storage roles. Read announcement, Education AI features, portfolio and FAQ; no Classroom admin role was named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "Risk assessment: Security & identity",
       "type": "availability",
-      "claim": "The Education FAQ permits eligible students aged 13 and older to access Copilot Chat subject to institutional controls.",
+      "claim": "Eligible students aged 13 and older can access Copilot Chat subject to institution-managed controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-frequently-asked-questions",
       "quote": "Eligible students ages 13 and older can access Copilot Chat, subject to institution-managed age, licensing, and administrative controls.",
@@ -443,7 +421,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 37,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
       "claim": "Institutions must enable Copilot Chat for students before they can access experiences such as the Study and Learn Agent.",
@@ -454,21 +432,21 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 38,
       "where": "Risk assessment: Autonomy & actions",
       "type": "default",
       "claim": "Learning Activities is enabled by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
-      "quote": "Learning Activities are enabled by default, and available in the following places:",
+      "quote": "Learning Activities are enabled by default",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 39,
       "where": "Risk assessment: Autonomy & actions",
       "type": "default",
-      "claim": "Learning Activities generation is not available by default for students aged 13 to 17.",
+      "claim": "Activity generation is not available by default to students aged 13 to 17.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "Activity generation is not available by default for students aged 13 to 17.",
@@ -476,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 40,
       "where": "Risk assessment: Autonomy & actions",
       "type": "availability",
-      "claim": "Learning Activities generation is not available for students under 13.",
+      "claim": "Activity generation is not available for students under 13.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "Activity generation is not available for students under age 13.",
@@ -487,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 41,
       "where": "Risk assessment: Autonomy & actions",
       "type": "default",
-      "claim": "Practice of educator-shared activities is available by default to eligible students, including those under 18.",
+      "claim": "Practising activities shared by an educator is available by default to eligible students, including those under 18.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "Practice of activities shared by an educator is available by default for eligible students, including students under age 18.",
@@ -498,18 +476,18 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 42,
       "where": "Risk assessment: Autonomy & actions; Governance controls",
       "type": "default",
-      "claim": "Teach is enabled by default for eligible faculty with Copilot Chat enabled.",
+      "claim": "Teach is enabled by default for faculty with Copilot Chat enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
-      "quote": "Teach is available to users with the following SKUs assigned and Microsoft Copilot Chat enabled:\nMicrosoft 365 A1/A3/A5 for Faculty/Staff\nOffice 365 A1/A1 Plus/A3/A5 for Faculty/Staff\nTeach is enabled by default",
+      "quote": "Teach is available to users with the following SKUs assigned and Microsoft Copilot Chat enabled: ... Teach is enabled by default",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 43,
       "where": "Risk assessment: Autonomy & actions; Governance controls",
       "type": "applicability",
       "claim": "Microsoft documents removing Copilot Chat access as the way to disable Teach.",
@@ -520,32 +498,109 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Scope: Prerequisites",
-      "type": "absence",
-      "claim": "Classroom-specific admin roles are not yet documented.",
+      "n": 44,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model matches Learn's statement that Classroom is included in Microsoft 365 Education A2 through A7.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft Classroom\" Class Home storage administrator roles audit; \"Microsoft Classroom\" availability admin enable disable default policy controls Graph PowerShell 2027. Read Education portfolio, FAQ, AI features and announcement; none names a Classroom admin role.",
+      "source": "https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-portfolio",
+      "quote": "Microsoft Classroom is included in Microsoft 365 Education A2 through A7.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The portfolio table lists Classroom for MA2, MA3, MA5 and MA7.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-portfolio",
+      "quote": "| Learning and instruction | MA0 | MA2 | MA3 | MA5 | MA7 |\n| Microsoft Classroom |  | ✅ | ✅ | ✅ | ✅ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing; Scope: Licences",
+      "type": "licensing",
+      "claim": "The portfolio table does not list Classroom for MA0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-portfolio",
+      "quote": "| Learning and instruction | MA0 | MA2 | MA3 | MA5 | MA7 |\n| Microsoft Classroom |  | ✅ | ✅ | ✅ | ✅ |",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "The portfolio page publishes no separate Classroom price or meter.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Education FAQ also names A2 through A7 for Classroom.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft Classroom\" licensing pricing meter A2 A7. Read the full Education portfolio page and Education FAQ; they describe Classroom as included and publish no separate Classroom price or meter.",
+      "source": "https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-frequently-asked-questions",
+      "quote": "Microsoft Classroom is available across Microsoft 365 Education A2-A7.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The announcement says Classroom will be available in current A1/A3/A5/A7 at no additional cost.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
+      "quote": "Microsoft Classroom will be available in current A1/A3/A5/A7 at no additional cost starting next year",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "date",
+      "claim": "The announcement's current-suite availability starts in 2027.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
+      "quote": "Nov 11, 2026 ... Microsoft Classroom will be available in current A1/A3/A5/A7 at no additional cost starting next year",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The announcement names A2 and above for future SKUs.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
+      "quote": "included in A2 and above for future SKUs starting in Jan 2028.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "date",
+      "claim": "The announcement dates future-SKU inclusion from January 2028.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
+      "quote": "included in A2 and above for future SKUs starting in Jan 2028.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The portfolio page publishes no separate Classroom price or meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft Classroom\" price meter pricing; read the full Education portfolio page and FAQ plus the announcement. The portfolio states suite inclusion but provides no Classroom-specific price or usage meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
       "where": "Cost and licensing: Related timing",
       "type": "date",
-      "claim": "The portfolio updates take effect at the institution's first renewal or extension on or after 1 January 2028.",
+      "claim": "The updated lineup takes effect at an institution's first renewal or extension on or after 1 January 2028.",
       "status": "supported",
       "source": "https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-portfolio",
       "quote": "All portfolio updates take effect at an institution's first contract renewal, extension, or new agreement on or after January 1, 2028.",
@@ -553,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 54,
       "where": "Cost and licensing: Related timing",
       "type": "date",
-      "claim": "Office 365 A1 retires on 1 January 2028.",
+      "claim": "The portfolio page gives 1 January 2028 as the Office 365 A1 retirement date.",
       "status": "supported",
       "source": "https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-portfolio",
       "quote": "Office 365 A1 will be retired on January 1, 2028.",
@@ -564,10 +619,54 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 55,
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Learning Activities is controlled in Microsoft 365 admin center at Settings > Org settings > Services > Learning Activities > Turn on Learning Activities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
+      "quote": "In the Microsoft 365 admin center ... go to Settings > Org settings. ... In the Services tab, select Learning Activities. ... In the Learning Activities panel, check or uncheck Turn on Learning Activities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /v1.0/servicePrincipals/{id} with accountEnabled set to false disables the Learning Activities service principal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
+      "quote": "Invoke-MgGraphRequest -Uri \"/v1.0/servicePrincipals/$($ServicePrincipal.value.id)\" -Method PATCH -Body @{ 'accountEnabled' = $false }",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "The documented Learning Activities service principal is found using AppId 22d27567-b3f0-4dc2-9ec2-46ed368ba538.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
+      "quote": "$ServicePrincipal = Invoke-MgGraphRequest -Uri \"/v1.0/servicePrincipals?`$filter=AppId eq '22d27567-b3f0-4dc2-9ec2-46ed368ba538'\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[1].note; Governance guidance: After rollout; Open questions",
+      "type": "absence",
+      "claim": "Learn does not yet list Classroom among Learning Activities surfaces or confirm how these existing controls operate inside Classroom.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Classroom availability admin controls default enable disable Graph PowerShell Class Home storage roles; read Education AI features, Manage Copilot Chat, portfolio, FAQ and announcement. Learn's Learning Activities surface list omits Classroom.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
       "where": "controls[1].governs and scope; Governance controls",
       "type": "applicability",
-      "claim": "The Learning Activities setting governs the entire organisation.",
+      "claim": "The Learning Activities setting applies across the entire organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "This setting applies to your entire organization.",
@@ -575,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Governance controls: Learning Activities scope",
-      "type": "behaviour",
-      "claim": "The Learning Activities setting cannot be enabled or disabled for specific users or groups.",
+      "n": 60,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Learning Activities cannot be enabled or disabled for specific users or groups through this setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "You can’t enable or disable Learning Activities for specific users or groups.",
@@ -586,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Governance controls: propagation",
+      "n": 61,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Learning Activities setting changes may take up to 24 hours to take effect.",
+      "claim": "Learning Activities setting changes may take up to 24 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "Changes may take up to 24 hours to take effect across your organization.",
@@ -597,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Governance controls: admin roles",
+      "n": 62,
+      "where": "Governance controls",
       "type": "role",
-      "claim": "The Learning Activities admin-centre setting requires the Global admin or Office Apps admin role.",
+      "claim": "Managing the Learning Activities admin-centre setting requires Global admin or Office Apps admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "You must be a Global admin or Office Apps admin to manage this setting.",
@@ -608,10 +707,21 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Governance controls: Copilot Chat",
+      "n": 63,
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "Manage Copilot Chat documents blocking Copilot through Integrated Apps as a tenant-wide control that can be scoped to specific users or groups.",
+      "claim": "Manage Copilot Chat describes blocking Copilot through Integrated Apps as a tenant-wide control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage",
+      "quote": "Blocking Copilot through Integrated Apps is a tenant-wide control",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The Integrated Apps Copilot block can be scoped to specific users or groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage",
       "quote": "Blocking Copilot through Integrated Apps is a tenant-wide control that you can scope to specific users or groups, including licensed users.",
@@ -619,37 +729,26 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "What's changing: Learn documentation; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The Education FAQ also describes Classroom and states availability across Microsoft 365 Education A2-A7.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-frequently-asked-questions",
-      "quote": "Educators can organize classwork, manage assignments and grades, and use the Teach module, while students can access the Study and Learn Agent.\nMicrosoft Classroom is available across Microsoft 365 Education A2-A7.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Cost and licensing: Licence; Open questions",
-      "type": "licensing",
-      "claim": "The blog distinguishes current licence generations from future SKUs, rather than describing A1 and A2 as the same offer.",
+      "n": 65,
+      "where": "Risk assessment: Change & support",
+      "type": "availability",
+      "claim": "Early Classroom testing is offered through a preview programme.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/educationblog/introducing-microsoft-classroom-a-new-experience-built-for-teaching-and-learning/4571185",
-      "quote": "Microsoft Classroom will be available in current A1/A3/A5/A7 at no additional cost starting next year, and included in A2 and above for future SKUs starting in Jan 2028.",
+      "quote": "Want early access? Sign up for the Microsoft Classroom preview, planned for early 2027, at https://aka.ms/classroompreview.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T10:22:14.484Z",
+    "at": "2026-12-24T07:01:19.719Z",
     "summary": {
       "links": 6,
-      "unreachable": 4,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -665,23 +764,23 @@
       },
       {
         "url": "https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-portfolio",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-frequently-asked-questions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/manage",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -690,7 +789,7 @@
         "side": "ui",
         "governs": "Whether Learning Activities is available to users across the organisation",
         "docs": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Org settings",
@@ -698,22 +797,16 @@
           "Learning Activities",
           "Turn on Learning Activities"
         ],
-        "missing": [
-          "Settings",
-          "Org settings",
-          "Services",
-          "Learning Activities",
-          "Turn on Learning Activities"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether Learning Activities is available to users across the organisation",
         "docs": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/servicePrincipals",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -727,6 +820,12 @@
     },
     {
       "date": "2026-11-26",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"

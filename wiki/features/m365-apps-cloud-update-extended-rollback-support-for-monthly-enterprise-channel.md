@@ -98,15 +98,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-24"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
+  claims: 68
+  confirmed: 67
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -205,8 +207,8 @@ cost: Low. Cloud update comes with the Microsoft 365 and Office 365 plans its re
 impact: Low. Only admins who use rollback, and the users of devices they roll back, notice the change.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Extended rollback does not change what data the apps can reach. | Found: Searched: Microsoft 365 Apps cloud update rollback data access permissions data exposure. Read Pause and rollback, Enhancements, Requirements, Prepare, and returned data-access excerpts; none states that rollback preserves application data reach. | Fix: Replace the Data exposure bullet with: 'The feature changes which Microsoft 365 Apps build a device runs.' Remove 'No change' and 'not what data the apps can reach'.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Extended rollback does not change what data the apps can reach. | Found: Searched: Microsoft 365 Apps cloud update rollback data access permissions data exposure. Read Pause and rollback, Enhancements, Requirements, Prepare, and returned access-policy and app-permission excerpts; none states that rollback preserves application data reach. | Fix: Replace the Data exposure bullet with 'The feature changes which Microsoft 365 Apps build a device runs.' Remove 'No change' and 'not what data the apps can reach'.
 -->
