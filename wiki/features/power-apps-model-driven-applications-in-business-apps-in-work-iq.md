@@ -129,13 +129,13 @@ controls:
     scope: "agent"
     ui:
       surface: "Copilot Studio (maker)"
-      path: "agent > Build > Tools > Work IQ > Sources > Business Apps"
+      path: "agent > Build > Plugins > Work IQ > Sources > Business Apps"
       docs: "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq"
     api: null
     note: "Per-agent workload selection. Business Apps is not selected by default according to Work IQ key features; clear it under Sources to remove the workload."
 confidence: "high"
 created: "2026-11-18"
-updated: "2026-12-13"
+updated: "2026-12-24"
 roadmapModified: "2026-11-26T00:16:54"
 changes:
   - date: "2026-11-18"
@@ -178,19 +178,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 118 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 110 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 8
+  - date: "2026-12-24"
+    note: "Correction: the Copilot Studio row's path now reads Build > Plugins > Work IQ, as the Copilot Studio Work IQ article gives it, instead of Build > Tools."
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
+version: 9
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-24"
-  version: 8
+  version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 110
-  confirmed: 109
+  confirmed: 110
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "97c2b42225e317d7de84eb4c8d18143a"
+  contradicted: 0
+  attempts: 0
+  hash: "6a5ff5aaecba66bbf1b6735fba5d0512"
 ---
 
 ## What's changing
@@ -283,7 +287,7 @@ The cost page says one request can involve several tool calls and reasoning step
 <tr><td data-label="Control"><strong>Availability of the Work IQ MCP server</strong><br><small>Tenant</small><br><small class="controls__note">AI Administrator. Applies to the whole server. The Copilot Studio Work IQ page says allowing or disallowing MCP servers might not yet be available in your region.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Block <a href="https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which applications can access an environment's data</strong><br><small>Environment</small><br><small class="controls__note">Power Platform Administrator. The request body sets access to 1 (Blocked), or 0 (Allowed). After Save, return to the environment and select the applications you want to block from accessing the environment.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Identity &amp; access › App Access Control › environment › Enable › Save <a href="https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH &lt;organization-url&gt;/api/data/v9.2/applications(&lt;application-id&gt;)</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/application" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a model-driven app shares its data with Work IQ</strong><br><small>App</small><br><small class="controls__note">Maker setting; save and publish after changing. User page requires Default or On. Maker article labels it Microsoft Copilot in model-driven apps. Request body sets AppUniqueName, SettingName (m365copilotmodelappenabled), Value.</small></td><td data-label="Admin UI"><strong>Power Apps (maker)</strong><br>Apps › app › Edit › Settings › Features › Enable Microsoft 365 Copilot in model-driven apps <a href="https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST &lt;organization-url&gt;/api/data/v9.2/SaveSettingValue</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether a Copilot Studio agent can use the Business Apps workload</strong><br><small>Agent</small><br><small class="controls__note">Per-agent workload selection. Business Apps is not selected by default according to Work IQ key features; clear it under Sources to remove the workload.</small></td><td data-label="Admin UI"><strong>Copilot Studio (maker)</strong><br>agent › Build › Tools › Work IQ › Sources › Business Apps <a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether a Copilot Studio agent can use the Business Apps workload</strong><br><small>Agent</small><br><small class="controls__note">Per-agent workload selection. Business Apps is not selected by default according to Work IQ key features; clear it under Sources to remove the workload.</small></td><td data-label="Admin UI"><strong>Copilot Studio (maker)</strong><br>agent › Build › Plugins › Work IQ › Sources › Business Apps <a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -309,11 +313,9 @@ cost: Variable. Learn says charges follow the experience used: Copilot Credits f
 impact: Medium. Users of model-driven apps in environments where Work IQ is on notice it first. Learn says it is on by default only in new public production environments, and has deferred switching on existing ones.
 -->
 
-<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[5].ui; Governance controls table / admin-path: Business Apps workload selection is under Copilot Studio > agent > Build > Tools > Work IQ > Sources > Business Apps. | Found: On the **Build** tab, under **Plugins**, select **Work IQ**. | Fix: Replace controls[5].ui.path and the matching table path with 'agent > Build > Plugins > Work IQ > Sources > Business Apps'. The cited article now places Work IQ under Plugins, not Tools. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: App Access is reached in Power Platform admin center > Security > Identity & access > App Access Control > environment > Enable > Save. | Found: Select **Enable**, and then select **Save**. 6. Return to the environment and select the applications you want to block from accessing the environment. | Fix: Complete controls[3].ui.path and the matching table path as 'Security > Identity & access > App Access Control > environment > Enable > Save > environment > application'. The existing note already explains that the selected applications are those to block. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access
-- [supported, minor] controls[5].note; Scope: Copilot Studio; Governance controls table / default: The Work IQ key-features section says Business Apps is not selected by default. | Found: **Business Apps** isn't selected by default. ... All available workloads are selected by default. | Fix: After the existing Business Apps default statement, add: 'The same article also says all available workloads are selected by default; verify the selection in your agent.' The Agent 365 tooling-servers-overview article also explicitly supports the Business Apps exception. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
+- [supported, minor] controls[2].note; Risk assessment: Security & identity / applicability: The MCP block applies to the whole server. | Found: This control applies to the entire Work IQ MCP server, separate from Copilot audience settings or App Access. | Fix: After 'Applies to the whole server', add: 'The Agent 365 management article limits blocking to governed Agent 365 and Microsoft 365 admin center pathways; it does not automatically disable the underlying API or service endpoint outside that path.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers, which states that qualification. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access
+- [supported, minor] controls[5].note; Scope: Copilot Studio / default: The Work IQ key features section says Business Apps is not selected by default. | Found: **Business Apps** isn't selected by default. | Fix: Add after the Business Apps default sentence: 'The same article also says all available workloads are selected by default in its introduction and workload-selection section; check the agent's Sources selection rather than assuming either default.' The cited Agent 365 server-options article separately confirms the Business Apps exception. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
 -->

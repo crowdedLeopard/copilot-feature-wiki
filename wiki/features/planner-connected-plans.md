@@ -100,15 +100,17 @@ changes:
     note: "Corrected: default state is now user-opt-in, citing Microsoft's connected-plans instructions; the connection gap narrowed to what non-members see; the autonomy statement and risk rationale narrowed to the roadmap's description."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-15"
+  date: "2026-12-24"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0

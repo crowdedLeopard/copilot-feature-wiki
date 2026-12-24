@@ -31,6 +31,9 @@ sources:
   - title: "License options for Microsoft Copilot"
     url: "https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-licensing"
     kind: "learn"
+  - title: "License options for Microsoft Copilot"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-license-options"
+    kind: "learn"
   - title: "Microsoft Copilot overview"
     url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
     kind: "learn"
@@ -68,7 +71,7 @@ controls:
     note: "Requires at least License Administrator or User Administrator. Governs access to the licensed Microsoft 365 Copilot (Premium) features, not this capability separately; removing the add-on does not remove all Basic Copilot access."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-11-19"
+updated: "2026-12-24"
 roadmapModified: "2026-11-03T00:14:11"
 changes:
   - date: "2026-11-19"
@@ -95,19 +98,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-24"
+    note: "Corrected the brand kit prerequisites: the governance page lists mail-enabled security groups for brand managers and users, not an organisation assets library; cited the licence options page for government plans."
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-24"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 72
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "c6d67a5490105669ca89bd76925a7af9"
+  contradicted: 0
+  attempts: 0
+  hash: "1c00ace6681c1264959adc4655752b75"
 ---
 
 ## What's changing
@@ -128,7 +135,7 @@ The main practical risk is a mismatch of expectations: the roadmap says Launched
 
 **Data exposure**
 - Copilot reads and rewrites the content of the open deck, and the brand kit option brings organisation assets into the deck. Microsoft's government cloud overview says Microsoft Copilot operates within the customer's U.S. government cloud tenant and that prompts, responses and generated content stay in the government cloud. That statement is about Copilot generally, not this capability.
-- The brand kit governance page lists an organisation assets library as a prerequisite for brand kits. Whether brand kits work in DoD is an open question.
+- The brand kit governance page lists mail-enabled security groups for brand managers and users. Whether brand kits work in DoD is an open question.
 
 **Security & identity**
 - Access follows the Microsoft 365 Copilot licence, which the service description says is required for this feature. Licence assignment is the control to use, and it governs access to the licensed Microsoft 365 Copilot (Premium) features, not this capability on its own; removing the add-on does not remove all Basic Copilot access ([Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview)).
@@ -153,7 +160,7 @@ The licence options page lists eligible plans and no price, and neither it nor t
 - **Users:** Microsoft 365 Copilot (Premium) users, per the roadmap item. The licence options page lists the eligible DoD plans for the add-on.
 - **Rollout:** status Launched, target October CY2026, General Availability. The service description lists DoD as not currently available for Edit with Copilot.
 - **Roles:** at least License Administrator or User Administrator to assign licences.
-- **Prerequisites for brand kits:** the brand kit governance page lists an organisation assets library and mail-enabled security groups for brand managers and users. Its page does not say whether these apply in DoD.
+- **Prerequisites for brand kits:** the brand kit governance page lists mail-enabled security groups for brand managers and users. Its page does not say whether these apply in DoD.
 
 ## Governance guidance
 
@@ -198,16 +205,8 @@ cost: Medium. Microsoft documents Microsoft Copilot as an add-on licence in DoD 
 impact: Medium. Licensed Copilot users in DoD tenants who build or revise decks will notice it; users without the add-on licence will not.
 -->
 
-<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment / Data exposure; Scope / Prerequisites for brand kits / applicability: The brand kit governance page lists an organization assets library as a prerequisite for brand kits. | Found: Before users can create and publish brand kits, complete the following prerequisites: Make sure that you're an administrator with the privileges required to manage groups and policy configurations. Create a separate mail-enabled security group for brand managers | Fix: Remove 'an organisation assets library and' from Scope / Prerequisites for brand kits. Replace the first sentence of the second Data exposure bullet with 'The brand kit governance page lists mail-enabled security groups for brand managers and users.' The current prerequisites list contains the administrator and two groups, not an assets library; connecting a library is a separate section. Retain the DoD caveats. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment / Data exposure; rationale: risk / behaviour: Copilot uses the open presentation's context to generate or rewrite content directly in the presentation. | Found: It understands document context, can perform multi-step tasks, and generates or edits content directly within PowerPoint | Fix: Cite https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7 after the sentence about reading and rewriting the open deck and add it to sources. Retain the DoD availability caveat. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
-- [supported, minor] licensing.notes; Risk assessment / Security & identity; Governance controls; rationale: impact / licensing: The service description requires a Microsoft 365 Copilot licence for Edit with Copilot, supporting Premium-only access guidance. | Found: Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: After the licence requirement, add: 'The Microsoft Copilot overview also lists creating and editing PowerPoint presentations, including deck-wide formatting changes, under Microsoft 365 Copilot (Basic), without the add-on; confirm the entitlement for this DoD release.' Cite https://learn.microsoft.com/copilot/plan/copilot-overview. Replace the impact rationale's 'users without the add-on licence will not' with 'confirm the scope for users without the add-on because the overview also documents Basic PowerPoint creation and editing'. Keep the roadmap and service-description requirements attributed. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [supported, minor] licensing.notes; Cost and licensing; rationale: cost / licensing: The licence options documentation lists Microsoft Copilot as an add-on in GCC, GCC High and DoD. | Found: Microsoft Copilot is available as an add-on in Government Community Cloud (GCC), Government Community Cloud High (GCC High), and Department of Defense (DoD) environments for the following plans. | Fix: Cite https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses for the government-cloud add-on statement and add it to sources. The Learn search excerpt supplies the explicit government list; the currently cited licensing URL fetches 'What you need to use Microsoft Copilot' without that list. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
-- [supported, minor] licensing.notes; Cost and licensing; Scope / Users / licensing: The licence options documentation describes eligible government plans for the Copilot add-on. | Found: The following plans are eligible prerequisite licenses for Microsoft Copilot. | Fix: Cite https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses for the eligible-government-plan statement and add it to sources. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
-- [supported, minor] Risk assessment / Autonomy & actions / behaviour: A single prompt can change text across multiple slides. | Found: Complex reasoning and audience adaptation: "Update slides 4-6 for a UK audience." | Fix: Cite https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7 after the sentence about one prompt changing multiple slides and add it to sources. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
-- [supported, minor] Risk assessment / Autonomy & actions / behaviour: A prompt can apply layout changes throughout a presentation. | Found: Ask it to reformat your presentation to match the branded template style, applying consistent colors, fonts, and layouts throughout | Fix: Cite https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7 after the sentence about one prompt changing multiple slides and add it to sources. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
-- [supported, minor] Risk assessment / Autonomy & actions / behaviour: A prompt can apply branded template styling across a presentation. | Found: Ask it to reformat your presentation to match the branded template style, applying consistent colors, fonts, and layouts throughout | Fix: Replace the sentence with 'A single prompt can change text across multiple slides and apply presentation-wide layout and branded template styling; the brand compliance check is the roadmap's description.' Cite https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7 and add it to sources. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: One prompt can request changes across multiple slides, including deck-wide branded formatting. | Found: Complex reasoning and audience adaptation: "Update slides 4-6 for a UK audience." ... Ask it to reformat your presentation to match the branded template style, applying consistent colors, fonts, and layouts throughout | Fix: Add the source 'Edit with Copilot in PowerPoint' at https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7 for the sentence about a single prompt changing multiple slides. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
 -->

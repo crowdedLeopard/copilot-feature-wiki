@@ -88,15 +88,17 @@ changes:
     note: "Corrected: Microsoft Learn does describe smart backgrounds (themed backgrounds with suggestions based on the plan's name or content); replaced the Data exposure bullet and the risk rationale to match."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-23"
+  date: "2026-12-24"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 43
+  claims: 44
+  confirmed: 44
   unconfirmed: 0
   contradicted: 0
   attempts: 0

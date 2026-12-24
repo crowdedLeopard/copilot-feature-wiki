@@ -112,15 +112,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -218,8 +220,8 @@ cost: None. Microsoft's Planner service description lists percent complete in th
 impact: Medium. Plan owners and team members who track work in Planner on the web notice a new way to report progress; administrators have nothing to switch.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Completing a Planner task can trigger a Power Automate flow, supporting the conditional warning about setting 100%. | Found: When a task is completed Operation ID: OnCompleteTask_V3 This operation triggers when a task is completed. | Fix: Add https://learn.microsoft.com/connectors/planner/ to sources and cite its 'When a task is completed' section beside the completion-flow warning. Keep the condition that the new column's mapping to percentComplete is unconfirmed. | Source: https://learn.microsoft.com/connectors/planner/
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Completing a Planner task can trigger a Power Automate flow, supporting the conditional warning about setting 100%. | Found: ### When a task is completed - Operation ID: - OnCompleteTask_V3 This operation triggers when a task is completed. | Fix: Add https://learn.microsoft.com/connectors/planner/ to sources and cite its 'When a task is completed' section beside the completion-flow warning. Keep the condition that the new column's mapping to percentComplete is unconfirmed. | Source: https://learn.microsoft.com/connectors/planner/
 -->

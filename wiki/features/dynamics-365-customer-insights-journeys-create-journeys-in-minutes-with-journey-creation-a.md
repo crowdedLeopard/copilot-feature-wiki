@@ -134,7 +134,7 @@ controls:
     note: "AI Hub prerequisite; an environment group rule can also govern it. The request body sets aipromptsenabled to true to enable AI prompts."
 confidence: "high"
 created: "2026-11-17"
-updated: "2026-12-13"
+updated: "2026-12-24"
 roadmapModified: "2026-10-22T22:58:40"
 changes:
   - date: "2026-11-17"
@@ -181,19 +181,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 105 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 8
+  - date: "2026-12-24"
+    note: "Corrected: the EU Data Boundary sentence now says EU processing for Claude Opus 5.5 and Sonnet 5.5 requires selecting Models hosted within the EU and disabling flex routing."
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
+version: 9
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-24"
-  version: 8
+  version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 105
-  confirmed: 104
+  claims: 106
+  confirmed: 106
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "96094e37593d364889700d989b7fabb7"
+  contradicted: 0
+  attempts: 0
+  hash: "784d84c9dc60c5bd231a497b3efc4746"
 ---
 
 ## What's changing
@@ -213,7 +217,7 @@ Because an administrator has to enable the agent in AI Hub and switch AI agents 
 ## Risk assessment
 
 **Data exposure**
-- Learn says Journey Creation Agent uses Anthropic's models. The Anthropic page says eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with EU Data Boundary processing as of 9 December 2026; other Claude models are not yet covered. The Power Platform external-models page still describes Anthropic models in Copilot Studio as excluded, so verify the applicable model and processing commitment before enabling Journey Creation Agent.
+- Learn says Journey Creation Agent uses Anthropic's models. The Anthropic page says eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with EU processing from 9 December 2026 by selecting **Models hosted within the EU** and disabling flex routing; if flex routing is enabled, inferencing may occur outside the boundary at peak demand. Other Claude models are not yet covered. The Power Platform external-models page still describes Anthropic models in Copilot Studio as excluded, so verify the applicable model and processing commitment before enabling Journey Creation Agent.
 - The AI Hub prerequisites page says agent data might be processed and stored outside the user's primary region and requires the **Move data across regions** prerequisite. See the Move data across regions row in the controls table.
 - Learn says prompts that contain personally identifiable information or sensitive data may be blocked, and that the agent only uses segments and content assets the user's account can access.
 
@@ -296,11 +300,10 @@ cost: Variable. Microsoft Learn says Journey Creation Agent uses Copilot credits
 impact: Low. Administrators configure it and users with the Marketing Manager or Marketing Professional role (or equivalent permissions) build journeys with it.
 -->
 
-<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure, first bullet / behaviour: The Anthropic page says eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with EU Data Boundary processing as of 9 December 2026. | Found: If you want all processing to occur in the EU Data Boundary, select Models hosted within the EU and disable flex routing. | Fix: Replace the model-specific EU processing sentence with: 'The Anthropic page says eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with EU processing from 9 December 2026 by selecting Models hosted within the EU and disabling flex routing; if flex routing is enabled, inferencing may occur outside the boundary at peak demand. Other Claude models are not yet covered.' Keep the following warning that the Power Platform page still excludes Anthropic models in Copilot Studio and that the applicable model and commitment must be verified before enabling Journey Creation Agent. | Source: https://learn.microsoft.com/microsoft-365/copilot/connect-to-ai-subprocessor
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls / admin-path: Licensing > Products > Copilot Studio > Manage Copilot Credits > environment > Allocate capacity reaches the allocation control and overage pane. | Found: Under Allocate capacity, enter the number of Copilot Credits to allocate to the environment. ... Under Capacity overages, select or clear Draw from the available capacity in my tenant | Fix: Keep the allocation path. Add to controls[2].note and its rendered note: 'In the same pane, under Capacity overages, use Draw from the available capacity in my tenant to control tenant-pool overages.' | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
-- [supported, minor] controls[2].api; Governance controls / command: PUT /licensing/allocationsV2?api-version=2024-10-01 sets environment credit allocations and tenant-capacity draw rules. | Found: All programmatic examples in this article use API version 2024-10-01. ... Invoke-RestMethod -Method Put ... /licensing/allocationsV2?api-version=$apiVersion | Fix: Keep the call unchanged. Add to controls[2].note and its rendered note: 'The request body identifies scope.environmentId; allocatedEntitlements[] uses entitlementId MCSMessages, allocation.quantity for allocated credits, and enforcementRules[] with ruleType TenantPool and enabled controlling tenant-capacity draw.' | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
+- [supported, minor] controls[2].ui / admin-path: Licensing > Products > Copilot Studio > Manage Copilot Credits > environment > Allocate capacity reaches the allocation panel used to manage credits and tenant-capacity draw. | Found: Under **Allocate capacity**, enter the number of Copilot Credits to allocate to the environment. Under **Capacity overages**, select or clear **Draw from the available capacity in my tenant** | Fix: For the tenant-draw part of the row, extend the route to 'Licensing > Products > Copilot Studio > Manage Copilot Credits > environment > Capacity overages > Draw from the available capacity in my tenant'. Keep allocation in the note: 'Under Allocate capacity, enter the number of Copilot Credits to allocate.' The cited tutorial gives both controls on that panel. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
+- [supported, minor] controls[2].api; Governance controls / command: PUT /licensing/allocationsV2?api-version=2024-10-01 writes the environment's Copilot credit allocation and tenant-pool enforcement setting. | Found: $apiVersion    = "2024-10-01" Invoke-RestMethod -Method Put ` -Uri "$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion" ` | Fix: Keep the call unchanged and append to controls[2].note: 'The request body identifies scope.environmentId and sets allocatedEntitlements with entitlementId MCSMessages, allocation.quantity and enforcementRules; ruleType TenantPool with enabled false disables tenant-pool draw.' These are the properties in the cited tutorial. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
+- [supported, minor] controls[3].ui / admin-path: Microsoft 365 admin center > Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic reaches the provider's access settings. | Found: Go to the Microsoft 365 admin center and select **Copilot** > **Settings** > **View all**. Select **AI providers operating as Microsoft subprocessors**. Under **Choose which users can access Anthropic models**, select **All users**, or specify users and groups | Fix: Extend controls[3].ui.path to 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'. The existing note already gives the choices; the cited page documents that final control. | Source: https://learn.microsoft.com/microsoft-365/copilot/connect-to-ai-subprocessor
 -->

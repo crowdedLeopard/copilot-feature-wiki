@@ -94,15 +94,17 @@ changes:
     note: "Corrected: removed the open question on existing task comments, since Microsoft documents that legacy comments stay reachable through a link to Outlook; added the Planner task chat support page to sources."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-17"
+  date: "2026-12-24"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0

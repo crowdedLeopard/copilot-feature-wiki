@@ -3,7 +3,7 @@
   "roadmapId": 512431,
   "title": "Planner: custom templates saved from plans and shared with a Microsoft 365 group",
   "status": "verified-with-gaps",
-  "date": "2026-12-21",
+  "date": "2026-12-24",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,13 +22,13 @@
     "major": 0,
     "minor": 1
   },
-  "summary": "The roadmap facts, licensing, template behaviour and coarse Planner controls are supported by the sources checked. One minor consistency issue remains: the instruction to check sites with widened sharing has no corresponding permissions control in the table.",
+  "summary": "The briefing passes: its roadmap facts, controls, default state and licensing remain supported, including by the updated Planner service description. One minor consistency issue remains: the checklist asks administrators to review SharePoint sharing without a corresponding controls-table row.",
   "claims": [
     {
       "n": 1,
       "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists the feature as Launched.",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap target is July CY2026.",
+      "claim": "The roadmap target date is July CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"July CY2026\"",
@@ -59,9 +59,20 @@
     },
     {
       "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -69,21 +80,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Desktop is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Mac is a listed platform.",
+      "claim": "The roadmap lists Desktop, Mac and Web as the platforms.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
@@ -92,28 +92,6 @@
     },
     {
       "n": 7,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Web is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The record has no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-08-24T22:41:12.",
@@ -124,18 +102,18 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 8,
       "where": "title; summary; What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "A user can create a custom template from an existing plan by selecting Publish as template.",
+      "claim": "Users can turn an existing Planner plan into a reusable template by selecting Publish as template.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
-      "quote": "When a user selects Publish as template from an existing Planner plan:",
+      "quote": "When a user selects **Publish as template** from an existing Planner plan:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 9,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Publishing creates a serialized definition of the plan.",
@@ -146,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 10,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Supported template content can include goals.",
+      "claim": "The template can include the source plan's goals.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
       "quote": "This template includes the supported plan content selected during publishing, such as:\n- Goals",
@@ -157,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 11,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Supported template content can include buckets.",
+      "claim": "The template can include the source plan's buckets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
       "quote": "This template includes the supported plan content selected during publishing, such as:\n- Goals\n- Buckets",
@@ -168,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 12,
       "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
       "claim": "Task notes can be included in the published template.",
@@ -179,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 13,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Task labels can be included in the published template.",
@@ -190,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 14,
       "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
       "claim": "Task attachments can be included in the published template.",
@@ -201,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 15,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Task checklists can be included in the published template.",
@@ -212,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 16,
       "where": "title; What's changing; Scope",
       "type": "behaviour",
-      "claim": "Templates can be shared with a specific Microsoft 365 group.",
+      "claim": "A template can be shared with a specific Microsoft 365 group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
       "quote": "Templates can be created from plans and shared with a specific Microsoft 365 group.",
@@ -223,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 17,
       "where": "What's changing; Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk",
-      "type": "availability",
-      "claim": "Access to use the template is restricted to members of its Microsoft 365 group.",
+      "type": "applicability",
+      "claim": "Access to the template is restricted to members of the group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
       "quote": "Access to the template is restricted to members of the group.",
@@ -234,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 18,
       "where": "What's changing; Risk assessment; Scope; Governance guidance; Open questions",
       "type": "availability",
       "claim": "Premium plans are not currently supported as template sources.",
@@ -245,19 +223,19 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "n": 19,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Cost and licensing; rationale: risk",
       "type": "behaviour",
-      "claim": "Each published template is stored as a .plat file.",
+      "claim": "Each published template is stored as a file with the .plat extension.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
-      "quote": "Each published template is stored as a file with the .plat extension, which contains the serialized definition of the template used to create new plans.",
+      "quote": "Each published template is stored as a file with the `.plat` extension, which contains the serialized definition of the template used to create new plans.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Cost and licensing; Scope; rationale: risk",
+      "n": 20,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Scope; rationale: risk",
       "type": "behaviour",
       "claim": "The default storage is the SharePoint site of the group associated with the source plan.",
       "status": "supported",
@@ -267,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 21,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "The default folder is Shared Documents/Microsoft Planner/Planner – Custom templates/.",
@@ -278,18 +256,18 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 22,
       "where": "What's changing; Why it matters; Risk assessment",
       "type": "behaviour",
       "claim": "Users can create templates outside Planner by authoring .plat files in a SharePoint document library.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
-      "quote": "users can create additional templates outside of Planner by authoring .plat files into a SharePoint document library",
+      "quote": "users can create additional templates outside of Planner by authoring `.plat` files into a SharePoint document library",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Users can edit template files directly in SharePoint.",
@@ -300,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 24,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Users can relocate templates to any folder in the same SharePoint site collection.",
+      "claim": "Users can relocate template files to any folder in the same SharePoint site collection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
       "quote": "relocate templates to any folder in that SharePoint site collection.",
@@ -311,30 +289,19 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing",
+      "n": 25,
+      "where": "What's changing; Why it matters; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "A template is independent of its source plan.",
+      "claim": "A template is independent of its source plan and is not deleted when the plan is deleted.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
-      "quote": "A template is independent of the plan it was created from.",
+      "quote": "A template is independent of the plan it was created from. Deleting the originating plan does not delete the template",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Deleting the source plan does not delete the template.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
-      "quote": "Deleting the originating plan does not delete the template",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Data exposure",
+      "n": 26,
+      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "The template remains available as long as its SharePoint location exists.",
       "status": "supported",
@@ -344,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 27,
       "where": "Risk assessment; Governance guidance: After rollout; Governance controls",
       "type": "applicability",
-      "claim": "Template files inherit their SharePoint site collection's permissions, including widened site permissions.",
+      "claim": "Template files inherit their SharePoint site collection's permissions, including where those permissions are wider.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
       "quote": "Custom template files and the folders that contain them inherit the permissions of the SharePoint site collection where they are stored",
@@ -355,21 +322,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Template files follow the lifecycle of their SharePoint site collection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
-      "quote": "follow the same permissions and lifecycle as that site collection.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
+      "n": 28,
       "where": "Risk assessment: Data exposure",
       "type": "default",
-      "claim": "External users cannot access or use a template by default.",
+      "claim": "By default, external users cannot access or use a template.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
       "quote": "By default, external users cannot access or use the template.",
@@ -377,10 +333,21 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 29,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The serialized template definition is used to create new plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
+      "quote": "the serialized definition of the template used to create new plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Copying or moving template files out of their original folder may affect template usability.",
+      "claim": "Copying or moving template files outside their original folder may affect template usability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
       "quote": "Copying or moving template files outside of their original folder may affect template usability due to permission inheritance or storage location changes.",
@@ -388,24 +355,57 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Risk assessment: Security & identity",
+      "n": 31,
+      "where": "Governance guidance: At rollout; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The feature uses existing Planner sign-in rather than a new identity mechanism.",
+      "claim": "SharePoint search can discover templates in sites the searching user can access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
-      "quote": "Users authenticate via Microsoft Entra ID",
+      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
+      "quote": "Users can locate Planner custom templates by using SharePoint search to find `.plat` files in the sites they have access to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance guidance: At rollout; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The documented document-library search expression is *.plat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
+      "quote": "For example, users can search document libraries for:\n\n```text\n*.plat\n```",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Template discovery through this search does not search OneDrive for Business locations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
+      "quote": "Discovery covers SharePoint site collections and Microsoft 365 group sites only. OneDrive for Business locations are not searched.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "New templates become searchable after SharePoint indexing completes and may not appear immediately.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
+      "quote": "Newly created templates may not appear immediately in search results.\n- Templates become searchable after SharePoint indexing completes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "summary; What's changing; Why it matters; rationale: impact",
+      "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The serialized template can be reused to create new plans.",
+      "claim": "The feature uses existing Planner sign-in and identity rather than introducing a different identity system.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
-      "quote": "which contains the serialized definition of the template used to create new plans.",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Users authenticate via Microsoft Entra ID, and you can use many of the controls provided by Entra to manage things like token lifetime.",
       "severity": null,
       "fix": null
     },
@@ -413,7 +413,7 @@
       "n": 36,
       "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The included licensing model is supported by Templates and duplicate plan being available in Microsoft Planner included in Microsoft 365.",
+      "claim": "The licensing model is included: Templates and duplicate plan is available with Microsoft Planner included in Microsoft 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
       "quote": "| Capability | Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n|  | Templates and duplicate plan^3^ | Yes | Yes | Yes | Yes |",
@@ -471,7 +471,7 @@
       "claim": "All users with Microsoft 365, Planner Plan 1, Planner and Project Plan 3 or Microsoft 365 Copilot can use unified plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
-      "quote": "All users with Microsoft 365, Planner Plan 1, Planner and Project Plan 3, or Microsoft 365 Copilot can use unified plans.",
+      "quote": "All users with Microsoft 365, Planner Plan 1, Planner and Project Plan 3, or Microsoft 365 Copilot can use unified plans. The features available to each user in a unified plan depend on their license.",
       "severity": null,
       "fix": null
     },
@@ -479,54 +479,54 @@
       "n": 42,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "No meter is documented specifically for Planner custom templates.",
+      "claim": "No feature-specific usage meter is documented for Planner custom templates.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Planner custom templates pricing metered billing .plat; \"Planner\" \"custom templates\" \"pricing\". Opened learn.microsoft.com/planner/export-manage-custom-template and learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description; no template meter stated.",
+      "quote": "Searched: \"Planner\" \"custom templates\" pricing metered charge; Microsoft Planner templates licensing service description pricing. Read export-manage-custom-template, the Planner service description and Microsoft's Planner pricing page; no custom-template meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "controls[0].ui and .api; summary; Why it matters; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no tenant-wide or per-user switch for custom templates alone as of December 2026.",
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "The .plat files occupy SharePoint storage in group sites.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Planner custom templates disable tenant user admin setting PowerShell Set-PlannerConfiguration templates; \"Planner\" \"custom templates\" \"disable\". Opened Planner export-manage-custom-template, disable-planner, turn-off-planner-agent and Teams manage-planner-app; no template-only switch.",
+      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
+      "quote": "When users create custom templates in Microsoft Planner, the template data is stored as a file in SharePoint.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "front matter: defaultState",
-      "type": "default",
-      "claim": "Custom templates are user-opt-in: users choose to publish or use them and no template-specific admin enablement is documented.",
+      "where": "controls[0].ui and api; summary; Why it matters; Governance guidance; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no tenant-wide or per-user switch for custom templates alone as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Planner custom templates disable tenant user admin setting PowerShell Set-PlannerConfiguration templates. Opened export-manage-custom-template (\"When a user selects Publish as template\"), disable-planner and manage-planner-app; no template-specific admin enablement found.",
+      "quote": "Searched: \"Planner\" \"custom templates\" \"disable\" \"Set-PlannerConfiguration\"; Planner custom templates tenant admin UI settings enable disable. Read custom-template, disable-planner, Teams Planner, calendar-sync and Planner Agent docs; no template-specific UI or API switch found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "controls[1].ui; Governance controls table",
+      "where": "controls[1].ui; Governance controls",
       "type": "admin-path",
       "claim": "Teams admin center > Teams apps > Manage apps > Planner > Block turns off the Planner app for the organization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
-      "quote": "In the left pane of the Teams admin center, go to Teams apps > Manage apps.\nTo turn off Planner for your organization, search for the Planner app, select it, and then select Block.",
+      "quote": "In the left pane of the Teams admin center, go to **Teams apps** > **Manage apps**.\nTo turn off Planner for your organization, search for the Planner app, select it, and then select **Block**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "controls[1].api; Governance controls table",
+      "where": "controls[1].api; Governance controls",
       "type": "command",
-      "claim": "MicrosoftTeams PowerShell Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> changes the app's tenant state.",
+      "claim": "MicrosoftTeams PowerShell provides Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> to change the app's tenant state.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Module: MicrosoftTeams PowerShell module\nUpdate-M365TeamsApp\n    -Id <String>\n    [-IsBlocked <Boolean>]\n-Id: Application ID of Microsoft Teams app.\n-IsBlocked: The state of the app in the tenant.",
+      "quote": "Update-M365TeamsApp\n    -Id <String>\n    [-IsBlocked <Boolean>]\n### -Id\nApplication ID of Microsoft Teams app.\n### -IsBlocked\nThe state of the app in the tenant.",
       "severity": null,
       "fix": null
     },
@@ -534,32 +534,32 @@
       "n": 47,
       "where": "controls[1].note; Governance guidance: Before rollout; Governance controls",
       "type": "applicability",
-      "claim": "Blocking Planner in Teams is a whole-app control, not a template-specific switch.",
+      "claim": "The Teams control blocks the whole Planner app in Teams rather than targeting custom templates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
-      "quote": "You can turn off or turn on the app at the org level on the Manage apps page in the Teams admin center.",
+      "quote": "You can turn off or turn on the app at the org level on the [Manage apps](manage-apps) page in the Teams admin center.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "controls[2].api and note; Governance guidance: Before rollout; Governance controls",
-      "type": "command",
-      "claim": "Set-PlannerConfiguration -IsPlannerAllowed $false turns off Planner itself rather than templates alone.",
+      "where": "controls[2].ui; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI is documented for the organization-wide Planner-allowed configuration represented by IsPlannerAllowed.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/planner/disable-planner",
-      "quote": "Turn off Planner for your organization using PowerShell\nSet-PlannerConfiguration -IsPlannerAllowed $false\nTo turn on Planner back:\nSet-PlannerConfiguration -IsPlannerAllowed $true",
+      "source": null,
+      "quote": "Searched: \"IsPlannerAllowed\" \"admin center\". Read disable-planner and Teams Planner management; reviewed the Planner admin FAQ search excerpt. Found PowerShell for this setting and a separate Teams-app control, not an admin UI for IsPlannerAllowed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "absence",
-      "claim": "An admin UI for the organization-wide IsPlannerAllowed control is not documented.",
+      "where": "controls[2].api and note; Governance guidance: Before rollout; Governance controls",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration -IsPlannerAllowed $false turns off Planner for the organization rather than templates alone.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: turn off Planner organization admin center IsPlannerAllowed UI. Opened learn.microsoft.com/planner/disable-planner and Teams manage-planner-app; reviewed Planner admin FAQ search excerpt. Results document PowerShell or Teams-only blocking, not an IsPlannerAllowed UI.",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "## Turn off Planner for your organization using PowerShell\nSet-PlannerConfiguration -IsPlannerAllowed $false\nTo turn on Planner back:\nSet-PlannerConfiguration -IsPlannerAllowed $true",
       "severity": null,
       "fix": null
     },
@@ -578,7 +578,7 @@
       "n": 51,
       "where": "controls[2].note; Governance controls",
       "type": "applicability",
-      "claim": "The disable-Planner control applies to basic plans in the Planner app in Teams and on the web.",
+      "claim": "The disable-Planner page applies to basic plans in the Planner app in Teams and on the web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/disable-planner",
       "quote": "This article applies to:\n- Basic plans in the Planner app in Teams and Web",
@@ -589,7 +589,7 @@
       "n": 52,
       "where": "controls[2].note; Governance controls",
       "type": "applicability",
-      "claim": "The disable-Planner control applies to all plans in other Planner endpoints.",
+      "claim": "The disable-Planner page applies to all plans in other Planner endpoints.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/disable-planner",
       "quote": "All plans in other Planner endpoints (including Planner mobile, and Planner connectors).",
@@ -599,18 +599,18 @@
     {
       "n": 53,
       "where": "Governance controls",
-      "type": "applicability",
+      "type": "behaviour",
       "claim": "Documented Set-PlannerConfiguration settings include Outlook calendar sync.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/turn-off-outlook-calendar-sync",
-      "quote": "run the following command to turn off Outlook calendar sync for Planner:\nSet-PlannerConfiguration -AllowCalendarSharing $false",
+      "quote": "Open PowerShell and run the following command to turn off Outlook calendar sync for Planner:\nSet-PlannerConfiguration -AllowCalendarSharing $false",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
       "where": "Governance controls",
-      "type": "applicability",
+      "type": "behaviour",
       "claim": "Documented Set-PlannerConfiguration settings include Planner Agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
@@ -620,34 +620,34 @@
     },
     {
       "n": 55,
-      "where": "Governance guidance: At rollout and After rollout",
-      "type": "behaviour",
-      "claim": "Users can search accessible SharePoint sites and document libraries for *.plat to locate templates.",
+      "where": "front matter: defaultState; What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "default",
+      "claim": "User-opt-in fits this capability: users choose to publish or author templates, with no template-specific admin enablement documented.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
-      "quote": "Users can locate Planner custom templates by using SharePoint search to find .plat files in the sites they have access to.\nFor example, users can search document libraries for:\n*.plat",
+      "quote": "When a user selects **Publish as template** from an existing Planner plan:\nSearched: Planner custom templates tenant admin UI settings enable disable; read template, disable-Planner and Teams Planner docs; no template-specific admin enablement found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "This template discovery search excludes OneDrive for Business locations.",
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "The low cost rating is consistent with included template entitlement and indirect administration and communication costs.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
-      "quote": "Discovery covers SharePoint site collections and Microsoft 365 group sites only. OneDrive for Business locations are not searched.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Capability | Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n|  | Templates and duplicate plan^3^ | Yes | Yes | Yes | Yes |",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "New templates become searchable only after SharePoint indexing completes.",
+      "where": "Why it matters; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Template files follow the lifecycle of the SharePoint site collection where they are stored.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
-      "quote": "Newly created templates may not appear immediately in search results.\nTemplates become searchable after SharePoint indexing completes.",
+      "quote": "Custom template files and the folders that contain them inherit the permissions of the SharePoint site collection where they are stored and follow the same permissions and lifecycle as that site collection.",
       "severity": null,
       "fix": null
     },
@@ -660,11 +660,11 @@
       "source": "page",
       "quote": "Checklist: \"Check group sites with widened sharing for .plat files, as templates take the site's permissions.\" Table: template-switch documentation gap, Planner app availability in Teams, and organization-wide Planner availability; no SharePoint permissions row.",
       "severity": "minor",
-      "fix": "Remove the After rollout bullet 'Check group sites with widened sharing for .plat files, as templates take the site's permissions.' It asks readers to check a permissions control that has no corresponding table row."
+      "fix": "Remove the After rollout bullet 'Check group sites with widened sharing for .plat files, as templates take the site's permissions.' It asks readers to check a permissions control that has no corresponding controls-table row."
     }
   ],
   "precheck": {
-    "at": "2026-12-21T14:00:51.013Z",
+    "at": "2026-12-24T05:56:35.913Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -766,6 +766,12 @@
     },
     {
       "date": "2026-12-08",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

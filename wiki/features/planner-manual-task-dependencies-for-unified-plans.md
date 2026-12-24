@@ -92,15 +92,17 @@ changes:
     note: "Corrected the scope of the Set-PlannerConfiguration control to basic plans in Teams and web and other Planner endpoints, removed unsupported statements about licence assignment and about plans most users have, and narrowed the licensing gap."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-24"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -205,8 +207,8 @@ cost: Low. The known cost is admin and support time. Microsoft has not yet publi
 impact: Medium. Plan owners and project leads who schedule work in unified plans notice it; other members of those plans may see the links.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Microsoft Learn documentation gap / absence: No Learn page yet describes the end-user behaviour of this manual-dependencies release in unified plans. | Found: Searched: "Planner" "unified plans" "manual" "dependencies". Read Planner for admins, service description, feature-details excerpts, dependency and plan resource references, and List dependencies; found API documentation but no end-user release walkthrough. | Fix: Replace 'Microsoft Learn has no page yet for dependencies in unified plans, so what follows about their behaviour is the roadmap's description.' with 'The description of this initial manual-dependencies release rests on the roadmap; Learn already documents the beta dependency API.'
+- [supported, minor] What's changing: Microsoft Learn documentation gap / absence: Learn has no end-user page describing the initial manual-dependencies release in unified plans, so that release description rests on the roadmap. | Found: Searched: Planner unified plans manual task dependencies enable disable admin default licensing meter rollout. Read Planner for admins, service description, feature details, dependency and plan resource references, and List dependencies; found beta API documentation, not a release walkthrough. | Fix: Replace 'Microsoft Learn has no page yet for dependencies in unified plans, so what follows about their behaviour is the roadmap's description.' with 'The description of this initial manual-dependencies release rests on the roadmap; Learn already documents the beta dependency API.'
 -->

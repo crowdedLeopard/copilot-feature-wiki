@@ -87,15 +87,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-24"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-24"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -192,8 +194,8 @@ cost: Low. Planner is listed in Office 365 Government G1, G3, G5 and F3; the kno
 impact: Medium. People who use Planner for the web and Planner in Teams in the GCC High tenant see a new interface and navigation; administrators have nothing new to configure.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: After rollout / record: The checklist attributes its comparison of the two Planner surfaces to a roadmap promise of the same layout. | Found: a more consistent experience across Planner in Teams and Planner for the web | Fix: Replace the first After rollout bullet with: 'Compare Planner for the web and Planner in Teams in the tenant to assess the more consistent experience described in the roadmap.' The roadmap supports the comparison, not a promise of identical layouts.
+- [supported, minor] Governance guidance: After rollout / record: The cross-surface comparison is attributed to a roadmap promise of the same layout. | Found: a more consistent experience across Planner in Teams and Planner for the web | Fix: Replace the first After rollout bullet with: 'Compare Planner for the web and Planner in Teams in the tenant to assess the more consistent experience described in the roadmap.' The roadmap supports the comparison, not a promise of identical layouts.
 -->
