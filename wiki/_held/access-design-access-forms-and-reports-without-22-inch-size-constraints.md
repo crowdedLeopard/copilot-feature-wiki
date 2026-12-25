@@ -82,18 +82,20 @@ changes:
     note: "Corrected: removed the claim that Microsoft has not published which other channels' builds include the change, reworded the designer guidance on older builds as untested, and added the Settings picker step to the Intune path."
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 43 statements contradicted, 3 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-22"
+  status: "held"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 43
-  unconfirmed: 1
+  claims: 43
+  confirmed: 40
+  unconfirmed: 3
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "c2718274ed56322f1e74266f4406f7ee"
 ---
 
@@ -181,8 +183,10 @@ cost: Low. It ships as a feature update to the Access desktop app in Microsoft 3
 impact: Low. Only Access database designers who choose to build wider forms or reports, and the people who use those databases, will notice.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Access databases are often shared across desktops on different update channels and builds. | Found: Searched: Access shared databases different update channels builds; Access forms reports 22 inch size constraints older versions compatibility Runtime. Read change-update-channels and the Access release note; neither establishes how commonly shared databases span different channels or builds. | Fix: Replace 'Access databases are often shared across desktops on different update channels and builds, and Microsoft has not said' with 'For databases shared across different update channels or builds, Microsoft has not said'.
+- [unsupported, major] Why it matters / behaviour: Access databases are often shared across desktops on different update channels and builds. | Found: Searched: Access shared databases different update channels builds. Read change-update-channels and search excerpts from overview-update-channels; they establish channel management and build differences, not how commonly shared Access databases span channels or builds. | Fix: Replace 'Access databases are often shared across desktops on different update channels and builds, and Microsoft has not said' with 'For databases shared across different update channels or builds, Microsoft has not said'.
+- [unsupported, major] Why it matters / behaviour: The change does not change what data Access reaches. | Found: Searched: Access 22 inch forms reports larger monitors data access permissions unchanged security. Read the roadmap and Current Channel (Preview) and Beta Channel entries; they describe wider layouts, not an explicit guarantee that data access remains unchanged. | Fix: Replace 'it changes what a designer can build, not what data Access reaches or who can open a database' with 'Microsoft describes a wider design surface and no change to data access or database permissions'. This reports the scope of the published description rather than guaranteeing unchanged behaviour.
+- [unsupported, major] Why it matters / behaviour: The change does not change who can open a database. | Found: Searched: Access 22 inch forms reports larger monitors data access permissions unchanged security. Read the roadmap and Current Channel (Preview) and Beta Channel entries; no passage states that database access permissions are unchanged. | Fix: Replace 'it changes what a designer can build, not what data Access reaches or who can open a database' with 'Microsoft describes a wider design surface and no change to data access or database permissions'. Apply this replacement once for both unsupported assurances.
 -->

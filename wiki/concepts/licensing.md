@@ -2,10 +2,10 @@
 kind: "concept"
 title: "Licensing and licence assignment: which users get which Microsoft 365 product?"
 slug: "licensing"
-summary: "A licence is the per-user right to use a Microsoft cloud product and the service plans inside it. Administrators assign licences directly or by group to decide who gets a product, and its features, and how many licences are used."
+summary: "A per-user licence is a named person's right to use the included services. Administrators assign licences directly or by group to decide who gets a product, and its features, and how many licences are used."
 created: "2026-11-28"
-updated: "2026-12-15"
-version: 2
+updated: "2026-12-25"
+version: 3
 tags: ["licensing","m365-admin-center","admin-controls","powershell","microsoft-graph","cost-management","entra-id"]
 covers: []
 sources:
@@ -51,7 +51,10 @@ sources:
   - title: "Step 5: License Users"
     url: "https://learn.microsoft.com/microsoft-365/education/deploy/license-users"
     kind: "learn"
-related: ["copilot-credits","teams-premium","usage-reports","m365-copilot-agent-mode-in-excel","m365-copilot-copilot-chat-agent-mode-in-excel","planner-task-hierarchy-for-unified-plans"]
+  - title: "Microsoft 365 services, plans, programs, licenses, and subscriptions"
+    url: "https://learn.microsoft.com/microsoft-365/commerce/plan-subscription-model-reference"
+    kind: "learn"
+related: ["copilot-credits","teams-premium","usage-reports","license-requests"]
 controls:
   - governs: "Which users hold a licence for a product (direct assignment)"
     scope: "user"
@@ -109,7 +112,7 @@ controls:
       docs: "https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups"
     note: "Set per product. Global Administrator in the admin centre. Changes can take up to 72 hours."
 confidence: "high"
-dependents: 238
+dependents: 239
 changes:
   - date: "2026-11-28"
     note: "New page: how licences, service plans and direct or group-based assignment decide who gets a Microsoft 365 product, with the controls for each."
@@ -121,23 +124,27 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 77 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-25"
+    note: "Corrected the definition: a per-user licence is a named person's right to use the included services, not the only licensing model. Removed a checklist item with no matching control row."
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-25"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 77
-  confirmed: 75
+  confirmed: 77
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "6fe56c3fdc8f8cab7776d296fae800b2"
+  contradicted: 0
+  attempts: 0
+  hash: "8e60193ba8a5e217bf6a2255944000c1"
 ---
 
 ## What it is
 
-A **licence** is the per-user right to use a Microsoft cloud product. Microsoft states that users can't use any Microsoft 365 services until their account has been assigned a licence from a licensing plan, so whether a person gets a product, and the features that come with it, follows from the licences their account holds.
+A **per-user licence** is a named person's right to use the included services. Microsoft states that users can't use any Microsoft 365 services until their account has been assigned a licence from a licensing plan, so whether a person gets a product, and the features that come with it, follows from the licences their account holds.
 
 An organisation buys a **subscription** to a product (Microsoft 365 E5, for example) with a number of licences, and an administrator assigns those licences to people. Each licence carries **service plans**: the individual apps and services inside the product, which can be turned on or off for each assignment. Some services, such as Sway, are assigned to users automatically. The many briefings in this wiki that say a feature needs a particular licence all point back to this mechanism.
 
@@ -203,7 +210,6 @@ Self-service purchases require a payment method at sign-up and automatically ren
 
 ## What to check
 
-- Compare available and consumed licences for each product with `Get-MgSubscribedSku` before a licensed feature reaches users.
 - Review which users and groups hold each licence a pending feature depends on, under **Billing > Licenses**.
 - Find member accounts with no usage location and set one before relying on group-based licensing.
 - Check licensed groups for nested groups, whose members are not licensed.
@@ -214,11 +220,9 @@ Self-service purchases require a payment method at sign-up and automatically ren
 - Which current licensing prerequisite applies to group-based licensing? The Microsoft 365 admin-center group-licensing article gives none, while Microsoft's [education deployment guidance](https://learn.microsoft.com/microsoft-365/education/deploy/license-users) lists a paid or trial Microsoft Entra Basic subscription or Office 365 Enterprise E3 or Office 365 A3 and above.
 - When Microsoft adds a feature to an existing product, does it arrive with its own service plan that can be turned off, or inside an existing plan? Microsoft documents no general rule.
 
-<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary; What it is: definition / licensing: A licence is the per-user right to use a Microsoft cloud product. | Found: A license is the right to use a product under its license terms. Many Microsoft 365 plans license each user, but that isn't the only model. Some products license a device; other offers provide service capacity or charge for measured usage. | Fix: Replace the definition in the summary and What it is with: "A per-user licence is a named person's right to use the included services." Cite https://learn.microsoft.com/microsoft-365/commerce/plan-subscription-model-reference. This narrows the definition to the assignment mechanism this page explains. | Source: https://learn.microsoft.com/microsoft-365/commerce/plan-subscription-model-reference
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions: education licensing prerequisite / licensing: The cited education deployment guidance lists paid or trial Microsoft Entra Basic, Office 365 Enterprise E3 or Office 365 A3 and above as group-licensing prerequisites. | Found: To use group-based licensing, you must have one of the following licenses: ... Paid or trial subscription for Microsoft Entra Basic ... Paid or trial edition of Office 365 Enterprise E3 or Office 365 A3 and above | Fix: Replace the first Open questions bullet with: "Which current licensing prerequisite applies to group-based licensing? The Microsoft 365 admin-center group-licensing article gives none. Learn search excerpts for Microsoft's education deployment guidance list a paid or trial Microsoft Entra Basic subscription or Office 365 Enterprise E3 or Office 365 A3 and above, but the currently fetched education article lists neither prerequisite." Retain https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses and https://learn.microsoft.com/microsoft-365/education/deploy/license-users. | Source: https://learn.microsoft.com/microsoft-365/education/deploy/license-users
-- [contradicted, minor] What to check: available and consumed licences / consistency: The checklist asks readers to take stock of available and consumed licences, but the controls table has no licence-inventory row. | Found: Compare available and consumed licences for each product with Get-MgSubscribedSku ... [The controls table covers direct assignment, group assignment, service-plan access, usage location and self-service purchase, not licence inventory.] | Fix: Remove the first What to check bullet, "Compare available and consumed licences for each product with Get-MgSubscribedSku before a licensed feature reaches users." Keep the supported explanation of Get-MgSubscribedSku in Cost and licensing; do not add a control row.
+- [supported, minor] controls[1].ui / admin-path: Group-based licence assignment is at Microsoft 365 admin center > Billing > Licenses > Assign licenses. | Found: Go to the Billing > Licenses page. On the Licenses page, select Assign licenses. Select the subscription that the assigned licenses should come from. | Fix: The path stops at the correct assignment panel. Extend controls[1].ui.path and the matching rendered row to 'Billing > Licenses > Assign licenses > group > subscription > Assign licenses', following https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses
+- [supported, minor] Open questions, first bullet / licensing: Microsoft's cited education deployment guidance lists paid or trial Microsoft Entra Basic or Office 365 Enterprise E3/Office 365 A3 and above as group-licensing prerequisites. | Found: To use group-based licensing, you must have one of the following licenses: 1.1. Paid or trial subscription for Microsoft Entra Basic 1.2. Paid or trial edition of Office 365 Enterprise E3 or Office 365 A3 and above | Fix: The Learn search excerpt supports the claim, but opening the URL redirects to Step 7 - License users, which omits the prerequisites. Replace the first Open questions bullet with 'Which current licensing prerequisite applies to group-based licensing? The Microsoft 365 admin-center group-licensing article gives none; indexed education guidance lists paid or trial Microsoft Entra Basic or Office 365 Enterprise E3/Office 365 A3 and above, but its current replacement lists no licensing prerequisite.' Keep the existing education link. | Source: https://learn.microsoft.com/microsoft-365/education/deploy/license-users
 -->

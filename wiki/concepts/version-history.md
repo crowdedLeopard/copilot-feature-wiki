@@ -136,14 +136,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 93
-  confirmed: 93
+  claims: 102
+  confirmed: 102
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -234,9 +236,11 @@ None of these controls overrides a retention policy, eDiscovery hold or record. 
 - The organisation limits page says trimming at the organisation level is not supported, while the trim page documents a tenant-level preview: which statement will Microsoft keep?
 - Can site owners set site-level limits themselves, as the overview says, when the site procedure is PowerShell only and connects as a SharePoint Administrator?
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; What it is: Automatic and Manual limits / availability: File-type version limits are presented without a preview qualification. | Found: -FileTypesForVersionExpiration ... Apply the version history limits to a set of file types ... This feature is currently in preview and may not be available in your tenant. | Fix: Append 'The Set-SPOTenant reference marks file-type overrides as preview and says they may not be available in your tenant.' to controls[2].note and the corresponding rendered table note. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant
-- [supported, minor] Governance controls: site cmdlet role / role: The site procedure connects as a SharePoint Administrator. | Found: Connect to SharePoint as a SharePoint Administrator in Microsoft 365. | Fix: After the sentence about connecting as a SharePoint Administrator, add: 'The Set-SPOSite reference additionally requires the caller to be a site collection administrator.' Add https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite to sources. That reference states: 'You must be a SharePoint Online administrator and be a site collection administrator to run the cmdlet.' | Source: https://learn.microsoft.com/sharepoint/site-version-limits
+- [supported, minor] What it is: Automatic and Manual limits; controls[2].note / availability: Version limits can differ by file type, presented without a preview qualification. | Found: Apply the version history limits to a set of file types so that they no longer follow the default version history limits. ... This feature is currently in preview and may not be available in your tenant. | Fix: Append 'The Set-SPOTenant reference marks file-type overrides as preview and says they may not be available in your tenant.' to controls[2].note and its rendered table note, and add the same qualification after the file-type sentence in What it is. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant
+- [supported, minor] Cost and licensing; controls[7].note; What to check / licensing: Tenant-level trimming requires a SharePoint Advanced Management or Copilot licence. | Found: Tenant-level version trimming is currently in preview and requires a Copilot license. ... Prerequisites and limitations ... Requires a SharePoint Advanced Management license or Copilot license. | Fix: After the tenant-trimming licensing sentence, add 'The introduction to Trim existing versions names only Copilot, while its prerequisites and the cmdlet reference allow SharePoint Advanced Management or Copilot.' | Source: https://learn.microsoft.com/sharepoint/trim-versions
+- [supported, minor] Governance controls: site, library and trim cmdlet roles / role: The site, library and trim procedures connect as a SharePoint Administrator. | Found: Connect to SharePoint as a SharePoint Administrator in Microsoft 365. | Fix: After the sentence about connecting as a SharePoint Administrator, add 'The Set-SPOSite reference additionally requires the caller to be a site collection administrator.' The reference at https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite states 'You must be a SharePoint Online administrator and be a site collection administrator to run the cmdlet.' | Source: https://learn.microsoft.com/sharepoint/site-version-limits
+- [supported, minor] What it is; controls[5].note; Governance controls / behaviour: The opening version-history explanation, report operation and additional site-role detail rely on Microsoft references not listed in the page's sources. | Found: An item or file's version history lets a user see or restore to a previous version | Fix: Add these supporting references to sources: https://learn.microsoft.com/sharepoint/version-overview; https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/new-spositefileversionexpirationreportjob; https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite. | Source: https://learn.microsoft.com/sharepoint/version-overview
 -->

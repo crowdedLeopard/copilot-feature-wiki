@@ -88,15 +88,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 52
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -189,8 +191,9 @@ cost: Low. No separate licence, price or meter is published for this feature; th
 impact: Low. Only desktop presenters who choose to customise Presenter view notice it, because the roadmap says the existing layout stays the default.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: Presenter view provides presenter-side control of notes and the presentation. | Found: Only Microsoft PowerPoint desktop app allows a presenter a behind-the-scene control of the presentation flow, notes, annotations, and zooming tools. | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/office-online-service-description/powerpoint-online to sources for the Presenter view background in Why it matters. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-online-service-description/powerpoint-online
+- [supported, minor] What's changing / date: The release-note check is described as covering entries up to Version 2611 (November 23). | Found: ## Version 2611: November 23 *Version 2611 (Build 20625.20142)* - Various fixes to functionality and performance. ## Version 2612: December 24 *Version 2612 (Build 20729.20116)* | Fix: Replace the release-note sentence with: 'The Current Channel release notes for Microsoft 365 Apps, checked through Version 2612 (December 24, 2026), list no Presenter view layout change at the time of writing (December 2026).' | Source: https://learn.microsoft.com/officeupdates/current-channel
+- [supported, minor] Why it matters; Risk assessment / behaviour: Presenter view provides presenter-side control of notes and the presentation. | Found: Only Microsoft PowerPoint desktop app allows a presenter a behind-the-scene control of the presentation flow, notes, annotations, and zooming tools. | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/office-online-service-description/powerpoint-online to sources for the Presenter view background in Why it matters. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-online-service-description/powerpoint-online
 -->

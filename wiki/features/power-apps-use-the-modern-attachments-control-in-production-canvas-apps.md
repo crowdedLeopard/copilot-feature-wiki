@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Part of canvas apps: users need the plan the app's licence designation requires (Power Apps for Office 365, per app or per user plan for Standard apps; per app or per user plan for Premium apps), or access through the Power Apps per-app pay-as-you-go meter. Nothing specific to this control is published."
+  notes: "Users need an entitlement suited to the app and its environment: the plan its designation requires (Standard: Power Apps for Office 365, per app or per user plan, now called Power Apps Premium; Premium: per app or per user plan) or the per-app pay-as-you-go meter. In managed environments, all active usage, Standard apps included, needs a qualifying licence."
 audiences: ["power-platform-admin","maker","security"]
 tags: ["power-apps","canvas-apps","modern-controls","file-upload","data-policies","dataverse","sharepoint-lists"]
 sources:
@@ -36,6 +36,12 @@ sources:
     kind: "learn"
   - title: "Pay-as-you-go meters"
     url: "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    kind: "learn"
+  - title: "Power Apps licensing FAQs"
+    url: "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq#apps-in-managed-environments"
+    kind: "learn"
+  - title: "Power Platform licensing FAQs"
+    url: "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-apps"
     kind: "learn"
   - title: "Manage data policies"
     url: "https://learn.microsoft.com/power-platform/admin/prevent-data-loss"
@@ -78,7 +84,7 @@ controls:
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors"
+      path: "Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > Assign connectors"
       docs: "https://learn.microsoft.com/power-platform/admin/prevent-data-loss"
     api:
       kind: "powershell"
@@ -98,7 +104,7 @@ controls:
     note: "System Administrator role or equivalent. The request body sets blockedattachments. Dataverse only; does not cover SharePoint list attachments."
 confidence: "high"
 created: "2026-12-15"
-updated: "2026-12-15"
+updated: "2026-12-25"
 roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-12-15"
@@ -111,19 +117,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 84 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-25"
+    note: "Corrected licensing: users need an entitlement suited to the app and its environment, and in managed environments all active usage, Standard apps included, needs a qualifying licence; per user plan noted as Power Apps Premium; data policy path completed."
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-25"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 84
-  confirmed: 83
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "c1d7ee9ab38583baab99e7ea22e6de41"
+  contradicted: 0
+  attempts: 0
+  hash: "381c8e0145a5102c54cea3942f576bfd"
 ---
 
 ## What's changing
@@ -162,7 +172,7 @@ The control is opt-in for makers, and no source says existing apps change, so th
 
 ## Cost and licensing
 
-**Licence.** The control is part of canvas apps, so users need the licence the app's designation requires. The [licence designation page](https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation) says a Standard app (standard connectors only) needs a Power Apps for Office 365 plan, per app plan or per user plan, and a Premium app (at least one premium connector, a custom connector or an on-premises gateway) needs a per app plan or per user plan. These are the designation page's plan-based requirements; Microsoft's [pay-as-you-go documentation](https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters) also allows authenticated users to access canvas apps through the Power Apps per-app meter without a Power Apps licence.
+**Licence.** The control is part of canvas apps, so users need an entitlement appropriate to the app and its environment. The [licence designation page](https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation) says a Standard app (standard connectors only) needs a Power Apps for Office 365 plan, per app plan or per user plan ([now called Power Apps Premium](https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-apps)), and a Premium app (at least one premium connector, a custom connector or an on-premises gateway) needs a per app plan or per user plan. These are the designation page's plan-based requirements; Microsoft's [pay-as-you-go documentation](https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters) also allows authenticated users to access canvas apps through the Power Apps per-app meter without a Power Apps licence. In managed environments, all active usage requires a qualifying licence, including for users who run Standard apps, because the requirement applies to active usage in the environment rather than to the type of app ([Power Apps licensing FAQs](https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq#apps-in-managed-environments)).
 
 **Meter.** Microsoft publishes no separate licence, meter or charge for the modern Attachments control at the time of writing (December 2026).
 
@@ -200,7 +210,7 @@ The control is opt-in for makers, and no source says existing apps change, so th
 <tbody>
 <tr><td data-label="Control"><strong>Whether modern controls and themes, including the modern Attachments control, are turned on in an app</strong><br><small>App</small><br><small class="controls__note">Maker-side, per app. The Attachments page asks makers to enable modern controls and themes before using the control.</small></td><td data-label="Admin UI"><strong>Power Apps (maker)</strong><br>Settings › Updates › New › Modern controls and themes <a href="https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/overview-modern-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Tenant- or environment-wide switch for modern controls or the Attachments control</strong><br><small>Environment</small><br><small class="controls__note">Not listed among Power Platform admin center feature settings at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which connectors apps in an environment may use or combine (data policies)</strong><br><small>Environment</small><br><small class="controls__note">Environment Admin or Power Platform admin. Governs the Outlook, SharePoint, Dataverse and flow connectors the control's files pass through.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Settings › Data and privacy › Data policy › + New Policy › Pre-built connectors <a href="https://learn.microsoft.com/power-platform/admin/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-ConnectorsToPolicy -PolicyName &lt;policy-guid&gt; -Connectors &lt;connector-objects&gt; -Classification &lt;General|Confidential|Blocked&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy?view=pa-ps-latest" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which connectors apps in an environment may use or combine (data policies)</strong><br><small>Environment</small><br><small class="controls__note">Environment Admin or Power Platform admin. Governs the Outlook, SharePoint, Dataverse and flow connectors the control's files pass through.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Settings › Data and privacy › Data policy › + New Policy › Pre-built connectors › Assign connectors <a href="https://learn.microsoft.com/power-platform/admin/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-ConnectorsToPolicy -PolicyName &lt;policy-guid&gt; -Connectors &lt;connector-objects&gt; -Classification &lt;General|Confidential|Blocked&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy?view=pa-ps-latest" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which file extensions Dataverse blocks in file columns, attachments and notes</strong><br><small>Environment</small><br><small class="controls__note">System Administrator role or equivalent. The request body sets blockedattachments. Dataverse only; does not cover SharePoint list attachments.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Privacy + Security › Blocked attachments › Block these file extensions <a href="https://learn.microsoft.com/power-platform/admin/settings-privacy-security" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH /api/data/v9.2/organizations(&lt;organizationid&gt;)</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization?view=dataverse-latest" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -218,16 +228,6 @@ The environment-level controls are general ones. Data policies decide which conn
 
 <!-- rationale
 risk: Low. The control stages files until the app's own formula saves or sends them, through connectors that existing data policies and Dataverse file-type settings already govern.
-cost: Low. The Learn page names no separate licence or meter; app users need the Power Apps licence the app's licence designation requires, and the cost is admin and maker time.
+cost: Low. The Learn page names no separate licence or meter; app users need the Power Apps licence the app's designation and environment require (in managed environments, a qualifying licence even for Standard apps), and the cost is admin and maker time.
 impact: Low. Makers who choose to add the control, and the users of those apps, notice it; no source says existing apps or the classic Attachments control change.
--->
-
-<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence; rationale: cost / licensing: Users need the licence the app's designation requires, with the listed Standard-app plans or the per-app meter determining entitlement without an environment qualification. | Found: When you activate managed environments in an environment, all active usage requires a qualifying license ... This requirement includes users who run standard apps, because the requirement applies to active usage in the environment rather than to the type of app. | Fix: Replace the unqualified introductory rule with 'Users need an entitlement appropriate to the app and its environment. In managed environments, all active usage, including Standard apps, requires a qualifying managed-environment licence.' Append this qualification to licensing.notes and reflect it in the cost rationale. Retain the designation page's attributed plan descriptions and the pay-as-you-go alternative. Add https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq#apps-in-managed-environments to sources. | Source: https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls; Governance guidance / admin-path: The connector-policy route is Power Platform admin center > Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors. | Found: Select **Security** ... under Settings, select **Data and privacy**. ... select the **Data policy** section. Select **+ New Policy**. ... In the Pre-built connectors page ... on the **Assign connectors** screen. | Fix: Complete the row's route with the setting's heading: 'Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > Assign connectors'. The shorter checklist route reaches the Data policy page and may remain as written. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
-- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: The licence designation page defines Standard apps as standard-connectors-only and lists Power Apps for Office 365, per app or per user plans. | Found: Standard | An app that only uses standard connectors. An end user must have a Power Apps for Office 365 plan, per app plan, or a per user plan to access this app. | Fix: At the first mention of 'per user plan' in licensing.notes and Cost and licensing, append '(now called Power Apps Premium)'. Add https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-apps to sources; it states 'Power Apps per user has been renamed Power Apps Premium.' | Source: https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation
-- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: The designation page lists per app or per user plans for Premium apps. | Found: An end user must have a per app plan or per user plan to access. | Fix: Use 'per user plan (now called Power Apps Premium)' at its first mention in licensing.notes and Cost and licensing, as also specified for the Standard-app plan description. Cite https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-apps for the renamed plan; no entitlement change is implied. | Source: https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation
 -->

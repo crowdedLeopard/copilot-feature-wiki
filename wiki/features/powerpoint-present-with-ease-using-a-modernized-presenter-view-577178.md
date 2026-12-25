@@ -61,16 +61,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 50 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-25"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 43
-  unconfirmed: 1
+  claims: 50
+  confirmed: 48
+  unconfirmed: 2
   contradicted: 0
   attempts: 0
   hash: "80e16522307805b0b38149be5ab29532"
@@ -168,12 +170,13 @@ cost: Low. The only cost the sources show is admin and communication time; no li
 impact: Medium. People who present from PowerPoint for Windows with Presenter View will see a changed layout; the audience and other users do not.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] summary / behaviour: The redesign changes the presenter's screen, not data. | Found: Searched: "PowerPoint" "Presenter View" "license" pricing data audience notes; "PowerPoint" "modernized Presenter View". Read roadmap, Apps overview, upgrade guidance, Current Channel and Presenter View support; none states that this redesign leaves data handling unchanged. | Fix: Replace 'It changes the presenter's screen, not data.' with 'The roadmap describes layout changes and mentions no new data source, sharing or connection.'
+- [unsupported, major] summary / behaviour: The redesign changes the presenter's screen, not data. | Found: Searched: PowerPoint modernized Presenter View data access sharing audience speaker notes. Read roadmap, Apps overview, upgrade guidance, Current Channel and Presenter View support; none states that this redesign leaves data handling unchanged. | Fix: Replace 'It changes the presenter's screen, not data.' with 'The roadmap describes layout changes and mentions no new data source, sharing or connection.'
+- [unsupported, major] Risk assessment: Change & support / behaviour: Windows Presenter View has a pane showing the next slide. | Found: Searched: PowerPoint Windows Presenter View next slide pane speaker notes. Read Presenter View support and PowerPoint Enumerations; the explicit next-slide panels passage is under macOS, while the enumeration names a Next Step Pane without describing its contents. | Fix: In Risk assessment: Change & support, replace 'such as the next slide or speaker notes' with 'such as speaker notes'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope; Open questions / record: The corresponding Mac redesign is a separate roadmap item, 577179. | Found: "id": 577179; "description": "When you present with Presenter View, the controls you need should be easy to find at a glance. Presenter View in PowerPoint for Mac has a refreshed design | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=577179 to sources for the Mac comparison.
-- [supported, minor] Why it matters; rationale: impact / behaviour: Presenter View is the presenter's working screen, distinct from the slides shown to the audience. | Found: Using Presenter view is a great way to view your presentation with speaker notes on one computer (your laptop, for example), while only the slides themselves appear on the screen that your audience sees | Fix: Add https://support.microsoft.com/en-us/office/start-the-presentation-and-see-your-notes-in-presenter-view-4de90e28-487e-435c-9401-eb49a3801257 to sources for the presenter-versus-audience distinction. | Source: https://support.microsoft.com/en-us/office/start-the-presentation-and-see-your-notes-in-presenter-view-4de90e28-487e-435c-9401-eb49a3801257
-- [supported, minor] Risk assessment: Change & support / behaviour: Presenter View contains panes showing speaker notes and the next slide. | Found: You can adjust the size of the current slide, and notes and next slide panels, by using your mouse to grab and drag the vertical line that separates the two panels. | Fix: Add https://support.microsoft.com/en-us/office/start-the-presentation-and-see-your-notes-in-presenter-view-4de90e28-487e-435c-9401-eb49a3801257 to sources for the pane background. | Source: https://support.microsoft.com/en-us/office/start-the-presentation-and-see-your-notes-in-presenter-view-4de90e28-487e-435c-9401-eb49a3801257
+- [supported, minor] What's changing; Scope; Open questions / record: Microsoft lists the corresponding Mac redesign as a separate roadmap item, 577179. | Found: "id": 577179; "description": "When you present with Presenter View, the controls you need should be easy to find at a glance. Presenter View in PowerPoint for Mac has a refreshed design | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=577179 to sources for the Mac item and its status and target comparison.
+- [supported, minor] summary; Why it matters; Governance guidance: At rollout; rationale: impact / behaviour: Presenter View is the presenter's working screen, separate from the slides shown to the audience. | Found: Using Presenter view is a great way to view your presentation with speaker notes on one computer (your laptop, for example), while only the slides themselves appear on the screen that your audience sees | Fix: Add https://support.microsoft.com/en-us/office/start-the-presentation-and-see-your-notes-in-presenter-view-4de90e28-487e-435c-9401-eb49a3801257 to sources for the presenter-versus-audience distinction and second-screen rehearsal background. | Source: https://support.microsoft.com/en-us/office/start-the-presentation-and-see-your-notes-in-presenter-view-4de90e28-487e-435c-9401-eb49a3801257
+- [supported, minor] Risk assessment: Change & support / behaviour: Presenter View has a pane containing speaker notes. | Found: The notes appear in a pane on the right. If you need to add or delete something, simply click in the text box to edit it. | Fix: Add https://support.microsoft.com/en-us/office/start-the-presentation-and-see-your-notes-in-presenter-view-4de90e28-487e-435c-9401-eb49a3801257 to sources for the speaker-notes pane background. | Source: https://support.microsoft.com/en-us/office/start-the-presentation-and-see-your-notes-in-presenter-view-4de90e28-487e-435c-9401-eb49a3801257
 -->

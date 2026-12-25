@@ -120,10 +120,12 @@ changes:
     note: "Corrected after the independent check: Copilot conversation and response sharing is now documented, so the access gap is narrowed to the permissions a recording has when Record saves it to OneDrive for Business."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 6
 verification:
-  status: "verified"
-  date: "2026-12-16"
+  status: "verified-with-gaps"
+  date: "2026-12-25"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -220,4 +222,10 @@ Licence assignment requires at least the License Administrator or User Administr
 risk: Medium. Record puts spoken offline discussions, which can include other people's words, into the user's OneDrive for Business and into summaries in Copilot Chat, and Microsoft has not documented the permissions a recording has when Record saves it.
 cost: Medium. Voice notes require the Microsoft 365 Copilot entitlement, available through an add-on or Microsoft 365 E7. Tenants that already hold the required entitlement mainly face licence-assignment and communication time; no separate voice-notes price or meter is published.
 impact: Medium. Licensed users on Android and iOS notice it, and each user chooses whether to use Record from the Copilot Chat prompt box.
+-->
+
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Scope / absence: The scope paragraph reports no additional administrative roles or technical prerequisites specific to voice notes as published. | Found: Searched: Microsoft 365 Copilot Record voice notes prerequisites administrator role. Opened Record release notes, requirements and Copilot settings. Record explicitly requires a Copilot licence; no additional Record-specific administrative role or technical prerequisite was found. | Fix: Replace 'No roles or prerequisites specific to voice notes are published.' with 'No additional administrative roles or technical prerequisites specific to voice notes are published beyond the Microsoft 365 Copilot licence already noted.' This avoids appearing to deny the published licence prerequisite.
 -->

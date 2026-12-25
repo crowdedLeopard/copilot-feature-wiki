@@ -72,14 +72,16 @@ changes:
     note: "Corrected the Restricted Access Control comparison to internal users outside the configured access-control groups, and noted that it does not evaluate external participants on shared channel sites."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -157,8 +159,10 @@ Check a single site with `Get-SPOSite -Identity <site-url> | Select RestrictCont
 - What are the exact names of the Purview audit events? The page lists enabling, disabling and justifications but no event names.
 - Is there a Microsoft Graph or REST equivalent of the per-site setting? None is documented at the time of writing.
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: opening paragraph / behaviour: The discovery restriction includes recently interacted files. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place. | Fix: After this sentence add: "Microsoft's guidance differs: its Copilot Search management page describes an exception for content a user owns or recently interacted with, and its SAM licensing page describes a recent-interaction exception." Cite and add to sources https://learn.microsoft.com/copilot/manage/copilot-search-manage#manage-access-to-files-and-sites and https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-features-copilot-license#sam-features-in-copilot-environments. Both pages were read and state those exceptions; retain the feature page's wording rather than silently choosing between them. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] What it is: opening paragraph / behaviour: The discovery restriction includes recently interacted files. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place. | Fix: Retain the feature page's wording, but immediately add: "Microsoft's guidance differs: its Copilot Search management page describes an exception for content a user owns or recently interacted with, and its SAM licensing page describes a recent-interaction exception." Link those clauses to https://learn.microsoft.com/copilot/manage/copilot-search-manage#manage-access-to-files-and-sites and https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-features-copilot-license#sam-features-in-copilot-environments respectively. Both pages were read in this run and state those exceptions. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] Cost and licensing: second paragraph; sources / cost: Copilot licence pricing is addressed by Microsoft's licensing and pricing pages rather than this feature page. | Found: Licensing availability and product terms can change. Before you purchase or assign licenses, confirm eligibility in the Microsoft Product Terms, and Microsoft Copilot pricing and plans. | Fix: Add the supporting licensing URL https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-licensing to sources and link it from the pricing sentence. Group the other uncited pages needed for the documented disagreements into the same sources update: https://learn.microsoft.com/copilot/manage/copilot-search-manage, https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-features-copilot-license, and https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management. No new control rows are needed. | Source: https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-licensing
+- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: The SharePoint admin center path is Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: In the SharePoint admin center, expand Sites and select Active sites. Select the site you want to configure. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the cited feature page's path. Append to controls[0].note and the matching table note: "Microsoft's Copilot readiness guidance labels this setting 'Restrict content discovery' under the same Settings tab." Link the note to https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing, which was read and gives Sites > Active sites > site > Settings > Restrict content discovery > On. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

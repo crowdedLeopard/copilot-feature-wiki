@@ -106,15 +106,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -212,9 +214,9 @@ cost: Low. The only cost shown is admin time. Licensing for AI workflows is not 
 impact: Medium. Users who build automations in Teams or SharePoint libraries notice it; nothing in the record says other users' experience changes.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Data exposure; Scope: Environment; rationale: risk / behaviour: Learn says flows created within the Workflows app are always created in the default environment. | Found: When you create flows from within the Workflows app in Microsoft Teams, they're always created in your organization's default environment. | Fix: Qualify these statements as referring to the documented Power Automate cloud flows. Add: 'Learn separately documents Teams AI workflow templates using the Microsoft 365 environment, whose fixed DLP policy is not governed by tenant-level or environment-level DLP policies; it does not explicitly connect that documentation to item 499420.' Cite https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts. Keep the existing uncertainty about this Government-cloud item's implementation. | Source: https://learn.microsoft.com/power-automate/teams/teams-app-create
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The cited Power Platform path goes through Security, Data and privacy, Data policy, New Policy and environment selection to Assign connectors. | Found: Select Next. The Add an environment page appears. ... select the environment in the Available tab, and then select Add to policy. ... Select Next. The Assign connectors page appears. | Fix: The path reaches the right page but stops before choosing a connector action. Extend the existing path with ' > connector > Block', as the cited article documents. Add: 'The Manage data policies walkthrough presents connector classification before environment scope; the cited Copilot Studio walkthrough presents environment selection first.' Both pages are already cited: https://learn.microsoft.com/power-platform/admin/prevent-data-loss and https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention
+- [supported, minor] What's changing; Risk assessment: Data exposure; Scope: Environment; rationale: risk / behaviour: Learn says flows created within the Workflows app are always created in the default Power Platform environment. | Found: When you create flows from within the Workflows app in Microsoft Teams, they're always created in your organization's default environment. | Fix: Qualify the default-environment statements as referring to the documented Power Automate cloud flows. Add: 'Learn separately documents Teams AI workflow templates using the Microsoft 365 environment, whose fixed DLP policy is not governed by tenant-level or environment-level DLP policies; it does not explicitly connect that documentation to item 499420.' Cite https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts and retain the uncertainty about this Government-cloud item's implementation. | Source: https://learn.microsoft.com/power-automate/teams/teams-app-create
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The cited Power Platform route goes through Security > Data and privacy > Data policy > New Policy > Add an environment > Available > environment > Add to policy > Assign connectors. | Found: Select Next. The Add an environment page appears. ... select the environment in the Available tab, and then select Add to policy. ... Select Next. The Assign connectors page appears. | Fix: The printed route reaches the connector page but stops before choosing an action. Extend it to 'Security > Data and privacy > Data policy > New Policy > Add an environment > Available > environment > Add to policy > Assign connectors > connector > Block'. Add: 'The Manage data policies walkthrough presents connector classification before environment scope; the cited Copilot Studio walkthrough presents environment selection first.' Cite the already listed https://learn.microsoft.com/power-platform/admin/prevent-data-loss and https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention
 -->

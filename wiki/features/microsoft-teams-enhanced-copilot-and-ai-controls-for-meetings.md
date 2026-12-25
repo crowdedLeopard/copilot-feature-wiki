@@ -166,15 +166,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
 version: 13
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-25"
   version: 13
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 90
+  claims: 90
+  confirmed: 89
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -286,9 +288,9 @@ cost: Low. The only cost the sources show is admin time to update scripts and ru
 impact: Medium. Teams administrators see two settings where there was one, and organisers get new AI options in meeting options; Microsoft says the one-time mapping preserves each policy's current effective behaviour.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].api; Governance controls; Governance guidance: After rollout / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowIntelligentRecap $false turns off recap for both meeting types. | Found: To turn off intelligent recap for both meeting types, use the Set-CsTeamsMeetingPolicy cmdlet and set `-AllowIntelligentRecap` to `$false`. | Fix: Keep the documented PowerShell control. After its explanation, add: "The Teams Premium overview disagrees: its Intelligent meeting recap row still says 'No, contact support for assistance' for administrator on/off control." Cite https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#intelligent-meeting-features and add it to sources. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist directs readers to check mapped replacement-policy controls that have no rows in the controls table. | Found: Compare each policy's mapped values with the Copilot and Transcription values you recorded. The Copilot row is today's control | Fix: Remove the After rollout bullet "Compare each policy's mapped values with the Copilot and Transcription values you recorded." MeetingAI and TranscriptionWithMeetingAI have no controls-table rows; do not add rows.
+- [supported, minor] controls[3].api; Governance controls; Governance guidance: After rollout / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowIntelligentRecap $false turns off recap for both meeting types. | Found: To turn off intelligent recap for both meeting types, use the Set-CsTeamsMeetingPolicy cmdlet and set `-AllowIntelligentRecap` to `$false`. | Fix: Keep the documented PowerShell control. Add after its explanation: "The Teams Premium overview disagrees: its Intelligent meeting recap row says 'No, contact support for assistance' for administrator on/off control." Cite https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#intelligent-meeting-features and add it to sources. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to compare mapped replacement-policy values although the controls table has no rows for those replacement policies. | Found: Compare each policy's mapped values with the Copilot and Transcription values you recorded. ... The Copilot row is today's control | Fix: Remove the After rollout bullet "Compare each policy's mapped values with the Copilot and Transcription values you recorded." MeetingAI and TranscriptionWithMeetingAI have no controls-table rows; do not add rows.
 -->
