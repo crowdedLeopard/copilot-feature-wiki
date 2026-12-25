@@ -126,16 +126,18 @@ changes:
     note: "Status updated to Launched to match the roadmap record; the Facilitator allow or block path now includes the actions menu step; removed an unsupported claim about users outside rooms from the impact rationale."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 86 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 86 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-15"
+  status: "verified-with-gaps"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 86
-  confirmed: 86
-  unconfirmed: 0
+  confirmed: 85
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "8b1e221c0ba6b14d74086a549fbf2a5b"
@@ -241,4 +243,10 @@ The two Loop settings apply to the entire tenant and cannot be configured at use
 risk: Medium. Speech in the room is transcribed and summarised into notes kept in tenant SharePoint Embedded storage, and Microsoft's notice says the feature needs no extra admin enablement once prerequisites are met.
 cost: Low. Learn says the feature is currently included with Teams Rooms Pro and lists no per-use meter; rooms without a Teams Rooms Pro licence would need one, so the main cost is licence and admin time.
 impact: Medium. People who meet in rooms with Teams Rooms Pro devices see a Take notes button and an on-screen Facilitator.
+-->
+
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Why it matters / behaviour: Any person standing in a licensed room can start AI transcription and summarisation with one tap. | Found: Searched: "Facilitator" "in-person" "anyone" "notes". Read Rooms Facilitator and general Facilitator setup and limitations. Documentation describes users and in-room participants; it does not expressly state unrestricted eligibility for any person present. | Fix: Replace the first sentence with: 'In-room participants can start AI-generated notes by tapping Take notes on the room console, without requiring a scheduled or hybrid meeting.'
 -->

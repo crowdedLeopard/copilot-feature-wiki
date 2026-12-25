@@ -103,15 +103,17 @@ changes:
     note: "Removed the At rollout checklist step on checking device update status, which named a control with no table row; the status now reads Launched, as on the roadmap record."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
 version: 8
 verification:
   status: "verified"
-  date: "2026-12-15"
+  date: "2026-12-25"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0

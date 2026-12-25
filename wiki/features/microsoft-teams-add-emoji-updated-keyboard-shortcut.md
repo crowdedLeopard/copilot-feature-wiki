@@ -81,15 +81,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-25"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 47
+  confirmed: 46
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -180,9 +182,9 @@ cost: Low. Microsoft publishes no licence or meter for this shortcut; it is part
 impact: Medium. Anyone on the Teams desktop or Mac client can use it, but nothing changes for people who do not type colon shortcuts; frequent chat users are the ones who notice.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Custom emojis / availability: The custom emoji article says custom emojis are unavailable for EDU tenants, excluding that part of the shortcut description. | Found: This feature is currently not available for EDU tenants. | Fix: Replace the Education exclusion with: "The custom emoji article says the feature is not currently available for EDU tenants, while Microsoft's education baseline recommends disabling students' ability to create custom emojis; these pages disagree about Education applicability." Cite https://learn.microsoft.com/microsoft-365/education/guide/2-baseline/applications/baseline-apps-teams-policies#teams-messaging-configuration alongside the existing source; it says: "Microsoft recommends disabling the ability for students to create custom emojis to prevent inappropriate content from being uploaded." | Source: https://learn.microsoft.com/microsoftteams/teams-custom-emojis
-- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist instructs administrators to delete custom emojis, but no controls-table row covers deletion. | Found: Remove custom emojis that breach your acceptable-use rules; deleted emojis may take up to 24 hours to disappear for all users. The controls table covers shortcut availability, tenant custom emoji use and custom emoji uploads, not deletion. | Fix: Remove the After rollout checklist bullet beginning "Remove custom emojis that breach your acceptable-use rules"; deletion has no corresponding controls-table row.
+- [supported, minor] Scope: Custom emojis / availability: The custom emoji article says the feature is unavailable for EDU tenants, excluding custom emojis from the shortcut for Education. | Found: This feature is currently not available for EDU tenants. | Fix: Replace the Education exclusion with: "The custom emoji article says the feature is not currently available for EDU tenants, while Microsoft's education baseline recommends disabling students' ability to create custom emojis; these pages disagree about Education applicability." Cite https://learn.microsoft.com/microsoft-365/education/guide/2-baseline/applications/baseline-apps-teams-policies#teams-messaging-configuration alongside the existing source; it says: "Microsoft recommends disabling the ability for students to create custom emojis to prevent inappropriate content from being uploaded." | Source: https://learn.microsoft.com/microsoftteams/teams-custom-emojis
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instructs administrators to delete custom emojis, but the controls table has no deletion row. | Found: Remove custom emojis that breach your acceptable-use rules; deleted emojis may take up to 24 hours to disappear for all users. The table covers shortcut availability, tenant custom emoji use and custom emoji uploads, not deletion. | Fix: Remove the After rollout checklist bullet beginning "Remove custom emojis that breach your acceptable-use rules"; deletion has no corresponding controls-table row.
 -->

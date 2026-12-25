@@ -60,15 +60,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 36 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 32 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 35 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 32
-  confirmed: 31
+  claims: 35
+  confirmed: 34
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -159,11 +161,11 @@ cost: Low. Microsoft publishes no licence or charge specific to this feature; it
 impact: High. It reaches every Teams desktop and Mac user automatically and changes what they see when they return to a conversation, although the change itself is small.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first paragraph / behaviour: Before this change, returning to a conversation used a fixed starting view. | Found: Searched: Teams restore conversation previously tab; Teams restores workspace selected tab side panel layout Quick View short duration settings. Read roadmap and June Teams blog; neither establishes a previous fixed starting view. | Fix: Remove 'rather than a fixed starting view' from the second sentence of Why it matters.
+- [unsupported, major] Why it matters: first paragraph / behaviour: Before this change, returning to a conversation used a fixed starting view. | Found: Searched: Teams return conversation "fixed" starting view previously tab; "context preservation" "Teams". Read the roadmap and June Teams blog. They describe restoration without resetting the workspace, but do not establish a previous fixed starting view. | Fix: Remove 'rather than a fixed starting view' from the second sentence of Why it matters.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; Governance guidance: Before rollout / availability: Windows is a supported Teams desktop client platform. | Found: | Windows | ✅ | 64-bit and 32-bit installers available. | | Fix: Add the source 'Overview of the Microsoft Teams client', https://learn.microsoft.com/microsoftteams/get-clients, to support the Windows desktop terminology. | Source: https://learn.microsoft.com/microsoftteams/get-clients
-- [supported, minor] Cost and licensing; Scope: Prerequisites; rationale: cost / licensing: Users need a Teams licence to use this Teams conversation feature. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Add the source 'Manage user access to Microsoft Teams', https://learn.microsoft.com/microsoftteams/user-access, for the explicit per-user Teams licence requirement. | Source: https://learn.microsoft.com/microsoftteams/user-access
+- [supported, minor] Cost and licensing; Scope: Prerequisites; rationale: cost / licensing: Users need a Teams licence to use this conversation feature. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Add 'Manage Teams licenses', https://learn.microsoft.com/microsoftteams/user-access, to sources for the explicit per-user Teams licence requirement. | Source: https://learn.microsoft.com/microsoftteams/user-access
+- [supported, minor] summary; Governance guidance: Before rollout; Open questions / availability: Windows is a supported Teams desktop-client platform. | Found: | Windows | ✅ | 64-bit and 32-bit installers available. | | Fix: Add 'Microsoft Teams client', https://learn.microsoft.com/microsoftteams/get-clients, to sources to support the Windows desktop terminology. | Source: https://learn.microsoft.com/microsoftteams/get-clients
 -->

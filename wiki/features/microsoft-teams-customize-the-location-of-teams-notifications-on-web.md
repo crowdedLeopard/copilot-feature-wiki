@@ -56,15 +56,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 37 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 37 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 43 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-25"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 35
+  claims: 43
+  confirmed: 41
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -150,11 +152,11 @@ cost: None. It is an option inside the Teams web client, which the Teams service
 impact: Low. Only Teams on the web users who choose to move their notifications notice a difference; the roadmap item lists only the web platform.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on the user's behalf. | Found: Searched: Teams customize notification position location data access permissions actions security. Opened Teams for Web and Manage notifications in Microsoft Teams; these and the roadmap describe position selection, not an assurance about every action the feature takes. | Fix: Replace the bullet with 'The roadmap describes a choice of notification position.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on the user's behalf. | Found: Searched: Teams web notification position settings sync across browsers devices data permissions actions. Read the roadmap, Teams for Web and Manage notifications in Microsoft Teams; they describe position selection, not an assurance about all actions the feature takes. | Fix: Replace the bullet with 'The roadmap describes a choice of notification position.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Open questions: settings location / absence: Microsoft has not explicitly identified where the position option sits in Teams on the web settings. | Found: Searched: "Teams" "Position on the screen" "web"; Teams web notification position screen corner admin policy PowerShell default. Opened Teams for Web and Manage notifications in Microsoft Teams; Support gives a position route under Windows, without explicit web applicability. | Fix: Replace the settings-location statement with: 'Microsoft Support documents Settings > Notifications and activity > Display > Position on the screen in its Windows instructions, but does not explicitly identify that route for Teams on the web.' Cite https://support.microsoft.com/en-us/office/manage-notifications-in-microsoft-teams-1cc31834-5fe5-412b-8edb-43fecc78413d. Keep the web-specific confirmation question open.
-- [unsupported, minor] rationale: risk / behaviour: The notification-position option reads no new data. | Found: Searched: Teams customize notification position location data access permissions actions security. Opened Teams for Web, Teams service description and Manage notifications in Microsoft Teams; neither these pages nor the roadmap states this option's data-access behaviour. | Fix: Remove 'reads no new data and ' from the risk rationale. Keep the risk judgement based on the described notification-position choice without asserting a documented data-access guarantee.
+- [supported, minor] What's changing: settings location; Open questions: second bullet / absence: Microsoft has not explicitly identified where this position option sits in Teams on the web settings. | Found: Searched: "Teams" "notification" "position" "web". Read Teams for Web and Manage notifications in Microsoft Teams. Support gives Settings > Notifications and activity > Display > Position on the screen in the Windows tab, without explicit web applicability. | Fix: Replace the settings-location statement with 'Microsoft Support documents Settings > Notifications and activity > Display > Position on the screen in its Windows instructions, but does not explicitly identify that route for Teams on the web.' Cite https://support.microsoft.com/en-us/office/manage-notifications-in-microsoft-teams-1cc31834-5fe5-412b-8edb-43fecc78413d. Keep the web-specific confirmation question open.
+- [unsupported, minor] rationale: risk / behaviour: The notification-position option reads no new data. | Found: Searched: Teams web notification position settings sync across browsers devices data permissions actions. Read the roadmap, Teams for Web, Teams service description and Manage notifications in Microsoft Teams; none states this option's data-access behaviour. | Fix: Remove 'reads no new data and ' from the risk rationale. Retain the risk judgement based on the described notification-position choice, without asserting a documented data-access guarantee.
 -->

@@ -120,15 +120,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -238,8 +240,9 @@ cost: Variable. Microsoft's page says AI agent use can consume available Copilot
 impact: Medium. Callers on voice queues that use direct callback, and the representatives who take those calls, notice the changed callback flow; other users are unaffected.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: cannot revert to direct callback / behaviour: Microsoft's direct callback page says that once customer-first callback is enabled, administrators cannot revert to direct callback. | Found: If you enable customer-first direct callback, it becomes the default callback experience and you can't revert to direct callback. | Fix: Keep the enablement warning, but append: "Microsoft's overflow documentation separately says that an in-queue playbook uses legacy representative-first direct callback if no callback profile is configured; it does not describe this as reversing feature enablement." Cite https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow, whose Offer direct callback action says: "To offer customer-first direct callback, select a callback profile. If no callback profile is configured, the system uses legacy representative-first direct callback." | Source: https://learn.microsoft.com/dynamics365/customer-service/administer/voice-channel-direct-callback
+- [supported, minor] Why it matters: cannot revert to direct callback / behaviour: Microsoft says that after customer-first direct callback is enabled, administrators cannot revert to direct callback. | Found: If you enable customer-first direct callback, it becomes the default callback experience and you can't revert to direct callback. | Fix: Keep the enablement warning, but append: "Microsoft's overflow documentation separately says that an in-queue playbook uses legacy representative-first direct callback if no callback profile is configured; it does not describe this as reversing feature enablement." Cite https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow, whose Offer direct callback action states: "If no callback profile is configured, the system uses legacy representative-first direct callback." | Source: https://learn.microsoft.com/dynamics365/customer-service/administer/voice-channel-direct-callback
+- [supported, minor] Risk assessment: Security & identity; Governance guidance: Before rollout / behaviour: When inbound and outbound phone platforms differ, the callback request closes. | Found: The callback request stays open initially and eventually closes; it doesn't close immediately. | Fix: Replace the mismatch sentence in Security & identity with: "Microsoft states that if inbound and outbound use different phone platforms (for example an Azure Communication Services number in and a Microsoft Teams number out), the customer is not dialled; the callback request stays open initially and eventually closes, not immediately." In Before rollout, replace "since a mismatch closes the callback request" with "since a mismatch prevents dialling and leaves the callback request open initially before it eventually closes". Retain the existing configure-customer-first-callback citation. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback
 -->

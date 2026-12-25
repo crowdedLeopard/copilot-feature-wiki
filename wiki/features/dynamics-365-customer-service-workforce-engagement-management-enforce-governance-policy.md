@@ -99,17 +99,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-18"
+  status: "verified-with-gaps"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 76
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "b5aa0e489baeab5697bf0b3c476c4876"
 ---
@@ -201,4 +203,11 @@ A custom **Send** command bypasses built-in validation until it calls `validateF
 risk: Medium. The checks read outgoing email content and can block or warn on it, but Learn has an administrator turn governance on, and cross-region data movement needs consent.
 cost: Variable. Learn lists Microsoft Copilot credits setup as a prerequisite and says each prompt generation consumes Copilot credits; a rate for checking emails at send time is not yet published.
 impact: Medium. Service representatives and supervisors who send email, and anyone running autonomous email agents, notice warnings or blocks once policies are published; other users do not.
+-->
+
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; title; summary; Why it matters / behaviour: Learn says each drafted email is checked against active policies before sending. | Found: The system checks each email drafted by a service representative or an AI agent against published policies. | Fix: Replace the quoted sentence in What's changing with: Microsoft Learn says the system checks "each email drafted by a service representative or an AI agent against published policies". The current source says published, not active. | Source: https://learn.microsoft.com/dynamics365/customer-service/administer/configure-governance-policies
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist's instruction involving Policy strictness has no corresponding control in the table. | Found: Re-test policies when you change strictness ... Table: Whether governance is turned on for the environment; Creation of governance policy records ... How strictly to enforce | Fix: Replace the After rollout bullet with: "Review simulation results for false positives after rollout." Policy strictness is separate from How strictly to enforce and is not covered by the controls table; do not add a control row.
 -->

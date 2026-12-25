@@ -78,7 +78,7 @@ controls:
     note: "14 days by default, up to 30 days. Applies to existing mailboxes only; litigation hold ignores the limit."
 confidence: "high"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-25"
 roadmapModified: "2026-02-24T16:30:56"
 changes:
   - date: "2026-12-01"
@@ -91,19 +91,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 59 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-25"
+    note: "Corrected after the independent check: removed the unsupported claim of no new data access, and removed the incorrect role list for approving or rejecting AIR actions."
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-24"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-25"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 56
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "042b3cf3fb21075e869838f5b89a1cd4"
+  claims: 60
+  confirmed: 59
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "7850320d254d289349bb2dc6198d8691"
 ---
 
 ## What's changing
@@ -125,7 +129,7 @@ If nobody acts, nothing changes: the Microsoft page describes each cluster type 
 ## Risk assessment
 
 **Data exposure**
-- No new data access: AIR already investigates mail in Plan 2 tenants. The change is in what it does with the result.
+- AIR already investigates mail in Plan 2 tenants. The change is in what it does with the result.
 
 **Security & identity**
 - Configuring AIR features is limited to the roles Microsoft lists for *Set up AIR features* (Global Administrator or Security Administrator in Microsoft Entra ID; Organization Management or Security Administrator in Email & collaboration role groups). Review who holds them, because selecting an option on the Automation settings page opts the whole organisation in.
@@ -145,7 +149,7 @@ Microsoft's AIR page states that using AIR requires Microsoft Defender for Offic
 ## Scope
 
 - **Licences:** organisations with Microsoft Defender for Office 365 Plan 2.
-- **Roles:** *Set up AIR features* needs Global Administrator or Security Administrator (Microsoft Entra ID), or Organization Management or Security Administrator role group membership (Email & collaboration). Approving or rejecting actions needs one of the listed roles plus the **Search and Purge** role, or **Security operations/Security data/Email & collaboration advanced actions (manage)** under Unified RBAC.
+- **Roles:** *Set up AIR features* needs Global Administrator or Security Administrator (Microsoft Entra ID), or Organization Management or Security Administrator role group membership (Email & collaboration).
 - **Prerequisite:** AIR requires audit logging, which Microsoft states is on by default.
 - **Cloud:** the roadmap record lists Worldwide (Standard Multi-Tenant) only.
 - **Platform:** Web (Microsoft Defender portal).
@@ -196,12 +200,10 @@ cost: Low. AIR needs Microsoft Defender for Office 365 Plan 2, which tenants usi
 impact: Low. Security operations staff notice it first; end users are affected only when mail they received is soft deleted, which happens only after the setting is selected.
 -->
 
-<!-- verifier-findings (2026-12-24, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The change introduces no new data access. | Found: Searched: Defender Office 365 AIR similarity clusters auto remediation licensing pricing false positive rate new data access; "AIR" "similarity clusters" "data access". Read air-auto-remediation and air-about; neither states that this change adds no data access. | Fix: Remove 'No new data access:'. Keep 'AIR already investigates mail in Plan 2 tenants. The change is in what it does with the result.'
-- [contradicted, blocker] Scope: Roles / role: Outside Unified RBAC, approving or rejecting actions needs one of the previously listed AIR setup roles plus Search and Purge. | Found: Membership in the Organization Management, Security Administrator, Security Operator, Security Reader, or Global Reader role groups. ... The Search and Purge role | Fix: Delete the sentence beginning 'Approving or rejecting actions needs'. It incorrectly makes the setup-role list necessary: Microsoft also permits Security Operator, Security Reader and Global Reader with the required Search and Purge permissions. Keep the preceding setup-role sentence unchanged. | Source: https://learn.microsoft.com/defender-office-365/air-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra role. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments { "@odata.type": "#microsoft.graph.unifiedRoleAssignment", "principalId": "<Object ID of user or group>", "roleDefinitionId": "<ID of role definition>", "directoryScopeId": "/" } | Fix: Append to controls[1].note and the matching table note: 'The request body sets principalId to the assignee, roleDefinitionId to the role definition ID, and directoryScopeId to / for tenant scope.' | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The governance checklist's monitoring and recovery controls are represented in the controls table. | Found: After rollout: 'Filter the Action center History tab'; 'Query EmailPostDeliveryEvents'; 'Restore false positives with Move to Inbox'. The table covers cluster selection, Security Administrator assignment and deleted item retention only. | Fix: The After rollout steps for Action center History filtering, Advanced hunting monitoring and Move to Inbox recovery have no corresponding controls-table rows. Record this checklist/table mismatch; do not add control rows as part of the correction.
+- [supported, minor] Why it matters; Governance guidance: Before rollout / behaviour: Similarity-cluster membership uses shared sender or content attributes rather than requiring every matched message to contain the same known malicious file or URL. | Found: The email analysis creates queries (clusters) of email using attributes from the original email: sender values (IP address, sender domain) and contents (subject, cluster ID) in order to find email that might be related. | Fix: Add https://learn.microsoft.com/defender-office-365/email-analysis-investigations to sources, titled 'Email analysis in investigations for Microsoft Defender for Office 365', for the distinction between attribute-based membership and malicious file or URL clusters. | Source: https://learn.microsoft.com/defender-office-365/email-analysis-investigations
+- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra directory role. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... "principalId": "<Object ID of user or group>", "roleDefinitionId": "<ID of role definition>", "directoryScopeId": "/" | Fix: Keep the call unchanged. Add to controls[1].note: 'The request body sets roleDefinitionId to the Security Administrator role definition, principalId to the assignee's object ID and directoryScopeId to "/" for tenant scope.' | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist's Action center monitoring, Advanced hunting and message-restoration controls have no corresponding table rows. | Found: After rollout: 'Filter the Action center History tab'; 'Query EmailPostDeliveryEvents'; 'Restore false positives with Move to Inbox'. The table has only cluster selection, Security Administrator assignment and mailbox deleted-item retention rows. | Fix: Remove the three After rollout checklist bullets about Action center History, EmailPostDeliveryEvents and Move to Inbox because their monitoring and restoration controls have no table rows. The supported monitoring and recovery guidance in Risk assessment can remain; do not add control rows.
 -->
