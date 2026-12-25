@@ -3,44 +3,50 @@
   "kind": "concept",
   "roadmapId": null,
   "title": "Licensing and licence assignment: which users get which Microsoft 365 product?",
-  "status": "verified-with-gaps",
-  "date": "2026-12-15",
+  "status": "held",
+  "date": "2026-12-25",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 70,
-    "confirmed": 70,
-    "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 0,
-    "minor": 1
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-25",
+    "reasons": [
+      "1 blocking finding (claim 1)"
+    ]
   },
-  "summary": "The licensing mechanisms, control paths, commands and operational limits are supported by Microsoft documentation. The education licensing prerequisite passage remains visible in Learn search results but differs from the currently fetched article; the page should acknowledge that discrepancy.",
+  "counts": {
+    "claims": 77,
+    "confirmed": 75,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "The licence definition is too broad: Microsoft also licenses devices, so not every licence is a per-user entitlement assigned to an account. The listed controls and commands are supported. The education prerequisite needs to distinguish Learn search excerpts from the currently fetched article.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What it is",
+      "where": "summary; What it is: definition",
       "type": "licensing",
-      "claim": "A licence gives an individual user access to the Microsoft cloud services in a licensing plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/view-licenses-and-services-with-microsoft-365-powershell",
-      "quote": "You assign licenses to users so they can use the Microsoft 365 services that are defined by the licensing plan.",
-      "severity": null,
-      "fix": null
+      "claim": "A licence is the per-user right to use a Microsoft cloud product.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/plan-subscription-model-reference",
+      "quote": "A license is the right to use a product under its license terms. Many Microsoft 365 plans license each user, but that isn't the only model. Some products license a device; other offers provide service capacity or charge for measured usage.",
+      "severity": "blocker",
+      "fix": "Replace the definition in the summary and What it is with: \"A per-user licence is a named person's right to use the included services.\" Cite https://learn.microsoft.com/microsoft-365/commerce/plan-subscription-model-reference. This narrows the definition to the assignment mechanism this page explains."
     },
     {
       "n": 2,
-      "where": "What it is",
+      "where": "What it is: first paragraph",
       "type": "licensing",
-      "claim": "Microsoft states that users cannot use Microsoft 365 services until assigned a licence from a licensing plan.",
+      "claim": "Microsoft states that users can't use any Microsoft 365 services until their account has been assigned a licence from a licensing plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
       "quote": "Users can't use any Microsoft 365 services until their account has been assigned a license from a licensing plan.",
@@ -49,9 +55,20 @@
     },
     {
       "n": 3,
-      "where": "What it is; Cost and licensing",
+      "where": "summary; What it is; Why it matters",
+      "type": "behaviour",
+      "claim": "Administrators assign user licences to determine which licensed services and features users receive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/view-licenses-and-services-with-microsoft-365-powershell",
+      "quote": "You assign licenses to users so they can use the Microsoft 365 services that are defined by the licensing plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What it is: subscription paragraph",
       "type": "licensing",
-      "claim": "An organisation buys a product subscription with a number of licences and assigns those licences to people.",
+      "claim": "An organisation buys a product subscription with a specified number of user licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/licenses/subscriptions-and-licenses",
       "quote": "When you buy a subscription, you specify the number of licenses that you need, based on how many people you have in your organization.",
@@ -59,32 +76,43 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "What it is",
-      "type": "licensing",
-      "claim": "Service plans are the individual products, features and capabilities available within a licensing plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/view-licenses-and-services-with-microsoft-365-powershell",
-      "quote": "Services are the Microsoft 365 products, features, and capabilities that are available in each licensing plan",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 5,
-      "where": "What it is; Why it matters",
+      "where": "What it is: subscription paragraph",
       "type": "behaviour",
-      "claim": "Individual service plans can be disabled without removing the product licence.",
+      "claim": "After buying a subscription, an administrator assigns its user licences to people.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/user-assignlicense",
-      "quote": "You can also enable and disable specific plans associated with a subscription.",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/licenses/subscriptions-and-licenses",
+      "quote": "After you buy a subscription, you create accounts for people in your organization, and then assign a license to each person.",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "What it is",
+      "where": "summary; What it is: service plans",
       "type": "behaviour",
-      "claim": "Some services, such as Sway, are assigned automatically.",
+      "claim": "Service plans are the products, features and capabilities available within a licensing plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/view-licenses-and-services-with-microsoft-365-powershell",
+      "quote": "Services are the Microsoft 365 products, features, and capabilities that are available in each licensing plan, for example, Exchange Online and Microsoft 365 Apps for enterprise",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What it is: service plans; Why it matters",
+      "type": "behaviour",
+      "claim": "Apps and services within an assigned licence can be turned on or off without removing the licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "Select Turn apps and services on or off to assign or remove access to specific items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What it is: service plans",
+      "type": "behaviour",
+      "claim": "Some services, such as Sway, are automatically assigned to users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "Some services, like Sway, are automatically assigned to users, and don't need to be assigned individually.",
@@ -92,10 +120,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What it is: Two ways to assign",
+      "n": 9,
+      "where": "What it is: Two ways to assign, Direct row",
       "type": "behaviour",
-      "claim": "Direct assignment assigns the licence to an individual user account.",
+      "claim": "Direct assignment assigns a licence to the user account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "Direct user assignments If a license is assigned directly to a user, the user appears individually in the list of assignments for that product.",
@@ -103,19 +131,41 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What it is: Two ways to assign",
+      "n": 10,
+      "where": "What it is: Two ways to assign, Direct errors",
       "type": "behaviour",
-      "claim": "Errors from direct user licence assignment appear immediately.",
+      "claim": "Direct user licence assignment errors appear immediately.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
-      "quote": "Unlike direct user license assignment, where errors appear immediately",
+      "quote": "Unlike direct user license assignment, where errors appear immediately, group-based licensing records the failure on the user object and surfaces it later in the admin portal.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What it is: Two ways to assign",
+      "n": 11,
+      "where": "What it is: Two ways to assign, Group-based row",
+      "type": "behaviour",
+      "claim": "Licences assigned to a group are assigned to its members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/group-assignlicense",
+      "quote": "Licenses assigned to the group will be assigned to all users in the group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What it is: Two ways to assign, Group-based errors",
+      "type": "behaviour",
+      "claim": "Group-based assignment records a failure on the user object and surfaces it later in the admin portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
+      "quote": "group-based licensing records the failure on the user object and surfaces it later in the admin portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is: group types",
       "type": "applicability",
       "claim": "Microsoft's admin-center guidance lists security groups, mail-enabled groups and Microsoft 365 groups for group-based licensing.",
       "status": "supported",
@@ -125,32 +175,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "summary; What it is: Two ways to assign",
-      "type": "behaviour",
-      "claim": "Members automatically receive licences assigned to their group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/groups-overview",
-      "quote": "Group members, including any new members, automatically inherit the licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What it is: Two ways to assign",
-      "type": "behaviour",
-      "claim": "Group-based assignment failures are recorded on the user object and surfaced later in the admin portal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
-      "quote": "group-based licensing records the failure on the user object and surfaces it later in the admin portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What it is: Two ways to assign",
+      "n": 14,
+      "where": "What it is: Graph group overview qualification",
       "type": "applicability",
-      "claim": "The Graph overview restricts group-based licensing to security groups and Microsoft 365 groups with securityEnabled set to true.",
+      "claim": "The Graph group overview restricts group-based licensing to security groups and Microsoft 365 groups with securityEnabled set to true.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/groups-overview",
       "quote": "This feature is only available for security groups and Microsoft 365 Groups with securityEnabled set to true.",
@@ -158,32 +186,21 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "A user can have direct and group-inherited licences simultaneously.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
-      "quote": "Some users also have Audio Conferencing directly assigned. When the group is deleted, the E3/E5 license might be converted to direct assignment for those users because Audio Conferencing depends on Skype for Business.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What it is; controls[3].governs",
-      "type": "licensing",
-      "claim": "A user account needs a usage location before licence assignment, subject to the stated group-based tenant-location fallback.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
-      "quote": "Before a license can be assigned to a user, the administrator must specify the user's location setting. For group-based licensing, any users without a specific location inherit the location of the tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
-      "where": "controls[3].note",
+      "where": "What it is: both assignment routes",
       "type": "behaviour",
-      "claim": "UsageLocation takes a valid ISO 3166-1 alpha-2 country code.",
+      "claim": "A user can hold directly assigned and group-inherited licences at the same time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
+      "quote": "A group has Office 365 E3/E5 with Skype for Business enabled. Some users also have Audio Conferencing directly assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What it is: usage location; What to check",
+      "type": "licensing",
+      "claim": "User licence assignment requires the account's usage location to be set to a valid country code.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
       "quote": "You can only assign licenses to user accounts that have the UsageLocation property set to a valid ISO 3166-1 alpha-2 country code.",
@@ -191,8 +208,8 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What it is",
+      "n": 17,
+      "where": "What it is: usage location",
       "type": "availability",
       "claim": "Some Microsoft 365 services are unavailable in certain countries or regions.",
       "status": "supported",
@@ -202,21 +219,21 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What it is; Why it matters",
-      "type": "licensing",
+      "n": 18,
+      "where": "What it is: self-service purchases",
+      "type": "behaviour",
       "claim": "Users can receive licences through self-service purchases and trials outside central assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
-      "quote": "As an admin, you can't assign or unassign licenses for a purchase or trial subscription bought by a user in your organization.",
+      "quote": "We use the directory data to provide the user with a license and to send email about the subscription to that user.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "Why it matters",
+      "n": 19,
+      "where": "Why it matters: Not enough licenses",
       "type": "licensing",
-      "claim": "Insufficient licences for a licensed group produce a Not enough licenses error, resolved by buying or freeing licences.",
+      "claim": "Insufficient licences for a product assigned to a group produce a Not enough licenses error, resolved by buying or freeing licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
       "quote": "Not enough licenses | There aren’t enough available licenses for one of the products assigned to the group. | Buy more licenses, remove unused direct assignments, or free licenses from other groups or users.",
@@ -224,10 +241,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "Why it matters",
+      "n": 20,
+      "where": "Why it matters: self-service default",
       "type": "default",
-      "claim": "All new products default to allowing users to make self-service purchases.",
+      "claim": "By default, all new products allow users to make a self-service purchase.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
       "quote": "By default, all new products are set to allow users to make a self-service purchase.",
@@ -235,10 +252,21 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "Cost and licensing",
+      "n": 21,
+      "where": "Cost and licensing: opening",
+      "type": "cost",
+      "claim": "User licences are purchased as part of product subscriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/licenses/subscriptions-and-licenses",
+      "quote": "When you buy a subscription to Microsoft 365 for business, you sign up for a set of apps and services that you pay for on a recurring basis.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing: available licences formula",
       "type": "licensing",
-      "claim": "The cited PowerShell guidance gives available licences as ActiveUnits minus WarningUnits minus ConsumedUnits.",
+      "claim": "Microsoft's PowerShell guidance gives available licences as ActiveUnits minus WarningUnits minus ConsumedUnits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
       "quote": "The number of available licenses in each plan is ActiveUnits - WarningUnits - ConsumedUnits.",
@@ -246,10 +274,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "Cost and licensing; What to check",
+      "n": 23,
+      "where": "Cost and licensing; What to check: Get-MgSubscribedSku",
       "type": "command",
-      "claim": "Get-MgSubscribedSku reads licensing plans and available and consumed licence information.",
+      "claim": "Get-MgSubscribedSku reads licensing plans and the available and consumed licence information.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/view-licenses-and-services-with-microsoft-365-powershell",
       "quote": "Get-MgSubscribedSku | Select -Property Sku*, ConsumedUnits -ExpandProperty PrepaidUnits | Format-List",
@@ -257,10 +285,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Cost and licensing",
+      "n": 24,
+      "where": "Cost and licensing: buying more licences",
       "type": "cost",
-      "claim": "Insufficient licences for selected users can require buying more licences.",
+      "claim": "Microsoft notes that administrators might need to buy more licences when there are not enough for everyone selected.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "You might have to buy more licenses if you don't have enough licenses for everyone.",
@@ -268,8 +296,8 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Cost and licensing",
+      "n": 25,
+      "where": "Cost and licensing: deleting an account",
       "type": "behaviour",
       "claim": "Deleting a user account makes its licence immediately available for reassignment.",
       "status": "supported",
@@ -279,10 +307,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Cost and licensing",
+      "n": 26,
+      "where": "Cost and licensing: Licenses total",
       "type": "behaviour",
-      "claim": "The Licenses page can aggregate licence totals across subscriptions with the same product name.",
+      "claim": "The Licenses page can aggregate licences across subscriptions for the same product.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "The Licenses page might show an aggregate total of licenses for all subscriptions for the same product name.",
@@ -290,10 +318,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Cost and licensing",
+      "n": 27,
+      "where": "Cost and licensing: Your products rows",
       "type": "behaviour",
-      "claim": "Your products displays a separate row for each subscription.",
+      "claim": "The Your products page displays a row for each subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "the Your products page, which displays a row for each subscription you own, even if they are for the same product.",
@@ -301,10 +329,21 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Cost and licensing",
+      "n": 28,
+      "where": "Cost and licensing: product prices",
       "type": "cost",
-      "claim": "Agent usage billed in Copilot Credits is a usage-based meter distinct from user licence assignment.",
+      "claim": "Subscription purchases and their prices relate to the product rather than the act of assigning a licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/licenses/subscriptions-and-licenses",
+      "quote": "When you buy a subscription to Microsoft 365 for business, you sign up for a set of apps and services that you pay for on a recurring basis.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing: Copilot Credits",
+      "type": "cost",
+      "claim": "Agents billed in Copilot Credits incur usage-based charges distinct from a count of assigned user licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
       "quote": "Copilot Credits are the unit that measures agent usage. You calculate the total cost based on the sum of the Copilot Credits your organization uses.",
@@ -312,32 +351,32 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Cost and licensing",
+      "n": 30,
+      "where": "Cost and licensing: self-service payment",
       "type": "cost",
       "claim": "Self-service purchases require a payment method at sign-up.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
-      "quote": "Self-service purchases require a payment method at sign-up",
+      "quote": "Self-service purchases require a payment method at sign-up, and automatically renew at the end of the subscription term.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Self-service purchases automatically renew at the end of their subscription term.",
+      "n": 31,
+      "where": "Cost and licensing: self-service renewal",
+      "type": "behaviour",
+      "claim": "Self-service purchases automatically renew at the end of the subscription term.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
-      "quote": "and automatically renew at the end of the subscription term.",
+      "quote": "Self-service purchases require a payment method at sign-up, and automatically renew at the end of the subscription term.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Cost and licensing",
+      "n": 32,
+      "where": "Cost and licensing: purchase price visibility",
       "type": "behaviour",
-      "claim": "Administrators can see the purchase price of self-service subscriptions.",
+      "claim": "Administrators can see each self-service purchase or trial's purchase price.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
       "quote": "For each purchase or trial subscription, you can see the following details: ... purchase price",
@@ -345,10 +384,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Cost and licensing",
+      "n": 33,
+      "where": "Cost and licensing: assigned user visibility",
       "type": "behaviour",
-      "claim": "Administrators can see users assigned licences from self-service subscriptions.",
+      "claim": "Administrators can see users assigned licences from self-service purchases and trials.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
       "quote": "Select a product to see licenses assigned to people.",
@@ -356,10 +395,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 34,
       "where": "Risks and limits: Removing a licence",
       "type": "behaviour",
-      "claim": "Exchange Online data associated with the account is held for 30 days after licence removal.",
+      "claim": "Exchange Online data is held for 30 days after a user's licence is removed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "When a license is removed from a user, Exchange Online data that is associated with that account is held for 30 days.",
@@ -367,10 +406,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 35,
       "where": "Risks and limits: Removing a licence",
       "type": "behaviour",
-      "claim": "After the 30-day grace period the data is deleted and cannot be recovered, subject to the stated retention exception.",
+      "claim": "After the 30-day grace period, Exchange Online data is deleted and cannot be recovered.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "After the 30-day grace period, the data is deleted and can't be recovered.",
@@ -378,10 +417,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risks and limits: Removing a licence",
+      "n": 36,
+      "where": "Risks and limits: retention-label exception",
       "type": "behaviour",
-      "claim": "Content matching retention labels is retained for discovery.",
+      "claim": "Content matching retention labels is retained for discovery despite licence removal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "However, it's linked to the retention policy, and the content that matches retention labels is retained for discovery.",
@@ -389,10 +428,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Risks and limits: Removing a licence",
+      "n": 37,
+      "where": "Risks and limits: mailbox search",
       "type": "behaviour",
-      "claim": "The unlicensed mailbox is no longer searchable with Content Search or eDiscovery (Premium).",
+      "claim": "After licence removal, the user's mailbox is no longer searchable with Content Search or eDiscovery (Premium).",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "When the license is removed, the user's mailbox is no longer searchable by using an eDiscovery tool such as Content Search or eDiscovery (Premium).",
@@ -400,21 +439,32 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[1].note; Risks and limits; What to check",
-      "type": "behaviour",
-      "claim": "Nested groups are unsupported; only first-level user members receive licences.",
+      "n": 38,
+      "where": "Risks and limits: Nested groups; controls[1].note; What to check",
+      "type": "applicability",
+      "claim": "Group-based licensing does not support nested groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
-      "quote": "Group-based licensing doesn't currently support nested groups (groups that contain other groups). If you assign licenses to a nested group, only users in the first-level group are assigned licenses.",
+      "quote": "Group-based licensing doesn't currently support nested groups (groups that contain other groups).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 39,
+      "where": "Risks and limits: Nested groups",
+      "type": "applicability",
+      "claim": "Only users in the first-level group receive group-assigned licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
+      "quote": "If you assign licenses to a nested group, only users in the first-level group are assigned licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "Risks and limits: Moving users",
       "type": "behaviour",
-      "claim": "Removing a user from the source licensed group first leaves the user unlicensed until the new group's assignment is processed.",
+      "claim": "Removing a user from the source licensed group first leaves them unlicensed until the destination assignment finishes processing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
       "quote": "If you remove the user from the source group first, the user is unlicensed until group-based licensing finishes processing the new group's assignment.",
@@ -422,21 +472,21 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 41,
       "where": "Risks and limits: Moving users",
       "type": "behaviour",
-      "claim": "Processing can take longer in large tenants or under high load.",
+      "claim": "Processing and temporary access loss can last longer in large tenants or under high load.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
-      "quote": "In large tenants or during high-load periods, the temporary loss of access can last longer than expected.",
+      "quote": "Processing time varies based on tenant size and current load. In large tenants or during high-load periods, the temporary loss of access can last longer than expected.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 42,
       "where": "Risks and limits: One failing product",
       "type": "behaviour",
-      "claim": "One product's assignment failure can prevent assignment of other products in the same group.",
+      "claim": "When one of several products assigned to a group fails, the other products might not be assigned either.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
       "quote": "If one product fails because of insufficient licenses, conflicts, or dependency issues, the other products in that group might not be assigned either.",
@@ -444,21 +494,32 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 43,
       "where": "Risks and limits: Add-ons",
       "type": "licensing",
-      "claim": "Some add-ons require a prerequisite service plan and fail when assigned alone to a group.",
+      "claim": "Some add-on products require a prerequisite service plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
-      "quote": "Some products are add-ons and require a prerequisite service plan. ... If you assign the add-on alone to a group, licensing fails.",
+      "quote": "Some products are add-ons and require a prerequisite service plan.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 44,
+      "where": "Risks and limits: Add-ons",
+      "type": "behaviour",
+      "claim": "Assigning such an add-on alone to a group causes licensing to fail.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
+      "quote": "If you assign the add-on alone to a group, licensing fails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Risks and limits: Conflicting service plans",
       "type": "behaviour",
-      "claim": "A group-assigned product can conflict with service plans from a directly assigned product.",
+      "claim": "A group-assigned product can conflict with service plans in a directly assigned product and block assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
       "quote": "A user has Office 365 E1 directly assigned, and then receives Office 365 E3 through a group. Some plans overlap or conflict",
@@ -466,10 +527,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[3].note; Risks and limits: Usage location",
+      "n": 46,
+      "where": "Risks and limits: Usage location; controls[3].note",
       "type": "default",
-      "claim": "Group-based licensing uses the tenant location for users without a usage location.",
+      "claim": "Group-based licensing uses the tenant location for users without a specific usage location.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
       "quote": "For group-based licensing, any users without a specific location inherit the location of the tenant.",
@@ -477,10 +538,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 47,
       "where": "Risks and limits: Large groups",
       "type": "behaviour",
-      "claim": "Licence changes for groups around 100,000 users can take a long time under high load.",
+      "claim": "Licence changes for groups of around 100,000 users can take a long time under high load.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
       "quote": "When you assign or modify licenses for a large group, like 100,000 users, it can affect performance. In certain high load situations, it might take a long time to process license changes",
@@ -488,21 +549,32 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 48,
       "where": "Risks and limits: Self-service subscriptions",
       "type": "behaviour",
-      "claim": "Administrators cannot assign or unassign licences from a user-purchased subscription until they take it over.",
+      "claim": "Administrators cannot assign or unassign licences for a subscription bought by a user until they take it over.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
-      "quote": "As an admin, you can't assign or unassign licenses for a purchase or trial subscription bought by a user in your organization. However, you can Take over a self-service purchase or trial subscription, and then assign or unassign licenses.",
+      "quote": "As an admin, you can't assign or unassign licenses for a purchase or trial subscription bought by a user in your organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[4].note; Risks and limits",
+      "n": 49,
+      "where": "Risks and limits: Self-service takeover",
       "type": "behaviour",
-      "claim": "Self-service purchase blocking is managed per product.",
+      "claim": "Taking over a self-service subscription enables administrators to assign or unassign its licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
+      "quote": "However, you can Take over a self-service purchase or trial subscription, and then assign or unassign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risks and limits: Self-service blocking; controls[4].note",
+      "type": "behaviour",
+      "claim": "Self-service purchase and trial blocking is managed per product.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
       "quote": "The AllowSelfServicePurchase policy is managed on a per-product basis.",
@@ -510,10 +582,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risks and limits: Self-service subscriptions",
+      "n": 51,
+      "where": "Risks and limits: no tenant-wide command",
       "type": "behaviour",
-      "claim": "No single command completely turns off self-service purchases and trials tenant-wide.",
+      "claim": "No single command completely turns off self-service purchases and trials at tenant level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
       "quote": "Self-service purchases and trials can't be completely turned off at the tenant level with a single command.",
@@ -521,10 +593,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[4].note; Risks and limits",
+      "n": 52,
+      "where": "Risks and limits: Self-service blocking; controls[4].note",
       "type": "behaviour",
-      "claim": "Disabling the self-service policy can take up to 72 hours to take effect.",
+      "claim": "Disabling self-service purchase policy and its resulting changes can take up to 72 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
       "quote": "It can take up to 72 hours for the policy to be disabled and changes to occur.",
@@ -532,10 +604,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 53,
       "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "Direct assignment is at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "claim": "Direct licence assignment is at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section",
@@ -543,21 +615,21 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 54,
       "where": "controls[0].api",
       "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a product licence directly.",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence to a user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "quote": "To assign a license to a user, use the following command in PowerShell. ... Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 55,
       "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "Group licence assignment is reached through Microsoft 365 admin center > Billing > Licenses > Assign licenses.",
+      "claim": "Group-based licence assignment is at Microsoft 365 admin center > Billing > Licenses > Assign licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
       "quote": "Go to the Billing > Licenses page. ... On the Licenses page, select Assign licenses.",
@@ -565,10 +637,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 56,
       "where": "controls[1].api",
       "type": "command",
-      "claim": "POST /v1.0/groups/{id}/assignLicense assigns licences to a group using addLicenses assignedLicense objects.",
+      "claim": "POST /v1.0/groups/{id}/assignLicense assigns group licences through addLicenses assignedLicense objects.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/group-assignlicense",
       "quote": "POST https://graph.microsoft.com/v1.0/groups/1132b215-826f-42a9-8cfe-1643d19d17fd/assignLicense ... addLicenses ... A collection of assignedLicense objects that specify the licenses to add.",
@@ -576,10 +648,10 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 57,
       "where": "controls[2].ui",
       "type": "admin-path",
-      "claim": "Service plans are controlled at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses > Turn apps and services on or off.",
+      "claim": "Service-plan access is controlled at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses > Turn apps and services on or off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "go to the Billing > Licenses page. ... Select a product. ... select Assign licenses. ... Select Turn apps and services on or off to assign or remove access to specific items.",
@@ -587,7 +659,7 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 58,
       "where": "controls[2].api",
       "type": "command",
       "claim": "POST /v1.0/users/{id | userPrincipalName}/assignLicense controls service plans through disabledPlans on assignedLicense objects in addLicenses.",
@@ -598,7 +670,7 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 59,
       "where": "controls[3].ui",
       "type": "admin-path",
       "claim": "The cited guidance gives Azure portal > Active Directory > Users > user account > Profile > Contact info > Country or region for account location.",
@@ -609,40 +681,40 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 60,
       "where": "controls[3].api",
       "type": "command",
-      "claim": "Update-MgUser -UserId $userUPN -UsageLocation $userLoc sets an account's usage location.",
+      "claim": "Update-MgUser -UserId $userUPN -UsageLocation $userLoc sets usage location using an ISO 3166-1 alpha-2 country code.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To set the UsageLocation value on an account, run this command. ... Update-MgUser -UserId $userUPN -UsageLocation $userLoc",
+      "quote": "$userLoc=\"<ISO 3166-1 alpha-2 country code>\" ... Update-MgUser -UserId $userUPN -UsageLocation $userLoc",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 61,
       "where": "controls[4].ui",
       "type": "admin-path",
-      "claim": "Self-service settings are at Microsoft 365 admin center > Settings > Org settings > Services > Self-service trials and purchases > product > Allow, Allow for trials only or Do not allow.",
+      "claim": "Self-service purchase settings are at Microsoft 365 admin center > Settings > Org settings > Services > Self-service trials and purchases > product > Allow, Allow for trials only or Do not allow.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
-      "quote": "go to the Settings > Org settings page. ... On the Services tab ... select Self-service trials and purchases. ... select the product name. ... select Allow, Allow for trials only, or Do not allow.",
+      "quote": "Settings > Org settings ... On the Services tab ... select Self-service trials and purchases. ... select the product name. ... select Allow, Allow for trials only, or Do not allow.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 62,
       "where": "controls[4].api",
       "type": "command",
-      "claim": "Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False disables a product's self-service purchases and trials.",
+      "claim": "Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False blocks a product's self-service purchases and trials.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups",
-      "quote": "Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False",
+      "quote": "Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False ... users can't sign up for trials or purchase licenses independently for that product.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 63,
       "where": "controls[0].note; Governance controls: Roles",
       "type": "role",
       "claim": "Assigning licences to users requires at least License Administrator or User Administrator.",
@@ -653,10 +725,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 64,
       "where": "controls[1].note; Governance controls: Roles",
       "type": "role",
-      "claim": "Groups Administrator, License Administrator or User Administrator can assign licences to groups.",
+      "claim": "Groups Administrator, License Administrator or User Administrator qualifies for group licence assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
       "quote": "You must be at least a Groups Administrator, License Administrator, or User Administrator to assign licenses.",
@@ -664,21 +736,21 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Governance controls: Roles",
+      "n": 65,
+      "where": "Governance controls: Graph permissions",
       "type": "role",
-      "claim": "LicenseAssignment.ReadWrite.All is the least-privileged Graph permission for the user and group assignLicense operations.",
+      "claim": "LicenseAssignment.ReadWrite.All is the least privileged permission for the Graph user and group assignLicense operations.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/group-assignlicense",
+      "source": "https://learn.microsoft.com/graph/api/user-assignlicense",
       "quote": "Delegated (work or school account) | LicenseAssignment.ReadWrite.All ... Application | LicenseAssignment.ReadWrite.All",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Governance controls: Roles",
+      "n": 66,
+      "where": "Governance controls: delegated user assignment",
       "type": "role",
-      "claim": "Delegated assignLicense operations require a supported role such as Directory Writers, License Administrator or User Administrator.",
+      "claim": "Delegated user assignLicense supports roles including Directory Writers, License Administrator and User Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/user-assignlicense",
       "quote": "The following least privileged roles are supported for this operation: ... Directory Writers ... License Administrator ... User Administrator",
@@ -686,54 +758,32 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 67,
+      "where": "Governance controls: delegated group assignment",
+      "type": "role",
+      "claim": "Delegated group assignLicense supports roles including Directory Writers, License Administrator and User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/group-assignlicense",
+      "quote": "The following least privileged roles are supported for this operation: ... Directory Writers ... Groups Administrator ... License Administrator ... User Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
       "where": "controls[4].note; Governance controls: Roles",
       "type": "role",
-      "claim": "Changing self-service purchase settings in the admin center requires Global Administrator.",
+      "claim": "Changing self-service purchase settings in the Microsoft 365 admin center requires Global Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
-      "quote": "You must be a Global Administrator to do the following steps.",
+      "quote": "Use the Microsoft 365 admin center to allow or block self-service purchases and trials ... You must be a Global Administrator to do the following steps.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Governance controls: Watching",
-      "type": "admin-path",
-      "claim": "Billing > Licenses > product > Errors & Issues lists users whose licence assignments failed and the reasons.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
-      "quote": "go to Billing > Licenses. ... Select the product ... Select the Errors & issues tab to see a list of users who have license assignment problems. ... Select a user to inspect what type of error they encountered.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Governance controls: Watching",
-      "type": "behaviour",
-      "claim": "Reprocess retries licence assignment after the underlying problem is resolved.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "Select the user with the error to open the details pane, then select Reprocess. Reprocessing attempts to apply the license again using the current configuration and available licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Governance controls: Watching",
-      "type": "admin-path",
-      "claim": "Self-service purchases can be viewed under Billing > Your products > Products, filtered to Self-service.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
-      "quote": "go to the Billing > Your products page. ... On the Products tab, select the filter icon, then select Self-service.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Governance controls: How they interact",
+      "n": 69,
+      "where": "Governance controls: How they interact, Copilot policies",
       "type": "applicability",
-      "claim": "Copilot product policies govern user capabilities beyond licence assignment.",
+      "claim": "Product policies can control what users can do with Copilot capabilities after access is available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "IT administrators can control creation and use of Copilot Pages and Copilot Notebooks through Cloud Policy settings.",
@@ -741,10 +791,10 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Governance controls: How they interact",
+      "n": 70,
+      "where": "Governance controls: How they interact, Teams policies",
       "type": "applicability",
-      "claim": "Teams policies govern what users can do within the product.",
+      "claim": "Teams policies control what users can do inside Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/MicrosoftTeams/teams-policies",
       "quote": "As an admin, you can use policies in Microsoft Teams to control what users in your organization can do in teams and channels.",
@@ -752,52 +802,85 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Open questions: group-based licensing prerequisite",
+      "n": 71,
+      "where": "Governance controls: Watching, Errors & Issues",
+      "type": "admin-path",
+      "claim": "Billing > Licenses > product > Errors & Issues lists users who did not receive a licence and the reasons.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses",
+      "quote": "go to Billing > Licenses. ... Select the product ... Select the Errors & issues tab to see a list of users who have license assignment problems.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls: Watching, Reprocess",
+      "type": "behaviour",
+      "claim": "Reprocess retries licence assignment after the underlying issue is resolved.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "Select the user with the error to open the details pane, then select Reprocess. Reprocessing attempts to apply the license again using the current configuration and available licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls: Watching, Self-service",
+      "type": "admin-path",
+      "claim": "Self-service licence subscriptions can be viewed at Billing > Your products > Products, filtered to Self-service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
+      "quote": "go to the Billing > Your products page. ... On the Products tab, select the filter icon, then select Self-service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Open questions: admin-center licensing prerequisite",
       "type": "absence",
-      "claim": "The Microsoft 365 admin-center group-licensing article states no licensing prerequisite for group-based licensing.",
+      "claim": "The Microsoft 365 admin-center group-licensing article gives no licensing prerequisite for group-based licensing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: group-based licensing license requirements Microsoft Entra ID P1 no longer required. Read learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses, including Before you begin; it specifies roles and limits, not a prerequisite subscription.",
+      "quote": "Searched: Microsoft licensing new features existing service plan new service plan general rule group based licensing prerequisites Entra Basic; opened learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses, including Before you begin. No prerequisite licence is listed there.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Open questions: education deployment guidance",
+      "n": 75,
+      "where": "Open questions: education licensing prerequisite",
       "type": "licensing",
-      "claim": "The cited education guidance lists a paid or trial Microsoft Entra Basic subscription as a group-based licensing prerequisite option.",
+      "claim": "The cited education deployment guidance lists paid or trial Microsoft Entra Basic, Office 365 Enterprise E3 or Office 365 A3 and above as group-licensing prerequisites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/deploy/license-users",
-      "quote": "To use group-based licensing, you must have one of the following licenses: ... Paid or trial subscription for Microsoft Entra Basic",
+      "quote": "To use group-based licensing, you must have one of the following licenses: ... Paid or trial subscription for Microsoft Entra Basic ... Paid or trial edition of Office 365 Enterprise E3 or Office 365 A3 and above",
       "severity": "minor",
-      "fix": "Replace the first Open questions bullet with: \"Which current licensing prerequisite applies to group-based licensing? The Microsoft 365 admin-center group-licensing article states none. Learn search excerpts for Microsoft's education deployment guidance list a paid or trial Microsoft Entra Basic subscription or Office 365 Enterprise E3 or Office 365 A3 and above, but the currently fetched education article states neither prerequisite.\" Retain both existing links: https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses and https://learn.microsoft.com/microsoft-365/education/deploy/license-users."
+      "fix": "Replace the first Open questions bullet with: \"Which current licensing prerequisite applies to group-based licensing? The Microsoft 365 admin-center group-licensing article gives none. Learn search excerpts for Microsoft's education deployment guidance list a paid or trial Microsoft Entra Basic subscription or Office 365 Enterprise E3 or Office 365 A3 and above, but the currently fetched education article lists neither prerequisite.\" Retain https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses and https://learn.microsoft.com/microsoft-365/education/deploy/license-users."
     },
     {
-      "n": 69,
-      "where": "Open questions: education deployment guidance",
-      "type": "licensing",
-      "claim": "The indexed education guidance also lists a paid or trial Office 365 Enterprise E3 or Office 365 A3 and above as a group-based licensing prerequisite option.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/education/deploy/license-users",
-      "quote": "Paid or trial edition of Office 365 Enterprise E3 or Office 365 A3 and above",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
+      "n": 76,
       "where": "Open questions: new features and service plans",
       "type": "absence",
-      "claim": "Microsoft documents no general rule that every new feature in an existing product gets either a separate or an existing service plan.",
+      "claim": "Microsoft documents no general rule deciding whether a new feature gets its own service plan or is added within an existing plan.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 new features existing product service plans separate service plan licensing general rule; Microsoft 365 new features service plans turn off newly added services existing subscription. Read subscriptions-and-licenses and view-licenses-and-services-with-microsoft-365-powershell.",
+      "quote": "Searched: Microsoft 365 new features existing service plans automatically added disabled plans licensing; \"new\" \"service plans\" \"group-based licensing\". Read licensing guidance, service-plan reference excerpts and plan-subscription-model-reference; none states that allocation rule.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 77,
+      "where": "What to check: available and consumed licences",
+      "type": "consistency",
+      "claim": "The checklist asks readers to take stock of available and consumed licences, but the controls table has no licence-inventory row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Compare available and consumed licences for each product with Get-MgSubscribedSku ... [The controls table covers direct assignment, group assignment, service-plan access, usage location and self-service purchase, not licence inventory.]",
+      "severity": "minor",
+      "fix": "Remove the first What to check bullet, \"Compare available and consumed licences for each product with Get-MgSubscribedSku before a licensed feature reaches users.\" Keep the supported explanation of Get-MgSubscribedSku in Cost and licensing; do not add a control row."
     }
   ],
   "precheck": {
-    "at": "2026-12-15T04:05:11.107Z",
+    "at": "2026-12-25T03:39:15.150Z",
     "summary": {
       "links": 14,
       "unreachable": 0,
@@ -1009,6 +1092,12 @@
       "date": "2026-11-28",
       "status": "verified-with-gaps",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-15",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

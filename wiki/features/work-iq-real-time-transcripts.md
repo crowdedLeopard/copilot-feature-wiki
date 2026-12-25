@@ -165,15 +165,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
 version: 8
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-25"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 98
+  confirmed: 98
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -277,8 +279,8 @@ cost: Variable. Work IQ API usage is billed in Copilot Credits through usage-bas
 impact: Low. Until an admin enables it nobody notices; afterwards it reaches the users of the specific apps the organisation consents to and the transcribed meetings they join.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Limit / cost: Users who reach the spending limit lose access to the policy's agents and services for the rest of the month. | Found: When users hit the limit, they lose access to agents and services for the rest of the month until credits reset on the first of the month. | Fix: Add: 'Microsoft's monitoring guidance also says a running task that exceeds a per-user limit can complete without interruption.' Cite https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending#consumption-tab, which states: 'If a running task exceeds the per-user limit, it can complete without interruption.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [supported, minor] Cost and licensing: Limit / cost: Users who hit the spending limit lose access to the policy's agents and services for the rest of the month. | Found: When users hit the limit, they lose access to agents and services for the rest of the month until credits reset on the first of the month. | Fix: Add: 'Microsoft's monitoring guidance also says that a running task which exceeds the per-user limit can complete without interruption.' Cite https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending#consumption-tab, which states: 'If a running task exceeds the per-user limit, it can complete without interruption.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
 -->

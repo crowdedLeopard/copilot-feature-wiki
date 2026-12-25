@@ -86,15 +86,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -197,8 +199,8 @@ cost: Variable. The roadmap item says the action adds no Power Automate for desk
 impact: Medium. Desktop flow makers choose to use it; the people who notice are RPA makers and the owners of the applications and machines the flows operate.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls / admin-path: Security > Settings > Data and privacy > Data policy > + New Policy reaches data-policy creation in the Power Platform admin center. | Found: In the Data protection and privacy screen, select the Data policy section. Select + New Policy. In the Policy name page, enter a policy name, and then select Next. In the Pre-built connectors page, review the various attributes and settings you can make on the Assign connectors screen. | Fix: Extend controls[1].ui.path and the rendered path to 'Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > Assign connectors', as documented at https://learn.microsoft.com/power-platform/admin/prevent-data-loss. The current path stops before connector classification. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
+- [supported, minor] controls[1].ui; Governance controls / admin-path: Power Platform admin center > Security > Settings > Data and privacy > Data policy > + New Policy reaches data-policy creation. | Found: In the Data protection and privacy screen, select the Data policy section. Select + New Policy. In the Pre-built connectors page, review the various attributes and settings you can make on the Assign connectors screen. | Fix: Extend controls[1].ui.path and the rendered path to 'Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > Assign connectors', as documented at https://learn.microsoft.com/power-platform/admin/prevent-data-loss. The current path stops early, before connector classification. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
 -->

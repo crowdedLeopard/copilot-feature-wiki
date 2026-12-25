@@ -143,15 +143,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 7
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-25"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -243,10 +245,10 @@ cost: Low. Connector adoption needs maker and admin time for review and piloting
 impact: Medium. Makers gain new data sources and app users see data from outside Dataverse.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: Connector blocking is reached through Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Block in the Power Platform admin center. | Found: In the Security pane, under Settings, select Data and privacy. ... select the Data policy section. Select + New Policy. ... For connectors like SharePoint that aren't blockable, the Block action isn't available and a warning appears. | Fix: Set controls[0].ui.path and the corresponding rendered path to 'Security > Settings > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Block'. Settings is an omitted heading, not an additional selection. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
-- [supported, minor] controls[0].api; Governance controls: first row / command: New-DlpPolicy -NewPolicy $NewPolicy creates a data policy from an object that can classify connectors, including into the Blocked group. | Found: Creates a new DLP policy in the tenant by using the NewPolicy DLPPolicyDefinition object. ... New-DlpPolicy -NewPolicy $NewPolicy ... Creates a new policy with the $NewPolicy object. | Fix: Keep the call and add https://learn.microsoft.com/power-platform/admin/data-loss-prevention-sdk to sources. Its supported scenarios explicitly include creating single-environment policies that classify connectors into Business, Non-business and Blocked groups. | Source: https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy?view=pa-ps-latest
-- [supported, minor] controls[1].ui; Governance controls: second row / admin-path: Endpoint filtering is reached through Security > Data and privacy > Data policy > policy > Edit policy > Prebuilt Connectors > connector > Configure connector > Connector endpoints. | Found: The Endpoint configurable column on the Prebuilt Connectors page in Data Policies indicates whether the endpoint filtering capability is supported ... selecting Configure connector > Connector endpoints. | Fix: Set controls[1].ui.path and the corresponding rendered path to 'Security > Settings > Data and privacy > Data policy > policy > Edit policy > Prebuilt Connectors > connector > Configure connector > Connector endpoints'. The already-cited Manage data policies page supplies Settings and Edit Policy. | Source: https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering
+- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: Connector blocking is reached through Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Block. | Found: Select Security in the navigation pane. ... under Settings, select Data and privacy. ... select the Data policy section. Select + New Policy. ... For connectors like SharePoint that aren't blockable, the Block action isn't available | Fix: Set controls[0].ui.path and its rendered path to 'Security > Settings > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Block'. Settings is an omitted section heading, not a required selection. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
+- [supported, minor] controls[0].api; Governance controls: first row / command: New-DlpPolicy -NewPolicy $NewPolicy creates a data policy whose object can classify connectors into the Blocked group. | Found: Creates a new DLP policy in the tenant by using the NewPolicy DLPPolicyDefinition object. ... New-DlpPolicy -NewPolicy $NewPolicy ... Creates a new policy with the $NewPolicy object. | Fix: Keep the call and add https://learn.microsoft.com/power-platform/admin/data-loss-prevention-sdk to sources. It documents creating single-environment policies that classify connectors into Business, Non-business and Blocked groups. | Source: https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy?view=pa-ps-latest
+- [supported, minor] controls[1].ui; Governance controls: second row / admin-path: Endpoint filtering is reached through Security > Data and privacy > Data policy > policy > Edit policy > Prebuilt Connectors > connector > Configure connector > Connector endpoints. | Found: The Endpoint configurable column on the Prebuilt Connectors page in Data Policies indicates whether the endpoint filtering capability is supported ... selecting Configure connector > Connector endpoints. | Fix: Set controls[1].ui.path and its rendered path to 'Security > Settings > Data and privacy > Data policy > policy > Edit policy > Prebuilt Connectors > connector > Configure connector > Connector endpoints'. The already-cited Manage data policies page supplies the navigation, Settings heading and Edit Policy step. | Source: https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering
 -->

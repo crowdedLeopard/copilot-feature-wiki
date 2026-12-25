@@ -81,19 +81,23 @@ changes:
     note: "Marked transfer to an external number as voice channel only, replaced the rate wording with Learn's pointer to the Copilot Credits Estimator, rewrote the prequeue overflow note, and removed two checklist items with no control row."
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 82 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-25"
+    note: "Corrected the prequeue overflow path to start at Customer support > Queues > Advanced queues in Copilot Service admin center, as Learn gives it."
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-25"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 82
-  confirmed: 81
+  confirmed: 82
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "a67dd023168be0867dedbdeca7d0959a"
+  contradicted: 0
+  attempts: 0
+  hash: "feea14b63f44afa07d54ce9e7271362b"
 ---
 
 ## What's changing
@@ -175,7 +179,7 @@ The playbook is the control. It sets the fallback action for each condition and 
 
 The playbook table is the same one Learn tells you to add to a solution to move a playbook between environments, so a script that writes it changes the playbook record. Learn does not say that such a write publishes the playbook or converts it into the runtime format, so confirm that before relying on it.
 
-The queue's prequeue overflow rules handle new after-hours arrivals before assignment and are separate from the playbook. Configure them on the advanced queue under **Overflow handling** > **Before work items are queued**. An available eligible representative can receive a new after-hours arrival immediately; the playbook acts on conversations that are waiting, including those still waiting when the queue closes. Publishing a playbook does not change the prequeue rules.
+The queue's prequeue overflow rules handle new after-hours arrivals before assignment and are separate from the playbook. In Copilot Service admin center, go to **Customer support** > **Queues** > **Advanced queues** and open the queue. In **Overflow handling**, open **Before work items are queued** and set the desired action for **Out of operation hours**. An available eligible representative can receive a new after-hours arrival immediately; the playbook acts on conversations that are waiting, including those still waiting when the queue closes. Publishing a playbook does not change the prequeue rules.
 
 ## Open questions
 
@@ -190,11 +194,9 @@ cost: Variable. Learn says conversation orchestration consumes Copilot credits w
 impact: Low. Contact centre administrators build the playbook and only customers in the queues it covers see a different outcome; a draft playbook is not active, so nothing changes until one is published.
 -->
 
-<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: prequeue overflow paragraph / admin-path: Readers can configure prequeue overflow by starting on an advanced queue at Overflow handling > Before work items are queued. | Found: In Copilot Service admin center, go to **Customer support** > **Queues** > **Advanced queues**, and open the voice queue. ... In **Overflow handling**, open **Before work items are queued**. | Fix: Replace 'Configure them on the advanced queue under Overflow handling > Before work items are queued' with 'In Copilot Service admin center, go to Customer support > Queues > Advanced queues and open the queue. In Overflow handling, open Before work items are queued and set the desired action for Out of operation hours.' This supplies the missing navigation to the item, as documented at https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow#configure-consistent-behavior-outside-operating-hours. | Source: https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance: At rollout; Governance controls table / admin-path: The printed Copilot Service admin center route opens the overflow playbook template used to configure fallback actions and queue scope. | Found: In Copilot Service admin center, go to **Customer support** > **Conversation Orchestration**. ... Select **Queues** > **Edit** to open the queues pane. ... In **Apply to**, select how to apply the playbook. | Fix: Keep the template route, but clarify the remainder in controls[0].note: 'The template opens the playbook editor, where you configure conditions and actions. For queue scope, continue through Queues > Edit > Apply to.' The full queue-selection route is 'Customer support > Conversation Orchestration > Prompt gallery > Overflow handling > Manage overflow of incoming conversations using advanced conditions > Queues > Edit > Apply to', as documented at https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration
-- [supported, minor] controls[0].api; Governance controls table / command: PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid) updates the CC User Prompt record, without a documented guarantee that the write publishes it. | Found: `Update`Event: True | `PATCH` /msdyn_ccuserprompts(msdyn_ccuserpromptid) ... Writable columns/attributes ... msdyn_prompt ... LogicalName | `msdyn_prompt` | Fix: Retain the call and its publication caveat, and add to controls[0].note: 'The request body sets msdyn_prompt to update the prompt text.' This writable property is documented at https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt#msdyn_prompt. | Source: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: At rollout / admin-path: The overflow template is reached in Copilot Service admin center through Customer support > Conversation Orchestration > Prompt gallery > Overflow handling > Manage overflow of incoming conversations using advanced conditions. | Found: In Copilot Service admin center, go to Customer support > Conversation Orchestration. ... select Prompt gallery. ... select a scenario category, and then select a playbook template. | Fix: Keep the path, which reaches the correct editor. Append to controls[0].note: 'In the playbook editor, use Queues > Edit to select the channel and queue scope, then configure the template conditions and actions.' Apply the same note to the rendered table. The cited page documents these remaining steps. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration
+- [supported, minor] controls[0].api; Governance controls table and prose / command: PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid) updates the CC User Prompt playbook record, without claiming to publish it. | Found: Update ... PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid) ... Writable columns/attributes ... msdyn_prompt | Fix: Keep the call and publishing caveat. Append to controls[0].note and the rendered table note: 'The request body sets msdyn_prompt (Prompt) to update the prompt record.' The cited table reference lists msdyn_prompt among its writable columns. | Source: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt
 -->

@@ -185,14 +185,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 103 statements confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 103
-  confirmed: 103
+  claims: 110
+  confirmed: 110
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -276,8 +278,8 @@ The Activity log in the Teams admin center (**Dashboard > Activity Log > View de
 - Which value is the default for the Copilot setting? The Teams settings reference lists On with saved transcript required, while the page on Copilot in Teams calls says On (Enabled) is the default.
 - In what unit is CallingSpendUserLimit expressed?
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: Copilot and Transcription interaction / behaviour: Turning Copilot on and call transcription off configures Copilot for use only during calls. | Found: To enable this mode, you must use the Teams calling policy to turn on Copilot and turn off transcription for calls. | Fix: After this sentence add: 'For Teams phone devices, however, Microsoft's phone guide says Copilot requires Copilot set to Enabled with Transcript and/or Cloud Recording for Calling enabled.' Cite the already listed https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones, Step 2, which documents this device-specific requirement. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription
+- [supported, minor] Governance controls: Copilot and Transcription interaction / behaviour: Turning Copilot on and call transcription off configures Copilot for use only during calls. | Found: To enable this mode, you must use the Teams calling policy to turn on Copilot and turn off transcription for calls. | Fix: After this sentence add: 'For Teams phone devices, however, Microsoft's phone guide says users can only use Copilot when Copilot is set to Enabled with Transcript and/or Cloud Recording for Calling is enabled.' Cite the already listed https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones, Step 2. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription
 -->

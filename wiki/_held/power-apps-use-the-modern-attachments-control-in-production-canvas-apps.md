@@ -109,18 +109,20 @@ changes:
     note: "Corrected: the Dataverse upload-size limit is now noted as applying to Base64-encoded size; the blocked-type error is no longer tied to upload size; removed the upload-size checklist step; added the Power Apps per-app meter as a licensing alternative; fixed the data policy path."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 84 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-15"
+  status: "held"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 84
+  confirmed: 83
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "c1d7ee9ab38583baab99e7ea22e6de41"
 ---
 
@@ -220,8 +222,12 @@ cost: Low. The Learn page names no separate licence or meter; app users need the
 impact: Low. Makers who choose to add the control, and the users of those apps, notice it; no source says existing apps or the classic Attachments control change.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence; rationale: cost / licensing: Users need the licence the app's designation requires, with the listed Standard-app plans or the per-app meter determining entitlement without an environment qualification. | Found: When you activate managed environments in an environment, all active usage requires a qualifying license ... This requirement includes users who run standard apps, because the requirement applies to active usage in the environment rather than to the type of app. | Fix: Replace the unqualified introductory rule with 'Users need an entitlement appropriate to the app and its environment. In managed environments, all active usage, including Standard apps, requires a qualifying managed-environment licence.' Append this qualification to licensing.notes and reflect it in the cost rationale. Retain the designation page's attributed plan descriptions and the pay-as-you-go alternative. Add https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq#apps-in-managed-environments to sources. | Source: https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: The licence designation page lists per app or per user plans for Premium apps. | Found: An end user must have a per app plan or per user plan to access. | Fix: At the first mention of the per user plan in licensing.notes and Cost and licensing, append '(now called Power Apps Premium)'. Add https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-apps to sources: it states, 'Power Apps per user has been renamed Power Apps Premium.' The entitlement described by the designation page is unchanged. | Source: https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation
+- [supported, minor] controls[2].ui; Governance controls; Governance guidance / admin-path: The connector-policy route is Power Platform admin center > Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors. | Found: Select **Security** ... under Settings, select **Data and privacy**. ... select the **Data policy** section. Select **+ New Policy**. ... In the Pre-built connectors page ... on the **Assign connectors** screen. | Fix: Complete the row's route with the setting's heading: 'Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > Assign connectors'. The shorter checklist route reaches the Data policy page and may remain as written. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: The licence designation page defines Standard apps as standard-connectors-only and lists Power Apps for Office 365, per app or per user plans. | Found: Standard | An app that only uses standard connectors. An end user must have a Power Apps for Office 365 plan, per app plan, or a per user plan to access this app. | Fix: At the first mention of 'per user plan' in licensing.notes and Cost and licensing, append '(now called Power Apps Premium)'. Add https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-apps to sources; it states 'Power Apps per user has been renamed Power Apps Premium.' | Source: https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: The designation page lists per app or per user plans for Premium apps. | Found: An end user must have a per app plan or per user plan to access. | Fix: Use 'per user plan (now called Power Apps Premium)' at its first mention in licensing.notes and Cost and licensing, as also specified for the Standard-app plan description. Cite https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-apps for the renamed plan; no entitlement change is implied. | Source: https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation
 -->

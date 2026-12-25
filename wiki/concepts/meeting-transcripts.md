@@ -160,14 +160,16 @@ changes:
     note: "Corrected the audio announcement scope (PSTN and 1:1 Teams-to-PSTN calls) and noted that its cmdlet references say the setting has no effect yet; noted the Copilot cmdlet reference's values; removed two answered open questions and an unmatched checklist item; added reference sources."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 111 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 121 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-15"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 111
-  confirmed: 111
+  claims: 121
+  confirmed: 121
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Interpreter agent in Teams: who can translate speech in meetings and calls, and what it costs",
   "status": "verified-with-gaps",
-  "date": "2026-12-15",
+  "date": "2026-12-25",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,15 +15,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 84,
-    "confirmed": 84,
+    "claims": 80,
+    "confirmed": 80,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 5
+    "minor": 8
   },
-  "summary": "The documented controls, licensing prerequisites and credit billing are supported. Add the calling-policy reference's conflicting warning, acknowledge the differences between Microsoft's administration and Support pages, and cite Support for the turn-taking description.",
+  "summary": "The meeting, voice-simulation and spending controls are supported, as are the licensing and billing descriptions. Minor corrections should disclose conflicting Microsoft documentation about calling-policy effectiveness, Teams Rooms eligibility and allowances, Android support and languages, and clarify the reporting gap.",
   "claims": [
     {
       "n": 1,
@@ -38,9 +38,9 @@
     },
     {
       "n": 2,
-      "where": "What it is",
+      "where": "What it is: opening paragraph",
       "type": "behaviour",
-      "claim": "Interpreter has simultaneous and consecutive interpretation modes.",
+      "claim": "Interpreter offers simultaneous and consecutive interpretation modes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "Interpreter offers two modes: simultaneous interpretation and consecutive interpretation.",
@@ -71,7 +71,7 @@
     },
     {
       "n": 5,
-      "where": "summary; What it is: mode table",
+      "where": "What it is: mode table",
       "type": "availability",
       "claim": "Simultaneous interpretation is supported in Teams Rooms.",
       "status": "supported",
@@ -84,10 +84,10 @@
       "n": 6,
       "where": "What it is: mode table",
       "type": "licensing",
-      "claim": "Each participant using the simultaneous listening experience needs a Microsoft Copilot licence.",
+      "claim": "The simultaneous listening experience is individual and requires a Microsoft Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "allowing participants with a Microsoft Copilot license to listen to the meeting in their chosen language",
+      "quote": "allowing participants with a Microsoft Copilot license to listen to the meeting in their chosen language.",
       "severity": null,
       "fix": null
     },
@@ -111,7 +111,7 @@
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "For Teams Rooms devices, a Teams Rooms Pro license is required in place of the Microsoft Copilot license.",
       "severity": "minor",
-      "fix": "Retain the attribution to the administration page and add: 'The linked Microsoft Support comparison is narrower: it lists Microsoft Copilot (Premium) for scheduled meetings and Teams Rooms Pro for instant meetings in Rooms.' The comparison is at https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d."
+      "fix": "Keep the administration-page attribution and add: 'The Microsoft Support comparison is narrower: it lists Microsoft Copilot (Premium) for scheduled meetings and Teams Rooms Pro for instant meetings in Rooms.' Source: https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d."
     },
     {
       "n": 9,
@@ -128,7 +128,7 @@
       "n": 10,
       "where": "What it is: mode table",
       "type": "behaviour",
-      "claim": "Only the meeting organiser can turn on consecutive interpretation.",
+      "claim": "Only the meeting organiser can activate consecutive interpretation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "Only the meeting organizer can turn on consecutive interpretation, using Teams desktop.",
@@ -148,18 +148,18 @@
     },
     {
       "n": 12,
-      "where": "What it is; Risks and limits: One organiser pays for everyone",
-      "type": "licensing",
-      "claim": "After an eligible organiser activates consecutive interpretation, all participants hear it regardless of their Copilot licensing.",
+      "where": "What it is: mode table",
+      "type": "behaviour",
+      "claim": "Consecutive interpretation provides interpreted audio to the entire meeting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Once activated by an eligible meeting organizer, consecutive interpretation provides interpreted audio for all meeting participants regardless of whether they have a Microsoft Copilot license.",
+      "quote": "Once activated by an eligible meeting organizer, consecutive interpretation provides interpreted audio for all meeting participants",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What it is: mode table; Cost and licensing: Consecutive mode",
+      "where": "What it is: mode table; Cost and licensing",
       "type": "cost",
       "claim": "Consecutive interpretation consumes Copilot Credits through usage-based billing.",
       "status": "supported",
@@ -170,7 +170,7 @@
     },
     {
       "n": 14,
-      "where": "What it is: mode table; controls[3].note; Why it matters; Cost and licensing; Risks and limits",
+      "where": "What it is: mode table; controls[3].note; Risks and limits",
       "type": "cost",
       "claim": "Consecutive interpretation is charged to the eligible organiser's applicable billing policy.",
       "status": "supported",
@@ -181,9 +181,9 @@
     },
     {
       "n": 15,
-      "where": "What it is; Why it matters",
+      "where": "What it is: simultaneous-mode description",
       "type": "behaviour",
-      "claim": "In simultaneous mode, participants can have translated speech simulate their own voice.",
+      "claim": "Participants can have simultaneous interpretation simulate their own voice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "participants can choose to have Interpreter simulate their own voice when translating to others",
@@ -192,12 +192,12 @@
     },
     {
       "n": 16,
-      "where": "What it is: voice options",
+      "where": "What it is: simultaneous-mode description",
       "type": "behaviour",
-      "claim": "Simultaneous mode offers three preset automated voices: Ava, Andrew and Fable Turbo.",
+      "claim": "The three preset automated voices are Ava, Andrew and Fable Turbo.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "preset automated voices: Ava (female), Andrew (male), Fable Turbo (neutral)",
+      "quote": "preset automated voices: Ava (female), Andrew (male), Fable Turbo (neutral).",
       "severity": null,
       "fix": null
     },
@@ -210,24 +210,13 @@
       "source": "https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d",
       "quote": "With consecutive interpretation turned on, all meeting participants hear the interpreted speech after each speaker finishes their turn.",
       "severity": "minor",
-      "fix": "Add https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d to sources as 'Interpreter in Microsoft Teams meetings and calls'. This is the supporting page for 'turn-by-turn', which the administration page does not itself state."
+      "fix": "Add the Microsoft pages relied on but missing from sources: https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d ('Interpreter in Microsoft Teams meetings and calls'); https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note ('Release notes for Microsoft Teams Rooms'); https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage?view=o365-worldwide ('Microsoft Copilot usage report')."
     },
     {
       "n": 18,
       "where": "What it is: consecutive-mode description",
       "type": "behaviour",
-      "claim": "Consecutive interpretation is a shared bilingual conversation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Consecutive interpretation supports a shared bilingual conversation for the entire group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What it is: consecutive-mode description",
-      "type": "behaviour",
-      "claim": "The organiser selects the two languages for consecutive interpretation.",
+      "claim": "The organiser selects two languages for the shared consecutive conversation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "The organizer selects two languages for the shared conversation.",
@@ -235,18 +224,40 @@
       "fix": null
     },
     {
+      "n": 19,
+      "where": "What it is: consecutive-mode description",
+      "type": "behaviour",
+      "claim": "Consecutive interpretation is designed for small-group discussions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Consecutive interpretation is designed for small-group discussions",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 20,
       "where": "What it is: consecutive-mode description",
       "type": "availability",
-      "claim": "Consecutive interpretation is designed for small groups with a maximum of 50 meeting participants.",
+      "claim": "Consecutive interpretation supports a maximum of 50 meeting participants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Consecutive interpretation is designed for small-group discussions with a maximum of 50 meeting participants, ideally with 10–15 participants.",
+      "quote": "with a maximum of 50 meeting participants, ideally with 10–15 participants.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
+      "where": "What it is: consecutive-mode description; Risks and limits",
+      "type": "licensing",
+      "claim": "Participants can hear consecutive interpretation without their own Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "consecutive interpretation provides interpreted audio for all meeting participants regardless of whether they have a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "What it is: supported languages",
       "type": "availability",
       "claim": "The administration page lists nine languages: Mandarin Chinese, English, French, German, Italian, Japanese, Korean, Portuguese and Spanish.",
@@ -254,13 +265,13 @@
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "Interpreter supports the following languages for speaking and listening: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, Spanish.",
       "severity": "minor",
-      "fix": "Keep the explicit administration-page attribution and add: 'Microsoft Support lists Taiwanese as well and labels Mandarin as Simplified Chinese, so the two lists differ.' The Support list is at https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d."
+      "fix": "Keep the administration-page attribution and add: 'Microsoft Support additionally lists Taiwanese and labels Mandarin as Simplified Chinese, so the language lists differ.' Source: https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d."
     },
     {
-      "n": 22,
-      "where": "What it is: processing",
+      "n": 23,
+      "where": "What it is: processing description",
       "type": "behaviour",
-      "claim": "Microsoft describes Interpreter as real-time speech-to-speech translation using Azure Cognitive Services.",
+      "claim": "Microsoft describes Interpreter as using Azure Cognitive Services for real-time speech-to-speech translation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "Interpreter performs real-time speech-to-speech (STS) translation using Azure Cognitive Services",
@@ -268,10 +279,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What it is: processing",
+      "n": 24,
+      "where": "What it is: processing description",
       "type": "behaviour",
-      "claim": "The documented speech-recognition stage converts spoken language into English text.",
+      "claim": "Speech recognition converts spoken language into English text.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "Speech Recognition (ST)- Converts spoken language into English text.",
@@ -279,8 +290,8 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What it is: processing",
+      "n": 25,
+      "where": "What it is: processing description",
       "type": "behaviour",
       "claim": "Machine translation translates the English text into the selected languages.",
       "status": "supported",
@@ -290,8 +301,8 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What it is: processing",
+      "n": 26,
+      "where": "What it is: processing description",
       "type": "behaviour",
       "claim": "Text-to-speech produces the translated speech.",
       "status": "supported",
@@ -301,8 +312,8 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What it is: processing",
+      "n": 27,
+      "where": "What it is: processing description",
       "type": "behaviour",
       "claim": "A bot transmits meeting audio for cloud-based processing.",
       "status": "supported",
@@ -312,8 +323,8 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "controls[0].governs; What it is; Why it matters; Risks and limits",
+      "n": 28,
+      "where": "What it is: administration paragraph; controls[0].note",
       "type": "applicability",
       "claim": "The meeting-policy Interpreter switch governs both simultaneous and consecutive interpretation.",
       "status": "supported",
@@ -323,32 +334,32 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "controls[2].governs; What it is; What to check",
-      "type": "applicability",
-      "claim": "Teams calling policy controls Interpreter in supported 1:1 Teams-to-Teams VoIP calls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Use CsTeamsCallingPolicy to configure Interpreter for supported 1:1 Teams-to-Teams VoIP calls.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 29,
-      "where": "What it is; Why it matters; Cost and licensing; Risks and limits",
-      "type": "licensing",
-      "claim": "Consecutive interpretation requires Copilot Credits usage-based billing enabled through an applicable spending policy.",
+      "where": "What it is: administration paragraph; controls[2].note",
+      "type": "applicability",
+      "claim": "The calling-policy settings apply only to simultaneous interpretation in supported 1:1 VoIP calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "with Copilot Credits usage-based billing enabled through the applicable spending policy",
+      "quote": "The voice simulation setting and the calling policy settings below apply only to simultaneous interpretation. Use CsTeamsCallingPolicy to configure Interpreter for supported 1:1 Teams-to-Teams VoIP calls.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "controls[0].note; Why it matters; Risks and limits: On by default",
+      "where": "What it is: administration paragraph; Cost and licensing",
+      "type": "licensing",
+      "claim": "Consecutive interpretation requires Copilot Credits usage-based billing enabled through the applicable spending policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "with Copilot Credits usage-based billing enabled through the applicable spending policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; controls[0].note; Risks and limits",
       "type": "default",
-      "claim": "The meeting-policy AIInterpreter parameter is Enabled by default.",
+      "claim": "The meeting policy's AIInterpreter parameter defaults to Enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
       "quote": "### -AIInterpreter\nEnables the user to use the AI Interpreter related features\nPossible values:\n- Disabled\n- Enabled\n| Default value: | Enabled |",
@@ -356,21 +367,21 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[2].note; Why it matters; Risks and limits: On by default",
+      "n": 32,
+      "where": "Why it matters; controls[2].note; Risks and limits",
       "type": "default",
-      "claim": "The calling-policy AIInterpreter parameter is Enabled by default.",
+      "claim": "The calling policy's AIInterpreter parameter defaults to Enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-      "quote": "### -AIInterpreter\nEnables the user to use the AI Interpreter related features\nPossible values:\n- Disabled\n- Enabled\n| Default value: | Enabled |",
+      "quote": "### -AIInterpreter\n| Default value: | Enabled |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Why it matters; Risks and limits: The meeting switch covers both modes",
+      "n": 33,
+      "where": "Why it matters; Risks and limits: meeting switch",
       "type": "licensing",
-      "claim": "Enabling the meeting policy does not replace consecutive interpretation's licensing and spending-policy prerequisites.",
+      "claim": "Enabling Interpreter in a meeting policy does not replace consecutive-mode licensing and spending-policy prerequisites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "Turning on Interpreter through this policy doesn't replace the licensing and Copilot Credits spending policy prerequisites for consecutive interpretation.",
@@ -378,21 +389,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Microsoft says Interpreter never stores voice samples.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Voice samples or biometric data are never stored.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 34,
-      "where": "Why it matters",
+      "where": "Why it matters: voice simulation",
       "type": "behaviour",
-      "claim": "Microsoft says Interpreter never stores biometric data.",
+      "claim": "Microsoft states that voice samples are never stored.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "Voice samples or biometric data are never stored.",
@@ -401,51 +401,29 @@
     },
     {
       "n": 35,
-      "where": "controls[1].note; Why it matters",
+      "where": "Why it matters: voice simulation",
       "type": "behaviour",
-      "claim": "VoiceSimulationInInterpreter Enabled preselects Simulate my voice.",
+      "claim": "Microsoft states that biometric data are never stored.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Enabled: Sets the default value for Choose your voice when interpreted to Simulate my voice.",
+      "quote": "Voice samples or biometric data are never stored.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[1].note; Risks and limits: Disabled does not block voice simulation",
+      "where": "Why it matters: voice simulation",
       "type": "behaviour",
-      "claim": "VoiceSimulationInInterpreter Disabled preselects an automated voice.",
+      "claim": "Voice simulation generates translated speech in the user's own voice in another language.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Disabled: Sets the default value for Choose your voice when interpreted to Automated voice.",
+      "quote": "Voice simulation generates translated speech in your user's voice, allowing other participants to hear translations as if they're speaking their language directly.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "controls[1].note; Risks and limits: Disabled does not block voice simulation",
-      "type": "behaviour",
-      "claim": "VoiceSimulationInInterpreter Disabled still lets participants choose voice simulation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "All participants in an Interpreter-enabled meeting can select another automated voice or choose to have Interpreter simulate their own voice.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[1].note; Risks and limits; What to check",
-      "type": "behaviour",
-      "claim": "VoiceSimulationDisabled hides Simulate my voice so users cannot select voice simulation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "VoiceSimulationDisabled: Hides the Simulate my voice option in Interpreter settings so users can't select voice simulation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Cost and licensing: Simultaneous mode; Open questions",
+      "where": "Cost and licensing: Simultaneous mode",
       "type": "cost",
       "claim": "Microsoft Copilot includes 20 hours of interpretation per user per month.",
       "status": "supported",
@@ -455,8 +433,8 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Cost and licensing: Simultaneous mode; Open questions",
+      "n": 38,
+      "where": "Cost and licensing: Simultaneous mode",
       "type": "availability",
       "claim": "Access beyond the included interpretation hours is subject to available capacity.",
       "status": "supported",
@@ -466,21 +444,21 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 39,
       "where": "Cost and licensing: Simultaneous mode",
       "type": "licensing",
-      "claim": "Users need an eligible Microsoft 365 base licence, with the eligible list linked from the Copilot licensing page.",
+      "claim": "Users also need an eligible Microsoft 365 base licence, with the eligible list on Microsoft's Copilot licensing page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "An eligible Microsoft 365 base license.\nFor the list of eligible base licenses, see Understand licensing requirements for Microsoft Copilot.",
+      "quote": "An eligible Microsoft 365 base license. For the list of eligible base licenses, see Understand licensing requirements for Microsoft Copilot.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 40,
       "where": "Cost and licensing: Simultaneous mode",
       "type": "licensing",
-      "claim": "Users also need an eligible Microsoft Teams licence.",
+      "claim": "Users also need an eligible Teams licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "An eligible Microsoft Teams license.",
@@ -488,18 +466,18 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 41,
       "where": "Cost and licensing: Simultaneous mode",
       "type": "cost",
       "claim": "The administration page states that Teams Rooms Pro includes 20 hours of interpretation per user per month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "20 hours of interpretation is included per user per month with a Microsoft Teams Rooms Pro license.",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "Keep the administration-page attribution and add: 'The Teams Rooms release notes instead describe the 20-hour allowance as per room account per month.' Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note, which states '20 hours of interpretation included per room account per month with a Teams Rooms Pro license.'"
     },
     {
-      "n": 44,
+      "n": 42,
       "where": "Cost and licensing: Consecutive mode",
       "type": "licensing",
       "claim": "The organiser needs Microsoft Copilot (Premium) to activate consecutive interpretation.",
@@ -510,8 +488,8 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "What it is; Cost and licensing: Consecutive mode",
+      "n": 43,
+      "where": "Cost and licensing: Consecutive mode",
       "type": "cost",
       "claim": "Consecutive interpretation is billed separately from simultaneous interpretation.",
       "status": "supported",
@@ -521,21 +499,21 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[3].governs; Cost and licensing; What to check",
-      "type": "applicability",
-      "claim": "Teams: Consecutive interpretation is a named service managed through Copilot Credits usage-based billing.",
+      "n": 44,
+      "where": "Cost and licensing: Consecutive mode; controls[3]",
+      "type": "admin-path",
+      "claim": "Microsoft lists the usage-based billing service as Teams: Consecutive interpretation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits",
-      "quote": "Services managed by usage-based billing in the Microsoft admin center now include:\n| Teams: Consecutive interpretation | Manage Interpreter agent for your organization |",
+      "quote": "Services managed by usage-based billing in the Microsoft admin center now include:\nTeams: Consecutive interpretation",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 45,
       "where": "Cost and licensing: Consecutive mode",
       "type": "cost",
-      "claim": "The Interpreter administration page points to the Copilot Credits Guide for rates and sizing guidance.",
+      "claim": "The Interpreter administration page points to the Copilot Credits Guide for rates and cost benchmarking.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "Customers can learn more about rates and cost benchmarking guidance to create illustrative, non-binding “t-shirt sizing” estimates using information in the Copilot Credits Guide.",
@@ -543,32 +521,65 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 46,
       "where": "Risks and limits: voice simulation default; Open questions",
       "type": "default",
-      "claim": "The Interpreter administration page says VoiceSimulationInInterpreter is Enabled by default.",
+      "claim": "The administration page says voice simulation defaults to Enabled, while the meeting cmdlet's default-value field says Disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "### -VoiceSimulationInInterpreter\nPossible Values:\n- Enabled (default)\n- Disabled\n- VoiceSimulationDisabled\n| Default value: | Disabled |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].note; Risks and limits",
+      "type": "behaviour",
+      "claim": "VoiceSimulationInInterpreter Enabled preselects Simulate my voice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "By default, this parameter is set to enabled.",
+      "quote": "Enabled: Sets the default value for Choose your voice when interpreted to Simulate my voice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].note; Risks and limits",
+      "type": "behaviour",
+      "claim": "VoiceSimulationInInterpreter Disabled preselects an automated voice.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Disabled: Sets the default value for Choose your voice when interpreted to Automated voice.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Risks and limits: voice simulation default; Open questions",
-      "type": "default",
-      "claim": "The Set-CsTeamsMeetingPolicy reference's parameter-properties table lists Disabled as the voice-simulation default.",
+      "where": "controls[1].note; Risks and limits",
+      "type": "behaviour",
+      "claim": "Disabled still permits participants to choose voice simulation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "### -VoiceSimulationInInterpreter\nEnables the user to use the voice simulation feature while being AI interpreted.\n| Default value: | Disabled |",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "All participants in an Interpreter-enabled meeting can select another automated voice or choose to have Interpreter simulate their own voice.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "Risks and limits: Spending policies can pick up services without review",
+      "where": "controls[1].note; Risks and limits; What to check",
+      "type": "behaviour",
+      "claim": "VoiceSimulationDisabled hides Simulate my voice so users cannot select voice simulation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "VoiceSimulationDisabled: Hides the Simulate my voice option in Interpreter settings so users can't select voice simulation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risks and limits: spending policies",
       "type": "default",
-      "claim": "Auto-apply new services is enabled by default for spending policies.",
+      "claim": "Auto-apply new services is selected by default for spending policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
       "quote": "By default, the Auto-apply new services toggle is selected for spending policies.",
@@ -576,10 +587,10 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Risks and limits: Spending policies can pick up services without review",
+      "n": 52,
+      "where": "Risks and limits: spending policies",
       "type": "behaviour",
-      "claim": "Auto-apply new services automatically adds newly supported Microsoft Copilot services and agents to a spending policy.",
+      "claim": "Auto-apply new services automatically adds newly supported Copilot services and agents to a policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
       "quote": "When the setting is on, newly supported Microsoft Copilot services and agents are automatically added to the policy.",
@@ -587,10 +598,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 53,
       "where": "Risks and limits: Coverage gaps",
       "type": "availability",
-      "claim": "Interpreter is not supported in 1:1 PSTN calls.",
+      "claim": "Microsoft lists Interpreter as unsupported in 1:1 PSTN calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "Interpreter isn't supported on the following platforms and clients:\n- 1:1 PSTN calls (Public Switched Telephone Network)",
@@ -598,57 +609,46 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Risks and limits: Coverage gaps; Open questions",
-      "type": "availability",
-      "claim": "The Interpreter administration page lists Teams events as unsupported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Interpreter isn't supported on the following platforms and clients:\n- 1:1 PSTN calls (Public Switched Telephone Network)\n- Teams events",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 54,
       "where": "Risks and limits: Coverage gaps",
       "type": "availability",
-      "claim": "The Interpreter administration page lists Microsoft Teams Rooms on Android as unsupported.",
+      "claim": "Microsoft lists Interpreter as unsupported in Teams events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Interpreter isn't supported on the following platforms and clients:\n- 1:1 PSTN calls (Public Switched Telephone Network)\n- Teams events\n- Microsoft Teams Rooms on Android",
+      "quote": "Interpreter isn't supported on the following platforms and clients:\n- Teams events",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "controls[2].note; Risks and limits: Coverage gaps",
-      "type": "applicability",
-      "claim": "The Interpreter calling-policy setting applies only to simultaneous interpretation.",
+      "where": "Risks and limits: Coverage gaps",
+      "type": "availability",
+      "claim": "Microsoft lists Interpreter as unsupported on Teams Rooms on Android at the time of writing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "The voice simulation setting and the calling policy settings below apply only to simultaneous interpretation.",
-      "severity": null,
-      "fix": null
+      "quote": "Interpreter isn't supported on the following platforms and clients:\n- Microsoft Teams Rooms on Android",
+      "severity": "minor",
+      "fix": "Replace the Android portion with: 'The Interpreter administration page still lists Teams Rooms on Android as unsupported, but Microsoft's Teams Rooms release notes document Interpreter agent support in Android release 1449/1.0.96.2026249711 (September 2026).' Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note#teams-rooms-on-android-feature-introduction-and-issue-resolution. Keep the existing briefing link."
     },
     {
       "n": 56,
       "where": "controls[0].ui; Governance controls",
       "type": "absence",
-      "claim": "No Teams admin-center setting is documented for the meeting-policy Interpreter switch.",
+      "claim": "No Teams admin center setting is documented for the meeting-policy Interpreter switch.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Interpreter AIInterpreter VoiceSimulationInInterpreter Teams admin center manage setting user interface. Read Interpreter administration and meeting-policies-overview; PowerShell is required and no admin-center path is supplied.",
+      "quote": "Searched: Teams Interpreter AIInterpreter VoiceSimulationInInterpreter Teams admin center setting manage PowerShell. Opened interpreter-agent-teams and meeting-policies-overview; the feature page requires PowerShell and gives no admin UI.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "controls[0].api; Governance controls table",
+      "where": "controls[0].api; Governance controls table; What to check",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AIInterpreter Disabled disables Interpreter in the selected meeting policy.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AIInterpreter Disabled disables Interpreter in meetings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Set-CsTeamsMeetingPolicy\n[[-Identity] <XdsIdentity>]\n[-AIInterpreter <string>]\n### -AIInterpreter\nEnables the user to use the AI Interpreter related features\nPossible values:\n- Disabled\n- Enabled",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "To turn off Interpreter for your entire organization, use the following script:\nSet-CsTeamsMeetingPolicy -Identity <policy name> -AIInterpreter Disabled",
       "severity": null,
       "fix": null
     },
@@ -656,10 +656,10 @@
       "n": 58,
       "where": "controls[1].ui; Governance controls",
       "type": "absence",
-      "claim": "No Teams admin-center setting is documented for Interpreter voice simulation.",
+      "claim": "No Teams admin center setting is documented for the voice-simulation policy control.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Interpreter AIInterpreter VoiceSimulationInInterpreter Teams admin center manage setting user interface. Read microsoftteams/interpreter-agent-teams and meeting-policies-overview; the documented voice-simulation controls use PowerShell.",
+      "quote": "Searched: Teams Interpreter AIInterpreter VoiceSimulationInInterpreter Teams admin center setting manage PowerShell. Opened interpreter-agent-teams and set-csteamsmeetingpolicy; management is documented in PowerShell, not an admin UI.",
       "severity": null,
       "fix": null
     },
@@ -678,10 +678,10 @@
       "n": 60,
       "where": "controls[2].ui; Governance controls",
       "type": "absence",
-      "claim": "No Teams admin-center setting is documented for Interpreter in 1:1 VoIP calls.",
+      "claim": "No Teams admin center setting is documented for the 1:1 VoIP Interpreter control.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Interpreter AIInterpreter VoiceSimulationInInterpreter Teams admin center manage setting user interface. Read microsoftteams/interpreter-agent-teams and Set-CsTeamsCallingPolicy; Interpreter administration is documented through PowerShell.",
+      "quote": "Searched: Teams Interpreter AIInterpreter VoiceSimulationInInterpreter Teams admin center setting manage PowerShell. Opened interpreter-agent-teams and set-csteamscallingpolicy; the documented call control is PowerShell.",
       "severity": null,
       "fix": null
     },
@@ -694,24 +694,24 @@
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "To turn off Interpreter for your entire organization, use the following script:\nSet-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled",
       "severity": "minor",
-      "fix": "Keep the documented command and add to the calling-control note and corresponding prose: 'The Interpreter administration page documents this call control, but the Set-CsTeamsCallingPolicy reference says the feature has not been released and enabling or disabling it has no effect.' The conflicting text is under -AIInterpreter at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy."
+      "fix": "Keep the administration page's documented command and add to the calling-control note and related prose: 'The Interpreter administration page documents this call control, but the Set-CsTeamsCallingPolicy reference says the feature has not been released and enabling or disabling it has no effect.' Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy, under -AIInterpreter: 'This feature has not been released yet and will have no changes if it is enabled or disabled.'"
     },
     {
       "n": 62,
       "where": "controls[3].ui; Governance controls table; What to check",
       "type": "admin-path",
-      "claim": "The spending policy's service-selection section is at Microsoft 365 admin center > Copilot > Cost Management > Configuration > spending policy > Agents and services.",
+      "claim": "Spending-policy service selection is at Microsoft 365 admin center > Copilot > Cost Management > Configuration > spending policy > Agents and services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "In the Microsoft 365 admin center, go to Copilot > Cost Management.\nSelect the Configuration tab.\nSelect the spending policy you want to edit.\nThe spending policy details fly-out opens, where you can modify its settings.\nAgents and services",
+      "quote": "go to Copilot > Cost Management. Select the Configuration tab. Select the spending policy you want to edit. The spending policy details fly-out opens, where you can modify its settings. This includes: Scope; Agents and services",
       "severity": "minor",
-      "fix": "The path reaches the correct section but stops before choosing the service. Extend controls[3].ui.path and the rendered path to 'Copilot > Cost Management > Configuration > spending policy > Agents and services > Teams: Consecutive interpretation'. The service name is listed at https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits."
+      "fix": "The route stops at the correct section. Extend controls[3].ui.path and the rendered path to 'Copilot > Cost Management > Configuration > spending policy > Agents and services > Teams: Consecutive interpretation'. The service name is documented at https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits."
     },
     {
       "n": 63,
       "where": "controls[3].api; Governance controls table",
       "type": "command",
-      "claim": "POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings adds a service setting to an existing spending policy.",
+      "claim": "POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings adds a governed service setting to an existing spending policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
       "quote": "Create a new spendingPolicyServiceSetting object to add a service to an existing spending policy.\nPOST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b/serviceSettings",
@@ -722,7 +722,7 @@
       "n": 64,
       "where": "controls[3].note; Governance controls table",
       "type": "command",
-      "claim": "The service-setting create request body requires serviceId to identify the governed service.",
+      "claim": "The service-setting create request body sets serviceId and state.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
       "quote": "Required properties are serviceId and state.",
@@ -732,19 +732,8 @@
     {
       "n": 65,
       "where": "controls[3].note; Governance controls table",
-      "type": "command",
-      "claim": "The request body's state property sets whether the service is governed or excluded.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
-      "quote": "| state | serviceSettingState | Whether the service is governed (enabled) or excluded (disabled). Required on create. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[3].note; Governance controls table",
       "type": "availability",
-      "claim": "The Copilot Cost Management service-setting API is a beta API.",
+      "claim": "The service-setting API is a beta API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
       "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
@@ -752,35 +741,46 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[3].scope; Governance controls table",
+      "n": 66,
+      "where": "controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "A spending policy can govern groups' access to selected services.",
+      "claim": "Microsoft states that Interpreter must be managed with PowerShell.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "Select the agents and services that users and groups in this policy can access.",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "You must use PowerShell to manage Interpreter for your entire organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[0].note; Governance controls: roles",
+      "type": "role",
+      "claim": "Teams Administrators can manage meeting policies using associated PowerShell controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+      "quote": "Teams Administrator: Everything in the Microsoft Teams admin center and associated PowerShell controls, including: Manage meetings, including meeting policies, configurations, and conference bridges.",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
-      "where": "controls[0].note; Governance controls",
+      "where": "controls[0].note; Governance controls: roles",
       "type": "role",
-      "claim": "Teams Administrators can manage meeting policies.",
+      "claim": "Teams Communications Administrators can manage meeting policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Teams Administrator\nManage meetings, including meeting policies, configurations, and conference bridges.",
+      "quote": "Teams Communications Administrator: Manage meetings, including meeting policies, configurations, and conference bridges.",
       "severity": null,
       "fix": null
     },
     {
       "n": 69,
-      "where": "controls[0].note; Governance controls",
+      "where": "Governance controls: roles",
       "type": "role",
-      "claim": "Teams Communications Administrators can manage meeting policies.",
+      "claim": "Teams Administrators can manage calling policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Teams Communications Administrator\nManage meetings, including meeting policies, configurations, and conference bridges.",
+      "quote": "Teams Administrator: Manage voice, including calling policies, phone number inventory and assignment, and voice application policies.",
       "severity": null,
       "fix": null
     },
@@ -788,40 +788,29 @@
       "n": 70,
       "where": "Governance controls: roles",
       "type": "role",
-      "claim": "Teams Administrators can manage calling policies.",
+      "claim": "Teams Communications Administrators can manage calling policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Teams Administrator\nManage voice, including calling policies, phone number inventory and assignment, and voice application policies.",
+      "quote": "Teams Communications Administrator: Manage voice, including calling policies, phone number inventory and assignment, and resource account creation and management.",
       "severity": null,
       "fix": null
     },
     {
       "n": 71,
       "where": "Governance controls: roles",
-      "type": "role",
-      "claim": "Teams Communications Administrators can manage calling policies.",
+      "type": "licensing",
+      "claim": "Calling-policy administration requires a valid Teams licence on the administrator account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Teams Communications Administrator\nManage voice, including calling policies, phone number inventory and assignment, and resource account creation and management.",
+      "quote": "Manage voice, including calling policies ... ^1,3^\n^3^ Teams administrator account must have a valid Teams license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 72,
-      "where": "Governance controls: roles",
-      "type": "licensing",
-      "claim": "For calling-policy administration, the Teams administrator account must also have a valid Teams licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Manage voice, including calling policies, phone number inventory and assignment, and voice application policies.^1,3^\n^3^ Teams administrator account must have a valid Teams license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
       "where": "Governance controls: policy assignment; What to check",
-      "type": "default",
-      "claim": "Users get the Global meeting policy unless a custom policy is created and assigned.",
+      "type": "behaviour",
+      "claim": "Users receive the Global meeting policy unless a custom policy is created and assigned.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-overview",
       "quote": "Users get the global policy unless you create and assign a custom policy.",
@@ -829,46 +818,57 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "Governance controls: policy assignment; What to check",
+      "n": 73,
+      "where": "controls[0].scope; controls[1].scope; Governance controls",
       "type": "applicability",
-      "claim": "Interpreter meeting settings live in individual policies rather than only in a separate tenant-wide switch.",
+      "claim": "Meeting-policy controls are carried by policies assigned to users rather than a separate tenant-wide configuration.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AIInterpreter Disabled\nSet-CsTeamsMeetingPolicy -Identity <policy name> -VoiceSimulationInInterpreter VoiceSimulationDisabled",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "The Set-CsTeamsMeetingPolicy cmdlet allows administrators to update existing meeting policies that can be assigned to particular users to control Teams features related to meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "controls[3].scope",
+      "type": "applicability",
+      "claim": "A spending policy can govern users through selected directory groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "To target this rule to a subset of users, switch to Specific groups and select the directory group. You can also select multiple groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 75,
-      "where": "Governance controls: policy assignment",
-      "type": "behaviour",
-      "claim": "The Interpreter administration page calls the meeting parameters org-wide.",
+      "where": "Governance controls: policy assignment; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state whether the meeting AIInterpreter setting is per organiser, per participant or both.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "The org-wide -AIInterpreter parameter controls whether your users can use simultaneous or consecutive interpretation during meetings in your organization.",
+      "source": null,
+      "quote": "Searched: AIInterpreter per-organizer per-user; Teams Interpreter audit event usage report interpretation organizer participant policy AIInterpreter. Opened interpreter-agent-teams, meeting-policies-overview and set-csteamsmeetingpolicy; no implementation type was specified for AIInterpreter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 76,
-      "where": "Governance controls: policy assignment; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not explicitly state whether the meeting AIInterpreter setting follows the organiser's policy, the participant's or both.",
+      "where": "Governance controls: reporting",
+      "type": "applicability",
+      "claim": "Consecutive interpretation's Copilot Credits consumption is monitored through the Cost Management Consumption tab's agents and services reporting.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Interpreter AIInterpreter meeting policy per organizer per user participant; \"AIInterpreter\" \"organizer\" policy. Read Interpreter administration, meeting-policies-overview and Set-CsTeamsMeetingPolicy; no explicit implementation type.",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending",
+      "quote": "Select the Consumption tab.\nAgents and services consumption: Track which Copilot experiences, such as Copilot agents or APIs, drive the highest credit usage across your tenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 77,
       "where": "Governance controls: reporting",
-      "type": "applicability",
-      "claim": "Consecutive interpretation's Copilot Credits can be reviewed by service in Cost Management's Consumption tab.",
+      "type": "absence",
+      "claim": "No Interpreter-specific audit event is documented at the time of writing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending",
-      "quote": "The Consumption tab provides reporting experiences for copilot credit usage by:\n- Spending policy\n- User\n- Group\n- Agent\n- Service",
+      "source": null,
+      "quote": "Searched: Teams Interpreter audit event usage report; Interpreter audit; site:learn.microsoft.com/purview Interpreter audit. Opened interpreter-agent-teams and purview/audit-teams-audit-log-events; no Interpreter-specific audit event found.",
       "severity": null,
       "fix": null
     },
@@ -876,89 +876,45 @@
       "n": 78,
       "where": "Governance controls: reporting",
       "type": "absence",
-      "claim": "No Interpreter-specific audit event is documented in Microsoft Learn as checked on 2026-12-15.",
+      "claim": "No dedicated Interpreter-specific usage report is documented at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Interpreter agent audit event usage report; \"Interpreter\" \"audit\"; Teams Interpreter agent audit event InterpreterStarted Interpreter usage telemetry report. Read Interpreter administration; audit-log-activities has no Interpreter or interpretation matches.",
-      "severity": null,
-      "fix": null
+      "quote": "Searched: Teams Interpreter audit event usage report; site:learn.microsoft.com/microsoftteams Interpreter report. Opened interpreter-agent-teams and Microsoft Copilot usage report: Interpreter is included in app-level active usage, but no dedicated Interpreter breakdown is described.",
+      "severity": "minor",
+      "fix": "Replace the reporting sentence with: 'Microsoft Learn documents no Interpreter-specific audit event or dedicated Interpreter usage breakdown at the time of writing (December 2026). The Microsoft Copilot usage report does include Interpreter among the Teams features counted in app-level active usage.' Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage?view=o365-worldwide."
     },
     {
       "n": 79,
-      "where": "Governance controls: reporting",
+      "where": "Open questions: serviceId",
       "type": "absence",
-      "claim": "No dedicated Interpreter-specific usage report is documented in Microsoft Learn as checked on 2026-12-15.",
+      "claim": "The serviceId for Teams: Consecutive interpretation is not identified in the documentation checked.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Interpreter agent audit event usage report; \"Interpreter\" \"usage report\". Read Interpreter administration, Cost Management monitoring and Microsoft Copilot usage report. The latter includes Interpreter in general usage, not a dedicated report.",
+      "quote": "Searched: copilot costManagement serviceId Teams consecutive interpretation spendingPolicyServiceSetting; Teams consecutive serviceId. Opened spendingpolicyservicesetting-create, its resource reference and usage-based-billing-overview-copilot-credits; no corresponding serviceId was given.",
       "severity": null,
       "fix": null
     },
     {
       "n": 80,
-      "where": "Open questions: access after included hours",
-      "type": "absence",
-      "claim": "Microsoft does not explain the exact user experience after the included simultaneous hours when capacity is unavailable.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Interpreter\" \"20 hours\" \"capacity\". Read Interpreter administration and Microsoft Support's Interpreter article; both make extra access capacity-dependent without describing the capacity-unavailable experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "Open questions: serviceId",
-      "type": "absence",
-      "claim": "A serviceId for Teams: Consecutive interpretation is not published in the checked Copilot Cost Management API documentation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"serviceId\" \"interpretation\"; Copilot cost management \"serviceId\" \"Teams\" consecutive interpretation. Read Cost Management API overview, service-setting create and resource, and billing service list; no interpretation serviceId.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "Open questions: Interpreter in events",
-      "type": "absence",
-      "claim": "Microsoft does not state which policy would govern Interpreter in a future Teams-events implementation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Interpreter\" \"events\" \"policy\". Read Interpreter administration, meeting-policies-overview and Set-CsTeamsMeetingPolicy; events are unsupported and no future event-policy implementation is specified.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "controls[1].governs; What it is",
+      "where": "summary; Why it matters: spending policies",
       "type": "applicability",
-      "claim": "Voice simulation is available only in simultaneous mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Voice simulation is available only with simultaneous interpretation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "summary; Why it matters",
-      "type": "cost",
-      "claim": "Spending policies control access and can bound Copilot Credits spending for their covered services.",
+      "claim": "Spending policies control service access and set limits on Copilot Credits spending.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "When you select a limited monthly budget, you limit the number of credits that this policy can spend each month.\nWhen users hit the limit, they lose access to agents and services for the rest of the month until credits reset on the first of the month.",
+      "quote": "Use spending policies in the Cost Management dashboard to control access and Copilot Credit spending for AI experiences enabled by usage-based billing.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-15T08:36:08.762Z",
+    "at": "2026-12-25T03:39:14.199Z",
     "summary": {
       "links": 10,
-      "unreachable": 6,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 4,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -979,33 +935,33 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meeting-policies-overview",
@@ -1046,7 +1002,7 @@
         "side": "ui",
         "governs": "Whether a spending policy lets its users consume Copilot Credits for Teams: Consecutive interpretation",
         "docs": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Copilot",
           "Cost Management",
@@ -1054,22 +1010,16 @@
           "spending policy",
           "Agents and services"
         ],
-        "missing": [
-          "Copilot",
-          "Cost Management",
-          "Configuration",
-          "spending policy",
-          "Agents and services"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Whether a spending policy lets its users consume Copilot Credits for Teams: Consecutive interpretation",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/copilot/costManagement",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1101,6 +1051,12 @@
     },
     {
       "date": "2026-12-13",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-15",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

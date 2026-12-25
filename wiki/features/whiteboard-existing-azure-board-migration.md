@@ -130,15 +130,17 @@ changes:
     note: "Corrected the controls table to show the in-app Whiteboard delete route, replaced the Autonomy & actions statement, and set licensing to included on the Microsoft 365 requirement for Whiteboard collaboration."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -245,9 +247,9 @@ cost: Low. Microsoft publishes no licence or charge for the migration. The known
 impact: Medium. Owners of boards still held in Azure are affected, along with the compliance and records teams who start to see those boards as OneDrive files. Boards already created in OneDrive are not part of this move.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Change & support; Scope; Governance guidance: After rollout / behaviour: The cited data-management page says boards started on Surface Hub are stored in Azure. | Found: The only exception is whiteboards started from a Surface Hub will be stored in Azure, though they'll be moved to OneDrive in the future. | Fix: Add after this statement: 'Microsoft's sharing guidance differs: it describes Surface Hub boards as local until sign-in saves them to OneDrive for Business.' Cite https://learn.microsoft.com/microsoft-365/whiteboard/manage-sharing-organizations#create-and-share-in-whiteboard-native-clients. | Source: https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations
-- [supported, minor] What's changing; Risk assessment: Change & support; Scope; Governance guidance: After rollout / behaviour: The cited data-management page says boards started on Microsoft Teams Rooms devices are stored in Azure. | Found: Whiteboards that were originally created in Azure, and whiteboards that were initiated on a Surface Hub or a Microsoft Teams Rooms device, are stored in Azure. | Fix: Add: 'Microsoft's sharing guidance instead describes Teams Rooms boards as temporary local content, saved to OneDrive for Business when a non-Teams Rooms in-tenant participant joins the meeting.' Cite https://learn.microsoft.com/microsoft-365/whiteboard/manage-sharing-organizations#share-in-teams-meetings. Qualify 'including Surface Hub and Teams Rooms boards' in After rollout as 'including any legacy Surface Hub and Teams Rooms boards still in Azure'. | Source: https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations
+- [supported, minor] What's changing; Risk assessment: Change & support; Scope; Governance guidance: After rollout / behaviour: The cited data-management page says boards started on Surface Hub are stored in Azure. | Found: The only exception is whiteboards started from a Surface Hub will be stored in Azure, though they'll be moved to OneDrive in the future. | Fix: Add: 'Microsoft's sharing guidance describes newer Surface Hub boards as local until a user signs in to save and share them, which saves them to OneDrive for Business.' Cite https://learn.microsoft.com/microsoft-365/whiteboard/manage-sharing-organizations#create-and-share-in-whiteboard-native-clients. In After rollout, qualify 'including Surface Hub and Teams Rooms boards' as 'including any legacy Surface Hub and Teams Rooms boards still in Azure'. | Source: https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations
+- [supported, minor] What's changing; Risk assessment: Change & support; Scope; Governance guidance: After rollout / behaviour: The cited data-management page says boards started on Microsoft Teams Rooms devices are stored in Azure. | Found: Whiteboards that were originally created in Azure, and whiteboards that were initiated on a Surface Hub or a Microsoft Teams Rooms device, are stored in Azure. | Fix: Add: 'Microsoft's sharing guidance describes newer Teams Rooms meeting boards as temporary local content, saved to OneDrive for Business when a non-Teams Rooms in-tenant user joins the meeting.' Cite https://learn.microsoft.com/microsoft-365/whiteboard/manage-sharing-organizations#share-in-teams-meetings. | Source: https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations
 -->

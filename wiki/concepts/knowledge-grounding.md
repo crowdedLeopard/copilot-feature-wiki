@@ -156,14 +156,16 @@ changes:
     note: "Corrected after the independent check: removed the unsupported internal GPT model claim, named the Microsoft 365 Copilot USL and its Microsoft 365 channel limit, completed the Dataverse search path and pointed the maker settings to Configure knowledge source settings."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-25"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 96
+  claims: 104
+  confirmed: 104
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -250,9 +252,9 @@ For monitoring, Copilot Studio documents analytics on a per knowledge source bas
 - Which admin setting turns off web search for agents powered by the Microsoft Copilot harness? Microsoft's page says the toggle is disabled if an admin turned it off but does not name the setting.
 - Does endpoint filtering restrict SharePoint and public website knowledge sources? Microsoft's pages differ.
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: Knowledge sources for agents is reached through Security > Data and privacy > Knowledge sources for agents > Environment groups or Environments > environment group or environment > Manage knowledge sources. | Found: choose whether to sort by Environment groups or by Environments. ... Select the environment group or environment that you want to configure. ... select Manage knowledge sources. ... Select the type of information | Fix: Keep the documented route and complete it with '> SharePoint + OneDrive > None, All or Custom', '> Public websites > None, All or Custom', or '> Documents > Yes or No', according to the source being configured. The current route reaches the right configuration pane but stops before its control. | Source: https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule
-- [supported, minor] controls[1].ui / admin-path: A data-policy connector can be blocked through Security > Data and privacy > Data policy > policy > Edit Policy > Next > Next > connector > three dots > Block. | Found: Select Next. The Assign connectors page appears. ... Use the search box to find the connector you want. ... Select the three dots (⋮) next to the connector ... select Block. | Fix: Replace the path with 'Security > Data and privacy > Data policy > policy > Edit Policy > Next > Next > Assign connectors > connector > three dots (⋮) > Block'. The omitted Assign connectors page heading is a minor navigation omission. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention
+- [supported, minor] controls[0].ui / admin-path: Knowledge source configuration is reached through Security > Data and privacy > Knowledge sources for agents > Environment groups or Environments > environment group or environment > Manage knowledge sources. | Found: In the side pane, choose whether to sort by Environment groups or by Environments. Select the environment group or environment that you want to configure. After you select your environment group or environment, select Manage knowledge sources. | Fix: Complete the path as 'Security > Data and privacy > Knowledge sources for agents > Environment groups or Environments > environment group or environment > Manage knowledge sources > SharePoint + OneDrive > None, All or Custom'; alternatively end with '> Public websites > None, All or Custom' or '> Documents > Yes or No'. The printed route is documented but stops at the configuration pane before the source setting. Use https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule. | Source: https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule
+- [supported, minor] controls[1].ui / admin-path: A connector can be blocked through Security > Data and privacy > Data policy > policy > Edit Policy > Next > Next > connector > three dots > Block. | Found: Select Next. The Assign connectors page appears. Use the search box to find the connector you want. Select the three dots (⋮) next to the connector, and then: To prevent agent makers from using the features associated with the connector, select Block. | Fix: Replace the path with 'Security > Data and privacy > Data policy > policy > Edit Policy > Next > Add an environment > Next > Assign connectors > connector > three dots (⋮) > Block' in both front matter and table. The printed steps are correct; the omitted wizard page headings are minor omissions. Use https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention
 -->

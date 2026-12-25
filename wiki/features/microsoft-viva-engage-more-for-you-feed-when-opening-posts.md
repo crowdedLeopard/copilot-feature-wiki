@@ -43,6 +43,12 @@ sources:
   - title: "Set-CsTeamsMessagingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy?view=teams-ps"
     kind: "learn"
+  - title: "Set-CsTeamsMessagingConfiguration"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration?view=teams-ps"
+    kind: "learn"
+  - title: "Unified policies and settings management in Teams admin center"
+    url: "https://learn.microsoft.com/microsoftteams/unified-policies-settings-management-teams-admin-center"
+    kind: "learn"
   - title: "Use the Microsoft Graph API to work with Viva Engage"
     url: "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0"
     kind: "learn"
@@ -60,8 +66,11 @@ controls:
       surface: "Teams admin center"
       path: "Settings & policies > Global (Org-wide default) settings > Messaging > Viva Engage > communities in Teams"
       docs: "https://learn.microsoft.com/microsoftteams/teams-viva-experiences"
-    api: null
-    note: "Org-wide default or a custom policy for users and groups. Removes the communities experience from Teams; not documented as governing this feed. Communities in Teams is in public preview."
+    api:
+      kind: "powershell"
+      call: "Set-CsTeamsMessagingConfiguration -Communities <Enabled|Disabled>"
+      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration?view=teams-ps"
+    note: "Org-wide default or custom policy for users and groups; not documented as governing this feed. The PowerShell Communities parameter is tenant-wide; Microsoft says it is not fully released and currently has no effect."
   - governs: "Whether Engage storylines appear in Teams for users (storylines in Teams)"
     scope: "user"
     ui:
@@ -88,7 +97,7 @@ controls:
     note: "Engage admins and network admins. Followers still see the user's posts. Effect on the More for you feed is not documented."
 confidence: "low"
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-25"
 roadmapModified: "2026-04-14T23:00:25"
 changes:
   - date: "2026-12-09"
@@ -103,19 +112,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 71 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 80 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-25"
+    note: "Corrected: added the tenant-wide Set-CsTeamsMessagingConfiguration -Communities parameter, which Microsoft says has no effect yet, and removed the unsupported public preview label for communities in Teams."
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-25"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 78
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "48d691d412f96345dcc6900ca9b729a0"
+  claims: 81
+  confirmed: 81
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "28b34210cfe8facf408f5afe0e953c93"
 ---
 
 ## What's changing
@@ -162,7 +175,7 @@ Microsoft has not stated what happens on arrival or whether there will be a sett
 - **Platforms:** Android and iOS, as the record lists them.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the record lists it. Microsoft's Teams page says Engage experiences in Teams aren't available for educational (EDU) tenants or for tenants that don't support the Engage app, such as special clouds, GCC and GCC-H.
 - **Segmentation:** the same page says Engage experiences in Teams aren't usable for organisations that configure and use segmentation in their network.
-- **Preview status:** the page marks the Engage communities experience in Teams as public preview; the storylines experience in Teams is generally available.
+- **Preview status:** The storylines experience in Teams is generally available.
 - **Rollout:** target August CY2026, status In development; no rollout window has been published.
 
 ## Governance guidance
@@ -189,7 +202,7 @@ Microsoft has not stated what happens on arrival or whether there will be a sett
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether users see the More for you feed when opening an Engage notification in Teams</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting specific to this feed at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Engage communities appear in Teams for users (communities in Teams)</strong><br><small>User</small><br><small class="controls__note">Org-wide default or a custom policy for users and groups. Removes the communities experience from Teams; not documented as governing this feed. Communities in Teams is in public preview.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Settings &amp; policies › Global (Org-wide default) settings › Messaging › Viva Engage › communities in Teams <a href="https://learn.microsoft.com/microsoftteams/teams-viva-experiences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Engage communities appear in Teams for users (communities in Teams)</strong><br><small>User</small><br><small class="controls__note">Org-wide default or custom policy for users and groups; not documented as governing this feed. The PowerShell Communities parameter is tenant-wide; Microsoft says it is not fully released and currently has no effect.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Settings &amp; policies › Global (Org-wide default) settings › Messaging › Viva Engage › communities in Teams <a href="https://learn.microsoft.com/microsoftteams/teams-viva-experiences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMessagingConfiguration -Communities &lt;Enabled|Disabled&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Engage storylines appear in Teams for users (storylines in Teams)</strong><br><small>User</small><br><small class="controls__note">Org-wide default or a custom policy for users and groups. Removes storylines from Teams only; not documented as governing this feed.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Settings &amp; policies › Global (Org-wide default) settings › Messaging › Viva Engage › storylines in Teams <a href="https://learn.microsoft.com/microsoftteams/teams-viva-experiences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a community's conversations reach non-members' Home Feed and discovery emails</strong><br><small>Group</small><br><small class="controls__note">Documented for the Home Feed and weekly discovery emails; its effect on the More for you feed is not documented.</small></td><td data-label="Admin UI"><strong>Viva Engage</strong><br>community › More (...) › Mute for network <a href="https://learn.microsoft.com/viva/engage/manage-engage-communities/mute-engage-communities" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a user's thread starters reach the Home feed, storylines feed and email digests</strong><br><small>User</small><br><small class="controls__note">Engage admins and network admins. Followers still see the user's posts. Effect on the More for you feed is not documented.</small></td><td data-label="Admin UI"><strong>Viva Engage admin center</strong><br>Governance and compliance › User management › Mute user › Add a user <a href="https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -214,13 +227,4 @@ The two Teams toggles remove whole Engage experiences from Teams, which is far b
 risk: Low. The roadmap describes a feed of trending Engage posts shown after a user opens a notification in Teams; it describes no new data store, permission or action, though Microsoft has not said whether network mutes apply to it.
 cost: Low. The feed is part of Viva Engage experiences in Teams, which need a Microsoft 365 licence, a Teams licence and access to Viva Engage; the only cost the sources show is admin and communication time.
 impact: Medium. Users who open Engage notifications in Teams on Android or iOS notice extra posts; communicators and community admins see their popular posts reach more people.
--->
-
-<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].api; Governance controls table / absence: Automation for the communities-in-Teams setting is not yet documented. | Found: This setting enables/disables Viva Engage Communities integration across the whole tenant. ... This feature has not been fully released yet, so the setting will have no effect. | Fix: Replace controls[1].api and its rendered cell with kind powershell, call 'Set-CsTeamsMessagingConfiguration -Communities <Enabled|Disabled>', and docs https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration?view=teams-ps. Add to that row's note: 'The PowerShell Communities parameter is tenant-wide; Microsoft says it is not fully released and currently has no effect.' Do not present this as an effective workaround for the feed. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration?view=teams-ps
-- [unsupported, major] controls[1].note; Scope: Preview status; Governance controls table / behaviour: The cited Teams page marks communities in Teams as public preview. | Found: Searched: "Viva Engage" "communities" "public preview" Teams; opened teams-viva-experiences and its linked Getting started with Viva Engage Communities in Microsoft Teams support page. Neither labels communities in Teams public preview. | Fix: Remove 'Communities in Teams is in public preview.' from controls[1].note and the rendered row. Replace the Scope preview-status bullet with 'The storylines experience in Teams is generally available.' Neither opened page establishes the communities public-preview label.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].scope and note; controls[2].scope and note; Governance controls table / applicability: The Teams settings can be managed as org-wide defaults or custom policies for users and groups. | Found: Custom policies for users & groups: This is where you can create and manage custom policies that override the org-wide settings for specific users and groups. | Fix: Add https://learn.microsoft.com/microsoftteams/unified-policies-settings-management-teams-admin-center to sources to support the custom-policy scope in both Teams control notes. | Source: https://learn.microsoft.com/microsoftteams/unified-policies-settings-management-teams-admin-center
 -->

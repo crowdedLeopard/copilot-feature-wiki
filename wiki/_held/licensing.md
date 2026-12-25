@@ -119,17 +119,19 @@ changes:
     note: "Corrected minor findings: noted the Graph restriction of group-based licensing to security-enabled groups, named the Products tab for self-service purchases, sharpened the open question on group-licensing prerequisites, removed an unbacked checklist item and added sources."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 77 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-15"
+  status: "held"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 77
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "6fe56c3fdc8f8cab7776d296fae800b2"
 ---
 
@@ -212,8 +214,11 @@ Self-service purchases require a payment method at sign-up and automatically ren
 - Which current licensing prerequisite applies to group-based licensing? The Microsoft 365 admin-center group-licensing article gives none, while Microsoft's [education deployment guidance](https://learn.microsoft.com/microsoft-365/education/deploy/license-users) lists a paid or trial Microsoft Entra Basic subscription or Office 365 Enterprise E3 or Office 365 A3 and above.
 - When Microsoft adds a feature to an existing product, does it arrive with its own service plan that can be turned off, or inside an existing plan? Microsoft documents no general rule.
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] summary; What it is: definition / licensing: A licence is the per-user right to use a Microsoft cloud product. | Found: A license is the right to use a product under its license terms. Many Microsoft 365 plans license each user, but that isn't the only model. Some products license a device; other offers provide service capacity or charge for measured usage. | Fix: Replace the definition in the summary and What it is with: "A per-user licence is a named person's right to use the included services." Cite https://learn.microsoft.com/microsoft-365/commerce/plan-subscription-model-reference. This narrows the definition to the assignment mechanism this page explains. | Source: https://learn.microsoft.com/microsoft-365/commerce/plan-subscription-model-reference
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions: education deployment guidance / licensing: The cited education guidance lists a paid or trial Microsoft Entra Basic subscription as a group-based licensing prerequisite option. | Found: To use group-based licensing, you must have one of the following licenses: ... Paid or trial subscription for Microsoft Entra Basic | Fix: Replace the first Open questions bullet with: "Which current licensing prerequisite applies to group-based licensing? The Microsoft 365 admin-center group-licensing article states none. Learn search excerpts for Microsoft's education deployment guidance list a paid or trial Microsoft Entra Basic subscription or Office 365 Enterprise E3 or Office 365 A3 and above, but the currently fetched education article states neither prerequisite." Retain both existing links: https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses and https://learn.microsoft.com/microsoft-365/education/deploy/license-users. | Source: https://learn.microsoft.com/microsoft-365/education/deploy/license-users
+- [supported, minor] Open questions: education licensing prerequisite / licensing: The cited education deployment guidance lists paid or trial Microsoft Entra Basic, Office 365 Enterprise E3 or Office 365 A3 and above as group-licensing prerequisites. | Found: To use group-based licensing, you must have one of the following licenses: ... Paid or trial subscription for Microsoft Entra Basic ... Paid or trial edition of Office 365 Enterprise E3 or Office 365 A3 and above | Fix: Replace the first Open questions bullet with: "Which current licensing prerequisite applies to group-based licensing? The Microsoft 365 admin-center group-licensing article gives none. Learn search excerpts for Microsoft's education deployment guidance list a paid or trial Microsoft Entra Basic subscription or Office 365 Enterprise E3 or Office 365 A3 and above, but the currently fetched education article lists neither prerequisite." Retain https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses and https://learn.microsoft.com/microsoft-365/education/deploy/license-users. | Source: https://learn.microsoft.com/microsoft-365/education/deploy/license-users
+- [contradicted, minor] What to check: available and consumed licences / consistency: The checklist asks readers to take stock of available and consumed licences, but the controls table has no licence-inventory row. | Found: Compare available and consumed licences for each product with Get-MgSubscribedSku ... [The controls table covers direct assignment, group assignment, service-plan access, usage location and self-service purchase, not licence inventory.] | Fix: Remove the first What to check bullet, "Compare available and consumed licences for each product with Get-MgSubscribedSku before a licensed feature reaches users." Keep the supported explanation of Get-MgSubscribedSku in Cost and licensing; do not add a control row.
 -->
