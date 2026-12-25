@@ -96,15 +96,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 40
+  claims: 45
+  confirmed: 45
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,8 +201,8 @@ cost: Low. The only cost shown is admin time and user communication; Teams is li
 impact: Medium. Presenters and participants in Teams meetings on desktop and Mac see a new request and approval step, and organisers get a new Meeting options choice.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Teams admin center > Meetings > Meeting policies > policy > Content sharing is the place to check Collaborative annotations. | Found: In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy that you want to edit. Go to the Content sharing section. Select the settings you want to use. | Fix: Extend the first Before rollout bullet's parenthetical path to 'Teams admin center > Meetings > Meeting policies > policy > Content sharing > Collaborative annotations', matching controls[0].ui and https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Teams admin center > Meetings > Meeting policies > policy > Content sharing is the place to check Collaborative annotations. | Found: In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy that you want to edit. Go to the Content sharing section. Select the settings you want to use. | Fix: Replace the first Before rollout bullet's parenthetical path with 'Teams admin center > Meetings > Meeting policies > policy > Content sharing > Collaborative annotations', matching controls[0].ui and https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing
 -->

@@ -90,15 +90,17 @@ changes:
     note: "Action changed from prepare to review, as pausing is an optional presenter capability; clouds updated to the record, which now lists GCC, GCC High and DoD alongside Worldwide."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-15"
+  status: "verified-with-gaps"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 43
+  claims: 45
+  confirmed: 45
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -194,4 +196,10 @@ Microsoft Learn documents no admin setting or PowerShell parameter for pausing a
 risk: Low. Pausing keeps a presenter's edits off attendees' screens, who keep seeing the last shared frame, and who can share at all is still decided by the existing Screen sharing mode meeting policy setting.
 cost: Low. The Teams service description lists screen sharing in Teams Business and Enterprise plans; the only cost the sources show is time to brief presenters and the service desk. Nothing on licensing specific to pausing is published.
 impact: Medium. Presenters on Teams desktop, Mac and web get a new choice to pause a share, and attendees in their meetings see a still frame while a share is paused.
+-->
+
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].ui; Governance controls / admin-path: Who can present is at Teams admin center > Meetings > Meeting policies > policy > Meeting join & lobby > Who can present. | Found: In the Teams admin center, expand Meetings, and then select Meeting policies. Select the policy that you want to edit. In the Meeting join & lobby section, select a value for Who can present. | Fix: Retain the cited path and add this note: 'Microsoft's presentation-experience guide places Who can present under Meeting join & lobby; its Teams settings and policies reference lists it under Content sharing.' Cite https://learn.microsoft.com/microsoftteams/settings-policies-reference#meetings for the latter location. | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience
 -->

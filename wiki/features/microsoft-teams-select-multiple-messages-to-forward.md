@@ -80,15 +80,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-15"
+  status: "verified-with-gaps"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -182,4 +184,10 @@ The forwarding control Microsoft documents is narrower: a meeting policy setting
 risk: Low. It bundles up to five messages into one forward, an action users already have, and meeting chats can still be restricted by the meeting policy setting.
 cost: Low. No licence or meter specific to this feature is published; it is part of Microsoft Teams, and the only cost shown is user communication and helpdesk time.
 impact: Medium. Users who forward messages on Teams desktop, Mac and web see a new multi-select option.
+-->
+
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters; Risk assessment: Data exposure; controls[0].note; rationale: risk / applicability: The documented meeting option lets organizers restrict copying and forwarding of meeting chat messages. | Found: This parameter enables a setting that controls a meeting option which allows users to disable right-click or Ctrl+C to copy, Copy link, Forward message, and Share to Outlook for meeting chat messages. | Fix: After the meeting-chat restriction description, add: "The Teams guidance also contains a conflicting note: 'Currently, prevent copy meeting option only applies to live captions, transcript and recap content inside of Teams.' The PowerShell reference explicitly includes meeting chat messages, so confirm meeting-chat enforcement before relying on it." Cite https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings and https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
 -->

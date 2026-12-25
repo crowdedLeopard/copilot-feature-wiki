@@ -105,15 +105,17 @@ changes:
     note: "Added MC1593036: shared pages open in Teams by default, rolling out from late January 2027; completed the Cloud Policy group route; noted the Loop admin page's conflicting Teams channel setting; cited the Loop permissions, compliance and Get-SPOTenant pages."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-25"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 71
+  claims: 75
+  confirmed: 74
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -214,8 +216,9 @@ cost: Low. Loop components need a OneDrive or SharePoint licence and no meter is
 impact: Medium. People who receive and work on pages in Teams chats and channels will find them opening in Teams by default; administrators see no new setting.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits the assessment scale despite the documented change to default opening behaviour. | Found: impact: "medium" Medium. People who receive and work on pages in Teams chats and channels will find them opening in Teams by default. Assessment scale: high: most users, or a change to default behaviour. | Fix: Set impact to high and replace its rationale with: "High. Shared Pages in Teams chats and channels will open in Teams by default instead of a browser (MC1593036)."
+- [supported, minor] Governance controls / admin-path: The given config.office.com route through Customization, Policy Management, Create, scope, Add Groups and Configure Settings reaches Create Loop workspaces in Loop. | Found: Under Customization, select Policy Management. 2. On the Policy configurations page, select Create. | Fix: Replace the Cloud Policy route with: config.office.com > Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Add Groups > Configure Settings > Create Loop workspaces in Loop. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits the assessment scale for a change to default opening behaviour. | Found: impact: "medium"; rationale: "will find them opening in Teams by default". Assessment scale: "high: most users, or a change to default behaviour." | Fix: Set impact to high and replace its rationale with: "High. Shared Pages in Teams chats and channels will open in Teams by default instead of a browser (MC1593036)."
 -->

@@ -94,15 +94,17 @@ changes:
     note: "Status moved to Launched; re-checked the Learn article, roles and controls, and added that Microsoft's audit activity list names no event for viewing or exporting meeting data."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 90
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -206,8 +208,8 @@ cost: Low. The only cost the sources show is admin time. Microsoft Learn says tr
 impact: Low. Teams administrators and support staff see a new Meetings and Calls experience; the sources describe no change for end users.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing / licensing: The troubleshooting article says other users' real-time telemetry is retained for the duration of the meeting. | Found: For all other users, the real-time telemetry is retained for the duration of the meeting. | Fix: After this retention sentence add: 'Microsoft's Teams Premium licensing comparison separately lists "Live meeting telemetry (24-hour retention)" for Teams and Teams Premium, which differs from the troubleshooting article's duration-of-meeting statement for other users.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams#advanced-collaboration-tools and add that URL to sources. | Source: https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls
+- [supported, minor] Cost and licensing / licensing: The troubleshooting article says other users' real-time telemetry is retained for the duration of the meeting. | Found: For all other users, the real-time telemetry is retained for the duration of the meeting. | Fix: After this sentence add: "Microsoft's Teams Premium licensing comparison separately lists 'Live meeting telemetry (24-hour retention)' for Teams and Teams Premium, which differs from the troubleshooting article's duration-of-meeting statement for other users." Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams#advanced-collaboration-tools and add that URL to sources. | Source: https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls
 -->

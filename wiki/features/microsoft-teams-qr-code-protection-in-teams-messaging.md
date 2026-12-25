@@ -85,15 +85,17 @@ changes:
     note: "Status moved to Launched; rollout dates restated from MC1470410, the external access row's note now says how custom policies take precedence, and the tag changed from guest access to Teams external access."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-15"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
   contradicted: 0
   attempts: 0

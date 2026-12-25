@@ -56,15 +56,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 29 statements confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 32 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-25"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 32
-  confirmed: 31
+  claims: 39
+  confirmed: 38
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -153,8 +155,8 @@ cost: Low. The Teams service description says all supported Teams subscription p
 impact: Low. Only users who open the keyboard shortcuts dialog notice the change, mostly people who work from the keyboard or with a screen reader.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Cost and licensing: Licence / behaviour: The support article documents reaching the keyboard shortcuts dialog from all the previously named apps, including mobile apps. | Found: Searched: 'Teams keyboard shortcuts dialog mobile iPad show keyboard shortcuts'. Opened the cited keyboard shortcuts support article: its dialog-opening instructions cover Desktop and Web; its iPad table does not document opening that dialog. | Fix: Replace 'The keyboard shortcuts dialog is reached from within those apps, according to Microsoft's support article.' with 'Microsoft's support article documents opening the keyboard shortcuts dialog in the desktop and web apps.'
+- [unsupported, major] Cost and licensing: Licence / behaviour: The support article documents reaching the keyboard shortcuts dialog from all the previously named apps, including mobile apps. | Found: Searched: 'Teams keyboard shortcuts dialog mobile iPad show keyboard shortcuts'. Opened Keyboard shortcuts for Microsoft Teams: Windows and MacOS instructions cover Desktop and Web; the iPad section lists shortcuts but does not document opening the dialog. | Fix: Replace 'The keyboard shortcuts dialog is reached from within those apps, according to Microsoft's support article.' with 'Microsoft's support article documents opening the keyboard shortcuts dialog in the desktop and web apps.'
 -->

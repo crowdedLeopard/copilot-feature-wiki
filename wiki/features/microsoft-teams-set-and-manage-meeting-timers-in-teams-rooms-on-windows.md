@@ -88,16 +88,18 @@ changes:
     note: "Added MC1593034: rollout mid-January to early February 2027, on for Pro-licensed rooms, Meet Now support and Copilot agendas in the room; added the Pro licence assignment row."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
-  unconfirmed: 0
+  claims: 52
+  confirmed: 51
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "78dce721c0d80730fec4babecb227b99"
@@ -195,9 +197,11 @@ cost: Low. MC1593034 ties the timer to the Teams Rooms Pro licence, so rooms alr
 impact: Medium. People using Pro-licensed Teams Rooms on Windows, and participants in their meetings, see the timer once the rollout described in MC1593034 reaches them.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Why it matters; Risk assessment: Data exposure; Governance guidance: Before rollout / behaviour: Copilot-created agenda text will be shown on the shared front-of-room display. | Found: Searched: "Teams Rooms" "Copilot" "agenda" "front-of-room" "hide". Read facilitator-teams-rooms and MC1593034: the former describes an agenda timer; the latter says agendas are visible in the room experience, without specifying the display. | Fix: Replace the shared-screen and front-of-room claims about agenda text with: "Copilot-created agendas will be visible in the Teams Rooms meeting experience, per MC1593034." Keep the notice's wording rather than specifying a display.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0]; summary; Risk assessment: Change & support; Governance controls / absence: No per-room or tenant timer switch is documented in the admin UI or automation, including the cited settings list and meeting-policy reference. | Found: Searched: "Teams Rooms" "timer" "disable"; "Teams Rooms" "timer" "Set-CsTeamsMeetingPolicy". Opened device-settings-available, xml-config-file and Set-CsTeamsMeetingPolicy; searched each for timer/countdown, with no matches. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy to sources for the explicitly named meeting-policy reference. Keep the existing absence wording and null control sides.
-- [supported, minor] Scope: Rollout / absence: Microsoft has not published a minimum Teams Rooms app version for this timer. | Found: Searched: "Teams Rooms" "meeting timer" "version". Opened rooms-release-note and searched its full text for timer/countdown; no matches. The supplied roadmap and MC1593034 also specify no app version. | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note to sources for the minimum-version documentation check.
+- [supported, minor] controls[0]; summary; Risk assessment: Change & support; Governance controls / absence: No per-room or tenant switch for the shared timer is documented in the admin UI or automation. | Found: Searched: "Teams Rooms" "timer" "disable" "Set-CsTeamsMeetingPolicy"; "Teams Rooms" "meeting timer" "admin" "enable". Opened device-settings-available, xml-config-file and Set-CsTeamsMeetingPolicy; timer/countdown absent from their full text. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy to sources for the meeting-policy reference explicitly named in Governance controls. Keep the absence wording and null control sides.
+- [supported, minor] Scope: Rollout / absence: Microsoft has not published a minimum Teams Rooms app version for this timer. | Found: Searched: "Teams Rooms" "meeting timer" "version" "release". Opened rooms-release-note and searched its full text for timer/countdown, with no matches. The roadmap and MC1593034 also specify no timer app version. | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note to sources for the minimum-version documentation check. Keep the existing absence wording.
 -->

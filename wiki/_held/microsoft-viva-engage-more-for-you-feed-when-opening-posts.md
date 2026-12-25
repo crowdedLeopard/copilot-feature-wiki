@@ -101,18 +101,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 71 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 80 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-15"
+  status: "held"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 70
+  claims: 80
+  confirmed: 78
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "48d691d412f96345dcc6900ca9b729a0"
 ---
 
@@ -214,10 +216,11 @@ cost: Low. The feed is part of Viva Engage experiences in Teams, which need a Mi
 impact: Medium. Users who open Engage notifications in Teams on Android or iOS notice extra posts; communicators and community admins see their popular posts reach more people.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] controls[1].note; Scope: Preview status; Governance controls / behaviour: The cited Teams page marks communities in Teams as public preview. | Found: Searched: "Viva Engage" "communities" "public preview"; Viva Engage communities Teams "generally available". Opened teams-viva-experiences and its linked Getting started with Viva Engage Communities in Microsoft Teams page; neither labels this experience public preview. | Fix: Remove 'Communities in Teams is in public preview.' from controls[1].note and its rendered row. Replace the Scope preview-status bullet with 'The storylines experience in Teams is generally available.' The current cited page does not establish a communities preview status.
+- [contradicted, blocker] controls[1].api; Governance controls table / absence: Automation for the communities-in-Teams setting is not yet documented. | Found: This setting enables/disables Viva Engage Communities integration across the whole tenant. ... This feature has not been fully released yet, so the setting will have no effect. | Fix: Replace controls[1].api and its rendered cell with kind powershell, call 'Set-CsTeamsMessagingConfiguration -Communities <Enabled|Disabled>', and docs https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration?view=teams-ps. Add to that row's note: 'The PowerShell Communities parameter is tenant-wide; Microsoft says it is not fully released and currently has no effect.' Do not present this as an effective workaround for the feed. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration?view=teams-ps
+- [unsupported, major] controls[1].note; Scope: Preview status; Governance controls table / behaviour: The cited Teams page marks communities in Teams as public preview. | Found: Searched: "Viva Engage" "communities" "public preview" Teams; opened teams-viva-experiences and its linked Getting started with Viva Engage Communities in Microsoft Teams support page. Neither labels communities in Teams public preview. | Fix: Remove 'Communities in Teams is in public preview.' from controls[1].note and the rendered row. Replace the Scope preview-status bullet with 'The storylines experience in Teams is generally available.' Neither opened page establishes the communities public-preview label.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].scope and note; controls[2].scope and note; Governance controls / applicability: The Teams settings can be managed as org-wide defaults or custom policies for users and groups. | Found: Custom policies for users & groups: This is where you can create and manage custom policies that override the org-wide settings for specific users and groups. | Fix: Add https://learn.microsoft.com/microsoftteams/unified-policies-settings-management-teams-admin-center to sources as the supporting citation for the custom-policy scope in both Teams control notes. | Source: https://learn.microsoft.com/microsoftteams/unified-policies-settings-management-teams-admin-center
+- [supported, minor] controls[1].scope and note; controls[2].scope and note; Governance controls table / applicability: The Teams settings can be managed as org-wide defaults or custom policies for users and groups. | Found: Custom policies for users & groups: This is where you can create and manage custom policies that override the org-wide settings for specific users and groups. | Fix: Add https://learn.microsoft.com/microsoftteams/unified-policies-settings-management-teams-admin-center to sources to support the custom-policy scope in both Teams control notes. | Source: https://learn.microsoft.com/microsoftteams/unified-policies-settings-management-teams-admin-center
 -->

@@ -66,15 +66,17 @@ changes:
     note: "Corrected the Before rollout path to the full PowerPoint Live route and reworded the impact rationale; platforms and clouds now match the roadmap record (Desktop, Mac and Web; Worldwide, GCC, GCC High and DoD)."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 30 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 36 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-15"
+  status: "verified-with-gaps"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 30
-  confirmed: 30
+  claims: 36
+  confirmed: 36
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -159,4 +161,10 @@ The **PowerPoint Live** setting governs whether a user can share PowerPoint pres
 risk: Low. The change shows attendees a newer version of a deck the presenter is already sharing; who may share through PowerPoint Live stays under the existing meeting policy setting.
 cost: Low. The Teams service description lists PowerPoint sharing in Teams Business and Enterprise plans; the only cost the sources show is telling presenters about the new option.
 impact: Low. The change concerns presenters who share through PowerPoint Live and the attendees watching them; the roadmap describes the presenter clicking Refresh to update the shared deck.
+-->
+
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters; Risk assessment: Data exposure; Scope: Who; rationale: impact / behaviour: A PowerPoint Live presentation is visible to meeting participants, including external attendees admitted to the meeting. | Found: If you select one of these files to present, all meeting participants will be able to view the slides during the meeting. Their access permissions to the file outside of the meeting won't change. | Fix: Add 'Present from PowerPoint Live in Microsoft Teams' at https://support.microsoft.com/office/present-from-powerpoint-live-in-microsoft-teams-28b20e74-7165-499c-9bd4-0ad975d448ad to sources for the attendee-visibility premise. | Source: https://support.microsoft.com/office/present-from-powerpoint-live-in-microsoft-teams-28b20e74-7165-499c-9bd4-0ad975d448ad
 -->
