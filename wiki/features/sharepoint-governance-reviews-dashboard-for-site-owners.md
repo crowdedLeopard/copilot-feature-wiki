@@ -94,15 +94,17 @@ changes:
     note: "Completed the inactive site and site ownership policy paths with the wizard steps Learn gives; updated the feature name to Governance Hub and the target to January CY2027 to match the roadmap record."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-16"
+  status: "verified-with-gaps"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -201,4 +203,10 @@ Learn says policies of different types notify independently, and that disabling 
 risk: Low. The roadmap describes a view and action surface for reviews on sites a person already owns; the default is not stated, so this is rated on today's behaviour continuing.
 cost: Low. The only cost the sources show is admin time and owner communication; a licence specific to the dashboard is not yet published, and the policies behind such reviews need the SharePoint Advanced Management prerequisites.
 impact: Medium. Site owners are the people who notice: the roadmap says the dashboard and consolidated notifications replace multiple emails with one place to act.
+-->
+
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].ui; Governance controls: attestation row / admin-path: The attestation scope path is SharePoint admin center > Policies > Site lifecycle management > Site attestation policies > Open > Create a policy > Overview > Set policy scope. | Found: expand Policies, and then select Site lifecycle management. ... Under Site attestation policies, select Open. Then select Create a policy. ... On the Overview page of Manage site attestation ... on the Set policy scope page | Fix: In controls[1].ui.path and the rendered row, use 'Policies > Site lifecycle management > Site attestation policies > Open > Create a policy > Manage site attestation > Overview > Set policy scope' to include the wizard heading given at https://learn.microsoft.com/sharepoint/request-site-attestations. | Source: https://learn.microsoft.com/sharepoint/request-site-attestations
 -->

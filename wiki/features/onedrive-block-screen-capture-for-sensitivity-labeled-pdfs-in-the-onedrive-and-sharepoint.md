@@ -102,15 +102,17 @@ changes:
     note: "Corrected the Purview path for the Copy (EXTRACT) label-permissions control to include the Assign permissions pane and the steps to Choose permissions, and named Microsoft 365 E5 as a plan that includes manual sensitivity labelling."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -215,8 +217,8 @@ cost: Low. The only cost the sources show is admin and help desk time; no meter 
 impact: Medium. People who open label-protected PDFs without the Copy permission in the web viewer in Edge are the ones who notice; unlabelled files are outside the item's description.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first row and note / admin-path: The printed Purview route reaches the label's Assign permissions pane, with the note describing the subsequent permission-selection steps. | Found: Select **Assign permissions**. 3. On the **Assign permissions** pane, select **Add specific email addresses or domains**. | Fix: Extend controls[0].ui.path and the matching table path to 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Assign permissions > Add specific email addresses or domains > Choose permissions'. The existing route is correct but stops on the right pane before its control; the omitted route is documented at https://learn.microsoft.com/purview/encryption-sensitivity-labels, with the navigation and Edit label step at the already-cited https://learn.microsoft.com/purview/create-sensitivity-labels. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The printed Microsoft Purview route reaches the sensitivity label's Assign permissions pane. | Found: Select **Assign permissions**. 3. On the **Assign permissions** pane, select **Add specific email addresses or domains**. | Fix: Extend controls[0].ui.path and the matching table path to 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Assign permissions > Add specific email addresses or domains > Choose permissions'. The route is supported but stops before the permission-selection control. The full route is documented at https://learn.microsoft.com/purview/encryption-sensitivity-labels, with initial navigation and Edit label at the already-cited https://learn.microsoft.com/purview/create-sensitivity-labels. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 -->

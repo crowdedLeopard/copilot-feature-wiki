@@ -109,15 +109,17 @@ changes:
     note: "Corrected: qualified the Azure Key Vault prerequisites (managed identity; permissions for users who create environment variables), fixed the data policy setting path in the checklist, and narrowed the credential and auditing statements."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -220,11 +222,11 @@ cost: Low. Credentials are a premium RPA feature included with Power Automate Pr
 impact: Low. Only desktop flow makers who choose the built-in store, and the administrators who govern their credentials, notice the change.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: Existing vault-backed credentials can be used in desktop flows. | Found: Use them in desktop flow connections, desktop flows, or network connections. | Fix: After the existing-credential usage sentence, add: "The Azure Key Vault article documents these uses too, although its Limitations section still says the feature is available only for desktop flow connections." The conflicting section is at https://learn.microsoft.com/power-automate/desktop-flows/create-azurekeyvault-credential#limitations. | Source: https://learn.microsoft.com/power-automate/guidance/desktop-flow-coding-guidelines/secure-your-data
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Unattended runs operate without a person supervising them. | Found: Unattended desktop flows are ideal for automating tasks that don't need human supervision. | Fix: Add https://learn.microsoft.com/power-automate/desktop-flows/run-unattended-desktop-flows to sources for the unattended-run statement. | Source: https://learn.microsoft.com/power-automate/desktop-flows/run-unattended-desktop-flows
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The Premium RPA features page says unattended desktop flow executions require Power Automate Process. | Found: Unattended desktop flow executions require the Power Automate Process plan (previously named Power Automate per flow). | Fix: Qualify the unattended licensing sentence in the notes and body: "The Premium RPA features page says unattended executions require Power Automate Process; the Types of Power Automate licenses page also lists pay-as-you-go as an option for running desktop flows unattended." Cite https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types, whose text says "subscribe to Power Automate Process licenses or enable pay-as-you-go". | Source: https://learn.microsoft.com/power-automate/desktop-flows/premium-features
-- [supported, minor] controls[2].api; controls[2].note; Governance controls table / command: POST [organization URI]/api/data/v9.2/GrantAccess grants access to a Credential record. | Found: Grants a security principal (user, team, or organization) access to the specified record. ... Use the GrantAccess action with these entity types: ... credential ... Credential | Fix: Keep the endpoint. Add to controls[2].note: "The request body identifies the credential in Target and the recipient in PrincipalAccess.Principal; PrincipalAccess.AccessMask sets the access rights." Add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/principalaccess to sources. The cited credential reference lists GrantAccess as Not Bound, and the already-cited Use Web API actions page documents POST to unbound actions; the pre-check's literal-string miss is not an endpoint error. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/grantaccess
+- [supported, minor] What's changing / behaviour: Existing vault-backed credentials can be used in desktop flows. | Found: Use them in desktop flow connections, desktop flows, or network connections. | Fix: After the existing-credential usage sentence, add: "The Azure Key Vault article documents these uses too, although its Limitations section still says the feature is available only for desktop flow connections." The conflicting section is https://learn.microsoft.com/power-automate/desktop-flows/create-azurekeyvault-credential#limitations. | Source: https://learn.microsoft.com/power-automate/guidance/desktop-flow-coding-guidelines/secure-your-data
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Unattended desktop flow runs do not require a person supervising them. | Found: Unattended desktop flows are ideal for automating tasks that don't need human supervision. | Fix: Add https://learn.microsoft.com/power-automate/desktop-flows/run-unattended-desktop-flows to sources for the unattended-run statement. | Source: https://learn.microsoft.com/power-automate/desktop-flows/run-unattended-desktop-flows
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The Premium RPA features page says unattended executions require the Power Automate Process plan. | Found: Unattended desktop flow executions require the Power Automate Process plan (previously named Power Automate per flow). | Fix: Replace the unattended licensing sentence in the notes and body with: "The Premium RPA features page says unattended executions require Power Automate Process; the Types of Power Automate licenses page also lists pay-as-you-go as an option for running desktop flows unattended." Cite https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types, which says "subscribe to Power Automate Process licenses or enable pay-as-you-go". | Source: https://learn.microsoft.com/power-automate/desktop-flows/premium-features
+- [supported, minor] controls[2].api; controls[2].note; Governance controls table / command: POST [organization URI]/api/data/v9.2/GrantAccess grants access to an existing Credential record. | Found: Grants a security principal (user, team, or organization) access to the specified record. ... Use the GrantAccess action with these entity types: ... credential ... Credential | Fix: Keep the endpoint; the credential reference lists GrantAccess as Not Bound and the cited Use Web API actions page documents POST to unbound actions. Add to controls[2].note: "The request body identifies the credential in Target and the recipient in PrincipalAccess.Principal; PrincipalAccess.AccessMask sets the access rights." Add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/principalaccess to sources. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/grantaccess
 -->

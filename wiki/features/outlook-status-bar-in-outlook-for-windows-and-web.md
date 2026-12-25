@@ -51,16 +51,18 @@ changes:
     note: "New briefing: Microsoft plans a status bar with folder counts, reminder count and zoom in Outlook for Windows and the web; no admin setting documented."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 34 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 38 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 34
-  confirmed: 33
-  unconfirmed: 0
+  claims: 38
+  confirmed: 36
+  unconfirmed: 1
   contradicted: 1
   attempts: 0
   hash: "56f8b7d62c65d422ead66a430f290de1"
@@ -148,8 +150,9 @@ cost: Low. Microsoft publishes no separate licence or meter for this feature; it
 impact: Medium. The roadmap places the status bar at the bottom of the Outlook window for Windows and web users, so many people will see it, though it changes no workflow.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits a broadly visible change for Outlook Windows and web users. | Found: impact: "medium"; rationale: "The roadmap places the status bar at the bottom of the Outlook window for Windows and web users, so many people will see it". The scale reserves medium for specific roles or one business unit and high for most users. | Fix: Set impact to "high" and replace its rationale with: "High. The roadmap targets Outlook for Windows and Outlook on the web, so the planned window change has a broad user audience; its arrival default is not stated."
+- [unsupported, minor] rationale: impact / behaviour: The status bar changes no workflow. | Found: Searched: Outlook status bar folder counts zoom permissions messages data access workflow. Read roadmap and Policy Management in new Outlook for Windows; neither says no workflow changes. A list of planned display capabilities does not establish that absolute. | Fix: Remove 'though it changes no workflow' from the impact rationale; the roadmap describes counts and zoom but does not establish the absence of every workflow change.
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits the broadly visible Outlook Windows and web window change described in the rationale. | Found: impact: "medium"; rationale: "Windows and web users, so many people will see it". The assessment scale defines medium as specific roles or one business unit, and high as most users or a change to default behaviour. | Fix: Set impact to 'high' and replace its rationale with: 'High. The roadmap targets Outlook for Windows and Outlook on the web, so the planned window change has a broad user audience; its arrival default is not stated.'
 -->

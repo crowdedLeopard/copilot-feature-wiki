@@ -91,15 +91,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -197,10 +199,11 @@ cost: Low. The themes are part of SharePoint, which needs a licence that include
 impact: Low. Site owners see two more choices in the theme picker. Visitors notice on sites where a dark theme is applied.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Change & support / behaviour: The cited theme documentation lists ten default themes, consisting of eight light themes and two dark themes. | Found: A simplified set of default themes, with eight light themes and two dark themes presently available. | Fix: Keep the cited count. Add: 'Microsoft's separate Branding guidance lists six light themes and two dark themes, unlike the eight light themes and two dark themes in the site theming overview.' Cite https://learn.microsoft.com/sharepoint/dev/scenario-guidance/branding#modern-themes. | Source: https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview
+- [supported, minor] What's changing; Risk assessment: Change & support / behaviour: The cited theme documentation lists ten default Microsoft themes, eight light and two dark. | Found: A simplified set of default themes, with eight light themes and two dark themes presently available. | Fix: Keep the cited count. Add: 'Microsoft's separate Branding guidance lists six light themes and two dark themes, unlike the eight light themes and two dark themes in the site theming overview.' Cite https://learn.microsoft.com/sharepoint/dev/scenario-guidance/branding#modern-themes. | Source: https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview
+- [supported, minor] Scope: Who can hide it; Governance controls / role: The SharePoint Online PowerShell connection uses a SharePoint administrator account. | Found: When prompted with the Microsoft SharePoint Online Management Shell dialog box, type the account name and password for a SharePoint administrator account, and then click Sign in. | Fix: Add https://learn.microsoft.com/powershell/sharepoint/sharepoint-online/connect-sharepoint-online to sources and cite it for the SharePoint administrator connection requirement. | Source: https://learn.microsoft.com/powershell/sharepoint/sharepoint-online/connect-sharepoint-online
 - [supported, minor] Risk assessment: Security & identity; Scope: Who can apply it / role: People with site designer permissions or above can apply site themes. | Found: Design | Create lists and document libraries, edit pages, and apply themes, borders, and style sheets on the site. ... Full Control | Contains all available SharePoint permissions. | Fix: Add https://learn.microsoft.com/sharepoint/understanding-permission-levels to sources and cite it for the Design permission claim. The currently cited branding page places its designer-permission advice under considerations for classic sites. | Source: https://learn.microsoft.com/sharepoint/understanding-permission-levels
-- [supported, minor] Risk assessment: Autonomy & actions; Governance guidance: At rollout / role: The hub site owner controls the shared hub-theme experience. | Found: Hub site owner defines the shared experiences for hub navigation and theme. | Fix: Add https://learn.microsoft.com/sharepoint/planning-hub-sites to sources and cite its Getting started table for the hub-owner role. | Source: https://learn.microsoft.com/sharepoint/planning-hub-sites
+- [supported, minor] Risk assessment: Autonomy & actions; Governance guidance: At rollout / role: A hub site owner controls the shared hub-theme experience. | Found: Hub site owner defines the shared experiences for hub navigation and theme. | Fix: Add https://learn.microsoft.com/sharepoint/planning-hub-sites to sources and cite its Content authors table entry for the hub-owner role. | Source: https://learn.microsoft.com/sharepoint/planning-hub-sites
 -->

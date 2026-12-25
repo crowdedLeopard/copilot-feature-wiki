@@ -142,18 +142,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 83 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-16"
+  status: "held"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 83
+  confirmed: 79
+  unconfirmed: 1
+  contradicted: 3
+  attempts: 1
   hash: "d22e1880aaedee743ca4e726bf3356f3"
 ---
 
@@ -250,4 +252,16 @@ The columns change nothing on their own. They are useful only if your offboardin
 risk: Low. The change adds two read-only columns and filters to an admin page that only SharePoint Embedded Administrators and Global Administrators use; it moves no data and grants no new access.
 cost: Low. Microsoft's billing meters page says admin actions in SharePoint admin center or SharePoint PowerShell aren't charged as SharePoint Embedded application transactions, so the cost is admin time. No licence for the view itself is published.
 impact: Low. Only SharePoint Embedded Administrators and Global Administrators see the new columns; end users and app owners see no change.
+-->
+
+<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: The administrators who receive the columns could already manage those containers before this change. | Found: Searched: SharePoint Embedded ownership type principal owner columns existing administrator permissions metadata roadmap 472919; opened Admin overview and Manage containers in SharePoint admin center. Current roles are documented, but not their history before this update. | Fix: Replace the bullet with 'The columns show container metadata to SharePoint Embedded Administrators and Global Administrators.' The cited current role documentation supports this without claiming historical behaviour.
+- [contradicted, blocker] controls[4].note; Scope: Principal owner transfer / availability: The beta Graph principal ownership transfer action is available only in the global service. | Found: | Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet | | ✅ | ✅ | ✅ | ✅ | | Fix: Remove 'global service only' from controls[4].note and the rendered note. Remove 'for the global service only' from Scope; the cited transfer-action reference lists support in all four national cloud deployments. | Source: https://learn.microsoft.com/graph/api/filestoragecontainer-transferprincipalownership?view=graph-rest-beta
+- [contradicted, blocker] controls[5].ui / admin-path: SharePoint admin center > SharePoint Embedded > Active containers > container > Membership > Add owner manages additional owners without an age qualification for tenant-owned Loop workspaces. | Found: Tenant-owned Loop workspaces created before April 2025: A legacy roster still controls membership. ... Owners and Editors (Manager in admin center) can manage membership in the Loop app. ... SharePoint admin center changes apply only to workspaces created on or after April 2025. | Fix: Keep the documented path, but add to controls[5].note and its rendered note: 'For tenant-owned Loop workspaces created before April 2025, a legacy roster still controls membership; until it is retired, Owners and Editors manage membership in the Loop app, and SharePoint admin center changes apply only to workspaces created on or after April 2025.' Cite the already-listed https://learn.microsoft.com/microsoft-365/loop/spe-management. | Source: https://learn.microsoft.com/microsoft-365/loop/spe-management
+- [contradicted, blocker] Open questions: group-owned container lifecycle / absence: Learn documents no group-specific container lifecycle behaviour. | Found: The Microsoft 365 Group permissions and manages the lifetime of group-owned shared Loop workspaces, similar to the management of SharePoint Team sites. | Fix: Replace the third Open questions bullet with: 'What is the deletion and recovery timeline for a group-owned container after its group is deleted? Learn says the Microsoft 365 Group manages the lifetime of group-owned shared Loop workspaces, but does not give that timeline.' Cite https://learn.microsoft.com/microsoft-365/loop/loop-storage?view=o365-worldwide. | Source: https://learn.microsoft.com/microsoft-365/loop/loop-storage?view=o365-worldwide
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing / behaviour: SharePoint Embedded app content is stored in containers in the consuming tenant rather than ordinary SharePoint sites. | Found: SharePoint Embedded isn't the same as SharePoint Online sites or document libraries, the SharePoint Framework (SPFx), OneDrive APIs, or blob storage. It's an API-only storage platform whose content lives in the customer's Microsoft 365 tenant. | Fix: Add https://learn.microsoft.com/sharepoint/dev/embedded/overview to sources; it supports the distinction from ordinary SharePoint sites. | Source: https://learn.microsoft.com/sharepoint/dev/embedded/overview
+- [supported, minor] What's changing; Risk assessment; Governance guidance; Governance controls / behaviour: When the principal owner is deleted from the tenant, the container is automatically deleted. | Found: when the principal owner is deleted from the tenant, the container is automatically deleted. | Fix: Keep the attributed Graph quote, but add: 'For user-owned Loop, Copilot Pages and Copilot Notebooks containers, the offboarding guidance says account deletion schedules deletion: the container stays active for the configured retention period, then moves to the recycle bin before permanent deletion.' Cite https://learn.microsoft.com/microsoft-365/loop/grant-access#options-when-a-user-leaves-the-organization. Use 'schedules their user-owned containers for deletion' instead of 'deletes their user-owned containers' in Governance guidance, and 'still scheduled for deletion' in Governance controls. | Source: https://learn.microsoft.com/graph/api/filestoragecontainer-transferprincipalownership?view=graph-rest-beta
 -->

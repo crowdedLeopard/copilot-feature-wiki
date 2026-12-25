@@ -148,18 +148,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 90 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 6
 verification:
-  status: "verified"
-  date: "2026-12-16"
+  status: "held"
+  date: "2026-12-25"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
-  unconfirmed: 0
+  claims: 90
+  confirmed: 89
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "719178a02aeba64e72e04dcc86ce8941"
 ---
 
@@ -259,4 +261,12 @@ Work IQ MCP policy is tenant-level only in the initial release: per-user, per-ap
 risk: Medium. Work IQ would hand work to custom agents and third-party tool calls, and Microsoft has not said what identity or data they use, though Work IQ MCP policy, tool blocking and agent blocking are documented. The default on arrival is not stated.
 cost: Variable. The Work IQ API page says use is paid through Copilot Credits; Microsoft has not published the specific charging treatment for invoking custom or third-party-tool agents.
 impact: Low. Work IQ's A2A, MCP and REST protocols are aimed at developers building agents, so users notice it only through agents built on it. The roadmap lists the Web platform only.
+-->
+
+<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] controls[1].note; Governance controls / applicability: Blocking Work IQ MCP does not automatically disable its underlying API or service endpoint outside governed pathways unless separately controlled. | Found: Searched: Work IQ MCP Block underlying; Work IQ MCP blocking endpoint. Read AI experience access, Tools overview, Tools Gateway overview and MCP management page; general gateway limits do not establish this limitation for the Work IQ MCP endpoint. | Fix: Replace controls[1].note and its rendered table note with: 'This control applies to the entire Work IQ MCP server, separate from Copilot audience settings or App Access.' The cited page states this scope; remove the claim about the underlying API or endpoint.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Autonomy & actions / default: The Copilot Studio Work IQ page says write operations are on by default. | Found: [This article is prerelease documentation and is subject to change.] Write operations are on by default. Your organization's permissions and policies still apply. | Fix: Replace the comparison sentence with: 'The Work IQ MCP policy page says mutation operations, such as sending email, are not allowed by default, while the prerelease Copilot Studio Work IQ page, marked preview and subject to change, says write operations are on by default, subject to organizational permissions and policies.' | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
 -->

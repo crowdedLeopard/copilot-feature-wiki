@@ -87,15 +87,17 @@ changes:
     note: "Corrected: removed unsupported claims about service accounts and the remote operator's identity, narrowed the viewer-licence gap to the documented attended RPA entitlement, added pay-as-you-go and the Premium requirement, qualified video log duration."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0

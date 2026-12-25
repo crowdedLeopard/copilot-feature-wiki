@@ -124,15 +124,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 98
+  claims: 101
+  confirmed: 101
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -252,9 +254,9 @@ cost: Low. Microsoft's notice names an active Microsoft Copilot licence as the r
 impact: High. The additions change default behaviour for every user with a Microsoft Copilot licence and access to Planner Agent, and the notice says they are enabled by default; users notice new assignment, catch-up and memory behaviour in Copilot Chat.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance guidance: At rollout; Governance controls / admin-path: The pinning route is Agents > All agents > Registry > ellipsis menu > Manage pinned agents. | Found: select Agents > All Agents > Registry. ... In All agents, select the ellipse on the right to display a dropdown menu. ... Select Manage pinned agents. ... In Choose who will have this agent pinned, choose the scope | Fix: The route correctly reaches the pin-management pane. For the group-scoped control, extend it to 'Agents > All agents > Registry > ellipsis menu > Manage pinned agents > Pin agent > Select an agent to pin > agent > Choose who will have this agent pinned > Specific users or groups the agent is deployed to > users or groups', as documented at https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview
-- [supported, minor] controls[2].note; Scope: Roles; Governance controls / role: People Administrator is the least privileged Entra role for the Enhanced personalization update operation. | Found: For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role. People Administrator is the least privileged role supported for this operation. | Fix: In controls[2].note, Scope: Roles and the rendered control note, say 'For delegated access using work or school accounts, People Administrator is the least privileged Entra role supported for the Enhanced personalization update operation.' The reference also permits application access. | Source: https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta
+- [supported, minor] controls[1].ui; Governance guidance: At rollout; Governance controls / admin-path: The pinning route is Microsoft 365 admin center > Agents > All agents > Registry > ellipsis menu > Manage pinned agents. | Found: select Agents > All Agents > Registry. ... In All agents, select the ellipse on the right to display a dropdown menu. ... Select Manage pinned agents. ... Select Pin agent to pin a new agent. | Fix: Extend the route in controls[1].ui and the matching prose/table to 'Agents > All agents > Registry > ellipsis menu > Manage pinned agents > Pin agent > Select an agent to pin > agent > Choose who will have this agent pinned > Specific users or groups the agent is deployed to > users or groups', as documented at https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview
+- [supported, minor] controls[2].note; Scope: Roles; Governance controls / role: People Administrator is the least privileged Entra role for the Enhanced personalization update operation. | Found: For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role. People Administrator is the least privileged role supported for this operation. | Fix: In controls[2].note, Scope: Roles and the rendered note, replace the role statement with 'For delegated access using work or school accounts, People Administrator is the least privileged Entra role supported for the Enhanced personalization update operation.' The reference at https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta also supports application access. | Source: https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta
 -->

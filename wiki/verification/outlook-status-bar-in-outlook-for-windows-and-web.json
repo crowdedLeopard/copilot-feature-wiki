@@ -3,7 +3,7 @@
   "roadmapId": 583068,
   "title": "Outlook: status bar with folder counts, reminder count and zoom in Outlook for Windows and Outlook on the web",
   "status": "verified-with-gaps",
-  "date": "2026-12-16",
+  "date": "2026-12-25",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -11,24 +11,26 @@
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "pass",
-  "notes": [],
+  "notes": [
+    "claim 35: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
   "hold": null,
   "counts": {
-    "claims": 34,
-    "confirmed": 33,
-    "unconfirmed": 0,
+    "claims": 38,
+    "confirmed": 36,
+    "unconfirmed": 1,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 2
   },
-  "summary": "The briefing passes: its planned capabilities, rollout target and licensing background are supported, and searches found no documented control or default for this roadmap feature. The impact rating understates the broad Windows and web audience described in its own rationale.",
+  "summary": "The briefing passes: its planned behaviour, roadmap dates and product licensing are supported, and searches found no documented administrator control for this status bar. The assertion that no workflow changes needs narrowing, and the impact rating understates the broad Windows and web audience.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "Microsoft plans this feature for Outlook for Windows and Outlook on the web.",
+      "claim": "Microsoft plans this status bar for Outlook for Windows and Outlook on the web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Outlook: Status bar in Outlook for Windows and web",
@@ -37,7 +39,7 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; rationale: impact",
+      "where": "summary; What's changing; Risk assessment; rationale: impact",
       "type": "record",
       "claim": "The planned status bar is at the bottom of Outlook.",
       "status": "supported",
@@ -48,9 +50,9 @@
     },
     {
       "n": 3,
-      "where": "title; summary; What's changing; Why it matters",
+      "where": "title; summary; What's changing; Why it matters; Governance guidance",
       "type": "record",
-      "claim": "The planned bar shows the current folder's item count.",
+      "claim": "The status bar will show the item count for the current folder.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "View item and unread counts for the current folder",
@@ -59,9 +61,9 @@
     },
     {
       "n": 4,
-      "where": "title; summary; What's changing; Why it matters",
+      "where": "title; summary; What's changing; Governance guidance",
       "type": "record",
-      "claim": "The planned bar shows the current folder's unread count.",
+      "claim": "The status bar will show the unread item count for the current folder.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "View item and unread counts for the current folder",
@@ -70,9 +72,9 @@
     },
     {
       "n": 5,
-      "where": "title; summary; What's changing; Risk assessment",
+      "where": "title; summary; What's changing; Risk assessment; Governance guidance",
       "type": "record",
-      "claim": "The planned bar shows the user's reminder count.",
+      "claim": "The status bar will show the user's reminder count.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "see your reminder count",
@@ -81,17 +83,28 @@
     },
     {
       "n": 6,
-      "where": "title; summary; What's changing; Why it matters; Risk assessment",
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "record",
-      "claim": "The planned bar lets users adjust zoom without leaving the inbox.",
+      "claim": "The status bar will let the user adjust the zoom level.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "quickly adjust your zoom level—all without leaving your inbox.",
+      "quote": "quickly adjust your zoom level",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The user can use these status bar capabilities without leaving the inbox.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "all without leaving your inbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -102,7 +115,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -113,10 +126,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap target is January CY2027.",
+      "claim": "The General Availability target is January CY2027.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\"",
@@ -124,10 +137,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -135,10 +148,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists the Desktop and Web platforms.",
+      "claim": "The roadmap lists the Desktop and Web platforms.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
@@ -146,10 +159,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap provides no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -157,21 +170,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The record was modified at 2026-12-16T00:02:55.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-12-16T00:02:55\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 14,
-      "where": "What's changing; Scope: Clients",
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap does not distinguish classic Outlook, new Outlook or both for Windows.",
+      "claim": "The roadmap does not specify whether the Windows client is classic Outlook, new Outlook or both.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"title\": \"Outlook: Status bar in Outlook for Windows and web\"; \"platforms\": [\"Desktop\", \"Web\"]",
@@ -180,7 +182,7 @@
     },
     {
       "n": 15,
-      "where": "Scope: Clients",
+      "where": "Scope",
       "type": "record",
       "claim": "The roadmap does not mention Outlook for Mac or mobile.",
       "status": "supported",
@@ -191,108 +193,86 @@
     },
     {
       "n": 16,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes counts for the current folder and the user's reminders, not new mailbox access or sharing.",
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the planned status bar feature.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Get key information at a glance with the new status bar at the bottom of Outlook. View item and unread counts for the current folder, see your reminder count, and quickly adjust your zoom level—all without leaving your inbox.",
+      "source": null,
+      "quote": "Searched: Outlook status bar 583068 January 2027 automatically default hide; Outlook status bar folder unread reminder counts zoom 583068 default hide admin policy licensing. Opened Policy Management in new Outlook for Windows; no documentation for this planned feature.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap describes no change to sign-in, permissions or delegation.",
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The default state is unknown: Microsoft has not stated whether the bar appears automatically or needs enabling.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Get key information at a glance with the new status bar at the bottom of Outlook. View item and unread counts for the current folder, see your reminder count, and quickly adjust your zoom level—all without leaving your inbox.",
+      "source": null,
+      "quote": "Searched: Outlook status bar 583068 January 2027 automatically default hide. Read roadmap description and Policy Management in new Outlook for Windows; neither states this feature's arrival default. Search results concern older status bars, not this rollout.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes no action taken on messages.",
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether users can hide the planned status bar.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "View item and unread counts for the current folder, see your reminder count, and quickly adjust your zoom level—all without leaving your inbox.",
+      "source": null,
+      "quote": "Searched: Outlook status bar 583068 January 2027 automatically default hide. Read roadmap and Policy Management in new Outlook for Windows; no hide option for this feature. Older classic Outlook and community answers do not establish the planned bar's behaviour.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing",
+      "where": "controls[0].ui and controls[0].api; summary; Why it matters; Scope; Governance controls",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this roadmap feature.",
+      "claim": "Microsoft Learn documents neither an administrator UI setting nor an automation control for whether this status bar shows.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook status bar current folder unread reminder count zoom new Outlook Windows web 583068 default hide licensing; site:learn.microsoft.com/microsoft-365-apps/outlook \"status bar\". Read policy-management and licensing-options; results described older classic Outlook or unrelated features.",
+      "quote": "Searched: Outlook status bar zoom Cloud Policy Set-OwaMailboxPolicy setting; Outlook status bar policy. Opened Policy Management in new Outlook for Windows and searched the fetched Set-OwaMailboxPolicy reference for status bar and zoom; no relevant control.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "front matter: defaultState; What's changing; Why it matters",
-      "type": "default",
-      "claim": "The arrival default for this status bar is not stated.",
+      "where": "controls[0].note; Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no administrator setting to fix the zoom level of this status bar.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: new Outlook status bar zoom licensing price default enabled hide; \"Outlook\" \"status bar\" \"583068\" licensing default hide. Read roadmap, licensing-options and policy-management; no default for this planned feature was stated.",
+      "quote": "Searched: Outlook status bar zoom Cloud Policy Set-OwaMailboxPolicy setting. Opened Policy Management in new Outlook for Windows; searched the fetched Set-OwaMailboxPolicy reference for zoom and status bar. No setting governing this zoom control was documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether users can hide this planned status bar.",
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included under the licence Outlook already needs.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook status bar zoom licensing price default enabled hide; \"Outlook\" \"status bar\" \"583068\" licensing default hide. Read policy-management and roadmap; results about customizing the older classic status bar did not establish this feature's user controls.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "controls[0].ui and controls[0].api; summary; Risk assessment; Scope: Roles; Governance controls",
-      "type": "absence",
-      "claim": "No admin UI, mailbox policy parameter or Cloud Policy setting is documented for this status bar or its zoom control.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Using classic or new Outlook for Windows with a Microsoft 365 organisational email address requires a plan including desktop Microsoft 365 apps.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"status bar\" \"policy\" \"zoom\"; \"Set-OwaMailboxPolicy\" \"status bar\" zoom Cloud Policy. Read policy-management and searched the full Set-OwaMailboxPolicy reference for status bar and zoom; neither documented a control for this feature.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model is included under the licensing Outlook already requires.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Using classic or new Outlook for Windows with a Microsoft 365 organisational email address requires a plan with desktop Microsoft 365 apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Business Basic provides web and mobile Outlook access.",
+      "claim": "Business Basic provides access through web and mobile Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "The Business Basic plan provides access to productivity tools through the web and mobile versions of Outlook and Microsoft 365.",
@@ -300,10 +280,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 24,
       "where": "Scope: Users",
       "type": "licensing",
-      "claim": "The licensing page requires Microsoft 365 Frontline users to use web and mobile Outlook.",
+      "claim": "The licensing page requires Microsoft 365 Frontline users to use web and mobile Outlook, placing their relevant client here on the web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook? No. ... Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
@@ -311,29 +291,84 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 25,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No licence specific to this status bar has been published.",
+      "claim": "Microsoft publishes no licence requirement specific to this status bar.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook status bar current folder unread reminder count zoom new Outlook Windows web 583068 default hide licensing; new Outlook status bar zoom licensing price default enabled hide. Read licensing-options in full; it states product licensing, not a status-bar-specific licence.",
+      "quote": "Searched: Outlook status bar feature licensing price meter. Opened Understand licensing in new Outlook for Windows; it states product-level licensing, not a status-bar-specific requirement. No feature-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Understand licensing in new Outlook for Windows publishes no meter or separate charge for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook status bar feature licensing price meter. Read Understand licensing in new Outlook for Windows in full; it describes Outlook subscription rights and account licensing and names no status bar meter or separate charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate meter for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook status bar feature licensing price meter. Read Understand licensing in new Outlook for Windows and roadmap description; no meter for this feature. Results about mailbox quota displays and Sales agent licensing concern different features.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No separate meter or charge for this status bar is published on the cited licensing page or was found in the feature search.",
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes current-folder counts and the user's reminders, not new mailbox access or sharing.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook status bar zoom licensing price default enabled hide; Outlook status bar current folder unread reminder count zoom new Outlook Windows web 583068 default hide licensing. Read licensing-options in full; it names no status-bar meter or separate charge.",
+      "source": "roadmap record",
+      "quote": "View item and unread counts for the current folder, see your reminder count, and quickly adjust your zoom level",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description says nothing about changes to sign-in, permissions or delegation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Get key information at a glance with the new status bar at the bottom of Outlook. View item and unread counts for the current folder, see your reminder count, and quickly adjust your zoom level—all without leaving your inbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no status bar action on messages.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "View item and unread counts for the current folder, see your reminder count, and quickly adjust your zoom level—all without leaving your inbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source describes this feature changing which mail users can see or what Outlook does with messages.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook status bar folder counts zoom permissions messages data access workflow. Read roadmap, Policy Management in new Outlook for Windows and search excerpts; results concern older sync issues and general permissions, not access or message actions by this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "The policy-management page says most features can be managed with Exchange PowerShell cmdlets.",
@@ -344,18 +379,7 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Cloud Policy is another documented policy-management surface for new Outlook.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
-      "quote": "These policies maintain security, productivity, and data integrity by using Exchange PowerShell cmdlets and Cloud Policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
+      "n": 33,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Most mailbox policies apply to both Outlook on the web and new Outlook for Windows.",
@@ -366,41 +390,63 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The cited policy-management page lists no policy for a status bar or zoom level.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"status bar\" \"policy\" \"zoom\"; site:learn.microsoft.com \"Outlook\" \"status bar\" \"policy\" -site:learn.microsoft.com/answers. Opened and read https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management in full; no such policy was listed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The Set-OwaMailboxPolicy reference documents no status-bar or zoom-level parameter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Set-OwaMailboxPolicy\" \"status bar\" zoom Cloud Policy. Opened https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy and searched its full fetched text for status.?bar and zoom, case-insensitively; neither matched.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 34,
+      "where": "Governance controls; controls[0].note",
+      "type": "absence",
+      "claim": "The policy-management page lists no status bar or zoom policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook status bar zoom Cloud Policy Set-OwaMailboxPolicy setting. Read Policy Management in new Outlook for Windows in full; it lists no status bar or zoom policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "The status bar changes no workflow.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook status bar folder counts zoom permissions messages data access workflow. Read roadmap and Policy Management in new Outlook for Windows; neither says no workflow changes. A list of planned display capabilities does not establish that absolute.",
+      "severity": "minor",
+      "fix": "Remove 'though it changes no workflow' from the impact rationale; the roadmap describes counts and zoom but does not establish the absence of every workflow change."
+    },
+    {
+      "n": 36,
       "where": "front matter: impact; rationale: impact",
       "type": "consistency",
-      "claim": "The medium impact rating fits a broadly visible change for Outlook Windows and web users.",
+      "claim": "The medium impact rating fits the broadly visible Outlook Windows and web window change described in the rationale.",
       "status": "contradicted",
       "source": "page",
-      "quote": "impact: \"medium\"; rationale: \"The roadmap places the status bar at the bottom of the Outlook window for Windows and web users, so many people will see it\". The scale reserves medium for specific roles or one business unit and high for most users.",
+      "quote": "impact: \"medium\"; rationale: \"Windows and web users, so many people will see it\". The assessment scale defines medium as specific roles or one business unit, and high as most users or a change to default behaviour.",
       "severity": "minor",
-      "fix": "Set impact to \"high\" and replace its rationale with: \"High. The roadmap targets Outlook for Windows and Outlook on the web, so the planned window change has a broad user audience; its arrival default is not stated.\""
+      "fix": "Set impact to 'high' and replace its rationale with: 'High. The roadmap targets Outlook for Windows and Outlook on the web, so the planned window change has a broad user audience; its arrival default is not stated.'"
+    },
+    {
+      "n": 37,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The policy-management page identifies Cloud Policy for features spanning multiple Microsoft 365 experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "However, for features that span multiple Microsoft 365 experiences, like Loop and in-product Feedback, as well as settings for Diagnostic Data and Connected Experiences, you should use Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls; controls[0].note",
+      "type": "absence",
+      "claim": "Set-OwaMailboxPolicy documents no status bar or zoom parameter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook status bar zoom Cloud Policy Set-OwaMailboxPolicy setting. Searched the full fetched Set-OwaMailboxPolicy reference for status.?bar and zoom, with no matches.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-16T02:19:02.054Z",
+    "at": "2026-12-25T09:41:54.826Z",
     "summary": {
       "links": 4,
       "unreachable": 0,
@@ -435,5 +481,12 @@
     "controlChecks": [],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-16",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

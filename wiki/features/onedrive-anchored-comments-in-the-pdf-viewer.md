@@ -71,15 +71,17 @@ changes:
     note: "Correction: Why it matters now names the documented tenant-wide control, Set-SPOTenant -CommentsOnFilesDisabled, in place of the statement that no admin switch is described."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -179,7 +181,7 @@ cost: Low. The roadmap names no licence or meter, so the only cost the sources s
 impact: High. It is on by default, so users who review PDFs in OneDrive and SharePoint on the web will see commenting and @mentions without any admin step.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Risk assessment: Data exposure / behaviour: @mentions name colleagues in comments. | Found: When users comment on an Office document and use the **@** sign with someone's name, the person mentioned receives mail with a link to the comment. | Fix: Add https://learn.microsoft.com/sharepoint/intro-to-file-collaboration#key-features to sources for the general explanation that @mentions name people in comments; do not extend the PDF claim to email behaviour. | Source: https://learn.microsoft.com/sharepoint/intro-to-file-collaboration#key-features

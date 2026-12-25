@@ -3,7 +3,7 @@
   "roadmapId": 573168,
   "title": "Planner Agent in Copilot Chat: task assignment, scheduled catch-up and memory",
   "status": "verified-with-gaps",
-  "date": "2026-12-16",
+  "date": "2026-12-25",
   "version": 5,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,30 +14,41 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 98,
-    "confirmed": 98,
+    "claims": 101,
+    "confirmed": 101,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: the rollout, default, licensing requirement and documented controls are supported. The pinning route reaches the correct pane but should show the remaining group-selection steps, and the People Administrator requirement should be qualified as applying to delegated access.",
+  "summary": "The briefing passes: the supplied Microsoft notice supports the default-on behaviour, licensing requirement and rollout dates, and the documented controls are accurate. Two minor corrections remain: complete the pinning route and qualify the People Administrator requirement as applying to delegated access.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing; Scope: Rollout",
+      "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: targetDate; What's changing; Scope: Rollout",
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is October CY2026.",
       "status": "supported",
@@ -47,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap gives no preview date.",
@@ -58,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: clouds; Scope: Where",
+      "n": 5,
+      "where": "front matter: clouds; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed on the roadmap item.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -69,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: platforms; Scope: Where",
+      "n": 6,
+      "where": "front matter: platforms; Scope",
       "type": "record",
-      "claim": "The roadmap platforms are Desktop, Teams and Surface Devices, and Web.",
+      "claim": "The roadmap lists Desktop, Teams and Surface Devices, and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Teams and Surface Devices\", \"Web\"]",
@@ -80,24 +91,13 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 7,
-      "where": "front matter: roadmapId, products, roadmapModified; What's changing",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The briefing concerns Planner roadmap item 573168, modified on 2026-12-04T23:16:25.",
+      "claim": "The roadmap describes improvements building on the initial Planner Agent launch.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 573168; \"title\": \"Planner: Planner Agent in Copilot V2 Improvements\"; \"modified\": \"2026-12-04T23:16:25\"",
+      "quote": "Building on the initial launch, planned improvements include:",
       "severity": null,
       "fix": null
     },
@@ -105,43 +105,43 @@
       "n": 8,
       "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft published the task assignment, catch-up and memory notice MC1539002 on 2026-11-05.",
+      "claim": "MC1539002 was published on 2026-11-05.",
       "status": "supported",
       "source": "Message Center post MC1539002",
-      "quote": "MC1539002: Microsoft Copilot Chat: Planner Agent task assignment, catch-up, and Copilot memory integration; Published 2026-11-05",
+      "quote": "Published 2026-11-05; last updated 2026-11-05",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "summary; What's changing; Why it matters; Scope: Rollout",
+      "where": "title; summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "The notice schedules Worldwide general availability rollout to begin in early December 2026.",
+      "claim": "Microsoft is expanding Planner Agent in Copilot Chat with task assignment, scheduled task catch-up and Copilot memory integration.",
       "status": "supported",
       "source": "Message Center post MC1539002",
-      "quote": "General Availability (Worldwide): Rollout will begin in early December 2026 and is expected to complete by early December 2026.",
+      "quote": "We are expanding Planner Agent in Microsoft Copilot Chat with task assignment, scheduled task catch-up, and Copilot memory integration.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing; Scope: Rollout",
-      "type": "record",
-      "claim": "The notice expects rollout completion in early December 2026.",
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Risk assessment; rationales",
+      "type": "default",
+      "claim": "The improvements are enabled by default for users with Planner Agent access.",
       "status": "supported",
       "source": "Message Center post MC1539002",
-      "quote": "is expected to complete by early December 2026.",
+      "quote": "These improvements are enabled by default for users with access to Planner Agent.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing; Governance guidance: At rollout",
+      "where": "summary; Why it matters; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Microsoft's end date for the notice is 2027-01-08.",
+      "claim": "Microsoft says no admin action is required.",
       "status": "supported",
       "source": "Message Center post MC1539002",
-      "quote": "Microsoft's end date 2027-01-08",
+      "quote": "No admin action is required. We recommend that you:",
       "severity": null,
       "fix": null
     },
@@ -152,36 +152,47 @@
       "claim": "Microsoft's act-by date is 2026-12-04.",
       "status": "supported",
       "source": "Message Center post MC1539002",
-      "quote": "Act by: 2026-12-04",
+      "quote": "Act by: 2026-12-04 (-21 days from today)",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: defaultState; summary; What's changing; rationale: risk, impact",
-      "type": "default",
-      "claim": "The improvements are enabled by default for users who have access to Planner Agent.",
+      "where": "summary; What's changing; Why it matters; Risk assessment; Scope",
+      "type": "record",
+      "claim": "The notice schedules Worldwide general availability rollout to begin in early December 2026.",
       "status": "supported",
       "source": "Message Center post MC1539002",
-      "quote": "These improvements are enabled by default for users with access to Planner Agent.",
+      "quote": "General Availability (Worldwide): Rollout will begin in early December 2026",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The entitlement model is per-user.",
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The notice expects rollout to complete in early December 2026.",
       "status": "supported",
       "source": "Message Center post MC1539002",
-      "quote": "Users with an active Microsoft Copilot license who have access to Planner Agent.",
+      "quote": "is expected to complete by early December 2026.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope: Who; rationale: cost",
-      "type": "licensing",
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Microsoft's notice has an end date of 2027-01-08.",
+      "status": "supported",
+      "source": "Message Center post MC1539002",
+      "quote": "Microsoft's end date 2027-01-08",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "licensing.notes; summary; Cost and licensing; Scope; rationale: cost and impact",
+      "type": "record",
       "claim": "Affected users have an active Microsoft Copilot licence and access to Planner Agent.",
       "status": "supported",
       "source": "Message Center post MC1539002",
@@ -190,21 +201,142 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "summary; Why it matters; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "Microsoft says no admin action is required.",
+      "n": 17,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Entitlement is per user through a Microsoft Copilot licence.",
       "status": "supported",
       "source": "Message Center post MC1539002",
-      "quote": "No admin action is required.",
+      "quote": "Users with an active Microsoft Copilot license who have access to Planner Agent.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
+      "where": "Scope; Governance controls; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "Administrators manage Planner Agent availability through the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "Message Center post MC1539002",
+      "quote": "Administrators can manage Planner Agent availability through the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Scope",
+      "type": "record",
+      "claim": "Microsoft Copilot on the web is a surface named in the notice.",
+      "status": "supported",
+      "source": "Message Center post MC1539002",
+      "quote": "Microsoft Copilot on the web",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Scope",
+      "type": "record",
+      "claim": "Microsoft Copilot in Microsoft Teams is a surface named in the notice.",
+      "status": "supported",
+      "source": "Message Center post MC1539002",
+      "quote": "Microsoft Copilot in Microsoft Teams",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Scope",
+      "type": "record",
+      "claim": "Microsoft Planner is a service named in the notice.",
+      "status": "supported",
+      "source": "Message Center post MC1539002",
+      "quote": "Microsoft Planner",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "What's changing",
       "type": "record",
-      "claim": "Users can assign a task to one or more people in shared basic plans.",
+      "claim": "Planner Agent lets users create tasks without leaving Copilot Chat.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "enabling users to create, update, and manage personal tasks and shared basic plans without switching context.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Planner Agent lets users update tasks without leaving Copilot Chat.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Planner Agent brings Planner’s intelligent work management directly into Copilot Chat, enabling users to create, update, and manage personal tasks and shared basic plans without switching context.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "Planner Agent supports managing personal tasks and shared basic plans.",
+      "status": "supported",
+      "source": "Message Center post MC1539002",
+      "quote": "Planner Agent supports personal tasks and shared basic plans",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice describes improved support for larger plans.",
+      "status": "supported",
+      "source": "Message Center post MC1539002",
+      "quote": "We are also improving support for larger plans, response quality, speed, and reliability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice describes better response quality.",
+      "status": "supported",
+      "source": "Message Center post MC1539002",
+      "quote": "We are also improving support for larger plans, response quality, speed, and reliability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice describes improved speed.",
+      "status": "supported",
+      "source": "Message Center post MC1539002",
+      "quote": "We are also improving support for larger plans, response quality, speed, and reliability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice describes improved reliability.",
+      "status": "supported",
+      "source": "Message Center post MC1539002",
+      "quote": "We are also improving support for larger plans, response quality, speed, and reliability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "Users can assign tasks to one or more people in shared basic plans.",
       "status": "supported",
       "source": "Message Center post MC1539002",
       "quote": "Users can assign tasks to one or more people in shared basic plans",
@@ -212,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 30,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "Users can assign multiple tasks at once.",
+      "claim": "Users can assign several tasks at once.",
       "status": "supported",
       "source": "Message Center post MC1539002",
       "quote": "including assigning multiple tasks at once.",
@@ -223,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 31,
       "where": "What's changing",
       "type": "record",
       "claim": "Users can reassign tasks.",
@@ -234,7 +366,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 32,
       "where": "What's changing",
       "type": "record",
       "claim": "Users can remove assignees.",
@@ -245,7 +377,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 33,
       "where": "What's changing",
       "type": "record",
       "claim": "Users can view tasks grouped by person.",
@@ -256,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 34,
       "where": "What's changing",
       "type": "record",
-      "claim": "Users can review proposed assignment changes before saving.",
+      "claim": "Users review proposed assignment changes before saving them.",
       "status": "supported",
       "source": "Message Center post MC1539002",
       "quote": "review proposed changes before saving them.",
@@ -267,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 35,
       "where": "What's changing",
       "type": "record",
-      "claim": "Catch-up identifies outstanding work, commitments and items awaiting the user's input.",
+      "claim": "Catch-up identifies outstanding work.",
       "status": "supported",
       "source": "Message Center post MC1539002",
       "quote": "Users can identify outstanding work, commitments, and items awaiting their input",
@@ -278,10 +410,32 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 36,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Catch-up identifies commitments.",
+      "status": "supported",
+      "source": "Message Center post MC1539002",
+      "quote": "Users can identify outstanding work, commitments, and items awaiting their input",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Catch-up identifies items awaiting the user's input.",
+      "status": "supported",
+      "source": "Message Center post MC1539002",
+      "quote": "Users can identify outstanding work, commitments, and items awaiting their input",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "Catch-up draws on recent emails, chats and meetings.",
+      "claim": "Catch-up uses recent emails, chats and meetings to identify work.",
       "status": "supported",
       "source": "Message Center post MC1539002",
       "quote": "based on recent emails, chats, and meetings.",
@@ -289,7 +443,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 39,
       "where": "What's changing",
       "type": "record",
       "claim": "Users can run catch-up on demand.",
@@ -300,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 40,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Users can configure recurring catch-up schedules rather than prompt each run.",
+      "claim": "Users can configure recurring catch-up schedules rather than prompting for each run.",
       "status": "supported",
       "source": "Message Center post MC1539002",
       "quote": "Users can generate suggestions on demand or configure recurring schedules",
@@ -311,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Cost and licensing",
+      "n": 41,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Cost and licensing",
       "type": "record",
-      "claim": "Users can optionally enable email notifications when catch-up suggestions are ready.",
+      "claim": "Users can choose optional email notifications when catch-up suggestions are ready.",
       "status": "supported",
       "source": "Message Center post MC1539002",
       "quote": "with optional email notifications when suggestions are ready for review.",
@@ -322,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 42,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "Suggested tasks show their sources.",
+      "claim": "Suggested catch-up tasks include their sources.",
       "status": "supported",
       "source": "Message Center post MC1539002",
       "quote": "Suggested tasks include their sources",
@@ -333,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 43,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Suggested tasks remain editable drafts until saved to Planner.",
+      "claim": "Suggested catch-up tasks remain editable drafts until users save them to Planner.",
       "status": "supported",
       "source": "Message Center post MC1539002",
       "quote": "remain editable drafts until users save them to Planner.",
@@ -344,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 44,
       "where": "Risk assessment: Autonomy & actions; controls[4].note",
       "type": "record",
       "claim": "Users can modify their catch-up schedules.",
@@ -355,7 +509,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 45,
       "where": "Risk assessment: Autonomy & actions; controls[4].note",
       "type": "record",
       "claim": "Users can pause their catch-up schedules.",
@@ -366,7 +520,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 46,
       "where": "Risk assessment: Autonomy & actions; controls[4].note",
       "type": "record",
       "claim": "Users can delete their catch-up schedules.",
@@ -377,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 47,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "Planner Agent can personalise responses with saved Copilot memories.",
+      "claim": "Planner Agent can personalise responses using saved memories.",
       "status": "supported",
       "source": "Message Center post MC1539002",
       "quote": "Planner Agent can personalize responses using saved memories",
@@ -388,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 48,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "Personalisation can use preferences inferred from previous Copilot chats.",
+      "claim": "Planner Agent can personalise responses using preferences inferred from earlier Copilot chats.",
       "status": "supported",
       "source": "Message Center post MC1539002",
       "quote": "preferences inferred from previous Copilot chats.",
@@ -399,7 +553,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 49,
       "where": "What's changing",
       "type": "record",
       "claim": "The previous 30-task limit when creating plans is removed.",
@@ -410,96 +564,8 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Microsoft describes improved support for larger and complex plans.",
-      "status": "supported",
-      "source": "Message Center post MC1539002",
-      "quote": "We are also improving support for larger plans ... Users can create plans without the previous 30-task limit and receive more complete responses for complex plans.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Microsoft describes improved response quality.",
-      "status": "supported",
-      "source": "Message Center post MC1539002",
-      "quote": "We are also improving support for larger plans, response quality, speed, and reliability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Microsoft describes improved speed and reliability.",
-      "status": "supported",
-      "source": "Message Center post MC1539002",
-      "quote": "We are also improving support for larger plans, response quality, speed, and reliability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "What's changing; Scope: Plans",
-      "type": "record",
-      "claim": "Planner Agent brings creation, updates and management of personal tasks and shared basic plans into Copilot Chat.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "enabling users to create, update, and manage personal tasks and shared basic plans without switching context.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "What's changing; Risk assessment: Security & identity; Scope: Plans",
-      "type": "record",
-      "claim": "Planner Agent in this notice does not support premium plans.",
-      "status": "supported",
-      "source": "Message Center post MC1539002",
-      "quote": "Planner Agent supports personal tasks and shared basic plans, but not premium plans.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "The agent cannot delete tasks.",
-      "status": "supported",
-      "source": "Message Center post MC1539002",
-      "quote": "It cannot delete tasks or undo changes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The agent cannot undo changes.",
-      "status": "supported",
-      "source": "Message Center post MC1539002",
-      "quote": "It cannot delete tasks or undo changes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "What's changing; Risk assessment: Data exposure, Security & identity",
-      "type": "record",
-      "claim": "Planner Agent uses only content the signed-in user already has permission to access.",
-      "status": "supported",
-      "source": "Message Center post MC1539002",
-      "quote": "Planner Agent uses only content that the signed-in user already has permission to access in Microsoft 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: Before rollout",
+      "n": 50,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "No recurring catch-up schedule is created automatically.",
       "status": "supported",
@@ -509,21 +575,54 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: Before rollout",
+      "n": 51,
+      "where": "What's changing; Risk assessment: Security & identity; Scope",
       "type": "record",
-      "claim": "AI-generated tasks, plans and updates, including assignments, remain drafts until users review and confirm them.",
+      "claim": "Planner Agent in this notice does not support premium plans.",
       "status": "supported",
       "source": "Message Center post MC1539002",
-      "quote": "AI-generated tasks, plans, and updates, including task assignments, remain drafts until users review and confirm them.",
+      "quote": "Planner Agent supports personal tasks and shared basic plans, but not premium plans.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 52,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "Planner Agent cannot delete tasks.",
+      "status": "supported",
+      "source": "Message Center post MC1539002",
+      "quote": "It cannot delete tasks or undo changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "record",
+      "claim": "Planner Agent cannot undo changes.",
+      "status": "supported",
+      "source": "Message Center post MC1539002",
+      "quote": "It cannot delete tasks or undo changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "What's changing; Risk assessment: Data exposure and Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "Planner Agent uses only Microsoft 365 content the signed-in user already has permission to access.",
+      "status": "supported",
+      "source": "Message Center post MC1539002",
+      "quote": "Planner Agent uses only content that the signed-in user already has permission to access in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
       "where": "What's changing",
       "type": "record",
-      "claim": "Users can find Planner Agent under Agents & Skills.",
+      "claim": "Users find Planner Agent under Agents & Skills.",
       "status": "supported",
       "source": "Message Center post MC1539002",
       "quote": "Users can find Planner Agent under Agents & Skills",
@@ -531,7 +630,7 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 56,
       "where": "What's changing",
       "type": "record",
       "claim": "Users can pin Planner Agent.",
@@ -542,7 +641,7 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 57,
       "where": "What's changing",
       "type": "record",
       "claim": "Users can invoke Planner Agent with @Planner Agent in Copilot chats.",
@@ -553,29 +652,18 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Scope: Who; Governance controls",
+      "n": 58,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: Before rollout; rationale: risk",
       "type": "record",
-      "claim": "Administrators can manage Planner Agent availability through the Microsoft 365 admin center.",
+      "claim": "AI-generated tasks, plans and updates, including assignments, remain drafts until reviewed and confirmed.",
       "status": "supported",
       "source": "Message Center post MC1539002",
-      "quote": "Administrators can manage Planner Agent availability through the Microsoft 365 admin center.",
+      "quote": "AI-generated tasks, plans, and updates, including task assignments, remain drafts until users review and confirm them.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "Microsoft recommends reviewing Planner Agent access settings in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "Message Center post MC1539002",
-      "quote": "Review Planner Agent access settings in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
+      "n": 59,
       "where": "Governance guidance: Before rollout",
       "type": "record",
       "claim": "Microsoft recommends confirming that users have an active Microsoft Copilot licence.",
@@ -586,18 +674,7 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "Microsoft recommends informing users about the new capabilities and optional catch-up scheduling.",
-      "status": "supported",
-      "source": "Message Center post MC1539002",
-      "quote": "Inform users about the new capabilities, including optional scheduled task catch-up.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
+      "n": 60,
       "where": "Governance guidance: At rollout",
       "type": "record",
       "claim": "Microsoft recommends updating internal documentation and training materials.",
@@ -608,51 +685,29 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Governance guidance: At rollout",
+      "n": 61,
+      "where": "Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Microsoft recommends pinning Planner Agent for easier access.",
+      "claim": "Microsoft recommends informing users about the new capabilities, including optional scheduled catch-up.",
       "status": "supported",
       "source": "Message Center post MC1539002",
-      "quote": "Pin Planner Agent for easier access through Agents > All agents > Manage pinned agents in the Microsoft 365 admin center.",
+      "quote": "Inform users about the new capabilities, including optional scheduled task catch-up.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[1].note; Scope: Roles; Governance guidance: At rollout",
-      "type": "role",
-      "claim": "Pinning requires the AI Administrator role.",
-      "status": "supported",
-      "source": "Message Center post MC1539002",
-      "quote": "Pinning requires the AI Administrator role",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Pinned agents can take up to six hours to appear to users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
-      "quote": "After you pin an agent, it might take up to six hours for end-users to see the agent pinned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
+      "n": 62,
       "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls",
       "type": "admin-path",
-      "claim": "The general tenant-wide Block action is at Microsoft 365 admin center > Agents > All agents > agent > Block.",
+      "claim": "The general agent Block route is Microsoft 365 admin center > Agents > All agents > agent > Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents. ... In the All agents page, select an agent from the list of agents. ... In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
+      "quote": "Select Agents > All agents. ... In the All agents page, select an agent from the list of agents. ... immediately under the agent's name, select Block or Unblock.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
+      "n": 63,
       "where": "controls[0].api; Governance controls",
       "type": "command",
       "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
@@ -663,32 +718,21 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 64,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "The package block API is beta.",
+      "claim": "The package Block API is beta and unsupported for production applications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "APIs under the /beta version are subject to change.",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The beta package API is not supported for production applications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
+      "n": 65,
       "where": "controls[0].note; Governance controls",
       "type": "licensing",
-      "claim": "The Package Management API requires Microsoft Agent 365 licensing.",
+      "claim": "Access to the Package Management API requires Microsoft Agent 365 licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
@@ -696,10 +740,10 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 66,
       "where": "controls[0].note; Governance controls",
       "type": "role",
-      "claim": "The package block operation requires delegated CopilotPackages.ReadWrite.All permission.",
+      "claim": "The Block API requires delegated CopilotPackages.ReadWrite.All permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All ... Application | Not available.",
@@ -707,43 +751,87 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "The briefing has not established that Planner Agent is an addressable package for the general block API.",
+      "n": 67,
+      "where": "controls[0].scope; Governance controls; Why it matters; rationale: risk",
+      "type": "applicability",
+      "claim": "The general agent Block action restricts agent access across the organisation.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Planner Agent restrict access admin center AllowPlannerCopilot Copilot Chat task assignment; read package block, Package Management API overview, agent-actions and turn-off-planner-agent. No Planner package mapping is given.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Block and unblock | Restrict access to an agent across the organization, preventing any user from using it.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
+      "n": 68,
       "where": "controls[0].note; Governance controls; Open questions",
       "type": "absence",
-      "claim": "The cited Learn governance documentation does not show the Planner Agent entry and its offered actions.",
+      "claim": "The cited Learn agent-management pages do not show the Planner Agent entry or its specific available actions.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Planner Agent restrict access admin center AllowPlannerCopilot Copilot Chat task assignment; read agent-actions, agent-registry-overview and turn-off-planner-agent. No Planner Agent entry or its action list is shown.",
+      "quote": "Searched: Planner Agent AllowPlannerCopilot Microsoft 365 admin center UI Copilot Chat block applicability; read agent-actions, agent-registry-overview and turn-off-planner-agent. None shows Planner Agent's registry entry.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[1].ui; Governance guidance: At rollout; Governance controls",
-      "type": "admin-path",
-      "claim": "The pinning route is Agents > All agents > Registry > ellipsis menu > Manage pinned agents.",
+      "n": 69,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The documentation does not establish a Planner Agent package to which the general package Block API can be applied.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
-      "quote": "select Agents > All Agents > Registry. ... In All agents, select the ellipse on the right to display a dropdown menu. ... Select Manage pinned agents. ... In Choose who will have this agent pinned, choose the scope",
-      "severity": "minor",
-      "fix": "The route correctly reaches the pin-management pane. For the group-scoped control, extend it to 'Agents > All agents > Registry > ellipsis menu > Manage pinned agents > Pin agent > Select an agent to pin > agent > Choose who will have this agent pinned > Specific users or groups the agent is deployed to > users or groups', as documented at https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview."
+      "source": null,
+      "quote": "Searched: Planner Agent AllowPlannerCopilot Microsoft 365 admin center UI Copilot Chat block applicability; read copilotpackage-block and Package Management API overview. Neither identifies Planner Agent's package or confirms its API applicability.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[1].note",
+      "n": 70,
+      "where": "controls[1].ui; Governance guidance: At rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "The pinning route is Microsoft 365 admin center > Agents > All agents > Registry > ellipsis menu > Manage pinned agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
+      "quote": "select Agents > All Agents > Registry. ... In All agents, select the ellipse on the right to display a dropdown menu. ... Select Manage pinned agents. ... Select Pin agent to pin a new agent.",
+      "severity": "minor",
+      "fix": "Extend the route in controls[1].ui and the matching prose/table to 'Agents > All agents > Registry > ellipsis menu > Manage pinned agents > Pin agent > Select an agent to pin > agent > Choose who will have this agent pinned > Specific users or groups the agent is deployed to > users or groups', as documented at https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview."
+    },
+    {
+      "n": 71,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "No API for administering individual agents' pinning is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph Copilot agents admin pinning pinned agents API; read agent-registry-overview and Package Management API overview. Their API operations do not set agent pins; copilotchatpinning concerns the Copilot Chat app, not an agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[1].scope; controls[1].governs; Governance controls",
+      "type": "applicability",
+      "claim": "Admin pinning can be scoped to specific users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
+      "quote": "Administrators can choose to pin an agent for all users in the tenant or for specific users or groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[1].note; Scope: Roles; Governance guidance: At rollout",
+      "type": "role",
+      "claim": "Pinning agents requires the AI Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
+      "quote": "For administrators - You, as the administrator, must have the following role and access: ... AI Administrator ... Access to the Microsoft 365 admin center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "Administrators can pin up to three agents for users.",
+      "claim": "Administrators can pin up to three agents for end users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
       "quote": "Administrators can pin up to three agents in Microsoft 365 admin center for end-users using Microsoft Copilot in the organization.",
@@ -751,29 +839,40 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[1].note; Why it matters",
+      "n": 75,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Pinning manages visibility rather than granting access to the agent.",
+      "claim": "Admin-pinned agents can take up to six hours to appear for users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
-      "quote": "The agent to pin must be discoverable by the member of your organization ... You can only pin agents that are deployed to some or all users.",
+      "quote": "After you pin an agent, it might take up to six hours for end-users to see the agent pinned.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[1].api",
+      "n": 76,
+      "where": "controls[1].note; Governance controls; Why it matters",
+      "type": "applicability",
+      "claim": "Pinning controls visibility rather than granting agent access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
+      "quote": "You can only pin agents that are deployed to some or all users. ... If the agent is blocked, unblock the agent before you pin it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[2].ui",
       "type": "absence",
-      "claim": "An API for administrator pinning of Copilot agents is not documented.",
+      "claim": "No tenant-admin UI route for the Enhanced personalization control is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Copilot pinned agents pinning API Graph manage pinned agents; \"pin\" \"copilotPackage\". Read agent-registry-overview and Package Management API overview; neither documents a pin-setting operation.",
+      "quote": "Searched: Copilot Enhanced personalization memory Microsoft 365 admin center turn off tenant user interface; read manage Copilot personalization and memory and Enhanced personalization control. Admin configuration points to Graph; Settings > Personalization is end-user UI.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
+      "n": 78,
       "where": "controls[2].api; Governance controls",
       "type": "command",
       "claim": "PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization updates Enhanced personalization.",
@@ -784,29 +883,18 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "controls[2].note",
-      "type": "command",
-      "claim": "The request-body property isEnabledInOrganization controls whether Enhanced personalization is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
-      "quote": "isEnabledInOrganization | Boolean | If true, enables the enhanced personalization control and therefore related features",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
+      "n": 79,
       "where": "controls[2].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The printed Enhanced personalization API is beta.",
+      "type": "command",
+      "claim": "The beta update request uses isEnabledInOrganization, with false disabling Enhanced personalization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
-      "quote": "APIs under the /beta version in Microsoft Graph are subject to change.",
+      "quote": "isEnabledInOrganization | Boolean | If true, enables the enhanced personalization control and therefore related features as defined in control enhanced personalization privacy",
       "severity": null,
       "fix": null
     },
     {
-      "n": 72,
+      "n": 80,
       "where": "controls[2].note; Scope: Roles; Governance controls",
       "type": "role",
       "claim": "People Administrator is the least privileged Entra role for the Enhanced personalization update operation.",
@@ -814,24 +902,13 @@
       "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
       "quote": "For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role. People Administrator is the least privileged role supported for this operation.",
       "severity": "minor",
-      "fix": "In controls[2].note, Scope: Roles and the rendered control note, say 'For delegated access using work or school accounts, People Administrator is the least privileged Entra role supported for the Enhanced personalization update operation.' The reference also permits application access."
+      "fix": "In controls[2].note, Scope: Roles and the rendered note, replace the role statement with 'For delegated access using work or school accounts, People Administrator is the least privileged Entra role supported for the Enhanced personalization update operation.' The reference at https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta also supports application access."
     },
     {
-      "n": 73,
-      "where": "controls[2].ui",
-      "type": "absence",
-      "claim": "An admin UI for the tenant Enhanced personalization control is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot enhanced personalization admin center user interface turn off tenant memory. Read Manage Copilot personalization and memory, Enhanced personalization control and its update reference; they document Graph and user settings, not a tenant UI.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "controls[2].note; Governance guidance: Before rollout",
+      "n": 81,
+      "where": "controls[2].note; Governance guidance: Before rollout; Why it matters",
       "type": "default",
-      "claim": "Enhanced personalization is turned on by default.",
+      "claim": "Enhanced personalization is on by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "By default, Enhanced personalization is turned on.",
@@ -839,10 +916,10 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 82,
       "where": "controls[2].note; Risk assessment: Data exposure; Open questions",
       "type": "behaviour",
-      "claim": "The cited Copilot memory and personalisation documentation is marked preview.",
+      "claim": "The Copilot personalization and memory Learn page marks the capabilities as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "Copilot personalization and memory are in preview and subject to change.",
@@ -850,7 +927,7 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 83,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Copilot memories are stored in a hidden folder in the user's Exchange mailbox.",
@@ -861,9 +938,9 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 84,
       "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
-      "type": "behaviour",
+      "type": "applicability",
       "claim": "Purview retention policies and retention labels do not apply to Copilot memory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
@@ -872,7 +949,7 @@
       "fix": null
     },
     {
-      "n": 78,
+      "n": 85,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Admins cannot restrict the type of information added to Copilot memory.",
@@ -883,10 +960,10 @@
       "fix": null
     },
     {
-      "n": 79,
+      "n": 86,
       "where": "Risk assessment: Autonomy & actions; Open questions",
       "type": "behaviour",
-      "claim": "Memory and personalisation actions do not generate Purview audit log entries.",
+      "claim": "Copilot memory and personalisation actions do not generate Purview audit log entries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "Memory and personalization actions don't generate audit log entries in Purview.",
@@ -894,7 +971,7 @@
       "fix": null
     },
     {
-      "n": 80,
+      "n": 87,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Turning off Enhanced personalization stops Copilot applying saved memories.",
@@ -905,7 +982,7 @@
       "fix": null
     },
     {
-      "n": 81,
+      "n": 88,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Turning off Enhanced personalization does not remove saved memories.",
@@ -916,21 +993,54 @@
       "fix": null
     },
     {
-      "n": 82,
-      "where": "controls[3].api; Governance controls",
-      "type": "command",
-      "claim": "Set-PlannerConfiguration -AllowPlannerCopilot $true -PlannerCopilotAllowedGroupId <security group id> restricts Planner Agent access in Planner to a security group.",
+      "n": 89,
+      "where": "controls[2].governs; Governance controls; Why it matters; rationale: risk",
+      "type": "applicability",
+      "claim": "Enhanced personalization governs Copilot memory generally, including the memory Planner Agent uses.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
-      "quote": "To turn on Planner Agent and Planner Agent chat for a specific security group: ... Set-PlannerConfiguration -AllowPlannerCopilot $true -PlannerCopilotAllowedGroupId <security group id>",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "Enhanced personalization is the control that allows Copilot memory to be used by end-users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 83,
-      "where": "controls[3].note",
+      "n": 90,
+      "where": "controls[3].ui",
+      "type": "absence",
+      "claim": "No admin UI equivalent of Set-PlannerConfiguration for Planner Agent access inside Planner is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner Agent AllowPlannerCopilot Microsoft 365 admin center UI Copilot Chat block applicability; read turn-off-planner-agent. Access inside Planner is documented through PowerShell; the admin-center referral concerns Planner Agent in Microsoft Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "controls[3].api; Governance controls",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration -AllowPlannerCopilot $true -PlannerCopilotAllowedGroupId <security group id> enables Planner Agent access inside Planner for a security group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
+      "quote": "To turn on Planner Agent and Planner Agent chat for a specific security group: Set-PlannerConfiguration -AllowPlannerCopilot $true -PlannerCopilotAllowedGroupId <security group id>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "controls[3].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents Set-PlannerConfiguration for Planner Agent inside Planner, without confirming it governs Planner Agent in Copilot Chat.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner Agent AllowPlannerCopilot Microsoft 365 admin center UI Copilot Chat block applicability; read turn-off-planner-agent. Applies to Planner Agent in Planner; it refers Copilot administrators to Manage agents in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "controls[3].note; Governance controls",
       "type": "behaviour",
-      "claim": "Planner configuration changes can take up to one hour.",
+      "claim": "Planner Agent access policy changes can take up to one hour.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
       "quote": "Changes may take up to 1 hour to reflect across your organization.",
@@ -938,51 +1048,62 @@
       "fix": null
     },
     {
-      "n": 84,
-      "where": "controls[3].note; Governance controls; Open questions",
-      "type": "applicability",
-      "claim": "The Planner PowerShell documentation covers Planner Agent in Planner and does not establish that the cmdlet governs Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
-      "quote": "Applies to: Planner Agent in Planner ... For information on how to manage the Planner Agent in Microsoft Copilot, please see Manage agents in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "controls[3].ui",
+      "n": 94,
+      "where": "controls[4].ui and controls[4].api; Governance guidance: After rollout; Open questions",
       "type": "absence",
-      "claim": "An admin UI equivalent to AllowPlannerCopilot for Planner Agent inside Planner is not documented.",
+      "claim": "No tenant switch specifically for task assignment or scheduled task catch-up is documented on either admin UI or API.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Planner Agent restrict access admin center AllowPlannerCopilot Copilot Chat task assignment. Read turn-off-planner-agent and its search excerpts; access within Planner is configured through PowerShell, not a documented admin UI.",
+      "quote": "Searched: Planner Agent Copilot Chat task assignment scheduled task catch-up administrator disable switch pricing Copilot Credits; read turn-off-planner-agent, agent-actions and Package Management API overview. No feature-specific assignment or catch-up switch was documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 86,
+      "n": 95,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The briefing's task assignment and catch-up behaviour rests on the roadmap and notice rather than a Microsoft Learn description of these additions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner Agent Copilot Chat task assignment scheduled task catch-up administrator disable switch pricing Copilot Credits; read turn-off-planner-agent and returned Copilot release-note excerpts. They describe neighbouring Planner experiences, not these Copilot Chat additions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 96,
+      "where": "licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No separate price, meter or Copilot Credits rate for these Planner Agent task assignment, catch-up or memory additions is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner Agent Copilot task assignment catch-up memory licensing price meter rate; read turn-off-planner-agent, memory guidance and Copilot pay-as-you-go meters, plus billing-licensing excerpts. No rate or separate meter for these Planner Agent additions was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 97,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Planner access documentation requires a Microsoft Copilot licence for Planner Agent in Planner.",
+      "claim": "The Planner Agent access Learn page requires a Microsoft Copilot licence for Planner Agent in Planner.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
-      "quote": "Users must have the following license to access Planner Agent in Planner: A Microsoft Copilot license.",
+      "quote": "Users must have the following license to access Planner Agent in Planner: ... A Microsoft Copilot license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 87,
-      "where": "Open questions",
-      "type": "behaviour",
-      "claim": "The Planner Agent access page says it plans to provide the same auditing capabilities as premium plans.",
+      "n": 98,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The cited Planner Agent access page names no other licence or meter.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
-      "quote": "Planner Agent plans to provide the same auditing capabilities as premium plans (previously Project for the Web projects).",
+      "source": null,
+      "quote": "Searched: Planner Agent Copilot task assignment catch-up memory licensing price meter rate; read the full turn-off-planner-agent page. Its licensing section names A Microsoft Copilot license, followed by PowerShell prerequisites, and gives no meter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 88,
+      "n": 99,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "The Planner usage report does not cover Planner Agent.",
@@ -993,118 +1114,30 @@
       "fix": null
     },
     {
-      "n": 89,
+      "n": 100,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Planner Agent is included in the Microsoft Copilot Agents report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/planner-activity",
-      "quote": "Planner Agent is included in the Microsoft Copilot Agents report",
+      "quote": "Planner Agent is included in the Microsoft Copilot Agents report: Microsoft 365 Copilot Agents reports.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 90,
-      "where": "controls[4].ui; controls[4].api; Governance guidance: After rollout; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not document a separate tenant switch for scheduled task catch-up or task assignment.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Planner Agent\" \"catch-up\"; \"Planner Agent\" \"task assignment\" \"admin\"; Planner Agent Copilot Chat scheduled task catch-up task assignment admin disable control licensing Copilot Credits price. Read turn-off-planner-agent and agent-actions; no separate switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 91,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "A separate price for task assignment, scheduled catch-up or memory is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Planner Agent Copilot Chat scheduled task catch-up task assignment admin disable control licensing Copilot Credits price; \"Planner Agent\" \"Copilot\" \"price\" \"memory\". Read Planner licensing, Copilot pay-as-you-go meters and billing search excerpts; no feature-specific price found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 92,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "A meter or Copilot Credits rate specific to the three improvements is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Planner Agent Copilot Chat scheduled task catch-up task assignment admin disable control licensing Copilot Credits price. Read Copilot pay-as-you-go meters, Planner licensing and Copilot Studio billing excerpts; none maps these Planner improvements to a specific rate.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 93,
-      "where": "Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "A further licence requirement beyond Microsoft Copilot for these improvements is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Planner Agent Copilot Chat scheduled task catch-up task assignment admin disable control licensing Copilot Credits price. Read turn-off-planner-agent, planner-for-admins licensing excerpt and MC1539002; no further licence for these improvements found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 94,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The task assignment and catch-up behaviour described here rests on the notice and roadmap rather than a Learn description of those additions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Planner Agent\" \"catch-up\"; \"Planner Agent\" \"task assignment\" \"admin\". Read turn-off-planner-agent and relevant release-notes, Planner API and admin search excerpts; no Learn description of the specific Copilot Chat additions found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 95,
-      "where": "Risk assessment: Security & identity",
+      "n": 101,
+      "where": "Open questions",
       "type": "behaviour",
-      "claim": "Existing Planner permissions bound changes to tasks in shared plans.",
+      "claim": "The Planner Agent page says Planner Agent plans to provide the same auditing capabilities as premium plans.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
-      "quote": "Within Planner, each Plan is inside a container, and access to the plan is defined by the container. ... Generally, the members of a container can create, update, and delete the tasks in the plan.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 96,
-      "where": "controls[0].governs, scope; Governance controls",
-      "type": "applicability",
-      "claim": "The general agent Block action is organisation-wide.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Block and unblock | Restrict access to an agent across the organization, preventing any user from using it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 97,
-      "where": "controls[2].governs, scope; Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "Enhanced personalization is a general Copilot memory control that administrators can configure for the tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
-      "quote": "you only need to turn off Copilot memory for end-users or the tenant if desired. ... Enhanced personalization is the control that allows Copilot memory to be used by end-users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 98,
-      "where": "Scope: Where",
-      "type": "record",
-      "claim": "The notice lists Microsoft Copilot on the web, Microsoft Copilot in Microsoft Teams and Microsoft Planner as affected platforms and services.",
-      "status": "supported",
-      "source": "Message Center post MC1539002",
-      "quote": "Platforms and services ... Microsoft Copilot on the web ... Microsoft Copilot in Microsoft Teams ... Microsoft Planner",
+      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
+      "quote": "Planner Agent plans to provide the same auditing capabilities as premium plans (previously Project for the Web projects).",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-16T19:50:37.847Z",
+    "at": "2026-12-25T09:41:55.174Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -1278,6 +1311,12 @@
     },
     {
       "date": "2026-12-15",
+      "status": "verified-with-gaps",
+      "version": 5,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-16",
       "status": "verified-with-gaps",
       "version": 5,
       "model": "gpt-6.1-sol"

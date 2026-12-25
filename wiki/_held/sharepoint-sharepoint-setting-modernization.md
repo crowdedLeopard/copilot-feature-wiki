@@ -53,18 +53,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 32 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 33 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 37 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-16"
+  status: "held"
+  date: "2026-12-25"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 33
-  confirmed: 31
+  claims: 37
+  confirmed: 34
   unconfirmed: 2
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "d38217b48769d7458161854b558eb235"
 ---
 
@@ -153,13 +155,13 @@ cost: Low. The only cost the sources show is time to update runbooks, screenshot
 impact: Medium. People who open Site Settings to manage sites will find settings in a two-level menu by category instead of a list of links; other users are not affected by the description given.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The redesign reads nothing new. | Found: Searched: SharePoint site settings modernization reads exposes data permissions automation actions. Read roadmap, permissions and page-transformation search excerpts, and rendering reference; unchanged stored settings/data does not establish unchanged reads. | Fix: Replace the Data exposure bullet with 'No change to settings or their underlying data is described in the roadmap.' Remove the assertion that the redesign reads nothing new.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The redesign exposes nothing new. | Found: Searched: SharePoint site settings modernization reads exposes data permissions automation actions. Read roadmap, permissions search excerpts and rendering reference; no passage establishes that exposed information is unchanged. | Fix: Replace the Data exposure bullet with 'No change to settings or their underlying data is described in the roadmap.' Remove the assertion that the redesign exposes nothing new.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: The redesign reads nothing new. | Found: Searched: SharePoint "site settings modernization" "data" "permissions" "actions". Read roadmap, rendering reference and permissions search excerpts; unchanged settings and underlying data do not establish unchanged reads. | Fix: Replace the Data exposure bullet with 'No change to settings or their underlying data is described in the roadmap.' Remove 'the redesign reads and exposes nothing new'.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: The redesign exposes nothing new. | Found: Searched: SharePoint "site settings modernization" "data" "permissions" "actions". Read roadmap, rendering reference and permissions search excerpts; no passage states that information exposed by the redesign is unchanged. | Fix: Replace the Data exposure bullet with 'No change to settings or their underlying data is described in the roadmap.' Remove 'the redesign reads and exposes nothing new'.
+- [contradicted, blocker] Governance guidance: Before rollout / date: The classic-page read-only change begins on March 1, 2027, without a tenant qualification. | Found: For tenants created on or after March 1, 2027, classic user-created pages are read-only by default beginning on that date. For all remaining existing tenants, classic user-created pages that haven't been modernized become read-only beginning October 1, 2028. | Fix: Replace 'the classic page read-only change that begins on March 1, 2027' with 'the separate classic-page changes whose rollout begins on March 1, 2027'. The unqualified read-only date incorrectly brings existing tenants' October 1, 2028 restriction forward. | Source: https://learn.microsoft.com/sharepoint/classic-user-created-page-deprecation
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout / date: The separate classic-page read-only change begins on March 1, 2027. | Found: For tenants created on or after March 1, 2027, classic user-created pages are read-only by default beginning on that date. For all remaining existing tenants, classic user-created pages that haven't been modernized become read-only beginning October 1, 2028. | Fix: Replace 'the classic page read-only change that begins on March 1, 2027' with 'the separate classic-page changes whose rollout begins on March 1, 2027'. The present shorthand obscures the October 1, 2028 read-only date for existing tenants. | Source: https://learn.microsoft.com/sharepoint/classic-user-created-page-deprecation
-- [supported, minor] Scope: Rollout mechanics and prerequisites / absence: Microsoft has not published whether this redesign follows Targeted release first or reaches all sites at once. | Found: Searched: SharePoint site settings modernization 581730 automatic rollout default prerequisites Targeted release custom links; SharePoint "Targeted release" "January 2027". Read rollout excerpts and release-options FAQ; no feature sequence found; Targeted release retires in January 2027. | Fix: Replace the rollout bullet with '**Rollout mechanics and prerequisites:** Feature-specific rollout sequencing and prerequisites are not yet published.' This avoids implying that the retiring Targeted release track is the expected framework for March GA.
-- [supported, minor] Risk assessment: Change & support; Governance guidance: Before rollout and After rollout; Open questions / behaviour: Organisations can have custom links or actions on classic site settings pages. | Found: Applies to: SharePoint 2016 | SharePoint Foundation 2013 | SharePoint Online | SharePoint Server 2013 Defines an extension to the user interface, such as a button on a toolbar or a link on a site settings page. | Fix: Add https://learn.microsoft.com/sharepoint/dev/schema/customaction-element to sources for the existing statements about custom links on site settings pages. | Source: https://learn.microsoft.com/sharepoint/dev/schema/customaction-element
+- [supported, minor] Risk assessment: Change & support; Governance guidance; Open questions / behaviour: Organisations can add custom links or actions to site settings pages. | Found: Applies to: SharePoint 2016 | SharePoint Foundation 2013 | SharePoint Online | SharePoint Server 2013. Defines an extension to the user interface, such as a button on a toolbar or a link on a site settings page. | Fix: Add https://learn.microsoft.com/sharepoint/dev/schema/customaction-element to sources for the existing statements about custom links and actions on site settings pages. | Source: https://learn.microsoft.com/sharepoint/dev/schema/customaction-element
+- [supported, minor] Scope: Rollout mechanics and prerequisites / absence: Microsoft has not said whether this redesign follows Targeted release first or applies to every site at once. | Found: Searched: SharePoint "581730" "Site Settings" modernization rollout opt out default custom links; SharePoint "Targeted release" "January 2027". Read roadmap and release-options FAQ excerpts; no feature sequence found, and Targeted release retires before March. | Fix: Replace the rollout bullet with '**Rollout mechanics and prerequisites:** Feature-specific rollout sequencing and prerequisites are not yet published.' This avoids implying Targeted release remains the expected framework after its January 2027 commercial-cloud retirement.
 -->

@@ -4,7 +4,7 @@ slug: "microsoft-teams-select-camera-in-pre-join-and-during-meeting"
 roadmapId: 485713
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Teams users on iOS can pick an internal or external camera, or keep video off, on the pre-join screen and during a meeting. No admin setting is specific to it; existing meeting video policies still apply."
+summary: "Teams users on iOS can pick an internal or external camera, or keep video off, on the pre-join screen and during a meeting. Microsoft Learn documents no camera-selection admin setting; existing meeting video policies still apply."
 status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -69,7 +69,7 @@ controls:
     note: "WifiOnly prohibits enabling video in meetings on the mobile device while on cellular data. Does not govern camera choice."
 confidence: "low"
 created: "2026-12-07"
-updated: "2026-12-07"
+updated: "2026-12-25"
 roadmapModified: "2025-08-19T23:15:40"
 changes:
   - date: "2026-12-07"
@@ -82,19 +82,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 43 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 44 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-25"
+    note: "Corrected statements the check could not confirm: the summary, service-desk step, data exposure and autonomy bullets, and risk and impact rationales now give only what the roadmap and Learn state."
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-25"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 41
-  unconfirmed: 3
+  claims: 42
+  confirmed: 42
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "8129548b5904062c9753513d17d0d8b9"
+  attempts: 0
+  hash: "bf29232455947e0e3c9505ba1f9bb318"
 ---
 
 ## What's changing
@@ -114,13 +118,13 @@ The feature does not change who may use video. That stays with the meeting polic
 ## Risk assessment
 
 **Data exposure**
-- No change: choosing a camera does not change what video is sent beyond what the user already chooses to share, and the **Mode for IP video** policy still decides whether the user can turn on or view video.
+- The roadmap describes a choice of camera source; the Mode for IP video policy controls outgoing and incoming meeting video.
 
 **Security & identity**
 - No change: the roadmap describes nothing about identity, permissions or sign-in. A camera the user connects is a device-level matter; on supervised iOS devices, Intune's **Block camera** restriction prevents access to the camera on the device.
 
 **Autonomy & actions**
-- No change: the feature acts only when the user picks a camera or keeps it off.
+- The roadmap describes users choosing an internal or external camera, or keeping it turned off.
 
 **Change & support**
 - Users on iOS see a new camera choice on the pre-join screen and in the meeting. Expect questions about which external cameras work; the roadmap and Learn do not list supported cameras or devices.
@@ -148,7 +152,7 @@ The feature does not change who may use video. That stays with the meeting polic
 
 ### At rollout
 - Tell iOS users, through your usual Teams adoption channel, that they can choose an internal or external camera or keep video off before joining.
-- Brief the service desk that the camera choice is the user's and that no admin setting controls it.
+- Brief the service desk that the roadmap describes a user camera choice and Microsoft Learn documents no admin setting for it at the time of writing (December 2026).
 
 ### After rollout
 - Watch the roadmap item and Message center for a change of status, because the item has stayed at Rolling out well past its August CY2025 target.
@@ -180,15 +184,7 @@ The feature does not change who may use video. That stays with the meeting polic
 - Why is the item still listed as Rolling out more than a year after its August CY2025 target, and when will it reach all iOS users?
 
 <!-- rationale
-risk: Low. Choosing which camera sends video changes no data or security boundary: whether a user can use video at all is still decided by the Mode for IP video meeting policy setting.
+risk: Low. The roadmap describes a camera-source choice, and the Mode for IP video meeting policy controls whether users can turn on or view meeting video.
 cost: Low. The Teams service description says all supported Teams plans can use the mobile apps; no licence or meter specific to camera selection is published, so the only known cost is service desk time.
-impact: Low. Only Teams users on iOS notice it, and mainly those who connect an external camera; it adds a choice rather than changing how video behaves.
--->
-
-<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary; Governance guidance: At rollout / absence: No admin setting is specific to camera selection or controls it. | Found: Searched: "Teams" "iOS" "camera selection" admin policy PowerShell. Read meeting-policies-audio-and-video, Set-CsTeamsMeetingPolicy and Set-CsTeamsMobilityPolicy. These do not state that no such setting exists; the search establishes only a documentation gap. | Fix: Replace the summary's second sentence with 'Microsoft Learn documents no camera-selection admin setting; existing meeting video policies still apply.' Replace the At rollout service-desk bullet with 'Brief the service desk that the roadmap describes a user camera choice and Microsoft Learn documents no admin setting for it at the time of writing (December 2026).'
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk; rationale: impact / behaviour: Choosing a camera changes no data or security boundary or video behaviour beyond what the user already chooses to share. | Found: Searched: "Teams" "iOS" "camera" "data" "permissions"; "Teams" "Select camera" "pre-join" "iOS". Read the roadmap, meeting audio/video policy and iPad external-camera blog; none states this selector's exposure or automatic-source behaviour. | Fix: Replace the Data exposure bullet with 'The roadmap describes a choice of camera source; the Mode for IP video policy controls outgoing and incoming meeting video.' Replace the risk rationale with 'Low. The roadmap describes a camera-source choice, and the Mode for IP video meeting policy controls whether users can turn on or view meeting video.' In the impact rationale, replace 'it adds a choice rather than changing how video behaves' with 'the roadmap describes an additional camera choice'.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature acts only when the user picks a camera or keeps it off. | Found: Searched: "Teams" "iOS" "camera" "persist"; "Teams" "iOS" "external camera" pricing license automatic camera. Read roadmap, meeting policy and December 2024 external-camera blog; none says all behaviour of this new selector requires a fresh user action. | Fix: Replace 'No change: the feature acts only when the user picks a camera or keeps it off.' with 'The roadmap describes users choosing an internal or external camera, or keeping it turned off.'
+impact: Low. Only Teams users on iOS notice it, and mainly those who connect an external camera; the roadmap describes an additional camera choice.
 -->

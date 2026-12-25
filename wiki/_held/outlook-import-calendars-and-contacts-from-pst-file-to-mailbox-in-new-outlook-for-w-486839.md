@@ -94,18 +94,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-16"
+  status: "held"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 57
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "0ebbbfe0f8cb827ad7633b2105dd6fc2"
 ---
 
@@ -197,8 +199,10 @@ cost: Low. The feature comes with new Outlook, which needs the correct Microsoft
 impact: Medium. Users moving to new Outlook for Windows who keep calendars or contacts in .pst files will notice; others see no change.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].note; Governance controls / behaviour: Deny blocks opening .pst files without distinguishing new files from files already connected. | Found: Deny: Users can't open new .pst files, import from a .pst file to a mailbox, export from a mailbox to a .pst file, or copy items to and from .pst files. | Fix: Replace controls[0].note's 'Deny blocks open, import, export and copy' with 'Deny blocks opening new .pst files, importing from a .pst file to a mailbox, exporting from a mailbox to a .pst file, and copying items to and from .pst files.' In the matching table note and Governance controls bullet, likewise change 'opening' or 'open' to 'opening new .pst files'. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: The same calendar and contact import feature is listed for GCC in separate roadmap item 486840. | Found: "id": 486840; "title": "Outlook: Import calendars and contacts from PST file to mailbox in new Outlook for Windows"; "clouds": ["GCC"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=486840 to sources for the GCC item, its Launched status and its July CY2026 target.
+- [supported, minor] What's changing; Scope / record: Separate roadmap item 486840 lists the same calendar and contact import feature for GCC. | Found: "id": 486840; "title": "Outlook: Import calendars and contacts from PST file to mailbox in new Outlook for Windows"; "clouds": ["GCC"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=486840 to sources for the GCC feature, its Launched status and its July CY2026 target.
 -->

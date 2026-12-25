@@ -107,15 +107,17 @@ changes:
     note: "New briefing: Prompt Gallery in Copilot in SharePoint, with the licence, credit and site controls that govern it."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 65 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 74 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 63
+  claims: 74
+  confirmed: 72
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -215,10 +217,11 @@ cost: Low. Everyday Copilot in SharePoint is included with the Microsoft 365 Cop
 impact: Low. Users with a Microsoft 365 Copilot licence who open Copilot in SharePoint see a new place to pick prompts; nothing else in SharePoint changes, and admins notice nothing new to manage.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Prompts in the Edit, Organize and Automate gallery categories run Copilot in SharePoint actions. | Found: Searched: SharePoint Copilot Prompt Gallery admin disable default rollout saved prompts; SharePoint Prompt Gallery licensing price credits default rollout saved prompts. Read roadmap and Copilot in SharePoint get-started: category names are given, but their prompts and execution behaviour are not. | Fix: Replace 'Prompts in categories such as Edit, Organize and Automate run Copilot in SharePoint actions.' with 'The roadmap names Edit, Organize and Automate as example gallery categories, but does not describe the prompts in them.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Prompts in the Edit, Organize and Automate gallery categories run Copilot in SharePoint actions. | Found: Searched: SharePoint Copilot Prompt Gallery default automatically enabled admin disable tenant switch licensing price saved prompts rollout Edit Organize Automate. Read roadmap and SharePoint get-started; category names are stated, but their particular prompts and execution behaviour are not. | Fix: Replace 'Prompts in categories such as Edit, Organize and Automate run Copilot in SharePoint actions.' with 'The roadmap names Edit, Organize and Automate as example gallery categories, but does not describe the prompts in them.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Apart from the new place to pick prompts, nothing else in SharePoint changes. | Found: Searched: SharePoint Prompt Gallery licensing price credits default rollout saved prompts. Read roadmap and Copilot in SharePoint get-started: neither guarantees the gallery changes nothing else. The briefing itself says Microsoft has not stated what happens on arrival. | Fix: Replace 'nothing else in SharePoint changes, and admins notice nothing new to manage' with 'the roadmap describes no other behaviour change, and no gallery-specific admin switch is documented'.
+- [supported, minor] front matter: licensing.notes; Why it matters; Cost and licensing: Meter; rationale: cost / cost: Copilot in SharePoint has a hybrid model in which advanced work consumes Copilot Credits through usage-based billing. | Found: Copilot in SharePoint is currently in public preview. General availability begins rolling out on September 30, 2026. ... Copilot in SharePoint uses a hybrid business model. ... Advanced work requires usage-based billing and consumes Copilot Credits. | Fix: Add to Cost and licensing: 'Microsoft Learn still labels Copilot in SharePoint public preview while stating that general availability begins rolling out on September 30, 2026; it describes advanced-work billing as a general-availability change.' | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
+- [unsupported, minor] rationale: impact / behaviour: Apart from the new place to pick prompts, nothing else in SharePoint changes. | Found: Searched: SharePoint Copilot Prompt Gallery default automatically enabled admin disable tenant switch licensing price saved prompts rollout Edit Organize Automate. Read roadmap and SharePoint get-started; neither guarantees that nothing else changes when the gallery arrives. | Fix: Replace 'nothing else in SharePoint changes, and admins notice nothing new to manage' with 'the roadmap describes no other behaviour change, and no gallery-specific admin switch is documented'.
 -->
