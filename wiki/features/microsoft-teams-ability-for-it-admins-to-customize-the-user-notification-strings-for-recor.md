@@ -115,15 +115,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -232,10 +234,10 @@ cost: Low. The feature sits in Teams meeting policies, which need users with a T
 impact: Low. Admins configure it; participants only see different text in meetings organised by users whose meeting policy has custom messages switched on.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope; Governance guidance: After rollout; Open questions / behaviour: The meeting-feature Learn page says custom messages are not supported in 1:1 calls. | Found: Custom messages are not supported in 1:1 calls. | Fix: Qualify the 1:1-call statements with: 'The meeting-feature page says custom messages are not supported in 1:1 calls; separately, Microsoft's November 17, 2026 release notes describe custom recording and transcription notifications in Teams calls on Windows and Mac under roadmap item 567302.' Add https://learn.microsoft.com/copilot/improve/release-notes#november-17,-2026 to sources. | Source: https://learn.microsoft.com/microsoftteams/recording-transcription-custom-message
-- [supported, minor] controls[1].ui; rendered controls / admin-path: Teams admin center > Meetings > Meeting policies > policy > Recording & transcription > Customize notification reaches the custom-text panel. | Found: Click the Customize notification button to set your custom message. [...] Upload the completed CSV using the Select a file button. | Fix: Extend controls[1].ui.path and the rendered path to 'Meetings > Meeting policies > policy > Recording & transcription > Customize notification > Select a file', as documented at https://learn.microsoft.com/microsoftteams/recording-transcription-custom-message. | Source: https://learn.microsoft.com/microsoftteams/recording-transcription-custom-message
+- [supported, minor] What's changing; Scope; Governance guidance: After rollout; Open questions / behaviour: The meeting-feature Learn page says custom messages are not supported in 1:1 calls. | Found: Custom messages are not supported in 1:1 calls. | Fix: Qualify the 1:1-call statements with: 'The meeting-feature page says custom messages are not supported in 1:1 calls; separately, Microsoft's November 17, 2026 release notes describe custom recording and transcription notifications in Teams calls on Windows and Mac under roadmap item 567302.' Cite https://learn.microsoft.com/copilot/improve/release-notes#november-17,-2026. | Source: https://learn.microsoft.com/microsoftteams/recording-transcription-custom-message
+- [supported, minor] controls[1].ui; rendered controls / admin-path: Teams admin center > Meetings > Meeting policies > policy > Recording & transcription > Customize notification reaches the custom-text panel. | Found: Click the Customize notification button to set your custom message. [...] Upload the completed CSV using the Select a file button. | Fix: Extend controls[1].ui.path and its rendered path to 'Meetings > Meeting policies > policy > Recording & transcription > Customize notification > Select a file', as documented at https://learn.microsoft.com/microsoftteams/recording-transcription-custom-message. | Source: https://learn.microsoft.com/microsoftteams/recording-transcription-custom-message
 - [supported, minor] Open questions: later roadmap item / behaviour: A later roadmap item concerns custom recording and transcription notification messages in calls. | Found: Ability for IT admins to customize the user notification messages for recording and transcription in calls [Windows, Mac] [...] Roadmap ID: 567302 | Fix: Replace 'Watch the later roadmap item and Message center' with 'Watch Message center and roadmap item 567302, which Microsoft's November 17, 2026 release notes describe as custom notifications for calls.' Add https://learn.microsoft.com/copilot/improve/release-notes#november-17,-2026 to sources. | Source: https://learn.microsoft.com/copilot/improve/release-notes#november-17,-2026
 -->

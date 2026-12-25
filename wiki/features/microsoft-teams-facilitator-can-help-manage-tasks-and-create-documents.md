@@ -125,15 +125,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -234,8 +236,8 @@ cost: Low. Microsoft Learn says Facilitator is included with a Microsoft Copilot
 impact: Medium. Copilot-licensed users who run Facilitator get the skills, and everyone in those meetings sees the requests and Facilitator's replies in the meeting chat.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].ui; Governance controls table / admin-path: Microsoft Purview portal > Data Lifecycle Management > Policies > Retention Policies reaches the page for configuring Facilitator retention. | Found: In the Microsoft Purview portal, navigate to **Data Lifecycle Management** > **Policies** > **Retention Policies** and create a retention policy with the following policy locations: - **Teams chats** for Facilitator interactions in meetings | Fix: For a static policy, extend controls[4].ui.path and the matching table path to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams chats > Decide if you want to retain content, delete it, or both'. Add https://learn.microsoft.com/purview/create-retention-policies to sources for these remaining steps, retaining the Facilitator-specific docs link. | Source: https://learn.microsoft.com/purview/ai-teams-facilitator
+- [supported, minor] controls[4].ui; Governance controls table / admin-path: Microsoft Purview portal > Data Lifecycle Management > Policies > Retention Policies reaches the Facilitator retention policy page. | Found: In the Microsoft Purview portal, navigate to Data Lifecycle Management > Policies > Retention Policies and create a retention policy | Fix: For a static policy, replace the path in controls[4].ui and the table with 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams chats > Decide if you want to retain content, delete it, or both'. Cite https://learn.microsoft.com/purview/create-retention-policies for these remaining steps, retaining the Facilitator-specific docs link. | Source: https://learn.microsoft.com/purview/ai-teams-facilitator
 -->

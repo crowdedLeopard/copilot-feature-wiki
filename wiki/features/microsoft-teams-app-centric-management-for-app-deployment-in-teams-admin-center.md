@@ -108,15 +108,17 @@ changes:
     note: "Corrected: the Autonomy & actions bullet now says Microsoft does not state the initial state of the per-app deployment control, and the impact rationale no longer says users see a change only when an administrator acts."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
   contradicted: 0
   attempts: 0

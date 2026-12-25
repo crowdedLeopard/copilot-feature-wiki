@@ -63,16 +63,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 52 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 46
-  unconfirmed: 1
+  claims: 52
+  confirmed: 48
+  unconfirmed: 2
   contradicted: 2
   attempts: 0
   hash: "d962a96fdd0a2fabd7dab3f21f2b430a"
@@ -169,10 +171,12 @@ cost: Low. The feature comes with Teams, which each user needs a licence for; th
 impact: Medium. Microsoft says all Teams users are affected and the feature is on by default, but people notice it only when they open Settings, and their current channel settings carry over.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Governance guidance: At rollout / behaviour: A complaint about missed posts is a user setting to check, not a fault. | Found: Searched: "Teams" "channel notification" "PowerShell" "Graph" policy. Read MC1466307 and opened Manage notifications training. Preserving existing preferences does not establish that every missed-post complaint is a setting issue rather than a fault. | Fix: Replace the helpdesk bullet with 'Brief the helpdesk that existing channel settings carry over.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: People notice the feature only when they open Settings. | Found: Searched: '"Teams" "centralized notification settings" "channels"'; '"Manage channel notifications" "Settings" Teams'. Read roadmap 557970 and MC1466307. They locate the page in Settings but do not say this is the only way users notice it. | Fix: Remove 'but people notice it only when they open Settings, and' from the impact rationale.
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits a default-on change whose affected population is all Teams users. | Found: Page: 'impact: "medium"'; 'all Teams users are affected and the feature is on by default'. Standard: 'medium: specific roles such as makers, analysts or one business unit'; 'high: most users, or a change to default behaviour'. | Fix: Set impact to 'high' and replace the impact rationale with 'High. Microsoft says all Teams users are affected and the feature is enabled by default; existing channel notification settings are preserved.'
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The user setting the helpdesk checklist tells readers to check has a corresponding controls-table row. | Found: Checklist: 'a complaint about missed posts is a user setting to check, not a fault'. Sole table row: 'Tenant-wide setting to enable, disable or preset users' centralised channel notification settings', with both surfaces undocumented. | Fix: Replace the helpdesk bullet under At rollout with 'Brief the helpdesk that existing channel settings carry over.' This removes the user-setting check that has no controls-table row.
+- [unsupported, minor] rationale: impact / behaviour: People notice the feature only when they open Settings. | Found: Searched: "Teams" "centralized notification settings" "channels". Read roadmap and MC1466307 and opened Manage notifications training. The sources locate the new page in Settings but do not establish that opening Settings is the only way users notice the change. | Fix: Remove 'but people notice it only when they open Settings, and' from the impact rationale.
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits the verified affected population of all Teams users. | Found: Page: impact: "medium"; 'all Teams users are affected and the feature is on by default'. Standard: 'medium: specific roles such as makers, analysts or one business unit'; 'high: most users, or a change to default behaviour'. | Fix: Set impact to 'high' and replace its rationale with 'High. Microsoft says all Teams users are affected and the feature is enabled by default; existing channel notification settings are preserved.'
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The user setting the helpdesk checklist instructs readers to check appears in the controls table. | Found: Checklist: 'a complaint about missed posts is a user setting to check, not a fault'. The only controls-table row is 'Tenant-wide setting to enable, disable or preset users' centralised channel notification settings', with both sides null. | Fix: Replace the helpdesk bullet under At rollout with 'Brief the helpdesk that existing channel settings carry over.' This removes the setting check without adding a control row.
 -->

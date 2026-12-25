@@ -93,15 +93,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -206,9 +208,9 @@ cost: Medium. The roadmap item says a Microsoft 365 Copilot licence is required,
 impact: Medium. Licensed users start Facilitator, but Learn says unlicensed users in the same meeting can see its notes and responses, so everyone who attends affected meetings will notice it.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / applicability: Learn says disabling IsCollabMeetingNotesFluidEnabled turns off AI-generated meeting notes for every user. | Found: if you disable this setting, AI-generated notes for meetings is turned off for all users in your organization. | Fix: Keep the attribution to the Facilitator page, and add: 'The Loop policy page separately says the SharePoint property does not apply to collaborative meeting notes in Teams New Calendar; those use Cloud Policy.' Cite https://learn.microsoft.com/microsoft-365/loop/loop-components-configuration. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
-- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: The service description calls Microsoft 365 Copilot an add-on plan with specific licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Retain the service-description attribution and the GCC add-on model, but add: 'The linked Copilot licensing page also says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education plans.' Cite https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-licensing. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] Cost and licensing; rationale: cost / licensing: The service description calls Microsoft 365 Copilot an add-on plan with specific licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Retain the service-description attribution and add to Cost and licensing: 'The linked Copilot licensing page also says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education Microsoft 365 subscription plans.' Cite https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-licensing. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] Governance controls / Loop notes paragraph / applicability: Learn says disabling IsCollabMeetingNotesFluidEnabled turns AI-generated meeting notes off for every user. | Found: if you disable this setting, AI-generated notes for meetings is turned off for all users in your organization. | Fix: Keep the attribution to the Facilitator setup page and add: 'The Loop policy page separately says the SharePoint property does not apply to collaborative meeting notes in Teams New Calendar; those use Cloud Policy.' Cite https://learn.microsoft.com/microsoft-365/loop/loop-components-configuration. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
 -->

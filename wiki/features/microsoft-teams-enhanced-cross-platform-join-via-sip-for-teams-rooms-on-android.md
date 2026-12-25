@@ -109,10 +109,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -225,9 +227,9 @@ cost: Medium. Each room's resource account needs a Teams Rooms Pro licence, and 
 impact: Low. Only people using Android rooms where an admin has enabled SIP notice it: third-party meetings join over SIP, and join by ID fails for meetings without SIP.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] controls[3].note; Governance controls table / behaviour: Settings templates are another bulk configuration option. | Found: Settings templates let you define a named, reusable configuration that is assigned to specific devices or device groups. ... Navigate to: Settings > Device settings page > Templates (Preview) tab | Fix: Replace 'Bulk changes through Device settings jobs or templates.' in controls[3].note and the rendered table with 'Bulk changes through Device settings jobs or settings templates (Preview).' The Templates tab is labelled Preview at https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings. | Source: https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings
-- [supported, minor] Governance controls: local Android settings / admin-path: Android meeting platforms can be configured locally under More > Settings > Teams admin settings > Meetings. | Found: select More. ... Select Settings. ... Open Teams admin settings. Enter the device administrative credentials. ... Select Meetings. ... Select the toggle next to the third-party meeting providers you want to enable. | Fix: Replace the local route with 'More > Settings > Teams admin settings > Meetings > third-party meeting provider toggle', retaining the device administrative credentials requirement, as documented at https://learn.microsoft.com/microsoftteams/rooms/third-party-join. | Source: https://learn.microsoft.com/microsoftteams/rooms/third-party-join
+- [supported, minor] controls[3].note; Governance controls: local Android settings; Scope / admin-path: Android meeting platforms can also be configured locally under More > Settings > Teams admin settings > Meetings. | Found: select More. ... Select Settings. ... Open Teams admin settings. Enter the device administrative credentials. ... Select Meetings. ... Select the toggle next to the third-party meeting providers you want to enable. | Fix: Replace the local route with 'More > Settings > Teams admin settings > Meetings > third-party meeting provider toggle', retaining the device administrative credentials requirement, as documented at https://learn.microsoft.com/microsoftteams/rooms/third-party-join. | Source: https://learn.microsoft.com/microsoftteams/rooms/third-party-join
 -->

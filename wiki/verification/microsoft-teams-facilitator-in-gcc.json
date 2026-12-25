@@ -3,7 +3,7 @@
   "roadmapId": 577401,
   "title": "Microsoft Teams: Facilitator meeting agent for GCC",
   "status": "verified-with-gaps",
-  "date": "2026-12-17",
+  "date": "2026-12-25",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 64,
-    "confirmed": 64,
+    "claims": 73,
+    "confirmed": 73,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: the roadmap facts, app controls and licensing requirement are supported, and it correctly separates general Facilitator documentation from unresolved GCC details. Two minor qualifications would clarify differences between Microsoft's licensing and Loop policy pages.",
+  "summary": "The briefing matches the roadmap and supports its controls, licensing and general Facilitator behaviour with Microsoft documentation, while clearly separating the undocumented GCC details. Two minor qualifications are needed: the Loop policy exception for Teams New Calendar and the Copilot licensing page's alternative entitlement wording.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Microsoft plans to bring Facilitator to Microsoft Teams meetings in GCC.",
+      "claim": "The roadmap plans Facilitator for Microsoft Teams meetings in GCC.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Facilitator is coming to Microsoft Teams meetings in GCC.",
@@ -70,6 +70,17 @@
     },
     {
       "n": 5,
+      "where": "summary; licensing.notes; What's changing; Cost and licensing; rationale: cost",
+      "type": "record",
+      "claim": "The roadmap requires a Microsoft 365 Copilot licence to use Facilitator.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "A Microsoft 365 Copilot license is required to use Facilitator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -80,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: targetDate; summary; What's changing; Why it matters; Scope",
+      "n": 7,
+      "where": "summary; front matter: targetDate; What's changing; Why it matters; Scope",
       "type": "record",
-      "claim": "The roadmap target is December CY2026.",
+      "claim": "The roadmap target is December CY2026, presented as a target rather than a launch commitment.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"December CY2026\"",
@@ -91,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -102,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Desktop, Mac and Web platforms.",
+      "claim": "The roadmap platform list is Desktop, Mac and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
@@ -113,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "GCC is the only cloud listed in the roadmap record, which does not mention GCC High or DoD.",
+      "claim": "GCC is the only cloud listed in the roadmap record, which does not list GCC High or DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"GCC\"]",
@@ -124,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The roadmap provides no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -135,35 +146,24 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "summary; licensing.notes; Why it matters; Cost and licensing; Scope; rationale: cost",
+      "n": 12,
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap requires a Microsoft 365 Copilot licence to use Facilitator.",
+      "claim": "The roadmap modification timestamp is 2026-12-02T23:58:27.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "A Microsoft 365 Copilot license is required to use Facilitator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated the GCC-specific arrival default, so defaultState is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator GCC availability default enabled permissions limitations capabilities; \"Facilitator\" \"GCC\". Read facilitator-teams, app-centric-management and Microsoft Copilot service description; none states a GCC-specific arrival default. The roadmap gives none.",
+      "quote": "\"modified\": \"2026-12-02T23:58:27\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "summary; What's changing; Risk assessment; Governance controls; rationale: risk",
+      "where": "summary; What's changing; Open questions; rationale: risk",
       "type": "absence",
-      "claim": "Learn describes Facilitator generally but does not document GCC-specific behaviour, capabilities, identity, permissions or limitations.",
+      "claim": "Microsoft Learn has not documented GCC-specific Facilitator behaviour.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Facilitator GCC availability default enabled permissions limitations capabilities; \"Facilitator\" \"GCC\". Read Set up Facilitator in Microsoft Teams, Microsoft Copilot service description and Purview's Facilitator page; no GCC-specific Facilitator behaviour was stated.",
+      "quote": "Searched: \"Facilitator\" \"GCC\"; Facilitator Teams GCC availability default allowed license capabilities compliance identity permissions. Read Facilitator setup, Copilot service description and Purview Facilitator guidance; no GCC-specific Facilitator behaviour found.",
       "severity": null,
       "fix": null
     },
@@ -171,18 +171,29 @@
       "n": 14,
       "where": "What's changing",
       "type": "absence",
-      "claim": "The Microsoft Copilot service description contains no Facilitator row for GCC.",
+      "claim": "The Facilitator setup page describes Facilitator generally and does not mention GCC.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Facilitator in the full Microsoft Copilot service description at https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. Read its complete feature availability table; no Facilitator row appears.",
+      "quote": "Searched: \"Facilitator\" \"GCC\". Read the entire Set up Facilitator in Microsoft Teams page at https://learn.microsoft.com/microsoftteams/facilitator-teams; no GCC mention.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
       "where": "What's changing",
+      "type": "absence",
+      "claim": "The Microsoft Copilot service description has no Facilitator availability row for GCC.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Facilitator\" \"GCC\". Read the full Feature availability table in Microsoft Copilot at https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot; no Facilitator row.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn lists collaborative real-time notes in the Notes tab as generally available.",
+      "claim": "Learn lists collaborative, real-time notes in the Notes tab as generally available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "The following Facilitator capabilities are currently generally available: Collaborative, real-time notes editable by all participants via the Notes tab.",
@@ -190,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Learn lists AI-powered Q&A from meeting and web content as generally available.",
@@ -201,10 +212,21 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn lists timeline markers with midway and wrap-up reminders as generally available.",
+      "claim": "Learn lists visual timeline markers as generally available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "The following Facilitator capabilities are currently generally available: ... Visual timeline markers to track topics and time, with reminders at midway and wrap-up.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The timeline markers include reminders.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "Visual timeline markers to track topics and time, with reminders at midway and wrap-up.",
@@ -212,21 +234,21 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 20,
+      "where": "What's changing; Risk assessment / Autonomy & actions",
       "type": "behaviour",
-      "claim": "Learn lists Word document creation in or after meetings as generally available.",
+      "claim": "Learn lists Word document creation during or after a meeting as generally available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Word document creation in meeting or post meeting, for example \"@Facilitator, create a BRD based on this meeting for the executive review\".",
+      "quote": "The following Facilitator capabilities are currently generally available: ... Word document creation in meeting or post meeting",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "n": 21,
+      "where": "What's changing; Risk assessment / Autonomy & actions",
       "type": "behaviour",
-      "claim": "Learn lists Planner task tracking integration as public preview.",
+      "claim": "Planner task tracking integration is listed as public preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "The following Facilitator capabilities are currently in public preview: Task tracking integration with Planner.",
@@ -234,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "n": 22,
+      "where": "What's changing; Risk assessment / Autonomy & actions",
       "type": "behaviour",
-      "claim": "Learn lists PowerPoint deck creation as public preview.",
+      "claim": "PowerPoint deck creation is listed as public preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "The following Facilitator capabilities are currently in public preview: ... PowerPoint deck creation in meeting or post meeting",
@@ -245,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Open questions",
+      "n": 23,
+      "where": "What's changing; Risk assessment / Autonomy & actions; Open questions",
       "type": "record",
-      "claim": "The roadmap does not specify which of Learn's detailed capabilities will be available in GCC.",
+      "claim": "The roadmap does not specify which individually documented Facilitator capabilities will be available in GCC.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The Facilitator agent can help capture notes in real time, answers questions about the meeting, and help keep the agenda and discussion on track.",
@@ -256,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: At rollout",
+      "n": 24,
+      "where": "What's changing; Risk assessment / Data exposure; Governance guidance / At rollout",
       "type": "behaviour",
-      "claim": "All meeting users can see a user's communication with Facilitator.",
+      "claim": "All meeting users can view a user's communication with Facilitator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "If a user prompts Facilitator, all users can view that communication, just like if the user was talking with another person in the meeting chat.",
@@ -267,43 +289,175 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions; Scope; rationale: impact",
-      "type": "behaviour",
-      "claim": "Facilitator displays its responses in the meeting conversation for everyone, including unlicensed attendees, to see.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Facilitator then displays its response within the meeting's conversation for everyone to see. ... Unlicensed users can't prompt Facilitator, but they can see others' prompts to Facilitator and Facilitator's responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Learn describes Facilitator meeting data as stored in a .loop file.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Facilitator data in meetings is stored as a `.loop` file ... Facilitator live notes remain unaffected.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 25,
-      "where": "Risk assessment: Data exposure; Governance guidance: After rollout; rationale: risk",
+      "where": "What's changing; Why it matters; Risk assessment / Autonomy & actions",
       "type": "behaviour",
-      "claim": "The file is stored in the Meetings folder in the OneDrive of the user who initiated Facilitator.",
+      "claim": "Facilitator displays its response in the meeting conversation for everyone to see.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Facilitator data in meetings is stored as a `.loop` file in a OneDrive folder titled Meetings of the user who initiated Facilitator in Teams.",
+      "quote": "Facilitator then displays its response within the meeting's conversation for everyone to see.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Risk assessment: Data exposure",
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state on arrival in GCC is unknown; no source specifies GCC admin action or a change to existing behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Facilitator\" \"GCC\" default allowed availability compliance permissions. Read roadmap description, Facilitator setup and Copilot service description. General allowed-by-default wording is documented, but no GCC-specific arrival default or required admin action is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Learn says Facilitator is included with a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Facilitator is included with a Microsoft Copilot license and subject to available capacity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "Facilitator is subject to available capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Facilitator is included with a Microsoft Copilot license and subject to available capacity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "The Facilitator setup page requires an eligible Microsoft 365 base licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Users must meet all of the following requirements: ... An eligible Microsoft 365 base license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "The Facilitator setup page requires an eligible Microsoft Teams licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Have an eligible Microsoft Teams license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "The Facilitator setup page requires a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Have a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description calls Microsoft 365 Copilot an add-on plan with specific licensing prerequisites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
+      "severity": "minor",
+      "fix": "Retain the service-description attribution and add to Cost and licensing: 'The linked Copilot licensing page also says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education Microsoft 365 subscription plans.' Cite https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-licensing."
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The GCC briefing's licensing model is add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-licensing",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No Facilitator-specific price is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Facilitator pricing meter available capacity license cost; \"Facilitator\" \"capacity\" pricing; \"Facilitator\" \"price\" \"Teams\". Read Facilitator licensing, Copilot licensing and service description; no Facilitator-specific price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No Facilitator-specific meter is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Facilitator pricing meter available capacity license cost; \"Facilitator\" \"meter\" \"Teams\". Read Facilitator licensing, Copilot licensing and service description; returned meter excerpts describe other products, not a Facilitator-specific meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Learn publishes no Facilitator capacity figure or numeric explanation of available capacity.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Facilitator\" \"capacity\" pricing; Facilitator pricing meter available capacity license cost. Read Facilitator setup, Copilot licensing and service description; the Facilitator passage says 'subject to available capacity' without a numeric figure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; Risk assessment / Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Learn says Facilitator meeting data is treated as meeting transcript data.",
+      "claim": "Facilitator meeting data is stored in a .loop file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Facilitator data in meetings is stored as a .loop file",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment / Data exposure; Governance guidance / After rollout; rationale: risk",
+      "type": "behaviour",
+      "claim": "The meeting data file is stored in the OneDrive of the user who initiated Facilitator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Facilitator data in meetings is stored as a .loop file in a OneDrive folder titled Meetings of the user who initiated Facilitator in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment / Data exposure; Governance guidance / After rollout",
+      "type": "behaviour",
+      "claim": "The OneDrive folder is titled Meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "in a OneDrive folder titled Meetings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment / Data exposure",
+      "type": "behaviour",
+      "claim": "Facilitator meeting data is treated as meeting transcript data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "This data is treated as meeting transcript data.",
@@ -311,21 +465,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Why it matters; Risk assessment: Data exposure; Scope; Governance guidance: At rollout; rationale: impact",
-      "type": "behaviour",
-      "claim": "Unlicensed users can see Facilitator's meeting notes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Unlicensed users can see Facilitator's notes in meetings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout; Open questions; rationale: risk",
+      "n": 41,
+      "where": "Risk assessment / Data exposure; Governance guidance / Before rollout; rationale: risk",
       "type": "applicability",
-      "claim": "Facilitator's AI-generated meeting notes do not inherit the meeting's sensitivity label.",
+      "claim": "AI-generated meeting notes do not inherit the meeting's sensitivity label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "AI-generated notes for meetings don't inherit the meeting's sensitivity label",
@@ -333,21 +476,21 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment: Data exposure",
+      "n": 42,
+      "where": "Risk assessment / Data exposure",
       "type": "applicability",
       "claim": "A sensitivity label can be applied to the notes' Loop component in the Loop app or OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "however, a sensitivity label can be applied to the notes' Loop component in the Loop app or OneDrive.",
+      "quote": "a sensitivity label can be applied to the notes' Loop component in the Loop app or OneDrive.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
+      "n": 43,
+      "where": "Risk assessment / Data exposure; Governance guidance / After rollout",
       "type": "behaviour",
-      "claim": "Applying a sensitivity label to the notes outside Teams prevents the notes file from being accessed in Teams.",
+      "claim": "If a sensitivity label is applied to the notes outside Teams, the notes file cannot be accessed in Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "If a sensitivity label is applied to the notes outside of Teams, the note's file can't be accessed in Teams.",
@@ -355,8 +498,8 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Data exposure",
+      "n": 44,
+      "where": "Risk assessment / Data exposure",
       "type": "applicability",
       "claim": "Prevent copy and paste is not applied to Facilitator responses or AI-generated meeting notes.",
       "status": "supported",
@@ -366,8 +509,8 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Data exposure",
+      "n": 45,
+      "where": "Risk assessment / Data exposure",
       "type": "applicability",
       "claim": "Watermarks are not applied to Facilitator responses or AI-generated meeting notes.",
       "status": "supported",
@@ -377,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "n": 46,
+      "where": "Risk assessment / Data exposure; Governance guidance / Before rollout",
       "type": "applicability",
-      "claim": "Retention labels are not supported for cloud attachments in AI-generated notes.",
+      "claim": "Learn says retention labels are not supported for cloud attachments in AI-generated notes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "Retention labels aren't supported for cloud attachments in AI-generated notes.",
@@ -388,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout; Open questions; rationale: risk",
+      "n": 47,
+      "where": "Risk assessment / Data exposure; Governance guidance / Before rollout; Open questions; rationale: risk",
       "type": "applicability",
-      "claim": "Facilitator meeting notes are not automatically collected as cloud attachments in Microsoft Purview eDiscovery.",
+      "claim": "Facilitator AI-generated meeting notes are not automatically collected as cloud attachments in Microsoft Purview eDiscovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "Facilitator's AI-generated notes for meetings aren't automatically collected as cloud attachments in Microsoft Purview eDiscovery because it isn't currently supported.",
@@ -399,20 +542,53 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Security & identity; Scope; Governance guidance: Before rollout; rationale: impact",
-      "type": "licensing",
-      "claim": "Only licensed users can initiate Facilitator.",
+      "n": 48,
+      "where": "Risk assessment / Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether these generally documented Facilitator limits apply unchanged in GCC.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Only licensed userscan initiate Facilitator.",
+      "source": null,
+      "quote": "Searched: \"Facilitator\" \"GCC\"; \"Facilitator\" \"GCC\" default allowed availability compliance permissions. Read Facilitator setup and Purview Facilitator guidance; neither specifies GCC applicability of the meeting-notes limitations.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Security & identity; Scope",
+      "n": 49,
+      "where": "Risk assessment / Security & identity; Scope; Governance guidance / Before rollout; rationale: impact",
+      "type": "licensing",
+      "claim": "Only licensed users can initiate Facilitator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Only licensed users can initiate Facilitator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Why it matters; Risk assessment / Data exposure; Scope; Governance guidance / At rollout; rationale: impact",
       "type": "behaviour",
+      "claim": "Unlicensed meeting users can see Facilitator's notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Unlicensed users can see Facilitator's notes in meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Why it matters; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "Unlicensed users can see Facilitator's responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Unlicensed users can't prompt Facilitator, but they can see others' prompts to Facilitator and Facilitator's responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment / Security & identity; Scope",
+      "type": "availability",
       "claim": "Facilitator is not supported in 1:1 chats.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
@@ -421,9 +597,9 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "behaviour",
+      "n": 53,
+      "where": "Risk assessment / Security & identity; Scope",
+      "type": "availability",
       "claim": "Facilitator is not supported in group chats.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
@@ -432,9 +608,9 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "behaviour",
+      "n": 54,
+      "where": "Risk assessment / Security & identity; Scope",
+      "type": "availability",
       "claim": "Facilitator is not supported in external chats and meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
@@ -443,9 +619,9 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Security & identity; Scope; Governance controls",
-      "type": "behaviour",
+      "n": 55,
+      "where": "Risk assessment / Security & identity; Scope",
+      "type": "applicability",
       "claim": "Loop experiences in Teams must be turned on to use Facilitator in meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
@@ -454,10 +630,21 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Change & support; controls[0].note; Governance controls",
+      "n": 56,
+      "where": "Risk assessment / Security & identity",
+      "type": "absence",
+      "claim": "Microsoft has not documented GCC-specific Facilitator identity or permission behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Facilitator Teams GCC availability default allowed license capabilities compliance identity permissions; \"Facilitator\" \"GCC\". Read Facilitator licensing and permission requirements and Purview Facilitator guidance; no GCC-specific identity or permission behaviour found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].note; Risk assessment / Change & support; Governance controls",
       "type": "default",
-      "claim": "The general Facilitator documentation says the app is allowed by default.",
+      "claim": "Learn says the Facilitator app is allowed by default in its general setup guidance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "Facilitator is allowed by default.",
@@ -465,8 +652,8 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Change & support; Governance controls",
+      "n": 58,
+      "where": "Risk assessment / Change & support; Governance controls",
       "type": "applicability",
       "claim": "If all apps are blocked for the organisation, Facilitator is also blocked.",
       "status": "supported",
@@ -476,21 +663,21 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Change & support; Governance controls",
+      "n": 59,
+      "where": "Risk assessment / Change & support; Governance controls",
       "type": "applicability",
-      "claim": "Learn names IsCollabMeetingNotesFluidEnabled as the Loop control for AI-generated meeting notes.",
+      "claim": "Loop experiences in Teams control AI-generated meeting notes through IsCollabMeetingNotesFluidEnabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Loop experiences in Teams control AI-generated notes for meetings, which are enabled by default. You can manage this control using the `IsCollabMeetingNotesFluidEnabled` setting in PowerShell.",
+      "quote": "Loop experiences in Teams control AI-generated notes for meetings, which are enabled by default. You can manage this control using the IsCollabMeetingNotesFluidEnabled setting in PowerShell.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Risk assessment: Change & support; Governance controls",
+      "n": 60,
+      "where": "Risk assessment / Change & support; Governance controls",
       "type": "applicability",
-      "claim": "IsCollabMeetingNotesFluidEnabled applies to the entire tenant.",
+      "claim": "IsCollabMeetingNotesFluidEnabled applies tenant-wide.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "This setting applies to your entire tenant",
@@ -498,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Change & support; Governance controls",
+      "n": 61,
+      "where": "Risk assessment / Change & support; Governance controls",
       "type": "applicability",
-      "claim": "IsCollabMeetingNotesFluidEnabled cannot be configured at the user level.",
+      "claim": "IsCollabMeetingNotesFluidEnabled cannot be configured at user level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "This setting applies to your entire tenant and can't be configured at the user level.",
@@ -509,120 +696,21 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Governance controls",
+      "n": 62,
+      "where": "Governance controls / Loop notes paragraph",
       "type": "applicability",
-      "claim": "Learn says disabling IsCollabMeetingNotesFluidEnabled turns off AI-generated meeting notes for every user.",
+      "claim": "Learn says disabling IsCollabMeetingNotesFluidEnabled turns AI-generated meeting notes off for every user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "if you disable this setting, AI-generated notes for meetings is turned off for all users in your organization.",
       "severity": "minor",
-      "fix": "Keep the attribution to the Facilitator page, and add: 'The Loop policy page separately says the SharePoint property does not apply to collaborative meeting notes in Teams New Calendar; those use Cloud Policy.' Cite https://learn.microsoft.com/microsoft-365/loop/loop-components-configuration."
+      "fix": "Keep the attribution to the Facilitator setup page and add: 'The Loop policy page separately says the SharePoint property does not apply to collaborative meeting notes in Teams New Calendar; those use Cloud Policy.' Cite https://learn.microsoft.com/microsoft-365/loop/loop-components-configuration."
     },
     {
-      "n": 46,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Facilitator is included with a Microsoft Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Facilitator is included with a Microsoft Copilot license",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "licensing.notes; Cost and licensing; Open questions",
-      "type": "licensing",
-      "claim": "Facilitator entitlement is subject to available capacity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Facilitator is included with a Microsoft Copilot license and subject to available capacity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "Learn lists an eligible Microsoft 365 base licence as a user prerequisite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Users must meet all of the following requirements: ... An eligible Microsoft 365 base license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "Learn lists an eligible Microsoft Teams licence as a user prerequisite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Have an eligible Microsoft Teams license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "Learn lists a Microsoft Copilot licence as a user prerequisite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Have a Microsoft Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The service description calls Microsoft 365 Copilot an add-on plan with specific licensing prerequisites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
-      "severity": "minor",
-      "fix": "Retain the service-description attribution and the GCC add-on model, but add: 'The linked Copilot licensing page also says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education plans.' Cite https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-licensing."
-    },
-    {
-      "n": 52,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a Facilitator-specific price.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator licensing available capacity price meter capacity limit; \"Facilitator\" \"capacity\" \"pricing\". Read Facilitator licensing requirements, Microsoft Copilot service description and What you need to use Microsoft Copilot; no Facilitator-specific price was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a Facilitator-specific meter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator licensing available capacity price meter capacity limit; \"Facilitator\" \"capacity\" \"pricing\". Read Facilitator licensing requirements, Microsoft Copilot service description and Copilot licensing page; no Facilitator-specific meter was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published a Facilitator capacity figure or quantified the phrase available capacity.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator licensing available capacity price meter capacity limit; \"Facilitator\" \"capacity\" \"pricing\". Read Facilitator licensing requirements, Microsoft Copilot service description and Copilot licensing page; none quantifies Facilitator's available capacity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[0].ui; summary; Governance controls; Governance guidance: At rollout",
+      "n": 63,
+      "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "Facilitator can be allowed or blocked through Teams admin center > Teams apps > Manage apps > Facilitator > actions menu > Allow or Block.",
+      "claim": "The allow/block control is in Teams admin center > Teams apps > Manage apps > Facilitator > actions menu > Allow or Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "In the left rail navigation, select Teams apps > Manage apps. ... Select Facilitator from the app list. ... In the actions menu, select Allow or Block.",
@@ -630,21 +718,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[0].api",
+      "n": 64,
+      "where": "controls[0].api; controls[0].note; Governance controls",
       "type": "command",
-      "claim": "The MicrosoftTeams module documents Update-M365TeamsApp -Id <app id> -IsBlocked $true for changing app state.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Module: MicrosoftTeams PowerShell module. ... This cmdlet allows administrators to modify app state ... Example 3: Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[0].note",
-      "type": "behaviour",
-      "claim": "The Update-M365TeamsApp reference describes its -IsBlocked $true example as unblocking an app.",
+      "claim": "Update-M365TeamsApp -Id <app id> -IsBlocked $true sets app state; the cited reference describes this example as unblocking.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
       "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true ... Unblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b).",
@@ -652,10 +729,10 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "controls[1].ui; Governance guidance: Before rollout; Governance guidance: At rollout",
+      "n": 65,
+      "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "Facilitator availability is managed through Teams apps > Manage apps > Facilitator > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to.",
+      "claim": "The users/groups availability path runs from Teams apps > Manage apps > Facilitator through Users and groups, Availability, Edit availability and Available to.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "Select the Users and groups tab. Under Select to manage who this app is installed for or available to in your organization, select Availability. Select Edit availability. Select the required option from Available to menu.",
@@ -663,19 +740,19 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 66,
       "where": "controls[1].api",
       "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone changes the app availability to Everyone.",
+      "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone changes the app's availability to Everyone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone ... Updates the availability value for Bookings app ... to Everyone.",
+      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone ... Updates the availability value for Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b) to Everyone.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[1].note",
+      "n": 67,
+      "where": "controls[1].note; Governance controls",
       "type": "behaviour",
       "claim": "App availability changes take up to 24 hours to take effect.",
       "status": "supported",
@@ -685,8 +762,8 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[1].note",
+      "n": 68,
+      "where": "controls[1].note; Governance controls",
       "type": "behaviour",
       "claim": "In rare cases, availability changes take up to six days to reflect in the client.",
       "status": "supported",
@@ -696,21 +773,21 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Learn instructs administrators to manage Facilitator in the Teams admin center using Teams admin credentials.",
+      "n": 69,
+      "where": "controls[1].note; Governance controls; Governance guidance / Before rollout and At rollout",
+      "type": "applicability",
+      "claim": "Learn names app centric management for assigning Facilitator availability to users and groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Sign in to the Teams admin center with your Teams admin credentials.",
+      "quote": "You can then assign the policy to your entire tenant or to a select group of users. Follow the instructions at Add or modify app availability for users to assign the policy to users using app-centric management.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Governance controls",
+      "n": 70,
+      "where": "Governance controls / unified app management paragraph",
       "type": "applicability",
-      "claim": "Tenants not migrated to unified app management must also allow the app under Integrated apps in the Microsoft 365 admin center.",
+      "claim": "Tenants not migrated to unified app management must allow the app in Teams admin center and under Integrated apps in Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "If your organization isn't migrated to unified app management, allow apps and Copilot agents in Teams admin center and under the Integrated apps page in Microsoft 365 admin center.",
@@ -718,19 +795,41 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Governance controls",
+      "n": 71,
+      "where": "Governance controls / unified app management paragraph",
       "type": "applicability",
-      "claim": "Tenants migrated to unified app management can allow apps in either the Teams admin center or Integrated apps in the Microsoft 365 admin center.",
+      "claim": "Tenants migrated to unified app management can allow the app in either admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "If your organization is migrated to unified app management, allow apps and Copilot agents in Teams admin center or under the Integrated apps page in Microsoft 365 admin center.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Scope",
+      "type": "role",
+      "claim": "Admins manage Facilitator in Teams admin center using Teams admin credentials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Sign in to the Teams admin center with your Teams admin credentials.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls / GCC qualification",
+      "type": "absence",
+      "claim": "The documented Facilitator allow/block and availability controls are not specifically confirmed for GCC.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Facilitator\" \"GCC\" default allowed availability compliance permissions. Read Facilitator setup, app centric management and Update-M365TeamsApp; they document the controls generally but do not confirm Facilitator-specific GCC applicability.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-17T03:44:37.147Z",
+    "at": "2026-12-25T13:40:05.932Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -862,6 +961,12 @@
     {
       "date": "2026-12-03",
       "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
+      "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"
     }

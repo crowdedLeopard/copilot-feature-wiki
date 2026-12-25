@@ -114,15 +114,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "verified-with-gaps"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -219,4 +221,10 @@ Where **Unanswered** is chosen, the destination is the user's own unanswered cal
 risk: Low. The documented default is RegularIncoming, so routing is unchanged until an admin picks voicemail or unanswered settings; the exposure that remains is legitimate external callers being diverted.
 cost: Low. Microsoft lists Redirect external phone calls with Teams Enterprise plus Teams Phone, which phone-number users already need; the cost known is admin time, and the Routing inbound calls page names no separate charge.
 impact: Low. Only users covered by a calling policy that an admin changes notice different routing; nobody is affected until then, and the change is made by Teams admins.
+-->
+
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].note; Governance controls table / behaviour: The PSTN control note describes forwarding precedence in abbreviated form, without repeating the body's Unanswered-or-Voicemail qualification. | Found: Setting this parameter to Unanswered or Voicemail will have precedence over other call forwarding settings like call forward/simultaneous ringing to delegate, call groups, or call forwarding. | Fix: In controls[0].note and the matching table note, replace 'Takes precedence over call forwarding, call groups and delegate ringing.' with 'Unanswered and Voicemail take precedence over call forwarding, call groups and delegate ringing.' The body already gives this qualification correctly. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps
 -->

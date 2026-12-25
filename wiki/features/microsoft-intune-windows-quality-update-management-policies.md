@@ -88,15 +88,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 81
+  claims: 98
+  confirmed: 98
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -203,9 +205,9 @@ cost: Low. Learn names Microsoft Intune Plan 1 and a Windows licence with the Au
 impact: Medium. Intune and update administrators set the policies; users on assigned Windows devices notice only when and whether updates arrive and when restarts follow.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: Roadmap item 501449 has the same title and describes the equivalent capability. | Found: "id": 501449, "title": "Microsoft Intune: Windows Quality Update management policies" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=501449 to sources with title 'Microsoft 365 Roadmap 501449' and kind roadmap, supporting the comparison and its cloud and preview facts.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The creation route is Microsoft Intune admin center > Devices > Manage updates > Windows updates > Quality updates > Create > Windows quality update policy > Settings. | Found: Under Settings, choose your approval method configuration for security updates, non-security updates, and out-of-band updates. If you choose automatic approval, select Make updates available after. | Fix: Extend controls[0].ui.path and the corresponding rendered table path to 'Devices > Manage updates > Windows updates > Quality updates > Create > Windows quality update policy > Settings > Make updates available after'. Retain the note that approval methods are chosen under Settings. | Source: https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview
+- [supported, minor] What's changing; Scope; Open questions / record: Item 501449 has the same title and describes the equivalent capability. | Found: "id": 501449, "title": "Microsoft Intune: Windows Quality Update management policies"; "description": "Manage individual Windows quality updates including non-Security and out of band updates." | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=501449 to sources with title 'Microsoft 365 Roadmap 501449' and kind 'roadmap', supporting the comparison, cloud and preview facts verified in raw/roadmap/items/501449.json.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The creation route is Microsoft Intune admin center > Devices > Manage updates > Windows updates > Quality updates > Create > Windows quality update policy > Settings. | Found: Select Devices > Manage updates > Windows updates > Quality updates. Select Create. Select Windows quality update policy. Under Settings, choose your approval method configuration | Fix: Extend controls[0].ui.path and its rendered table path to 'Devices > Manage updates > Windows updates > Quality updates > Create > Windows quality update policy > Settings > Make updates available after'. Retain the note that approval methods are chosen under Settings. | Source: https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview
 -->

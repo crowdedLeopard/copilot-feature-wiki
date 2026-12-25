@@ -151,15 +151,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 120 statements not yet confirmed"
 version: 8
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 113
-  confirmed: 112
+  claims: 120
+  confirmed: 119
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -276,10 +278,10 @@ cost: Medium. Each analysed desk needs a Microsoft Teams Shared Space or Shared 
 impact: Low. Administrators and portal role holders see the analytics; the roadmap item and Microsoft's notice describe no change for people who book desks.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: each desk needs exactly one licence / licensing: The Places desk purchasing page says each desk needs exactly one licence to unlock reservation, auto-release/check-in and analytics. | Found: each desk needs exactly one license to unlock three capabilities: reservation, auto-release/check-in, and analytics. | Fix: After this sentence, add: 'The separate Places license requirements page says rooms and desks do not need their own space licence for occupancy reports once the building meets its Places analytics licensing requirements.' Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements#places-analytics-license-requirements. This reports the differing Places guidance without replacing the roadmap's Pro Management portal licensing condition. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks
-- [supported, minor] Cost and licensing: single-space licence scope / licensing: Single-space licences are for desks. | Found: A free sub-SKU, three per paid license. Assignable only to desks; Teams devices will not accept it. | Fix: Replace 'Single-space licences are for desks' with 'The Places desk purchasing page describes single-space licences as assignable only to desks; the Teams Shared Space licensing page and Places license requirements page also permit BYOD rooms.' The latter states 'MTSS-SS licenses can be used with BYOD rooms or individual desks, but not with common area phones' at https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements; all three pages are already cited. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist's instruction to check the Desks usage report has a matching controls-table row. | Found: Open Analytics & Reports > Reports > Desks usage and compare figures with bookings for a sample of desks, allowing for the 8:00 AM to 5:00 PM weekday window. The controls table has no Desks usage report row. | Fix: Remove the 'Open Analytics & Reports > Reports > Desks usage and compare figures with bookings for a sample of desks, allowing for the 8:00 AM to 5:00 PM weekday window' checklist bullet. Keep the existing report path and measurement window in What's changing; do not add a control row.
+- [supported, minor] Cost and licensing / licensing: The Places desk licensing page says each desk needs exactly one licence to unlock analytics. | Found: each desk needs exactly one license to unlock three capabilities: reservation, auto-release/check-in, and analytics. | Fix: After this sentence add: 'The separate Places license requirements page says that when a building meets its Places analytics licensing requirements, occupancy reports work for every room, desk pool and desk in that building without each space needing its own licence.' Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements#places-analytics-license-requirements. Keep the roadmap's separate Pro Management portal licensing condition. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks
+- [supported, minor] Cost and licensing / licensing: Single Space licences are for desks. | Found: A free sub-SKU, three per paid license. Assignable only to desks; Teams devices will not accept it. | Fix: Replace 'Single-space licences are for desks' with 'The Places desk purchasing page describes single-space licences as assignable only to desks; the Teams Shared Space licensing page and the Places license requirements page also allow them for BYOD rooms.' Cite the already listed https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license and https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist tells readers to check the Desks usage report, but the controls table has no corresponding report row. | Found: Open Analytics & Reports > Reports > Desks usage and compare figures with bookings for a sample of desks, allowing for the 8:00 AM to 5:00 PM weekday window. The table lists licensing, ingestion, roles, peripherals, client collection, buildings and a dedicated-switch gap, but no report row. | Fix: Remove the After rollout bullet 'Open Analytics & Reports > Reports > Desks usage and compare figures with bookings for a sample of desks, allowing for the 8:00 AM to 5:00 PM weekday window.' Keep the verified report path and measurement window in What's changing; do not add a controls-table row.
 -->

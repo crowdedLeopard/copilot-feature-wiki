@@ -88,16 +88,18 @@ changes:
     note: "The roadmap's general availability target moved to February CY2027 and now matches MC1562278's early February 2027 start; controls and licensing re-checked in December 2026."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
 version: 8
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "verified-with-gaps"
+  date: "2026-12-25"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
-  unconfirmed: 0
+  claims: 53
+  confirmed: 52
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "06f73cd36eabe226faca87e8b86d0634"
@@ -189,4 +191,10 @@ Because the notice describes the mode as a user's choice from the compose box, t
 risk: Low. Users choose the mode themselves in the compose box, and Microsoft's notice MC1562278 describes user-selected message authoring, identifies no new data source and identifies no compliance considerations.
 cost: Low. The only cost the sources show is admin and service desk time; Teams already needs a Teams licence per user, and no licence or meter specific to this feature is published.
 impact: Low. Nothing changes for a user until they select Format in Markdown, so mainly people who choose to write in Markdown will notice; the choice is then remembered across chats and channels.
+-->
+
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Change & support; Open questions / record: The rollout dates have moved several times. | Found: Searched: MC1562278 Microsoft Teams expanded Markdown compose rollout timeline updates December 2026 November 2026. Read supplied MC1562278 and Learn search excerpts from Teams admin release notes and developer announcements; no repeated-revision history found. | Fix: In Change & support, replace 'The rollout has moved several times' with 'The notice gives revised rollout dates'. In Open questions, remove ', given the notice's dates have moved several times'. The supplied MC1562278 supports a revision, not the number of revisions.
 -->

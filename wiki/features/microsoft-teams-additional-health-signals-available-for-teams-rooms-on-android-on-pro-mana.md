@@ -96,17 +96,19 @@ changes:
     note: "Status moved to Launched; re-checked the signal, licensing and integration pages, added how each severity affects room health, and corrected webhook availability to Commercial and GCC."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 111 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 92
+  claims: 111
+  confirmed: 110
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "03e368948cd2db5843bc6191eee5c965"
 ---
@@ -212,8 +214,11 @@ cost: Low. Pro Management is part of the Teams Rooms Pro licence rooms already n
 impact: Low. Room administrators and IT support see the new signals and incidents; meeting participants are not described as affected.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls; Governance guidance / admin-path: The webhook subscription path is Settings > Integrations > Create Incident Webhook > General > Event Subscription > Room group selection > Signals selection in the Pro Management portal. | Found: In the left navigation select **Settings** then **Integrations**. 3. Select **Create Incident Webhook**. A wizard is presented to step through creating the webhook subscription. | Fix: Keep the cited path, but add to the webhook row's note: "The webhook authentication guide calls the create button 'Add incident webhook'." Cite https://learn.microsoft.com/microsoftteams/rooms/pmp-webhook-auth, whose Option B instructions use that alternative label for the same route. | Source: https://learn.microsoft.com/microsoftteams/rooms/pmp-incident-webhook-integration
+- [supported, minor] controls[1].ui; Governance controls; Governance guidance / admin-path: The webhook path is Settings > Integrations > Create Incident Webhook > General > Event Subscription > Room group selection > Signals selection. | Found: select Settings then Integrations. ... Select Create Incident Webhook. ... Under General ... Event Subscription ... Room group selection ... Signals selection | Fix: Keep the path, but add to controls[1].note: "The webhook authentication guide calls the create button 'Add incident webhook'." Cite https://learn.microsoft.com/microsoftteams/rooms/pmp-webhook-auth, whose Option B instructions say Settings > Integrations > Add incident webhook. | Source: https://learn.microsoft.com/microsoftteams/rooms/pmp-incident-webhook-integration
+- [supported, minor] controls[1].note; Scope; Governance controls / availability: The incident webhook is available in Commercial and GCC. | Found: Only available in Commercial and Government Community Cloud (GCC). | Fix: Add to the existing webhook availability sentence and controls[1].note: "The webhook guide lists Commercial and GCC, but the Teams Device feature comparison marks Webhook Incident Integration unavailable in its GCC tab." Cite https://learn.microsoft.com/microsoftteams/rooms/teams-devices-feature-comparison#tab/GCC. | Source: https://learn.microsoft.com/microsoftteams/rooms/pmp-incident-webhook-integration
+- [supported, minor] controls[2].note; Governance controls / role: The ServiceNow integration article requires an assigned Service Administrator role. | Found: You must have an assigned Service Administrator role. | Fix: Replace the ServiceNow role wording in controls[2].note and Governance controls with: "The ServiceNow article names an assigned Service Administrator role; the portal RBAC table instead lists Global Administrator and Teams Administrator with View and Modify for Settings > ServiceNow." Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac. | Source: https://learn.microsoft.com/microsoftteams/rooms/microsoft-teams-rooms-configure-servicenow
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The licensing checklist step has no corresponding control row. | Found: Before rollout: "Check which Android rooms hold Teams Rooms Pro licences, using the License Type column". The table contains only signal enablement, incident webhook subscriptions and ServiceNow enablement. | Fix: The Before rollout licensing-inventory check has no corresponding controls-table row. Remove that checklist bullet; do not add a new control row.
 -->

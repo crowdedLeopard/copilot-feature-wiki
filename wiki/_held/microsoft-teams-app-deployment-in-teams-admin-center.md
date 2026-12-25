@@ -95,18 +95,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 66 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-17"
+  status: "held"
+  date: "2026-12-25"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  claims: 66
+  confirmed: 62
+  unconfirmed: 1
+  contradicted: 3
+  attempts: 1
   hash: "cba26cfe1d9a4cfeaa3b31a14329c9e2"
 ---
 
@@ -199,11 +201,15 @@ cost: Low. Teams Apps is listed in Teams Business and Enterprise plans; the only
 impact: Low. Teams administrators notice the new screens; users notice only when an administrator installs, or stops installing, an app for them.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] front matter: defaultState / default: The new per-app installation control has a documented on default. | Found: Searched: Teams app centric installation default AppInstallType preinstall admin setting. Read install-teams-apps, app-centric-management and Update-M365TeamsApp; automatic migration and app availability defaults do not establish the installation control's default. | Fix: Set defaultState to unknown. Add: 'Microsoft does not state the initial setting of the new per-app installation control.' Keep automatic app centric management migration as a separate documented fact; it does not establish this control's default.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Risk assessment: Data exposure / applicability: An allowed app with granted consent can access the specified organisational resources for the users for whom it is allowed. | Found: The app now has access to the specified resources for all users in your organization for whom the app is allowed. | Fix: Cite https://learn.microsoft.com/microsoftteams/manage-consent-app-permissions for the data-exposure sentence's premise about access to consented organisational resources. | Source: https://learn.microsoft.com/microsoftteams/manage-consent-app-permissions
 - [supported, minor] Cost and licensing: Indirect costs / licensing: An individual Teams app may require a publisher subscription or licence separate from the installation setting. | Found: Some Teams apps require purchasing a service subscription to use app functionality. These service subscriptions are called Software as a Service (SaaS) offers. | Fix: Cite https://learn.microsoft.com/microsoftteams/purchase-third-party-apps for the sentence about an individual app carrying its own publisher licence. | Source: https://learn.microsoft.com/microsoftteams/purchase-third-party-apps
-- [supported, minor] Governance controls: final sentence / behaviour: Purview Audit (Standard) keeps records for 90 days. | Found: In Audit (Standard), records are retained for 90 days, which means you can search for activities that occurred within the past three months. | Fix: Replace the sentence with: 'The Teams app-audit page still states 90 days, but the Purview auditing overview states that Audit (Standard) logs generated on or after October 17, 2023 have a default retention of 180 days.' Cite https://learn.microsoft.com/purview/audit-solutions-overview#audit-standard alongside the Teams audit page; both pages were read in this check. | Source: https://learn.microsoft.com/microsoftteams/audit-app-management-activities
-- [contradicted, minor] Governance guidance; Governance controls table / consistency: All controls that the governance checklist tells readers to check or use appear in the controls table. | Found: Checklist: 'Leave Pinned apps in app setup policies, and check that each pinned app is also installed for the same users'; 'Search Microsoft Purview Audit'. Table: per-app installation, app availability, and legacy Installed apps only. | Fix: Remove the checklist bullets beginning 'Leave Pinned apps in app setup policies' and 'Search Microsoft Purview Audit' to reconcile the checklist with the existing table without adding control rows. Retain the supported explanatory prose about pinning and audit events.
+- [supported, minor] Governance controls: final sentence / behaviour: Purview Audit (Standard) keeps records for 90 days. | Found: In Audit (Standard), records are retained for 90 days, which means you can search for activities that occurred within the past three months. | Fix: Replace the sentence with: 'The Teams app-audit page still states 90 days, but the Purview auditing overview states that Audit (Standard) logs generated on or after October 17, 2023 have a default retention of 180 days.' Cite https://learn.microsoft.com/purview/audit-solutions-overview#audit-standard alongside the Teams audit page. | Source: https://learn.microsoft.com/microsoftteams/audit-app-management-activities
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist asks readers to check pinned apps, but the controls table has no pinning row. | Found: Checklist: 'Leave Pinned apps in app setup policies, and check that each pinned app is also installed for the same users.' Table: per-app installation, app availability, and legacy Installed apps only. | Fix: Remove the checklist bullet beginning 'Leave Pinned apps in app setup policies' to reconcile the checklist with the existing table without adding a row. Retain the supported explanatory prose about pinning.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks readers to search Purview Audit, but the controls table has no audit-search row. | Found: Checklist: 'Search Microsoft Purview Audit for Installed app (AppInstalled) and Uninstalled app (AppUninstalled) activity'. Table: per-app installation, app availability, and legacy Installed apps only. | Fix: Remove the checklist bullet beginning 'Search Microsoft Purview Audit' to reconcile the checklist with the existing table without adding a row. Retain the supported explanatory prose about audit events.
+- [contradicted, minor] front matter: action; What's changing / consistency: The prepare action rating understates a rolling-out replacement with medium risk and an installation decision to take. | Found: action: prepare; risk: medium; status: rolling-out. What's changing: 'no new additions are permitted' and 'your policy settings will not be automatically migrated to the new experience'. | Fix: Set action to act-now: the roadmap still says Rolling out, the replacement changes existing administration without an opt-in, and the page rates the risk medium and asks administrators to rebuild installation assignments.
 -->

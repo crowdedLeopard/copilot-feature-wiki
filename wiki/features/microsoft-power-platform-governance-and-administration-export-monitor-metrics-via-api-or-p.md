@@ -83,16 +83,18 @@ changes:
     note: "Corrected: Learn now documents the pac monitoring-hub export-metrics command; added the Managed Environment prerequisite and set licensing to included through Managed Environments entitlements."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 86 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "verified-with-gaps"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
-  unconfirmed: 0
+  claims: 86
+  confirmed: 85
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "4afd156a49a43d65f77ba77f9f985af9"
@@ -189,4 +191,10 @@ Access to the export follows from holding a qualifying admin role, and Monitor d
 risk: Low. Export is a pull that only tenant-level admins can make, and it returns daily aggregates rather than sessions or raw events; the exposure is in the copies your organisation stores.
 cost: Low. The Power Platform export page requires a Managed Environment, which is included in qualifying standalone licences such as Power Apps Premium and Power Automate Premium; no export-specific meter is published, and tenant-level analytics is free. Other known costs are admin time and your own storage and ingestion.
 impact: Low. Only Power Platform and tenant administrators call the export; makers and users see no change.
+-->
+
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Change & support / behaviour: Exports are the only copy of older history. | Found: Searched: "Monitor" "older history" "export" "Power Platform". Read both export pages, Monitor overview and tenant-level analytics. They establish retention, deletion and external storage, but do not establish exports as the only possible copy of older history. | Fix: Replace the bullet with: "Turning off tenant-level analytics permanently deletes the tenant-level aggregated data." Remove the clause "so exports are the only copy of older history".
 -->

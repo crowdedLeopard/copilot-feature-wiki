@@ -116,17 +116,19 @@ changes:
     note: "Corrected the sovereign-cloud target on Learn's EWS deprecation page from Q4 CY2026 to Q1 CY2027 in What's changing, the After rollout checklist and Open questions."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "verified-with-gaps"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 86
+  confirmed: 85
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "ddc1fa86ded33d236d6ba9b0dcce5a03"
 ---
@@ -224,4 +226,10 @@ Application access to the Graph mailbox APIs is governed by the Graph permission
 risk: Medium. EWS starts to be disabled globally in October 2026, while Learn's Graph reference currently marks the archive-capable mailbox APIs as unavailable in US Government L4 and L5 (DOD), so EWS-based archive tools in GCC High and DoD may have no Graph route yet.
 cost: Low. The cost the sources show is developer, vendor and admin time to migrate; archive mailboxes need an Exchange Online Archiving entitlement, and no licence or meter specific to these APIs is published.
 impact: Medium. Administrators, developers and vendors of EWS-based eDiscovery, export and records tools notice first; end users notice only if one of those tools stops working.
+-->
+
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] front matter: action / consistency: The prepare action rating understates the urgency of a medium-risk forced migration whose documented EWS disablement window has already begun. | Found: action: prepare; risk: medium; This is a migration deadline more than an optional feature. ... Microsoft's timeline has EWS disabling from October 2026, before this item's December CY2026 target. | Fix: Change action from 'prepare' to 'act-now': on the 25 December 2026 run date, the documented automatic EWS disablement window has begun, the archive target is this month, and the briefing identifies a medium-risk migration decision and an EWS control.
 -->

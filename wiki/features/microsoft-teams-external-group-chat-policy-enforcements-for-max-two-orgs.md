@@ -94,17 +94,19 @@ changes:
     note: "Corrected how domain settings apply (a custom policy's domain list takes precedence over organisation settings), removed an unsupported data statement, completed the domain allow-list path and set licensing to included with Teams."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "verified-with-gaps"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 41
-  confirmed: 41
+  confirmed: 39
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 2
   attempts: 0
   hash: "454bcd763806eca620cb8c6e58e8b458"
 ---
@@ -196,4 +198,11 @@ The bilateral chat page reaches the policies under External access > Policies, w
 risk: Low. This is a new restriction that applies only to users an administrator assigns a policy with it turned on; the PowerShell setting defaults to False, so external group chats carry on as today if nobody acts.
 cost: Low. The only cost the sources show is admin time to create and assign external access policies; Microsoft publishes no licence statement specific to the bilateral chat policy.
 impact: Low. Only users assigned the policy notice it, but they are removed from existing external group chats that span more than two organisations.
+-->
+
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks readers to check assignments with Get-CsUserPolicyAssignment, but the controls table contains no assignment-verification control. | Found: Checklist: Check each assignment with Get-CsUserPolicyAssignment. Table: the assignment row provides Grant-CsExternalAccessPolicy, not assignment verification. | Fix: Remove the checklist bullet 'Check each assignment with Get-CsUserPolicyAssignment.' It names an assignment-verification control that has no table row.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks readers to check custom-policy domain settings, but the table represents only organisation-level domain settings. | Found: Checklist: check the custom policy when assigned, otherwise the organisation settings. Table row 3: Organisation-wide external access setting; scope tenant. | Fix: Replace the second Before rollout bullet with 'Confirm tenant-wide external access is turned on (row 3).' The custom-policy domain-check step has no table row.
 -->
