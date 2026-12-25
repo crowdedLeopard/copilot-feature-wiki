@@ -107,18 +107,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-17"
+  status: "held"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 75
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "9852d9ee579df46926d3f3e10810dd11"
 ---
 
@@ -213,8 +215,10 @@ cost: None. Researcher is available to everyone with a Microsoft 365 Copilot lic
 impact: Medium. Noticed by Microsoft 365 Copilot licence holders who write in Word for Mac; other users and platforms are not covered by this item.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].api; Governance controls table / absence: Automation for Allow web search in Copilot is not yet documented. | Found: These resources also support remediation and applyOnce. The 20 Copilot resources are Office Cloud Policy Service (OCPS) settings. TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center. | Fix: Replace controls[2].api with kind graph, call 'POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors', docs 'https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta'. Add to its note: 'Automation is preview and tenant-level only, not group-scoped. Set mode to applyOnce and baseline.resources[].resourceType to microsoft.copilot.allowwebsearch, resourceVersion to 1, and properties.value to the string 0 (enabled), 1 (disabled), or 2 (disabled in Work mode). It fails if the setting is configured in a group-level policy. The calling app needs delegated ConfigurationMonitoring.ReadWrite.All, the TCM service principal needs delegated CopilotPolicySettings.ReadWrite, and the signed-in user needs AI Administrator.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources in sources. Keep the UI scope group and explicitly preserve this different automation scope. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] What's changing; Scope; Open questions / record: Roadmap item 497913 describes the same Researcher entry-point feature. | Found: 497913: "title": "Microsoft Copilot (Microsoft 365): Easier access to Researcher in Microsoft Word"; "description": "The Researcher agent now has easier entry points on the Word canvas" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=497913 to sources as a roadmap source for the comparison with the web item.
 - [supported, minor] Risk assessment: Change & support; Governance guidance: At rollout / behaviour: The FAQ states that Researcher session content is not directly accessible to admins or compliance tools by default. | Found: By default, no. The content of Researcher sessions isn't directly accessible to admins or compliance tools. Admins can see usage metrics (like how many times it's used) but not the actual conversation content. | Fix: After this FAQ statement add: 'The cited web search page also applies to Researcher and says admins can search, audit and eDiscover prompts, responses and generated web queries; this differs from the FAQ's statement about session content.' Cite https://learn.microsoft.com/copilot/plan/manage-public-web-access#web-search-query-logging. | Source: https://learn.microsoft.com/copilot/manage/faq-researcher

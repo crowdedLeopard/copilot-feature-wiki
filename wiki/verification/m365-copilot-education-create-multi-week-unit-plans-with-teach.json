@@ -3,7 +3,7 @@
   "roadmapId": 577392,
   "title": "Microsoft Copilot: Teach builds multi-week unit plans for educators",
   "status": "verified-with-gaps",
-  "date": "2026-12-17",
+  "date": "2026-12-25",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 62,
-    "confirmed": 62,
-    "unconfirmed": 0,
+    "claims": 70,
+    "confirmed": 69,
+    "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
-    "major": 0,
+    "major": 1,
     "minor": 2
   },
-  "summary": "The briefing's availability, licensing, default state and admin paths are supported. Two minor qualifications remain: Microsoft's pages disagree about Integrated Apps blocking in Teams, and the package-blocking API is in preview.",
+  "summary": "The briefing passes: the roadmap facts, Teach licensing and default, and both Integrated Apps paths are supported. The claim that educators receive no IT notice is unconfirmed; the governance text should also acknowledge Microsoft's conflicting Teams guidance and label package blocking as preview. All five cited pages flagged with HTTP 429 were successfully read in this check.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Governance guidance",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Educators can create structured unit plans spanning several lessons or weeks in Teach.",
+      "claim": "Educators can create structured unit plans spanning multiple lessons or weeks with Teach.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Educators can use Teach in Microsoft 365 Copilot to create structured unit plans that span multiple lessons or weeks.",
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "What's changing; Why it matters",
+      "where": "What's changing",
       "type": "record",
-      "claim": "Educators can customise unit-plan components to organise connected lesson plans and quizzes.",
+      "claim": "Educators can customise the plan components.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "They can customize the plan components to organize connected lesson plans and quizzes across a unit.",
@@ -48,6 +48,17 @@
     },
     {
       "n": 3,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "Unit plans organise connected lesson plans and quizzes across a unit.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "They can customize the plan components to organize connected lesson plans and quizzes across a unit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -58,35 +69,24 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: targetDate; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap target is October CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"October CY2026\"",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "front matter: previewDate",
+      "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap target is October CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"targetDate\": \"October CY2026\", \"previewDate\": null",
       "severity": null,
       "fix": null
     },
@@ -97,7 +97,7 @@
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), not US Government clouds.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
       "severity": null,
       "fix": null
     },
@@ -105,10 +105,10 @@
       "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Desktop is a roadmap platform.",
+      "claim": "The roadmap lists Desktop.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "quote": "\"platforms\": [ \"Desktop\", \"Web\" ]",
       "severity": null,
       "fix": null
     },
@@ -116,10 +116,10 @@
       "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Web is a roadmap platform.",
+      "claim": "The roadmap lists Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "quote": "\"platforms\": [ \"Desktop\", \"Web\" ]",
       "severity": null,
       "fix": null
     },
@@ -127,21 +127,21 @@
       "n": 10,
       "where": "front matter: products; What's changing",
       "type": "record",
-      "claim": "The roadmap identifies the product as Microsoft Copilot (Microsoft 365) and describes Teach in Microsoft 365 Copilot.",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]; \"Educators can use Teach in Microsoft 365 Copilot\"",
+      "quote": "\"products\": [ \"Microsoft Copilot (Microsoft 365)\" ]; Educators can use Teach in Microsoft 365 Copilot",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on 2026-11-05T23:59:28.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft's Copilot Chat admin page says Microsoft 365 Copilot is now named Microsoft Copilot.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-05T23:59:28\"",
+      "source": "https://learn.microsoft.com/copilot/manage",
+      "quote": "Microsoft 365 Copilot is now named Microsoft Copilot, and Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat.",
       "severity": null,
       "fix": null
     },
@@ -160,10 +160,10 @@
       "n": 13,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Teach lets educators create lesson plans.",
+      "claim": "Teach supports creating lesson plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
-      "quote": "create lesson plans, draft materials like quizzes and rubrics",
+      "quote": "to create lesson plans, draft materials like quizzes and rubrics",
       "severity": null,
       "fix": null
     },
@@ -171,10 +171,10 @@
       "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Teach lets educators draft quizzes.",
+      "claim": "Teach supports drafting quizzes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
-      "quote": "create lesson plans, draft materials like quizzes and rubrics",
+      "quote": "to create lesson plans, draft materials like quizzes and rubrics",
       "severity": null,
       "fix": null
     },
@@ -182,10 +182,10 @@
       "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Teach lets educators draft rubrics.",
+      "claim": "Teach supports drafting rubrics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
-      "quote": "draft materials like quizzes and rubrics",
+      "quote": "to create lesson plans, draft materials like quizzes and rubrics",
       "severity": null,
       "fix": null
     },
@@ -193,7 +193,7 @@
       "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Teach supports modifications to language.",
+      "claim": "Teach supports modifying language.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "quickly make modifications to language, reading level, length, difficulty, alignment to relevant standards, and more.",
@@ -204,7 +204,7 @@
       "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Teach supports modifications to reading level.",
+      "claim": "Teach supports modifying reading level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "quickly make modifications to language, reading level, length, difficulty, alignment to relevant standards, and more.",
@@ -215,7 +215,7 @@
       "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Teach supports modifications to length.",
+      "claim": "Teach supports modifying length.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "quickly make modifications to language, reading level, length, difficulty, alignment to relevant standards, and more.",
@@ -226,7 +226,7 @@
       "n": 19,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Teach supports modifications to difficulty.",
+      "claim": "Teach supports modifying difficulty.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "quickly make modifications to language, reading level, length, difficulty, alignment to relevant standards, and more.",
@@ -237,7 +237,7 @@
       "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Teach supports alignment to relevant standards.",
+      "claim": "Teach supports modifying alignment to relevant standards.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "quickly make modifications to language, reading level, length, difficulty, alignment to relevant standards, and more.",
@@ -246,9 +246,9 @@
     },
     {
       "n": 21,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale",
       "type": "default",
-      "claim": "Teach is enabled by default for eligible educators, without an additional admin enablement step.",
+      "claim": "Teach is enabled by default for eligible users, without an administrator needing to enable it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "Teach is enabled by default and can be accessed in the Microsoft Copilot app on web, Windows, and Mac.",
@@ -259,7 +259,7 @@
       "n": 22,
       "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "Teach is accessible in the Microsoft Copilot app on the web.",
+      "claim": "Teach can be accessed in the Microsoft Copilot app on the web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "Teach is enabled by default and can be accessed in the Microsoft Copilot app on web, Windows, and Mac.",
@@ -270,7 +270,7 @@
       "n": 23,
       "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "Teach is accessible in the Microsoft Copilot app on Windows.",
+      "claim": "Teach can be accessed in the Microsoft Copilot app on Windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "Teach is enabled by default and can be accessed in the Microsoft Copilot app on web, Windows, and Mac.",
@@ -281,7 +281,7 @@
       "n": 24,
       "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "Teach is accessible in the Microsoft Copilot app on Mac.",
+      "claim": "Teach can be accessed in the Microsoft Copilot app on Mac.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "Teach is enabled by default and can be accessed in the Microsoft Copilot app on web, Windows, and Mac.",
@@ -290,31 +290,9 @@
     },
     {
       "n": 25,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Copilot Chat management page says Microsoft 365 Copilot is now named Microsoft Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage",
-      "quote": "Microsoft 365 Copilot is now named Microsoft Copilot, and Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "where": "summary; licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "Teach is included in the eligible education licences rather than requiring a separately named Teach add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
-      "quote": "Microsoft 365 for Education customers have access to many generative AI features included in their licensing. ... Teach is available to users with the following SKUs assigned and Microsoft Copilot Chat enabled:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "summary; front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "Microsoft 365 A1/A3/A5 for Faculty/Staff are eligible assigned SKUs for Teach.",
+      "claim": "Teach is available with assigned Microsoft 365 A1/A3/A5 for Faculty/Staff licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "Teach is available to users with the following SKUs assigned and Microsoft Copilot Chat enabled: ... Microsoft 365 A1/A3/A5 for Faculty/Staff",
@@ -322,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "summary; front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "n": 26,
+      "where": "summary; licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "Office 365 A1/A1 Plus/A3/A5 for Faculty/Staff are eligible assigned SKUs for Teach.",
+      "claim": "Teach is available with assigned Office 365 A1/A1 Plus/A3/A5 for Faculty/Staff licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "Teach is available to users with the following SKUs assigned and Microsoft Copilot Chat enabled: ... Office 365 A1/A1 Plus/A3/A5 for Faculty/Staff",
@@ -333,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "availability",
-      "claim": "Eligible users must have Microsoft Copilot Chat enabled to access Teach.",
+      "n": 27,
+      "where": "licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Teach eligibility also requires Microsoft Copilot Chat to be enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "Teach is available to users with the following SKUs assigned and Microsoft Copilot Chat enabled:",
@@ -344,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 28,
       "where": "Cost and licensing; Scope; rationale: impact",
       "type": "availability",
       "claim": "Teach is not available to students.",
@@ -355,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 29,
       "where": "Cost and licensing; Scope",
       "type": "availability",
-      "claim": "Teach is not available to enterprise or business customers.",
+      "claim": "Teach is not available to enterprise customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "Teach isn't available to students, enterprise or business customers, or consumer/personal accounts.",
@@ -366,7 +344,18 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 30,
+      "where": "Cost and licensing; Scope",
+      "type": "availability",
+      "claim": "Teach is not available to business customers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
+      "quote": "Teach isn't available to students, enterprise or business customers, or consumer/personal accounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "Risk assessment: Security & identity; Cost and licensing; Scope",
       "type": "availability",
       "claim": "Teach is not available to consumer or personal accounts.",
@@ -377,32 +366,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No licensing requirement specific to unit plans is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teach pricing unit; Teach unit plan. Opened Create unit plans in Teach, Manage Microsoft 365 for Education AI Features, and copilot/plan/copilot-license-options; none names a unit-plan-specific licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The education AI guide publishes no separate Teach charge or meter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teach pricing unit; Teach unit plans storage saved location pricing license meter. Read the education AI guide and unit-plan module in full, and the Copilot licence-options page; no Teach-specific charge or meter is given.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "Cost none is consistent with Teach being included in the eligible education licences.",
+      "n": 32,
+      "where": "front matter: licensing.model; Cost and licensing",
+      "type": "licensing",
+      "claim": "Teach's licensing model is included in the eligible education licences already needed for access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
       "quote": "Microsoft 365 for Education customers have access to many generative AI features included in their licensing. ... Teach is available to users with the following SKUs assigned and Microsoft Copilot Chat enabled:",
@@ -410,10 +377,43 @@
       "fix": null
     },
     {
+      "n": 33,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The education guide publishes no separate charge or meter for Teach.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teach unit plans separate charge meter price licensing included. Read Manage Microsoft 365 for Education AI Features and Create unit plans in Teach; neither publishes a Teach charge or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licensing or price specific to unit plans is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teach unit plans separate charge meter price licensing included. Read the education AI features guide and unit-plan module; the guide names Teach SKUs, and neither names a unit-plan-specific licence or price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; controls[2].note; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft's documented way to disable Teach for selected or all users removes their Copilot Chat access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
+      "quote": "To disable Teach for select or all users, remove access Microsoft Copilot Chat following the instructions in step 2 at Remove access to Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 36,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Educators can use Add content to attach supporting OneDrive curriculum files to a unit plan.",
+      "claim": "Educators can attach supporting curriculum files from OneDrive using Add content in a unit plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/training/modules/create-instructional-materials-teach-microsoft-365-copilot/create-unit-plan-teach",
       "quote": "Select Add content to attach supporting curriculum files from OneDrive, SharePoint, or Teams if available.",
@@ -422,9 +422,9 @@
     },
     {
       "n": 37,
-      "where": "Risk assessment: Data exposure; rationale: risk",
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Educators can attach supporting SharePoint curriculum files to a unit plan.",
+      "claim": "Educators can attach supporting curriculum files from SharePoint using Add content in a unit plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/training/modules/create-instructional-materials-teach-microsoft-365-copilot/create-unit-plan-teach",
       "quote": "Select Add content to attach supporting curriculum files from OneDrive, SharePoint, or Teams if available.",
@@ -433,9 +433,9 @@
     },
     {
       "n": 38,
-      "where": "Risk assessment: Data exposure; rationale: risk",
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Educators can attach supporting Teams curriculum files to a unit plan.",
+      "claim": "Educators can attach supporting curriculum files from Teams using Add content in a unit plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/training/modules/create-instructional-materials-teach-microsoft-365-copilot/create-unit-plan-teach",
       "quote": "Select Add content to attach supporting curriculum files from OneDrive, SharePoint, or Teams if available.",
@@ -446,7 +446,7 @@
       "n": 39,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "behaviour",
-      "claim": "The unit-plan workflow generates a draft that educators review and can refine.",
+      "claim": "The feature produces drafts that educators review and refine.",
       "status": "supported",
       "source": "https://learn.microsoft.com/training/modules/create-instructional-materials-teach-microsoft-365-copilot/create-unit-plan-teach",
       "quote": "Select Generate to produce the unit plan draft. Review the overview, essential questions, standards, and lesson outlines organized by week.",
@@ -457,10 +457,10 @@
       "n": 40,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "The described unit-plan workflow does not autonomously act on students, classes or assignments.",
+      "claim": "The described unit-plan workflow does not act on students, classes or assignments on its own.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teach unit plan. Read the complete Create unit plans in Teach and Create quizzes in Teach workflows: generation, review, linking, export and response collection are educator actions; neither describes autonomous assignment or student actions.",
+      "quote": "Searched: Teach unit plans automatic actions students assignments. Read the complete unit-plan and quiz modules: generation, review, linking, export and response collection are educator-selected steps; no autonomous class or assignment action is described.",
       "severity": null,
       "fix": null
     },
@@ -479,7 +479,7 @@
       "n": 42,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Users can also sign in to the Microsoft Copilot app with a personal Microsoft account.",
+      "claim": "Users can sign in to the Microsoft Copilot app with a personal Microsoft account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage",
       "quote": "Users can sign in to the Microsoft Copilot app with a work or school account or a personal Microsoft account.",
@@ -490,7 +490,7 @@
       "n": 43,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Copilot chats, files and protections remain separate according to the signed-in account.",
+      "claim": "Chats, files and protections remain separate according to the signed-in account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage",
       "quote": "Chats, files, permissions, available experiences, and protections remain separate based on the account used to sign in.",
@@ -499,18 +499,7 @@
     },
     {
       "n": 44,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented the underlying unit-plan storage location.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: unit plans storage Teach; Teach unit plan. Read Create unit plans, What is Teach?, Summary, and Modify existing content in Teach. They describe export, History, OneDrive lesson-plan files and Forms quizzes, not the underlying unit-plan store.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Change & support",
+      "where": "Risk assessment: Change & support; changes: 2026-12-15 correction",
       "type": "behaviour",
       "claim": "Teach generates quizzes in Microsoft Forms.",
       "status": "supported",
@@ -520,10 +509,21 @@
       "fix": null
     },
     {
+      "n": 45,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Educators can collect quiz responses by updating respondent options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/training/modules/create-instructional-materials-teach-microsoft-365-copilot/create-quizzes-teach",
+      "quote": "Collect responses by updating respondent options, copying the link, or posting to a Microsoft class teams channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 46,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Educators can configure respondent options when collecting quiz responses.",
+      "claim": "Educators can collect quiz responses using a copied link.",
       "status": "supported",
       "source": "https://learn.microsoft.com/training/modules/create-instructional-materials-teach-microsoft-365-copilot/create-quizzes-teach",
       "quote": "Collect responses by updating respondent options, copying the link, or posting to a Microsoft class teams channel.",
@@ -534,7 +534,7 @@
       "n": 47,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Educators can copy a link to collect quiz responses.",
+      "claim": "Educators can collect quiz responses by posting to a Microsoft class teams channel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/training/modules/create-instructional-materials-teach-microsoft-365-copilot/create-quizzes-teach",
       "quote": "Collect responses by updating respondent options, copying the link, or posting to a Microsoft class teams channel.",
@@ -543,20 +543,31 @@
     },
     {
       "n": 48,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Educators can post a quiz to a Microsoft class teams channel for response collection.",
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented the underlying unit-plan storage location.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/training/modules/create-instructional-materials-teach-microsoft-365-copilot/create-quizzes-teach",
-      "quote": "Collect responses by updating respondent options, copying the link, or posting to a Microsoft class teams channel.",
+      "source": null,
+      "quote": "Searched: Teach unit plan storage saved retention eDiscovery OneDrive; Teach unit plans saved. Read unit-plan, quiz and Modify existing content modules: Word export is documented, and lesson-plan/rubric OneDrive storage is named, but underlying unit-plan storage is not.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "controls[0].ui; Governance controls: first table row",
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Educators get the new planning option without notice from IT.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teach unit plans administrator notification notice. Read the education AI features guide and unit-plan module; neither states whether IT will notify educators. Default enablement establishes availability, not the absence of IT communication.",
+      "severity": "major",
+      "fix": "Replace 'Educators get a new planning option without notice from IT.' with 'Teach is enabled by default for eligible educators.'"
+    },
+    {
+      "n": 50,
+      "where": "controls[0].ui; Governance controls: tenant blocking",
       "type": "admin-path",
-      "claim": "The blocking control is Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app.",
+      "claim": "The blocking path is Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
       "quote": "Select Settings, and then select Integrated Apps. ... Select the Available Apps list. ... Select an app from the Available Apps list to open the overview pane. ... Select Block app.",
@@ -564,54 +575,54 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[0].api; Governance controls: first table row",
+      "n": 51,
+      "where": "controls[0].api; Governance controls: tenant blocking",
       "type": "absence",
-      "claim": "No API equivalent is documented for blocking the Copilot host app through Integrated Apps.",
+      "claim": "No API or automation equivalent for blocking the Copilot app through Integrated Apps is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Integrated Apps Graph Copilot block; Copilot app Integrated Apps block availability specific users groups Microsoft Graph PowerShell API automation. Read Integrated Apps, Manage Copilot Chat, Package Management overview and block reference; no host-app operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[1].ui; Governance controls: second table row",
-      "type": "admin-path",
-      "claim": "Availability is set at Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "Select Settings, then select Integrated Apps. ... Select the Available Apps list. ... select the app ... select the Users tab in the overview pane. ... Specific users/group in the organization can install",
+      "quote": "Searched: Copilot app Integrated Apps block availability Microsoft Graph PowerShell API automation. Read Integrated Apps, Manage Copilot Chat and Package Management API overview; the package block reference governs agents/tools, not the Copilot application.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "controls[1].api; Governance controls: second table row",
-      "type": "absence",
-      "claim": "No API equivalent is documented for the Copilot host app's Integrated Apps user/group availability setting.",
+      "where": "controls[1].ui; Governance controls: user availability",
+      "type": "admin-path",
+      "claim": "User availability is set in Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot app Integrated Apps availability users groups Graph API PowerShell equivalent. Read Integrated Apps, Manage Copilot Chat, Package Management overview and block reference; package audiences and Entra assignments do not document this host-app setting.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, then select Integrated Apps. ... Select the Available Apps list. ... select the app ... select the Users tab ... Specific users/group in the organization can install",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "controls[2].ui; controls[2].api; Why it matters; Open questions",
+      "where": "controls[1].api; Governance controls: user availability",
       "type": "absence",
-      "claim": "No separate Teach or unit-plan admin UI or API switch is documented.",
+      "claim": "No API or automation equivalent for the Copilot app's Integrated Apps user availability setting is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teach disable; Teach disable PowerShell; Teach unit plans separate admin switch Microsoft Graph API. Read the education AI guide, Manage Copilot Chat and unit-plan module; Teach guidance removes Copilot Chat access and gives no independent switch.",
+      "quote": "Searched: Copilot app Integrated Apps availability specific users Microsoft Graph PowerShell API automation; Integrated Apps availability PowerShell. Read Integrated Apps, Manage Copilot Chat and package overview; none gives an operation setting Copilot-app self-install availability.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "controls[0].note; controls[1].note; Scope: Roles; Governance controls",
+      "where": "controls[2]; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate admin UI or API switch for Teach or its unit plans, independent of Copilot Chat, is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot Teach unit plan disable separate control admin; Teach disable setting. Read education AI features, Manage Copilot Chat and unit-plan module; the documented disable route removes Copilot Chat access, and no separate Teach switch was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].note; controls[1].note; Scope: Roles",
       "type": "role",
-      "claim": "The documented Integrated Apps controls require Global Administrator.",
+      "claim": "The cited Integrated Apps controls are documented as available only to Global Administrators.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
       "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins.",
@@ -619,43 +630,87 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[].governs; controls[2].note; Why it matters; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "Microsoft's documented way to disable Teach for selected or all users is to remove Copilot Chat access by managing the Copilot app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
-      "quote": "To disable Teach for select or all users, remove access Microsoft Copilot Chat following the instructions in step 2 at Remove access to Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 56,
-      "where": "controls[0].note; Governance controls",
+      "where": "controls[0].governs, scope, note; Governance controls",
       "type": "applicability",
-      "claim": "Blocking the Copilot app affects everyone, including Copilot licence holders, across the Copilot app, Outlook and the web.",
+      "claim": "Blocking the Copilot app through Integrated Apps is tenant-wide and blocks all users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage",
-      "quote": "If you block the Copilot app using the Integrated app control, you block the Copilot app tenant-wide across the Microsoft Copilot app, Outlook, and the web, including for users assigned a Microsoft 365 Copilot license.",
+      "quote": "If you block the Copilot app using the Integrated app control, you block the Copilot app tenant-wide across the Microsoft Copilot app, Outlook, and the web",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "controls[1].governs; controls[1].note; Governance controls",
+      "where": "controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "Availability limits self-installation and use to selected users but does not override admin deployments.",
+      "claim": "Tenant-wide Copilot app blocking includes users assigned a Microsoft 365 Copilot licence.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "The availability setting of an app doesn't impact any admin deployed apps. The availability setting only allows you to control which end users can install and use these apps on their own.",
+      "source": "https://learn.microsoft.com/copilot/manage",
+      "quote": "including for users assigned a Microsoft 365 Copilot license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "Governance controls: Copilot app settings",
+      "where": "controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "Integrated Apps Copilot app settings apply to both Microsoft Copilot and Copilot Chat apps.",
+      "claim": "Integrated Apps blocking removes Copilot Chat access in the Microsoft Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage",
+      "quote": "This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Integrated Apps blocking removes Copilot Chat access in Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage",
+      "quote": "This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Integrated Apps blocking removes Copilot Chat access on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage",
+      "quote": "This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[1].governs, scope, note; Governance controls",
+      "type": "applicability",
+      "claim": "The specific-users availability option controls which users can install and use the app themselves.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Specific users/group in the organization can install means that only the users selected by you are able to install the app on their own from the store and use it in the client. Unselected users are not able to do so.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "App availability settings do not affect admin-deployed apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The availability setting of an app doesn't impact any admin deployed apps. ... Any previous admin deployments made are still be honored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "On Integrated Apps, Copilot app settings apply to both Microsoft Copilot and Copilot Chat apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
       "quote": "On the Integrated Apps page, the CoPilot app settings apply to both Microsoft Copilot and the Copilot Chat apps. Any changes made to this app from the integrated apps portal apply to both.",
@@ -663,18 +718,18 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 64,
       "where": "Governance controls: Integrated Apps and Teams",
       "type": "applicability",
-      "claim": "Integrated Apps changes apply to the Copilot app and Outlook, with Teams managed separately in the Teams admin center.",
+      "claim": "Integrated Apps changes apply to Copilot and Outlook, while Copilot Chat in Teams is managed separately in the Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
       "quote": "Any changes made on the integrated apps portal on the Microsoft 365 admin center only impact whether and how a cross application app is surfaced on Outlook and the Microsoft Copilot application. To manage how these apps show up on Teams, use the Teams admin center.",
       "severity": "minor",
-      "fix": "After this sentence add: 'Microsoft's pages disagree on blocking in Teams: the Integrated Apps article says Teams is managed separately, while Manage Copilot Chat says Integrated Apps blocking also blocks Copilot in Teams.' Cite https://learn.microsoft.com/copilot/manage, which states: 'This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.'"
+      "fix": "After this sentence add: 'Microsoft's pages disagree on blocking in Teams: the Integrated Apps article says Teams is managed separately, while Manage Copilot Chat says Integrated Apps blocking also blocks Copilot in Teams.' Cite https://learn.microsoft.com/copilot/manage, which says: 'This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.'"
     },
     {
-      "n": 60,
+      "n": 65,
       "where": "Governance controls: Package Management API",
       "type": "behaviour",
       "claim": "The Agent 365 Package Management API in Microsoft Graph blocks packages.",
@@ -682,13 +737,13 @@
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
       "quote": "Block (preview) | POST /copilot/admin/catalog/packages/{id}/block | Block a package to prevent its usage.",
       "severity": "minor",
-      "fix": "Replace 'The Agent 365 Package Management API in Microsoft Graph blocks packages' with 'The Agent 365 Package Management API in Microsoft Graph has a preview operation to block packages'. Keep the package definition and the qualification that its overview does not list the Copilot app itself."
+      "fix": "Replace 'The Agent 365 Package Management API in Microsoft Graph blocks packages' with 'The Agent 365 Package Management API in Microsoft Graph has a preview operation to block packages'. Keep the existing package definition and qualification about the Copilot app."
     },
     {
-      "n": 61,
+      "n": 66,
       "where": "Governance controls: Package Management API",
       "type": "behaviour",
-      "claim": "The Package Management overview defines a package as an agent or a tool such as a plugin, MCP server or skill.",
+      "claim": "The package overview defines a package as an agent or a tool such as a plugin, MCP server or skill.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
       "quote": "A package represents an agent or a tool, such as a plugin, MCP server, or skill, in the organization catalog.",
@@ -696,24 +751,57 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 67,
       "where": "Governance controls: Package Management API",
       "type": "absence",
-      "claim": "The Package Management overview does not list the Copilot host app itself as a managed package.",
+      "claim": "The Package Management API overview does not list the Copilot app itself as a package.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Integrated Apps Graph Copilot block. Read the current Package Management overview and copilotPackage: block reference in full. The overview lists agents and tools as packages and Copilot as a host; it does not identify the Copilot host app as a package.",
+      "quote": "Searched: Integrated Apps Copilot Graph block. Read the complete Package Management API overview and the block reference excerpt; they describe agent/tool packages and do not list the Copilot application itself.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The cost rating of none reflects Teach being included in eligible education licences already held.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
+      "quote": "Microsoft 365 for Education customers have access to many generative AI features included in their licensing. ... Teach is available to users with the following SKUs assigned and Microsoft Copilot Chat enabled:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap description calls the experience Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Educators can use Teach in Microsoft 365 Copilot to create structured unit plans that span multiple lessons or weeks.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-17T04:59:08.399Z",
+    "at": "2026-12-25T11:38:26.171Z",
     "summary": {
       "links": 7,
-      "unreachable": 0,
+      "unreachable": 5,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -726,28 +814,28 @@
       },
       {
         "url": "https://learn.microsoft.com/training/modules/create-instructional-materials-teach-microsoft-365-copilot/create-unit-plan-teach",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/training/modules/create-instructional-materials-teach-microsoft-365-copilot/create-quizzes-teach",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/manage",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
@@ -761,21 +849,26 @@
         "side": "ui",
         "governs": "Whether the Copilot app, and so Teach, is available to anyone in the organisation",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Integrated Apps",
           "Available Apps",
           "Block app"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Block app"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which users can install and use the Copilot app, and so Teach",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Integrated Apps",
@@ -783,7 +876,13 @@
           "Users",
           "Specific users/group in the organization can install"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Users",
+          "Specific users/group in the organization can install"
+        ]
       }
     ],
     "roadmapDrift": []
@@ -809,6 +908,12 @@
     },
     {
       "date": "2026-12-15",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

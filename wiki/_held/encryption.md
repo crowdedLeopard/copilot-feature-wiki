@@ -4,8 +4,8 @@ title: "Encryption with Azure Rights Management: who can open protected content,
 slug: "encryption"
 summary: "Azure Rights Management is the Microsoft Purview service that encrypts files and emails and grants usage rights to the people allowed to open them. Administrators use it to decide who can encrypt, what readers and Copilot may do with protected content, and who can recover it."
 created: "2026-11-30"
-updated: "2026-12-16"
-version: 3
+updated: "2026-12-25"
+version: 4
 tags: ["encryption","sensitivity-labels","information-protection","purview","m365-copilot","ediscovery","powershell","customer-key"]
 covers: []
 sources:
@@ -161,18 +161,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 110 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-25"
+    note: "Corrected: for labels that let users assign permissions, Outlook now reads that the administrator selects Do Not Forward or Encrypt-Only and the user chooses recipients; in Word, PowerPoint and Excel the user chooses users and permissions."
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 119 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
   status: "held"
   date: "2026-12-25"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 110
-  confirmed: 109
+  claims: 119
+  confirmed: 118
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "6f4f97a44bb4a4a04d0d14507a817bc0"
+  attempts: 2
+  hash: "b1df635d5aba83b724a850002f955f49"
 ---
 
 ## What it is
@@ -190,7 +194,7 @@ Each document is encrypted with its own content key, which is in turn encrypted 
 | Route | Who sets the permissions |
 | --- | --- |
 | Sensitivity label set to **Assign permissions now** | The administrator, in the label |
-| Sensitivity label set to **Let users assign permissions** | The user: Do Not Forward or Encrypt-Only in Outlook, or a permissions prompt in Word, PowerPoint and Excel |
+| Sensitivity label set to **Let users assign permissions** | In Outlook, the administrator selects Do Not Forward or Encrypt-Only and the user chooses recipients; in Word, PowerPoint and Excel, the user chooses users and permissions |
 | Microsoft Purview Message Encryption, IRM, the Rights Management connector or SDK | The product, without a label |
 
 Not every kind of encryption uses this service. S/MIME in Outlook, and the encryption labels apply to Teams meeting audio and video, use other methods. Customer Key is a separate layer: it encrypts data at rest in Microsoft's datacentres with keys you supply, for Exchange, SharePoint, OneDrive, Teams and Windows 365 Enterprise Cloud PCs. Labels themselves are explained on [Sensitivity labels](/concepts/sensitivity-labels/).
@@ -239,7 +243,7 @@ The service also gives the organisation a way back in. The super user feature le
 
 - **Roles.** Activation needs a role with permission, for example Compliance Administrator or Compliance Data Administrator. Co-authoring needs at least DLP Compliance Management or Information Protection Admin; Security Administrator and Compliance Administrator also work. Label cmdlets run in Security & Compliance PowerShell; activation, onboarding, super users and logs use the AIPService module.
 - **PowerShell only.** Microsoft states that activation, onboarding controls and super users cannot be configured in a management portal.
-- **Offline access.** The tenant use licence validity period (default 30 days) is set with Set-AipServiceMaxUseLicenseValidityTime. Only labels that assign permissions now can set their own value; labels that let users assign permissions use the tenant value.
+- **Offline access.** The tenant use licence validity period (default 30 days) is set with Set-AipServiceMaxUseLicenseValidityTime.
 - **Watching it.** Usage logging is on by default; download logs with Get-AipServiceUserLog. Logs for the current UTC date are not available, and file access and denied events do not include the file name and are not in the unified audit log. Get-AipServiceAdminLog records administrative tasks such as enabling the super user feature.
 
 ## What to check
@@ -259,8 +263,11 @@ The service also gives the organisation a way back in. The super user feature le
 <!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What it is: How encryption gets applied, Let users assign permissions row / behaviour: For a label set to Let users assign permissions, the user sets the permissions in Outlook through Do Not Forward or Encrypt-Only. | Found: Unlike Word, PowerPoint, and Excel (see the next section), users aren't prompted to select specific permissions. For this configuration, the administrator controls the permissions, but not who has access. | Fix: Replace the Who sets the permissions cell for Let users assign permissions with: 'In Outlook, the administrator selects Do Not Forward or Encrypt-Only and the user chooses recipients; in Word, PowerPoint and Excel, the user chooses users and permissions.' | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [contradicted, blocker] What it is: How encryption gets applied / behaviour: With a label set to Let users assign permissions, the user chooses users and permissions in Word, PowerPoint and Excel. | Found: In Word, PowerPoint, and Excel, unless the label is configured to extend permissions for a SharePoint document library, a user is prompted to select their own permissions for specific users, groups, or organizations. | Fix: Replace the Word, PowerPoint and Excel clause in the permissions table with: 'In Word, PowerPoint and Excel, the user chooses users and permissions unless the label is configured to extend permissions for a SharePoint document library.' The qualification is stated at https://learn.microsoft.com/purview/encryption-sensitivity-labels. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The classic label creation path, together with the starting-navigation note, reaches Assign permissions now. | Found: Then, on the Choose protection settings for the types of items you selected page, make sure you select Control access. | Fix: Print the complete classic path: 'Solutions > Information Protection > Sensitivity labels > + Create a label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now'. The starting steps and omitted scope heading are documented at https://learn.microsoft.com/purview/create-sensitivity-labels, already cited. Keep the modern-scheme alternative. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: The edit-label path, together with the starting-navigation note, reaches Allow offline access. | Found: Allow offline access never, always, or for a specific number of days after the label is applied. | Fix: Print the complete path: 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Allow offline access'. Navigation and Edit label are documented at https://learn.microsoft.com/purview/create-sensitivity-labels, already cited. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] Why it matters / behaviour: Withholding Copy and extract content keeps label-encrypted content out of Copilot answers for those users. | Found: The usage right that grants permission to copy text is EXTRACT, with the more user-friendly, common name of Copy. It's this usage right that determines whether Copilot or agents can display text to the user from encrypted content. | Fix: Replace the final sentence of the first Why it matters paragraph with: 'Subject to the documented exceptions above, a label that withholds Copy and extract content keeps its items out of Copilot answers for those users.' This retains the exceptions already stated in the paragraph. | Source: https://learn.microsoft.com/purview/ai-m365-copilot-considerations
+- [supported, minor] controls[2].ui / admin-path: The printed classic-label creation path reaches Assign permissions now in the Microsoft Purview portal. | Found: on the Choose protection settings for the types of items you selected page, make sure you select Control access. ... On the Access control page ... Configure access control settings | Fix: Include the navigation already given in the note in the structured and rendered path: 'Solutions > Information Protection > Sensitivity labels > + Create a label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now'. Keep the existing modern-scheme alternative. https://learn.microsoft.com/purview/create-sensitivity-labels documents + Create a label; the pre-check warning is not a contradiction. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] controls[3].ui / admin-path: The printed Edit label route reaches the Allow offline access setting. | Found: When you select Configure access control settings on the Access control page to create or edit a sensitivity label ... Assign permissions now ... Allow offline access | Fix: Include the navigation already given in the note in the structured and rendered path: 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Allow offline access'. https://learn.microsoft.com/purview/create-sensitivity-labels states 'select it, and then select the Edit label icon'; the pre-check warning is not a contradiction. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] controls[3].note / behaviour: Only labels assigning permissions now set their own offline-access value; other labels use the tenant validity period. | Found: Only labels that are configured to assign permissions now support different values for offline access. Labels that let users assign the permissions automatically use the tenant's Rights Management use license validity period. | Fix: Replace the second sentence of controls[3].note, in front matter and the rendered table, with: 'Labels that assign permissions now can set their own offline-access value; labels that prompt users for permissions use the tenant validity period, 30 days by default. Labels extending SharePoint library permissions require connection to the original site.' The cited encryption page supports the general rule, but https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-extend-permissions states that downloaded files cannot be opened offline. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] sources; What it is; controls[3].note / behaviour: Additional Microsoft pages support label-independent Message Encryption and SDK protection and qualify the SharePoint-library case. | Found: If your application doesn't need to apply a label, the exception handler isn't required. | Fix: Add these Microsoft sources: https://learn.microsoft.com/purview/ome ; https://learn.microsoft.com/information-protection/develop/concept-user-defined-permissions ; https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-extend-permissions . They support the existing label-independent encryption statements and the offline-access qualification. | Source: https://learn.microsoft.com/information-protection/develop/concept-user-defined-permissions#protecting-for-a-domain
 -->

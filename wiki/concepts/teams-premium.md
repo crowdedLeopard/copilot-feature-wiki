@@ -4,8 +4,8 @@ title: "Teams Premium: who needs the add-on licence, and what does it unlock?"
 slug: "teams-premium"
 summary: "Teams Premium is a per-user add-on licence that unlocks advanced Teams meeting, calling, branding and admin features on top of a Teams licence. Administrators use it to decide which organisers, users and admins get those features, and what that costs."
 created: "2026-11-26"
-updated: "2026-12-16"
-version: 3
+updated: "2026-12-25"
+version: 4
 tags: ["teams-premium","teams","licensing","meeting-controls","meeting-templates","queues-app","cost-management","license-requests","self-service-purchases","m365-admin-center"]
 covers: []
 sources:
@@ -80,7 +80,7 @@ controls:
     api: null
     note: "Approve or reject each request on this tab."
 confidence: "high"
-dependents: 46
+dependents: 48
 changes:
   - date: "2026-11-26"
     note: "New concept page: how Teams Premium licensing works per feature and role, what it costs, and where licence assignment and self-service trials are controlled."
@@ -98,18 +98,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 115 statements contradicted, 1 unconfirmed; taken offline until corrected"
+  - date: "2026-12-25"
+    note: "Corrected: the Licenses page check now covers user-started trials only; the usage report path includes the Report heading; the Feature advisor checklist step is narrowed to licence review."
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-25"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 115
-  confirmed: 113
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "5ff0712a748d69462bd38ba97edc8075"
+  claims: 106
+  confirmed: 106
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "1e2eacec9b592650d462e8f530545397"
 ---
 
 ## What it is
@@ -178,16 +182,16 @@ For many features the licence alone changes nothing a user sees until an admin c
 - The MSCommerce product list names Teams Premium as "Teams Premium Introductory Pricing" (ProductId CFQ7TTC0RM8K), with trials without a payment method enabled, so the `OnlyTrialsWithoutPaymentMethod` value can allow trials while blocking purchases. The setting is per product: blocking Teams Premium does not block other products.
 - Licence requests can also reach the Microsoft 365 admin center; see [Self-service license requests](/concepts/license-requests/).
 - Licence assignment decides eligibility only. The dashboard's **Feature advisor** tab lists the features you must configure, names the governing policy for each and shows whether it is enabled for no, some or all Teams Premium users. On the **Licenses** tab, the **Recommendations** table suggests users who would benefit from a licence.
-- The **Teams Premium feature usage** report (Teams admin center > Analytics & reports > Usage reports > View reports > Teams Premium feature usage) counts users reached and meetings that used a Teams Premium feature. Viewing it needs global admin, global reader or Teams service admin.
+- The **Teams Premium feature usage** report (Teams admin center > Analytics & reports > Usage reports > View reports > Report > Teams Premium feature usage) counts users reached and meetings that used a Teams Premium feature. Viewing it needs global admin, global reader or Teams service admin.
 
 ## What to check
 
 - Open the Teams Premium dashboard in the Teams admin center and review licensed users and available licences.
 - Review the self-service trials and purchases setting for Teams Premium and choose Allow, Allow for trials only or Do not allow.
-- Check the Licenses page in the Microsoft 365 admin center for Teams Premium licences held through user-started trials or purchases.
+- Check the Licenses page in the Microsoft 365 admin center for Teams Premium licences held through user-started trials.
 - Confirm that organisers of templated and sensitive meetings hold the licence, since organiser-based features follow the organiser.
 - Review pending requests on the dashboard's License requests tab.
-- Open the Feature advisor and configure, or stop paying for, features marked Not enabled.
+- Use the Feature advisor's Not enabled status when reviewing which users should retain their licences.
 - Count every user in the tenant before buying Teams Premium for advanced collaboration analytics.
 
 ## Open questions
@@ -196,14 +200,8 @@ For many features the licence alone changes nothing a user sees until an admin c
 - What happens to a Premium-only policy setting, such as watermarking, assigned to a user whose Teams Premium licence lapses?
 - Is there a Microsoft Graph or PowerShell route for approving the licence requests shown on the Teams Premium dashboard?
 
-<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] What to check: Check the Licenses page / admin-path: The Microsoft 365 admin center Licenses page is the documented admin route for checking Teams Premium licences held through user-started purchases. | Found: Searched: 'Teams Premium self-service purchases trials Licenses page Microsoft 365 admin center'; read licensing, assign-licenses and manage-self-service-purchases-admins. Licenses is stated for trials; the purchase guide gives Billing > Your products > Products > Self-service. | Fix: Replace the checklist bullet with 'Check the Licenses page in the Microsoft 365 admin center for Teams Premium licences held through user-started trials.' Remove 'or purchases': the Teams Premium licensing page supports the trial route, not the purchase extension. The documented purchase-review route is Microsoft 365 admin center > Billing > Your products > Products > Self-service > product > Users, at https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins .
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: How the licence is checked; sources / licensing: Some AI features accept another licence instead of Teams Premium. | Found: You must assign a Teams Premium license or Microsoft Copilot license to your users. | Fix: Add the Microsoft pages relied on but missing from sources: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings ; https://learn.microsoft.com/microsoftteams/enhanced-teams-experience ; https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics ; https://learn.microsoft.com/microsoftteams/watermark-meeting-content-video ; https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests . | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
-- [supported, minor] What it is: Licence and configuration / applicability: Microsoft lists sensitivity labels among features needing Teams admin center configuration. | Found: Teams Premium features that require admin configuration in the Teams admin center before users can access the feature: Adding sensitivity labels. | Fix: After the configuration sentence add: 'The licensing page lists adding sensitivity labels under Teams admin center configuration, but the admin overview directs administrators to the Microsoft Purview portal to turn labels on or off.' Cite https://learn.microsoft.com/microsoftteams/enhanced-teams-experience , whose Sensitivity labels row says 'Yes, use the Microsoft Purview portal to turn labels on or off.' | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams
-- [supported, minor] Cost and licensing: Tenant-wide requirement; Risks and limits; What to check / licensing: Advanced collaboration analytics requires Teams Premium assigned to every user in the tenant. | Found: Customers must acquire and assign Teams Premium licenses to each user in their tenant for its use of Advanced collaboration analytics. | Fix: After the tenant-wide requirement add: 'Microsoft's advanced collaboration analytics page instead requires a Teams Premium licence for each user you want to receive insights about; its wording differs from the licensing page.' Cite https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics . Replace the risk sentence with 'The licensing page specifies every user for advanced collaboration analytics, while the feature page specifies each user you want insights about.' Replace the final checklist bullet with 'Compare the licensing page's tenant-wide requirement with the feature page's per-insights-user wording before buying for advanced collaboration analytics.' | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams
-- [supported, minor] Governance controls: Teams Premium feature usage report path / admin-path: The report is at Teams admin center > Analytics & reports > Usage reports > View reports > Teams Premium feature usage. | Found: In the left navigation of the Microsoft Teams admin center, select Analytics & reports > Usage reports. On the View reports tab, under Report, select Teams Premium feature usage. | Fix: Include the omitted Report heading: 'Teams admin center > Analytics & reports > Usage reports > View reports > Report > Teams Premium feature usage'. | Source: https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-premium-usage-report
-- [contradicted, minor] What to check: Open the Feature advisor; Governance controls table / consistency: Every control the checklist tells readers to configure is represented in the governance table. | Found: Checklist: 'Open the Feature advisor and configure, or stop paying for, features marked Not enabled.' Table: user licence assignment, product-based assignment, self-service trials and purchases, and licence-request approval; no feature-configuration row. | Fix: The Feature advisor checklist step has no table row for feature configuration. Replace it with 'Use the Feature advisor's Not enabled status when reviewing which users should retain their licences.' This narrows the step to the existing licence-assignment control without adding a row.
+- [supported, minor] What it is: How the licence is checked / licensing: Some AI features accept a licence other than Teams Premium. | Found: You must assign a Teams Premium license or Microsoft Copilot license to your users. For audio recap, you must assign a Microsoft Copilot license. | Fix: Add these Microsoft pages to sources: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings for the alternative intelligent recap licence; https://learn.microsoft.com/microsoft-365/commerce/manage-license-requests?view=o365-worldwide for licence requests in the Microsoft 365 admin center; https://learn.microsoft.com/microsoftteams/watermark-meeting-content-video for the meeting-policy example. Keep the supported prose unchanged. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
 -->

@@ -84,16 +84,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 70 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
-  unconfirmed: 0
+  claims: 70
+  confirmed: 69
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "e1094ae3ed64363fef090aa0b4702c77"
@@ -187,9 +189,11 @@ cost: None. Microsoft's education guide lists Teach as available to users with M
 impact: Medium. Educators with eligible faculty and staff licences notice it; Teach is not available to students.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Change & support / behaviour: Educators get the new planning option without notice from IT. | Found: Searched: Teach unit plans administrator notification notice. Read the education AI features guide and unit-plan module; neither states whether IT will notify educators. Default enablement establishes availability, not the absence of IT communication. | Fix: Replace 'Educators get a new planning option without notice from IT.' with 'Teach is enabled by default for eligible educators.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: Integrated Apps and Teams / applicability: Integrated Apps changes apply to the Copilot app and Outlook, with Teams managed separately in the Teams admin center. | Found: Any changes made on the integrated apps portal on the Microsoft 365 admin center only impact whether and how a cross application app is surfaced on Outlook and the Microsoft Copilot application. To manage how these apps show up on Teams, use the Teams admin center. | Fix: After this sentence add: 'Microsoft's pages disagree on blocking in Teams: the Integrated Apps article says Teams is managed separately, while Manage Copilot Chat says Integrated Apps blocking also blocks Copilot in Teams.' Cite https://learn.microsoft.com/copilot/manage, which states: 'This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.' | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
-- [supported, minor] Governance controls: Package Management API / behaviour: The Agent 365 Package Management API in Microsoft Graph blocks packages. | Found: Block (preview) | POST /copilot/admin/catalog/packages/{id}/block | Block a package to prevent its usage. | Fix: Replace 'The Agent 365 Package Management API in Microsoft Graph blocks packages' with 'The Agent 365 Package Management API in Microsoft Graph has a preview operation to block packages'. Keep the package definition and the qualification that its overview does not list the Copilot app itself. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview
+- [supported, minor] Governance controls: Integrated Apps and Teams / applicability: Integrated Apps changes apply to Copilot and Outlook, while Copilot Chat in Teams is managed separately in the Teams admin center. | Found: Any changes made on the integrated apps portal on the Microsoft 365 admin center only impact whether and how a cross application app is surfaced on Outlook and the Microsoft Copilot application. To manage how these apps show up on Teams, use the Teams admin center. | Fix: After this sentence add: 'Microsoft's pages disagree on blocking in Teams: the Integrated Apps article says Teams is managed separately, while Manage Copilot Chat says Integrated Apps blocking also blocks Copilot in Teams.' Cite https://learn.microsoft.com/copilot/manage, which says: 'This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.' | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
+- [supported, minor] Governance controls: Package Management API / behaviour: The Agent 365 Package Management API in Microsoft Graph blocks packages. | Found: Block (preview) | POST /copilot/admin/catalog/packages/{id}/block | Block a package to prevent its usage. | Fix: Replace 'The Agent 365 Package Management API in Microsoft Graph blocks packages' with 'The Agent 365 Package Management API in Microsoft Graph has a preview operation to block packages'. Keep the existing package definition and qualification about the Copilot app. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview
 -->

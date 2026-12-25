@@ -100,15 +100,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -203,8 +205,8 @@ cost: Low. The only known cost is admin time to check Sales agent and CRM settin
 impact: Medium. Sellers who prepare for customer meetings in Copilot notice it; other users are not the stated audience.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].governs; controls[2].note; controls table; Governance controls / behaviour: When environment Sales Chat is disabled, Sales agent still answers questions without Sales data. | Found: They can still ask questions and get responses, but the responses will not include any Sales data. | Fix: After the matching Governance controls sentence add: "The Sales agent FAQ's end-user troubleshooting section instead says that users whose CRM administrator disabled Sales Chat 'won't receive responses to your queries' (https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq#sales-agent-in-microsoft-365-copilot)." | Source: https://learn.microsoft.com/microsoft-sales-copilot/access-settings
+- [supported, minor] controls[2].governs; controls[2].note; controls table; Governance controls / behaviour: When environment Sales Chat is off, Sales agent still answers questions without Sales data. | Found: They can still ask questions and get responses, but the responses will not include any Sales data. | Fix: After the matching Governance controls sentence add: "The Sales agent FAQ's end-user troubleshooting section instead says that users whose CRM administrator disabled Sales Chat 'won't receive responses to your queries' (https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq#sales-agent-in-microsoft-365-copilot)." | Source: https://learn.microsoft.com/microsoft-sales-copilot/access-settings
 -->

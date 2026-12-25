@@ -3,7 +3,7 @@
   "roadmapId": 579900,
   "title": "Sales agent: create, update and delete CRM records from Microsoft 365 Copilot chat",
   "status": "verified",
-  "date": "2026-12-17",
+  "date": "2026-12-25",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,46 +14,46 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 88,
-    "confirmed": 88,
+    "claims": 87,
+    "confirmed": 87,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its rollout targets and administrator opt-in match the roadmap, and its documented access controls, licensing and audit behaviour are supported. The changed custom-tools documentation still supports the briefing; it does not promise automatic updates from the source agent.",
+  "summary": "The briefing passes: the administrator opt-in and rollout targets match the roadmap, and Microsoft documentation supports the existing access controls, licensing options and audit behaviour. The cited pages opened successfully; searches found no documentation for the planned record-change switch or its relationship to today's write paths.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; rationale: impact",
+      "where": "title; summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "Microsoft plans record creation from Sales agent chat.",
+      "claim": "Microsoft plans to let sellers create CRM records from Sales agent chat.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Using natural-language requests, they can create new CRM records",
+      "quote": "Sellers can keep CRM up to date while working in Sales Agent. Using natural-language requests, they can create new CRM records",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing",
+      "where": "title; summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "Microsoft plans updates to existing CRM information from Sales agent chat.",
+      "claim": "Microsoft plans to let sellers update existing CRM information from Sales agent chat.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "update existing information",
+      "quote": "Using natural-language requests, they can create new CRM records, update existing information",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Why it matters",
+      "where": "title; summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "Microsoft plans deletion of CRM records from Sales agent chat.",
+      "claim": "Microsoft plans to let sellers delete CRM records that are no longer needed from Sales agent chat.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "delete records that are no longer needed",
+      "quote": "delete records that are no longer needed, without switching away from the conversation",
       "severity": null,
       "fix": null
     },
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The planned actions use natural-language requests without leaving the conversation.",
+      "claim": "The planned record actions use natural-language requests without leaving the conversation.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Using natural-language requests, they can create new CRM records, update existing information, and delete records that are no longer needed, without switching away from the conversation",
@@ -70,9 +70,20 @@
     },
     {
       "n": 5,
-      "where": "front matter: defaultState; summary; controls[0].note; Why it matters; Scope; rationales",
+      "where": "summary; What's changing; controls[0].note; rationale: risk",
       "type": "default",
-      "claim": "The planned record changes are off by default and require administrator opt-in for each environment.",
+      "claim": "The roadmap says record creation, updates and deletion are off by default.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Record creation, updates, and deletion are off by default",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: defaultState; summary; Why it matters; Scope; rationales",
+      "type": "default",
+      "claim": "The planned capability requires an administrator to enable it explicitly per environment, supporting admin-opt-in.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Record creation, updates, and deletion are off by default and must be explicitly enabled by an administrator for the environment.",
@@ -80,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "record",
-      "claim": "Planned actions, including deletion, respect the seller's existing CRM permissions.",
+      "claim": "The planned actions, including deletion, respect the seller's existing CRM permissions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Actions respect the seller's existing CRM permissions.",
@@ -91,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The roadmap item is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\"",
@@ -102,18 +113,29 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: releasePhase",
+      "n": 9,
+      "where": "front matter: previewDate; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists General Availability and Preview release phases.",
+      "claim": "The record's preview date is January CY2027.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Preview\"\n  ]",
+      "quote": "\"previewDate\": \"January CY2027\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
+      "where": "What's changing; Cost and licensing; Scope",
+      "type": "record",
+      "claim": "The description plans public preview for mid-December 2026 for Dynamics 365 Sales customers.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Public preview is planned for mid-December 2026 for Dynamics 365 Sales customers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "General availability is targeted for June CY2027.",
@@ -124,417 +146,54 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: previewDate; What's changing; Scope",
-      "type": "record",
-      "claim": "The structured preview date is January CY2027.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"January CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "The description instead plans public preview for mid-December 2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Public preview is planned for mid-December 2026",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 12,
-      "where": "What's changing; Cost and licensing; Scope",
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The description names Dynamics 365 Sales customers for public preview.",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Public preview is planned for mid-December 2026 for Dynamics 365 Sales customers.",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The record lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "quote": "\"platforms\": [ \"Web\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: platforms; What's changing; Scope",
+      "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The roadmap lists Web.",
+      "claim": "The record lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Open questions",
-      "type": "behaviour",
-      "claim": "Sales agent already supports opportunity record updates.",
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "Sales agent can update opportunity records and add notes to opportunities in your CRM.",
+      "source": "roadmap record",
+      "quote": "\"products\": [ \"Microsoft Copilot (Microsoft 365)\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; Open questions",
-      "type": "behaviour",
-      "claim": "Sales agent already supports adding notes to opportunities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "Sales agent can update opportunity records and add notes to opportunities in your CRM.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "For opportunity updates, Sales agent identifies the target opportunity from the request.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "State the specific update you want to make, and Sales agent identifies the target opportunity, confirms the change with you, and saves the update to your CRM.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
-      "type": "behaviour",
-      "claim": "Today's opportunity updates require confirmation before saving.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "Confirmation is required before any update is saved to your CRM.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Opportunity updates support only String, DateTime, Money, Integer, Decimal, Double and Picklist fields.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "Sales Agent can only update Opportunity fields of the following data types: String, DateTime, Money, Integer, Decimal, Double, and Picklist.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Sales agent asks for clarification when multiple opportunities match an update request.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "If multiple opportunities or fields match your request, Sales agent asks you to clarify which one.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The documented record-creation setup begins by downloading a model-driven app package from Power Apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
-      "quote": "To enable record creation in the Sales agent, download your model-driven app package from Power Apps",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The downloaded package is uploaded as a custom agent in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
-      "quote": "upload it as a custom agent in Microsoft 365 admin center",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; controls[4].note",
-      "type": "behaviour",
-      "claim": "Copying the uploaded agent's tools and knowledge into Sales agent is today's documented record-creation route.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
-      "quote": "copy its tools and knowledge to the Sales agent. After setup, test the experience to confirm users can create records from Microsoft 365 Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The record-creation experience displays an inline form in chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
-      "quote": "When a seller asks the Sales agent to create a record, an interactive form appears inline in the chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The seller can review and edit the form before submitting it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
-      "quote": "The seller can then review and edit the details before submitting the form to create the record in Dynamics 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Selecting Create saves the new record in Dynamics 365.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
-      "quote": "Select **Create** to save the opportunity in Dynamics 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Enable your app in Microsoft 365 Copilot is under the Upcoming tab, which contains preview features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
-      "quote": "Select the **Upcoming** tab.\n4. Under **Enable your app in Microsoft 365 Copilot**, select **Download app package**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "Availability of that app-package option depends on preview features being available in the environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
-      "quote": "The **Upcoming** tab displays preview features. If you don't see the **Enable your app in Microsoft 365 Copilot** option, verify that preview features are available in your environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[0]; What's changing; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn has not documented the new environment setting or its UI/API configuration.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Sales agent create update delete CRM records environment enable setting API PowerShell msdyn_vivaorgsetting Sales Chat access settings; \"Sales agent\" \"record changes\" \"environment\". Opened access-settings, administrator-settings-sales-app and set-up-sales-chat on Learn.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented how the planned environment switch relates to existing opportunity updates or the custom-agent creation route.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"record changes\" \"environment\"; Sales agent create update delete CRM records environment enable setting. Opened Learn use-sales-chat, access-settings, set-up-record-creation-dynamics-365 and extend-sales-chat-custom-tools.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Why it matters; Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "Documented record creation and data access follow Dynamics 365 security roles and field-level security.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
-      "quote": "Data access and record creation follow your Dynamics 365 security roles and field-level security. If you don’t have permission to create a record, the Sales agent shows an error.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Data exposure; controls[2].note; Governance controls",
-      "type": "applicability",
-      "claim": "Tenant access settings do not grant access to CRM data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "These settings control access only. They don't install apps, assign licenses, connect to a CRM environment, or grant access to CRM data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Data exposure; controls[3].note; Governance controls",
-      "type": "applicability",
-      "claim": "CRM records, tables and fields available to users are bounded by their security roles and privileges.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "Users can access only the CRM environments, records, tables, and fields permitted by their assigned security roles and privileges.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Without configured synonyms, default Dynamics 365 tables include Lead, Opportunity, Account, Contact, Quote, Salesorder and Invoice.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
-      "quote": "If no synonyms are configured, Sales agent accesses the following default tables:\n\n- Lead\n- Product\n- Opportunityproduct\n- Opportunityclose\n- Activitypointer\n- Salesorder\n- Invoice\n- Goal\n- Opportunity\n- Account\n- Contact\n- QuoteClose\n- Email\n- Quote\n- Competitor",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "The tables writable by the new roadmap capability are not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Sales agent create update delete CRM records environment enable setting; \"Sales agent\" \"record changes\" \"environment\". Opened Learn set-up-sales-chat, use-sales-chat, set-up-record-creation-dynamics-365 and access-settings; none maps tables to the new switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "Out-of-the-box Salesperson roles automatically receive Sales agent privileges.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/privileges",
-      "quote": "If you're using the out-of-the-box **Salesperson** or **Sales Manager** security roles, the Sales agent privileges are added automatically and no further action is required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "Out-of-the-box Sales Manager roles automatically receive Sales agent privileges.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/privileges",
-      "quote": "If you're using the out-of-the-box **Salesperson** or **Sales Manager** security roles, the Sales agent privileges are added automatically and no further action is required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "Sellers with custom security roles need the Sales Copilot User role or the listed privileges added to those roles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/privileges",
-      "quote": "If you're using custom security roles, you must assign the **Sales Copilot User** security role or add the following privileges to custom roles assigned to Dynamics 365 sellers who need to use the Sales agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Confirmation behaviour for deletion under the new roadmap capability is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"delete\" \"confirmation\" environment record changes. Opened use-sales-chat and extend-sales-chat-custom-tools. The delete_entity_record MCP tool result describes confirmation, but no source links that tool to the roadmap's new environment-controlled capability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Microsoft Purview automatically audits Sales agent interactions without additional setup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
-      "quote": "Audit logs for Microsoft 365 Copilot and its agents, including Sales agent, are available automatically. No additional setup or configuration is required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Change & support; controls[6]",
-      "type": "behaviour",
-      "claim": "Sales agent audit records describe actions as Read or Update.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
-      "quote": "**Action performed** | The operation type: **Read** or **Update**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Change & support; controls[6].note; Governance guidance; Open questions",
-      "type": "behaviour",
-      "claim": "Deletion actions are currently recorded as Update.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
-      "quote": "The delete actions are also recorded as **Update**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Change & support; controls[6].note",
-      "type": "behaviour",
-      "claim": "Sales agent audit logs do not capture prompt text.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
-      "quote": "It doesn't capture the prompts that users type into Sales agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Audit entries can take 30 minutes to 2 hours to appear.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
-      "quote": "Audit entries can take 30 minutes to 2 hours to appear after an interaction occurs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Standard audit retention is 180 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
-      "quote": "The standard retention period is 180 days. You can extend the retention period by using Audit Premium.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Audit resources list links to affected CRM records for investigation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
-      "quote": "**Resources accessed** | Links to the specific CRM records read or updated, emails accessed, and similar resources.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The licensing model is included under the published Sales agent entitlement options, rather than a separately published record-change entitlement.",
+      "claim": "The included licensing model names the existing Sales agent licensing options rather than a separate record-change entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
       "quote": "To use Sales agent in Microsoft 365 Copilot, you must meet one of the following licensing options:",
@@ -542,175 +201,230 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 17,
       "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "One licensing option combines Microsoft 365 Copilot access with Dynamics 365 Sales or Salesforce access for CRM data and Microsoft 365 Graph grounding.",
+      "claim": "One Sales agent licensing option is an appropriate Microsoft 365 Copilot licence and access to Dynamics 365 Sales or Salesforce.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "An appropriate license to access Microsoft 365 Copilot **and** access to Dynamics 365 Sales or Salesforce | CRM data and Microsoft 365 Graph grounding",
+      "quote": "An appropriate license to access Microsoft 365 Copilot and access to Dynamics 365 Sales or Salesforce",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 18,
       "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "Dynamics 365 Sales Enterprise or Premium access without Microsoft 365 Copilot is an option for CRM data only.",
+      "claim": "The other documented option is Dynamics 365 Sales Enterprise or Premium access without a Microsoft 365 Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "Dynamics 365 Sales Enterprise or Premium access, without a Microsoft 365 Copilot license | CRM data only",
+      "quote": "Dynamics 365 Sales Enterprise or Premium access, without a Microsoft 365 Copilot license",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Cost and licensing",
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Access to Microsoft 365 Graph-grounded data requires a Microsoft 365 Copilot licence.",
+      "claim": "The Dynamics 365 Sales Enterprise or Premium option without Microsoft 365 Copilot provides CRM data only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "A Microsoft 365 Copilot license is required for Sales agent to access this data.",
+      "quote": "| Dynamics 365 Sales Enterprise or Premium access, without a Microsoft 365 Copilot license | CRM data only |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "n": 20,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Microsoft 365 Copilot plus CRM-access option provides CRM data and Microsoft 365 Graph grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "| An appropriate license to access Microsoft 365 Copilot and access to Dynamics 365 Sales or Salesforce | CRM data and Microsoft 365 Graph grounding |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "A licence requirement specific to the planned record changes is not published.",
+      "claim": "No licence specific to the planned record changes is published at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Sales agent\" \"record creation\" licensing price credits. Opened Learn use-sales-chat, set-up-sales-chat, introduction and set-up-record-creation-dynamics-365; they do not publish a separate licence for the roadmap capability.",
+      "quote": "Searched: Sales agent record creation pricing licensing charges; Sales agent create update delete CRM records licensing meter. Read use-sales-chat, set-up-sales-chat, set-up-record-creation-dynamics-365 and Buy Dynamics 365 Sales excerpts; only product-level licensing was stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Cost and licensing; rationale: cost",
+      "n": 22,
+      "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "A meter specific to creating, updating or deleting records through Sales agent is not published.",
+      "claim": "No meter specific to the planned record changes is published at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Sales agent\" \"record creation\" licensing price credits; Sales agent custom tools knowledge Assign Users Microsoft Graph API licensing record creation deletion confirmation price meter. Opened Learn use-sales-chat, set-up-sales-chat and set-up-record-creation-dynamics-365.",
+      "quote": "Searched: Sales agent record creation meter licensing; Sales agent create update delete CRM records licensing meter. Read use-sales-chat, set-up-sales-chat and set-up-record-creation-dynamics-365; no feature-specific meter was stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Cost and licensing",
+      "n": 23,
+      "where": "Cost and licensing: Meter",
       "type": "absence",
-      "claim": "A charge specific to these record changes is not published.",
+      "claim": "No charge specific to the planned record changes is published at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Sales agent\" \"record creation\" licensing price credits; Sales agent custom tools knowledge Assign Users Microsoft Graph API licensing record creation deletion confirmation price meter. Opened Learn introduction, use-sales-chat and set-up-record-creation-dynamics-365.",
+      "quote": "Searched: Sales agent record creation pricing licensing charges. Read set-up-record-creation-dynamics-365, use-sales-chat and product-pricing/licensing search excerpts; no charge for the roadmap's record changes was stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "role",
-      "claim": "The custom-agent record-creation setup requires custom-app upload permission enabled by the Microsoft 365 AI admin.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
-      "quote": "**Permission to upload custom apps in Microsoft 365 admin center**: Your Microsoft 365 AI admin has enabled this permission.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Scope: Who; Open questions",
+      "n": 24,
+      "where": "controls[0].ui and api; What's changing; Governance controls",
       "type": "absence",
-      "claim": "Availability of the new roadmap capability for Salesforce-connected environments is not stated.",
+      "claim": "Microsoft Learn does not document the planned environment switch for creating, updating and deleting CRM records, on UI or API surfaces.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Sales agent\" \"create\" \"delete\" \"Salesforce\" environment setting. Read roadmap, Learn access-settings, use-sales-chat, set-up-sales-chat and extend-sales-chat-custom-tools; general Salesforce support does not specify the new environment-controlled capability.",
+      "quote": "Searched: Sales agent delete enable environment; Sales agent CRM record changes supported tables delete confirmation environment setting; msdyn_vivaorgsetting. Read access-settings, record-creation setup and Sales Agent Configuration table columns; none described that switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Scope: Roles; controls[1].note",
-      "type": "role",
-      "claim": "Dynamics 365 System Administrators or System Customizers can access Sales agent administrator settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app",
-      "quote": "**Dynamics 365:** You must have the **System Administrator** or **System Customizer** role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Scope: Roles; controls[1].note",
-      "type": "role",
-      "claim": "Appropriately privileged custom roles are an alternative for Dynamics 365 administration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/privileges",
-      "quote": "If you're using custom security roles, you must assign the **Sales Copilot Administrator** security role or add the following privileges to custom roles assigned to Dynamics 365 administrators who need to customize the Sales agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Scope: Roles; controls[2].note",
-      "type": "role",
-      "claim": "Tenant access settings require Global Administrator, Exchange Administrator or Power Platform Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "You must have one of the following Microsoft Entra roles:\n    - Global Administrator\n    - Exchange Administrator\n    - Power Platform Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "The current record-creation setup requires Dynamics 365 System Administrator or System Customizer.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
-      "quote": "You need the System Administrator or System Customizer security role in Dynamics 365",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "The current record-creation setup also requires AI Administrator to manage Sales agent in the Microsoft 365 admin center or Agent 365.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
-      "quote": "and the AI Administrator role to manage the Sales agent in Microsoft 365 admin center or Agent 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[1].ui; Governance guidance",
+      "n": 25,
+      "where": "controls[1].ui; Governance guidance; Governance controls",
       "type": "admin-path",
-      "claim": "Environment chat access is at Sales > Settings > Environment > Access settings > Allow access to Sales Chat in the Sales app in Outlook or Teams.",
+      "claim": "Environment Sales Chat access is configured in the Outlook or Teams Sales app under Sales > Settings > Environment > Access settings > Allow access to Sales Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
-      "quote": "Open the Sales agent administrator settings.\n2. Under **Environment**, select **Access settings**.\n3. Select **Allow access to Sales Chat**.",
+      "quote": "Open the Sales agent administrator settings. Under Environment, select Access settings. Select Allow access to Sales Chat.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 26,
+      "where": "controls[2].ui; Governance guidance; Governance controls",
+      "type": "admin-path",
+      "claim": "Tenant access in Microsoft 365 Copilot is configured under Sales > Settings > Tenant > Access settings > Allow access to Sales agent > Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Under Tenant, select Access settings. Select Allow access to Sales agent. In the Sales agent pane, locate the application you want to configure: Microsoft 365 Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[3].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Direct user security roles are managed in Power Platform admin center under Manage > Environments > environment > Settings > Users + permissions > Users > user > Manage security roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
+      "quote": "select Manage. In the Manage pane, select Environments, and then select an environment from the list. Select Settings. Select Users + permissions, and then select Users. On the Users page select a user, and then select Manage security roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "POST /api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref assigns a security role to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
+      "quote": "Assign a security role to a user: POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[4].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Custom tools and their audience are configured in Microsoft 365 admin center under Agents > All agents > Sales > Custom tools & knowledge > Choose agent > Extend Sales > agent > Assign Users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/extend-sales-chat-custom-tools",
+      "quote": "go to Agents > All agents. Select Sales and then go to the Custom tools & knowledge tab. Select Choose agent. In the Extend Sales pane ... Select the agent ... Select Next. In the Assign Users pane, select the users or security groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[5].ui; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "An agent can be blocked in Microsoft 365 admin center under Agents > All agents > agent > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Select Agents > All agents. In the All agents page, select an agent from the list of agents. In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[5].api",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[6].ui; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Sales agent audit activity is searched in Microsoft Purview portal under Audit > Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
+      "quote": "Go to the Microsoft Purview portal. Select Audit > Search. Create a search filtered to Copilot interactions, using the record type for Copilot activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[6].api",
+      "type": "command",
+      "claim": "POST /v1.0/security/auditLog/queries creates an audit log query.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0",
+      "quote": "Create a new auditLogQuery object. POST https://graph.microsoft.com/v1.0/security/auditLog/queries",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "controls[1].api; Governance controls",
       "type": "absence",
-      "claim": "No PowerShell or API equivalent for environment-level Sales Chat access settings is documented.",
+      "claim": "No PowerShell or API equivalent for environment Allow access to Sales Chat is documented at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Sales Chat\" \"msdyn_vivaorgsetting\" API PowerShell access; msdyn_vivaorgsetting table entity reference Sales Chat settings. Opened Learn access-settings, administrator-settings-sales-app and privileges; no setting operation or deciding property was documented.",
+      "quote": "Searched: Sales agent administrator settings Allow access Sales Chat API PowerShell msdyn_vivaorgsetting access security groups; Sales agent Allow access API PowerShell; msdyn_vivaorgsetting. Read access-settings, administrator-settings-sales-app and configuration-table columns.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 35,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or API equivalent for the tenant Sales agent administrator access settings is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Sales agent Allow access API PowerShell; Sales agent administrator settings Allow access Sales Chat API PowerShell msdyn_vivaorgsetting access security groups. Read access-settings-apps and administrator-settings-sales-app; results documented UI access rules, not automation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[4].api",
+      "type": "absence",
+      "claim": "No API for copying custom tools and knowledge into Sales agent and assigning their audience is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Sales agent Custom tools knowledge Assign Users automation Microsoft Graph API extension. Read extend-sales-chat-custom-tools and update-sales-chat-custom-tools excerpts; neither supplied an operation for configuring this extension and audience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "controls[1].note",
       "type": "default",
-      "claim": "Existing environment-level Sales agent chat access is on for all users by default.",
+      "claim": "The existing environment Sales agent chat access setting is on for all users by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
       "quote": "By default, Sales agent is turned on for all users.",
@@ -718,10 +432,32 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 38,
+      "where": "controls[1].note; Scope: Roles",
+      "type": "role",
+      "claim": "Dynamics 365 Sales agent administrator settings are accessible with the System Administrator or System Customizer role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app",
+      "quote": "Dynamics 365: You must have the System Administrator or System Customizer role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Scope: Roles",
+      "type": "role",
+      "claim": "Appropriately privileged custom Dynamics 365 roles can also provide Sales agent administration access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/privileges",
+      "quote": "If you're using custom security roles, you must assign the Sales Copilot Administrator security role or add the following privileges to custom roles assigned to Dynamics 365 administrators who need to customize the Sales agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "Turning off environment chat access leaves the installed Sales agent visible.",
+      "claim": "Turning off environment Sales Chat access leaves Sales visible in Microsoft 365 Copilot for users who have it installed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
       "quote": "If you turn off this setting, users who have Sales agent installed will still see Sales as an agent in Microsoft 365 Copilot.",
@@ -729,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 41,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "With environment chat access off, responses no longer include Sales data.",
+      "claim": "When environment Sales Chat access is off, responses contain no Sales data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
       "quote": "They can still ask questions and get responses, but the responses will not include any Sales data.",
@@ -740,227 +476,29 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[1].governs; Governance guidance: At rollout; Governance controls",
-      "type": "applicability",
-      "claim": "Environment chat access can be restricted to security groups using Allow access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
-      "quote": "**Set access restrictions**: Use security groups to decide which users can use the feature. You must add security groups in either of the sections to save the changes.\n        - **Allow access**: Search and add security groups that can access the feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[2].ui; Governance guidance",
-      "type": "admin-path",
-      "claim": "Tenant availability in Microsoft 365 Copilot is configured at Sales > Settings > Tenant > Access settings > Allow access to Sales agent > Microsoft 365 Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "Under **Tenant**, select **Access settings**.\n3. Select **Allow access to Sales agent**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[2].api; Governance controls",
-      "type": "absence",
-      "claim": "No PowerShell or API equivalent for Sales agent tenant access settings is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"Allow access\" \"Graph\" tenant settings API; \"Sales Chat\" \"msdyn_vivaorgsetting\" API PowerShell access. Opened Learn access-settings-apps and administrator-settings-sales-app; results did not document an operation for these settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[2].governs; Governance controls",
-      "type": "applicability",
-      "claim": "Tenant settings control Sales agent availability separately by app and security group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "**Sales agent**: Manage access separately in Microsoft 365 Copilot, the Sales pane in Outlook, Teams, and Dynamics 365.\n\nFor each, you can turn access on or off and use Microsoft Entra security groups to control who has access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[3].ui; Governance guidance",
-      "type": "admin-path",
-      "claim": "User security roles are managed in Power Platform admin center at Manage > Environments > environment > Settings > Users + permissions > Users > user > Manage security roles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-      "quote": "In the navigation pane, select **Manage**.\n3. In the **Manage** pane, select **Environments**, and then select an environment from the list.\n4. Select **Settings**.\n5. Select **Users + permissions**, and then select **Users**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "controls[3].api",
-      "type": "command",
-      "claim": "POST /api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref assigns a security role to a user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
-      "quote": "POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "controls[3].note",
-      "type": "command",
-      "claim": "The role-assignment request body's @odata.id identifies the security role to assign.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
-      "quote": "\"@odata.id\":\"[Organization URI]/api/data/v9.0/roles(<role ID>)\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "controls[4].ui; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Custom tools and their audience are configured at Agents > All agents > Sales > Custom tools & knowledge > Choose agent > Extend Sales > agent > Assign Users in Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/extend-sales-chat-custom-tools",
-      "quote": "Select **Choose agent**.\n4. In the **Extend Sales** pane:\n\n    1. Find the agents using the search box.\n    2. Select the agent you want to copy tools and knowledge from.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "controls[4].api",
-      "type": "absence",
-      "claim": "No API for copying Sales agent custom tools and knowledge and assigning their audience is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"custom tools\" \"API\" \"assign\"; Microsoft Graph Sales agent custom tools knowledge extension API management. Opened Learn extend-sales-chat-custom-tools and set-up-record-creation-dynamics-365; results document UI setup, not an equivalent API.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "controls[4].note; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Copied custom tools can already create, update and delete records, depending on the configured source tools.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/extend-sales-chat-custom-tools",
-      "quote": "Depending on the configured API plugin or MCP server, users can:\n\n- Retrieve data and insights from sales applications.\n- Create, update, and delete records.\n- Perform supported business actions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "controls[4].note",
-      "type": "behaviour",
-      "claim": "Users or security groups are selected in the Assign Users pane for custom-tool access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/extend-sales-chat-custom-tools",
-      "quote": "In the **Assign Users** pane, select the users or security groups who should have access to the custom tools and knowledge in the Sales agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "controls[5].ui; Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "An agent can be blocked at Agents > All agents > agent > Block in Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select **Agents** > **All agents**.\n3. In the **All agents** page, select an agent from the list of agents.\n4. In the agent details pane that opens, immediately under the agent's name, select **Block** or **Unblock**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "controls[5].api",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks use of a Copilot package.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage.\n\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "controls[5].governs; controls[5].note; Governance guidance: After rollout",
-      "type": "applicability",
-      "claim": "Blocking restricts use of the whole selected agent across the organisation rather than only record changes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "**Block and unblock** | Restrict access to an agent across the organization, preventing any user from using it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "controls[5].note",
-      "type": "behaviour",
-      "claim": "The package-block Graph API is beta.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "APIs under the `/beta` version are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "controls[5].note",
-      "type": "licensing",
-      "claim": "The Package Management API requires a Microsoft Agent 365 licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "controls[6].ui; Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "Sales agent audit searches use Microsoft Purview portal > Audit > Search, filtered to Copilot interactions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
-      "quote": "Go to the Microsoft Purview portal.\n2. Select **Audit** > **Search**.\n3. Create a search filtered to **Copilot interactions**, using the record type for Copilot activity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "controls[6].api",
-      "type": "command",
-      "claim": "POST /v1.0/security/auditLog/queries creates an audit-log search query.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0",
-      "quote": "Create a new auditLogQuery object.\n\nPOST https://graph.microsoft.com/v1.0/security/auditLog/queries",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "controls[6].note; Governance controls",
+      "n": 42,
+      "where": "controls[2].note; Scope: Roles",
       "type": "role",
-      "claim": "Audit Reader is the minimum Purview portal role for viewing audit logs.",
+      "claim": "Tenant access settings require Global Administrator, Exchange Administrator or Power Platform Administrator.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
-      "quote": "**Audit Reader** | Minimum role required in the Purview portal to view audit logs.",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "You must have one of the following Microsoft Entra roles: Global Administrator; Exchange Administrator; Power Platform Administrator",
       "severity": null,
       "fix": null
     },
     {
-      "n": 85,
-      "where": "controls[6].note",
-      "type": "command",
-      "claim": "The audit query request body's operationFilters property selects audited user or administrator activity.",
+      "n": 43,
+      "where": "controls[2].note; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Tenant access settings do not grant CRM data access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0",
-      "quote": "operationFilters | String collection | The name of the user or admin activity.",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Tenant access settings don't grant access to CRM data",
       "severity": null,
       "fix": null
     },
     {
-      "n": 86,
+      "n": 44,
       "where": "Governance controls",
       "type": "applicability",
       "claim": "Tenant access settings do not override licensing, environment or security requirements.",
@@ -971,10 +509,450 @@
       "fix": null
     },
     {
-      "n": 87,
-      "where": "Governance controls",
+      "n": 45,
+      "where": "controls[3].note; Governance controls; Governance guidance",
+      "type": "applicability",
+      "claim": "A seller's security roles and privileges determine which CRM records, tables and fields they can access and change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Users can access only the CRM environments, records, tables, and fields permitted by their assigned security roles and privileges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[3].note",
+      "type": "command",
+      "claim": "The role-assignment request body's @odata.id identifies the role to assign.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
+      "quote": "Assign a security role to a user: { \"@odata.id\":\"[Organization URI]/api/data/v9.0/roles(<role ID>)\" }",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[4].note; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Access-setting changes can take up to 15 minutes to take effect.",
+      "claim": "Custom tools copied from a declarative agent can create, update and delete records depending on their configured API plugin or MCP server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/extend-sales-chat-custom-tools",
+      "quote": "Depending on the configured API plugin or MCP server, users can: Retrieve data and insights from sales applications. Create, update, and delete records.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[4].note",
+      "type": "behaviour",
+      "claim": "The Assign Users pane selects users or security groups who can access the copied custom tools and knowledge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/extend-sales-chat-custom-tools",
+      "quote": "In the Assign Users pane, select the users or security groups who should have access to the custom tools and knowledge in the Sales agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[5].note; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "The organisation-wide block prevents use of the whole selected agent rather than only record changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Block and unblock: Restrict access to an agent across the organization, preventing any user from using it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[5].note",
+      "type": "behaviour",
+      "claim": "The package-block Graph API is beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[5].note",
+      "type": "licensing",
+      "claim": "The Graph Package Management API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[6].note; Governance controls",
+      "type": "role",
+      "claim": "Audit Reader is the minimum Purview portal role required to view Sales agent audit logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
+      "quote": "| Audit Reader | Minimum role required in the Purview portal to view audit logs. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft Purview captures Sales agent interactions automatically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
+      "quote": "Microsoft Purview automatically captures every interaction between a user and a Microsoft 365 Copilot agent, including Sales agent, at the Microsoft 365 level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Change & support; controls[6].governs",
+      "type": "behaviour",
+      "claim": "Sales agent audit records identify the action as Read or Update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
+      "quote": "Action performed: The operation type: Read or Update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[6].note; Risk assessment; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "Sales agent deletions are also recorded as Update rather than a separate delete action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
+      "quote": "The delete actions are also recorded as Update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[6].note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Purview Sales agent audit logs do not capture the user's prompt text.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
+      "quote": "The audit logs don't capture the following information: The user's prompt text.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Change & support",
+      "type": "date",
+      "claim": "Audit entries can take 30 minutes to 2 hours to appear.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
+      "quote": "Audit entries can take 30 minutes to 2 hours to appear after an interaction occurs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The standard retention period for these audit entries is 180 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
+      "quote": "The standard retention period is 180 days. You can extend the retention period by using Audit Premium.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Audit records include resources accessed, which can be inspected when investigating a deletion logged as Update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
+      "quote": "Resources accessed: Links to the specific CRM records read or updated, emails accessed, and similar resources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[6].note",
+      "type": "command",
+      "claim": "The audit query request body's operationFilters property selects user or administrator activities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0",
+      "quote": "| operationFilters | String collection | The name of the user or admin activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "Today's Sales agent can update opportunity records in CRM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "Sales agent can update opportunity records and add notes to opportunities in your CRM.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "Today's Sales agent can add notes to opportunities in CRM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "Sales agent can update opportunity records and add notes to opportunities in your CRM.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "For opportunity updates, Sales agent identifies the target opportunity and confirms the change with the seller.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "Sales agent identifies the target opportunity, confirms the change with you, and saves the update to your CRM.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "type": "behaviour",
+      "claim": "Confirmation is required before today's opportunity update is saved to CRM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "Confirmation is required before any update is saved to your CRM.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Sales agent asks for clarification when multiple opportunities or fields match an update request.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "If multiple opportunities or fields match your request, Sales agent asks you to clarify which one.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Today's opportunity updates support only String, DateTime, Money, Integer, Decimal, Double and Picklist fields.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "Sales Agent can only update Opportunity fields of the following data types: String, DateTime, Money, Integer, Decimal, Double, and Picklist.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The existing Dynamics 365 record-creation setup downloads a model-driven app package from Power Apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
+      "quote": "To enable record creation in the Sales agent, download your model-driven app package from Power Apps",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The downloaded model-driven app package is uploaded as a custom agent in Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
+      "quote": "upload it as a custom agent in Microsoft 365 admin center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "What's changing; controls[4].note",
+      "type": "behaviour",
+      "claim": "The existing record-creation setup then copies the custom agent's tools and knowledge into Sales agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
+      "quote": "and then copy its tools and knowledge to the Sales agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The existing record-creation experience displays an inline form that the seller can review and edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
+      "quote": "an interactive form appears inline in the chat. The seller can then review and edit the details before submitting the form to create the record in Dynamics 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The seller selects Create to save the record in Dynamics 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
+      "quote": "Review and update the fields as needed. Select Create to save the opportunity in Dynamics 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "The package-download route uses Enable your app in Microsoft 365 Copilot on the app designer's Upcoming tab, which displays preview features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
+      "quote": "Select the Upcoming tab. Under Enable your app in Microsoft 365 Copilot, select Download app package. ... The Upcoming tab displays preview features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The existing package-download option depends on preview features being available in the environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
+      "quote": "If you don't see the Enable your app in Microsoft 365 Copilot option, verify that preview features are available in your environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Why it matters; Risk assessment: Security & identity; Governance guidance",
+      "type": "applicability",
+      "claim": "The documented record-creation experience follows Dynamics 365 security roles and field-level security.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
+      "quote": "Data access and record creation follow your Dynamics 365 security roles and field-level security. If you don't have permission to create a record, the Sales agent shows an error.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Current record-creation setup requires System Administrator or System Customizer in Dynamics 365 and the AI Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
+      "quote": "You need the System Administrator or System Customizer security role in Dynamics 365, and the AI Administrator role to manage the Sales agent in Microsoft 365 admin center or Agent 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "role",
+      "claim": "The existing custom-agent record-creation route requires the Microsoft 365 AI admin to enable custom app uploads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
+      "quote": "Permission to upload custom apps in Microsoft 365 admin center: Your Microsoft 365 AI admin has enabled this permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The out-of-the-box Salesperson role receives Sales agent privileges automatically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/privileges",
+      "quote": "If you're using the out-of-the-box Salesperson or Sales Manager security roles, the Sales agent privileges are added automatically and no further action is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The out-of-the-box Sales Manager role receives Sales agent privileges automatically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/privileges",
+      "quote": "If you're using the out-of-the-box Salesperson or Sales Manager security roles, the Sales agent privileges are added automatically and no further action is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Sellers with custom roles need the Sales Copilot User role or the documented Sales agent privileges added to those roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/privileges",
+      "quote": "If you're using custom security roles, you must assign the Sales Copilot User security role or add the following privileges to custom roles assigned to Dynamics 365 sellers who need to use the Sales agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Without configured synonyms, the default Dynamics 365 tables accessible to Sales agent include Lead, Opportunity, Account, Contact, Quote, Salesorder and Invoice.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
+      "quote": "If no synonyms are configured, Sales agent accesses the following default tables: Lead; Product; Opportunityproduct; Opportunityclose; Activitypointer; Salesorder; Invoice; Goal; Opportunity; Account; Contact; QuoteClose; Email; Quote; Competitor",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft does not document which default CRM tables the planned new capability can write to.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Sales agent CRM record changes supported tables delete confirmation environment setting. Read roadmap description, set-up-sales-chat, use-sales-chat and record-creation setup; documented table lists and existing write paths did not specify the new capability's write scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document whether deletion in the planned capability will require the confirmation used for today's opportunity updates.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Sales agent deletion confirmation Salesforce; Sales agent CRM record changes supported tables delete confirmation environment setting. Read use-sales-chat, record-creation setup and custom-tools documentation; no confirmation rule for the planned deletion action was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document how the planned environment setting relates to existing opportunity updates, notes and custom-agent record creation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Sales agent create update delete CRM records environment administrator enable setting; Sales agent delete enable environment. Read access-settings, use-sales-chat, record-creation setup and custom-tools documentation; no relationship to the planned switch was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Scope: Who; Open questions",
+      "type": "absence",
+      "claim": "Availability of the planned capability for Salesforce-connected environments is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Sales agent create update delete CRM records preview Salesforce; Sales agent deletion confirmation Salesforce. Read roadmap, use-sales-chat, record-creation setup and custom-tools documentation; Salesforce support for this roadmap capability was not stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Governance controls",
+      "type": "date",
+      "claim": "Sales agent access setting changes can take up to 15 minutes to take effect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "Access setting changes can take up to 15 minutes to take effect.",
@@ -982,26 +960,37 @@
       "fix": null
     },
     {
-      "n": 88,
+      "n": 86,
       "where": "Governance controls",
-      "type": "behaviour",
+      "type": "date",
       "claim": "Microsoft Entra security group membership changes can take up to one hour to appear in access evaluations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "Microsoft Entra security group membership changes can take up to one hour to appear in access evaluations.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap describes no new read-access grant: the planned actions respect existing seller CRM permissions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Actions respect the seller's existing CRM permissions.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-17T04:59:07.394Z",
+    "at": "2026-12-25T11:38:25.145Z",
     "summary": {
       "links": 15,
-      "unreachable": 0,
+      "unreachable": 12,
       "uiPaths": 6,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 5,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1012,58 +1001,58 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-record-creation-dynamics-365",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/privileges",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/extend-sales-chat-custom-tools",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
@@ -1077,8 +1066,8 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1087,21 +1076,26 @@
         "side": "ui",
         "governs": "Whether Sales agent chat can reach CRM data in an environment, and for which security groups",
         "docs": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Sales",
           "Settings",
           "Access settings",
           "Allow access to Sales Chat"
         ],
-        "missing": []
+        "missing": [
+          "Sales",
+          "Settings",
+          "Access settings",
+          "Allow access to Sales Chat"
+        ]
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether Sales agent is available in Microsoft 365 Copilot, and to which security groups",
         "docs": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Sales",
           "Settings",
@@ -1109,14 +1103,20 @@
           "Allow access to Sales agent",
           "Microsoft 365 Copilot"
         ],
-        "missing": []
+        "missing": [
+          "Sales",
+          "Settings",
+          "Access settings",
+          "Allow access to Sales agent",
+          "Microsoft 365 Copilot"
+        ]
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Which Dynamics 365 security roles a seller holds, and so which records they can change",
         "docs": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Environments",
@@ -1125,14 +1125,21 @@
           "Users",
           "Manage security roles"
         ],
-        "missing": []
+        "missing": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Users + permissions",
+          "Users",
+          "Manage security roles"
+        ]
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Which Dynamics 365 security roles a seller holds, and so which records they can change",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
-        "reachable": true,
+        "reachable": false,
         "token": "POST /api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user",
         "found": false
       },
@@ -1141,7 +1148,7 @@
         "side": "ui",
         "governs": "Which custom tools, including record creation tools, Sales agent carries and who can use them",
         "docs": "https://learn.microsoft.com/microsoft-sales-copilot/extend-sales-chat-custom-tools",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Agents",
           "All agents",
@@ -1151,7 +1158,15 @@
           "Extend Sales",
           "Assign Users"
         ],
-        "missing": []
+        "missing": [
+          "Agents",
+          "All agents",
+          "Sales",
+          "Custom tools & knowledge",
+          "Choose agent",
+          "Extend Sales",
+          "Assign Users"
+        ]
       },
       {
         "index": 5,
@@ -1180,21 +1195,24 @@
         "side": "ui",
         "governs": "Search of Sales agent read and update activity in the audit log",
         "docs": "https://learn.microsoft.com/microsoft-sales-copilot/audit-sales-agent-purview",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Audit",
           "Search"
         ],
-        "missing": []
+        "missing": [
+          "Audit",
+          "Search"
+        ]
       },
       {
         "index": 6,
         "side": "api",
         "governs": "Search of Sales agent read and update activity in the audit log",
         "docs": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/security/auditLog",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1214,6 +1232,12 @@
     },
     {
       "date": "2026-12-16",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"

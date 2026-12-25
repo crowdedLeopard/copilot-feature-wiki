@@ -3,7 +3,7 @@
   "roadmapId": 497913,
   "title": "Microsoft 365 Copilot in Word on the web: easier access to the Researcher agent from the document",
   "status": "verified-with-gaps",
-  "date": "2026-12-17",
+  "date": "2026-12-25",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 78,
-    "confirmed": 78,
-    "unconfirmed": 0,
+    "claims": 86,
+    "confirmed": 85,
+    "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
-    "major": 0,
+    "major": 1,
     "minor": 2
   },
-  "summary": "The briefing's roadmap facts, licensing, controls and web-search guidance are supported. Two citation corrections remain: cite the Web roadmap item as well as the Mac item, and add the Microsoft page that completes the Cloud Policy navigation.",
+  "summary": "The briefing passes: the licensing, tenant block, licence assignment and web-search controls are supported by Microsoft documentation. The claim that users can finish their research without leaving Word is not documented and should be removed; two supporting source links also need adding.",
   "claims": [
     {
       "n": 1,
@@ -31,45 +31,34 @@
       "claim": "This change adds easier Researcher entry points on the Word canvas.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "The Researcher agent now has easier entry points on the Word canvas —making it faster to go from idea to polished research report without breaking your flow.",
+      "quote": "The Researcher agent now has easier entry points on the Word canvas",
       "severity": "minor",
-      "fix": "Add a roadmap source titled 'Microsoft 365 Roadmap item 497913' with URL https://www.microsoft.com/microsoft-365/roadmap?id=497913. Keep the existing 497914 source for the separate Mac comparison."
+      "fix": "Add a source titled 'Microsoft 365 Roadmap item 497913' with URL https://www.microsoft.com/microsoft-365/roadmap?id=497913. Keep the existing 497914 source for the Mac comparison."
     },
     {
       "n": 2,
-      "where": "front matter: platforms; title; What's changing; Scope; rationale: impact",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "The platform for this item is Web.",
+      "claim": "The item concerns Word and Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "\"products\": [\"Word\", \"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: status; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "front matter: status; What's changing; Scope",
-      "type": "record",
-      "claim": "The item is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -80,7 +69,29 @@
       "fix": null
     },
     {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 6,
+      "where": "front matter: platforms; title; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "This roadmap item covers the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is August CY2025.",
@@ -91,24 +102,13 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The record gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The listed products are Word and Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Word\", \"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
@@ -125,39 +125,50 @@
     },
     {
       "n": 10,
-      "where": "What's changing; Scope",
+      "where": "What's changing; sources[0]",
       "type": "record",
-      "claim": "Roadmap item 497914 describes the same entry-point change for Mac.",
+      "claim": "Roadmap item 497914 describes the same easier Researcher entry points.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "497914: \"platforms\": [\"Mac\"]; \"description\": \"The Researcher agent now has easier entry points on the Word canvas —making it faster to go from idea to polished research report without breaking your flow.\"",
+      "quote": "497914: The Researcher agent now has easier entry points on the Word canvas —making it faster to go from idea to polished research report without breaking your flow.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing: Mac comparison",
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "Item 497914 is In development.",
+      "claim": "Roadmap item 497914 covers Mac rather than Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "497914: \"status\": \"In development\"",
+      "quote": "497914: \"platforms\": [\"Mac\"]; 497913: \"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing: Mac comparison",
+      "where": "What's changing",
       "type": "record",
-      "claim": "Item 497914 has an August CY2025 target.",
+      "claim": "Roadmap item 497914 is In development, unlike this Launched item.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "497914: \"targetDate\": \"August CY2025\"",
+      "quote": "497914: \"status\": \"In development\"; 497913: \"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Roadmap item 497914 has the same August CY2025 target.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "497914: \"targetDate\": \"August CY2025\"; 497913: \"targetDate\": \"August CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Researcher is an agent for complex, multi-step research.",
@@ -168,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Researcher delivers source-cited reports.",
+      "claim": "Researcher returns source-cited reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/researcher-agent",
       "quote": "It delivers comprehensive, source-cited reports to help you make informed decisions faster.",
@@ -179,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Researcher draws on both web and work content.",
+      "claim": "Researcher can draw report insights from the web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/researcher-agent",
       "quote": "Researcher draws insights from both the web and your work content",
@@ -190,21 +201,21 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The work content includes files, emails, meetings and chats the user can access.",
+      "claim": "Researcher draws on work content the user can access, including files, emails, meetings and chats.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/researcher-agent",
-      "quote": "including files, emails, meetings, and chats you have access to.",
+      "quote": "Researcher draws insights from both the web and your work content - including files, emails, meetings, and chats you have access to.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "What's changing; Why it matters",
       "type": "admin-path",
-      "claim": "The Researcher getting-started page directs users to Agents in Chat in the Microsoft Copilot app.",
+      "claim": "Users can find Researcher under Agents in Chat in the Microsoft Copilot app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/researcher-agent",
       "quote": "Sign into the Microsoft Copilot app. You can find Researcher under Agents in Chat.",
@@ -212,54 +223,54 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing: documentation gap",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the Word canvas entry points.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Researcher Word canvas entry points admin setting default report document Word web; \"Researcher\" \"Word\" \"policy\" \"entry\". Read Learn researcher-agent and faq-researcher; neither describes the Word canvas entry points.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 19,
-      "where": "What's changing; Open questions",
+      "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft has not stated what the Word entry points look like.",
+      "claim": "Microsoft Learn does not yet describe these Word entry points.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Researcher Word canvas entry points admin setting default report document Word web. Read Learn researcher-agent and faq-researcher; no Word entry-point appearance is described.",
+      "quote": "Searched: Researcher agent entry points; \"Researcher\" \"Word\" \"report\". Opened Researcher get-started and FAQ; results describe the Copilot app or other agent capabilities, not these Word entry points.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing; Open questions: report destination",
+      "where": "What's changing",
       "type": "absence",
-      "claim": "The destination of a report started from the Word canvas is not documented.",
+      "claim": "Microsoft has not stated what these Word entry points look like.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Researcher Word canvas entry points admin setting default report document Word web. Read Learn researcher-agent and faq-researcher; neither specifies the destination of a Word-started report.",
+      "quote": "Searched: Researcher agent entry points; \"Researcher\" \"Word\" \"report\". Opened Researcher get-started and FAQ; neither describes the Word entry-point appearance.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The arrival default of the Word-specific entry points is not stated.",
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated where a report started from these Word entry points goes.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Researcher\" \"Word\" \"default\"; Researcher Word canvas entry points admin setting default report document Word web. Read roadmap, Learn researcher-agent and faq-researcher; the general Researcher default does not specify Word entry-point rollout.",
+      "quote": "Searched: \"Researcher\" \"Word\" \"report\"; Researcher Word research report without leaving Word. Opened Researcher get-started and FAQ; neither specifies the destination of a Word-started report.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The arrival default of the Word entry points is not stated, so defaultState is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Researcher Word canvas entry points administrator setting disable Word per app report document default; Researcher agent entry points. Read roadmap, Researcher get-started and FAQ: no Word-specific arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
       "where": "What's changing",
       "type": "default",
-      "claim": "Researcher itself is part of the core default experience for Copilot-licensed users.",
+      "claim": "Researcher itself is part of the core default experience for Microsoft Copilot licensed users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
       "quote": "Researcher is part of the core default experience for Microsoft Copilot licensed users.",
@@ -267,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "front matter: licensing.model and cost; Cost and licensing; Scope; rationale: cost",
+      "n": 24,
+      "where": "front matter: licensing.model; licensing.notes; summary; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "Researcher is included for Microsoft 365 Copilot licence holders.",
+      "claim": "Researcher is included for users with a Microsoft 365 Copilot licence.",
       "status": "supported",
       "source": "https://www.microsoft.com/en-us/copilot/blog/2025/06/02/researcher-and-analyst-are-now-generally-available-in-microsoft-365-copilot/",
       "quote": "Now, these powerful agents are available to everyone with a Microsoft 365 Copilot license.",
@@ -278,21 +289,21 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; Governance guidance",
-      "type": "licensing",
-      "claim": "The Researcher FAQ gives a maximum of 25 queries per user per month.",
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Researcher FAQ states a maximum of 25 queries per user per month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
-      "quote": "Are there any usage limits for Researcher agent in Microsoft 365?\nA maximum of 25 queries per user per month.",
+      "quote": "Are there any usage limits for Researcher agent in Microsoft 365? A maximum of 25 queries per user per month.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 26,
       "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The June 2025 announcement described up to 25 combined Researcher and Analyst queries per month.",
+      "type": "behaviour",
+      "claim": "The June 2025 announcement describes up to 25 combined Researcher and Analyst queries per month.",
       "status": "supported",
       "source": "https://www.microsoft.com/en-us/copilot/blog/2025/06/02/researcher-and-analyst-are-now-generally-available-in-microsoft-365-copilot/",
       "quote": "Researcher and Analyst are pre-pinned in the app, and any user with a Microsoft 365 Copilot license can run up to 25 combined queries per month.",
@@ -300,340 +311,76 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No licensing terms specific to the Word entry points are published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Researcher\" \"Word\" \"licensing\"; \"Researcher\" \"price\" \"Word\". Read Learn researcher-agent, faq-researcher and Microsoft's June 2025 GA announcement; found general Copilot entitlement, not Word-entry-point terms.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 27,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The Researcher FAQ and GA announcement name no separate Researcher charge or meter.",
+      "where": "Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Running Researcher queries counts towards a monthly usage limit.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Researcher\" \"price\" \"Word\"; \"Researcher\" \"Word\" \"licensing\". Read the full Learn Researcher FAQ and June 2025 GA announcement; neither names a separate Researcher meter or charge.",
+      "source": "https://www.microsoft.com/en-us/copilot/blog/2025/06/02/researcher-and-analyst-are-now-generally-available-in-microsoft-365-copilot/",
+      "quote": "any user with a Microsoft 365 Copilot license can run up to 25 combined queries per month",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "controls[0].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "Researcher can be blocked at Microsoft 365 admin center > Agents > All agents > agent > Block.",
+      "where": "Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "The FAQ says highly complex Researcher responses take 10 to 45 minutes.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents. ... select an agent from the list of agents. ... immediately under the agent's name, select Block or Unblock.",
+      "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
+      "quote": "Researcher agent responses typically range from under five minutes for simple queries. Then 10 to 45 minutes for highly complex ones.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Researcher uses Microsoft Graph, connectors and the Bing index.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
+      "quote": "Researcher uses Microsoft Graph, connectors, and Bing index for recent web data.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "controls[0].note; Risk assessment; Governance controls notes",
+      "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Researcher's Edit users panel is disabled and the documented block applies to the whole tenant.",
+      "claim": "Researcher adheres to DLP policies.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "For the Researcher and Analyst agents, the Edit users panel is disabled. To manage their availability, block the agent for the entire tenant by using the Block action in the Microsoft 365 admin center.",
+      "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
+      "quote": "Yes, Researcher agent adheres to DLP policies and follows the same policies as Microsoft Copilot.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "controls[0].note; Governance controls notes",
-      "type": "command",
-      "claim": "The Graph block operation is a beta API.",
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Researcher follows the same policies as Microsoft Copilot.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
+      "quote": "Researcher agent adheres to DLP policies and follows the same policies as Microsoft Copilot.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "controls[0].note; Cost and licensing; Governance controls notes",
-      "type": "licensing",
-      "claim": "The Package Management API requires a Microsoft Agent 365 licence.",
+      "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "No new data reach is documented for these Word entry points.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "source": null,
+      "quote": "Searched: \"Researcher\" \"Word\" \"report\"; Researcher agent entry points. Read roadmap, Researcher get-started and FAQ; none states a change in data reach caused by these Word entry points.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Governance controls: Graph block permission",
-      "type": "command",
-      "claim": "The block call requires delegated CopilotPackages.ReadWrite.All.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Licence assignment is at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-MgUserLicense with UserId, AddLicenses containing SkuId, and an empty RemoveLicenses array assigns a licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[1].note; Scope: Roles",
-      "type": "role",
-      "claim": "Assigning licences requires at least License or User Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "You must be at least a License or User Administrator to assign licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The web-search policy is reached through Customization > Policy Management > Policy configurations > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide",
-      "quote": "Select Customization from the left pane. ... Select Policy Management. ... Create a new policy configuration or edit an existing one. ... From the Choose the scope dropdown list ... In Configure Settings",
-      "severity": "minor",
-      "fix": "Keep the path and docs link, and add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide to sources. It documents the edit-existing-policy navigation through Choose the scope and Configure Settings; the cited Cloud Policy overview and web-search page supply the remaining labels."
-    },
-    {
-      "n": 38,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply a desired-state baseline once.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "applies a desired-state baseline once in applyOnce mode.\nPOST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[2].scope and note; Governance controls notes",
-      "type": "applicability",
-      "claim": "The Cloud Policy web-search control can target users or groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
-      "quote": "This policy allows IT admins to either turn on or turn off web search for users or user groups across the tenant they manage",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[2].note; Scope: Roles",
-      "type": "role",
-      "claim": "Office Apps Administrator is recommended for Cloud Policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Office Apps Administrator (Recommended)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[2].note; Governance controls notes",
-      "type": "command",
-      "claim": "TCM applyOnce support is preview through Microsoft Graph beta.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-      "quote": "These capabilities are available in preview through Microsoft Graph beta.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[2].note; Governance controls notes",
-      "type": "applicability",
-      "claim": "TCM supports the Copilot web-search setting only in tenant-level policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-      "quote": "The 20 Copilot resources are Office Cloud Policy Service (OCPS) settings. TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[2].note; Governance controls notes",
-      "type": "command",
-      "claim": "The configuration monitor request uses mode applyOnce to apply the baseline.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[2].note; Governance controls notes",
-      "type": "command",
-      "claim": "The web-search baseline resourceType is microsoft.copilot.allowwebsearch.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "\"resourceType\": \"microsoft.copilot.allowwebsearch\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Governance controls: baseline resource version",
-      "type": "command",
-      "claim": "The web-search baseline uses resourceVersion 1.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "\"displayName\": \"Allow web search\",\n\"resourceType\": \"microsoft.copilot.allowwebsearch\",\n\"resourceVersion\": 1",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Governance controls: web-search value 0",
-      "type": "command",
-      "claim": "The string value 0 enables web search in Microsoft 365 Copilot and Microsoft 365 Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "0 enables it in Microsoft 365 Copilot and Microsoft 365 Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Governance controls: web-search value 1",
-      "type": "command",
-      "claim": "The string value 1 disables web search in both services.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "1 disables it in both.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Governance controls: web-search value 2",
-      "type": "command",
-      "claim": "The string value 2 disables web search in Work mode but enables it in Web mode and Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "2 disables it in Microsoft 365 Copilot Work mode while enabling it in Microsoft 365 Copilot Web mode and Microsoft 365 Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Governance controls: group-policy conflict",
-      "type": "behaviour",
-      "claim": "TCM applyOnce fails for the resource if the setting is configured in a group-level policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-      "quote": "ensure that the target setting isn't configured in any group-level policy in that admin center. If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Governance controls: calling app permissions",
-      "type": "command",
-      "claim": "The calling app needs delegated ConfigurationMonitoring.ReadWrite.All for applyOnce.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "Creating an applyOnce monitor supports delegated permissions only. In addition to the calling app's delegated ConfigurationMonitoring.ReadWrite.All permission",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Governance controls: TCM workload permissions",
-      "type": "command",
-      "claim": "The TCM service principal needs delegated CopilotPolicySettings.ReadWrite for the web-search resource.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-      "quote": "Resource | Delegated permission on the TCM service principal | Least-privileged signed-in user role\nmicrosoft.copilot.allowwebsearch | CopilotPolicySettings.ReadWrite | AI Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Governance controls: signed-in user role",
-      "type": "role",
-      "claim": "The signed-in user needs AI Administrator for web-search remediation or applyOnce.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "For remediation and applyOnce, AI Administrator is the least-privileged Microsoft Entra role for the signed-in user. This role requirement applies to the user, not to the TCM service principal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Governance controls: TCM availability",
-      "type": "availability",
-      "claim": "The documented remediation and applyOnce capability is available only in the global service.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-      "quote": "TCM is available only in the global service, not in national clouds.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[3].ui; controls[3].api; summary; Governance controls table",
-      "type": "absence",
-      "claim": "No separate Word-specific or per-app Researcher entry-point control is documented on the UI or API surface.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Researcher Word per app disable entry points Graph PowerShell policy; \"Researcher\" \"Word\" \"policy\" \"entry\"; \"Researcher\" \"Word\" \"Graph\" \"disable\". Read Learn faq-researcher, researcher-agent, agent-actions, agent-settings and TCM Copilot resources; no Word-specific switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "No change to Researcher's data reach or entitlement is documented for the Word entry points.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Researcher Word canvas entry points admin setting default report document Word web; \"Researcher\" \"Word\" \"licensing\". Read roadmap, Learn researcher-agent, faq-researcher and GA announcement; found an entry-point change, not new access or entitlement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
       "where": "Risk assessment: Data exposure; Governance guidance",
       "type": "behaviour",
-      "claim": "With web search enabled, Copilot sends generated search queries to Bing.",
+      "claim": "Copilot sends generated web-search queries to Bing when web search is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
       "quote": "Copilot generates a search query that it sends to the Bing search service asking for more information.",
@@ -641,10 +388,21 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 34,
+      "where": "Risk assessment; controls[2].governs; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "The web-search documentation and policy also cover Researcher.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "The information about web search in this article also applies to Researcher, Analyst, and Cowork in Microsoft Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "A generated web query may be informed by the open Word document.",
+      "claim": "A generated search query can be informed by an open document when prompting Copilot in Word.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
       "quote": "it may also be informed by data within a Microsoft 365 document ... When a user enters a prompt into Copilot inside a Microsoft 365 application (for example, writing a prompt into Copilot in Microsoft Word while a relevant document is open).",
@@ -652,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 36,
       "where": "Risk assessment: Data exposure; Governance guidance",
       "type": "applicability",
-      "claim": "The Data Protection Addendum does not apply to generated web search queries.",
+      "claim": "The Data Protection Addendum does not apply to generated web-search queries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
       "quote": "The Microsoft Products and Services Data Protection Addendum (DPA) doesn't apply to the use of generated web search queries in Microsoft Copilot, Microsoft Copilot Chat, or the Bing search service.",
@@ -663,7 +421,7 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 37,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
       "claim": "The EU Data Boundary does not apply to generated search queries.",
@@ -674,73 +432,29 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[2].governs; Risk assessment; Why it matters; Governance guidance",
-      "type": "applicability",
-      "claim": "Microsoft's web-search guidance and Allow web search in Copilot control apply to Researcher.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
-      "quote": "The information about web search in this article also applies to Researcher, Analyst, and Cowork in Microsoft Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "The FAQ says Researcher adheres to DLP policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
-      "quote": "Yes, Researcher agent adheres to DLP policies",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "The FAQ says Researcher follows the same policies as Microsoft Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
-      "quote": "and follows the same policies as Microsoft Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
+      "n": 38,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "Microsoft says Researcher respects existing work permissions, policies and compliance.",
+      "claim": "At work Researcher respects existing permissions, policies and compliance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/researcher-agent",
-      "quote": "at work, it respects the same permissions, policies, and compliance you already rely on.",
+      "quote": "It's right inside Microsoft Copilot; at work, it respects the same permissions, policies, and compliance you already rely on.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
+      "n": 39,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Researcher may ask clarifying questions.",
+      "claim": "Researcher may ask clarifying questions before producing its report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/researcher-agent",
-      "quote": "Researcher agent may ask clarifying questions to guide the output and keep you involved.",
+      "quote": "Researcher agent may ask clarifying questions to guide the output and keep you involved. This phase is important to help you steer the research and ensure the final report meets your needs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Why it matters; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The FAQ gives 10 to 45 minutes for highly complex Researcher responses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
-      "quote": "Researcher agent responses typically range from under five minutes for simple queries. Then 10 to 45 minutes for highly complex ones.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
+      "n": 40,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Users cannot disable Researcher.",
@@ -751,29 +465,40 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 41,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Users cannot independently remove Researcher.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
-      "quote": "users cannot independently remove or unpin it.",
+      "quote": "Researcher agent is a core part of the Microsoft Copilot experience and users cannot independently remove or unpin it.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 42,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Users cannot independently unpin Researcher.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
-      "quote": "users cannot independently remove or unpin it.",
+      "quote": "users cannot independently remove or unpin it",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
+      "n": 43,
+      "where": "controls[0].scope; note; Risk assessment; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Agent-management blocking of Researcher applies to the entire tenant rather than selected users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "For the Researcher and Analyst agents, the Edit users panel is disabled. To manage their availability, block the agent for the entire tenant by using the Block action in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
       "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
       "claim": "The FAQ says Researcher session content is not directly accessible to admins or compliance tools by default.",
@@ -784,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 45,
       "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "The web-search page says admins can search, audit and eDiscover generated web queries.",
+      "claim": "The web-search page says admins can search, audit and eDiscover exact derived web-search queries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
       "quote": "Web search query logging is available so that admins can perform search, audit, and eDiscovery on the exact web search queries Copilot derived from the user's prompt.",
@@ -795,10 +520,340 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Governance controls: agent-disabling exception",
+      "n": 46,
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The FAQ says Researcher remains accessible under Tools in Copilot Chat when Copilot agents are disabled.",
+      "claim": "The FAQ and web-search page give differing descriptions of administrative access to session material.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "Admins can already perform these actions for prompts and responses ... [FAQ: The content of Researcher sessions isn't directly accessible to admins or compliance tools.]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Neither the Researcher FAQ nor the June 2025 announcement names a meter or separate Researcher charge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Researcher agent pricing licensing meter; \"Researcher\" \"pricing\". Opened the full Researcher FAQ and June 2025 GA announcement; neither names a meter or a separate charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No entitlement specific to these Word entry points is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Researcher Word entry points licensing price meter additional charge; Researcher agent pricing licensing meter. Read Researcher get-started, FAQ and June 2025 GA announcement; no separate Word-entry-point entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The tenant block is reached in Microsoft 365 admin center through Agents > All agents > agent > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Select Agents > All agents. ... select an agent from the list of agents. ... immediately under the agent's name, select Block or Unblock.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The Edit users panel is disabled for Researcher and Analyst.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "For the Researcher and Analyst agents, the Edit users panel is disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The package block API is beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].note; Cost and licensing; Governance controls",
+      "type": "licensing",
+      "claim": "Using the package-management Graph API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The Graph block call needs delegated CopilotPackages.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Licence assignment is reached through Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[1].note; Scope",
+      "type": "role",
+      "claim": "Assigning licences requires at least License or User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The web-search policy is reached through Customization > Policy Management > Policy configurations > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide",
+      "quote": "Select Customization from the left pane. ... Select Policy Management. ... Create a new policy configuration or edit an existing one. ... From the Choose the scope dropdown list ... In Configure Settings",
+      "severity": "minor",
+      "fix": "Keep the path and docs link. Add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide to sources; it supplies the edit-existing-policy steps through Choose the scope and Configure Settings, alongside the cited Cloud Policy overview and web-search page."
+    },
+    {
+      "n": 59,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply a web-search baseline once.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "Create a new configurationMonitor ... applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[2].scope; note; Governance controls",
+      "type": "applicability",
+      "claim": "The Cloud Policy web-search setting can target users or user groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "This policy allows IT admins to either turn on or turn off web search for users or user groups across the tenant they manage",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[2].note; Scope",
+      "type": "role",
+      "claim": "Office Apps Administrator is the recommended Cloud Policy role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Office Apps Administrator (Recommended) | This role can manage Office apps cloud services, including policy and settings management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[2].note; Governance controls",
+      "type": "command",
+      "claim": "TCM applyOnce support is preview functionality in Microsoft Graph beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "These capabilities are available in preview through Microsoft Graph beta.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "TCM supports the Copilot settings only in tenant-level policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[2].note; Governance controls",
+      "type": "command",
+      "claim": "The configuration monitor request sets mode to applyOnce to apply its baseline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "mode | monitorMode | The monitor mode. The possible values are: monitorOnly, applyOnce, unknownFutureValue. ... An active applyOnce monitor runs in the background on behalf of the signed-in administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[2].note; Governance controls",
+      "type": "command",
+      "claim": "The web-search baseline resourceType is microsoft.copilot.allowwebsearch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "\"resourceType\": \"microsoft.copilot.allowwebsearch\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The web-search baseline resourceVersion is 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "\"resourceType\": \"microsoft.copilot.allowwebsearch\", \"resourceVersion\": 1",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The string value \"0\" enables web search in Microsoft 365 Copilot and Microsoft 365 Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "0 enables it in Microsoft 365 Copilot and Microsoft 365 Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The string value \"1\" disables web search in both services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "1 disables it in both.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The string value \"2\" disables Work-mode web search while enabling Web-mode and Copilot Chat web search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "2 disables it in Microsoft 365 Copilot Work mode while enabling it in Microsoft 365 Copilot Web mode and Microsoft 365 Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "TCM applyOnce fails for the target setting if that setting is configured in a group-level policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "ensure that the target setting isn't configured in any group-level policy ... If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The calling app needs delegated ConfigurationMonitoring.ReadWrite.All for applyOnce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "Creating an applyOnce monitor supports delegated permissions only. In addition to the calling app's delegated ConfigurationMonitoring.ReadWrite.All permission",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The TCM service principal needs delegated CopilotPolicySettings.ReadWrite for the web-search resource.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "microsoft.copilot.allowwebsearch | CopilotPolicySettings.ReadWrite | AI Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The signed-in user needs AI Administrator for web-search applyOnce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "Assign the listed administrative role to the signed-in user, not to the service principal. ... microsoft.copilot.allowwebsearch | CopilotPolicySettings.ReadWrite | AI Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "TCM is available only in the global service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "TCM is available only in the global service, not in national clouds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[3].ui; controls[3].api; note; summary; Governance controls table",
+      "type": "absence",
+      "claim": "No separate Word-specific or per-app control for these Researcher entry points is documented on either UI or API surfaces.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Researcher agent per-app settings; \"Researcher\" \"Word\" \"Graph\" \"settings\"; \"Researcher\" \"Word\" \"disable\". Read Researcher FAQ, agent-actions, package-block and TCM Copilot schemas; no Word-entry-point switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Researcher remains accessible under Tools in Copilot Chat when Copilot agents are disabled for some or all users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
       "quote": "This tool will remain accessible in Microsoft Copilot Chat under Tools, even when Copilot agents are disabled for some or all users in Microsoft 365 admin center.",
@@ -806,10 +861,10 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Governance controls: unconfigured web search policy",
+      "n": 77,
+      "where": "Governance controls",
       "type": "default",
-      "claim": "In this commercial-cloud scope, unconfigured Allow web search in Copilot leaves web search available unless the additional optional connected experiences policy is Disabled.",
+      "claim": "For this Worldwide item, an unconfigured web-search policy leaves web search available unless optional connected experiences are disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
       "quote": "If the IT admin doesn't configure the Allow web search in Copilot policy, web search will be available ... unless the IT admin has set the Allow the use of additional optional connected experiences in Office policy to Disabled.",
@@ -817,10 +872,10 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Governance controls: Work mode policy option",
+      "n": 78,
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "The option disabling web search in Work mode while enabling it in Web mode and Copilot Chat disables Researcher web search.",
+      "claim": "Choosing Disabled in Microsoft Copilot Work mode; Enabled in Microsoft Copilot Web mode and Microsoft Copilot Chat disables Researcher web search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
       "quote": "If the IT admin chooses the Disabled in Microsoft Copilot Work mode; Enabled in Microsoft Copilot Web mode and Microsoft Copilot Chat option, web search in Researcher and Cowork in Microsoft Copilot will be disabled.",
@@ -828,10 +883,10 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "Governance controls: FAQ website filtering statement",
+      "n": 79,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "For Researcher web search, the FAQ documents a global web-search toggle rather than granular website allow/block settings.",
+      "claim": "For Researcher web search, the FAQ documents the global toggle and no granular website allow/block setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
       "quote": "There isn't a granular setting to block or allow specific websites. The only admin control over web content is the global web search toggle.",
@@ -839,21 +894,10 @@
       "fix": null
     },
     {
-      "n": 75,
-      "where": "Scope: Clouds",
-      "type": "availability",
-      "claim": "The FAQ answers the sovereign-cloud availability question with 'To be released soon.'",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
-      "quote": "Is Researcher agent available in Sovereign Clouds?\nTo be released soon.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
+      "n": 80,
       "where": "Governance guidance: After rollout; Open questions",
       "type": "behaviour",
-      "claim": "The FAQ says there is no existing Researcher and Analyst reporting tool.",
+      "claim": "The FAQ says there is no existing reporting tool for Researcher and Analyst.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
       "quote": "No. There is no existing reporting tool for Copilot agents like Researcher and Analyst.",
@@ -861,10 +905,10 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "Open questions: usage reporting",
+      "n": 81,
+      "where": "Open questions",
       "type": "behaviour",
-      "claim": "The FAQ also says admins can see usage metrics.",
+      "claim": "The FAQ also says admins can see Researcher usage metrics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
       "quote": "Admins can see usage metrics (like how many times it's used) but not the actual conversation content.",
@@ -872,26 +916,70 @@
       "fix": null
     },
     {
-      "n": 78,
-      "where": "Risk assessment: Data exposure",
+      "n": 82,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The entry-point change is rated none because Researcher is included for existing Microsoft 365 Copilot licence holders.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/en-us/copilot/blog/2025/06/02/researcher-and-analyst-are-now-generally-available-in-microsoft-365-copilot/",
+      "quote": "With built-in access, flexible usage, and growing language support, reasoning agents are now easy to find and use ... any user with a Microsoft 365 Copilot license can run up to 25 combined queries per month.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "No source states that these Word entry points change who can use Researcher.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Researcher agent entry points; Researcher Word entry points licensing price meter additional charge. Read roadmap, Researcher get-started, FAQ and GA announcement; none states a changed eligible audience for these entry points.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate price or meter specific to these Word entry points is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Researcher Word entry points licensing price meter additional charge; Researcher agent pricing licensing meter. Read roadmap, Researcher FAQ and June 2025 GA announcement; no separate Word-entry-point price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Researcher uses Microsoft Graph, connectors and the Bing index.",
+      "claim": "A user can go from an idea in a document to a research report without leaving Word.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Researcher Word research report without leaving Word; \"Researcher\" \"Word\" \"report\". Read roadmap and Researcher get-started and FAQ: easier canvas entry points are stated, but completing the report without leaving Word is not.",
+      "severity": "major",
+      "fix": "Replace the first sentence with 'Researcher, Microsoft's agent for multi-step research, now has easier entry points on the Word canvas.'"
+    },
+    {
+      "n": 86,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The Researcher FAQ answers its sovereign-cloud availability question with 'To be released soon.'",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/faq-researcher",
-      "quote": "Researcher uses Microsoft Graph, connectors, and Bing index for recent web data.",
+      "quote": "Is Researcher agent available in Sovereign Clouds? To be released soon.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-17T10:08:16.947Z",
+    "at": "2026-12-25T11:38:25.911Z",
     "summary": {
       "links": 13,
-      "unreachable": 9,
+      "unreachable": 5,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -922,23 +1010,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-copilot-resources",
         "ok": true,
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-        "ok": false,
-        "status": 429
-      },
-      {
         "url": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
@@ -947,8 +1035,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
@@ -957,8 +1045,8 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -967,17 +1055,13 @@
         "side": "ui",
         "governs": "Whether Researcher is available to anyone in the organisation",
         "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "All agents",
           "Block"
         ],
-        "missing": [
-          "Agents",
-          "All agents",
-          "Block"
-        ]
+        "missing": []
       },
       {
         "index": 0,
@@ -993,19 +1077,14 @@
         "side": "ui",
         "governs": "Which users hold the Microsoft 365 Copilot licence that brings Researcher",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Users",
           "Active users",
           "Licenses and Apps",
           "Licenses"
         ],
-        "missing": [
-          "Users",
-          "Active users",
-          "Licenses and Apps",
-          "Licenses"
-        ]
+        "missing": []
       },
       {
         "index": 1,
@@ -1046,9 +1125,9 @@
         "side": "api",
         "governs": "Whether Copilot, including Researcher, can use web search",
         "docs": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/admin/configurationManagement",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1062,6 +1141,12 @@
     },
     {
       "date": "2026-11-29",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

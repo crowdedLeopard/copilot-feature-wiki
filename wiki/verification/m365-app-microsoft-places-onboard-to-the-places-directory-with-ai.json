@@ -3,7 +3,7 @@
   "roadmapId": 488102,
   "title": "Microsoft Places: AI-assisted Initialize-Places script for onboarding rooms to the Places Directory",
   "status": "verified-with-gaps",
-  "date": "2026-12-17",
+  "date": "2026-12-25",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 76,
-    "confirmed": 76,
+    "claims": 89,
+    "confirmed": 89,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 4
   },
-  "summary": "The briefing correctly distinguishes the planned AI enhancement from the documented administrator-run onboarding workflow. The roadmap facts, licensing background and control operations are supported; minor corrections should complete the role-assignment guidance and acknowledge inconsistent role names in Microsoft's documentation.",
+  "summary": "The briefing accurately distinguishes the planned AI improvement from the documented administrator-run onboarding workflow. The controls and licensing background are supported; minor corrections should complete the role-assignment guidance and qualify two role requirements.",
   "claims": [
     {
       "n": 1,
@@ -37,28 +37,17 @@
     },
     {
       "n": 2,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft 365 app.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft 365 app\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "\"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap target is December CY2025.",
@@ -69,10 +58,43 @@
       "fix": null
     },
     {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists the Developer platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Developer\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The record gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -80,76 +102,197 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: platforms; What's changing; Scope: Platform",
-      "type": "record",
-      "claim": "The roadmap platform is Developer.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Developer\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 8,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on 2025-08-28T23:00:27.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2025-08-28T23:00:27\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "What's changing; Open questions",
       "type": "record",
       "claim": "The December CY2025 target has passed while the supplied record still says In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"targetDate\": \"December CY2025\"",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\", \"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: defaultState; summary; Governance controls; rationale: risk",
+      "type": "default",
+      "claim": "Initialize-Places is an administrator-run onboarding capability, classified as admin-opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
+      "quote": "Launch PowerShell 7 as an Administrator. ... Initialize-Places ... Run the Initialize-Places cmdlet again and use Option 2 to import your CSV file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Places management is included as a Core feature in supported user plans, with AI-specific licensing separately identified as unpublished.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "These features are available to all users with one of these plans. ... Places management | Manage Places properties, modes, and policies through a management experience. | Places management portal; PowerShell; Microsoft Graph | Core | Core",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: defaultState; summary; Governance controls; rationale: risk",
-      "type": "default",
-      "claim": "The described Initialize-Places capability is administrator-initiated rather than an automatically executed onboarding import.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Business Basic, Standard and Premium are supported Places user plans.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
-      "quote": "Launch PowerShell 7 as an Administrator. ... Run the following command: ... Initialize-Places ... Run the Initialize-Places cmdlet again and use Option 2 to import your CSV file.",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Users with one the following plans can access Microsoft Places: Microsoft 365 Business Basic, Standard, Premium",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 or Office 365 E1, E3 and E5 are supported Places user plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft 365 or Office 365 (E1, E3, E5)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 or Office 365 for Education A1, A3 and A5 are supported Places user plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft 365 or Office 365 for Education (A1, A3, A5)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 frontline worker F1 and F3 plans support Places.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft 365 for frontline workers (F1, F3)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Teams Enterprise is a supported Places user plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft Teams Enterprise",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Teams Essentials is a supported Places user plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft Teams Essentials",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Teams standalone is a supported Places user plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft Teams standalone",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Places management through the Places management portal is Core.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Places management | Manage Places properties, modes, and policies through a management experience. | Places management portal; PowerShell; Microsoft Graph | Core | Core",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Places management through PowerShell is Core.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Places management | Manage Places properties, modes, and policies through a management experience. | Places management portal; PowerShell; Microsoft Graph | Core | Core",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Places management through Microsoft Graph is Core.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Places management | Manage Places properties, modes, and policies through a management experience. | Places management portal; PowerShell; Microsoft Graph | Core | Core",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "The licence page says AI-driven features such as Copilot room booking require a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "AI-driven features such as Copilot room booking require a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly published whether the AI-powered Initialize-Places requires a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Initialize-Places AI powered inference data processing licensing Copilot meter. Opened Initialize-Places, Places License requirements and Frequently Asked Questions; none explicitly identifies the AI onboarding script's licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter is documented for Initialize-Places.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Initialize-Places AI powered inference data processing licensing Copilot meter. Opened Initialize-Places, Places License requirements and Frequently Asked Questions; no cmdlet meter is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft Learn already documents the Initialize-Places cmdlet.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
+      "quote": "The Initialize-Places cmdlet is a simplified, quick-create experience that can be used instead of the New-Place, and Set-PlaceV3 cmdlets.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "summary; What's changing",
       "type": "behaviour",
-      "claim": "Initialize-Places parses existing tenant rooms and workspaces and infers building, floor and section names.",
+      "claim": "Initialize-Places parses existing rooms in the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
       "quote": "Initialize-Places parses existing rooms and workspaces in your tenant and infers building, floor, and section names.",
@@ -157,10 +300,54 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Initialize-Places parses existing workspaces in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
+      "quote": "Initialize-Places parses existing rooms and workspaces in your tenant and infers building, floor, and section names.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Governance guidance: At rollout; Open questions",
+      "type": "behaviour",
+      "claim": "The documented cmdlet infers building names from room properties and room lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
+      "quote": "InferredBuildingName | Microsoft Places attempts to infer (suggest) what it believes is the building name for this room/workspace, based on the room/workspaces's building property, and the associated room list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Governance guidance: At rollout; Open questions",
+      "type": "behaviour",
+      "claim": "The documented cmdlet infers floor names from room properties and room lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
+      "quote": "InferredFloorName | Microsoft Places attempts to infer (suggest) what it believes is the floor name for this room/workspace, based on the room/workspaces's floorLabel property, and the associated room list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The cmdlet suggests section names for administrator review.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
+      "quote": "InferredSectionName | Microsoft Places suggests the floor name (InferredFloorName) as the section name for workspaces, and leaves it as blank for rooms. This column should be reviewed & updated with the correct value before importing (Option 2 or 3)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "behaviour",
-      "claim": "The documented workflow allows review and editing of inferred information before creating the hierarchy.",
+      "claim": "The documented workflow lets the administrator review and edit inferred information before creating the hierarchy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
       "quote": "It lets you review and edit the inferred information before creating a hierarchy of buildings, floors, sections, rooms, and workspaces in the Places Directory.",
@@ -168,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Why it matters",
+      "n": 31,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Places hierarchy comprises buildings, floors, sections, rooms, workspaces and desks.",
+      "claim": "The Places hierarchy includes buildings, floors, sections, rooms and desks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
       "quote": "Most Places features depend on a structured hierarchy: Buildings; Floors; Sections; Rooms; Workspaces; Desks",
@@ -179,21 +366,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 32,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The documented Initialize-Places command presents three options.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
-      "quote": "1. Export suggested mapping CSV of rooms to buildings/floors. 2. Import mapping CSV to automatically create buildings/floors and room mappings. 3. Export PowerShell script with commands to manually create buildings/floors and room mappings based on an imported CSV.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Option 1 generates ResourceAccountsMapped.csv.",
+      "claim": "Option 1 exports a suggested mapping file named ResourceAccountsMapped.csv.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
       "quote": "This option parses rooms, and workspaces configured in your tenant, and generates a CSV file named ResourceAccountsMapped.csv.",
@@ -201,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 33,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The exported CSV includes a Confidence column for the inferred building and floor names.",
+      "claim": "The exported CSV has a Confidence column for inferred building and floor names.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
       "quote": "Confidence | The confidence level in the inferred building name, and inferred floor name",
@@ -212,10 +388,21 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "n": 34,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "behaviour",
-      "claim": "Option 2 imports the reviewed CSV, creates new hierarchy objects and parents rooms and workspaces to floors or sections.",
+      "claim": "Option 2 imports the reviewed CSV.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
+      "quote": "Once the room, and workspace information generated by Option 1 is validated ... save it as a new CSV file. You're now ready to write this information back into your Places Directory using Option 2.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Option 2 creates new hierarchy objects and parents rooms and workspaces.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
       "quote": "Any new building, floor, or section found in the CSV file are added to your Places Directory, and new rooms and workplaces are parented to floors/sections.",
@@ -223,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 36,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Option 3 exports a script named PlacesOnboardingScript.ps1.",
+      "claim": "Option 3 exports PlacesOnboardingScript.ps1.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
       "quote": "The PowerShell script is called PlacesOnboardingScript.ps1 and is saved in the same folder as the uploaded CSV file.",
@@ -234,21 +421,21 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "n": 37,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Option 3 itself does not execute the exported commands or create anything in the Places Directory.",
+      "claim": "Option 3 does not itself execute the exported script or change the directory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
-      "quote": "The cmdlet description improperly uses the term \"import\" for Option 3, but this option doesn't create anything in your Places Directory. It only generates the script which you need to execute manually.",
+      "quote": "With this option, the PowerShell script is downloaded to your computer but isn't executed. ... this option doesn't create anything in your Places Directory.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 38,
       "where": "What's changing; Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "The administrator must manually execute the script exported by Option 3 to configure the directory.",
+      "claim": "Manually executing the Option 3 script configures the Places Directory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
       "quote": "You need to manually execute the PowerShell script to configure your Places Directory.",
@@ -256,32 +443,21 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Scope: Input",
+      "n": 39,
+      "where": "What's changing; Risk assessment: Change & support; Scope",
       "type": "behaviour",
-      "claim": "Option 1's exported resources are rooms and workspaces found in Exchange Online.",
+      "claim": "Option 1 includes only Exchange Online rooms and workspaces associated with a room list, excluding those in no room list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
-      "quote": "The CSV file only includes rooms, and workspaces found in Exchange Online that are associated with a RoomList, and aren't yet parented to a floor or section in Places Directory.",
+      "quote": "The CSV file only includes rooms, and workspaces found in Exchange Online that are associated with a RoomList ... Places not associated with any RoomList aren't included in the CSV.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Scope: Input",
-      "type": "behaviour",
-      "claim": "Option 1 includes only resources associated with a room list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
-      "quote": "The CSV file only includes rooms, and workspaces found in Exchange Online that are associated with a RoomList, and aren't yet parented to a floor or section in Places Directory.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
+      "n": 40,
       "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Option 1 excludes resources already parented to a floor or section.",
+      "claim": "Option 1 excludes rooms and workspaces already parented to a floor or section.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
       "quote": "Places already parented to a floor, or a section aren't included in the CSV.",
@@ -289,197 +465,32 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Rooms associated with no room list are left out of the Option 1 export.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
-      "quote": "Places not associated with any RoomList aren't included in the CSV.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Resources in two or more room lists have a blank inferred building name.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
-      "quote": "Places associated with two or more RoomList are included. However, the inferred building name is left blank. You need to write in the correct building name.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Option 1 can be rerun iteratively as new rooms and workspaces are added.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
-      "quote": "You can run the script iteratively when new rooms and workspaces are added in Exchange Online, and the output CSV file should only include the new rooms and workspaces.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
+      "n": 41,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "The Initialize-Places documentation does not describe the planned AI component or explain how it changes the documented inference.",
+      "claim": "Learn does not yet describe the AI component or how it changes Initialize-Places inference.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Initialize-Places\" \"AI-powered\"; \"Initialize-Places\" \"AI\" data processing licensing Copilot. Read Initialize-Places, both buildings-and-floors guides and the Places FAQ; none describes the planned AI implementation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Data exposure; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not documented which data the planned AI inference reads.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Initialize-Places\" \"AI\" data processing licensing Copilot; \"Initialize-Places\" \"AI-powered\". Read Initialize-Places, the configuration guides and FAQ; documented room-property inference is described, but no AI-specific input contract is given.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented where the planned AI inference is processed.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Initialize-Places\" \"AI\" data processing licensing Copilot; \"Initialize-Places\" \"AI-powered\". Read Initialize-Places, the configuration guides and FAQ; none specifies the AI processing location or service boundary.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The Initialize-Places reference itself does not name a required administrator role.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Initialize-Places\" enable disable switch administrator. Read the entire Initialize-Places reference and the separate account-setup and administrator-role pages; the command reference names no role, while the other pages document permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "No separate availability switch for the Initialize-Places cmdlet is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Initialize-Places\" enable disable switch administrator. Read Initialize-Places, Set-PlacesSettings, account setup and administrator-role guidance; found role permissions and experience-visibility settings, not a separate Initialize-Places switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Option 1's CSV contains room and workspace SMTP addresses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
-      "quote": "PrimarySmtpAddress | The smtp address of the room or workspace",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Option 1's CSV contains associated room-list data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
-      "quote": "RoomList | The associated room list of the rooms/workspaces",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Option 1's CSV contains street address, city and country or region.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
-      "quote": "StreetAddress | The street address of the room/workspace ... City | The city of the room/workspace ... CountryOrRegion | The country/region of the room/workspace",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The exported CSV is a file handled on the administrator's computer.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
-      "quote": "the PowerShell script is downloaded to your computer but isn't executed. ... The PowerShell script is called PlacesOnboardingScript.ps1 and is saved in the same folder as the uploaded CSV file.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Why it matters; rationale: impact",
-      "type": "behaviour",
-      "claim": "The Places hierarchy enables workplace presence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
-      "quote": "This hierarchy enables workplace presence, building-based location, desk booking, room discovery, space analytics, workplace services, and wayfinding.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Why it matters; rationale: impact",
-      "type": "behaviour",
-      "claim": "The Places hierarchy enables building-based location.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
-      "quote": "This hierarchy enables workplace presence, building-based location, desk booking, room discovery, space analytics, workplace services, and wayfinding.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "The Places hierarchy enables desk booking.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
-      "quote": "This hierarchy enables workplace presence, building-based location, desk booking, room discovery, space analytics, workplace services, and wayfinding.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "The Places hierarchy enables room discovery.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
-      "quote": "This hierarchy enables workplace presence, building-based location, desk booking, room discovery, space analytics, workplace services, and wayfinding.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "The Places hierarchy enables space analytics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
-      "quote": "This hierarchy enables workplace presence, building-based location, desk booking, room discovery, space analytics, workplace services, and wayfinding.",
+      "quote": "Searched: Initialize-Places AI powered inference data processing licensing Copilot meter; Initialize-Places enable disable AI administrator switch automatic onboarding. Opened Initialize-Places and both hierarchy setup pages; they describe inference, not an AI implementation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Most Places features depend on the structured workplace hierarchy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
+      "quote": "Most Places features depend on a structured hierarchy ... Because of this dependency, hierarchy configuration is the foundation of any deployment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "The Places hierarchy enables wayfinding.",
+      "claim": "The hierarchy enables workplace presence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
       "quote": "This hierarchy enables workplace presence, building-based location, desk booking, room discovery, space analytics, workplace services, and wayfinding.",
@@ -487,10 +498,65 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: At rollout",
+      "n": 44,
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Spelling differences within or across imported CSV files create additional buildings, floors or sections.",
+      "claim": "The hierarchy enables building-based location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
+      "quote": "This hierarchy enables workplace presence, building-based location, desk booking, room discovery, space analytics, workplace services, and wayfinding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The hierarchy enables desk booking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
+      "quote": "This hierarchy enables workplace presence, building-based location, desk booking, room discovery, space analytics, workplace services, and wayfinding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The hierarchy enables room discovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
+      "quote": "This hierarchy enables workplace presence, building-based location, desk booking, room discovery, space analytics, workplace services, and wayfinding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The hierarchy enables space analytics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
+      "quote": "This hierarchy enables workplace presence, building-based location, desk booking, room discovery, space analytics, workplace services, and wayfinding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The hierarchy enables wayfinding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
+      "quote": "This hierarchy enables workplace presence, building-based location, desk booking, room discovery, space analytics, workplace services, and wayfinding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Why it matters; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Spelling differences within or across CSV files create additional buildings, floors or sections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
       "quote": "Make sure each building, floor, and sections are spelled the exact same way in the CSV file, and across CSV files if you upload them iteratively. Differences result in additional buildings, floors or sections being created.",
@@ -498,32 +564,153 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Why it matters; Open questions",
+      "n": 50,
+      "where": "Why it matters; Open questions; rationale: impact",
       "type": "behaviour",
-      "claim": "The Initialize-Places page says uploading a CSV makes building names visible in Work plans and workplace presence.",
+      "claim": "The Initialize-Places page says CSV upload makes building names visible in Work plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
-      "quote": "Uploading a CSV file results in Buildings names becoming visible in the Microsoft 365 experience. ... Work plans (that is Outlook working hours, and location) ... Workplace presence",
+      "quote": "Uploading a CSV file results in Buildings names becoming visible in the Microsoft 365 experience. ... users can see, and choose these buildings in Work plans (that is Outlook working hours, and location)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 51,
+      "where": "Why it matters; Open questions; rationale: impact",
+      "type": "behaviour",
+      "claim": "The Initialize-Places page says CSV upload makes building names visible in workplace presence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
+      "quote": "Uploading a CSV file results in Buildings names becoming visible in the Microsoft 365 experience. ... users can see, and choose these buildings in ... Workplace presence",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "Why it matters; Open questions",
       "type": "default",
-      "claim": "The configuration guide instead says buildings are not visible by default and documents enabling visibility with Set-PlacesSettings -EnableBuildings.",
+      "claim": "The buildings configuration page instead says buildings are not visible by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
-      "quote": "By default, buildings are not visible across Microsoft Places experiences (Work plans, Workplace presence, Places cards, and so on). ... Set-PlacesSettings -EnableBuildings 'Default:true'",
+      "quote": "By default, buildings are not visible across Microsoft Places experiences (Work plans, Workplace presence, Places cards, and so on).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[0].governs; Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "n": 53,
+      "where": "Why it matters",
+      "type": "command",
+      "claim": "Set-PlacesSettings with EnableBuildings enables building visibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
+      "quote": "You can enable building visibility in PowerShell: Set-PlacesSettings -EnableBuildings 'Default:true'",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Option 1 CSV includes room and workspace SMTP addresses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
+      "quote": "PrimarySmtpAddress | The smtp address of the room or workspace",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Option 1 CSV includes associated room lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
+      "quote": "RoomList | The associated room list of the rooms/workspaces",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Option 1 CSV includes street addresses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
+      "quote": "StreetAddress | The street address of the room/workspace",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Option 1 CSV includes cities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
+      "quote": "City | The city of the room/workspace",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Option 1 CSV includes countries or regions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
+      "quote": "CountryOrRegion | The country/region of the room/workspace",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Option 1 exports its CSV to a local file for the administrator to review.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/get-started/quick-setup-buildings-floors",
+      "quote": "Use Option 1 to create a CSV file. ... Remove all columns except InferredBuildingName, InferredFloorName, InferredSectionName, and PrimarySmtpAddress. Save and close this CSV file before moving on to the next step.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not documented which data the AI-powered inference reads.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Initialize-Places AI powered inference data processing licensing Copilot meter. Opened Initialize-Places and both hierarchy configuration guides; they document current room-property inference but no AI-specific input data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not documented where the AI-powered inference is processed.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Initialize-Places AI powered inference data processing licensing Copilot meter. Opened Initialize-Places and both hierarchy configuration guides; none gives an AI processing location or service boundary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The Initialize-Places reference itself names no required administrator role.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Initialize-Places enable disable AI administrator switch automatic onboarding. Read the entire Initialize-Places reference and the separate Places administrator roles page; the cmdlet reference names no role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[0].governs; Risk assessment: Security & identity; Scope; Governance controls",
       "type": "role",
-      "claim": "Places Administrator permits bulk upload of Places directory data and management of Places onboarding.",
+      "claim": "Places Administrator can upload Places directory data in bulk and manage onboarding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins",
       "quote": "Places Administrator | Full management of Places onboarding, operations, and analytics ... Upload Places directory data in bulk",
@@ -531,8 +718,8 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Risk assessment: Security & identity; Scope: Roles",
+      "n": 64,
+      "where": "Risk assessment: Security & identity; Scope",
       "type": "role",
       "claim": "Global Administrator can manage all aspects of Places.",
       "status": "supported",
@@ -542,8 +729,8 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Risk assessment: Security & identity; Scope: Roles",
+      "n": 65,
+      "where": "Risk assessment: Security & identity; Scope",
       "type": "role",
       "claim": "Exchange Administrator can manage all aspects of Places.",
       "status": "supported",
@@ -553,18 +740,117 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "n": 66,
+      "where": "Governance guidance: Before rollout",
       "type": "role",
-      "claim": "Microsoft recommends least privilege and using Global Administrator or Exchange Administrator only exceptionally.",
+      "claim": "Microsoft recommends using Global Administrator or Exchange Administrator for Places only in exceptional cases.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins",
-      "quote": "we recommend assigning the least privileged role necessary to improve organizational security. Use the Global Administrator or Exchange Administrator roles only in exceptional cases.",
+      "quote": "We recommend assigning the least privileged role necessary to improve organizational security. Use the Global Administrator or Exchange Administrator roles only in exceptional cases.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 67,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Option 3 allows script review and separation of administrative tasks between people rather than supplying an enforced approval workflow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
+      "quote": "This advanced option allows you to review the PowerShell script ... before executing it. ... Option 3 can be useful if you need to separate administrative tasks between multiple people. ... You need to manually execute the PowerShell script",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Rooms in two or more room lists get a blank inferred building name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
+      "quote": "Places associated with two or more RoomList are included. However, the inferred building name is left blank. You need to write in the correct building name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Managing Places requires PowerShell 7 version 7.4.0 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/set-up-your-account-places-admin",
+      "quote": "You need PowerShell 7 version 7.4.0 or later. You can't use Windows PowerShell to manage Microsoft Places.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Scope; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Install-Module -Name MicrosoftPlaces -Force installs or updates the MicrosoftPlaces module needed for the documented options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
+      "quote": "Use the latest version of the Microsoft Places PowerShell module. If the module isn't installed, or if Initialize-Places doesn't display the options documented on this page, run: Install-Module -Name MicrosoftPlaces -Force",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Scope",
+      "type": "role",
+      "claim": "Places Administrator can also be assigned through the Microsoft Entra admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins",
+      "quote": "You can assign the Places Administrator role using the Microsoft 365 admin center, the Microsoft Entra admin center, or the Microsoft Graph API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "In Exchange hybrid environments, Places features are available only to users with Exchange Online mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "In Exchange hybrid environments, Places features are only available for users with a mailbox managed in Exchange Online.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-PlacesSettings -ReadFromPrimary retrieves current tenant feature settings for checking EnableBuildings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/get-placessettings",
+      "quote": "You can use Get-PlacesSettings to view all Microsoft Places features settings configured on your tenant. ... This example returns the up-to-date Places features configured on your tenant. Get-PlacesSettings -ReadFromPrimary",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "controls[0].ui; Governance controls table; Scope",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Roles > Role assignments > Exchange > Places Administrator > Assigned reaches Places Administrator membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins",
+      "quote": "Go to Roles > Role assignments. Under the Exchange tab, select Places Administrator, then go to the Assigned tab. Add users to the role.",
+      "severity": "minor",
+      "fix": "Extend controls[0].ui.path and the rendered path to 'Roles > Role assignments > Exchange > Places Administrator > Assigned > Add users', following https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins."
+    },
+    {
+      "n": 75,
+      "where": "controls[0].api; Governance controls table; Scope",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns a directory role through Microsoft Graph.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... \"roleDefinitionId\": \"c2cf284d-6c41-4e6b-afac-4b80928c9034\", \"principalId\": \"f8ca5a85-489a-49a0-b555-0a6d81e56f0d\", \"directoryScopeId\": \"/\"",
+      "severity": "minor",
+      "fix": "Keep the call unchanged. Append to controls[0].note and the rendered note: 'The request body sets roleDefinitionId to the Places Administrator role, principalId to the assignee, and directoryScopeId to / for tenant-wide scope.' Reference: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0."
+    },
+    {
+      "n": 76,
       "where": "controls[0].note; Governance controls table",
       "type": "role",
       "claim": "Places Administrator is a Microsoft Entra role.",
@@ -575,65 +861,32 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "Places Administrator can be assigned through the Microsoft 365 admin center, Microsoft Entra admin center or Microsoft Graph.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins",
-      "quote": "You can assign the Places Administrator role using the Microsoft 365 admin center, the Microsoft Entra admin center, or the Microsoft Graph API.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Roles > Role assignments > Exchange > Places Administrator > Assigned reaches role membership.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins",
-      "quote": "Go to Roles > Role assignments. ... Under the Exchange tab, select Places Administrator, then go to the Assigned tab. ... Add users to the role.",
-      "severity": "minor",
-      "fix": "Extend controls[0].ui.path and its rendered counterpart to 'Roles > Role assignments > Exchange > Places Administrator > Assigned > Add users', following https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins."
-    },
-    {
-      "n": 53,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment for the role-membership control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... \"roleDefinitionId\": \"c2cf284d-6c41-4e6b-afac-4b80928c9034\", \"principalId\": \"f8ca5a85-489a-49a0-b555-0a6d81e56f0d\", \"directoryScopeId\": \"/\"",
-      "severity": "minor",
-      "fix": "Keep the call unchanged. Append to controls[0].note and the rendered note: 'The request body sets roleDefinitionId to the Places Administrator role, principalId to the assignee, and directoryScopeId to / for tenant-wide scope.' Reference: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0."
-    },
-    {
-      "n": 54,
+      "n": 77,
       "where": "controls[0].note; Governance controls table",
       "type": "role",
-      "claim": "Privileged Role Administrator is the least privileged role supported for calling the Graph role-assignment operation.",
+      "claim": "Privileged Role Administrator is the least privileged supported role for calling the Graph directory role-assignment operation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
       "quote": "For delegated access using work or school accounts, the signed-in user must be assigned a supported Microsoft Entra role or a custom role ... Privileged Role Administrator is the least privileged role supported for this operation.",
       "severity": "minor",
-      "fix": "Replace the role sentence in controls[0].note and the rendered note with: 'For delegated Graph access using a work or school account, Privileged Role Administrator is the least privileged supported Microsoft Entra role.' The cited reference also permits application access with RoleManagement.ReadWrite.Directory."
+      "fix": "Replace the role sentence in controls[0].note and the rendered note with: 'For delegated Graph access using a work or school account, Privileged Role Administrator is the least privileged supported Microsoft Entra role.' Reference: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0."
     },
     {
-      "n": 55,
+      "n": 78,
       "where": "controls[1].ui; Governance controls table",
       "type": "absence",
-      "claim": "An administrator UI control equivalent to EnableBuildings is not documented.",
+      "claim": "Microsoft has not documented an admin UI setting equivalent to EnableBuildings for tenant-wide building visibility.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Places EnableBuildings building visibility admin portal UI setting. Read Set-PlacesSettings, both configuration guides, FAQ, Places Administration Web App and Administration Portal; visibility is documented through PowerShell, not a UI setting.",
+      "quote": "Searched: Microsoft Places EnableBuildings admin portal UI building visibility setting. Opened Set-PlacesSettings, both building setup guides, Frequently Asked Questions and Administration Portal; visibility is documented through PowerShell, not a UI switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[1].api; Governance controls table; Why it matters",
+      "n": 79,
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "Set-PlacesSettings -EnableBuildings 'Default:false' disables building visibility tenant-wide in Work plans, workplace presence and Places finder.",
+      "claim": "Set-PlacesSettings -EnableBuildings 'Default:false' disables tenant-wide building visibility in Work plans, Workplace presence and Places finder.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
       "quote": "This parameter controls whether users can see buildings in Work plans, Workplace presence, Places finder ... To disable a feature for everyone in your tenant, set the Default value to False.",
@@ -641,7 +894,7 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 80,
       "where": "controls[1].note; Governance controls table; Governance controls",
       "type": "role",
       "claim": "The Set-PlacesSettings reference requires the Exchange MailRecipients role.",
@@ -649,10 +902,10 @@
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
       "quote": "You must have both the Exchange MailRecipients role and the Places TenantPlacesManagement role.",
       "severity": "minor",
-      "fix": "Keep the cited reference's requirement, but append to the role qualification: 'Microsoft's account-setup guide instead calls the Exchange role MailRecipient (singular): https://learn.microsoft.com/microsoft-365/places/what-is-places/set-up-your-account-places-admin.' Apply this qualification to the note and the explanatory prose."
+      "fix": "Retain the cited reference's requirement, but append to the role qualification in the note and prose: 'Microsoft's account-setup guide instead calls the Exchange role MailRecipient (singular): https://learn.microsoft.com/microsoft-365/places/what-is-places/set-up-your-account-places-admin.'"
     },
     {
-      "n": 58,
+      "n": 81,
       "where": "controls[1].note; Governance controls table; Governance controls",
       "type": "role",
       "claim": "Set-PlacesSettings also requires the Places TenantPlacesManagement role.",
@@ -663,7 +916,7 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 82,
       "where": "controls[1].note; Governance controls table; Governance controls",
       "type": "behaviour",
       "claim": "Set-PlacesSettings changes can take up to 12 hours to propagate across the tenant.",
@@ -674,153 +927,43 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Scope: Who uses it",
-      "type": "behaviour",
-      "claim": "Managing Places requires PowerShell 7 version 7.4.0 or later.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/set-up-your-account-places-admin",
-      "quote": "You need PowerShell 7 version 7.4.0 or later. You can't use Windows PowerShell to manage Microsoft Places.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Scope: Who uses it; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Microsoft directs administrators to use the latest MicrosoftPlaces module for the documented Initialize-Places options.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
-      "quote": "Use the latest version of the Microsoft Places PowerShell module. If the module isn't installed, or if Initialize-Places doesn't display the options documented on this page, run: Install-Module -Name MicrosoftPlaces -Force",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Scope: Who uses it; Governance guidance: At rollout",
-      "type": "command",
-      "claim": "Install-Module -Name MicrosoftPlaces -Force is the documented command to install or update the Places module.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/set-up-your-account-places-admin",
-      "quote": "Verify that you have the latest MicrosoftPlaces PowerShell module installed. Use the following command to install or update it: Install-Module -Name MicrosoftPlaces -Force",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Scope: Input",
-      "type": "availability",
-      "claim": "In Exchange hybrid environments, Places features are available only to users with mailboxes managed in Exchange Online.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "In Exchange hybrid environments, Places features are only available for users with a mailbox managed in Exchange Online.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Ordinary Places management through the portal, PowerShell and Microsoft Graph is a Core feature included in the supported product plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Places management | Manage Places properties, modes, and policies through a management experience. | Places management portal; PowerShell; Microsoft Graph | Core | Core",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The supported user plans include the listed Microsoft 365 Business, Enterprise, Education, frontline and Teams plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft 365 Business Basic, Standard, Premium; Microsoft 365 or Office 365 (E1, E3, E5); Microsoft 365 or Office 365 for Education (A1, A3, A5); Microsoft 365 for frontline workers (F1, F3); Microsoft Teams Enterprise; Microsoft Teams Essentials; Microsoft Teams standalone",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
-      "type": "licensing",
-      "claim": "The Places licensing page says AI-driven features such as Copilot room booking require a Microsoft Copilot license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "AI-driven features such as Copilot room booking require a Microsoft Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published an Initialize-Places-specific licensing statement resolving the planned enhancement against Core management and AI-feature licensing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Initialize-Places\" \"Copilot license\"; \"Initialize-Places\" pricing meter license AI. Read License requirements, FAQ and Initialize-Places; the general Core-management and AI-feature rules are published, but no Initialize-Places-specific entitlement is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No usage meter is documented for Initialize-Places.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Initialize-Places\" pricing meter license AI. Read the Places License requirements, FAQ and Initialize-Places reference; none documents a meter for the cmdlet. Search results about AI Builder and other products do not establish a Places meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "Get-PlacesSettings -ReadFromPrimary retrieves current Places feature settings from primary storage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/get-placessettings",
-      "quote": "This example returns the up-to-date Places features configured on your tenant. ... Get-PlacesSettings -ReadFromPrimary",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
+      "n": 83,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The CSV upload generates fileToImport-ImportResults.csv.",
+      "claim": "fileToImport-ImportResults.csv records issues encountered during upload.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
-      "quote": "After you upload the CSV file, a file named fileToImport-ImportResults.csv is generated, and saved into the same folder.",
+      "quote": "After you upload the CSV file, a file named fileToImport-ImportResults.csv is generated, and saved into the same folder. This file documents whether any issues were encountered during the upload.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
+      "n": 84,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The import-results CSV records issues encountered during upload.",
+      "claim": "The setup guide verifies building workplace presence through the Teams account manager.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
-      "quote": "This file documents whether any issues were encountered during the upload.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "Microsoft's verification step checks building-level workplace presence in the Teams account manager or new Outlook calendar.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/get-started/quick-setup-buildings-floors",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
       "quote": "Open the account manager in Microsoft Teams, or the calendar in New Outlook, and check whether you can set your workplace presence to a specific building.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
+      "n": 85,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Room and workspace associations can take up to 24 hours to appear in Microsoft Places.",
+      "claim": "The setup guide also verifies building workplace presence through the new Outlook calendar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
+      "quote": "Open the account manager in Microsoft Teams, or the calendar in New Outlook, and check whether you can set your workplace presence to a specific building.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Room and workspace associations can take up to 24 hours to appear.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions",
       "quote": "It can take up to 24 hours for room and workspace associations to appear in Microsoft Places.",
@@ -828,48 +971,48 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Option 3 permits review of commands and separation of administrative tasks between people.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
-      "quote": "This advanced option allows you to review the PowerShell script which configures your Places Directory before executing it. ... Option 3 can be useful if you need to separate administrative tasks between multiple people.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
+      "n": 87,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Option 3 is a script-export mechanism rather than a documented enforced approval step.",
+      "type": "absence",
+      "claim": "No separate enablement switch for the Initialize-Places cmdlet is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
-      "quote": "this option doesn't create anything in your Places Directory. It only generates the script which you need to execute manually.",
+      "source": null,
+      "quote": "Searched: Initialize-Places enable disable AI administrator switch automatic onboarding. Opened Initialize-Places, Set-PlacesSettings and both setup guides; no separate cmdlet enablement switch is documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 76,
-      "where": "Open questions; Governance guidance: At rollout",
+      "n": 88,
+      "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The documented name inference uses room or workspace properties and associated room lists, and the inferred names are intended for administrator review.",
+      "claim": "The administrator can rerun Option 1 iteratively when new rooms and workspaces are added.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
-      "quote": "based on the room/workspaces's building property, and the associated room list. This column should be reviewed & updated with the correct value before importing (Option 2 or 3).",
+      "quote": "You can run the script iteratively when new rooms and workspaces are added in Exchange Online, and the output CSV file should only include the new rooms and workspaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The documented Initialize-Places onboarding workflow does not autonomously apply suggestions without an administrator importing the CSV or executing the exported script.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
+      "quote": "It lets you review and edit the inferred information before creating a hierarchy ... You're now ready to write this information back into your Places Directory using Option 2. ... You need to manually execute the PowerShell script to configure your Places Directory.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-17T06:17:43.787Z",
+    "at": "2026-12-25T11:38:21.202Z",
     "summary": {
       "links": 11,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -880,13 +1023,13 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/get-started/quick-setup-buildings-floors",
@@ -910,18 +1053,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/what-is-places/set-up-your-account-places-admin",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/powershell/get-placessettings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
@@ -950,9 +1093,9 @@
         "side": "api",
         "governs": "Who can upload Places directory data in bulk (Places Administrator role)",
         "docs": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/roleManagement/directory",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
@@ -975,6 +1118,12 @@
     },
     {
       "date": "2026-12-03",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

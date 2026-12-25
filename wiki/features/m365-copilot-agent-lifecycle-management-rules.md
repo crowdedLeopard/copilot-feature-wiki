@@ -194,15 +194,17 @@ changes:
     note: "Corrected the rule list to the four actions Agent settings documents (apply template removed), ended the rules path at Agent management rules, marked Dynamic agent risk as preview, and noted the applyOnce mode the user-access API needs."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 111 statements not yet confirmed"
 version: 10
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 10
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 97
+  claims: 111
+  confirmed: 111
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -299,10 +301,10 @@ cost: Medium. Conditions-based lifecycle rules are a premium Agent 365 capabilit
 impact: Medium. Users can lose agents; managers inherit ownership.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance; What's changing / admin-path: Agent management rules are at Microsoft 365 admin center > Agents > Settings > Agent management rules. | Found: In the navigation pane, select Agents > Settings > Agent management rules. ... Select the Reassign ownerless agents created with Agent Builder to manager rule. ... Select Run. | Fix: Keep the correct path to the rules page; add to controls[0].note: 'For reassignment, select Reassign ownerless agents created with Agent Builder to manager, select the agents, and select Run.' | Source: https://learn.microsoft.com/training/modules/agent-365-govern/exercise-use-rules
-- [supported, minor] controls[2].api; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors can change agent user access using an applyOnce baseline. | Found: applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Add to controls[2].note: 'Set mode to applyOnce and baseline.resources to microsoft.agent.useraccess, resourceVersion 1, with properties.valueObject.userAssignmentCategory set to everyone or noOne; this resource governs agents built by Microsoft and the organization.' The prose and https://learn.microsoft.com/graph/utcm-agent-resources already support these properties. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
-- [supported, minor] What's changing; Risk assessment; Open questions / absence: The Agent settings article does not specify a risky-agent condition. | Found: Searched: "Agent management rules" "risk" "signals". Read Agent settings and exercise-use-rules. Settings lists ownerless agents without usage; the training exercise separately lists Block agents that are confirmed compromised. | Fix: After the settings-article caveat, add: 'The cited training exercise separately lists Block agents that are confirmed compromised among the default available rules, so Microsoft's documented rule lists differ.' Cite https://learn.microsoft.com/training/modules/agent-365-govern/exercise-use-rules.
+- [supported, minor] controls[0].ui; What's changing; Governance guidance; Governance controls table / admin-path: The rules page is at Microsoft 365 admin center > Agents > Settings > Agent management rules. | Found: In the navigation pane, select Agents > Settings > Agent management rules. ... Select the Reassign ownerless agents created with Agent Builder to manager rule. ... Select Run. | Fix: Keep the correct route to the rules page. Add to controls[0].note and the rendered note: 'For reassignment, select Reassign ownerless agents created with Agent Builder to manager, select the agents, and select Run.' | Source: https://learn.microsoft.com/training/modules/agent-365-govern/exercise-use-rules
+- [supported, minor] controls[2].api; Governance controls table; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors can change agent user access using an applyOnce baseline. | Found: applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Add to controls[2].note and the rendered note: 'Set mode to applyOnce and baseline.resources to resourceType microsoft.agent.useraccess, resourceVersion 1, with properties.valueObject.userAssignmentCategory set to everyone or noOne; this resource governs agents built by Microsoft and the organization.' The properties are documented at https://learn.microsoft.com/graph/utcm-agent-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] What's changing; Risk assessment; Open questions / absence: The Agent settings article does not specify a risky-agent condition. | Found: Searched: "Agent management rules" "risky" "signals". Read Agent settings and exercise-use-rules. Settings lists Block ownerless agents without usage; the training exercise instead lists Block agents that are confirmed compromised. | Fix: After the settings-article caveat, add: 'The cited training exercise separately lists Block agents that are confirmed compromised among the default available rules, so Microsoft's documented rule lists differ.' Cite https://learn.microsoft.com/training/modules/agent-365-govern/exercise-use-rules.
 -->

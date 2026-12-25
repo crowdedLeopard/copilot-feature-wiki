@@ -106,15 +106,17 @@ changes:
     note: "Corrected: Learn's December 15, 2026 release notes now describe the export formats; added the Graph beta call that blocks Researcher; updated Copilot Pages storage and quota to OneDrive, with legacy items in SharePoint Embedded."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -216,8 +218,9 @@ cost: None. Researcher is part of the core default experience for Microsoft Copi
 impact: Medium. Researcher users notice new export options and a redesigned Word and Pages flow; people without Researcher see nothing.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Cloud / availability: The Researcher FAQ answers the sovereign-cloud availability question with 'To be released soon'. | Found: Is Researcher agent available in Sovereign Clouds? To be released soon. | Fix: After the FAQ sentence, add: "The Microsoft Copilot service description separately lists Researcher as available in GCC and GCCH and not currently available in DoD; that table does not establish availability of these export formats there (https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot)." | Source: https://learn.microsoft.com/copilot/manage/faq-researcher
+- [supported, minor] Governance controls / applicability: The Researcher FAQ says Researcher remains accessible under Tools even when Copilot agents are disabled for some or all users. | Found: This tool will remain accessible in Microsoft Copilot Chat under Tools, even when Copilot agents are disabled for some or all users in Microsoft 365 admin center. | Fix: After this FAQ statement, add: "The Agent installation page separately says disabling or restricting Copilot extensibility applies to Microsoft-deployed agents as well as other agents; Microsoft's descriptions of the general restriction therefore disagree (https://learn.microsoft.com/copilot/manage/copilot-agent-install)." Retain the independently documented tenant-wide Researcher Block action. | Source: https://learn.microsoft.com/copilot/manage/faq-researcher
+- [supported, minor] Scope: Cloud / availability: The Researcher FAQ answers sovereign-cloud availability with 'To be released soon'. | Found: Is Researcher agent available in Sovereign Clouds? To be released soon. | Fix: After the FAQ sentence, add: "The Microsoft Copilot service description separately lists Researcher as available in GCC and GCCH and not currently available in DoD; that table does not establish availability of these export formats there (https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot)." | Source: https://learn.microsoft.com/copilot/manage/faq-researcher
 -->

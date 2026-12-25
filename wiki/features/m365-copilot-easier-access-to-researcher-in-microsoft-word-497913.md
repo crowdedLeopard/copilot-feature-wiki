@@ -117,16 +117,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 86 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
-  unconfirmed: 0
+  claims: 86
+  confirmed: 85
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "55ebcafa5235dde4a5db73048f4c2f04"
@@ -224,9 +226,11 @@ cost: None. Microsoft says Researcher is available to everyone with a Microsoft 
 impact: Medium. Noticed by Microsoft 365 Copilot licence holders who write in Word on the web; other users and platforms are not covered by this item.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] What's changing / behaviour: A user can go from an idea in a document to a research report without leaving Word. | Found: Searched: Researcher Word research report without leaving Word; "Researcher" "Word" "report". Read roadmap and Researcher get-started and FAQ: easier canvas entry points are stated, but completing the report without leaving Word is not. | Fix: Replace the first sentence with 'Researcher, Microsoft's agent for multi-step research, now has easier entry points on the Word canvas.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; What's changing; rationale: risk / record: This change adds easier Researcher entry points on the Word canvas. | Found: The Researcher agent now has easier entry points on the Word canvas —making it faster to go from idea to polished research report without breaking your flow. | Fix: Add a roadmap source titled 'Microsoft 365 Roadmap item 497913' with URL https://www.microsoft.com/microsoft-365/roadmap?id=497913. Keep the existing 497914 source for the separate Mac comparison.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The web-search policy is reached through Customization > Policy Management > Policy configurations > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot. | Found: Select Customization from the left pane. ... Select Policy Management. ... Create a new policy configuration or edit an existing one. ... From the Choose the scope dropdown list ... In Configure Settings | Fix: Keep the path and docs link, and add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide to sources. It documents the edit-existing-policy navigation through Choose the scope and Configure Settings; the cited Cloud Policy overview and web-search page supply the remaining labels. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide
+- [supported, minor] title; summary; What's changing; rationale: risk / record: This change adds easier Researcher entry points on the Word canvas. | Found: The Researcher agent now has easier entry points on the Word canvas | Fix: Add a source titled 'Microsoft 365 Roadmap item 497913' with URL https://www.microsoft.com/microsoft-365/roadmap?id=497913. Keep the existing 497914 source for the Mac comparison.
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The web-search policy is reached through Customization > Policy Management > Policy configurations > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot. | Found: Select Customization from the left pane. ... Select Policy Management. ... Create a new policy configuration or edit an existing one. ... From the Choose the scope dropdown list ... In Configure Settings | Fix: Keep the path and docs link. Add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide to sources; it supplies the edit-existing-policy steps through Choose the scope and Configure Settings, alongside the cited Cloud Policy overview and web-search page. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide
 -->

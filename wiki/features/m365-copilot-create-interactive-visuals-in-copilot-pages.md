@@ -98,15 +98,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 74
+  claims: 83
+  confirmed: 82
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -220,11 +222,10 @@ cost: Low. Learn lists a OneDrive licence and an active OneDrive site as the Cop
 impact: Medium. Users who build reports and dashboards in Copilot Pages notice it first, along with the colleagues they share those Pages with.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; rationale: risk and impact / behaviour: A Copilot Page is a shareable file. | Found: A Copilot Page is a shareable `.page` file. | Fix: Add https://learn.microsoft.com/microsoft-365/loop/copilot-pages-ediscovery?view=o365-worldwide to sources, titled 'Use eDiscovery with Copilot Pages'. | Source: https://learn.microsoft.com/microsoft-365/loop/copilot-pages-ediscovery?view=o365-worldwide
-- [supported, minor] controls[0].api; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors in applyOnce mode can set microsoft.copilot.copilotpagesnotebooks. | Found: applies a desired-state baseline once in `applyOnce` mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Keep the call. Add to controls[0].note: 'In baseline.resources, set resourceType to microsoft.copilot.copilotpagesnotebooks and properties.value to "0" to disable or "1" to enable; set mode to applyOnce.' The value property is documented at https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
-- [supported, minor] controls[1].api; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors in applyOnce mode can set microsoft.copilot.allowwebsearch. | Found: applies a desired-state baseline once in `applyOnce` mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Keep the call. Add to controls[1].note: 'In baseline.resources, set resourceType to microsoft.copilot.allowwebsearch; properties.value "0" enables web search in both products, "1" disables it in both, and "2" disables it in Work mode only; set mode to applyOnce.' See https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
-- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: Every control the governance checklist asks the reader to check is represented in the controls table. | Found: Checklist: 'Confirm that your sensitivity labels and the retention policy for all SharePoint sites reach Copilot Pages'; 'Search the Purview audit log'. Table: Pages creation, web search, code previews and the absent feature-specific switch only. | Fix: Remove the Before rollout bullet beginning 'Confirm that your sensitivity labels' and the After rollout bullet beginning 'Search the Purview audit log'; these checklist controls have no table rows. Keep the explanatory prose about labels, retention and audit.
+- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors in applyOnce mode can apply microsoft.copilot.copilotpagesnotebooks. | Found: applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Keep the call. Add to controls[0].note: 'In baseline.resources, set resourceType to microsoft.copilot.copilotpagesnotebooks and properties.value to "0" to disable or "1" to enable; set mode to applyOnce.' The deciding property and values are documented at https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors in applyOnce mode can apply microsoft.copilot.allowwebsearch. | Found: applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Keep the call. Add to controls[1].note: 'In baseline.resources, set resourceType to microsoft.copilot.allowwebsearch; properties.value "0" enables web search in both products, "1" disables it in both, and "2" disables it in Microsoft Copilot Work mode while enabling it in Microsoft Copilot Web mode and Copilot Chat; set mode to applyOnce.' See https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The governance checklist's sensitivity-label, retention and audit steps have corresponding controls-table rows. | Found: Checklist: 'Confirm that your sensitivity labels and the retention policy for all SharePoint sites reach Copilot Pages'; 'Search the Purview audit log'. Table: Pages creation, web search, code previews and the absent visuals switch only. | Fix: Remove the Before rollout bullet beginning 'Confirm that your sensitivity labels' and the After rollout bullet beginning 'Search the Purview audit log'; these checklist controls have no table rows. Keep the supported explanatory prose about labels, retention and audit.
 -->

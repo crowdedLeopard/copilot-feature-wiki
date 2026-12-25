@@ -104,15 +104,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 95
+  claims: 99
+  confirmed: 99
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -216,8 +218,8 @@ cost: Low. Each user needs a Microsoft 365 Copilot add-on licence (or Microsoft 
 impact: Medium. Admins configure it, and licensed users who connect a source see it in Copilot Chat, agents and the Office apps, so a change to the settings is noticed by those users.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity / behaviour: Users authenticate to each source with their own credentials. | Found: Users authenticate by using their own credentials when prompted to connect to the data sources. | Fix: Replace 'Users authenticate to each source with their own credentials' with 'For sources that require authentication, users authenticate with their own credentials.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors, whose authentication table also documents 'No Auth | Users don't need to authenticate.' | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview
+- [supported, minor] Risk assessment: Security & identity / behaviour: Users authenticate to each source with their own credentials. | Found: Users authenticate by using their own credentials when prompted to connect to the data sources. | Fix: Replace 'Users authenticate to each source with their own credentials' with 'For sources that require authentication, users authenticate with their own credentials.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors, whose authentication table states 'No Auth | Users don't need to authenticate.' | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview
 -->

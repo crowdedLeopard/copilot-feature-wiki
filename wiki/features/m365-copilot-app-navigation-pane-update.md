@@ -125,15 +125,17 @@ changes:
     note: "Corrected the licensing statement: Microsoft says Copilot can be bought without a qualifying Microsoft 365 subscription, and users need licences for the apps where they use it. Added the Copilot app overview as a source."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "verified-with-gaps"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -228,4 +230,10 @@ For applyOnce, the calling app needs the delegated ConfigurationMonitoring.ReadW
 risk: Low. The redesign changes where things sit in the app; the Notebook and agent features its shortcuts lead to are already governed by existing Cloud Policy and agent access settings.
 cost: Low. The only cost the sources show is admin and helpdesk time for a layout change; no licence or meter specific to the redesign is published.
 impact: High. The navigation redesign changes the default app experience on Desktop, Mac and Web.
+-->
+
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Copilot Chat is available with eligible Microsoft 365 subscriptions. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Replace the attribution and quoted Copilot Chat sentence with 'The Microsoft Copilot overview states that Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.' Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources; retain the requirements citation for the other licensing statements. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

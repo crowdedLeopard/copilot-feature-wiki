@@ -120,18 +120,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 98 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 96 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-17"
+  status: "held"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 94
+  claims: 96
+  confirmed: 95
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "bb4aca33bb1f37cd89e1f439fca5e442"
 ---
 
@@ -228,8 +230,10 @@ cost: Medium. Needs a Microsoft 365 Copilot Premium licence, and each question r
 impact: Medium. Microsoft 365 Copilot licence holders who can open Power BI reports notice it, along with the owners of busy semantic models and capacities.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[3].api; Governance controls / absence: An API for the semantic model's read-only-user Copilot access control is not yet documented. | Found: PATCH https://api.powerbi.com/v1.0/myorg/datasets/{datasetId} ... "copilotSettings": { "allowCopilotForReaders": "Disabled" } | Fix: Replace controls[3].api and its rendered table cell with kind rest, call 'PATCH https://api.powerbi.com/v1.0/myorg/datasets/{datasetId}', and docs https://learn.microsoft.com/rest/api/power-bi/datasets/update-dataset. Add to the row note: 'The request body sets copilotSettings.allowCopilotForReaders to Enabled or Disabled.' Add that reference to sources. | Source: https://learn.microsoft.com/rest/api/power-bi/datasets/update-dataset
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; controls[2].note; Scope: Roles / role: Fabric administrators manage the Fabric metadata-sharing and cross-geography processing controls. | Found: Control data processing across geographies. | The applicable metadata-sharing and processing settings. | Fabric administrators. | Fix: Add https://learn.microsoft.com/fabric/iq/connectors/governance to sources; it explicitly identifies Fabric administrators as managers of the metadata-sharing and processing settings. | Source: https://learn.microsoft.com/fabric/iq/connectors/governance
+- [supported, minor] controls[2].note; Scope: Roles; Governance controls / role: Fabric administrators manage the cross-geography processing control. | Found: Control data processing across geographies. | The applicable metadata-sharing and processing settings. | Fabric administrators. | Fix: Add https://learn.microsoft.com/fabric/iq/connectors/governance to sources; it explicitly identifies Fabric administrators as managers of the metadata-sharing and processing settings. | Source: https://learn.microsoft.com/fabric/iq/connectors/governance
 -->

@@ -3,37 +3,31 @@
   "kind": "concept",
   "roadmapId": null,
   "title": "Teams Premium: who needs the add-on licence, and what does it unlock?",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-25",
-  "version": 3,
+  "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-25",
-    "reasons": [
-      "1 blocking finding (claim 112)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 115,
-    "confirmed": 113,
-    "unconfirmed": 1,
-    "contradicted": 1,
-    "blocker": 1,
+    "claims": 106,
+    "confirmed": 106,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 5
+    "minor": 1
   },
-  "summary": "Hold: the checklist's route for reviewing user-purchased subscriptions is not supported; Microsoft documents Billing > Your products rather than the Licenses page for that task. The licensing mechanism and all seven required control paths and calls are supported, but conflicting Microsoft guidance and a checklist control missing from the table need minor corrections. The cited Learn pages opened successfully in this run; the pre-check's rate-limit responses do not establish broken links.",
+  "summary": "The page passes: Microsoft documentation supports its licensing rules, prices, trial limits and governance controls. Add the Microsoft references supporting the alternative intelligent recap licence, licence requests in the Microsoft 365 admin center and the meeting-policy example.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What it is",
+      "where": "summary; What it is; Cost and licensing",
       "type": "licensing",
       "claim": "Teams Premium is an add-on licence for Microsoft Teams.",
       "status": "supported",
@@ -46,7 +40,7 @@
       "n": 2,
       "where": "summary; What it is; Cost and licensing",
       "type": "licensing",
-      "claim": "Teams Premium is licensed per user on a subscription basis.",
+      "claim": "Teams Premium is licensed as a per-user subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "Teams Premium is licensed on a per-user subscription basis",
@@ -55,12 +49,12 @@
     },
     {
       "n": 3,
-      "where": "summary; What it is",
-      "type": "behaviour",
-      "claim": "Teams Premium unlocks advanced meeting features.",
+      "where": "What it is; Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams Premium does not replace the Teams licence; users need both.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "More personalized and intelligent meetings.",
+      "quote": "Teams Premium licenses are not a replacement for Teams licenses. Users must have both a Teams license and a Teams Premium license for Teams and Teams Premium features to work properly.",
       "severity": null,
       "fix": null
     },
@@ -68,7 +62,29 @@
       "n": 4,
       "where": "summary; What it is",
       "type": "behaviour",
+      "claim": "Teams Premium unlocks advanced meeting features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
+      "quote": "More personalized and intelligent meetings.\nEnhanced protection for meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What it is",
+      "type": "behaviour",
       "claim": "Teams Premium unlocks advanced calling features.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/en-us/microsoft-teams/premium",
+      "quote": "This add-on license enables features that help organizations reimagine flexible work and make Teams meetings and calls even more protected, engaging, and intelligent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "summary; Why it matters",
+      "type": "behaviour",
+      "claim": "Teams Premium provides meeting branding features.",
       "status": "supported",
       "source": "https://www.microsoft.com/en-us/microsoft-teams/premium",
       "quote": "It also enables premium capabilities of Queues app (requires Teams Phone), Intelligent recap, customizable branding for meetings, advanced security protections and more.",
@@ -76,35 +92,13 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "summary",
-      "type": "behaviour",
-      "claim": "Teams Premium unlocks meeting branding features.",
-      "status": "supported",
-      "source": "https://www.microsoft.com/en-us/microsoft-teams/premium",
-      "quote": "customizable branding for meetings",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
+      "n": 7,
       "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "Teams Premium unlocks advanced admin features.",
+      "claim": "Teams Premium provides advanced administration features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "Advanced management and reporting capabilities for IT.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What it is; Cost and licensing",
-      "type": "licensing",
-      "claim": "Teams Premium does not replace the Teams licence and users need both licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Teams Premium licenses are not a replacement for Teams licenses. Users must have both a Teams license and a Teams Premium license for Teams and Teams Premium features to work properly.",
       "severity": null,
       "fix": null
     },
@@ -115,7 +109,7 @@
       "claim": "Teams checks each user's licence and meeting role feature by feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Teams checks a user’s license and role feature by feature to deliver the appropriate experience.",
+      "quote": "A user's Teams experience depends on their Teams license and their meeting role. Teams checks a user’s license and role feature by feature to deliver the appropriate experience.",
       "severity": null,
       "fix": null
     },
@@ -134,7 +128,7 @@
       "n": 10,
       "where": "What it is: feature-type table; Why it matters",
       "type": "behaviour",
-      "claim": "Attendees benefit from organiser-based features only during the meeting.",
+      "claim": "Organiser-based features are shared with attendees only during the meeting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "the organizer-based features are shared and made accessible to the attendees only during the meeting.",
@@ -143,12 +137,12 @@
     },
     {
       "n": 11,
-      "where": "What it is: feature-type table",
+      "where": "What it is: feature-type table; What to check",
       "type": "licensing",
-      "claim": "Meeting templates are organiser-based features.",
+      "claim": "Meeting templates are organiser-based Teams Premium features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Features Applied at Organizer Level: Meeting templates (configured by IT admin)",
+      "quote": "Features Applied at Organizer Level\nMeeting templates (configured by IT admin)",
       "severity": null,
       "fix": null
     },
@@ -156,10 +150,10 @@
       "n": 12,
       "where": "What it is: feature-type table",
       "type": "licensing",
-      "claim": "Meeting themes are organiser-based features.",
+      "claim": "Meeting themes are organiser-based Teams Premium features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Features Applied at Organizer Level: Meeting themes for custom meeting branding",
+      "quote": "Features Applied at Organizer Level\nMeeting themes for custom meeting branding",
       "severity": null,
       "fix": null
     },
@@ -167,10 +161,10 @@
       "n": 13,
       "where": "What it is: feature-type table",
       "type": "licensing",
-      "claim": "Watermarking is an organiser-based feature.",
+      "claim": "Watermarking is an organiser-based Teams Premium feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Features Applied at Organizer Level: Watermarking",
+      "quote": "Features Applied at Organizer Level\nWatermarking",
       "severity": null,
       "fix": null
     },
@@ -178,10 +172,10 @@
       "n": 14,
       "where": "What it is: feature-type table",
       "type": "licensing",
-      "claim": "Who can record and transcribe is an organiser-based feature.",
+      "claim": "The Who can record and transcribe control is organiser-based.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Features Applied at Organizer Level: Who can record and transcribe",
+      "quote": "Features Applied at Organizer Level\nWho can record and transcribe",
       "severity": null,
       "fix": null
     },
@@ -189,10 +183,10 @@
       "n": 15,
       "where": "What it is: feature-type table",
       "type": "licensing",
-      "claim": "Meeting end-to-end encryption is an organiser-based feature.",
+      "claim": "End-to-end encryption for meetings is organiser-based.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Features Applied at Organizer Level: End-to-end encryption for online meetings (up to 200)",
+      "quote": "Features Applied at Organizer Level\nEnd-to-end encryption for online meetings (up to 200)",
       "severity": null,
       "fix": null
     },
@@ -200,7 +194,7 @@
       "n": 16,
       "where": "What it is: feature-type table; Why it matters",
       "type": "licensing",
-      "claim": "Attendee- or user-based features require licensing the individual user.",
+      "claim": "Attendee- or user-based features require the benefiting user's licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "Some Teams Premium features are applied at the attendee/user level. These Teams Premium features aren't shared or made accessible to other attendees during the meeting and only benefit the Teams Premium licensed users.",
@@ -222,10 +216,10 @@
       "n": 18,
       "where": "What it is: feature-type table",
       "type": "licensing",
-      "claim": "AI-generated notes and tasks are user-based features.",
+      "claim": "AI-generated notes and tasks are attendee- or user-based features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Features Applied at Attendee/User Level: AI-generated notes and tasks",
+      "quote": "Features Applied at Attendee/User Level\nAI-generated notes and tasks",
       "severity": null,
       "fix": null
     },
@@ -236,7 +230,7 @@
       "claim": "Custom organisation backgrounds are user-based features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Features Applied at Attendee/User Level: Custom organization backgrounds",
+      "quote": "Features Applied at Attendee/User Level\nCustom organization backgrounds",
       "severity": null,
       "fix": null
     },
@@ -244,10 +238,10 @@
       "n": 20,
       "where": "What it is: feature-type table",
       "type": "licensing",
-      "claim": "The Queues app's features apply at the user level.",
+      "claim": "The Queues app's Premium features are user-based.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Queues app | Features Applied at Attendee/User Level: Call queue and Auto attendant management directly within Teams",
+      "quote": "Queues app\nFeatures Applied at Attendee/User Level\nCall queue and Auto attendant management directly within Teams",
       "severity": null,
       "fix": null
     },
@@ -266,10 +260,10 @@
       "n": 22,
       "where": "What it is: feature-type table",
       "type": "behaviour",
-      "claim": "Advanced collaboration analytics is classified as an admin-based feature.",
+      "claim": "Advanced collaboration analytics is an admin-based feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Features Applied at the IT Admin Level: Advanced collaboration analytics",
+      "quote": "Features Applied at the IT Admin Level\nAdvanced collaboration analytics",
       "severity": null,
       "fix": null
     },
@@ -277,7 +271,7 @@
       "n": 23,
       "where": "What it is: How the licence is checked",
       "type": "licensing",
-      "claim": "A delegate creating meetings for a licensed organiser does not need Teams Premium for organiser-based features.",
+      "claim": "A delegate creating meetings for a licensed organiser does not need their own Premium licence for organiser-based features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "If an organizer with a Teams Premium license appoints a delegate to create their meetings, the delegate doesn't need a Teams Premium license for organizer-based features to work.",
@@ -286,20 +280,20 @@
     },
     {
       "n": 24,
-      "where": "What it is: How the licence is checked; sources",
+      "where": "What it is: How the licence is checked",
       "type": "licensing",
-      "claim": "Some AI features accept another licence instead of Teams Premium.",
+      "claim": "Some AI features accept a licence other than Teams Premium.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
-      "quote": "You must assign a Teams Premium license or Microsoft Copilot license to your users.",
+      "quote": "You must assign a Teams Premium license or Microsoft Copilot license to your users. For audio recap, you must assign a Microsoft Copilot license.",
       "severity": "minor",
-      "fix": "Add the Microsoft pages relied on but missing from sources: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings ; https://learn.microsoft.com/microsoftteams/enhanced-teams-experience ; https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics ; https://learn.microsoft.com/microsoftteams/watermark-meeting-content-video ; https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests ."
+      "fix": "Add these Microsoft pages to sources: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings for the alternative intelligent recap licence; https://learn.microsoft.com/microsoft-365/commerce/manage-license-requests?view=o365-worldwide for licence requests in the Microsoft 365 admin center; https://learn.microsoft.com/microsoftteams/watermark-meeting-content-video for the meeting-policy example. Keep the supported prose unchanged."
     },
     {
       "n": 25,
-      "where": "What it is: Licence and configuration; Why it matters; Governance controls",
+      "where": "What it is: Licence and configuration are separate steps; Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "Many Teams Premium features require admin configuration before licensed users can access them.",
+      "claim": "Many Premium features need admin configuration before licensed users can access them.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "Many Teams Premium features require an IT admin to configure the feature before users can access the feature.",
@@ -308,42 +302,42 @@
     },
     {
       "n": 26,
-      "where": "What it is: Licence and configuration",
+      "where": "What it is: Licence and configuration are separate steps",
       "type": "applicability",
-      "claim": "Meeting end-to-end encryption requires Teams admin center configuration.",
+      "claim": "Meeting end-to-end encryption needs admin configuration in the Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Teams Premium features that require admin configuration in the Teams admin center before users can access the feature: Using end-to-end encryption on meetings up to 200 participants.",
+      "quote": "features that require admin configuration in the Teams admin center before users can access the feature:\nUsing end-to-end encryption on meetings up to 200 participants.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "What it is: Licence and configuration",
+      "where": "What it is: Licence and configuration are separate steps",
       "type": "applicability",
-      "claim": "Meeting watermarks require Teams admin center configuration.",
+      "claim": "Meeting watermarks need admin configuration in the Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Teams Premium features that require admin configuration in the Teams admin center before users can access the feature: Adding watermarks to meetings.",
+      "quote": "features that require admin configuration in the Teams admin center before users can access the feature:\nAdding watermarks to meetings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "What it is: Licence and configuration",
+      "where": "What it is: Licence and configuration are separate steps",
       "type": "applicability",
-      "claim": "Microsoft lists sensitivity labels among features needing Teams admin center configuration.",
+      "claim": "Meeting sensitivity labels are among the features requiring admin configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Teams Premium features that require admin configuration in the Teams admin center before users can access the feature: Adding sensitivity labels.",
-      "severity": "minor",
-      "fix": "After the configuration sentence add: 'The licensing page lists adding sensitivity labels under Teams admin center configuration, but the admin overview directs administrators to the Microsoft Purview portal to turn labels on or off.' Cite https://learn.microsoft.com/microsoftteams/enhanced-teams-experience , whose Sensitivity labels row says 'Yes, use the Microsoft Purview portal to turn labels on or off.'"
+      "quote": "features that require admin configuration in the Teams admin center before users can access the feature:\nAdding sensitivity labels.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 29,
-      "where": "What it is: Licence and configuration",
+      "where": "What it is: Licence and configuration are separate steps",
       "type": "applicability",
-      "claim": "Custom organisation backgrounds require Teams admin center configuration.",
+      "claim": "Organisation backgrounds need admin configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "Using organization customized backgrounds and meeting themes.",
@@ -352,9 +346,9 @@
     },
     {
       "n": 30,
-      "where": "What it is: Licence and configuration",
+      "where": "What it is: Licence and configuration are separate steps",
       "type": "applicability",
-      "claim": "Custom meeting themes require Teams admin center configuration.",
+      "claim": "Organisation meeting themes need admin configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "Using organization customized backgrounds and meeting themes.",
@@ -363,9 +357,9 @@
     },
     {
       "n": 31,
-      "where": "What it is: Licence and configuration",
+      "where": "What it is: Licence and configuration are separate steps",
       "type": "applicability",
-      "claim": "Custom meeting templates require Teams admin center configuration.",
+      "claim": "Custom organisation meeting templates need admin configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "Using organization customized meeting templates.",
@@ -374,9 +368,9 @@
     },
     {
       "n": 32,
-      "where": "What it is: Licence and configuration; What to check",
-      "type": "behaviour",
-      "claim": "The Teams Premium dashboard brings licence information together in the Teams admin center.",
+      "where": "What it is: Licence and configuration are separate steps; What to check",
+      "type": "admin-path",
+      "claim": "The Teams Premium dashboard is reached by selecting Teams Premium in the Teams admin center navigation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
       "quote": "To access the Teams Premium dashboard, sign-in to the Teams admin center > select Teams Premium in the navigation pane.",
@@ -385,64 +379,31 @@
     },
     {
       "n": 33,
-      "where": "What it is: Licence and configuration",
+      "where": "What it is: Licence and configuration are separate steps; Governance controls",
       "type": "behaviour",
-      "claim": "The dashboard includes licence requests.",
+      "claim": "The dashboard brings together licences, licence requests, usage reports and a feature advisor.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
-      "quote": "Licenses- Manage and assign Teams Premium licenses and license requests for users in your organization.",
+      "quote": "Overview- Overview for licenses, license requests, feature advisor, and Teams Premium feature usage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "What it is: Licence and configuration",
-      "type": "behaviour",
-      "claim": "The dashboard includes usage reports.",
+      "where": "What it is: Licence and configuration are separate steps; Governance controls",
+      "type": "applicability",
+      "claim": "Premium features can be governed by Teams meeting policies.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
-      "quote": "Usage reports- View aggregated usage of Teams Premium features by users in your org.",
+      "source": "https://learn.microsoft.com/microsoftteams/watermark-meeting-content-video",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies.\nSelect an existing policy or create a new one.\nWithin your chosen policy, go to the Content Protection section.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "What it is: Licence and configuration; Governance controls",
-      "type": "behaviour",
-      "claim": "The dashboard's Feature advisor lists features that admins must configure.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
-      "quote": "The feature advisor dashboard shows all the Teams Premium features that you must configure for your users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What it is: Licence and configuration; Governance controls",
-      "type": "behaviour",
-      "claim": "Feature advisor names the governing admin policy for each feature.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
-      "quote": "Governing policy- The admin policy that controls the feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "What it is: Licence and configuration",
-      "type": "applicability",
-      "claim": "Teams meeting policies govern Teams Premium features such as watermarks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/watermark-meeting-content-video",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "What it is: Licence and configuration; Why it matters",
+      "where": "What it is; Why it matters",
       "type": "date",
-      "claim": "Since 1 April 2026 some previously Premium-only features are included with Teams Enterprise.",
+      "claim": "From 1 April 2026 some features previously exclusive to Teams Premium are included with Teams Enterprise.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "As of April 1, 2026, some features that were previously only available with Teams Premium are now included with Teams Enterprise.",
@@ -450,10 +411,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "What it is: Licence and configuration",
+      "n": 36,
+      "where": "What it is",
       "type": "licensing",
-      "claim": "Teams Premium licences bought before 1 April 2026 retain previously included features until expiry.",
+      "claim": "Premium licences purchased before 1 April 2026 retain previously included features until expiry.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "Customers who purchased Teams Premium licenses before April 1, 2026 will continue to have access to all the previously included Teams Premium features and product experiences included with these licenses until they expire.",
@@ -461,40 +422,62 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 37,
+      "where": "Why it matters; Governance controls; What to check",
+      "type": "behaviour",
+      "claim": "Feature advisor uses Not enabled for a feature that has not been configured or assigned to any Premium users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
+      "quote": "Not enabled- You haven’t configured this feature or assigned it to any Teams Premium users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Users also require an Office 365 or Microsoft 365 subscription.",
+      "claim": "Each user also needs an Office 365 or Microsoft 365 subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "The user requirement is: An Office 365 or Microsoft 365 subscription and a Teams license.",
+      "quote": "The user requirement is:\nAn Office 365 or Microsoft 365 subscription and a Teams license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Price",
+      "type": "cost",
+      "claim": "Microsoft's US product page lists a Teams Premium price of $10.00.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/en-us/microsoft-teams/premium",
+      "quote": "$10.00",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Price",
+      "type": "cost",
+      "claim": "The listed price is per user per month, paid yearly.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/en-us/microsoft-teams/premium",
+      "quote": "user/month, paid yearly\n(Annual subscription—auto renews)",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
       "where": "Cost and licensing: Price",
-      "type": "cost",
-      "claim": "Microsoft's US product page lists Teams Premium at $10.00 user/month, paid yearly.",
+      "type": "absence",
+      "claim": "The cited US product page does not list prices for other markets or agreements.",
       "status": "supported",
-      "source": "https://www.microsoft.com/en-us/microsoft-teams/premium",
-      "quote": "$10.00 user/month, paid yearly (Annual subscription—auto renews)",
+      "source": null,
+      "quote": "Searched: read https://www.microsoft.com/en-us/microsoft-teams/premium in full for market-specific and agreement-specific prices; its pricing section lists only $10.00 user/month, paid yearly.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Cost and licensing: Price",
-      "type": "absence",
-      "claim": "The cited US product page does not list prices for other markets or purchasing agreements.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams Premium price user month paid yearly other markets agreements Microsoft US product page'; read https://www.microsoft.com/en-us/microsoft-teams/premium in full. Its pricing section lists only $10.00 user/month, paid yearly; no other-market or agreement-specific rates.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
       "where": "Cost and licensing: Where it is sold",
       "type": "availability",
       "claim": "Teams Premium is sold through all Microsoft purchasing channels, including EA, EAS, CSP, Web Direct and both MCA routes.",
@@ -505,98 +488,32 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 43,
       "where": "Cost and licensing: Where it is sold",
       "type": "availability",
-      "claim": "Commercial tenants can purchase Teams Premium.",
+      "claim": "Eligible tenants include commercial, worldwide public sector, EDU, GCC, GCC High, DoD and non-profit tenants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "Must be a commercial, worldwide public sector, EDU, GCC, GCC High, DoD, or non-profit tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: Further prerequisites",
+      "type": "licensing",
+      "claim": "The Queues app also requires a Teams Phone licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
+      "quote": "Advanced Call queue management with Queues app\nRequires a Teams Phone license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Cost and licensing: Where it is sold",
-      "type": "availability",
-      "claim": "Worldwide public sector tenants can purchase Teams Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Must be a commercial, worldwide public sector, EDU, GCC, GCC High, DoD, or non-profit tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Cost and licensing: Where it is sold",
-      "type": "availability",
-      "claim": "EDU tenants can purchase Teams Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Must be a commercial, worldwide public sector, EDU, GCC, GCC High, DoD, or non-profit tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Cost and licensing: Where it is sold",
-      "type": "availability",
-      "claim": "GCC tenants can purchase Teams Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Must be a commercial, worldwide public sector, EDU, GCC, GCC High, DoD, or non-profit tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing: Where it is sold",
-      "type": "availability",
-      "claim": "GCC High tenants can purchase Teams Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Must be a commercial, worldwide public sector, EDU, GCC, GCC High, DoD, or non-profit tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing: Where it is sold",
-      "type": "availability",
-      "claim": "DoD tenants can purchase Teams Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Must be a commercial, worldwide public sector, EDU, GCC, GCC High, DoD, or non-profit tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing: Where it is sold",
-      "type": "availability",
-      "claim": "Non-profit tenants can purchase Teams Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Must be a commercial, worldwide public sector, EDU, GCC, GCC High, DoD, or non-profit tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
       "where": "Cost and licensing: Further prerequisites",
       "type": "licensing",
-      "claim": "The Queues app also requires a Teams Phone licence.",
-      "status": "supported",
-      "source": "https://www.microsoft.com/en-us/microsoft-teams/premium",
-      "quote": "Queues app requires a Teams Phone license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing: Further prerequisites",
-      "type": "licensing",
-      "claim": "Meeting sensitivity labels require Teams Premium plus Microsoft 365 E5, E5 Compliance, F5 Compliance or F5 Security + Compliance.",
+      "claim": "Meeting sensitivity labels require Premium users to have Microsoft 365 E5, E5 Compliance, F5 Compliance or F5 Security + Compliance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "This feature is only available to Teams Premium users with a Microsoft 365 E5, E5 Compliance, F5 Compliance, or F5 Security + Compliance subscription.",
@@ -604,21 +521,21 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 46,
       "where": "Cost and licensing: Tenant-wide requirement; Risks and limits; What to check",
       "type": "licensing",
-      "claim": "Advanced collaboration analytics requires Teams Premium assigned to every user in the tenant.",
+      "claim": "Advanced collaboration analytics requires Teams Premium licences for every user in the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "Customers must acquire and assign Teams Premium licenses to each user in their tenant for its use of Advanced collaboration analytics.",
-      "severity": "minor",
-      "fix": "After the tenant-wide requirement add: 'Microsoft's advanced collaboration analytics page instead requires a Teams Premium licence for each user you want to receive insights about; its wording differs from the licensing page.' Cite https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics . Replace the risk sentence with 'The licensing page specifies every user for advanced collaboration analytics, while the feature page specifies each user you want insights about.' Replace the final checklist bullet with 'Compare the licensing page's tenant-wide requirement with the feature page's per-insights-user wording before buying for advanced collaboration analytics.'"
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 54,
+      "n": 47,
       "where": "Cost and licensing: Trials",
-      "type": "behaviour",
-      "claim": "The discovery trial lasts 30 days.",
+      "type": "licensing",
+      "claim": "The admin discovery trial lasts 30 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
       "quote": "The Teams Premium discovery trial gives you and your organization a 30-day free trial to explore Teams Premium features.",
@@ -626,21 +543,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Cost and licensing: Trials",
-      "type": "admin-path",
-      "claim": "Admins can start the discovery trial from the Teams Premium dashboard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
-      "quote": "Go to the Teams admin center. From the navigation pane, select Teams Premium. Select Try for free to start the 30-day free trial.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
+      "n": 48,
       "where": "Cost and licensing: Trials",
       "type": "licensing",
-      "claim": "The discovery trial provides 25 assignable licences.",
+      "claim": "Admins can assign 25 licences during the discovery trial.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
       "quote": "During your trial, you can assign 25 licenses to your users.",
@@ -648,10 +554,21 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 49,
+      "where": "Cost and licensing: Trials",
+      "type": "admin-path",
+      "claim": "Admins can start the discovery trial from the Teams Premium dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
+      "quote": "Go to the Teams admin center.\nFrom the navigation pane, select Teams Premium.\nSelect Try for free to start the 30-day free trial.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "Cost and licensing: Trials",
       "type": "availability",
-      "claim": "The discovery trial is unavailable to tenants with a paid Teams Premium subscription.",
+      "claim": "The discovery trial is unavailable when the tenant has a paid Teams Premium subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
       "quote": "The Teams Premium discovery trial isn’t available if you have a paid Teams Premium subscription or already used the trial.",
@@ -659,7 +576,7 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 51,
       "where": "Cost and licensing: Trials",
       "type": "availability",
       "claim": "The discovery trial is unavailable if the tenant has already used it.",
@@ -670,10 +587,10 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Cost and licensing: Trials",
-      "type": "behaviour",
-      "claim": "Users can acquire a 60-day self-service trial.",
+      "n": 52,
+      "where": "Cost and licensing: Trials; Risks and limits",
+      "type": "licensing",
+      "claim": "Users can start a self-service Teams Premium trial lasting 60 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "Users can also acquire a Teams Premium self-service trial license that lasts for 60 days.",
@@ -681,10 +598,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 53,
       "where": "Cost and licensing: Trials",
-      "type": "behaviour",
-      "claim": "The Teams Premium self-service trial requires no payment information.",
+      "type": "licensing",
+      "claim": "The user-started self-service trial does not require payment information.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "There's no requirement to input payment information when signing up for a trial.",
@@ -692,32 +609,32 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 54,
       "where": "Cost and licensing: Trials",
       "type": "availability",
-      "claim": "Teams Premium self-service trials are unavailable to Government customers.",
+      "claim": "Self-service trials are unavailable to Government customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "They aren't available for Government or EDU customers.",
+      "quote": "These self-service trials are available worldwide. They aren't available for Government or EDU customers.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 55,
       "where": "Cost and licensing: Trials",
       "type": "availability",
-      "claim": "Teams Premium self-service trials are unavailable to EDU customers.",
+      "claim": "Self-service trials are unavailable to EDU customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "They aren't available for Government or EDU customers.",
+      "quote": "These self-service trials are available worldwide. They aren't available for Government or EDU customers.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 56,
       "where": "Cost and licensing: Not Teams Rooms Pro",
       "type": "licensing",
-      "claim": "Teams Rooms Pro licences are assigned to Teams Rooms devices rather than users.",
+      "claim": "Teams Rooms Pro licences are for Teams Rooms devices rather than users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "Teams Premium licenses are assigned to your organization's users, and Teams Rooms Pro licenses should only be assigned to Microsoft Teams Rooms devices.",
@@ -725,10 +642,10 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 57,
       "where": "Cost and licensing: Not Teams Rooms Pro",
-      "type": "behaviour",
-      "claim": "Microsoft states that Teams Rooms Pro and Teams Premium do not overlap features.",
+      "type": "licensing",
+      "claim": "Microsoft states that Teams Premium and Teams Rooms Pro do not overlap features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "These two licenses aren't dependent on one another, don't overlap features, and don't cause license enforcement conflicts.",
@@ -736,10 +653,10 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 58,
       "where": "Risks and limits: Trial expiry",
       "type": "behaviour",
-      "claim": "Users lose all Teams Premium functionality when trial licences expire.",
+      "claim": "When trial licences expire, licensed users lose all Teams Premium functionality.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "After the trial licenses expire, the licensed users lose all Teams Premium functionality.",
@@ -747,10 +664,10 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 59,
       "where": "Risks and limits: Trial expiry",
-      "type": "behaviour",
-      "claim": "Trial expiry has no grace period.",
+      "type": "licensing",
+      "claim": "Trial expiry has no grace period before functionality is lost.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "There's no grace period between the expiration of the trial license and the loss of functionality.",
@@ -758,32 +675,32 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 60,
       "where": "Risks and limits: Trial expiry",
       "type": "behaviour",
       "claim": "Uploaded custom templates and meeting backgrounds remain in the tenant after trial expiry.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "When the trial licenses expire, the tenant's uploaded Teams Premium assets like custom templates and meeting backgrounds remain in the tenant",
+      "quote": "When the trial licenses expire, the tenant's uploaded Teams Premium assets like custom templates and meeting backgrounds remain in the tenant but are grayed out and unusable.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 61,
       "where": "Risks and limits: Trial expiry",
       "type": "behaviour",
-      "claim": "Those retained assets are greyed out and unusable after trial expiry.",
+      "claim": "Those retained Premium assets are greyed out and unusable after trial expiry.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "remain in the tenant but are grayed out and unusable.",
+      "quote": "the tenant's uploaded Teams Premium assets like custom templates and meeting backgrounds remain in the tenant but are grayed out and unusable.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
+      "n": 62,
       "where": "Risks and limits: Trial expiry",
       "type": "licensing",
-      "claim": "Keeping Teams Premium features after the trial requires buying and reassigning licences.",
+      "claim": "Keeping Premium features after the trial requires purchasing and assigning Premium licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "If your organization wishes to keep Teams Premium features after the trial period, you need to purchase Teams Premium licenses and reassign the licenses to your users.",
@@ -791,7 +708,7 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 63,
       "where": "Risks and limits: Users can trial or buy it themselves",
       "type": "default",
       "claim": "All new products default to allowing self-service purchase.",
@@ -802,10 +719,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 64,
       "where": "Risks and limits: Users can trial or buy it themselves",
-      "type": "behaviour",
-      "claim": "Admins cannot assign or unassign licences on a user-purchased subscription until taking it over.",
+      "type": "licensing",
+      "claim": "Admins cannot assign licences on a user-purchased subscription until taking it over.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "As an admin, you can't assign or unassign licenses for a self-service purchase subscription bought by a user in your organization. You can take over a purchase or trial subscription, and then assign or unassign licenses.",
@@ -813,10 +730,32 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 65,
+      "where": "Risks and limits: Users can trial or buy it themselves",
+      "type": "licensing",
+      "claim": "Admins cannot unassign licences on a user-purchased subscription until taking it over.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "As an admin, you can't assign or unassign licenses for a self-service purchase subscription bought by a user in your organization. You can take over a purchase or trial subscription, and then assign or unassign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
       "where": "Risks and limits: Blocking is not retroactive; controls[2].note",
       "type": "behaviour",
-      "claim": "Changing the self-service policy does not affect existing trials or purchases.",
+      "claim": "Changing the self-service setting does not affect existing trials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell",
+      "quote": "Changing the value for AllowSelfServicePurchase or OnlyTrialsWithoutPaymentMethod only impacts trials or purchases made for the specified product from that point forward. Existing trials or purchases for the specified product aren't affected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Risks and limits: Blocking is not retroactive; controls[2].note",
+      "type": "behaviour",
+      "claim": "Changing the self-service setting does not affect existing purchases.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell",
       "quote": "Existing trials or purchases for the specified product aren't affected.",
@@ -824,10 +763,10 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 68,
       "where": "Risks and limits: Blocking is not retroactive; controls[2].note",
       "type": "behaviour",
-      "claim": "Disabling the self-service policy can take up to 72 hours to apply.",
+      "claim": "A self-service policy change can take up to 72 hours to apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
       "quote": "It can take up to 72 hours for the policy to be disabled and changes to occur.",
@@ -835,21 +774,21 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 69,
       "where": "Risks and limits: Assignment is not instant; controls[0].note",
       "type": "behaviour",
-      "claim": "Teams Premium licence assignment can take up to 24 hours to take effect.",
+      "claim": "Assigning a Teams Premium licence can take up to 24 hours to take effect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "It can take up to 24 hours before the assignment takes effect.",
+      "quote": "After you purchase your Teams Premium licenses, assign the licenses to your users in the Microsoft 365 admin center. It can take up to 24 hours before the assignment takes effect.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
-      "where": "Risks and limits: Letting every licence lapse",
+      "n": 70,
+      "where": "Risks and limits: Letting every licence lapse removes admin management",
       "type": "licensing",
-      "claim": "Admin management of Teams Premium features requires at least one actively licensed user in the tenant.",
+      "claim": "Admin management of Premium features requires at least one tenant user with an active Premium licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "For admins to be able to manage Teams Premium features, their tenant needs at least one user with an active Teams Premium license.",
@@ -857,10 +796,10 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 71,
       "where": "Risks and limits: Usage reporting is limited",
       "type": "availability",
-      "claim": "The Teams Premium feature usage report is unavailable in GCC.",
+      "claim": "The Teams Premium feature usage report is unavailable in GCC, GCC High and DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-premium-usage-report",
       "quote": "This feature isn’t available for gov clouds (GCC, GCC-H and DoD).",
@@ -868,32 +807,10 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "Risks and limits: Usage reporting is limited",
-      "type": "availability",
-      "claim": "The Teams Premium feature usage report is unavailable in GCC High.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-premium-usage-report",
-      "quote": "This feature isn’t available for gov clouds (GCC, GCC-H and DoD).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "Risks and limits: Usage reporting is limited",
-      "type": "availability",
-      "claim": "The Teams Premium feature usage report is unavailable in DoD.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-premium-usage-report",
-      "quote": "This feature isn’t available for gov clouds (GCC, GCC-H and DoD).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
+      "n": 72,
       "where": "Risks and limits: Usage reporting is limited",
       "type": "behaviour",
-      "claim": "Latest usage data can take up to four days to appear in the report.",
+      "claim": "The usage report's latest data can take up to four days to appear.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-premium-usage-report",
       "quote": "It might take up to four days for the latest usage data to be reflected in this report.",
@@ -901,29 +818,29 @@
       "fix": null
     },
     {
-      "n": 80,
-      "where": "controls[0].ui",
+      "n": 73,
+      "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "User licence assignment is at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "claim": "Individual licence assignment is at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section",
+      "quote": "go to the Users > Active users page.\nSelect the row of the user that you want to assign a license to.\nIn the right pane, select Licenses and Apps.\nExpand the Licenses section, select the boxes for the licenses that you want to assign",
       "severity": null,
       "fix": null
     },
     {
-      "n": 81,
-      "where": "controls[0].api",
+      "n": 74,
+      "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "POST /v1.0/users/{id | userPrincipalName}/assignLicense assigns or removes user licences.",
+      "claim": "POST /v1.0/users/{id | userPrincipalName}/assignLicense assigns user licences through Microsoft Graph.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0",
-      "quote": "Add or remove licenses for the user to enable or disable their use of Microsoft cloud offerings that the company has licenses to. POST /users/{id | userPrincipalName}/assignLicense",
+      "quote": "Add or remove licenses for the user to enable or disable their use of Microsoft cloud offerings that the company has licenses to.\nPOST /users/{id | userPrincipalName}/assignLicense\nPOST https://graph.microsoft.com/v1.0/me/assignLicense",
       "severity": null,
       "fix": null
     },
     {
-      "n": 82,
+      "n": 75,
       "where": "controls[0].note; Governance controls",
       "type": "role",
       "claim": "Microsoft 365 admin center licence assignment requires at least License Administrator or User Administrator.",
@@ -934,106 +851,106 @@
       "fix": null
     },
     {
-      "n": 83,
-      "where": "controls[0].note",
+      "n": 76,
+      "where": "controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "The user assignLicense request's addLicenses objects carry the skuId.",
+      "claim": "The user assignment request's addLicenses property carries the licence skuId.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0",
-      "quote": "\"addLicenses\": [ { \"disabledPlans\": [ \"8a256a2b-b617-496d-b51b-e76466e88db0\" ], \"skuId\": \"84a661c4-e949-4bd2-a560-ed7766fcaf2b\" }",
+      "quote": "\"addLicenses\": [\n        {\n            \"disabledPlans\": [\n                \"8a256a2b-b617-496d-b51b-e76466e88db0\"\n            ],\n            \"skuId\": \"84a661c4-e949-4bd2-a560-ed7766fcaf2b\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Product-based user or group assignment is at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page.\nSelect a product.\nOn the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/groups/{id}/assignLicense assigns group licences through Microsoft Graph.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/group-assignlicense?view=graph-rest-1.0",
+      "quote": "Licenses assigned to the group will be assigned to all users in the group.\nPOST /groups/{id}/assignLicense\nPOST https://graph.microsoft.com/v1.0/groups/1132b215-826f-42a9-8cfe-1643d19d17fd/assignLicense",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[1].note; Governance controls table",
+      "type": "licensing",
+      "claim": "The Assign licenses panel accepts up to 20 users or groups at once.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the Assign licenses panel, begin typing the name of a user or group, and then select it from the results to add it to the list. You can add up to 20 users and/or groups at a time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "controls[1].note; Governance controls table",
+      "type": "role",
+      "claim": "The Graph group assignment operation supports Directory Writers, Groups Administrator, License Administrator and User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/group-assignlicense?view=graph-rest-1.0",
+      "quote": "The following least privileged roles are supported for this operation:\nDirectory Writers\nGroups Administrator\nLicense Administrator\nUser Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "The group assignment request's addLicenses property carries the licence skuId.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/group-assignlicense?view=graph-rest-1.0",
+      "quote": "\"addLicenses\": [\n    {\n      \"disabledPlans\": [\n        \"113feb6c-3fe4-4440-bddc-54d774bf0318\",\n        \"14ab5db5-e6c4-4b20-b4bc-13e36fd2227f\"\n      ],\n      \"skuId\": \"b05e124f-c7cc-45a0-a6aa-8cf78c946968\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[2].ui; Governance controls table; What to check",
+      "type": "admin-path",
+      "claim": "Self-service choices are at Settings > Org settings > Services > Self-service trials and purchases > product > Allow / Allow for trials only / Do not allow in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
+      "quote": "go to the Settings > Org settings page.\nOn the Services tab of the Org settings page, select Self-service trials and purchases.\nselect the product name.\nTo change the setting for the product, select Allow, Allow for trials only, or Do not allow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "MSCommerce can block a product's self-service purchases and trials with Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductID> -Value \"Disabled\".",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell",
+      "quote": "Disabled | Users can't make self-service purchases or acquire trials for the product.\nUpdate-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductID> -Value \"Disabled\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 84,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Product-based assignment is at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "Changing the self-service setting through the admin UI requires Global Administrator.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the Billing > Licenses page. Select a product. On the product details page, select Assign licenses.",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
+      "quote": "Use the Microsoft 365 admin center to allow or block self-service purchases and trials\nYou must be a Global Administrator to do the following steps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 85,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "POST /v1.0/groups/{id}/assignLicense assigns or removes licences on a group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/group-assignlicense?view=graph-rest-1.0",
-      "quote": "Add or remove licenses on a group. Licenses assigned to the group will be assigned to all users in the group. POST https://graph.microsoft.com/v1.0/groups/1132b215-826f-42a9-8cfe-1643d19d17fd/assignLicense",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "controls[1].note",
-      "type": "behaviour",
-      "claim": "The Assign licenses panel accepts up to 20 users or groups at a time.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "You can add up to 20 users and/or groups at a time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "controls[1].note",
-      "type": "role",
-      "claim": "Delegated group licence assignment supports Directory Writers, Groups Administrator, License Administrator or User Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/group-assignlicense?view=graph-rest-1.0",
-      "quote": "The following least privileged roles are supported for this operation: Directory Writers; Groups Administrator; License Administrator; User Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
-      "where": "controls[1].note",
-      "type": "command",
-      "claim": "The group assignLicense request's addLicenses objects carry the skuId.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/group-assignlicense?view=graph-rest-1.0",
-      "quote": "\"addLicenses\": [ { \"disabledPlans\": [ \"113feb6c-3fe4-4440-bddc-54d774bf0318\", \"14ab5db5-e6c4-4b20-b4bc-13e36fd2227f\" ], \"skuId\": \"b05e124f-c7cc-45a0-a6aa-8cf78c946968\" }",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
-      "where": "controls[2].ui; What to check",
-      "type": "admin-path",
-      "claim": "Self-service control is at Settings > Org settings > Services > Self-service trials and purchases > product > Allow / Allow for trials only / Do not allow.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
-      "quote": "go to the Settings > Org settings page. On the Services tab ... select Self-service trials and purchases. ... select the product name. ... select Allow, Allow for trials only, or Do not allow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 90,
-      "where": "controls[2].api",
-      "type": "command",
-      "claim": "Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductID> -Value \"Disabled\" blocks new purchases and trials for that product.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell",
-      "quote": "Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductID> -Value \"Disabled\"; Disabled | Users can't make self-service purchases or acquire trials for the product.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 91,
-      "where": "controls[2].note; Governance controls",
-      "type": "role",
-      "claim": "Changing self-service policy in the admin UI requires Global Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
-      "quote": "You must be a Global Administrator to do the following steps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 92,
       "where": "controls[2].note; Governance controls",
       "type": "role",
       "claim": "Changing MSCommerce product policies through PowerShell requires Global or Billing Administrator.",
@@ -1044,10 +961,10 @@
       "fix": null
     },
     {
-      "n": 93,
-      "where": "Governance controls: role requirements",
+      "n": 86,
+      "where": "Governance controls: roles",
       "type": "role",
-      "claim": "AOBO partners require Global Administrator to manage self-service purchases through either UI or PowerShell.",
+      "claim": "AOBO partners require Global Administrator to change self-service settings in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell",
       "quote": "Partners who are Admins On Behalf Of (AOBO) a customer must have a role that's set to Global Administrator in order to manage and disable self-service purchases in the Microsoft 365 admin center and via PowerShell.",
@@ -1055,10 +972,65 @@
       "fix": null
     },
     {
-      "n": 94,
+      "n": 87,
+      "where": "Governance controls: roles",
+      "type": "role",
+      "claim": "AOBO partners require Global Administrator to change self-service settings through PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell",
+      "quote": "Partners who are Admins On Behalf Of (AOBO) a customer must have a role that's set to Global Administrator in order to manage and disable self-service purchases in the Microsoft 365 admin center and via PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "controls[3].ui; Governance controls table; What to check",
+      "type": "admin-path",
+      "claim": "Premium licence requests can be reviewed at Teams admin center > Teams Premium > Licenses > License requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
+      "quote": "select Teams Premium in the navigation pane.\nTo access licensing information, either select the Licenses tab\nLicense requests tab- Display names, usernames, request dates, business justifications, and locations of users in your organization who requested Teams Premium license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "controls[3].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Admins can approve licence requests on the License requests tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
+      "quote": "You can approve or reject licenses in this tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "controls[3].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Admins can reject licence requests on the License requests tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
+      "quote": "You can approve or reject licenses in this tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "controls[3].api; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented a Graph or PowerShell operation approving requests on the Teams Premium dashboard.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Premium dashboard license requests approve reject PowerShell Microsoft Graph API; \"Teams Premium\" \"license requests\" \"PowerShell\"; \"Teams Premium\" \"license requests\" \"Graph\". Read teams-premium-dashboard and manage-license-requests; no approval API or cmdlet identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
       "where": "Governance controls: MSCommerce product list",
       "type": "licensing",
-      "claim": "The MSCommerce list names the product Teams Premium Introductory Pricing.",
+      "claim": "MSCommerce lists Teams Premium Introductory Pricing with ProductId CFQ7TTC0RM8K.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell",
       "quote": "Teams Premium Introductory Pricing | CFQ7TTC0RM8K | Yes",
@@ -1066,32 +1038,21 @@
       "fix": null
     },
     {
-      "n": 95,
+      "n": 93,
       "where": "Governance controls: MSCommerce product list",
-      "type": "command",
-      "claim": "The Teams Premium product ID is CFQ7TTC0RM8K.",
+      "type": "licensing",
+      "claim": "The product list marks Teams Premium trials without a payment method as enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell",
-      "quote": "Teams Premium Introductory Pricing | CFQ7TTC0RM8K | Yes",
+      "quote": "Product | ProductId | Is trial without payment method enabled?\nTeams Premium Introductory Pricing | CFQ7TTC0RM8K | Yes",
       "severity": null,
       "fix": null
     },
     {
-      "n": 96,
-      "where": "Governance controls: MSCommerce product list",
-      "type": "behaviour",
-      "claim": "The MSCommerce list enables trials without a payment method for Teams Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell",
-      "quote": "Product | ProductId | Is trial without payment method enabled? ... Teams Premium Introductory Pricing | CFQ7TTC0RM8K | Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 97,
+      "n": 94,
       "where": "Governance controls: MSCommerce product list",
       "type": "command",
-      "claim": "OnlyTrialsWithoutPaymentMethod permits eligible free trials while blocking purchases.",
+      "claim": "OnlyTrialsWithoutPaymentMethod permits free trials without payment information while preventing purchases.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell",
       "quote": "OnlyTrialsWithoutPaymentMethod | Users can't make self-service purchases but can acquire free trials for products that don't require them to add a payment method. After the trial expires, a user can't buy the paid version of the product.",
@@ -1099,10 +1060,10 @@
       "fix": null
     },
     {
-      "n": 98,
-      "where": "Governance controls: MSCommerce product list",
+      "n": 95,
+      "where": "Governance controls: MSCommerce product list; controls[2]",
       "type": "applicability",
-      "claim": "Self-service policy is per product, so blocking Teams Premium does not block other products.",
+      "claim": "The self-service setting is per product, so blocking Teams Premium does not block other products.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell",
       "quote": "The AllowSelfServicePurchase policy is managed on a per-product basis. You can only turn off self-services purchases and trials for the entire tenant by turning off each product individually.",
@@ -1110,109 +1071,54 @@
       "fix": null
     },
     {
-      "n": 99,
-      "where": "controls[3].ui; What to check",
-      "type": "admin-path",
-      "claim": "Premium licence requests are at Teams admin center > Teams Premium > Licenses > License requests.",
+      "n": 96,
+      "where": "Governance controls: Licence requests can also reach the Microsoft 365 admin center",
+      "type": "behaviour",
+      "claim": "Self-service licence requests can also be managed in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/manage-license-requests?view=o365-worldwide",
+      "quote": "When a user tries to make a self-service purchase for a product that you blocked, they can submit a request for a license to you, the admin.\nOn the Licenses page, select the Requests tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 97,
+      "where": "What it is; Governance controls: Feature advisor",
+      "type": "behaviour",
+      "claim": "Feature advisor lists Premium features requiring configuration, their governing policy and whether enabled for no, some or all Premium users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
-      "quote": "select Teams Premium in the navigation pane. ... select the Licenses tab ... License requests tab ... You can approve or reject licenses in this tab.",
+      "quote": "The feature advisor dashboard shows all the Teams Premium features that you must configure for your users\nNot enabled\nEnabled for some Premium users\nEnabled for all Premium users\nGoverning policy- The admin policy that controls the feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 98,
+      "where": "Governance controls: Recommendations",
+      "type": "behaviour",
+      "claim": "The Licenses tab's Recommendations table suggests users who would benefit from Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
+      "quote": "Recommendations tab- Display names, usernames, and reasons for recommendation of users in your organization who would benefit from a Teams Premium license. You can assign licenses to selected users in this table.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 99,
+      "where": "Governance controls: Teams Premium feature usage report",
+      "type": "admin-path",
+      "claim": "The report is at Teams admin center > Analytics & reports > Usage reports > View reports > Report > Teams Premium feature usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-premium-usage-report",
+      "quote": "In the left navigation of the Microsoft Teams admin center, select Analytics & reports > Usage reports. On the View reports tab, under Report, select Teams Premium feature usage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 100,
-      "where": "controls[3].api; Open questions",
-      "type": "absence",
-      "claim": "No Microsoft Graph or PowerShell operation is documented for approving requests shown on the Teams Premium dashboard.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams Premium dashboard approve reject license requests Microsoft Graph PowerShell API'; 'Teams PowerShell module approve Teams Premium license requests'. Opened teams-premium-dashboard, manage-license-requests and user/group assignLicense; no request-approval operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 101,
-      "where": "controls[3].note",
-      "type": "behaviour",
-      "claim": "Admins can approve or reject individual requests on the License requests tab.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
-      "quote": "License requests tab ... You can approve or reject licenses in this tab.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 102,
-      "where": "Governance controls: Licence requests",
-      "type": "behaviour",
-      "claim": "Self-service licence requests can also reach the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests",
-      "quote": "When a user tries to make a self-service purchase for a product that you blocked, they can submit a request for a license to you, the admin.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 103,
-      "where": "Why it matters; Governance controls; What to check",
-      "type": "behaviour",
-      "claim": "Feature advisor uses Not enabled when a feature has not been configured or assigned to Premium users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
-      "quote": "Not enabled- You haven’t configured this feature or assigned it to any Teams Premium users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 104,
-      "where": "Governance controls: Feature advisor",
-      "type": "behaviour",
-      "claim": "Feature advisor shows Enabled for some Premium users for partially assigned configured features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
-      "quote": "Enabled for some Premium users- You've configured this feature but only assigned it to some Teams Premium users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 105,
-      "where": "Governance controls: Feature advisor",
-      "type": "behaviour",
-      "claim": "Feature advisor shows Enabled for all Premium users for configured features assigned to all Premium users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
-      "quote": "Enabled for all Premium users- You configured this feature and assigned it to all Teams Premium users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 106,
-      "where": "Governance controls: Recommendations",
-      "type": "behaviour",
-      "claim": "The Licenses tab's Recommendations table identifies users who would benefit from a Teams Premium licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
-      "quote": "Recommendations tab- Display names, usernames, and reasons for recommendation of users in your organization who would benefit from a Teams Premium license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 107,
-      "where": "Governance controls: Teams Premium feature usage report path",
-      "type": "admin-path",
-      "claim": "The report is at Teams admin center > Analytics & reports > Usage reports > View reports > Teams Premium feature usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-premium-usage-report",
-      "quote": "In the left navigation of the Microsoft Teams admin center, select Analytics & reports > Usage reports. On the View reports tab, under Report, select Teams Premium feature usage.",
-      "severity": "minor",
-      "fix": "Include the omitted Report heading: 'Teams admin center > Analytics & reports > Usage reports > View reports > Report > Teams Premium feature usage'."
-    },
-    {
-      "n": 108,
       "where": "Governance controls: Teams Premium feature usage report",
       "type": "behaviour",
-      "claim": "The report counts users reached by meetings using a Teams Premium feature.",
+      "claim": "The usage report counts users reached by a Premium feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-premium-usage-report",
       "quote": "Reached users across organization: Count of how many users attended meetings or events that used a Teams Premium feature.",
@@ -1220,10 +1126,10 @@
       "fix": null
     },
     {
-      "n": 109,
+      "n": 101,
       "where": "Governance controls: Teams Premium feature usage report",
       "type": "behaviour",
-      "claim": "The report counts meetings using a Teams Premium feature.",
+      "claim": "The usage report counts meetings that used a Premium feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-premium-usage-report",
       "quote": "Count of meetings across organization: Count of meetings or events that used a Teams Premium feature.",
@@ -1231,7 +1137,7 @@
       "fix": null
     },
     {
-      "n": 110,
+      "n": 102,
       "where": "Governance controls: Teams Premium feature usage report",
       "type": "role",
       "claim": "Viewing the usage report requires global admin, global reader or Teams service admin.",
@@ -1242,112 +1148,101 @@
       "fix": null
     },
     {
-      "n": 111,
-      "where": "What to check: Check the Licenses page",
+      "n": 103,
+      "where": "What to check: Licenses page",
       "type": "admin-path",
-      "claim": "Admins can review Teams Premium self-service trial licences on the Microsoft 365 admin center Licenses page.",
+      "claim": "Admins can review Teams Premium licences held through user-started trials on the Microsoft 365 admin center Licenses page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "If you're an admin, you can use subscription management capabilities to oversee and manage trial licenses on the Licenses page in the Microsoft 365 admin center.",
+      "quote": "Can I manage my users' self-service trial licenses?\nIf you're an admin, you can use subscription management capabilities to oversee and manage trial licenses on the Licenses page in the Microsoft 365 admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 112,
-      "where": "What to check: Check the Licenses page",
-      "type": "admin-path",
-      "claim": "The Microsoft 365 admin center Licenses page is the documented admin route for checking Teams Premium licences held through user-started purchases.",
-      "status": "unsupported",
+      "n": 104,
+      "where": "What to check: Review licensed users and available licences",
+      "type": "behaviour",
+      "claim": "The Premium dashboard shows licensed users and available licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
+      "quote": "Available licenses- Count of remaining available Teams Premium licenses that you can assign to users in your org.\nLicensed users tab- Display names, usernames, and locations of users in your organization with an active Teams Premium license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 105,
+      "where": "Open questions: Transferred features under both licences",
+      "type": "absence",
+      "claim": "The cited documentation does not settle whether transferred features appear under both licences in the admin center for grandfathered tenants.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: 'Teams Premium self-service purchases trials Licenses page Microsoft 365 admin center'; read licensing, assign-licenses and manage-self-service-purchases-admins. Licenses is stated for trials; the purchase guide gives Billing > Your products > Products > Self-service.",
-      "severity": "blocker",
-      "fix": "Replace the checklist bullet with 'Check the Licenses page in the Microsoft 365 admin center for Teams Premium licences held through user-started trials.' Remove 'or purchases': the Teams Premium licensing page supports the trial route, not the purchase extension. The documented purchase-review route is Microsoft 365 admin center > Billing > Your products > Products > Self-service > product > Users, at https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins ."
-    },
-    {
-      "n": 113,
-      "where": "What to check: Open the Feature advisor; Governance controls table",
-      "type": "consistency",
-      "claim": "Every control the checklist tells readers to configure is represented in the governance table.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Checklist: 'Open the Feature advisor and configure, or stop paying for, features marked Not enabled.' Table: user licence assignment, product-based assignment, self-service trials and purchases, and licence-request approval; no feature-configuration row.",
-      "severity": "minor",
-      "fix": "The Feature advisor checklist step has no table row for feature configuration. Replace it with 'Use the Feature advisor's Not enabled status when reviewing which users should retain their licences.' This narrows the step to the existing licence-assignment control without adding a row."
-    },
-    {
-      "n": 114,
-      "where": "What to check: Review licensed users",
-      "type": "behaviour",
-      "claim": "The Teams Premium dashboard lists users with active Teams Premium licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
-      "quote": "Licensed users tab- Display names, usernames, and locations of users in your organization with an active Teams Premium license.",
+      "quote": "Searched: Teams Premium April 1 2026 existing licenses admin center features Teams Enterprise both licenses display. Read licensing-enhance-teams and teams-premium-dashboard; results describe grandfathered entitlement, not duplicate feature listing in the admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 115,
-      "where": "What to check: Review available licences",
-      "type": "behaviour",
-      "claim": "The Teams Premium dashboard shows remaining available licences.",
+      "n": 106,
+      "where": "Open questions: Premium-only policy setting after licence lapse",
+      "type": "absence",
+      "claim": "Microsoft's cited guidance does not specify what happens to an assigned Premium-only policy setting itself when a user's licence lapses.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
-      "quote": "Available licenses- Count of remaining available Teams Premium licenses that you can assign to users in your org.",
+      "source": null,
+      "quote": "Searched: Teams Premium watermarking policy license expires unlicensed organizer watermark; \"Teams Premium\" \"license\" \"expires\" \"policy\" watermarking. Read licensing-enhance-teams and watermark-meeting-content-video; loss of functionality is stated, but the assigned policy setting's fate is not.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T10:35:56.855Z",
+    "at": "2026-12-25T11:38:20.201Z",
     "summary": {
       "links": 9,
-      "unreachable": 8,
+      "unreachable": 0,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 4,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-premium-usage-report",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/group-assignlicense?view=graph-rest-1.0",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://www.microsoft.com/en-us/microsoft-teams/premium",
@@ -1361,26 +1256,21 @@
         "side": "ui",
         "governs": "Which users hold a Teams Premium licence",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Users",
           "Active users",
           "Licenses and Apps",
           "Licenses"
         ],
-        "missing": [
-          "Users",
-          "Active users",
-          "Licenses and Apps",
-          "Licenses"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which users hold a Teams Premium licence",
         "docs": "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/users/{id",
         "found": false
       },
@@ -1389,26 +1279,21 @@
         "side": "ui",
         "governs": "Teams Premium licences assigned to users or groups by product",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Billing",
           "Licenses",
           "product",
           "Assign licenses"
         ],
-        "missing": [
-          "Billing",
-          "Licenses",
-          "product",
-          "Assign licenses"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Teams Premium licences assigned to users or groups by product",
         "docs": "https://learn.microsoft.com/graph/api/group-assignlicense?view=graph-rest-1.0",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/groups/assignLicense",
         "found": false
       },
@@ -1417,7 +1302,7 @@
         "side": "ui",
         "governs": "Whether users can start self-service trials or purchases of Teams Premium",
         "docs": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Org settings",
@@ -1427,11 +1312,6 @@
           "Allow / Allow for trials only / Do not allow"
         ],
         "missing": [
-          "Settings",
-          "Org settings",
-          "Services",
-          "Self-service trials and purchases",
-          "product",
           "Allow / Allow for trials only / Do not allow"
         ]
       },
@@ -1440,26 +1320,22 @@
         "side": "api",
         "governs": "Whether users can start self-service trials or purchases of Teams Premium",
         "docs": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell",
-        "reachable": false,
+        "reachable": true,
         "token": "Update-MSCommerceProductPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Approval of users' Teams Premium licence requests",
         "docs": "https://learn.microsoft.com/microsoftteams/teams-premium-dashboard",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Teams Premium",
           "Licenses",
           "License requests"
         ],
-        "missing": [
-          "Teams Premium",
-          "Licenses",
-          "License requests"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -1486,6 +1362,12 @@
     {
       "date": "2026-12-16",
       "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
+      "status": "held",
       "version": 3,
       "model": "gpt-6.1-sol"
     }
