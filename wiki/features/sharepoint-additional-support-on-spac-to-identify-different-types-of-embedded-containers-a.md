@@ -52,6 +52,9 @@ sources:
   - title: "Guide customers through tenant setup"
     url: "https://learn.microsoft.com/sharepoint/dev/embedded/publish/customer-tenant-setup-guide"
     kind: "learn"
+  - title: "SharePoint Embedded overview"
+    url: "https://learn.microsoft.com/sharepoint/dev/embedded/overview"
+    kind: "learn"
   - title: "Who can view and manage SharePoint Embedded containers, including ownership type and principal owner (Microsoft Graph)"
     url: "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal"
     kind: "learn"
@@ -115,7 +118,7 @@ controls:
       kind: "graph"
       call: "POST /beta/storage/fileStorage/containers/{fileStorageContainerId}/transferPrincipalOwnership"
       docs: "https://learn.microsoft.com/graph/api/filestoragecontainer-transferprincipalownership?view=graph-rest-beta"
-    note: "Beta, global service only. The request body sets transferTo. Caller needs Global Administrator or SharePoint Embedded Administrator."
+    note: "Beta. The request body sets transferTo. Caller needs Global Administrator or SharePoint Embedded Administrator."
   - governs: "Additional owners on a container, to keep access without changing the principal owner"
     scope: "other"
     ui:
@@ -126,10 +129,10 @@ controls:
       kind: "powershell"
       call: "Add-SPOContainerUser -ContainerId <ContainerId> -LoginName <UserPrincipalName> -Role Owner"
       docs: "https://learn.microsoft.com/sharepoint/dev/embedded/admin/manage-containers-powershell"
-    note: "Grants access to all content but does not change the principal owner."
+    note: "Does not change the principal owner. For tenant-owned Loop workspaces created before April 2025, a legacy roster still controls membership; SharePoint admin center changes apply only to workspaces created on or after April 2025."
 confidence: "high"
 created: "2026-12-03"
-updated: "2026-12-04"
+updated: "2026-12-25"
 roadmapModified: "2024-12-31T00:00:51"
 changes:
   - date: "2026-12-03"
@@ -144,19 +147,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 83 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-25"
+    note: "Corrected: the Graph transfer action is no longer described as global-service only; the owner row notes that pre-April 2025 tenant-owned Loop workspaces use a legacy roster; group-owned lifetime stated; principal owner deletion described as scheduled."
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-25"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 79
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "d22e1880aaedee743ca4e726bf3356f3"
+  claims: 88
+  confirmed: 88
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "a8e744615900c076cd0426065b6894be"
 ---
 
 ## What's changing
@@ -178,7 +185,7 @@ The columns change nothing on their own. They are useful only if your offboardin
 ## Risk assessment
 
 **Data exposure**
-- No change: the columns show metadata about containers to administrators who could already manage those containers.
+- The columns show container metadata to SharePoint Embedded Administrators and Global Administrators.
 
 **Security & identity**
 - The view is limited to the **SharePoint Embedded Administrator** and Global Administrator roles. The SharePoint administrator role doesn't administer SharePoint Embedded containers, so a SharePoint admin will not see this page unless also given the SharePoint Embedded role.
@@ -203,7 +210,7 @@ The columns change nothing on their own. They are useful only if your offboardin
 - **Which containers:** the active containers in the tenant, including those of Microsoft Loop, Copilot Pages and Copilot Notebooks, which appear under **Application name: Loop**.
 - **Cloud and platform:** the roadmap item lists Worldwide (Standard Multi-Tenant) and Web.
 - **Prerequisite:** at least one SharePoint Embedded app installed, with containers.
-- **Principal owner transfer** is supported only for user-owned containers; Microsoft's Graph reference lists the beta transfer action for the global service only.
+- **Principal owner transfer** is supported only for user-owned containers.
 
 ## Governance guidance
 
@@ -215,7 +222,7 @@ The columns change nothing on their own. They are useful only if your offboardin
 ### At rollout
 - Add a step to the leaver process: filter Active containers by **Principal owner** for the departing user before their account is deleted.
 - Decide, per application, whether to transfer principal ownership with `Set-SPOContainer` or add a custodian as owner, notify them, and have them copy or preserve required content before deletion. Adding a custodian alone does not keep the container.
-- Brief the SharePoint and identity teams that deleting a principal owner's account deletes their user-owned containers.
+- Brief the SharePoint and identity teams that deleting a principal owner's account schedules their user-owned containers for deletion.
 
 ### After rollout
 - Export the container inventory with `Get-SPOContainer` on a schedule and review user-owned containers whose principal owner has left.
@@ -231,13 +238,13 @@ The columns change nothing on their own. They are useful only if your offboardin
 <tr><td data-label="Control"><strong>Inventory of containers by ownership type</strong><br><small>Tenant</small><br><small class="controls__note">Read-only. Microsoft's Loop guidance filters the output on OwnershipType -EQ 'UserOwned'.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>SharePoint Embedded › Active containers › Ownership type <a href="https://learn.microsoft.com/microsoft-365/loop/grant-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Get-SPOContainer -OwningApplicationId &lt;OwningApplicationId&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spocontainer" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Finding the containers a given user is principal owner of</strong><br><small>User</small><br><small class="controls__note">Read-only. Beta; role accepts owner or principalOwner. Supported for delegated admin requests only.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>SharePoint Embedded › Active containers › Principal owner <a href="https://learn.microsoft.com/microsoft-365/loop/grant-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>GET /beta/storage/fileStorage/containers/getByUser(userPrincipalName='{userPrincipalName}', role='{role}')</code> <a href="https://learn.microsoft.com/graph/api/filestoragecontainer-getbyuser?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Transferring a user-owned container's principal owner to another user</strong><br><small class="controls__note">User-owned containers only. Requires the SharePoint Embedded Administrator role.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOContainer -Identity &lt;ContainerId&gt; -CurrentPrincipalOwner &lt;String&gt; -NewPrincipalOwner &lt;String&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spocontainer" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Transferring principal ownership through Microsoft Graph</strong><br><small class="controls__note">Beta, global service only. The request body sets transferTo. Caller needs Global Administrator or SharePoint Embedded Administrator.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/storage/fileStorage/containers/{fileStorageContainerId}/transferPrincipalOwnership</code> <a href="https://learn.microsoft.com/graph/api/filestoragecontainer-transferprincipalownership?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Additional owners on a container, to keep access without changing the principal owner</strong><br><small class="controls__note">Grants access to all content but does not change the principal owner.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>SharePoint Embedded › Active containers › container › Membership › Add owner <a href="https://learn.microsoft.com/microsoft-365/loop/grant-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-SPOContainerUser -ContainerId &lt;ContainerId&gt; -LoginName &lt;UserPrincipalName&gt; -Role Owner</code> <a href="https://learn.microsoft.com/sharepoint/dev/embedded/admin/manage-containers-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Transferring principal ownership through Microsoft Graph</strong><br><small class="controls__note">Beta. The request body sets transferTo. Caller needs Global Administrator or SharePoint Embedded Administrator.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/storage/fileStorage/containers/{fileStorageContainerId}/transferPrincipalOwnership</code> <a href="https://learn.microsoft.com/graph/api/filestoragecontainer-transferprincipalownership?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Additional owners on a container, to keep access without changing the principal owner</strong><br><small class="controls__note">Does not change the principal owner. For tenant-owned Loop workspaces created before April 2025, a legacy roster still controls membership; SharePoint admin center changes apply only to workspaces created on or after April 2025.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>SharePoint Embedded › Active containers › container › Membership › Add owner <a href="https://learn.microsoft.com/microsoft-365/loop/grant-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-SPOContainerUser -ContainerId &lt;ContainerId&gt; -LoginName &lt;UserPrincipalName&gt; -Role Owner</code> <a href="https://learn.microsoft.com/sharepoint/dev/embedded/admin/manage-containers-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 - Container-management controls require the **SharePoint Embedded Administrator** or Global Administrator role. Role assignment has separate permissions: the Microsoft 365 admin center procedure uses a Global Administrator; the cited Graph role-assignment guide requires at least a Privileged Role Administrator. The SharePoint administrator role does not administer SharePoint Embedded containers.
-- Adding an owner grants access to all content in the container but does not change the principal owner, so the container is still deleted when the principal owner's account is deleted. Transfer is the control that changes the lifecycle.
+- Adding an owner grants access to all content in the container but does not change the principal owner, so the container is still scheduled for deletion when the principal owner's account is deleted. Transfer is the control that changes the lifecycle.
 - Principal owner transfer works only on user-owned containers; the cmdlet returns an error for others, and Microsoft asks you to wait for one transfer to finish before running the cmdlet again.
 - Microsoft Learn documents no admin centre action for principal owner transfer at the time of writing (December 2026); use PowerShell or the beta Graph action.
 
@@ -245,23 +252,11 @@ The columns change nothing on their own. They are useful only if your offboardin
 
 - Has this item shipped? The roadmap still shows In development with a January CY2025 target while Learn documents the columns; watch the roadmap entry and Message center.
 - Does the **Principal owner** filter show group principal owners for group-owned containers in the same way as users? Learn says "User or group ... when applicable" without detail.
-- What happens to a group-owned container when its group is deleted? Learn documents the automatic deletion for a deleted principal owner but not group-specific behaviour.
+- What is the deletion and recovery timeline for a group-owned container after its group is deleted? [Learn says](https://learn.microsoft.com/microsoft-365/loop/loop-storage?view=o365-worldwide) the Microsoft 365 Group manages the lifetime of group-owned shared Loop workspaces, but does not give that timeline.
 - Will principal owner transfer be added to the SharePoint admin center? Watch the [Manage containers in SharePoint admin center](https://learn.microsoft.com/sharepoint/dev/embedded/admin/manage-containers-sharepoint-admin-center) page.
 
 <!-- rationale
 risk: Low. The change adds two read-only columns and filters to an admin page that only SharePoint Embedded Administrators and Global Administrators use; it moves no data and grants no new access.
 cost: Low. Microsoft's billing meters page says admin actions in SharePoint admin center or SharePoint PowerShell aren't charged as SharePoint Embedded application transactions, so the cost is admin time. No licence for the view itself is published.
 impact: Low. Only SharePoint Embedded Administrators and Global Administrators see the new columns; end users and app owners see no change.
--->
-
-<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The administrators who receive the columns could already manage those containers before this change. | Found: Searched: SharePoint Embedded ownership type principal owner columns existing administrator permissions metadata roadmap 472919; opened Admin overview and Manage containers in SharePoint admin center. Current roles are documented, but not their history before this update. | Fix: Replace the bullet with 'The columns show container metadata to SharePoint Embedded Administrators and Global Administrators.' The cited current role documentation supports this without claiming historical behaviour.
-- [contradicted, blocker] controls[4].note; Scope: Principal owner transfer / availability: The beta Graph principal ownership transfer action is available only in the global service. | Found: | Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet | | ✅ | ✅ | ✅ | ✅ | | Fix: Remove 'global service only' from controls[4].note and the rendered note. Remove 'for the global service only' from Scope; the cited transfer-action reference lists support in all four national cloud deployments. | Source: https://learn.microsoft.com/graph/api/filestoragecontainer-transferprincipalownership?view=graph-rest-beta
-- [contradicted, blocker] controls[5].ui / admin-path: SharePoint admin center > SharePoint Embedded > Active containers > container > Membership > Add owner manages additional owners without an age qualification for tenant-owned Loop workspaces. | Found: Tenant-owned Loop workspaces created before April 2025: A legacy roster still controls membership. ... Owners and Editors (Manager in admin center) can manage membership in the Loop app. ... SharePoint admin center changes apply only to workspaces created on or after April 2025. | Fix: Keep the documented path, but add to controls[5].note and its rendered note: 'For tenant-owned Loop workspaces created before April 2025, a legacy roster still controls membership; until it is retired, Owners and Editors manage membership in the Loop app, and SharePoint admin center changes apply only to workspaces created on or after April 2025.' Cite the already-listed https://learn.microsoft.com/microsoft-365/loop/spe-management. | Source: https://learn.microsoft.com/microsoft-365/loop/spe-management
-- [contradicted, blocker] Open questions: group-owned container lifecycle / absence: Learn documents no group-specific container lifecycle behaviour. | Found: The Microsoft 365 Group permissions and manages the lifetime of group-owned shared Loop workspaces, similar to the management of SharePoint Team sites. | Fix: Replace the third Open questions bullet with: 'What is the deletion and recovery timeline for a group-owned container after its group is deleted? Learn says the Microsoft 365 Group manages the lifetime of group-owned shared Loop workspaces, but does not give that timeline.' Cite https://learn.microsoft.com/microsoft-365/loop/loop-storage?view=o365-worldwide. | Source: https://learn.microsoft.com/microsoft-365/loop/loop-storage?view=o365-worldwide
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: SharePoint Embedded app content is stored in containers in the consuming tenant rather than ordinary SharePoint sites. | Found: SharePoint Embedded isn't the same as SharePoint Online sites or document libraries, the SharePoint Framework (SPFx), OneDrive APIs, or blob storage. It's an API-only storage platform whose content lives in the customer's Microsoft 365 tenant. | Fix: Add https://learn.microsoft.com/sharepoint/dev/embedded/overview to sources; it supports the distinction from ordinary SharePoint sites. | Source: https://learn.microsoft.com/sharepoint/dev/embedded/overview
-- [supported, minor] What's changing; Risk assessment; Governance guidance; Governance controls / behaviour: When the principal owner is deleted from the tenant, the container is automatically deleted. | Found: when the principal owner is deleted from the tenant, the container is automatically deleted. | Fix: Keep the attributed Graph quote, but add: 'For user-owned Loop, Copilot Pages and Copilot Notebooks containers, the offboarding guidance says account deletion schedules deletion: the container stays active for the configured retention period, then moves to the recycle bin before permanent deletion.' Cite https://learn.microsoft.com/microsoft-365/loop/grant-access#options-when-a-user-leaves-the-organization. Use 'schedules their user-owned containers for deletion' instead of 'deletes their user-owned containers' in Governance guidance, and 'still scheduled for deletion' in Governance controls. | Source: https://learn.microsoft.com/graph/api/filestoragecontainer-transferprincipalownership?view=graph-rest-beta
 -->

@@ -138,14 +138,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 100 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 101 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
 verification:
-  status: "verified"
-  date: "2026-12-16"
+  status: "verified-with-gaps"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 101
-  confirmed: 101
+  claims: 94
+  confirmed: 94
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -234,3 +236,9 @@ Each interaction uses 12 messages to answer one complex prompt. Tenant graph gro
 
 - Will blocking a legacy `.agent` file agent extend to OneDrive, SharePoint and Teams? Learn says it currently affects Copilot Chat only.
 - Is there a PowerShell or API route to create or connect a pay-as-you-go billing policy for SharePoint agents? The pages read describe the admin centre steps only.
+
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters; Governance controls: How they interact / applicability: Restricted Content Discovery limits tenant-wide discovery of a site's content. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: Add: 'Microsoft's SharePoint service description instead retains a recent-interaction exception for Microsoft Copilot Business Chat, while the Restricted Content Discovery page explicitly includes recently interacted files.' Cite https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description alongside the existing Restricted Content Discovery source. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+-->

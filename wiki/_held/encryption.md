@@ -159,17 +159,19 @@ changes:
     note: "Corrected: the label encryption and offline-access paths now include the Choose protection settings for the types of items you selected page and end at Assign permissions now."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 110 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-16"
+  status: "held"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 113
-  confirmed: 113
+  claims: 110
+  confirmed: 109
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "6f4f97a44bb4a4a04d0d14507a817bc0"
 ---
 
@@ -254,9 +256,11 @@ The service also gives the organisation a way back in. The super user feature le
 - How long does a tenant remain able to open encrypted content after its subscription expires? Microsoft says only "an extended period".
 - How will usage rights such as EXTRACT be honoured by apps that Microsoft documents only as varying in their implementation, beyond Office and Copilot?
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What it is: How encryption gets applied, Let users assign permissions row / behaviour: For a label set to Let users assign permissions, the user sets the permissions in Outlook through Do Not Forward or Encrypt-Only. | Found: Unlike Word, PowerPoint, and Excel (see the next section), users aren't prompted to select specific permissions. For this configuration, the administrator controls the permissions, but not who has access. | Fix: Replace the Who sets the permissions cell for Let users assign permissions with: 'In Outlook, the administrator selects Do Not Forward or Encrypt-Only and the user chooses recipients; in Word, PowerPoint and Excel, the user chooses users and permissions.' | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui / admin-path: The printed creation route, together with its starting-navigation note, reaches the label's Assign permissions now control. | Found: Then, on the Choose protection settings for the types of items you selected page, make sure you select Control access. | Fix: Put the note's starting navigation and the omitted scope-page heading into the classic-scheme path: Solutions > Information Protection > Sensitivity labels > + Create a label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now. Keep the existing modern-scheme alternative. The initial steps are documented at https://learn.microsoft.com/purview/create-sensitivity-labels, already cited. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
-- [supported, minor] controls[3].ui / admin-path: The printed edit route, together with its starting-navigation note, reaches Allow offline access under Assign permissions now. | Found: Allow offline access never, always, or for a specific number of days after the label is applied. | Fix: Put the note's starting navigation into the path: Solutions > Information Protection > Sensitivity labels > label > Edit label > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Allow offline access. The starting navigation and Edit label are documented at https://learn.microsoft.com/purview/create-sensitivity-labels, already cited. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The classic label creation path, together with the starting-navigation note, reaches Assign permissions now. | Found: Then, on the Choose protection settings for the types of items you selected page, make sure you select Control access. | Fix: Print the complete classic path: 'Solutions > Information Protection > Sensitivity labels > + Create a label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now'. The starting steps and omitted scope heading are documented at https://learn.microsoft.com/purview/create-sensitivity-labels, already cited. Keep the modern-scheme alternative. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: The edit-label path, together with the starting-navigation note, reaches Allow offline access. | Found: Allow offline access never, always, or for a specific number of days after the label is applied. | Fix: Print the complete path: 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Allow offline access'. Navigation and Edit label are documented at https://learn.microsoft.com/purview/create-sensitivity-labels, already cited. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 -->

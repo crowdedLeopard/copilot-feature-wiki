@@ -85,7 +85,7 @@ controls:
       path: "Agents > Tools > Work IQ MCP > Block"
       docs: "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access"
     api: null
-    note: "Blocking does not automatically disable the underlying API or service endpoint outside those pathways unless separately controlled by service and API policy."
+    note: "This control applies to the entire Work IQ MCP server, separate from Copilot audience settings or App Access."
   - governs: "Which tools on a supported registered MCP server agents can call through supported Agent 365 Tooling Gateway experiences"
     scope: "tenant"
     ui:
@@ -107,7 +107,7 @@ controls:
     note: "Blocking Agent Builder and Copilot Studio agents affects Microsoft Copilot and other Microsoft 365 host products; blocking SharePoint or Foundry agents affects only Microsoft Copilot Chat. Beta API; production use is not supported."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-12-04"
+updated: "2026-12-25"
 roadmapModified: "2026-12-04T00:17:04"
 changes:
   - date: "2026-11-17"
@@ -150,19 +150,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 90 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 6
+  - date: "2026-12-25"
+    note: "Corrected the Work IQ MCP block note to the page's stated scope (the whole Work IQ MCP server, separate from Copilot audience settings or App Access) and noted that the Copilot Studio Work IQ page is prerelease."
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 92 statements confirmed"
+version: 7
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-25"
-  version: 6
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 89
-  unconfirmed: 1
+  claims: 92
+  confirmed: 92
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "719178a02aeba64e72e04dcc86ce8941"
+  attempts: 0
+  hash: "b5a0584cfd1a1801351c0ff01411a2d2"
 ---
 
 ## What's changing
@@ -192,7 +196,7 @@ Microsoft has not stated what happens on arrival, so no source says existing beh
 
 **Autonomy & actions**
 
-- The Work IQ MCP policy page says mutation operations, such as sending email, are not allowed by default, while the Copilot Studio page for Work IQ says write operations are on by default. Microsoft has not said which applies when an invoked agent or third-party tool writes to a system.
+- The Work IQ MCP policy page says mutation operations, such as sending email, are not allowed by default, while the prerelease Copilot Studio Work IQ page, marked preview and subject to change, says write operations are on by default, subject to organizational permissions and policies. Microsoft has not said which applies when an invoked agent or third-party tool writes to a system.
 
 **Change & support**
 
@@ -239,7 +243,7 @@ The Work IQ MCP overview says the Work IQ service principal is created automatic
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether Work IQ MCP tool requests are evaluated against tenant policy, including write operations</strong><br><small>Tenant</small><br><small class="controls__note">Policy tab shown when available; takes up to 24 hours to apply; tenant-level only. On the Policy tab, turn policy on or off for the tenant. Not confirmed to cover custom-agent or third-party tool calls.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Availability of Work IQ MCP through governed Agent 365 and Microsoft 365 admin center pathways</strong><br><small>Tenant</small><br><small class="controls__note">Blocking does not automatically disable the underlying API or service endpoint outside those pathways unless separately controlled by service and API policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Block <a href="https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Availability of Work IQ MCP through governed Agent 365 and Microsoft 365 admin center pathways</strong><br><small>Tenant</small><br><small class="controls__note">This control applies to the entire Work IQ MCP server, separate from Copilot audience settings or App Access.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Block <a href="https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which tools on a supported registered MCP server agents can call through supported Agent 365 Tooling Gateway experiences</strong><br><small>Tenant</small><br><small class="controls__note">Rolling out; supports only specific MCP server types on Agent 365. Servers without tool discovery can only be blocked as a whole. Runtime enforcement covers supported experiences using the gateway, not all products.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Registry › server › Tools › tool toggle › Save <a href="https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Availability of a registered agent in Microsoft Copilot and supported Microsoft 365 host products</strong><br><small>Agent</small><br><small class="controls__note">Blocking Agent Builder and Copilot Studio agents affects Microsoft Copilot and other Microsoft 365 host products; blocking SharePoint or Foundry agents affects only Microsoft Copilot Chat. Beta API; production use is not supported.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -261,12 +265,4 @@ Work IQ MCP policy is tenant-level only in the initial release: per-user, per-ap
 risk: Medium. Work IQ would hand work to custom agents and third-party tool calls, and Microsoft has not said what identity or data they use, though Work IQ MCP policy, tool blocking and agent blocking are documented. The default on arrival is not stated.
 cost: Variable. The Work IQ API page says use is paid through Copilot Credits; Microsoft has not published the specific charging treatment for invoking custom or third-party-tool agents.
 impact: Low. Work IQ's A2A, MCP and REST protocols are aimed at developers building agents, so users notice it only through agents built on it. The roadmap lists the Web platform only.
--->
-
-<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[1].note; Governance controls / applicability: Blocking Work IQ MCP does not automatically disable its underlying API or service endpoint outside governed pathways unless separately controlled. | Found: Searched: Work IQ MCP Block underlying; Work IQ MCP blocking endpoint. Read AI experience access, Tools overview, Tools Gateway overview and MCP management page; general gateway limits do not establish this limitation for the Work IQ MCP endpoint. | Fix: Replace controls[1].note and its rendered table note with: 'This control applies to the entire Work IQ MCP server, separate from Copilot audience settings or App Access.' The cited page states this scope; remove the claim about the underlying API or endpoint.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / default: The Copilot Studio Work IQ page says write operations are on by default. | Found: [This article is prerelease documentation and is subject to change.] Write operations are on by default. Your organization's permissions and policies still apply. | Fix: Replace the comparison sentence with: 'The Work IQ MCP policy page says mutation operations, such as sending email, are not allowed by default, while the prerelease Copilot Studio Work IQ page, marked preview and subject to change, says write operations are on by default, subject to organizational permissions and policies.' | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
 -->

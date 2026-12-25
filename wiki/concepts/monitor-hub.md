@@ -109,14 +109,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 111 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 109 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 118 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 109
-  confirmed: 108
+  claims: 118
+  confirmed: 117
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -210,9 +212,11 @@ Recommendations, custom alerts and the metrics export all need a managed environ
 - Will predefined alerts gain an off switch, and will alert rules gain a documented API?
 - Which Power Platform API permission does the export endpoint require, and will environment admins be able to call it?
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: Microsoft 365 admin center paragraph / admin-path: Microsoft 365 admin center has a Monitor page under Apps for Copilot Managed Runtime app health metrics. | Found: go to the Monitor page under Apps in the Microsoft 365 admin center. ... | App open success rate | A percentage that describes how often end users can successfully open the app. | Preview | | Fix: Replace the paragraph's first sentence with: 'The Microsoft 365 admin center has its own Monitor tab under Apps for apps built with Copilot Managed Runtime; its health metrics and app alerts are in preview and use the same daily/hourly metric and threshold-alert model.' Keep the following sentence. | Source: https://learn.microsoft.com/copilot/managed-runtime/admin/apps/visibility-monitoring
-- [contradicted, minor] What to check: managed-environment inventory; Governance controls table / consistency: The managed-environment status inventory checklist instruction has a corresponding control row. | Found: List which business-critical apps, flows and agents sit outside a managed environment ... The table covers analytics, alert creation, alert management, connector routing and export, but has no managed-environment status control. | Fix: Remove the What to check bullet beginning 'List which business-critical apps, flows and agents sit outside a managed environment': it asks the reader to take stock of managed-environment status without a corresponding control row. Do not add a row in this correction.
+- [supported, minor] What it is: opening paragraph / behaviour: Makers see the same monitoring data but only for resources they can edit. | Found: Makers can view only metrics and logs for which they have edit privileges. ... In addition to the tenant-level analytics setting, the environment-level Analytics data available to Makers setting must be turned on. | Fix: Replace 'Makers see the same data, but only for resources they can edit' with 'For Power Apps, makers can view metrics and logs for resources they can edit when tenant-level analytics and the environment-level Analytics data available to Makers setting are enabled.' | Source: https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-apps
+- [supported, minor] What it is: Microsoft 365 admin center paragraph / admin-path: Microsoft 365 admin center has a Monitor tab under Apps for Copilot Managed Runtime app health. | Found: go to the Monitor page under Apps in the Microsoft 365 admin center. ... App open success rate ... Preview ... Time to interactive (TTI) ... Preview | Fix: Replace the paragraph's first sentence with 'The Microsoft 365 admin center has its own Monitor tab under Apps for apps built with Copilot Managed Runtime; its health metrics and app alerts are in preview and use the same daily/hourly metric and threshold-alert model.' Keep the following sentence. | Source: https://learn.microsoft.com/copilot/managed-runtime/admin/apps/visibility-monitoring
+- [contradicted, minor] What to check: managed-environment inventory; Governance controls table / consistency: Every checklist instruction to take stock of a control has a corresponding controls-table row. | Found: List which business-critical apps, flows and agents sit outside a managed environment ... The controls table has rows for analytics, alert creation, rule management, connector routing and export, but no managed-environment status row. | Fix: Remove the What to check bullet beginning 'List which business-critical apps, flows and agents sit outside a managed environment': it asks the reader to take stock of managed-environment status without a corresponding control row. Do not add a row.
+- [supported, minor] What it is: opening paragraph; sources / behaviour: The Power Apps monitoring reference supports the app-open metric definition and the qualified maker-access statement. | Found: App open success rate | A percentage that describes how often end users are able to successfully open the app. ... Makers can view only metrics and logs for which they have edit privileges. | Fix: Add https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-apps to sources, titled 'Metrics and recommendations for Power Apps'. This is the uncited Microsoft page relied on for the app-open definition and the maker-access qualification. | Source: https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-apps
 -->

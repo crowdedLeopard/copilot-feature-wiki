@@ -34,6 +34,9 @@ sources:
   - title: "Set-SPOWebClassicPageModernViewRendering"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spowebclassicpagemodernviewrendering"
     kind: "learn"
+  - title: "CustomAction Element"
+    url: "https://learn.microsoft.com/sharepoint/dev/schema/customaction-element"
+    kind: "learn"
 videos: []
 related: []
 controls:
@@ -44,7 +47,7 @@ controls:
     note: "No opt-out or delay setting for this redesign is documented at the time of writing (December 2026)."
 confidence: "low"
 created: "2026-12-08"
-updated: "2026-12-08"
+updated: "2026-12-25"
 roadmapModified: "2026-12-08T00:19:29"
 changes:
   - date: "2026-12-08"
@@ -55,19 +58,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 33 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 37 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-25"
+    note: "Corrected the classic-page date in Governance guidance (its rollout begins March 1, 2027; read-only timing varies by tenant), narrowed the Data exposure bullet and reworded the rollout line in Scope."
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 35 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-25"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 34
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "d38217b48769d7458161854b558eb235"
+  claims: 35
+  confirmed: 35
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "4a65a73535a1e45d0eae75ab553b648f"
 ---
 
 ## What's changing
@@ -87,7 +94,7 @@ The target month coincides with a separate SharePoint change. Microsoft's page o
 ## Risk assessment
 
 **Data exposure**
-- No change: the roadmap item states that the settings and the data behind them won't change, so the redesign reads and exposes nothing new.
+- No change to settings or their underlying data is described in the roadmap.
 
 **Security & identity**
 - No change described: the roadmap item says nothing about who can open Site Settings or what they can change. Confirm after rollout that permission-related links are still where site owners expect them, so that access reviews are not delayed by people hunting for them.
@@ -111,14 +118,14 @@ The target month coincides with a separate SharePoint change. Microsoft's page o
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists it.
 - **Platforms:** Web.
 - **Release phase and target:** General Availability, targeted for March CY2027; status In development.
-- **Rollout mechanics and prerequisites:** Not stated. Microsoft has not said whether the change follows Targeted release first or applies to every site at once.
+- **Rollout mechanics and prerequisites:** Feature-specific rollout sequencing and prerequisites are not yet published.
 
 ## Governance guidance
 
 ### Before rollout
 - List the internal guides, screenshots and helpdesk scripts that send site owners to links on the Site Settings page, so they can be updated when the new menu appears.
 - Identify sites where your organisation has added custom links or actions to the classic settings pages, and plan to check them after the change.
-- Brief site owners that the layout of Site Settings will change while the settings stay the same, and that this is separate from the classic page read-only change that begins on March 1, 2027.
+- Brief site owners that the layout of Site Settings will change while the settings stay the same, and that this is separate from the classic-page changes whose rollout begins on March 1, 2027.
 
 ### At rollout
 - Watch Message center for a post about this roadmap item, which may give the rollout window and say whether there is any way to delay it.
@@ -153,15 +160,4 @@ Microsoft Learn documents no tenant or site setting that keeps the current Site 
 risk: Low. The roadmap item states that the settings and the data behind them won't change; this is a visual and navigation redesign.
 cost: Low. The only cost the sources show is time to update runbooks, screenshots and training that describe the current Site Settings list of links. No separate licence or charge is named on the roadmap item.
 impact: Medium. People who open Site Settings to manage sites will find settings in a two-level menu by category instead of a list of links; other users are not affected by the description given.
--->
-
-<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The redesign reads nothing new. | Found: Searched: SharePoint "site settings modernization" "data" "permissions" "actions". Read roadmap, rendering reference and permissions search excerpts; unchanged settings and underlying data do not establish unchanged reads. | Fix: Replace the Data exposure bullet with 'No change to settings or their underlying data is described in the roadmap.' Remove 'the redesign reads and exposes nothing new'.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The redesign exposes nothing new. | Found: Searched: SharePoint "site settings modernization" "data" "permissions" "actions". Read roadmap, rendering reference and permissions search excerpts; no passage states that information exposed by the redesign is unchanged. | Fix: Replace the Data exposure bullet with 'No change to settings or their underlying data is described in the roadmap.' Remove 'the redesign reads and exposes nothing new'.
-- [contradicted, blocker] Governance guidance: Before rollout / date: The classic-page read-only change begins on March 1, 2027, without a tenant qualification. | Found: For tenants created on or after March 1, 2027, classic user-created pages are read-only by default beginning on that date. For all remaining existing tenants, classic user-created pages that haven't been modernized become read-only beginning October 1, 2028. | Fix: Replace 'the classic page read-only change that begins on March 1, 2027' with 'the separate classic-page changes whose rollout begins on March 1, 2027'. The unqualified read-only date incorrectly brings existing tenants' October 1, 2028 restriction forward. | Source: https://learn.microsoft.com/sharepoint/classic-user-created-page-deprecation
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support; Governance guidance; Open questions / behaviour: Organisations can add custom links or actions to site settings pages. | Found: Applies to: SharePoint 2016 | SharePoint Foundation 2013 | SharePoint Online | SharePoint Server 2013. Defines an extension to the user interface, such as a button on a toolbar or a link on a site settings page. | Fix: Add https://learn.microsoft.com/sharepoint/dev/schema/customaction-element to sources for the existing statements about custom links and actions on site settings pages. | Source: https://learn.microsoft.com/sharepoint/dev/schema/customaction-element
-- [supported, minor] Scope: Rollout mechanics and prerequisites / absence: Microsoft has not said whether this redesign follows Targeted release first or applies to every site at once. | Found: Searched: SharePoint "581730" "Site Settings" modernization rollout opt out default custom links; SharePoint "Targeted release" "January 2027". Read roadmap and release-options FAQ excerpts; no feature sequence found, and Targeted release retires before March. | Fix: Replace the rollout bullet with '**Rollout mechanics and prerequisites:** Feature-specific rollout sequencing and prerequisites are not yet published.' This avoids implying Targeted release remains the expected framework after its January 2027 commercial-cloud retirement.
 -->

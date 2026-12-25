@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap 486839"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=486839"
     kind: "roadmap"
+  - title: "Microsoft 365 Roadmap 486840"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=486840"
+    kind: "roadmap"
   - title: "Policy Management in new Outlook for Windows"
     url: "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management"
     kind: "learn"
@@ -56,7 +59,7 @@ controls:
       kind: "powershell"
       call: "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OutlookDataFile Deny"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps"
-    note: "Applies to mailboxes assigned the policy; Exchange Online only. Deny blocks open, import, export and copy. Enforced for the primary account in new Outlook only."
+    note: "Applies to mailboxes assigned the policy; Exchange Online only. Deny blocks opening new .pst files, import, export and copy. Enforced for the primary account in new Outlook only."
   - governs: "Which Outlook on the web mailbox policy, and so which .pst setting, a mailbox gets"
     scope: "user"
     ui:
@@ -81,7 +84,7 @@ controls:
     note: "Requires OneAuth: Microsoft Entra ID, Workplace join, or Office activation on Local Active Directory Join environments."
 confidence: "medium"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-25"
 roadmapModified: "2026-07-10T21:58:35"
 changes:
   - date: "2026-12-10"
@@ -96,19 +99,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-25"
+    note: "Corrected: the OutlookDataFile Deny value blocks opening new .pst files (not all .pst files), as well as import, export and copy; added roadmap item 486840 as a source for the GCC listing."
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-25"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 56
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "0ebbbfe0f8cb827ad7633b2105dd6fc2"
+  contradicted: 0
+  attempts: 0
+  hash: "3215d5ab96938d597be616cc32f2af3c"
 ---
 
 ## What's changing
@@ -176,13 +183,13 @@ The indirect costs are admin time to choose an `OutlookDataFile` value and, wher
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>What users can do with .pst files in new Outlook, including import to the mailbox</strong><br><small>User</small><br><small class="controls__note">Applies to mailboxes assigned the policy; Exchange Online only. Deny blocks open, import, export and copy. Enforced for the primary account in new Outlook only.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;PolicyIdentity&gt; -OutlookDataFile Deny</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>What users can do with .pst files in new Outlook, including import to the mailbox</strong><br><small>User</small><br><small class="controls__note">Applies to mailboxes assigned the policy; Exchange Online only. Deny blocks opening new .pst files, import, export and copy. Enforced for the primary account in new Outlook only.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;PolicyIdentity&gt; -OutlookDataFile Deny</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which Outlook on the web mailbox policy, and so which .pst setting, a mailbox gets</strong><br><small>User</small><br><small class="controls__note">In Exchange Online the default mailbox policy is named OwaMailboxPolicy-Default.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Recipients › Mailboxes › Manage mailboxes › mailbox › Details › Email apps &amp; mobile devices › Manage email apps settings › Manage settings for email apps › Outlook web app mailbox policy <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CasMailbox -Identity &lt;MailboxIdentity&gt; -OwaMailboxPolicy &quot;&lt;Policy Name&gt;&quot;</code> <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether new Outlook's primary account must match the Windows signed-in account</strong><br><small>User</small><br><small class="controls__note">Requires OneAuth: Microsoft Entra ID, Workplace join, or Office activation on Local Active Directory Join environments.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Policies for Microsoft 365 apps › Require the Primary Account to match the Windows signed-in account <a href="https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry: outlookforwindowsprimaryaccountmustmatchdevicesigninaccount = 1 under HKEY_CURRENT_USER\Software\Policies\Microsoft\office\16.0\outlook</code> <a href="https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-- `OutlookDataFile` is the control Microsoft names as the only supported way to control or restrict .pst files in new Outlook. Its values are `Allow`, `NoExport`, `NoExportNoGrow`, `NoExportNoOpen`, `NoExportNoOpenNoGrow` and `Deny`; of these, the reference lists import among the blocked actions only for `Deny`, which also blocks opening, exporting and copying. A setting that blocks import alone is not documented at the time of writing (December 2026).
+- `OutlookDataFile` is the control Microsoft names as the only supported way to control or restrict .pst files in new Outlook. Its values are `Allow`, `NoExport`, `NoExportNoGrow`, `NoExportNoOpen`, `NoExportNoOpenNoGrow` and `Deny`; of these, the reference lists import among the blocked actions only for `Deny`, which also blocks opening new .pst files, exporting and copying. A setting that blocks import alone is not documented at the time of writing (December 2026).
 - The setting is enforced for the primary account in new Outlook only, which is why the Intune primary-account policy matters. If that policy is disabled or not configured, users aren't restricted in their choice of primary account.
 - Classic Outlook Group Policy and Office Customization Tool keys (`DisablePST`, `PSTDisableGrow`) are intended for classic Outlook only, but can make .pst behaviour in new Outlook more restrictive.
 - Microsoft Learn documents `OutlookDataFile` as a Set-OwaMailboxPolicy parameter; the Exchange admin center page for mailbox policy properties gives no .pst option at the time of writing.
@@ -197,12 +204,4 @@ The indirect costs are admin time to choose an `OutlookDataFile` value and, wher
 risk: Low. Data moves from a local file into the user's own mailbox, and the OutlookDataFile mailbox policy can deny .pst import; the main gap is that new Outlook enforces only the primary account's policy.
 cost: Low. The feature comes with new Outlook, which needs the correct Microsoft 365 or Office 365 licence; the only cost shown is admin time to decide the .pst policy and tell users.
 impact: Medium. Users moving to new Outlook for Windows who keep calendars or contacts in .pst files will notice; others see no change.
--->
-
-<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Governance controls / behaviour: Deny blocks opening .pst files without distinguishing new files from files already connected. | Found: Deny: Users can't open new .pst files, import from a .pst file to a mailbox, export from a mailbox to a .pst file, or copy items to and from .pst files. | Fix: Replace controls[0].note's 'Deny blocks open, import, export and copy' with 'Deny blocks opening new .pst files, importing from a .pst file to a mailbox, exporting from a mailbox to a .pst file, and copying items to and from .pst files.' In the matching table note and Governance controls bullet, likewise change 'opening' or 'open' to 'opening new .pst files'. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: Separate roadmap item 486840 lists the same calendar and contact import feature for GCC. | Found: "id": 486840; "title": "Outlook: Import calendars and contacts from PST file to mailbox in new Outlook for Windows"; "clouds": ["GCC"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=486840 to sources for the GCC feature, its Launched status and its July CY2026 target.
 -->

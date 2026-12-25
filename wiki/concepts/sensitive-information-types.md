@@ -115,9 +115,11 @@ changes:
     note: "Corrected: added the sensitivity auto-labelling page and the Microsoft Purview service description as sources for the labelling and solution-licensing statements; page content otherwise unchanged."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 115 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 115 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -194,9 +196,9 @@ Removing a custom SIT through PowerShell means editing and re-importing its rule
 - Is a supported Microsoft Graph operation for creating or editing SITs planned? The Graph reference describes a `sensitiveType` resource under `/beta/`.
 - Which licence does each solution that uses SITs require beyond the E5 requirement for credential scanning SITs?
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: The stated Microsoft Purview DLP path reaches the Sensitive info types condition through the custom-policy wizard. | Found: Under Conditions, select Add condition > Content contains > Add > Sensitive info types. | Fix: Include the omitted headings in both copies of the path: Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Define policy settings > Create or customize advanced DLP rules > + Create rule > Conditions > Add condition > Content contains > Add > Sensitive info types. The cited procedure documents these headings; the policy-scope selections and Next buttons can remain omitted. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-quarantine
-- [supported, minor] Governance controls: permissions / role: Creating custom SITs in the portal requires Purview role-based permissions. | Found: Information Protection Admins | Create, edit, and delete DLP policies, sensitivity labels and their policies, and all classifier types. | Fix: Add https://learn.microsoft.com/defender-office-365/scc-permissions to sources. Its Information Protection Admins row supports the classifier-management permissions statement; the cited test page specifically documents testing permissions. | Source: https://learn.microsoft.com/defender-office-365/scc-permissions
+- [supported, minor] controls[1].ui / admin-path: The printed Microsoft Purview custom DLP policy wizard path reaches the Sensitive info types condition. | Found: Select Custom from the Categories list. Select Custom policy from the Regulations list. On the Define policy settings page, make sure the Create or customize advanced DLP rules option is selected. | Fix: In both the front matter and rendered table, replace the path with 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Define policy settings > Create or customize advanced DLP rules > + Create rule > Conditions > Add condition > Content contains > Add > Sensitive info types'. The cited procedure supplies these headings; scope selections and Next buttons may remain omitted. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-quarantine
+- [supported, minor] Governance controls: permissions / role: Creating and copying SITs in the portal require Purview role-based classifier-management permissions. | Found: | Information Protection Admins | Create, edit, and delete DLP policies, sensitivity labels and their policies, and all classifier types. | Fix: Add 'Roles and role groups in Microsoft Defender for Office 365 and Microsoft Purview', https://learn.microsoft.com/defender-office-365/scc-permissions, to sources. Its Information Protection Admins row supports the creating and copying permissions statement; keep the existing test-page citation for testing permissions. | Source: https://learn.microsoft.com/defender-office-365/scc-permissions
 -->

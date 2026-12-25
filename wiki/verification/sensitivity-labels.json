@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Sensitivity labels: what they classify, protect and tell Copilot to leave alone",
   "status": "verified-with-gaps",
-  "date": "2026-12-16",
+  "date": "2026-12-25",
   "version": 5,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,43 +15,76 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 102,
-    "confirmed": 102,
+    "claims": 108,
+    "confirmed": 108,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 3
   },
-  "summary": "The page's licensing, label controls and Copilot limitations are supported by Microsoft documentation. Two minor clarifications remain: acknowledge Microsoft's conflicting guidance on independently encrypted content, and extend the Copilot DLP route from the location selection to the label condition.",
+  "summary": "The mechanism, licensing discussion and governance commands are supported by Microsoft documentation. Two statements about EXTRACT permissions should acknowledge a documented Copilot Chat exception, and the Copilot DLP route should extend to the label condition. All cited pages were accessible during this check.",
   "claims": [
     {
       "n": 1,
       "where": "summary",
       "type": "behaviour",
-      "claim": "Sensitivity labels classify and protect files, emails, meetings and containers.",
+      "claim": "Sensitivity labels classify files, emails, meetings and containers.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sensitivity-labels",
-      "quote": "Sensitivity labels from Microsoft Purview Information Protection let you classify and protect your organization's data",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Information Protection helps organizations discover, classify, label, and protect sensitive documents, emails and meetings, and groups and sites.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What it is",
+      "where": "summary",
       "type": "behaviour",
-      "claim": "An organisation defines labels in the Microsoft Purview portal and publishes them for users and services to apply.",
+      "claim": "Sensitivity labels can apply encryption and content markings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
-      "quote": "To create and publish these labels, use the Microsoft Purview portal.",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels",
+      "quote": "Provide protection settings that include encryption and content markings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
+      "where": "summary",
+      "type": "applicability",
+      "claim": "Sensitivity labels influence what Microsoft 365 Copilot and agents may read, summarise and pass to new content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels",
+      "quote": "If the labels apply encryption from Microsoft Purview Information Protection, Copilot and agents check the usage rights for the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "A file or email's label is stored in metadata and persists wherever the content is saved.",
+      "claim": "An organisation defines its sensitivity label classifications in Microsoft Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels",
+      "quote": "Customizable. You can create categories that fit your organization's specific business needs for different levels of sensitive content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Administrators publish labels that users or services apply to supported items and containers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
+      "quote": "First, admins create and publish sensitivity labels to users and groups. Then, end users apply labels to emails and documents. Finally, Office or third-party apps/services enforce protection based on the applied labels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "The label is stored in file or email metadata and stays with the content wherever it is saved.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels",
       "quote": "Because the label is stored in metadata for files and emails, the label stays with the content, no matter where you save or store it.",
@@ -59,10 +92,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 7,
       "where": "What it is > How it works",
       "type": "behaviour",
-      "claim": "Label scopes include Files & other data assets, Emails, Meetings, and Groups & sites.",
+      "claim": "Label scopes are Files & other data assets, Emails, Meetings, and Groups & sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels",
       "quote": "The scope for Meetings includes calendar events, Teams meetings options, and Team chat. You must also select the Files & other data assets scope and Emails scope for this option.",
@@ -70,10 +103,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 8,
       "where": "What it is > How it works",
-      "type": "availability",
-      "claim": "The Groups & sites scope becomes available when container labelling is enabled.",
+      "type": "behaviour",
+      "claim": "Groups & sites scope becomes available when container labelling is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels",
       "quote": "The Groups & sites scope becomes available and selected by default when you enable sensitivity labels for containers and synchronize labels.",
@@ -81,21 +114,21 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What it is > How it works",
+      "n": 9,
+      "where": "What it is > How it works; scope table",
       "type": "behaviour",
-      "claim": "Sensitivity labels can apply encryption to items.",
+      "claim": "Item labels can apply encryption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels",
-      "quote": "Control access to content by using encryption for emails, meeting invites, and documents",
+      "quote": "Control access to content by using encryption for emails, meeting invites, and documents to prevent unauthorized people from accessing this data.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What it is > How it works",
+      "n": 10,
+      "where": "What it is > How it works; scope table",
       "type": "behaviour",
-      "claim": "Sensitivity labels can apply watermarks, headers and footers.",
+      "claim": "Item labels can apply watermarks, headers and footers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels",
       "quote": "Mark the content when you use Office apps, by adding watermarks, headers, or footers to email, meeting invites, or documents that have the label applied.",
@@ -103,30 +136,30 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What it is > How it works",
+      "n": 11,
+      "where": "What it is > How it works; scope table",
       "type": "behaviour",
-      "claim": "Container labels can control privacy.",
+      "claim": "Container labels can set privacy controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites",
-      "quote": "Privacy (public or private)",
+      "quote": "To protect these collaborative workspaces, use the following label settings: - Privacy (public or private)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What it is > How it works",
+      "n": 12,
+      "where": "What it is > How it works; scope table",
       "type": "behaviour",
-      "claim": "Container labels can control external sharing.",
+      "claim": "Container labels can set external sharing controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites",
-      "quote": "External sharing from SharePoint sites",
+      "quote": "External user access - External sharing from SharePoint sites",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What it is > How it works",
+      "n": 13,
+      "where": "What it is > How it works; scope table",
       "type": "behaviour",
       "claim": "Container labels can control access from unmanaged devices.",
       "status": "supported",
@@ -136,10 +169,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 14,
       "where": "What it is > How it works",
       "type": "behaviour",
-      "claim": "Applying a container label does not label the individual files inside.",
+      "claim": "Container labels do not label the files inside the container.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites",
       "quote": "Items in these containers however, do not inherit the labels and therefore don't apply any item-level label settings, such as content markings and encryption.",
@@ -147,7 +180,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 15,
       "where": "What it is > How it works",
       "type": "behaviour",
       "claim": "An item carries one sensitivity label at a time.",
@@ -158,10 +191,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 16,
       "where": "What it is > How it works",
       "type": "behaviour",
-      "claim": "A document or email can also carry a retention label.",
+      "claim": "Documents and emails can also carry a retention label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels",
       "quote": "Documents and emails can have both a sensitivity label and a retention label applied to them.",
@@ -169,10 +202,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 17,
       "where": "What it is > How it works",
       "type": "behaviour",
-      "claim": "Label policies publish labels to users or groups.",
+      "claim": "Label policies publish sets of labels to users or groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels",
       "quote": "Unlike retention labels, which are published to locations such as all Exchange mailboxes, sensitivity labels are published to users or groups.",
@@ -180,10 +213,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 18,
       "where": "What it is > How it works",
       "type": "behaviour",
-      "claim": "A label policy can set a default label.",
+      "claim": "Label policies can set a default label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels",
       "quote": "Specify a default label for unlabeled documents and Loop components and pages, emails and meeting invites, new containers",
@@ -191,32 +224,32 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 19,
       "where": "What it is > How it works",
       "type": "behaviour",
-      "claim": "A label policy can require justification for a downgrade.",
+      "claim": "Label policies can require justification for downgrading a label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels",
-      "quote": "For files, emails, and meetings, but not for groups and sites (used by Teams and SharePoint), if a user tries to remove a label or replace it with a label that has a lower priority, by default the user must provide a justification",
+      "quote": "For files, emails, and meetings, but not for groups and sites (used by Teams and SharePoint), if a user tries to remove a label or replace it with a label that has a lower priority, by default the user must provide a justification to perform this action.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 20,
       "where": "What it is > How it works",
       "type": "behaviour",
-      "claim": "Users can apply labels manually.",
+      "claim": "Labels can be applied manually.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sensitivity-labels",
-      "quote": "For documents and emails, a label can be assigned manually by the user",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "users can apply labels manually, or a combination of the two can be used—where users are given recommendations on applying labels.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 21,
       "where": "What it is > How it works",
       "type": "behaviour",
-      "claim": "Labels can be applied automatically.",
+      "claim": "Labels can be applied through auto-labelling.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels",
       "quote": "Apply the label automatically to files and emails, or recommend a label.",
@@ -224,7 +257,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 22,
       "where": "What it is > How it works; What to check",
       "type": "behaviour",
       "claim": "Label priority should run from least restrictive at the top to most restrictive at the bottom.",
@@ -235,21 +268,43 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What it is > How it works; What to check",
+      "n": 23,
+      "where": "What it is > How it works",
       "type": "behaviour",
       "claim": "Copilot uses label priority when combining labelled content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels",
-      "quote": "Similarly, when Copilot and agents support sensitivity label inheritance, they select the sensitivity label with the highest priority.",
+      "quote": "in Microsoft 365 Copilot Chat conversations that can reference data from different types of items, users see the sensitivity label with the highest priority",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 24,
+      "where": "What it is > scope table: Meetings",
+      "type": "behaviour",
+      "claim": "Meeting labels control Teams meeting options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/configure-meetings-three-tiers-protection",
+      "quote": "Both meeting templates and sensitivity labels have the ability to enforce certain meeting options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What it is > scope table: Meetings",
+      "type": "behaviour",
+      "claim": "Meeting labels can protect Teams meeting chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/configure-meetings-three-tiers-protection",
+      "quote": "Sensitivity label meeting option (per meeting) can enforce chat to be on or off or allowed only during the meeting. Can also be used to prevent copying chat content to the clipboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Copilot can surface overshared content to authorised users, subject to additional discovery and protection controls.",
+      "claim": "Copilot can surface overshared content that the user is authorised to access, subject to discovery and protection controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
       "quote": "If content is already overshared, Copilot can surface it to anyone who has access. SharePoint, OneDrive, and Microsoft Purview controls help limit what Copilot can discover and reference without changing the underlying user permissions.",
@@ -257,21 +312,32 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 27,
       "where": "Why it matters; Risks and limits > VIEW without EXTRACT",
       "type": "behaviour",
-      "claim": "Copilot needs VIEW and EXTRACT to summarise encrypted content; with VIEW alone it can return a link but not a summary.",
+      "claim": "Copilot requires both VIEW and EXTRACT usage rights before summarising encrypted content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
       "quote": "When content is encrypted, whether by a sensitivity label or by Azure Rights Management without a label, the user must have both the VIEW and EXTRACT usage rights for Copilot to summarize or return the content.",
       "severity": "minor",
-      "fix": "After the VIEW/EXTRACT explanation, add: 'Microsoft's Copilot considerations page separately documents a Copilot Chat exception: content encrypted independently from its applied label can be returned with VIEW but without EXTRACT.' Cite https://learn.microsoft.com/purview/ai-m365-copilot-considerations, whose Microsoft 365 Copilot Chat subsection states this exception. The architecture page supports the current wording, but the two Microsoft pages disagree."
+      "fix": "After the VIEW/EXTRACT explanation, add: 'Microsoft's Copilot considerations page separately documents a Copilot Chat exception: content encrypted independently from its applied sensitivity label can be returned with VIEW but without EXTRACT.' Cite https://learn.microsoft.com/purview/ai-m365-copilot-considerations. This page and the cited architecture page disagree."
     },
     {
-      "n": 23,
+      "n": 28,
+      "where": "Risks and limits > VIEW without EXTRACT",
+      "type": "behaviour",
+      "claim": "With VIEW but without EXTRACT, Copilot does not summarise the content and can return a link instead.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "If the user has VIEW but not EXTRACT, Copilot doesn't summarize the content, but it can return a link so the user can open it outside Copilot.",
+      "severity": "minor",
+      "fix": "Qualify this bullet with: 'Microsoft's Copilot considerations page separately documents a Copilot Chat exception: content encrypted independently from its applied sensitivity label can be returned with VIEW but without EXTRACT.' Cite https://learn.microsoft.com/purview/ai-m365-copilot-considerations; the same qualification can serve the explanation in Why it matters."
+    },
+    {
+      "n": 29,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "A Copilot response drawing on differently labelled items displays the highest-priority label.",
+      "claim": "A Copilot response drawn from differently labelled items shows the highest-priority label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
       "quote": "If the response draws on items with different labels, the label with the highest priority is shown.",
@@ -279,10 +345,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Why it matters; summary",
+      "n": 30,
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "New content created by Copilot inherits the highest-priority input label where inheritance is supported.",
+      "claim": "New content Copilot creates from labelled items inherits the highest-priority label where inheritance is supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
       "quote": "When Copilot creates new content from labeled items, the label with the highest priority is applied to the new content, where label inheritance is supported.",
@@ -290,79 +356,13 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 31,
       "where": "Why it matters; What to check",
       "type": "applicability",
-      "claim": "A DLP policy for the Copilot location can prevent processing of files and emails carrying selected labels.",
+      "claim": "A DLP policy for the Copilot location can exclude content bearing selected sensitivity labels from processing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "You can create a DLP policy to prevent these Copilot experiences from using files and emails that have sensitivity labels when generating responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Administrators need a licence to manage sensitivity labels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
-      "quote": "Admins also need a license to manage sensitivity labels.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Benefiting users need per-user subscriptions covering the features used.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
-      "quote": "A number of different per-user subscriptions support sensitivity labels for Microsoft 365 apps and services, and the licensing requirements for users depend on the features you use.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The service description table includes manual sensitivity labelling in the E3/A3/G3, E5/A5/G5, F1/F3 and Business Premium column.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5/E3/A3/G3/F1/F3/Business Premium ...\n| Manual Sensitivity Labeling | Included | Included | Included | Included | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Cost and licensing; Open questions",
-      "type": "licensing",
-      "claim": "The same service description also says sensitivity labelling requires E5 or Information Protection and Governance, conflicting with its manual-labelling table.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Sensitivity labeling, including automatic or policy-based labeling, requires a Microsoft 365 E5 license or Microsoft 365 Information Protection and Governance (IPG).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Automatic labelling is listed at the E5 tier rather than the manual table's E3 tier.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/GOV/FLW, Microsoft Defender + Purview Suite FLW, Microsoft 365 E5 Information Protection and Governance | Office 365 E5/A5/G5 |\n| --- | --- | --- |\n| Client and service-side automatic sensitivity labeling | Included | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Input-to-output label inheritance is listed with the Microsoft 365 Copilot add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3/F1/F3/Business Premium + Microsoft 365 Copilot ...\n| Inheriting labels from input to output for Microsoft 365 | Included | Included | Included | Included | Included |",
+      "quote": "create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Content contains > Sensitivity labels condition to exclude items from being processed.",
       "severity": null,
       "fix": null
     },
@@ -370,7 +370,73 @@
       "n": 32,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Labelling Teams online meetings needs Teams Premium.",
+      "claim": "Administrators need a licence to create and manage labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
+      "quote": "Admins also need a license to manage sensitivity labels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Users need per-user subscriptions that include the sensitivity label features they use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
+      "quote": "A number of different per-user subscriptions support sensitivity labels for Microsoft 365 apps and services, and the licensing requirements for users depend on the features you use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "The Purview service description's manual sensitivity labelling table includes E3/A3/G3, E5/A5/G5, F1/F3 and Business Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3/F1/F3/Business Premium | OneDrive for Business (Plan 2) | Enterprise Mobility + Security E3/E5 | Office 365 E5/A5/E3/A3 | AIP Plan 1, AIP Plan 2",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "The same service description also says sensitivity labelling, including automatic labelling, requires Microsoft 365 E5 or Information Protection and Governance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Sensitivity labeling, including automatic or policy-based labeling, requires a Microsoft 365 E5 license or Microsoft 365 Information Protection and Governance (IPG).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Automatic sensitivity labelling is listed at the E5 tier rather than the manual labelling E3 tier.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/GOV/FLW, Microsoft Defender + Purview Suite FLW, Microsoft 365 E5 Information Protection and Governance | Office 365 E5/A5/G5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Input-to-output label inheritance is listed with the Microsoft 365 Copilot add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Feature | Microsoft 365 E5/A5/G5/E3/A3/G3/F1/F3/Business Premium + Microsoft 365 Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Labelling Teams online meetings requires Teams Premium.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/configure-meetings-three-tiers-protection",
       "quote": "Meeting sensitivity labels and custom meeting templates require a Teams Premium license.",
@@ -378,10 +444,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 39,
       "where": "Cost and licensing; controls[3].note",
       "type": "licensing",
-      "claim": "Configuring Microsoft 365 group labelling needs at least one active Entra ID P1 licence in the organisation.",
+      "claim": "Microsoft 365 group labelling requires at least one active Microsoft Entra ID P1 licence in the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/users/groups-assign-sensitivity-labels",
       "quote": "To configure this feature, there must be at least one active Microsoft Entra ID P1 license in your Microsoft Entra organization.",
@@ -389,21 +455,21 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 40,
       "where": "Cost and licensing",
       "type": "availability",
       "claim": "Sensitivity labelling of Data Map assets is in preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels",
-      "quote": "Extend sensitivity labels to assets in Microsoft Purview Data Map: When you turn on this capability, currently in preview",
+      "quote": "When you turn on this capability, currently in preview, you can apply your sensitivity labels to files and schematized data assets in Microsoft Purview Data Map.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 41,
       "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Applying labels to non-Microsoft 365 sources in Data Map requires pay-as-you-go billing.",
+      "type": "licensing",
+      "claim": "Applying sensitivity labels to non-Microsoft 365 sources in Data Map requires pay-as-you-go billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
       "quote": "Specific to non-Microsoft 365 data sources, applying sensitivity labels in the Data Map and using protection policies requires you to set up pay-as-you-go billing in your organization.",
@@ -411,21 +477,21 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 42,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "No per-label charge is published.",
+      "claim": "Microsoft publishes no per-label charge.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'sensitivity labels pricing per label charge licensing'. Read Get started with sensitivity labels licensing requirements and the Purview service description sensitivity-label tables; these describe subscriptions and Data Map pay-as-you-go, not a per-label price.",
+      "quote": "Searched: 'sensitivity labels per label charge pricing Data Map pay as you go'; 'sensitivity labels no per label fee pricing'. Read the Purview service description, get-started-with-sensitivity-labels and purview-billing-models: billing is per user or protected asset, not per label.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 43,
       "where": "Risks and limits > SharePoint and OneDrive support left off",
       "type": "behaviour",
-      "claim": "Until label integration is enabled, SharePoint and OneDrive cannot process encrypted file contents.",
+      "claim": "SharePoint and OneDrive cannot process encrypted files until sensitivity label support is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
       "quote": "Until you enable this feature, these services can't process encrypted files",
@@ -433,10 +499,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 44,
       "where": "Risks and limits > SharePoint and OneDrive support left off",
       "type": "behaviour",
-      "claim": "Coauthoring does not work for those encrypted files before integration is enabled.",
+      "claim": "Coauthoring does not work for those encrypted files while this support is disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
       "quote": "coauthoring, eDiscovery, data loss prevention, search, and other collaborative features won't work for these files.",
@@ -444,10 +510,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 45,
       "where": "Risks and limits > SharePoint and OneDrive support left off",
       "type": "behaviour",
-      "claim": "Search does not work for those encrypted files before integration is enabled.",
+      "claim": "Search does not work for those encrypted files while this support is disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
       "quote": "coauthoring, eDiscovery, data loss prevention, search, and other collaborative features won't work for these files.",
@@ -455,10 +521,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 46,
       "where": "Risks and limits > SharePoint and OneDrive support left off",
       "type": "behaviour",
-      "claim": "eDiscovery does not work for those encrypted files before integration is enabled.",
+      "claim": "eDiscovery does not work for those encrypted files while this support is disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
       "quote": "coauthoring, eDiscovery, data loss prevention, search, and other collaborative features won't work for these files.",
@@ -466,10 +532,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 47,
       "where": "Risks and limits > SharePoint and OneDrive support left off",
-      "type": "applicability",
-      "claim": "DLP does not work for those encrypted files before integration is enabled.",
+      "type": "behaviour",
+      "claim": "DLP does not work for those encrypted files while this support is disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
       "quote": "coauthoring, eDiscovery, data loss prevention, search, and other collaborative features won't work for these files.",
@@ -477,10 +543,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 48,
       "where": "Risks and limits > SharePoint and OneDrive support left off",
       "type": "behaviour",
-      "claim": "Without SharePoint and OneDrive label support, Copilot's encrypted-file access is limited to data in use in Office apps on Windows.",
+      "claim": "With SharePoint and OneDrive label support disabled, Copilot's encrypted-file access is limited to data in use in Office apps on Windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-entra-registered",
       "quote": "When sensitivity labels aren't enabled for these services, the encrypted files that Copilot and agents can access are limited to data in use from Office apps on Windows.",
@@ -488,10 +554,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 49,
       "where": "Risks and limits > VIEW without EXTRACT; What to check",
       "type": "admin-path",
-      "claim": "The Purview portal displays the EXTRACT right as Copy and extract content (EXTRACT).",
+      "claim": "The Purview portal displays EXTRACT as Copy and extract content (EXTRACT).",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations",
       "quote": "In the Microsoft Purview portal, the EXTRACT usage right is displayed as Copy and extract content(EXTRACT).",
@@ -499,7 +565,7 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 50,
       "where": "Risks and limits > Content Copilot can't read at all; What to check; Open questions",
       "type": "behaviour",
       "claim": "Copilot and agents cannot access Double Key Encryption content.",
@@ -510,10 +576,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risks and limits > User-defined permissions and Loop; What to check",
+      "n": 51,
+      "where": "Risks and limits > User-defined permissions and Loop",
       "type": "behaviour",
-      "claim": "Copilot normally cannot access unopened SharePoint and OneDrive documents encrypted with user-defined permissions.",
+      "claim": "Copilot cannot access unopened SharePoint and OneDrive documents encrypted using user-defined permissions, except in the stated cases.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
       "quote": "Copilot and agents can't access unopened documents in SharePoint and OneDrive that are labeled and encrypted with user-defined permissions.",
@@ -521,10 +587,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 52,
       "where": "Risks and limits > User-defined permissions and Loop",
       "type": "behaviour",
-      "claim": "A default label extending SharePoint permissions to downloads is an exception to that unopened-document restriction.",
+      "claim": "A label that extends SharePoint permissions to downloaded documents is an exception to the unopened user-defined-permission restriction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
       "quote": "There are two exceptions: the label is a default sensitivity label that extends SharePoint permissions to downloaded documents, or the user references the document directly by typing \"/\".",
@@ -532,7 +598,7 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 53,
       "where": "Risks and limits > User-defined permissions and Loop",
       "type": "behaviour",
       "claim": "Directly referencing a document by typing / is another exception to that restriction.",
@@ -543,10 +609,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 54,
       "where": "Risks and limits > User-defined permissions and Loop",
       "type": "behaviour",
-      "claim": "Both user-defined-permission exceptions require EXTRACT.",
+      "claim": "Both unopened-document exceptions require EXTRACT.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
       "quote": "In both cases, the user must also have the EXTRACT usage right.",
@@ -554,10 +620,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 55,
       "where": "Risks and limits > User-defined permissions and Loop",
       "type": "behaviour",
-      "claim": "Copilot will not summarise label-encrypted Loop components and pages without EXTRACT.",
+      "claim": "Copilot does not summarise sensitivity-label-encrypted Loop components and pages unless the user has EXTRACT.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-loop",
       "quote": "Microsoft 365 Copilot won't summarize this Loop data unless the user is granted this usage right.",
@@ -565,21 +631,32 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 56,
       "where": "Risks and limits > Teams meeting and chat labels; What to check; Open questions",
-      "type": "applicability",
-      "claim": "Copilot and agents do not currently recognise the labels protecting Teams meetings and chats.",
+      "type": "behaviour",
+      "claim": "Copilot and agents do not currently recognise labels protecting Teams meetings and chats.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations",
-      "quote": "Sensitivity labels that protect Teams meetings and chat aren't currently recognized by Copilot and agents.",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "Copilot and agents don't currently recognize sensitivity labels that protect Teams meetings and chats.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 57,
+      "where": "Risks and limits > Teams meeting and chat labels",
+      "type": "behaviour",
+      "claim": "Those Teams meeting and chat labels do not provide Copilot-specific label display, copying restrictions or inheritance protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations",
+      "quote": "data returned from a meeting chat or channel chat won't display an associated sensitivity label, copying chat data can't be prevented for a destination item, and the sensitivity label can't be inherited.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
       "where": "Risks and limits > Inheritance gaps",
       "type": "behaviour",
-      "claim": "Label inheritance is not supported for encryption configured with user-defined permissions.",
+      "claim": "Copilot label inheritance does not support content encrypted with user-defined permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations",
       "quote": "label inheritance isn't supported when the encryption is configured for user-defined permissions or if the encryption was applied independently from the label.",
@@ -587,10 +664,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 59,
       "where": "Risks and limits > Inheritance gaps",
       "type": "behaviour",
-      "claim": "Label inheritance is not supported when encryption was applied independently of the label.",
+      "claim": "Copilot label inheritance does not support encryption applied independently of the label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations",
       "quote": "label inheritance isn't supported when the encryption is configured for user-defined permissions or if the encryption was applied independently from the label.",
@@ -598,21 +675,21 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 60,
       "where": "Risks and limits > Inheritance gaps",
       "type": "behaviour",
-      "claim": "Inheritance does not overwrite a manually applied higher-priority label.",
+      "claim": "An inherited label does not overwrite a manually applied higher-priority label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations",
-      "quote": "| Manually applied, higher priority | No |",
+      "quote": "Manually applied, higher priority | No",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 61,
       "where": "Risks and limits > Edge without DLP",
       "type": "behaviour",
-      "claim": "Without DLP in Edge, Copilot can reference active-tab encrypted content even without EXTRACT.",
+      "claim": "Without DLP in Edge, Copilot can reference encrypted content in the active Edge tab even without EXTRACT.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations",
       "quote": "Unless data loss prevention (DLP) is used in Edge, Copilot can reference encrypted content from the active browser tab in Edge when that content doesn't grant the user EXTRACT usage rights.",
@@ -620,10 +697,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 62,
       "where": "Risks and limits > External labels are ignored",
       "type": "behaviour",
-      "claim": "Copilot does not recognise other organisations' labels.",
+      "claim": "Copilot does not recognise other organisations' sensitivity labels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations",
       "quote": "Just like your Office apps, Copilot and agents can access sensitivity labels from your organization, but not other organizations.",
@@ -631,10 +708,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 63,
       "where": "Risks and limits > External labels are ignored",
       "type": "behaviour",
-      "claim": "Copilot Chat does not recognise external-source labels and encryption on plugin and Graph Connector extension data.",
+      "claim": "Copilot Chat does not recognise labels and encryption on external-source extension data supplied through plugins and Microsoft Graph Connector.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations",
       "quote": "If you're using the extension capabilities that include plugins and the Microsoft Graph Connector, sensitivity labels and encryption that are applied to this data from external sources aren't recognized by Microsoft 365 Copilot Chat.",
@@ -642,21 +719,21 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 64,
       "where": "Risks and limits > External labels are ignored",
       "type": "behaviour",
       "claim": "Guests cannot see the organisation's sensitivity labels in apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels",
-      "quote": "Users from other organizations or guests can't see your sensitivity labels in apps",
+      "quote": "Users from other organizations or guests can't see your sensitivity labels in apps.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
+      "n": 65,
       "where": "Risks and limits > Deleting or editing a label",
       "type": "behaviour",
-      "claim": "The overview says deleting a label does not automatically remove applied labels or protection.",
+      "claim": "The label overview says deletion does not automatically remove the label or its protection from existing content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels",
       "quote": "If you delete a sensitivity label from the Microsoft Purview portal, the label isn't automatically removed from content, and any protection settings continue to be enforced on content that had that label applied.",
@@ -664,10 +741,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 66,
       "where": "Risks and limits > Deleting or editing a label",
       "type": "behaviour",
-      "claim": "The overview says the version already applied to content is enforced after an edit.",
+      "claim": "The overview says the version of an edited label already applied to content is what remains enforced.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels",
       "quote": "If you edit a sensitivity label, the version of the label that you applied to content is what's enforced on that content.",
@@ -675,10 +752,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 67,
       "where": "Risks and limits > Deleting or editing a label",
       "type": "behaviour",
-      "claim": "Detailed guidance says deletion can remove encryption when SharePoint or OneDrive process or export the file with label support enabled.",
+      "claim": "Detailed deletion guidance says encryption can be removed during processing or egress when SharePoint and OneDrive label support is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
       "quote": "If the deleted label applied encryption and the services can process the encrypted contents, the encryption is removed. Egress actions from these services result in the same outcome.",
@@ -686,10 +763,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 68,
       "where": "Risks and limits > Deleting or editing a label",
       "type": "behaviour",
-      "claim": "Deleting a container label removes it and stops enforcing its configured settings.",
+      "claim": "Deleting a container label removes the label and ends enforcement of its settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
       "quote": "For containers, such as sites in SharePoint and Teams: The label is removed and any settings that were configured with that label are no longer enforced.",
@@ -697,10 +774,10 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 69,
       "where": "Risks and limits > Limits",
       "type": "behaviour",
-      "claim": "A tenant supports at most 500 labels configured with encryption specifying users and permissions.",
+      "claim": "Labels applying encryption that specifies users and permissions have a maximum of 500 per tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels",
       "quote": "If the label applies encryption that specifies the users and permissions, there's a maximum of 500 labels per tenant supported with this configuration.",
@@ -708,7 +785,7 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 70,
       "where": "Risks and limits > Limits",
       "type": "behaviour",
       "claim": "Watermarks are limited to 255 characters.",
@@ -719,7 +796,7 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 71,
       "where": "Risks and limits > Limits",
       "type": "behaviour",
       "claim": "Headers and footers are limited to 1,024 characters except in Excel.",
@@ -730,10 +807,10 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 72,
       "where": "Risks and limits > Limits",
       "type": "behaviour",
-      "claim": "Excel's total header/footer limit is 255 characters, including invisible formatting codes.",
+      "claim": "Excel's total header and footer limit is 255 characters including invisible formatting codes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels",
       "quote": "Excel has a total limit of 255 characters for headers and footers but this limit includes characters that aren't visible, such as formatting codes.",
@@ -741,10 +818,10 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 73,
       "where": "Risks and limits > Limits",
       "type": "behaviour",
-      "claim": "An over-limit header/footer string is not displayed in Excel.",
+      "claim": "Excel does not display a string that exceeds its header or footer limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels",
       "quote": "If that limit is reached, the string you enter isn't displayed in Excel.",
@@ -752,21 +829,21 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 74,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
       "claim": "The classic label creation route is Purview > Solutions > Information Protection > Sensitivity labels > + Create a label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
-      "quote": "Sign in to the Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels\n2. On the Sensitivity labels page, select + Create a label",
+      "quote": "Sign in to the Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels ... On the Sensitivity labels page, select + Create a label",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 75,
       "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "Set-Label -Identity <label GUID> -AdvancedSettings <settings> configures a label's advanced settings.",
+      "claim": "Set-Label -Identity <label GUID> -AdvancedSettings <settings> configures sensitivity label advanced settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
       "quote": "Set-Label -Identity 8faca7b8-8d20-48a3-8ea2-0f96310a848e -AdvancedSettings @{DefaultSharingScope=\"\"}",
@@ -774,10 +851,10 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 76,
       "where": "controls[0].note; Governance controls table",
       "type": "date",
-      "claim": "Tenants created from 1 October 2025, tenants without labels and migrated tenants use the modern scheme's + Create > Label route.",
+      "claim": "Tenants created beginning 1 October 2025, tenants without existing labels, and migrated tenants use the modern + Create > Label route.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
       "quote": "Choose the Modern label scheme tab if you don't already have any sensitivity labels or your tenant was created beginning October 1, 2025. Or, you manually migrated to the modern label scheme.",
@@ -785,21 +862,21 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 77,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
       "claim": "Label publishing starts at Purview > Solutions > Information Protection > Publishing policies > Publish label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
-      "quote": "Sign in to the Microsoft Purview portal > Solutions > Information Protection > Publishing policies.\n2. On the Label policies page, select Publish label",
+      "quote": "Sign in to the Microsoft Purview portal > Solutions > Information Protection > Publishing policies. ... On the Label policies page, select Publish label",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
+      "n": 78,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "New-LabelPolicy -Name <policy name> -Labels <labels> creates a policy containing the selected labels.",
+      "claim": "New-LabelPolicy -Name <policy name> -Labels <labels> creates a policy containing the selected sensitivity labels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-labelpolicy?view=exchange-ps",
       "quote": "New-LabelPolicy -Name \"Research and Development\" -Labels \"R and D\",\"R and D Management\"",
@@ -807,8 +884,8 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "controls[1].note; Governance controls notes",
+      "n": 79,
+      "where": "controls[1].note; Governance controls prose",
       "type": "behaviour",
       "claim": "Allow 24 hours for label and policy changes to propagate.",
       "status": "supported",
@@ -818,32 +895,32 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 80,
       "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "SharePoint and OneDrive integration can be enabled at Purview > Solutions > Information Protection > Sensitivity labels > Turn on now.",
+      "claim": "SharePoint and OneDrive support can be enabled at Purview > Solutions > Information Protection > Sensitivity labels > Turn on now.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
-      "quote": "Sign in to the Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels.\n2. If you see a message to turn on the ability to process content in Office online files, select Turn on now",
+      "quote": "Sign in to the Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels. ... select Turn on now",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
+      "n": 81,
       "where": "controls[2].api; Governance controls table",
       "type": "command",
-      "claim": "Set-SPOTenant -EnableAIPIntegration $true enables the integration through SharePoint Online PowerShell.",
+      "claim": "Set-SPOTenant -EnableAIPIntegration $true enables sensitivity label support for SharePoint and OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
-      "quote": "Set-SPOTenant -EnableAIPIntegration $true",
+      "quote": "To enable the new capabilities, use the Set-SPOTenant cmdlet with the EnableAIPIntegration parameter: ... Set-SPOTenant -EnableAIPIntegration $true",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
+      "n": 82,
       "where": "controls[2].note; Governance controls table",
       "type": "role",
-      "claim": "The integration's portal route requires Global Administrator.",
+      "claim": "The portal route requires a Global Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
       "quote": "You must sign in as a global administrator for your tenant.",
@@ -851,10 +928,10 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 83,
       "where": "controls[2].note; Governance controls table",
       "type": "role",
-      "claim": "The integration's PowerShell route requires SharePoint administrator privileges.",
+      "claim": "The PowerShell route requires SharePoint admin privileges.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
       "quote": "Using a work or school account that has SharePoint admin privileges in Microsoft 365, connect to SharePoint.",
@@ -862,10 +939,10 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 84,
       "where": "controls[2].note; What to check",
-      "type": "behaviour",
-      "claim": "Multi-Geo tenants must use PowerShell and enable integration separately for each geo-location.",
+      "type": "command",
+      "claim": "Multi-Geo tenants must use PowerShell and enable support separately in every geo-location.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
       "quote": "If you have Microsoft 365 Multi-Geo, you must use PowerShell to enable this support for all your geo-locations.",
@@ -873,21 +950,21 @@
       "fix": null
     },
     {
-      "n": 78,
+      "n": 85,
       "where": "controls[3].ui; Governance controls table",
       "type": "absence",
-      "claim": "Microsoft does not document an admin UI for enabling tenant-wide container labelling.",
+      "claim": "Microsoft does not document an admin UI for enabling tenant-wide Microsoft 365 group, team and site label support.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'sensitivity labels EnableMIPLabels enable container labels admin portal UI'. Read Assign sensitivity labels to Microsoft 365 groups and Use sensitivity labels to protect collaborative workspaces; enablement uses PowerShell, not the group-label assignment UI.",
+      "quote": "Searched: 'EnableMIPLabels sensitivity labels groups enable admin portal UI instead PowerShell'. Read groups-assign-sensitivity-labels and sensitivity-labels-teams-groups-sites. Enablement uses directory settings in Graph PowerShell; their portal instructions apply labels after enablement.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
+      "n": 86,
       "where": "controls[3].api; Governance controls table",
       "type": "command",
-      "claim": "Update-MgBetaDirectorySetting -DirectorySettingId <setting id> -BodyParameter <params> updates container-labelling support.",
+      "claim": "Update-MgBetaDirectorySetting -DirectorySettingId <setting id> -BodyParameter <params> updates the directory setting enabling group labelling.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/users/groups-assign-sensitivity-labels",
       "quote": "Update-MgBetaDirectorySetting -DirectorySettingId $grpUnifiedSetting.Id -BodyParameter $params",
@@ -895,54 +972,54 @@
       "fix": null
     },
     {
-      "n": 80,
-      "where": "controls[3].note; What to check",
+      "n": 87,
+      "where": "controls[3].note; Governance controls table",
       "type": "command",
-      "claim": "The directory-setting update enables the feature by setting EnableMIPLabels to True.",
+      "claim": "The enablement request sets EnableMIPLabels to True.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/users/groups-assign-sensitivity-labels",
-      "quote": "Name = \"EnableMIPLabels\"\n     \t\t    Value = \"True\"",
+      "quote": "Name = \"EnableMIPLabels\" Value = \"True\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 81,
-      "where": "controls[3].note; Governance controls notes; What to check",
+      "n": 88,
+      "where": "controls[3].note; Governance controls prose; What to check",
       "type": "command",
-      "claim": "Execute-AzureAdLabelSync synchronises labels to Entra after container support is enabled.",
+      "claim": "After enabling group labelling, labels must be synchronised with Execute-AzureAdLabelSync.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites",
-      "quote": "Then run the following command to ensure your sensitivity labels can be used with Microsoft 365 groups:\n\nExecute-AzureAdLabelSync",
+      "source": "https://learn.microsoft.com/entra/identity/users/groups-assign-sensitivity-labels",
+      "quote": "Labels are synchronized to Microsoft Entra ID with the Execute-AzureAdLabelSync cmdlet in the Security & Compliance PowerShell module.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 82,
+      "n": 89,
       "where": "controls[4].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "An existing group's label can be set at Entra > Microsoft Entra ID > Groups > All groups > group > Properties > sensitivity label.",
+      "claim": "An existing group's label is set at Entra > Microsoft Entra ID > Groups > All groups > select the group > Properties > sensitivity label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/users/groups-assign-sensitivity-labels",
-      "quote": "From the All groups page, select the group that you want to label.\n5. On the selected group's page, select Properties and select a sensitivity label from the list.",
+      "quote": "Select Microsoft Entra ID. ... Select Groups. ... From the All groups page, select the group that you want to label. ... select Properties and select a sensitivity label from the list.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 83,
-      "where": "controls[4].api; controls[4].note; Governance controls table",
+      "n": 90,
+      "where": "controls[4].api; Governance controls table",
       "type": "command",
-      "claim": "PATCH /v1.0/groups/{id} updates a Microsoft 365 group's sensitivity label through assignedLabels.",
+      "claim": "PATCH /v1.0/groups/{id} can update a Microsoft 365 group's assignedLabels property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/group-update?view=graph-rest-1.0",
-      "quote": "assignedLabels ... The list of sensitivity label pairs (label ID, label name) associated with a Microsoft 365 group or a cloud security group. Requires a Microsoft Entra ID P1 license. This property can be specified during group creation or update.",
+      "quote": "PATCH /groups/{id} ... assignedLabels ... This property can be specified during group creation or update.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 84,
+      "n": 91,
       "where": "controls[4].note; Governance controls table",
       "type": "role",
-      "claim": "Group-label assignment requires the group owner or at least Groups Administrator.",
+      "claim": "The user assigning a Microsoft 365 group label must be the group owner or at least a Groups Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/users/groups-assign-sensitivity-labels",
       "quote": "The user must be the group owner or at least a Groups Administrator.",
@@ -950,10 +1027,10 @@
       "fix": null
     },
     {
-      "n": 85,
+      "n": 92,
       "where": "controls[4].note; Governance controls table",
       "type": "role",
-      "claim": "Graph updates to Microsoft 365 group assignedLabels require delegated permissions and a supported administrator role.",
+      "claim": "For Microsoft 365 groups, Graph assignedLabels updates require delegated permissions and a supported administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/group-update?view=graph-rest-1.0",
       "quote": "For Microsoft 365 groups, this property can be updated only in delegated scenarios where the caller requires both the Microsoft Graph permission and a supported administrator role.",
@@ -961,21 +1038,21 @@
       "fix": null
     },
     {
-      "n": 86,
+      "n": 93,
       "where": "controls[5].ui; Governance controls table",
       "type": "admin-path",
       "claim": "Copilot label-based DLP setup starts at Purview > Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Go to Data Loss Prevention > Policies and select + Create policy.\n3. Select the Custom template, then Custom policy.\n4. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on.",
+      "quote": "Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on.",
       "severity": "minor",
-      "fix": "Extend controls[5].ui.path and the corresponding rendered route to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. The existing route reaches the correct policy wizard but stops at location selection rather than the label condition described in its note."
+      "fix": "Extend controls[5].ui.path and its rendered route to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. The existing path reaches the correct wizard but stops before the label condition."
     },
     {
-      "n": 87,
+      "n": 94,
       "where": "controls[5].api; Governance controls table",
       "type": "command",
-      "claim": "New-DlpComplianceRule with Policy, AdvancedRule and RestrictAccess ExcludeContentProcessing=Block excludes labelled content from Copilot processing.",
+      "claim": "New-DlpComplianceRule with -Policy, -AdvancedRule and -RestrictAccess specifying ExcludeContentProcessing=Block creates the label-based Copilot blocking rule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
       "quote": "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})",
@@ -983,54 +1060,54 @@
       "fix": null
     },
     {
-      "n": 88,
+      "n": 95,
       "where": "controls[5].note; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Copilot DLP rule uses Content contains > Sensitivity labels.",
+      "type": "applicability",
+      "claim": "The Copilot location uses Content contains > Sensitivity labels to select labelled content to exclude.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Content contains > Sensitivity labels condition to exclude items from being processed.",
+      "quote": "Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 89,
+      "n": 96,
       "where": "controls[5].note; Governance controls table",
       "type": "licensing",
-      "claim": "Configuring label-based Copilot DLP requires an E5 licence.",
+      "claim": "The tenant needs E5 to configure the Copilot sensitivity-label DLP control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Your tenant must have an E5 license to configure the following DLP controls ... Content contains > Sensitivity labels",
+      "quote": "Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location",
       "severity": null,
       "fix": null
     },
     {
-      "n": 90,
-      "where": "controls[0].note; Governance controls notes",
+      "n": 97,
+      "where": "controls[0].note; Governance controls prose",
       "type": "role",
-      "claim": "Information Protection role groups provide permissions for creating and managing labels.",
+      "claim": "Information Protection role groups or Sensitivity Label Administrator provide label creation and management permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
-      "quote": "You can use the following role groups:\n\n- Information Protection\n- Information Protection Admins\n- Information Protection Analysts\n- Information Protection Investigators\n- Information Protection Readers",
+      "quote": "Alternatively to using the default role groups, you can create a new role group and add the Sensitivity Label Administrator role to this group.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 91,
-      "where": "Governance controls notes",
+      "n": 98,
+      "where": "Governance controls prose",
       "type": "role",
-      "claim": "Sensitivity Label Administrator is an alternative role, with Sensitivity Label Reader for read-only access.",
+      "claim": "Sensitivity Label Reader is the read-only role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
-      "quote": "you can create a new role group and add the Sensitivity Label Administrator role to this group. For a read-only role, use Sensitivity Label Reader.",
+      "quote": "For a read-only role, use Sensitivity Label Reader.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 92,
-      "where": "Governance controls notes",
+      "n": 99,
+      "where": "Governance controls prose",
       "type": "role",
-      "claim": "Compliance Administrator, Compliance Data Administrator and Security Administrator role groups are alternatives.",
+      "claim": "Compliance Administrator, Compliance Data Administrator and Security Administrator role groups are alternative routes to label management permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
       "quote": "Another option is to add users to the Compliance Data Administrator, Compliance Administrator, or Security Administrator role group.",
@@ -1038,10 +1115,10 @@
       "fix": null
     },
     {
-      "n": 93,
-      "where": "Governance controls notes",
+      "n": 100,
+      "where": "Governance controls prose",
       "type": "role",
-      "claim": "The label-management roles are not required merely to apply labels in apps.",
+      "claim": "Those administrative permissions are not required to apply labels in apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
       "quote": "These permissions are required only to create and configure sensitivity labels and their label policies. They are not required to apply the labels in apps or services.",
@@ -1049,10 +1126,10 @@
       "fix": null
     },
     {
-      "n": 94,
-      "where": "Governance controls notes",
+      "n": 101,
+      "where": "Governance controls prose",
       "type": "behaviour",
-      "claim": "A label must be published before users can select it for application.",
+      "claim": "A label must be published before users can select it to apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
       "quote": "Until you publish your labels, they won't be available to select in apps or for services. To publish the labels, they must be added to a label policy.",
@@ -1060,10 +1137,10 @@
       "fix": null
     },
     {
-      "n": 95,
-      "where": "Governance controls notes",
+      "n": 102,
+      "where": "Governance controls prose",
       "type": "behaviour",
-      "claim": "Users in the same organisation can see the name of an applied label even if it is not published to them.",
+      "claim": "Users in the same organisation can see an applied label's name even when it is not published to them.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels",
       "quote": "All users in the same organization can see the name of a sensitivity label applied to content, even if that label isn't published to them.",
@@ -1071,10 +1148,10 @@
       "fix": null
     },
     {
-      "n": 96,
-      "where": "Governance controls notes",
+      "n": 103,
+      "where": "Governance controls prose",
       "type": "behaviour",
-      "claim": "Changes involving group membership can take 24 to 48 hours.",
+      "claim": "Changes depending on group population or membership can take 24 to 48 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
       "quote": "for configurations that depend on populating a new group and group membership changes, or network replication latency and bandwidth restrictions, these changes might take 24-48 hours.",
@@ -1082,10 +1159,21 @@
       "fix": null
     },
     {
-      "n": 97,
-      "where": "Governance controls notes",
+      "n": 104,
+      "where": "Governance controls prose",
       "type": "behaviour",
-      "claim": "Label publishing scope does not necessarily determine access to protected content.",
+      "claim": "Azure Rights Management does not support non-mail-enabled security groups or exclusions for protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+      "quote": "Azure Rights Management doesn't support non-email-enabled security groups or exclusions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 105,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "Label publishing policy scope does not necessarily determine access to protected content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
       "quote": "the publishing policy scope doesn't necessarily determine who can access protected content.",
@@ -1093,32 +1181,10 @@
       "fix": null
     },
     {
-      "n": 98,
-      "where": "Governance controls notes",
+      "n": 106,
+      "where": "Governance controls prose",
       "type": "behaviour",
-      "claim": "Azure Rights Management does not support non-mail-enabled security groups for protection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
-      "quote": "Azure Rights Management doesn't support non-email-enabled security groups or exclusions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 99,
-      "where": "Governance controls notes",
-      "type": "behaviour",
-      "claim": "Azure Rights Management does not support publishing-policy exclusions for protection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
-      "quote": "Azure Rights Management doesn't support non-email-enabled security groups or exclusions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 100,
-      "where": "Governance controls notes",
-      "type": "behaviour",
-      "claim": "Changes to a published label's group settings do not automatically update already-labelled groups.",
+      "claim": "Later changes to a published label's group settings are not automatically applied to already-labelled groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/users/groups-assign-sensitivity-labels",
       "quote": "When you make changes to group settings for a published label in the Microsoft Purview portal, those policy changes aren't automatically applied on the labeled groups.",
@@ -1126,49 +1192,49 @@
       "fix": null
     },
     {
-      "n": 101,
-      "where": "Governance controls notes",
+      "n": 107,
+      "where": "Governance controls prose",
       "type": "behaviour",
-      "claim": "Sensitivity-labelling activity can be audited in the audit log.",
+      "claim": "Sensitivity labelling activity is recorded in audit logs.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
-      "quote": "| Audit sensitivity labeling in my organization | Audit log activities - Sensitivity label activities |",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "three new audit events are available for monitoring sensitivity labels that are applied to documents in SharePoint and OneDrive: - Applied sensitivity label to file - Changed sensitivity label applied to file - Removed sensitivity label from file",
       "severity": null,
       "fix": null
     },
     {
-      "n": 102,
-      "where": "Governance controls notes",
+      "n": 108,
+      "where": "Governance controls prose",
       "type": "behaviour",
-      "claim": "Information Protection reports show label usage.",
+      "claim": "Information Protection reports show sensitivity label usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
-      "quote": "Monitor and understand how sensitivity labels are being used in my organization ... view the information protection reports from the Microsoft Purview portal",
+      "quote": "Monitor and understand how sensitivity labels are being used in my organization | Reports overview Additionally, view the information protection reports from the Microsoft Purview portal",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-16T07:12:17.435Z",
+    "at": "2026-12-25T10:35:56.480Z",
     "summary": {
       "links": 17,
-      "unreachable": 0,
+      "unreachable": 10,
       "uiPaths": 5,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 6,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 4,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/purview/sensitivity-labels",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/create-sensitivity-labels",
@@ -1177,8 +1243,8 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-labelpolicy?view=exchange-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label?view=exchange-ps",
@@ -1207,8 +1273,8 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/sensitivity-labels-loop",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
@@ -1217,33 +1283,33 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/configure-meetings-three-tiers-protection",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/users/groups-assign-sensitivity-labels",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/group-update?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1289,9 +1355,9 @@
         "side": "api",
         "governs": "Which users see which labels, and default label settings",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-labelpolicy?view=exchange-ps",
-        "reachable": true,
+        "reachable": false,
         "token": "New-LabelPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
@@ -1321,16 +1387,16 @@
         "side": "api",
         "governs": "Whether labels can be applied to Microsoft 365 groups, teams and sites",
         "docs": "https://learn.microsoft.com/entra/identity/users/groups-assign-sensitivity-labels",
-        "reachable": true,
+        "reachable": false,
         "token": "Update-MgBetaDirectorySetting",
-        "found": true
+        "found": false
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "The sensitivity label applied to a Microsoft 365 group",
         "docs": "https://learn.microsoft.com/entra/identity/users/groups-assign-sensitivity-labels",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Microsoft Entra ID",
           "Groups",
@@ -1339,23 +1405,30 @@
           "Properties",
           "sensitivity label"
         ],
-        "missing": []
+        "missing": [
+          "Microsoft Entra ID",
+          "Groups",
+          "All groups",
+          "select the group",
+          "Properties",
+          "sensitivity label"
+        ]
       },
       {
         "index": 4,
         "side": "api",
         "governs": "The sensitivity label applied to a Microsoft 365 group",
         "docs": "https://learn.microsoft.com/graph/api/group-update?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/groups",
-        "found": true
+        "found": false
       },
       {
         "index": 5,
         "side": "ui",
         "governs": "Whether Copilot may process items carrying chosen labels",
         "docs": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Data Loss Prevention",
           "Policies",
@@ -1365,16 +1438,24 @@
           "Locations",
           "Microsoft Copilot, Copilot Chat, and Copilot Cowork"
         ],
-        "missing": []
+        "missing": [
+          "Data Loss Prevention",
+          "Policies",
+          "+ Create policy",
+          "Custom",
+          "Custom policy",
+          "Locations",
+          "Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+        ]
       },
       {
         "index": 5,
         "side": "api",
         "governs": "Whether Copilot may process items carrying chosen labels",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
-        "reachable": true,
+        "reachable": false,
         "token": "New-DlpComplianceRule",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1426,6 +1507,12 @@
       "date": "2026-12-16",
       "status": "held",
       "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-16",
+      "status": "verified-with-gaps",
+      "version": 5,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Microsoft 365 admin center usage reports: what do they show, who sees names and what do they cost?",
   "status": "verified",
-  "date": "2026-12-16",
+  "date": "2026-12-25",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,19 +15,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 81,
-    "confirmed": 81,
+    "claims": 82,
+    "confirmed": 82,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The documented report routes, privacy controls, reporting roles and API calls are supported by Microsoft Learn. The page accurately preserves the preview history limits, deleted-user exception and version-specific government-cloud availability.",
+  "summary": "The page passes: Microsoft's documentation supports the reporting routes, privacy setting, role assignments and report limitations. All cited pages opened successfully in this check, including those the pre-check could not fetch.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What it is",
+      "where": "summary",
       "type": "behaviour",
       "claim": "Microsoft 365 admin center usage reports show how people use Microsoft 365 services, including Copilot.",
       "status": "supported",
@@ -38,9 +38,163 @@
     },
     {
       "n": 2,
-      "where": "What it is: opening paragraph",
+      "where": "summary",
+      "type": "admin-path",
+      "claim": "The usage dashboards are under Reports > Usage in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "In the navigation menu, select Reports. If you don't see Reports, select Show all, and then select Reports. ... Select Usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The name-concealing setting is at Microsoft 365 admin center > Settings > Org Settings > Services > Reports > Conceal user, group, and site names in all reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "Select Org Settings. ... On the Services tab, select Reports. ... In the Reports panel, uncheck the checkbox next to Conceal user, group, and site names in all reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "PATCH /v1.0/admin/reportSettings updates the tenant's usage-report privacy setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-1.0",
+      "quote": "Update tenant-level settings for Microsoft 365 reports. ... PATCH https://graph.microsoft.com/v1.0/admin/reportSettings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "controls[0].note",
+      "type": "role",
+      "claim": "Global administrators can change the name-concealing setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "Global administrators can update the settings to display concealed information if your organization's privacy practices allow it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "The PATCH request body sets displayConcealedNames, with true concealing identifying information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-1.0",
+      "quote": "displayConcealedNames | Boolean | If set to true, all reports conceal user information such as usernames, groups, and sites. If false, all reports show identifiable information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "controls[0].note",
+      "type": "applicability",
+      "claim": "The conceal setting also applies to Microsoft Graph usage reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "This setting also applies to the Microsoft 365 usage reports in Microsoft Graph and Power BI and to the usage reports in Microsoft Teams Admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "controls[0].note",
+      "type": "applicability",
+      "claim": "The conceal setting also applies to Power BI usage reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "This setting also applies to the Microsoft 365 usage reports in Microsoft Graph and Power BI and to the usage reports in Microsoft Teams Admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[0].note",
+      "type": "applicability",
+      "claim": "The conceal setting also applies to Teams admin center usage reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+      "quote": "This setting gets applied both to the usage reports in Microsoft 365 admin center as well as Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Reporting roles can be assigned at Microsoft Entra admin center > Identity > Users > All users > user > Assigned roles > Add assignment > role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/reportroot-authorization",
+      "quote": "Expand the Identity menu > Users > select All users. ... Select the user. ... Choose Assigned roles, and then Add assignment. ... Select the appropriate role, and click Add.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments creates the Microsoft Entra role assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "Create a role assignment for the directory provider: ... POST /roleManagement/directory/roleAssignments ... POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[1].note",
+      "type": "role",
+      "claim": "Privileged Role Administrator is the least privileged role the Graph reference names for the role-assignment operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "For delegated access using work or school accounts, the signed-in user must be assigned a supported Microsoft Entra role or a custom role ... Privileged Role Administrator is the least privileged role supported for this operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The role-assignment body uses roleDefinitionId to identify the reporting role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "roleDefinitionId can be either the service-wide template Id or the directory-specific roleDefinitionId.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The role-assignment body uses principalId to identify the user receiving the role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "principalId | String | Required. Identifier of the principal to which the assignment is granted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "Setting directoryScopeId to / makes the role assignment tenant-wide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "For the directory (Microsoft Entra ID) provider, this property supports the following formats: - / for tenant-wide scope",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "Reports identify heavy and light service use to inform Microsoft 365 licensing decisions.",
+      "claim": "Usage reports can show who uses a service most and who barely uses it and might not need a Microsoft 365 license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
       "quote": "For example, you can see who uses a service to the fullest extent and who barely uses it and might not need a Microsoft 365 license.",
@@ -48,32 +202,43 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "What it is: How they work, first bullet",
+      "n": 17,
+      "where": "What it is: How they work",
       "type": "admin-path",
-      "claim": "Reports > Usage > View more on a service card opens that service's report tabs.",
+      "claim": "Selecting View more on a service card opens that service's report details.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Select Usage.\nSelect View more from the at-a-glance activity card for a service (such as email or OneDrive) to see the report details page. On that page, different reports for the service are provided in tabs.",
+      "quote": "Select View more from the at-a-glance activity card for a service (such as email or OneDrive) to see the report details page.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 4,
-      "where": "What it is: reporting periods",
+      "n": 18,
+      "where": "What it is: How they work",
+      "type": "behaviour",
+      "claim": "Different reports for a service are provided in tabs on its report details page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "On that page, different reports for the service are provided in tabs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What it is: How they work",
       "type": "behaviour",
       "claim": "Usage reports generally cover the last 7, 30, 90 and 180 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Usage reports are generally available for the last 7, 30, 90, and 180 days.",
+      "quote": "Usage reports are generally available for the last 7, 30, 90, and 180 days. For details about specific report availability, see the individual usage report articles.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 5,
-      "where": "What it is: reporting periods; Risks and limits: Data lags",
+      "n": 20,
+      "where": "What it is: How they work",
       "type": "behaviour",
-      "claim": "Reports typically become available within 24 to 72 hours but can take several days.",
+      "claim": "Reports typically become available within 24 to 72 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
       "quote": "The reports typically become available within 24 to 72 hours, but might sometimes take several days to become available.",
@@ -81,8 +246,19 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What it is: reporting periods",
+      "n": 21,
+      "where": "What it is: How they work",
+      "type": "behaviour",
+      "claim": "Reports sometimes take several days to become available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "The reports typically become available within 24 to 72 hours, but might sometimes take several days to become available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What it is: How they work",
       "type": "behaviour",
       "claim": "The Copilot usage report offers 7, 28, 90 or 180 days.",
       "status": "supported",
@@ -92,8 +268,8 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What it is: reporting periods",
+      "n": 23,
+      "where": "What it is: How they work",
       "type": "behaviour",
       "claim": "The Copilot Credits report offers 7 or 30 days.",
       "status": "supported",
@@ -103,43 +279,43 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What it is: Copilot report routes",
+      "n": 24,
+      "where": "What it is: How they work",
       "type": "admin-path",
-      "claim": "The Copilot usage route is Reports > Usage, then Microsoft Copilot > Copilot under Reports, then Usage.",
+      "claim": "The Copilot usage report route is Reports > Usage, then Microsoft Copilot under Reports, then Copilot, then the Usage tab.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
-      "quote": "On the Usage page, under Reports, select Microsoft Copilot, and then select Copilot.\nOn the report page, select the Usage tab to view adoption and usage metrics.",
+      "quote": "On the Usage page, under Reports, select Microsoft Copilot, and then select Copilot. ... On the report page, select the Usage tab to view adoption and usage metrics.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What it is: Copilot report routes; What to check",
+      "n": 25,
+      "where": "What it is: How they work",
       "type": "admin-path",
-      "claim": "The Credits route is Reports > Usage, then Microsoft Copilot > Credits under Reports.",
+      "claim": "The Copilot Credits report route is Reports > Usage, then Microsoft Copilot under Reports, then Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
-      "quote": "On the Usage page, under Reports, select Microsoft Copilot, and then select Credits.",
+      "quote": "Select Usage. ... On the Usage page, under Reports, select Microsoft Copilot, and then select Credits.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What it is: Copilot report routes",
+      "n": 26,
+      "where": "What it is: How they work",
       "type": "admin-path",
-      "claim": "The reporting-options article instead describes Microsoft Copilot > Usage after Reports > Usage.",
+      "claim": "Microsoft's reporting-options article instead describes selecting Microsoft Copilot > Usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
-      "quote": "To view reports, go to Reports > Usage.\nSelect Microsoft Copilot > Readiness or Usage:",
+      "quote": "To view reports, go to Reports > Usage. ... Select Microsoft Copilot > Readiness or Usage:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What it is: report metrics; Cost and licensing",
-      "type": "licensing",
-      "claim": "Enabled users in the Copilot usage report are unique users with Microsoft Copilot licences.",
+      "n": 27,
+      "where": "What it is: How they work",
+      "type": "behaviour",
+      "claim": "The Copilot usage report shows enabled users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
       "quote": "Enabled Users shows the total number of unique users in your organization with Microsoft Copilot licenses over the selected timeframe.",
@@ -147,21 +323,21 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What it is: report metrics; Why it matters",
+      "n": 28,
+      "where": "What it is: How they work",
       "type": "behaviour",
-      "claim": "The usage report shows active users.",
+      "claim": "The Copilot usage report shows active users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
-      "quote": "In the Adoption section, Adoption by app shows enabled users and active users of Copilot in Microsoft 365 apps.",
+      "quote": "Active Users shows the total number of enabled users in your organization who tried a user-initiated Microsoft Copilot feature, in one or more apps in Microsoft 365 over the selected timeframe.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What it is: report metrics",
+      "n": 29,
+      "where": "What it is: How they work",
       "type": "behaviour",
-      "claim": "The usage report shows prompts submitted.",
+      "claim": "The Copilot usage report shows prompts submitted.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
       "quote": "Total prompts submitted shows the total number of prompts users sent to Microsoft Copilot Chat during the selected time frame.",
@@ -169,21 +345,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What it is: Credits report metrics; Why it matters",
+      "n": 30,
+      "where": "What it is: How they work",
       "type": "behaviour",
-      "claim": "The Credits report shows credits used per user for Copilot pay-as-you-go billing policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
-      "quote": "This report gives you visibility into credits used for your Microsoft Copilot pay-as-you-go billing policies.\nCredits used per user, per agent, per billing policy, and per agent-user pair",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What it is: Credits report metrics; Why it matters",
-      "type": "behaviour",
-      "claim": "The Credits report shows credits used per agent.",
+      "claim": "The Copilot Credits report shows credits used per user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
       "quote": "Credits used per user, per agent, per billing policy, and per agent-user pair",
@@ -191,10 +356,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What it is: Credits report metrics",
+      "n": 31,
+      "where": "What it is: How they work",
       "type": "behaviour",
-      "claim": "The Credits report shows credits used per billing policy.",
+      "claim": "The Copilot Credits report shows credits used per agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
       "quote": "Credits used per user, per agent, per billing policy, and per agent-user pair",
@@ -202,10 +367,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What it is: Credits report metrics",
+      "n": 32,
+      "where": "What it is: How they work",
       "type": "behaviour",
-      "claim": "The Credits report shows credits used per agent-user pair.",
+      "claim": "The Copilot Credits report shows credits used per billing policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
       "quote": "Credits used per user, per agent, per billing policy, and per agent-user pair",
@@ -213,65 +378,43 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What it is: Other Copilot reporting sources",
+      "n": 33,
+      "where": "What it is: How they work",
       "type": "behaviour",
-      "claim": "Microsoft lists the Microsoft 365 admin center as one of four main Copilot reporting sources.",
+      "claim": "The Copilot Credits report shows credits used per agent-user pair.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
-      "quote": "Microsoft Copilot offers four main sources for usage reports.\nMicrosoft 365 admin center: Provides readiness and usage reports focused on license eligibility, adoption, and basic usage metrics.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
+      "quote": "Credits used per user, per agent, per billing policy, and per agent-user pair",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What it is: Other Copilot reporting sources",
-      "type": "behaviour",
-      "claim": "Viva Insights Copilot Analytics provides the Copilot Dashboard as another reporting source.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
-      "quote": "Viva Insights Copilot Analytics: Offers comprehensive Copilot analytics through the Copilot Dashboard and Advanced Insights Analyst workbench for detailed metrics and custom reporting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What it is: Other Copilot reporting sources; Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft Purview audit logs are a separate Copilot reporting source.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
-      "quote": "Microsoft Purview audit logs: Delivers detailed audit logs of all Copilot activities for compliance tracking and security auditing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What it is: Other Copilot reporting sources",
-      "type": "behaviour",
-      "claim": "Power Platform and Copilot Studio analytics are the fourth reporting source.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
-      "quote": "Power Platform & Copilot Studio Analytics: Provides consumption metrics for Copilot agents and detailed analytics on agent performance.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What it is: Other Copilot reporting sources",
+      "n": 34,
+      "where": "What it is: How they work",
       "type": "applicability",
-      "claim": "Viva Feature Access Management governs access to the Copilot Dashboard.",
+      "claim": "The Copilot Credits report covers Microsoft Copilot pay-as-you-go billing policies.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Turning this control off disables the entire app, which includes the Microsoft Copilot Dashboard, Copilot Analytics reports, and advanced analysis and admin tools.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
+      "quote": "This report gives you visibility into credits used for your Microsoft Copilot pay-as-you-go billing policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What it is: identifying detail; Why it matters; Risks and limits",
+      "n": 35,
+      "where": "What it is: How they work",
+      "type": "behaviour",
+      "claim": "Usage reports contain information about users, groups and sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "The organization setting that hides or shows this information applies to the following properties: ... User IDs, Usernames, and User principal names ... Site IDs and Site URLs ... Group IDs and Group names",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What it is: How they work",
       "type": "default",
-      "claim": "Usage reports hide usernames, display names, groups and sites by default.",
+      "claim": "By default, all usage reports hide usernames, display names, groups and sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
       "quote": "By default, all reports hide user information such as usernames, display names, groups, and sites to help companies support local privacy laws.",
@@ -279,65 +422,65 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "controls[0].note; Why it matters; Governance controls",
-      "type": "role",
-      "claim": "Global Administrators can change the setting to display concealed information.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Global administrators can update the settings to display concealed information if your organization's privacy practices allow it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "summary; controls[0].scope; Why it matters",
-      "type": "applicability",
-      "claim": "The conceal-names control is one tenant-level organisation setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-1.0",
-      "quote": "Update tenant-level settings for Microsoft 365 reports.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].note; Why it matters; Risks and limits",
-      "type": "applicability",
-      "claim": "The organisation setting applies to Microsoft Graph usage reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "This setting also applies to the Microsoft 365 usage reports in Microsoft Graph and Power BI and to the usage reports in Microsoft Teams Admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[0].note; Why it matters; Risks and limits",
-      "type": "applicability",
-      "claim": "The organisation setting applies to Power BI usage reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "This setting also applies to the Microsoft 365 usage reports in Microsoft Graph and Power BI and to the usage reports in Microsoft Teams Admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[0].note; Why it matters; Risks and limits",
-      "type": "applicability",
-      "claim": "The organisation setting also applies to Teams admin center usage reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "This setting also applies to the Microsoft 365 usage reports in Microsoft Graph and Power BI and to the usage reports in Microsoft Teams Admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Why it matters; Risks and limits: Names are hidden by default",
+      "n": 37,
+      "where": "What it is: Other Copilot reporting sources",
       "type": "behaviour",
-      "claim": "Concealing names also anonymises identifying information in report exports.",
+      "claim": "Microsoft lists four main reporting sources: Microsoft 365 admin center, Viva Insights Copilot Analytics, Microsoft Purview audit logs, and Power Platform and Copilot Studio Analytics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
+      "quote": "Microsoft Copilot offers four main sources for usage reports. ... Microsoft 365 admin center ... Viva Insights Copilot Analytics ... Microsoft Purview audit logs ... Power Platform & Copilot Studio Analytics",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What it is: Other Copilot reporting sources",
+      "type": "applicability",
+      "claim": "Viva Insights Copilot Analytics includes the Copilot Dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
+      "quote": "Viva Insights Copilot Analytics: Offers comprehensive Copilot analytics through the Copilot Dashboard and Advanced Insights Analyst workbench for detailed metrics and custom reporting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What it is: Other Copilot reporting sources",
+      "type": "applicability",
+      "claim": "Viva Feature Access Management governs access to the Copilot Dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level using the Viva Insights web app feature access management control ... Turning this control off disables the entire app, which includes the Microsoft Copilot Dashboard",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The Copilot usage report shows adoption by app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
+      "quote": "In the Adoption section, Adoption by app shows enabled users and active users of Copilot in Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "The Copilot Credits report makes metered agent usage by users without a Microsoft Copilot licence visible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
+      "quote": "The Credits used metric shows the total credits used from interactions by users in your organization who don't have a Microsoft Copilot license and are interacting with agents in Copilot Chat that spin the Copilot Studio meter",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Keeping names concealed makes identifying information in report exports anonymous.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
       "quote": "The Global administrator can hide identifiable information (using MD5 hashes) such as display name, group name, email, and Microsoft Entra user ID in the report and its export.",
@@ -345,21 +488,54 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Cost and licensing: first paragraph",
-      "type": "absence",
-      "claim": "The usage reports overview lists viewing roles but no separate viewing licence.",
+      "n": 43,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Changing the conceal setting exposes identifiable usage at tenant scope.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 usage reports view license charge. Opened and read activity-reports, including Before you begin and View licensing information; these give roles and licence-assignment information, not a separate viewing licence or price.",
+      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-1.0",
+      "quote": "Update tenant-level settings for Microsoft 365 reports. ... If false, all reports show identifiable information.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Cost and licensing: first paragraph",
+      "n": 44,
+      "where": "Cost and licensing",
+      "type": "role",
+      "claim": "The usage reports overview lists roles needed to view reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "To view usage reports, you must have one of the following permissions:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The usage reports overview names no separate viewing licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 admin center usage reports viewing license charge prerequisites activity-reports. Opened https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports in full; its viewing prerequisites list roles, not a separate viewing licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The usage reports overview names no separate viewing charge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 admin center usage reports viewing license charge prerequisites activity-reports. Opened https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports in full; it names no separate charge for viewing reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Usage reports do not include perpetual licence models.",
+      "claim": "Usage reports do not include perpetual license models.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
       "quote": "Usage reports don't include perpetual license models.",
@@ -367,43 +543,65 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Why it matters; Cost and licensing: second paragraph",
-      "type": "cost",
-      "claim": "The Credits report covers consumption by users without a Microsoft Copilot licence using Copilot Chat agents that spin the Copilot Studio meter.",
+      "n": 48,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Copilot usage report counts users with Microsoft Copilot licences as enabled users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
-      "quote": "users in your organization who don't have a Microsoft Copilot license and are interacting with agents in Copilot Chat that spin the Copilot Studio meter during the selected time period.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
+      "quote": "Enabled Users shows the total number of unique users in your organization with Microsoft Copilot licenses over the selected timeframe.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 49,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The metered consumption described by the Copilot Credits report comes from agents in Copilot Chat that spin the Copilot Studio meter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
+      "quote": "The Credits used metric shows the total credits used ... by users ... who don't have a Microsoft Copilot license and are interacting with agents in Copilot Chat that spin the Copilot Studio meter",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "Risks and limits: Names are hidden by default",
       "type": "default",
-      "claim": "The Credits report anonymises Billing Policy ID along with user names under the same privacy setting.",
+      "claim": "The Copilot Credits report conceals Billing Policy ID under the same setting that conceals user names.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
-      "quote": "By default, the Copilot credits report anonymizes the Billing Policy ID, just like the username and display name. Global administrators can change the settings to show or hide the Billing Policy ID.",
+      "quote": "By default, the Copilot credits report anonymizes the Billing Policy ID, just like the username and display name. ... Changes to this hidden data setting affect the username, display name, and Billing Policy ID.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 51,
       "where": "Risks and limits: The setting is a logged event",
       "type": "behaviour",
-      "claim": "Purview records changes as UpdateUsageReportsPrivacySetting, named Updated usage report privacy settings.",
+      "claim": "Microsoft Purview records changes to usage-report privacy settings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "| Updated usage report privacy settings | UpdateUsageReportsPrivacySetting | Admin updated privacy settings for usage reports. |",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "Showing identifiable user information is a logged event in the Microsoft Purview portal audit log.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 52,
+      "where": "Risks and limits: The setting is a logged event",
+      "type": "behaviour",
+      "claim": "The audit operation is UpdateUsageReportsPrivacySetting, with friendly name Updated usage report privacy settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "Updated usage report privacy settings | UpdateUsageReportsPrivacySetting | Admin updated privacy settings for usage reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
       "where": "Risks and limits: Role choice decides what a reader sees",
       "type": "role",
-      "claim": "Usage Summary Reports Reader sees no user details.",
+      "claim": "Usage Summary Reports Reader has no user details in admin center usage reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
       "quote": "Usage Summary Reports Reader (with no user details).",
@@ -411,10 +609,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 54,
       "where": "Risks and limits: Role choice decides what a reader sees",
       "type": "role",
-      "claim": "User Experience Success Manager sees no user details.",
+      "claim": "User Experience Success Manager has no user details in admin center usage reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
       "quote": "User Experience Success Manager (with no user details)",
@@ -422,10 +620,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 55,
       "where": "Risks and limits: Role choice decides what a reader sees",
       "type": "role",
-      "claim": "Global Reader has only tenant-level data in the Graph reports API.",
+      "claim": "Global Reader gets tenant-level data only in the Graph reports API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/reportroot-authorization",
       "quote": "The Global Reader and Usage Summary Reports Reader roles will only have access to tenant-level data, without visibility into detailed metrics.",
@@ -433,10 +631,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 56,
       "where": "Risks and limits: Role choice decides what a reader sees",
       "type": "role",
-      "claim": "Usage Summary Reports Reader has only tenant-level data in the Graph reports API.",
+      "claim": "Usage Summary Reports Reader gets tenant-level data only in the Graph reports API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/reportroot-authorization",
       "quote": "The Global Reader and Usage Summary Reports Reader roles will only have access to tenant-level data, without visibility into detailed metrics.",
@@ -444,10 +642,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 57,
       "where": "Risks and limits: Data lags",
       "type": "behaviour",
-      "claim": "Copilot activity typically becomes available in about 48 hours.",
+      "claim": "Copilot activity typically becomes available in the usage report within about 48 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
       "quote": "For Copilot activity on a given day, the report typically becomes available within 48 hours of the end of that day (in UTC).",
@@ -455,21 +653,32 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 58,
       "where": "Risks and limits: Data lags",
       "type": "behaviour",
-      "claim": "The Credits report needs manual refresh to show recent usage.",
+      "claim": "The Copilot Credits report does not automatically update for recent usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
-      "quote": "The report shows data up to today, but it doesn't automatically update if there's recent usage. To view the latest data, manually refresh the report.",
+      "quote": "The report shows data up to today, but it doesn't automatically update if there's recent usage.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risks and limits: Copilot Credits report history is short; What to check; Open questions",
+      "n": 59,
+      "where": "Risks and limits: Data lags",
       "type": "behaviour",
-      "claim": "During preview, the Credits report displays a maximum of 30 days of history.",
+      "claim": "Manually refreshing the Copilot Credits report shows the latest data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
+      "quote": "To view the latest data, manually refresh the report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risks and limits: Copilot Credits report history is short",
+      "type": "behaviour",
+      "claim": "During preview, the Copilot Credits report displays at most 30 days of history.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
       "quote": "During preview, the report displays a maximum of 30 days of Copilot Credits history.",
@@ -477,10 +686,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risks and limits: Copilot Credits report history is short; Open questions",
+      "n": 61,
+      "where": "Risks and limits: Copilot Credits report history is short",
       "type": "date",
-      "claim": "The documented preview report has no usage information before 3 May 2025.",
+      "claim": "The Copilot Credits report has no usage information from before 3 May 2025.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
       "quote": "In addition, usage information from before May 3, 2025, isn't available in the report.",
@@ -488,10 +697,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 62,
       "where": "Risks and limits: Alerts are report cards, not limits",
       "type": "behaviour",
-      "claim": "The Alerts card appears when a user consumes more than 3,000 credits in the past 30 days.",
+      "claim": "The Credits report displays an Alerts card when one or more users consume more than 3,000 credits in the past 30 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
       "quote": "The Alerts card is visible in the report when one or more users consume more than 3,000 credits in the past 30 days.",
@@ -499,43 +708,54 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 63,
       "where": "Risks and limits: Alerts are report cards, not limits",
       "type": "behaviour",
-      "claim": "A similar informational alert appears for consumption of 2,000 to 3,000 credits.",
+      "claim": "A similar Credits report alert appears when users consume 2,000 to 3,000 credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
-      "quote": "Select View Copilot credits details to see the user list and export it to CSV. If users consume 2,000 to 3,000 credits, a similar alert appears.",
+      "quote": "If users consume 2,000 to 3,000 credits, a similar alert appears.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 64,
+      "where": "Risks and limits: Alerts are report cards, not limits",
+      "type": "behaviour",
+      "claim": "The Credits report alerts are report cards rather than spending caps; spending caps are configured elsewhere.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
+      "quote": "Create, read, update, and delete spending policies that cap Copilot Credits consumption for an audience. ... Configure notify-only threshold alerts and manage their recipients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
       "where": "Risks and limits: Not every cloud has every report",
       "type": "availability",
-      "claim": "The overview lists Copilot Credits reporting as available only in the public cloud.",
+      "claim": "The usage reports overview lists the Copilot Credits report as available only in the public cloud.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "| Microsoft Copilot credits | Yes | N/A | N/A | N/A | N/A |",
+      "quote": "Report | Public | GCC | GCC-High | DoD | Microsoft 365 operated by 21Vianet ... Microsoft Copilot credits | Yes | N/A | N/A | N/A | N/A",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Risks and limits: Not every cloud has every report; What to check",
+      "n": 66,
+      "where": "Risks and limits: Not every cloud has every report",
       "type": "availability",
-      "claim": "Some reports, including Connectors, are not yet released in some clouds.",
+      "claim": "The overview lists other reports as not yet released in some clouds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "| Microsoft 365 Copilot Connectors usage | Yes | N/A^1^ | N/A^1^ | N/A^1^ | N/A^2^ |\nN/A^1^: The report will be released in the future.",
+      "quote": "Microsoft 365 Copilot Connectors usage | Yes | N/A^1^ | N/A^1^ | N/A^1^ | N/A^2^ ... N/A^1^: The report will be released in the future.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 67,
       "where": "Risks and limits: No per-user lookup",
       "type": "behaviour",
-      "claim": "An administrator cannot enter a user account and generate a list of the services that user uses and how much.",
+      "claim": "You cannot enter a user's account and generate a list of that user's service usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
       "quote": "You can't generate a report where you enter a user's account and then get a list of which services they're using and how much.",
@@ -543,18 +763,29 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 68,
       "where": "Risks and limits: No per-user lookup",
       "type": "behaviour",
-      "claim": "Administrators can sort service reports by user or export them to investigate usage.",
+      "claim": "Sorting a service report by user name is a documented way to investigate a specific user's usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "open the Mailbox usage report, and sort the users by name. If you have thousands of users, export the report to Excel, Power BI, or use the Microsoft Graph reports API.",
+      "quote": "Use the service reports to research to what extent a specific user is using the service. ... open the Mailbox usage report, and sort the users by name.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 69,
+      "where": "Risks and limits: No per-user lookup",
+      "type": "behaviour",
+      "claim": "Exporting a service report is a documented way to investigate usage when there are many users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "If you have thousands of users, export the report to Excel, Power BI, or use the Microsoft Graph reports API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
       "where": "Risks and limits: Deleted users disappear",
       "type": "behaviour",
       "claim": "Microsoft deletes a deleted user's usage data within 30 days.",
@@ -565,10 +796,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 71,
       "where": "Risks and limits: Deleted users disappear",
       "type": "behaviour",
-      "claim": "Usage chart totals still include deleted users for periods when they were active.",
+      "claim": "Usage chart totals still include deleted users for the periods when they were active.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
       "quote": "The usage chart totals still include deleted users for the periods they were active, but they don't appear in the User Details table.",
@@ -576,10 +807,10 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 72,
       "where": "Risks and limits: Deleted users disappear",
       "type": "behaviour",
-      "claim": "Selecting a particular day up to 28 days from the current date can still show the deleted user's usage in User Details.",
+      "claim": "Selecting a particular day up to 28 days from the current date can still show a deleted user's usage for that day in the User Details table.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
       "quote": "However, when you select a particular day (up to 28 days from the current date), the report shows the user's usage for that day in the User Details table.",
@@ -587,10 +818,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 73,
       "where": "Risks and limits: Copilot usage by Graph excludes unlicensed users",
       "type": "licensing",
-      "claim": "The Copilot usage API returns data only for users with a Microsoft 365 Copilot licence.",
+      "claim": "The Copilot usage API returns usage data only for users with a Microsoft 365 Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
       "quote": "This API only returns usage data for users who have a Microsoft 365 Copilot license. Unlicensed Copilot Chat usage data isn't available through Microsoft Graph reports APIs.",
@@ -598,208 +829,21 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "The Microsoft 365 admin center path is Settings > Org Settings > Services > Reports > Conceal user, group, and site names in all reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Select Org Settings.\nOn the Services tab, select Reports.\nIn the Reports panel, uncheck the checkbox next to Conceal user, group, and site names in all reports.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "PATCH /v1.0/admin/reportSettings updates tenant-level report privacy settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-1.0",
-      "quote": "PATCH https://graph.microsoft.com/v1.0/admin/reportSettings",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[0].note",
-      "type": "behaviour",
-      "claim": "The request body uses displayConcealedNames, with true concealing user information.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-1.0",
-      "quote": "displayConcealedNames | Boolean | If set to true, all reports conceal user information such as usernames, groups, and sites. If false, all reports show identifiable information.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Roles can be assigned to a user in Microsoft Entra admin center through Identity > Users > All users > user > Assigned roles > Add assignment > role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/reportroot-authorization",
-      "quote": "Expand the Identity menu > Users > select All users.\nSelect the user.\nChoose Assigned roles, and then Add assignment.\nSelect the appropriate role, and click Add.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[1].note",
-      "type": "role",
-      "claim": "Privileged Role Administrator is the least privileged role named by the Graph role-assignment reference.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-      "quote": "Privileged Role Administrator is the least privileged role supported for this operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[1].note",
-      "type": "behaviour",
-      "claim": "The role-assignment request body sets roleDefinitionId to identify the reporting role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-      "quote": "roleDefinitionId can be either the service-wide template Id or the directory-specific roleDefinitionId.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[1].note",
-      "type": "behaviour",
-      "claim": "The request body uses principalId to identify the user receiving the role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-      "quote": "principalId | String | Required. Identifier of the principal to which the assignment is granted.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[1].note",
-      "type": "behaviour",
-      "claim": "directoryScopeId set to / makes the role assignment tenant-wide.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-      "quote": "For the directory (Microsoft Entra ID) provider, this property supports the following formats: - / for tenant-wide scope",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
+      "n": 74,
       "where": "Governance controls: viewing roles",
       "type": "role",
-      "claim": "Global Administrator is one of the roles allowed to view usage reports.",
+      "claim": "The overview permits viewing by Global Administrator, Exchange Administrator, SharePoint Administrator, Usage Summary Reports Reader, Reports Reader, Teams Administrator, Teams Communications Administrator, User Experience Success Manager or AI Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "To view usage reports, you must have one of the following permissions:\n- Global Administrator",
+      "quote": "Global Administrator ... Exchange Administrator ... SharePoint Administrator ... Usage Summary Reports Reader ... Reports Reader ... Teams Administrator ... Teams Communications Administrator ... User Experience Success Manager ... AI Administrator",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 75,
       "where": "Governance controls: viewing roles",
       "type": "role",
-      "claim": "Exchange Administrator is one of the roles allowed to view usage reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "- Exchange Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Governance controls: viewing roles",
-      "type": "role",
-      "claim": "SharePoint Administrator is one of the roles allowed to view usage reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "- SharePoint Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Governance controls: viewing roles; What to check",
-      "type": "role",
-      "claim": "Usage Summary Reports Reader is one of the roles allowed to view usage reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "- Usage Summary Reports Reader (with no user details).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Governance controls: viewing roles; What to check",
-      "type": "role",
-      "claim": "Reports Reader is one of the roles allowed to view usage reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "- Reports Reader",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Governance controls: viewing roles",
-      "type": "role",
-      "claim": "Teams Administrator is one of the roles allowed to view usage reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "- Teams Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Governance controls: viewing roles",
-      "type": "role",
-      "claim": "Teams Communications Administrator is one of the roles allowed to view usage reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "- Teams Communications Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Governance controls: viewing roles",
-      "type": "role",
-      "claim": "User Experience Success Manager is one of the roles allowed to view usage reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "- User Experience Success Manager (with no user details)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Governance controls: viewing roles",
-      "type": "role",
-      "claim": "AI Administrator is one of the roles allowed to view usage reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "- AI Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Governance controls: least privilege recommendation; What to check",
-      "type": "role",
-      "claim": "Microsoft recommends using the role with the fewest permissions instead of Global Administrator where possible.",
+      "claim": "Microsoft recommends using the role with the fewest permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
       "quote": "Microsoft recommends that you use roles with the fewest permissions. Using roles with the fewest permissions helps improve security for your organization.",
@@ -807,10 +851,10 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Governance controls: Teams reference wording",
+      "n": 76,
+      "where": "Governance controls: Teams label",
       "type": "admin-path",
-      "claim": "The Teams reference calls the option Display concealed user, group, and site names in all reports.",
+      "claim": "The Teams reporting reference labels the privacy option Display concealed user, group, and site names in all reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
       "quote": "Select Reports, and then choose to Display concealed user, group, and site names in all reports.",
@@ -818,21 +862,21 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 77,
       "where": "Governance controls: API permissions",
       "type": "role",
-      "claim": "Reading the Copilot usage report API requires Reports.Read.All.",
+      "claim": "An API reader needs Reports.Read.All permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "| Delegated (work or school account) | Reports.Read.All | Not available. |\n| Application | Reports.Read.All | Not available. |",
+      "quote": "Delegated (work or school account) | Reports.Read.All | Not available. ... Application | Reports.Read.All | Not available.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
+      "n": 78,
       "where": "Governance controls: API permissions",
       "type": "role",
-      "claim": "Delegated API readers also require a supported limited administrator role.",
+      "claim": "For delegated report-reading calls, the signed-in user must also hold one of the limited administrator roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/reportroot-authorization",
       "quote": "In addition to the app having been granted the required permissions, the user must be a member of a Microsoft Entra ID limited administrator role.",
@@ -840,8 +884,8 @@
       "fix": null
     },
     {
-      "n": 75,
-      "where": "Governance controls: Copilot usage API call",
+      "n": 79,
+      "where": "Governance controls: Copilot usage API",
       "type": "command",
       "claim": "GET /v1.0/copilot/reports/getMicrosoft365CopilotUsageUserDetail(period='D7') reads the Copilot usage report.",
       "status": "supported",
@@ -851,143 +895,110 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 80,
       "where": "Governance controls: API permissions",
       "type": "role",
-      "claim": "ReportSettings.ReadWrite.All permits changing report settings.",
+      "claim": "ReportSettings.ReadWrite.All permission covers changing the Graph report setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-1.0",
-      "quote": "| Delegated (work or school account) | ReportSettings.ReadWrite.All | Not available. |\n| Application | ReportSettings.ReadWrite.All | Not available. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Open questions: report settings API national clouds",
-      "type": "availability",
-      "claim": "The v1.0 report settings update reference marks US Government L4 and L5 as unavailable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-1.0",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ❌ | ❌ | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "Open questions: report settings API national clouds",
-      "type": "availability",
-      "claim": "The beta report settings update reference marks US Government L4 and L5 as available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ✅ | ✅ | ✅ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "Cost and licensing: spending policies link; Risks and limits: Alerts are report cards, not limits",
-      "type": "cost",
-      "claim": "Spending policies, separate from Credits report alerts, can cap Copilot Credits consumption.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
-      "quote": "Create, read, update, and delete spending policies that cap Copilot Credits consumption for an audience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "Cost and licensing: first paragraph",
-      "type": "absence",
-      "claim": "The usage reports overview names no separate charge for viewing reports.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 usage reports view license charge. Opened and read activity-reports, including Before you begin and View licensing information; neither these sections nor the rest of the overview names a separate viewing charge.",
+      "quote": "Delegated (work or school account) | ReportSettings.ReadWrite.All | Not available. ... Application | ReportSettings.ReadWrite.All | Not available.",
       "severity": null,
       "fix": null
     },
     {
       "n": 81,
-      "where": "Why it matters: which apps",
-      "type": "behaviour",
-      "claim": "The Copilot usage report shows adoption by app.",
+      "where": "Open questions: report settings API clouds",
+      "type": "availability",
+      "claim": "The v1.0 report settings update reference lists US Government L4 and L5 as unavailable.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
-      "quote": "In the Adoption section, Adoption by app shows enabled users and active users of Copilot in Microsoft 365 apps.",
+      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-1.0",
+      "quote": "Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet ... ✅ | ❌ | ❌ | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Open questions: report settings API clouds",
+      "type": "availability",
+      "claim": "The beta report settings update reference lists US Government L4 and L5 as available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
+      "quote": "Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet ... ✅ | ✅ | ✅ | ✅",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-16T19:50:27.068Z",
+    "at": "2026-12-25T10:35:56.902Z",
     "summary": {
       "links": 13,
-      "unreachable": 0,
+      "unreachable": 12,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/reportroot-authorization",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-activities",
@@ -1001,7 +1012,7 @@
         "side": "ui",
         "governs": "Whether usage reports conceal user, group and site names",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Org Settings",
@@ -1009,23 +1020,29 @@
           "Reports",
           "Conceal user, group, and site names in all reports"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Org Settings",
+          "Services",
+          "Reports",
+          "Conceal user, group, and site names in all reports"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether usage reports conceal user, group and site names",
         "docs": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/admin/reportSettings",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which users can read usage reports (Microsoft Entra role assignment)",
         "docs": "https://learn.microsoft.com/graph/reportroot-authorization",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Identity",
           "Users",
@@ -1034,16 +1051,23 @@
           "Add assignment",
           "role"
         ],
-        "missing": []
+        "missing": [
+          "Identity",
+          "Users",
+          "All users",
+          "Assigned roles",
+          "Add assignment",
+          "role"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which users can read usage reports (Microsoft Entra role assignment)",
         "docs": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/roleManagement/directory",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1077,6 +1101,12 @@
       "date": "2026-12-06",
       "status": "verified-with-gaps",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-16",
+      "status": "verified",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

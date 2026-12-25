@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Monitor in the Power Platform admin center: how operational health of apps, flows and agents is measured and alerted",
   "status": "verified-with-gaps",
-  "date": "2026-12-16",
+  "date": "2026-12-25",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,65 +15,43 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 109,
-    "confirmed": 108,
+    "claims": 118,
+    "confirmed": 117,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 4
   },
-  "summary": "The controls, roles and limits are supported, including the export endpoint on the updated Microsoft page. Two minor corrections remain: flag Copilot Managed Runtime health metrics as preview in the introduction, and remove the managed-environment inventory checklist item that has no corresponding control row.",
+  "summary": "The page passes: the control paths, export endpoint, administrator requirements and numerical limits are supported by Microsoft documentation. Minor corrections should qualify maker access, flag the preview status of Copilot Managed Runtime metrics, cite the maker-monitoring reference and remove a checklist instruction without a corresponding control row. All eight cited pages opened successfully; the pre-check's HTTP 429 results did not indicate missing documentation.",
   "claims": [
     {
       "n": 1,
-      "where": "controls[0].ui",
+      "where": "controls[0].ui; Governance controls table; What to check",
       "type": "admin-path",
-      "claim": "Tenant-level analytics is enabled in Power Platform admin center under Manage > Tenant settings > Analytics > Tenant-level analytics > Enable.",
+      "claim": "Enable tenant-level analytics in Power Platform admin center at Manage > Tenant settings > Analytics > Tenant-level analytics > Enable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
-      "quote": "In the navigation pane, select Manage. ... In the Manage pane, select Tenant settings. ... select Analytics. ... In the Analytics pane, turn the Tenant-level analytics option to Enable.",
+      "quote": "In the navigation pane, select Manage. ... In the Manage pane, select Tenant settings. ... select Analytics. ... turn the Tenant-level analytics option to Enable.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "controls[0].api; Governance controls: What they do not do",
-      "type": "absence",
-      "claim": "An API or command for changing the tenant-level analytics switch is not documented.",
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Create an environment-scoped custom rule through Power Platform admin center > Monitor > Alerts > + Alert rule > Scope: Environment.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'tenant-level analytics' with Set-TenantSettings, Enable, PowerShell, Power Platform API and pac admin; also 'tenant-level analytics API enable'. Read tenant-level-analytics, list-tenantsettings, Set-TenantSettings and pac admin excerpts; no deciding property found.",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "In the navigation pane, select Monitor. ... select Alerts. ... Select + Alert rule ... In the Scope list, select Environment to monitor all items of a specific type",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "controls[1].ui",
+      "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "An environment-scoped rule is created in Power Platform admin center under Monitor > Alerts > + Alert rule > Scope: Environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "select Monitor. ... select Alerts. ... Select + Alert rule to create your new alert rule. ... In the Scope list, select Environment to monitor all items of a specific type",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "controls[1].api; Governance controls: What they do not do",
-      "type": "absence",
-      "claim": "An API for creating Monitor environment-scoped alert rules is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Platform Monitor alert rules create update delete API Dataverse table entity reference monitoringhub; 'Monitor' 'alert rules' 'Power Platform API' create. Read alerts, export, permission reference and msdyn_monitor; no applicable creation operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "A resource alert's review period is configured in Power Platform admin center under Monitor > product > resource > + New alert rule > Data review period.",
+      "claim": "Configure a resource rule's Data review period through Power Platform admin center > Monitor > product > resource > + New alert rule > Data review period.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
       "quote": "Go to Monitor, select the relevant product, and select the resource to open its resource pane. ... select + New alert rule. ... In Data review period, select 1 Hour.",
@@ -81,21 +59,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "controls[2].api",
-      "type": "absence",
-      "claim": "An API for configuring a Monitor resource alert and its hourly review period is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Platform Monitor alert rules create update delete API Dataverse table entity reference monitoringhub; 'Monitor' 'alert rules' API PowerShell CLI. Read alerts, export, permission reference and msdyn_monitor; no resource-alert configuration operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "controls[3].ui",
+      "n": 4,
+      "where": "controls[3].ui; Governance controls table; What to check",
       "type": "admin-path",
-      "claim": "Rules are managed in Power Platform admin center under Monitor > Alerts > Alert rules using the Status toggle or More user actions.",
+      "claim": "Manage rules through Power Platform admin center > Monitor > Alerts > Alert rules > Status toggle or More user actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
       "quote": "Manage your existing alert rules in the Alert rules tab. Use the More user actions icon to see options for editing or deleting your alert rule. Turn your alert rule on or off by using the toggle in the Status column.",
@@ -103,21 +70,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "controls[3].api",
-      "type": "absence",
-      "claim": "An API for enabling, disabling, editing or deleting these Monitor alert rules is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Platform Monitor alert rules create update delete API Dataverse table entity reference monitoringhub. Read alerts, permission reference and msdyn_monitor; the table documents no connection to Monitor health alerts, and no applicable management operation was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "controls[4].ui",
+      "n": 5,
+      "where": "controls[4].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Connector notifications are selected in Power Platform admin center under Monitor > Alerts > + Alert rule > Notification type > Connector or Email and connector.",
+      "claim": "Opt a custom rule into connector notifications through Power Platform admin center > Monitor > Alerts > + Alert rule > Notification type > Connector or Email and connector.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
       "quote": "Go to Monitor > Alerts. ... Create a custom alert rule. ... In the Notification type dropdown, select one of these options: ... Connector ... Email and connector",
@@ -125,10 +81,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "controls[4].api",
+      "n": 6,
+      "where": "controls[4].api; Governance controls table",
       "type": "command",
-      "claim": "The Power Platform for Admins V2 connector's When an alert fires trigger routes custom alerts through Power Automate.",
+      "claim": "The Power Platform for Admins V2 connector's When an alert fires trigger routes custom alerts through Power Automate to connector-backed destinations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
       "quote": "Use the When an alert fires trigger on the Power Platform for Admins V2 connector to route custom alert notifications through Power Automate to any supported connector-backed destination.",
@@ -136,21 +92,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "controls[5].ui",
-      "type": "absence",
-      "claim": "An admin UI for exporting these daily Monitor metric aggregates is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Monitor metrics' 'export' 'UI' 'admin center'. Read monitor-data-export, including its PowerShell, CLI and preferred REST client methods; no admin-center export path found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "controls[5].api",
+      "n": 7,
+      "where": "controls[5].api; Governance controls table",
       "type": "command",
-      "claim": "Daily aggregates are exported with POST https://api.powerplatform.com/monitoringhub/environments/{environmentId}/resourceType/{resourceType}/resourceSubType/{resourceSubType}/exports/metrics?api-version=1.",
+      "claim": "Export daily aggregates with POST https://api.powerplatform.com/monitoringhub/environments/{environmentId}/resourceType/{resourceType}/resourceSubType/{resourceSubType}/exports/metrics?api-version=1.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
       "quote": "POST https://api.powerplatform.com/monitoringhub/environments/{environmentId}/resourceType/{resourceType}/resourceSubType/{resourceSubType}/exports/metrics?api-version=1",
@@ -158,10 +103,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "controls[6].ui",
+      "n": 8,
+      "where": "controls[6].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "A Copilot Managed Runtime app alert is configured in Microsoft 365 admin center under Apps > Monitor > + New alert > Select resource > app > Data review period.",
+      "claim": "Configure an app alert through Microsoft 365 admin center > Apps > Monitor > + New alert > Select resource > app > Data review period.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/alerts",
       "quote": "select Apps, and then select the Monitor tab. ... Select + New alert ... Select Select resource, and then select the app that you want to monitor. ... Data review period: Specifies how far back the alert evaluates data.",
@@ -169,832 +114,73 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "controls[6].api",
+      "n": 9,
+      "where": "controls[0].api; Governance controls: What they do not do",
       "type": "absence",
-      "claim": "An API for creating Copilot Managed Runtime app health alert rules is not documented.",
+      "claim": "Microsoft has not documented automation for the tenant-level analytics switch.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Managed Runtime app Monitor alert rule Microsoft Graph API create update. Read app alerts, visibility-monitoring and Graph deviceManagement alertRule; the Graph reference explicitly covers only Windows 365 and Cloud PC scenarios, not these apps.",
+      "quote": "Searched: tenant-level analytics API PowerShell Set-TenantSettings; Power Platform tenant-level analytics enable API tenant settings analyticsEnabled. Opened tenant-level-analytics, list-tenantsettings and Set-TenantSettings; none names the switch's deciding property or operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[1].api; Governance controls: What they do not do",
+      "type": "absence",
+      "claim": "Microsoft has not documented an API for creating Monitor environment-scoped custom alert rules.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Platform Monitor custom alert rules create update delete API Dataverse table pac admin; Monitor alert rule table/entity reference; monitoringhub alerts create. Read alerts and pac admin results; no operation for these rules was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[2].api; Governance controls: What they do not do",
+      "type": "absence",
+      "claim": "Microsoft has not documented an API for creating Monitor resource-scoped or hourly alert rules.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Platform Monitor alert rules API monitoringhub alerts create Dataverse; Monitor alert rule table/entity reference. Opened alerts and Graph Create alertRule; the latter requires CloudPC.ReadWrite.All and documents Cloud PC scenarios, not these resource rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[3].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented automation for turning Monitor rules on or off, editing them or deleting them.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Platform Monitor custom alert rules create update delete API Dataverse table pac admin; monitoringhub alerts create Dataverse. Read alerts, pac admin results and Graph Create alertRule; no matching Monitor rule-management operation was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[5].ui; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented an admin UI for exporting Monitor daily aggregates.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Platform Monitor metrics export UI pricing license meter permissions Monitoring; Monitor export metrics admin center button. Opened monitor-data-export and monitoring-overview; export documentation gives REST, PowerShell and PAC CLI, not an admin UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[6].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented an API for creating Copilot Managed Runtime app alert rules.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Managed Runtime app monitoring alert rules Microsoft Graph API create. Opened managed-runtime/admin/apps/alerts and Graph devicemanagement-alertrule-post; the Graph operation documents Cloud PC templates, not Copilot Managed Runtime app alerts.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "summary; What it is",
-      "type": "behaviour",
-      "claim": "Monitor is the Power Platform admin center area for operational health of apps, flows and agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "Your organization can use the Monitor area of the Power Platform admin center to measure and improve operational health metrics of resources that are built or deployed. Those resources include apps, flows, and agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "summary; What it is: Metrics",
-      "type": "behaviour",
-      "claim": "Monitor metrics aggregate runtime event logs daily by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "By default, Monitor metrics refresh every 24 hours, and alerts evaluate those metrics after the new 24-hour aggregates are produced.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What it is: Metrics",
-      "type": "behaviour",
-      "claim": "A low-latency alert enables hourly aggregation for its selected resource and metric.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "When you create a low-latency alert with Data review period set to 1 Hour, Monitor enables hourly aggregation for the selected metric on the selected resource.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What it is: Metrics; Risks and limits: Hourly alerts",
-      "type": "behaviour",
-      "claim": "Monitor metrics and low-latency alerts are not real-time.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "Low-latency alerts use an hourly refresh and evaluation schedule. They aren't real-time alerts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What it is: Metrics",
-      "type": "behaviour",
-      "claim": "Unused resources do not appear in Monitor.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "To produce health metrics and generate recommendations, Power Platform Monitor experiences require runtime activity. Unused resources don't appear in Monitor experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What it is: Metrics",
-      "type": "behaviour",
-      "claim": "Time-based Monitor metrics report the 75th percentile.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "Time-based metrics report out only the 75th percentile.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What it is: Logs",
-      "type": "behaviour",
-      "claim": "The event logs used for metrics can be reviewed and downloaded on the Logs page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "The event logs that are used to calculate metrics are available for review and download on the Logs page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What it is: Logs",
-      "type": "behaviour",
-      "claim": "Only logs associated with metric recommendations are available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "Only logs that are associated with metric recommendations are available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What it is: Recommendations",
-      "type": "behaviour",
-      "claim": "Monitor recommendations can be calculated from aggregated runtime event logs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "Recommendations are calculated from the following sources: ... Aggregation of runtime event logs to highlight a measurable opportunity for improving a health metric",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What it is: Recommendations",
-      "type": "behaviour",
-      "claim": "Monitor recommendations can be calculated from static analysis of resource properties.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "Static analysis of resource properties that can be changed to improve a health metric",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What it is: Recommendations; Cost and licensing; Governance controls: How they interact",
-      "type": "applicability",
-      "claim": "Viewing Monitor recommendations requires a managed environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "Optional: A managed environment is required to view Monitor recommendations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What it is: tenant-level analytics; Governance controls: How they interact",
-      "type": "applicability",
-      "claim": "Tenant-level analytics must be enabled for Monitor data to be available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "Tenant-level analytics must be turned on to make data available for Monitor experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What it is: opening paragraph",
-      "type": "role",
-      "claim": "Makers can view Monitor data only for resources they have edit privileges for.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "Makers can view data only for resources that they have edit privileges for in the runtime environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What it is: opening paragraph",
-      "type": "behaviour",
-      "claim": "Monitor includes an app-open success rate metric.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
-      "quote": "| Canvas app | App open success rate | `powerapps.app_launch` |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What it is: opening paragraph",
-      "type": "behaviour",
-      "claim": "Monitor includes a cloud-flow run success rate metric.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
-      "quote": "| Cloud flow | Cloud flow run success rate | `cloudflow.run` |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What it is: availability table",
-      "type": "availability",
-      "claim": "Canvas apps are generally available in the admin-center Monitor experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "| Power Apps | Canvas app | Generally available | Generally available |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What it is: availability table",
-      "type": "availability",
-      "claim": "Model-driven apps are generally available in the admin-center Monitor experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "| Power Apps | Model-driven apps | Generally available | Generally available |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "What it is: availability table",
-      "type": "availability",
-      "claim": "Code apps are generally available in the admin-center Monitor experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "| Power Apps | Code apps | Generally available | Generally available |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What it is: availability table",
-      "type": "availability",
-      "claim": "Cloud flows are generally available in the admin-center Monitor experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "| Power Automate | Cloud flows | Generally available | Not available. Use the Automation center for a similar experience. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What it is: availability table",
-      "type": "availability",
-      "claim": "Desktop flows are generally available in the admin-center Monitor experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "| Power Automate | Desktop flows | Generally available | Not available. Use the Automation center for a similar experience. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "What it is: availability table",
-      "type": "availability",
-      "claim": "Copilot Studio agents are generally available in the admin-center Monitor experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "| Copilot Studio | Copilot Studio agents | Generally available | Use the Analytics tab for a similar experience. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What it is: availability table",
-      "type": "availability",
-      "claim": "Power Automate work queues are not yet available in Monitor.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "| Power Automate | Work queue | Not yet available | Not available. Use the Automation center for a similar experience. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "What it is: availability table",
-      "type": "availability",
-      "claim": "Dataverse is not yet available in Monitor.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "| Dataverse | Dataverse | Not yet available | Not yet available |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "What it is: availability table",
-      "type": "availability",
-      "claim": "Dynamics 365 apps are not yet available in Monitor.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "| Dynamics 365 | Apps | Not yet available | Not yet available |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "What it is: Power Pages paragraph",
-      "type": "absence",
-      "claim": "Power Pages sites are not listed in the cited Monitor overview availability table.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Monitor' 'Power Pages' 'availability'. Read the entire Products availability table in monitoring-overview: it lists Power Apps, Power Automate, Dataverse, Copilot Studio and Dynamics 365, but no Power Pages row.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "What it is: Microsoft 365 admin center paragraph",
-      "type": "admin-path",
-      "claim": "Microsoft 365 admin center has a Monitor page under Apps for Copilot Managed Runtime app health metrics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/visibility-monitoring",
-      "quote": "go to the Monitor page under Apps in the Microsoft 365 admin center. ... | App open success rate | A percentage that describes how often end users can successfully open the app. | Preview |",
-      "severity": "minor",
-      "fix": "Replace the paragraph's first sentence with: 'The Microsoft 365 admin center has its own Monitor tab under Apps for apps built with Copilot Managed Runtime; its health metrics and app alerts are in preview and use the same daily/hourly metric and threshold-alert model.' Keep the following sentence."
-    },
-    {
-      "n": 41,
-      "where": "What it is: Microsoft 365 admin center paragraph",
-      "type": "behaviour",
-      "claim": "Copilot Managed Runtime app monitoring uses daily metrics and resource-specific hourly aggregation enabled by an alert.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/visibility-monitoring",
-      "quote": "The default aggregation rate is every 24 hours. ... If there's an alert that has a data review period of an hour, metrics calculate hourly.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Why it matters; Cost and licensing",
-      "type": "licensing",
-      "claim": "Power Platform Monitor does not require an Azure subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "Power Platform Monitor doesn't require Azure subscriptions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Application Insights contains a superset of Monitor's runtime event logs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "Application Insights contains a superset of runtime event logs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Application Insights allows customer-defined data retention.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "It allows for customer-defined data retention.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Application Insights supports custom traces.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "It allows for custom traces, which support custom events, metrics, and dimensions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Why it matters: tenant-level analytics off",
-      "type": "behaviour",
-      "claim": "Health metrics are unavailable when tenant-level analytics is off.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "Tenant-level analytics must be turned on to make data available for Monitor experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Why it matters: tenant-level analytics off",
-      "type": "behaviour",
-      "claim": "Monitor logs are unavailable when tenant-level analytics is off.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "| No | No | No | No | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Why it matters: tenant-level analytics off",
-      "type": "behaviour",
-      "claim": "Monitor recommendations are unavailable when tenant-level analytics is off.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "The availability of Monitor health metrics, logs, and recommendations in the Power Platform admin center depends on tenant and environment settings. ... | No | No | No | No | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Why it matters: non-managed environments",
-      "type": "applicability",
-      "claim": "With tenant-level analytics enabled, non-managed environments have Monitor health metrics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "| Are tenant-level analytics turned on? | Is the environment a managed environment? | Are health metrics available? | Are logs available? | Are recommendations available? | ... | Yes | No | Yes | Yes | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Why it matters: non-managed environments",
-      "type": "applicability",
-      "claim": "With tenant-level analytics enabled, non-managed environments have Monitor logs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "| Are tenant-level analytics turned on? | Is the environment a managed environment? | Are health metrics available? | Are logs available? | Are recommendations available? | ... | Yes | No | Yes | Yes | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "What it is: Alerts; controls[1].note; Why it matters",
-      "type": "applicability",
-      "claim": "Custom Monitor alert rules can only be placed in managed environments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "A custom alert rule for an environment or resource in a Managed Environment, or permission to create one. Custom alerts are available only in Managed Environments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "What it is: Alerts; Why it matters",
-      "type": "applicability",
-      "claim": "Predefined alerts have tenant-wide scope, including resources outside managed environments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "see all the high-use cloud flows in your tenant that triggered this alert, regardless of whether the flow is in a managed environment or not.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "What it is: Alerts; Why it matters",
-      "type": "behaviour",
-      "claim": "Predefined alerts highlight high-use resources with suboptimal health.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "Predefined alerts highlight high-use resources in your tenant that perform suboptimally. These alerts filter out resources with a low session or run count so that you only see relevant resources.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Risks and limits: Predefined alerts",
-      "type": "default",
-      "claim": "Predefined alerts are enabled by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "They're turned on by default, require no set up to start using them, and can't be edited.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Risks and limits: Predefined alerts; Open questions",
-      "type": "behaviour",
-      "claim": "Predefined alerts cannot currently be disabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "At the moment, you can't disable predefined alerts. Support for this capability is coming soon.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Risks and limits: Predefined alerts",
-      "type": "behaviour",
-      "claim": "Predefined alerts cannot be edited.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "You can't edit or delete these alerts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Why it matters; Risks and limits: Predefined alerts",
-      "type": "behaviour",
-      "claim": "Predefined alerts send no notification, so administrators must open Monitor to see them.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "No, predefined alerts don't send any notification. You need to go into Monitor to view if any of them triggered.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Tenant-level analytics is free and has no additional cost.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
-      "quote": "Using tenant-level analytics is free and comes with no additional cost.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "A separate licence or meter for Monitor itself is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Power Platform' 'Monitor' 'licensing' 'price'; Monitor monitoringhub export metrics Power Platform API permissions license pricing charge. Read monitoring-overview, tenant-level-analytics, managed-environment-licensing and pricing-billing-skus excerpts; no separate Monitor meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "A charge specific to the Monitor metrics export API is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Monitor metrics export' 'pricing' 'charge'; site:learn.microsoft.com/power-platform 'Monitor metrics export' licensing pricing. Read monitor-data-export and Power Platform licensing search excerpts; no export-specific charge found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Exported data is stored in a destination managed by the organisation rather than provisioned by Monitor.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
-      "quote": "You own the storage, scheduler, retry policy, ingestion pipeline, downstream permissions, and retention policy. Monitor returns the data; it doesn't provision your destination or continuously deliver exports to it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Managed environments carry their own licensing requirements.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
-      "quote": "When you activate managed environments in an environment, all active usage requires one of these standalone licenses or pay-as-you-go meters.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Risks and limits: Short history; What to check; Open questions",
-      "type": "behaviour",
-      "claim": "The Monitor overview documents metrics availability of up to 28 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "Metrics are available for only up to 28 days.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Risks and limits: Short history",
-      "type": "behaviour",
-      "claim": "Monitor event logs are available for up to seven days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "Event logs in the monitoring experiences are available for only up to seven days.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[0].note; Risks and limits: Turning analytics off",
-      "type": "behaviour",
-      "claim": "Disabling tenant-level analytics permanently deletes tenant-level aggregated metrics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
-      "quote": "All the tenant-level aggregation of data from different environments (aggregating metrics, user object IDs, and resource names like app and flow names) are permanently deleted.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Risks and limits: Turning analytics off",
-      "type": "behaviour",
-      "claim": "The permanent deletion also covers aggregated user object IDs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
-      "quote": "All the tenant-level aggregation of data from different environments (aggregating metrics, user object IDs, and resource names like app and flow names) are permanently deleted.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Risks and limits: Turning analytics off",
-      "type": "behaviour",
-      "claim": "The permanent deletion also covers aggregated resource names.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
-      "quote": "All the tenant-level aggregation of data from different environments (aggregating metrics, user object IDs, and resource names like app and flow names) are permanently deleted.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Risks and limits: Data moves region",
-      "type": "behaviour",
-      "claim": "Tenant-level analytics aggregates data from environments across all tenant regions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
-      "quote": "Once enabled, this feature aggregates data from environments across all regions in your tenant and copies it into the default environment region for tenant-level reporting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Risks and limits: Data moves region; What to check",
-      "type": "behaviour",
-      "claim": "The tenant-level analytics copy is stored in the default environment's region.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
-      "quote": "copies it into the default environment region for tenant-level reporting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Risks and limits: Sovereign clouds; Open questions",
-      "type": "availability",
-      "claim": "Tenant-level analytics is pending availability in Government and Sovereign clouds.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
-      "quote": "This feature is pending availability in Government and Sovereign clouds.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "controls[2].note; Risks and limits: Alert rule ceiling; Governance controls: How they interact",
-      "type": "behaviour",
-      "claim": "Each tenant can configure up to 10 hourly alert rules.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "Each tenant can configure up to 10 low-latency alerts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Risks and limits: Alert rule ceiling",
-      "type": "behaviour",
-      "claim": "Up to 50 enabled rules can have a 24-hour data review period.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "up to 50 alert rules with a 24-hour data review period ... Alert rules with a 24-hour data review period that are turned off don't count towards the alert rule limit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Risks and limits: Alert rule ceiling",
-      "type": "behaviour",
-      "claim": "There are up to 60 counted rules across the hourly and daily allowances.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "You can create up to 10 alert rules with a 1-hour data review period and up to 50 alert rules with a 24-hour data review period for a total of up to 60 alert rules.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Risks and limits: Alert rule ceiling",
-      "type": "behaviour",
-      "claim": "Turned-off 24-hour rules do not count towards their limit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "Alert rules with a 24-hour data review period that are turned off don't count towards the alert rule limit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "controls[3].note; Risks and limits: Alert rule ceiling; What to check",
-      "type": "behaviour",
-      "claim": "Turned-off hourly rules still count towards the limit of 10 and must be deleted to free slots.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "Hourly alert rules that are turned off still count towards the limit of 10, so delete hourly alert rules that you aren't using.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "controls[2].note; Risks and limits: Hourly alerts",
-      "type": "availability",
-      "claim": "Low-latency alerts are in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "Monitor critical resources with low-latency alerts (preview)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Risks and limits: Hourly alerts",
-      "type": "applicability",
-      "claim": "Low-latency alerts require Resource scope and are unavailable for environment-scoped rules.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "Use Resource scope. Low-latency alerts aren't available for environment-scoped rules.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "controls[2].note; Risks and limits: Hourly alerts",
-      "type": "behaviour",
-      "claim": "Only one low-latency rule can exist per resource per metric.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "You can configure only one low-latency alert per resource per metric.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "controls[4].note; Risks and limits: Hourly alerts",
-      "type": "applicability",
-      "claim": "Rules with a one-hour data review period cannot currently use the When an alert fires connector trigger.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "Predefined alert rules and alerts configured with a 1-hour data review period can't be opted into the When an alert fires trigger at this time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "Risks and limits: Email delivery; What to check",
-      "type": "behaviour",
-      "claim": "The Power Platform alert-creation instructions name PowerPlat-noreply@microsoft.com as the email sender.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "The email comes from `PowerPlat-noreply@microsoft.com`.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "Risks and limits: Email delivery; What to check",
-      "type": "behaviour",
-      "claim": "Microsoft asks admins to allow microsoft-noreply@microsoft.com for Copilot Managed Runtime alert emails.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/alerts",
-      "quote": "Validate email routing: Ensure recipients can receive emails from azure-noreply@microsoft.com and microsoft-noreply@microsoft.com.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "Risks and limits: Email delivery; What to check",
-      "type": "behaviour",
-      "claim": "Microsoft also asks admins to allow azure-noreply@microsoft.com for Copilot Managed Runtime alert emails.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/alerts",
-      "quote": "Validate email routing: Ensure recipients can receive emails from azure-noreply@microsoft.com and microsoft-noreply@microsoft.com.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "What it is: Export; controls[5].note; Risks and limits: Export",
-      "type": "behaviour",
-      "claim": "The metrics export returns daily metric aggregates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
-      "quote": "Exports contain daily metric aggregates only. They don't contain real-time, hourly, or current-day data. Configuring hourly alerts doesn't enable hourly exports.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "controls[5].note; Risks and limits: Export; Governance controls: Roles",
-      "type": "role",
-      "claim": "The Power Platform Monitor export API is currently restricted to tenant admins.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
-      "quote": "Export is currently available to tenant admins only. Environment administrator support is planned but isn't currently available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "controls[5].note; Cost and licensing; Risks and limits: Export",
-      "type": "applicability",
-      "claim": "The environment being exported from must be managed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
-      "quote": "The environment where you're exporting from needs to be a Managed Environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "controls[5].note; Risks and limits: Export",
-      "type": "command",
-      "claim": "Export requests require 1 to 10 resource IDs in the root-level resourceIds body property.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
-      "quote": "| Resource IDs | Root-level `resourceIds` array in the JSON body | Supply 1–10 distinct IDs. Every resource must belong to the selected environment and product/type. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "Risks and limits: Export; Open questions: retention",
-      "type": "behaviour",
-      "claim": "The export page documents a 30-day daily-aggregate retention and request window.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
-      "quote": "Monitor retains daily metric aggregates for 30 days. ... Data must be at least one day old and within the last 30 days of the export date.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
-      "where": "Risks and limits: Export",
-      "type": "availability",
-      "claim": "Microsoft warns that preview features are not meant for production use.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
-      "quote": "Preview features aren't meant for production use and might have restricted functionality.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
       "where": "controls[0].note; Governance controls: Roles",
       "type": "role",
       "claim": "Power Platform admin, Microsoft 365 Global admin or Delegated admin can enable tenant-level analytics.",
@@ -1005,7 +191,1019 @@
       "fix": null
     },
     {
+      "n": 16,
+      "where": "controls[0].note; Risks and limits: Turning analytics off deletes data",
+      "type": "behaviour",
+      "claim": "Turning tenant-level analytics off permanently deletes aggregated metrics, user object IDs and resource names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+      "quote": "All the tenant-level aggregation of data from different environments (aggregating metrics, user object IDs, and resource names like app and flow names) are permanently deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].note; What it is: Alerts; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "Custom Monitor alerts can be placed only in managed environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "You can only place alerts on a managed environment. ... Custom alerts are available only in Managed Environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Tenant or environment administrators create and manage Power Platform alert rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "You must be a Tenant administrator or an Environment administrator to create and manage alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[2].note; Risks and limits: Hourly alerts are narrow",
+      "type": "availability",
+      "claim": "Low-latency hourly alerts are in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Monitor critical resources with low-latency alerts (preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[2].note; Risks and limits: Alert rule ceiling; Governance controls",
+      "type": "behaviour",
+      "claim": "Each tenant can configure up to 10 hourly alert rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Each tenant can configure up to 10 low-latency alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].note; Risks and limits: Hourly alerts are narrow",
+      "type": "behaviour",
+      "claim": "Only one low-latency rule can be configured per resource per metric.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "You can configure only one low-latency alert per resource per metric.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[3].note; Risks and limits: Alert rule ceiling; What to check",
+      "type": "behaviour",
+      "claim": "Turned-off hourly rules still count against the tenant's limit of 10.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Hourly alert rules that are turned off still count towards the limit of 10",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[3].note; Risks and limits: Alert rule ceiling; What to check",
+      "type": "behaviour",
+      "claim": "Delete unused hourly rules to free capacity for new ones.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Hourly alert rules that are turned off still count towards the limit of 10, so delete hourly alert rules that you aren't using.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[4].note; Governance controls table",
+      "type": "availability",
+      "claim": "Connector-backed custom alert notification routing is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Route alert notifications to any connector-backed destination (preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[4].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "The alert connector trigger and its connection currently require a tenant-admin account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "The When an alert fires trigger and its Power Platform for Admins V2 connection currently require a tenant-admin account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[4].note; Governance controls table",
+      "type": "applicability",
+      "claim": "Predefined alerts cannot be opted into the When an alert fires trigger.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Predefined alert rules and alerts configured with a 1-hour data review period can't be opted into the When an alert fires trigger at this time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[4].note; Risks and limits: Hourly alerts are narrow",
+      "type": "applicability",
+      "claim": "One-hour alerts cannot currently feed the connector trigger.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Predefined alert rules and alerts configured with a 1-hour data review period can't be opted into the When an alert fires trigger at this time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[5].note; What it is: Export; Risks and limits: Export is a preview pull",
+      "type": "availability",
+      "claim": "The Monitor metrics export API is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "The Monitor metrics export API (preview) is a REST endpoint in the Power Platform API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[5].note; Governance controls: Roles; Risks and limits",
+      "type": "role",
+      "claim": "Only tenant administrators can currently call the Power Platform Monitor export API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Export is currently available to tenant admins only. Environment administrator support is planned but isn't currently available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[5].note; Cost and licensing; Governance controls: How they interact",
+      "type": "applicability",
+      "claim": "The source environment for Monitor metrics export must be managed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "The environment where you're exporting from needs to be a Managed Environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[5].note; Risks and limits: Export is a preview pull",
+      "type": "behaviour",
+      "claim": "Each export request requires 1 to 10 resource IDs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Resource IDs | Root-level resourceIds array in the JSON body | Supply 1–10 distinct IDs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[5].note; Governance controls table",
+      "type": "command",
+      "claim": "The export request supplies resource IDs in the root-level resourceIds body property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "The resourceIds array is at the root of the request, not inside a scope object.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[6].note; Governance controls table",
+      "type": "availability",
+      "claim": "Copilot Managed Runtime app alerts are in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/alerts",
+      "quote": "Create an alert for an app (preview) ... This is a preview feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[6].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Global administrators can create or change Copilot Managed Runtime app alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/alerts",
+      "quote": "You must be a Global or Power Platform admin to create, read, update, or delete alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[6].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Power Platform administrators can create or change Copilot Managed Runtime app alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/alerts",
+      "quote": "You must be a Global or Power Platform admin to create, read, update, or delete alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[6].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "AI Admins can view app alert rules and triggered details but cannot create, update or delete rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/alerts",
+      "quote": "AI Admins, Global Reader, and AI reader can view alert rules and triggered alert details, but they cannot create, update, or delete alert rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[6].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Global Reader can view app alert rules and triggered details but cannot create, update or delete rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/alerts",
+      "quote": "AI Admins, Global Reader, and AI reader can view alert rules and triggered alert details, but they cannot create, update, or delete alert rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[6].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "AI reader can view app alert rules and triggered details but cannot create, update or delete rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/alerts",
+      "quote": "AI Admins, Global Reader, and AI reader can view alert rules and triggered alert details, but they cannot create, update, or delete alert rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "title; summary; What it is",
+      "type": "behaviour",
+      "claim": "Monitor is the Power Platform admin center area for measuring operational health and highlighting resources needing attention.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "The purpose of the Monitor area of the Power Platform admin center is to bring attention to resources that have degraded operational health and highlight resources that have opportunities for improvement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "summary; What it is",
+      "type": "applicability",
+      "claim": "Monitor covers apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Those resources include apps, flows, and agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "summary; What it is",
+      "type": "applicability",
+      "claim": "Monitor covers flows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Those resources include apps, flows, and agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "summary; What it is",
+      "type": "applicability",
+      "claim": "Monitor covers agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Those resources include apps, flows, and agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What it is: opening paragraph",
+      "type": "behaviour",
+      "claim": "Monitor measures how often an app opens successfully.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-apps",
+      "quote": "App open success rate | A percentage that describes how often end users are able to successfully open the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What it is: opening paragraph",
+      "type": "behaviour",
+      "claim": "Monitor measures cloud flow run success.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Cloud flow | Cloud flow run success rate | cloudflow.run",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What it is: opening paragraph",
+      "type": "behaviour",
+      "claim": "Makers see the same monitoring data but only for resources they can edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-apps",
+      "quote": "Makers can view only metrics and logs for which they have edit privileges. ... In addition to the tenant-level analytics setting, the environment-level Analytics data available to Makers setting must be turned on.",
+      "severity": "minor",
+      "fix": "Replace 'Makers see the same data, but only for resources they can edit' with 'For Power Apps, makers can view metrics and logs for resources they can edit when tenant-level analytics and the environment-level Analytics data available to Makers setting are enabled.'"
+    },
+    {
+      "n": 46,
+      "where": "summary; What it is: Metrics",
+      "type": "behaviour",
+      "claim": "Metrics aggregate runtime event logs daily by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Metrics are calculated by aggregating daily event logs from runtime activity; they're not real-time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What it is: Metrics",
+      "type": "behaviour",
+      "claim": "A low-latency rule enables hourly aggregation for its selected resource and metric.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "When you create a low-latency alert with Data review period set to 1 Hour, Monitor enables hourly aggregation for the selected metric on the selected resource.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What it is: Metrics; Risks and limits: Hourly alerts are narrow",
+      "type": "behaviour",
+      "claim": "Monitor metrics and hourly alerts are not real-time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Low-latency alerts use an hourly refresh and evaluation schedule. They aren't real-time alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What it is: Metrics",
+      "type": "behaviour",
+      "claim": "Unused resources do not appear in Monitor experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Unused resources don't appear in Monitor experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What it is: Metrics",
+      "type": "behaviour",
+      "claim": "Time-based metrics report the 75th percentile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Time-based metrics report out only the 75th percentile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "summary; What it is: Logs",
+      "type": "behaviour",
+      "claim": "The event logs used for metrics can be reviewed on the Logs page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "The event logs that are used to calculate metrics are available for review and download on the Logs page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What it is: Logs",
+      "type": "behaviour",
+      "claim": "The event logs on the Logs page can be downloaded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "The event logs that are used to calculate metrics are available for review and download on the Logs page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "What it is: Logs",
+      "type": "behaviour",
+      "claim": "Only logs associated with metric recommendations are available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Only logs that are associated with metric recommendations are available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "summary; What it is: Recommendations",
+      "type": "behaviour",
+      "claim": "Recommendations are calculated from runtime event logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Aggregation of runtime event logs to highlight a measurable opportunity for improving a health metric",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "What it is: Recommendations",
+      "type": "behaviour",
+      "claim": "Recommendations also come from static analysis of resource properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Static analysis of resource properties that can be changed to improve a health metric",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "What it is: Recommendations; Cost and licensing; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "Monitor recommendations require a managed environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "A managed environment is required to view Monitor recommendations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "summary; What it is: Alerts; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Administrators set metric thresholds and can receive notifications when the thresholds are passed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Admins set up custom thresholds and get notifications when metrics for their resources pass specific thresholds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "What it is: Alerts; Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft's predefined alerts highlight high-use resources with degraded health.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Power Platform includes predefined alerts to help IT, operations, and center of excellence teams find high-use apps, flows, and agents with degraded health.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "What it is: Alerts",
+      "type": "applicability",
+      "claim": "Predefined alerts have tenant-wide scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "They have a tenant-wide scope, so they monitor all resources of a specific type in your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "What it is: Export; Risks and limits: Export is a preview pull",
+      "type": "behaviour",
+      "claim": "The export endpoint returns daily metric aggregates rather than a real-time feed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Use this endpoint to retrieve daily metric aggregates ... This is a historical pull workflow; it isn't a real-time feed or a replacement for a live telemetry service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "What it is: Export",
+      "type": "behaviour",
+      "claim": "Exported aggregates use OpenTelemetry Protocol JSON format.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Use this endpoint to retrieve daily metric aggregates for Power Platform resources in OpenTelemetry Protocol JSON (OTLP JSON) format.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "What it is: tenant-level analytics paragraph; Governance controls: How they interact",
+      "type": "applicability",
+      "claim": "Tenant-level analytics must be enabled for Monitor data to be available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Tenant-level analytics must be turned on to make data available for Monitor experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "What it is: availability table",
+      "type": "availability",
+      "claim": "Power Apps canvas apps are generally available in the admin-center Monitor experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Power Apps | Canvas app | Generally available | Generally available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "What it is: availability table",
+      "type": "availability",
+      "claim": "Power Apps model-driven apps are generally available in the admin-center Monitor experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Power Apps | Model-driven apps | Generally available | Generally available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "What it is: availability table",
+      "type": "availability",
+      "claim": "Power Apps code apps are generally available in the admin-center Monitor experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Power Apps | Code apps | Generally available | Generally available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "What it is: availability table",
+      "type": "availability",
+      "claim": "Power Automate cloud flows are generally available in the admin-center Monitor experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Power Automate | Cloud flows | Generally available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "What it is: availability table",
+      "type": "availability",
+      "claim": "Power Automate desktop flows are generally available in the admin-center Monitor experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Power Automate | Desktop flows | Generally available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "What it is: availability table",
+      "type": "availability",
+      "claim": "Copilot Studio agents are generally available in the admin-center Monitor experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Copilot Studio | Copilot Studio agents | Generally available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "What it is: availability table",
+      "type": "availability",
+      "claim": "Power Automate work queues are not yet available in the admin-center Monitor experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Power Automate | Work queue | Not yet available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "What it is: availability table",
+      "type": "availability",
+      "claim": "Dataverse is not yet available in the admin-center Monitor experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Dataverse | Dataverse | Not yet available | Not yet available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "What it is: availability table",
+      "type": "availability",
+      "claim": "Dynamics 365 apps are not yet available in the admin-center Monitor experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Dynamics 365 | Apps | Not yet available | Not yet available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "What it is: Power Pages paragraph",
+      "type": "absence",
+      "claim": "Power Pages sites are absent from the current Monitor overview availability table.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages in the complete fetched monitoring-overview availability table. Opened https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview; its table lists Power Apps, Power Automate, Dataverse, Copilot Studio and Dynamics 365, but not Power Pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "What it is: Microsoft 365 admin center paragraph",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center has a Monitor tab under Apps for Copilot Managed Runtime app health.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/visibility-monitoring",
+      "quote": "go to the Monitor page under Apps in the Microsoft 365 admin center. ... App open success rate ... Preview ... Time to interactive (TTI) ... Preview",
+      "severity": "minor",
+      "fix": "Replace the paragraph's first sentence with 'The Microsoft 365 admin center has its own Monitor tab under Apps for apps built with Copilot Managed Runtime; its health metrics and app alerts are in preview and use the same daily/hourly metric and threshold-alert model.' Keep the following sentence."
+    },
+    {
+      "n": 74,
+      "where": "What it is: Microsoft 365 admin center paragraph",
+      "type": "behaviour",
+      "claim": "Copilot Managed Runtime app monitoring uses the same daily/hourly metric aggregation model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/visibility-monitoring",
+      "quote": "The default aggregation rate is every 24 hours. ... If there's an alert that has a data review period of an hour, metrics calculate hourly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "What it is: Microsoft 365 admin center paragraph",
+      "type": "behaviour",
+      "claim": "Copilot Managed Runtime app alerts use custom metric thresholds like Power Platform alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/alerts",
+      "quote": "Admins set up custom thresholds and get notifications when metrics for their apps pass specific thresholds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Why it matters; Cost and licensing",
+      "type": "cost",
+      "claim": "Power Platform Monitor does not require an Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Power Platform Monitor doesn't require Azure subscriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Application Insights contains a superset of runtime event logs compared with Power Platform monitoring.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Application Insights contains a superset of runtime event logs. ... It contains event logs that are beyond the scope of Power Platform monitoring resource metrics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Application Insights allows customer-defined retention.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "It allows for customer-defined data retention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Application Insights allows custom traces.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "It allows for custom traces, which support custom events, metrics, and dimensions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Why it matters; Risks and limits: Turning analytics off deletes data",
+      "type": "behaviour",
+      "claim": "Monitor has no health metrics when tenant-level analytics is off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Tenant-level analytics must be turned on to make data available for Monitor experiences. ... No | No | No | No | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Monitor has no logs when tenant-level analytics is off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Tenant-level analytics must be turned on to make data available for Monitor experiences. ... No | No | No | No | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Monitor has no recommendations when tenant-level analytics is off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Tenant-level analytics must be turned on to make data available for Monitor experiences. ... No | No | No | No | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "With tenant-level analytics enabled, unmanaged environments still have health metrics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Are tenant-level analytics turned on? | Is the environment a managed environment? | Are health metrics available? | Are logs available? | Are recommendations available? ... Yes | No | Yes | Yes | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "With tenant-level analytics enabled, unmanaged environments still have logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Are tenant-level analytics turned on? | Is the environment a managed environment? | Are health metrics available? | Are logs available? | Are recommendations available? ... Yes | No | Yes | Yes | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Predefined alerts cover high-use resources regardless of managed-environment status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "see all the high-use cloud flows in your tenant that triggered this alert, regardless of whether the flow is in a managed environment or not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Why it matters; Risks and limits: Predefined alerts are fixed",
+      "type": "behaviour",
+      "claim": "Predefined alerts send no notification and must be checked in Monitor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "No, predefined alerts don't send any notification. You need to go into Monitor to view if any of them triggered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Microsoft states that tenant-level analytics is free and has no additional cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+      "quote": "Using tenant-level analytics is free and comes with no additional cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not documented a separate licence for Monitor itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Platform Monitor license pricing meter. Opened monitoring-overview, alerts, tenant-level-analytics and managed-environment-licensing; read Power Platform licensing search excerpts. No separate Monitor licence was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Managed environments carry their own licensing requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
+      "quote": "When you activate managed environments in an environment, all active usage requires one of these standalone licenses or pay-as-you-go meters.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 90,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "A charge for the Power Platform Monitor export API is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Platform Monitor metrics export pricing license meter; Monitor metrics export charge cost. Opened monitor-data-export and managed-environment-licensing; read Power Platform meter excerpts. No export charge was stated; Azure Monitor pricing concerns a different service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Cost and licensing; What to check: historical data",
+      "type": "behaviour",
+      "claim": "The organisation manages the exported data's storage destination.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Store the exported data in a destination that you manage ... You own the storage, scheduler, retry policy, ingestion pipeline, downstream permissions, and retention policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "Risks and limits: Short history; What to check; Open questions",
+      "type": "behaviour",
+      "claim": "The Monitor overview documents metrics as available for up to 28 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Metrics are available for only up to 28 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Risks and limits: Short history",
+      "type": "behaviour",
+      "claim": "Event logs are available for up to seven days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Event logs in the monitoring experiences are available for only up to seven days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Risks and limits: Data moves region; What to check",
+      "type": "behaviour",
+      "claim": "Tenant-level analytics copies data from environments across all regions into the default environment's region.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+      "quote": "Once enabled, this feature aggregates data from environments across all regions in your tenant and copies it into the default environment region for tenant-level reporting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
+      "where": "Risks and limits: Sovereign clouds; Open questions",
+      "type": "availability",
+      "claim": "Tenant-level analytics is pending availability in Government and Sovereign clouds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+      "quote": "This feature is pending availability in Government and Sovereign clouds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 96,
+      "where": "Risks and limits: Alert rule ceiling",
+      "type": "behaviour",
+      "claim": "The tenant allowance includes up to 50 enabled 24-hour rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "up to 50 alert rules with a 24-hour data review period ... Alert rules with a 24-hour data review period that are turned off don't count towards the alert rule limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 97,
+      "where": "Risks and limits: Alert rule ceiling",
+      "type": "behaviour",
+      "claim": "The combined counted allowance is 60 rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "You can create up to 10 alert rules with a 1-hour data review period and up to 50 alert rules with a 24-hour data review period for a total of up to 60 alert rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 98,
+      "where": "Risks and limits: Alert rule ceiling",
+      "type": "behaviour",
+      "claim": "Turned-off 24-hour rules do not count against the rule limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Alert rules with a 24-hour data review period that are turned off don't count towards the alert rule limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 99,
+      "where": "Risks and limits: Hourly alerts are narrow",
+      "type": "applicability",
+      "claim": "Low-latency alerts are resource-scoped only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Use Resource scope. Low-latency alerts aren't available for environment-scoped rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 100,
+      "where": "Risks and limits: Predefined alerts are fixed",
+      "type": "default",
+      "claim": "Predefined alerts are turned on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "They're turned on by default, require no set up to start using them, and can't be edited.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 101,
+      "where": "Risks and limits: Predefined alerts are fixed",
+      "type": "behaviour",
+      "claim": "Predefined alerts cannot be edited.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "They're turned on by default, require no set up to start using them, and can't be edited.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 102,
+      "where": "Risks and limits: Predefined alerts are fixed; Open questions",
+      "type": "behaviour",
+      "claim": "Predefined alerts cannot currently be disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "At the moment, you can't disable predefined alerts. Support for this capability is coming soon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 103,
+      "where": "Risks and limits: Email delivery; What to check",
+      "type": "behaviour",
+      "claim": "The Power Platform alert-creation instructions name PowerPlat-noreply@microsoft.com as an email sender.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "The email comes from PowerPlat-noreply@microsoft.com.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 104,
+      "where": "Risks and limits: Email delivery; What to check",
+      "type": "behaviour",
+      "claim": "Microsoft asks admins to allow microsoft-noreply@microsoft.com for Copilot Managed Runtime app alert email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/alerts",
+      "quote": "Validate email routing: Ensure recipients can receive emails from azure-noreply@microsoft.com and microsoft-noreply@microsoft.com.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 105,
+      "where": "Risks and limits: Email delivery; What to check",
+      "type": "behaviour",
+      "claim": "Microsoft asks admins to allow azure-noreply@microsoft.com for Copilot Managed Runtime app alert email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/alerts",
+      "quote": "Validate email routing: Ensure recipients can receive emails from azure-noreply@microsoft.com and microsoft-noreply@microsoft.com.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 106,
+      "where": "Risks and limits: Export is a preview pull",
+      "type": "behaviour",
+      "claim": "The export documentation specifies historical dates within the last 30 days of the export date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "A historical start date and end date within the last 30 days of the export date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 107,
+      "where": "Risks and limits: Export is a preview pull",
+      "type": "behaviour",
+      "claim": "Microsoft says preview features are not meant for production use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Preview features aren't meant for production use and might have restricted functionality.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 108,
       "where": "Governance controls: Roles",
       "type": "licensing",
       "claim": "The administrator enabling tenant-level analytics need not be a licensed user.",
@@ -1016,10 +1214,10 @@
       "fix": null
     },
     {
-      "n": 91,
+      "n": 109,
       "where": "Governance controls: Roles",
-      "type": "role",
-      "claim": "Turning tenant-level analytics off requires Power Platform admin, Microsoft 365 Global admin or Delegated admin.",
+      "type": "licensing",
+      "claim": "Turning analytics off requires a licence and Power Platform admin, Microsoft 365 Global admin or Delegated admin role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
       "quote": "Administrators with the following roles and a license can turn off tenant-level analytics: ... Power Platform admin ... Microsoft 365 Global admin ... Delegated admin",
@@ -1027,21 +1225,10 @@
       "fix": null
     },
     {
-      "n": 92,
-      "where": "Governance controls: Roles",
-      "type": "licensing",
-      "claim": "The administrator turning tenant-level analytics off must also have a licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
-      "quote": "Administrators with the following roles and a license can turn off tenant-level analytics",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 93,
+      "n": 110,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Environment admins cannot turn tenant-level analytics off.",
+      "claim": "Environment admins cannot turn off tenant-level analytics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
       "quote": "Environment admins aren't able to turn off tenant-level analytics.",
@@ -1049,10 +1236,10 @@
       "fix": null
     },
     {
-      "n": 94,
+      "n": 111,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Power Platform service and Dynamics 365 admins have the admin Monitor experience across the tenant.",
+      "claim": "Power Platform service admins can access admin Monitor experiences across the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
       "quote": "Admin experiences are available to Power Platform service and Dynamics 365 admins, who can view Monitor data across the tenant.",
@@ -1060,10 +1247,21 @@
       "fix": null
     },
     {
-      "n": 95,
+      "n": 112,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Viewing resource names requires the environment's System Administrator role.",
+      "claim": "Dynamics 365 admins can access admin Monitor experiences across the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Admin experiences are available to Power Platform service and Dynamics 365 admins, who can view Monitor data across the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 113,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "Viewing names of resources in an environment requires that environment's System Administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
       "quote": "You must be assigned to the system administrator role of the environment to view the name of resources that belong to the environment.",
@@ -1071,211 +1269,112 @@
       "fix": null
     },
     {
-      "n": 96,
-      "where": "controls[1].note; Governance controls: Roles",
-      "type": "role",
-      "claim": "Tenant or environment administrators can create and manage Power Platform alert rules.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "You must be a Tenant administrator or an Environment administrator to create and manage alerts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 97,
-      "where": "controls[4].note; Governance controls: Roles",
-      "type": "role",
-      "claim": "The When an alert fires trigger connection requires a tenant-admin account.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "The When an alert fires trigger and its Power Platform for Admins V2 connection currently require a tenant-admin account.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 98,
-      "where": "controls[4].note",
-      "type": "availability",
-      "claim": "Routing alert notifications through the connector trigger is in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "Route alert notifications to any connector-backed destination (preview)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 99,
-      "where": "controls[4].note",
-      "type": "applicability",
-      "claim": "Predefined alerts cannot use the When an alert fires trigger.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "Predefined alert rules and alerts configured with a 1-hour data review period can't be opted into the When an alert fires trigger at this time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 100,
-      "where": "controls[6].note; Governance controls: Roles",
-      "type": "role",
-      "claim": "Global or Power Platform admins can create and change Copilot Managed Runtime app alert rules.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/alerts",
-      "quote": "You must be a Global or Power Platform admin to create, read, update, or delete alerts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 101,
-      "where": "controls[6].note; Governance controls: Roles",
-      "type": "role",
-      "claim": "AI Admins, Global Reader and AI reader can view Copilot Managed Runtime alert rules but cannot create or change them.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/alerts",
-      "quote": "AI Admins, Global Reader, and AI reader can view alert rules and triggered alert details, but they cannot create, update, or delete alert rules.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 102,
-      "where": "controls[6].note",
-      "type": "availability",
-      "claim": "Copilot Managed Runtime app alerts are in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/alerts",
-      "quote": "Create an alert for an app (preview) ... This is a preview feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 103,
-      "where": "summary; What it is: Alerts; Governance controls: What they do not do",
-      "type": "behaviour",
-      "claim": "Custom alerts flag administrator-defined metric threshold crossings and can notify recipients.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-      "quote": "Admins set up custom thresholds and get notifications when metrics for their resources pass specific thresholds.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 104,
+      "n": 114,
       "where": "Open questions: export permission",
       "type": "absence",
-      "claim": "The specific Power Platform API permission for the Monitor metrics export endpoint is not identified in the checked documentation.",
+      "claim": "The specific Power Platform API permission for the Monitor export endpoint is not identified in the documentation checked.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'monitoringhub' 'exports' 'permission'; Monitor monitoringhub export metrics Power Platform API permissions license pricing charge. Read monitor-data-export and the full programmability-permission-reference; no export-specific permission mapping found.",
+      "quote": "Searched: Power Platform Monitor metrics export permissions Monitoring. Opened monitor-data-export and https://learn.microsoft.com/power-platform/admin/programmability-permission-reference. Export points to the generic reference, whose defined permissions do not identify this endpoint.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 105,
+      "n": 115,
       "where": "What to check: managed-environment inventory; Governance controls table",
       "type": "consistency",
-      "claim": "The managed-environment status inventory checklist instruction has a corresponding control row.",
+      "claim": "Every checklist instruction to take stock of a control has a corresponding controls-table row.",
       "status": "contradicted",
       "source": "page",
-      "quote": "List which business-critical apps, flows and agents sit outside a managed environment ... The table covers analytics, alert creation, alert management, connector routing and export, but has no managed-environment status control.",
+      "quote": "List which business-critical apps, flows and agents sit outside a managed environment ... The controls table has rows for analytics, alert creation, rule management, connector routing and export, but no managed-environment status row.",
       "severity": "minor",
-      "fix": "Remove the What to check bullet beginning 'List which business-critical apps, flows and agents sit outside a managed environment': it asks the reader to take stock of managed-environment status without a corresponding control row. Do not add a row in this correction."
+      "fix": "Remove the What to check bullet beginning 'List which business-critical apps, flows and agents sit outside a managed environment': it asks the reader to take stock of managed-environment status without a corresponding control row. Do not add a row."
     },
     {
-      "n": 106,
-      "where": "What it is: Export; controls[5].note; Risks and limits: Export",
-      "type": "availability",
-      "claim": "The Monitor metrics export API is in preview.",
+      "n": 116,
+      "where": "What it is: opening paragraph; sources",
+      "type": "behaviour",
+      "claim": "The Power Apps monitoring reference supports the app-open metric definition and the qualified maker-access statement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-apps",
+      "quote": "App open success rate | A percentage that describes how often end users are able to successfully open the app. ... Makers can view only metrics and logs for which they have edit privileges.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-apps to sources, titled 'Metrics and recommendations for Power Apps'. This is the uncited Microsoft page relied on for the app-open definition and the maker-access qualification."
+    },
+    {
+      "n": 117,
+      "where": "Open questions: metric retention",
+      "type": "behaviour",
+      "claim": "The export page refers to a 30-day Monitor retention window, unlike the overview's 28-day figure.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
-      "quote": "The Monitor metrics export API (preview) is a REST endpoint in the Power Platform API.",
+      "quote": "Retain a historical record beyond Monitor's 30-day retention window in your own storage.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 107,
-      "where": "What it is: Export",
-      "type": "behaviour",
-      "claim": "Monitor exports metric aggregates in OpenTelemetry Protocol JSON format.",
+      "n": 118,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not documented a separate meter for Monitor itself.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
-      "quote": "Use this endpoint to retrieve daily metric aggregates for Power Platform resources in OpenTelemetry Protocol JSON (OTLP JSON) format.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 108,
-      "where": "Risks and limits: Export",
-      "type": "behaviour",
-      "claim": "The export is a historical pull rather than a real-time feed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
-      "quote": "This is a historical pull workflow; it isn't a real-time feed or a replacement for a live telemetry service.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 109,
-      "where": "What it is: Microsoft 365 admin center paragraph",
-      "type": "behaviour",
-      "claim": "Copilot Managed Runtime app alerts also use administrator-defined metric thresholds and notifications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/alerts",
-      "quote": "Admins set up custom thresholds and get notifications when metrics for their apps pass specific thresholds.",
+      "source": null,
+      "quote": "Searched: Power Platform Monitor license pricing meter. Opened monitoring-overview, tenant-level-analytics, monitor-data-export and managed-environment-licensing; read Power Platform pay-as-you-go meter search excerpts. No separate Monitor meter was stated.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-16T07:12:21.718Z",
+    "at": "2026-12-25T10:35:55.485Z",
     "summary": {
       "links": 8,
-      "unreachable": 0,
+      "unreachable": 8,
       "uiPaths": 6,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 6,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/tenant-settings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/alerts",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/visibility-monitoring",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1284,7 +1383,7 @@
         "side": "ui",
         "governs": "Whether Monitor has any data: tenant-level analytics",
         "docs": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Tenant settings",
@@ -1292,14 +1391,20 @@
           "Tenant-level analytics",
           "Enable"
         ],
-        "missing": []
+        "missing": [
+          "Manage",
+          "Tenant settings",
+          "Analytics",
+          "Tenant-level analytics",
+          "Enable"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Custom alert rule on all resources of a type in an environment",
         "docs": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Monitor",
           "Alerts",
@@ -1307,6 +1412,9 @@
           "Scope: Environment"
         ],
         "missing": [
+          "Monitor",
+          "Alerts",
+          "+ Alert rule",
           "Scope: Environment"
         ]
       },
@@ -1315,21 +1423,26 @@
         "side": "ui",
         "governs": "Alert rule on one resource, including the hourly (low-latency) data review period",
         "docs": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Monitor",
           "product",
           "+ New alert rule",
           "Data review period"
         ],
-        "missing": []
+        "missing": [
+          "Monitor",
+          "product",
+          "+ New alert rule",
+          "Data review period"
+        ]
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Turning alert rules on or off, editing or deleting them",
         "docs": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Monitor",
           "Alerts",
@@ -1337,6 +1450,9 @@
           "Status toggle or More user actions"
         ],
         "missing": [
+          "Monitor",
+          "Alerts",
+          "Alert rules",
           "Status toggle or More user actions"
         ]
       },
@@ -1345,7 +1461,7 @@
         "side": "ui",
         "governs": "Routing triggered custom alerts to a flow and on to other tools",
         "docs": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Monitor",
           "Alerts",
@@ -1353,39 +1469,50 @@
           "Notification type",
           "Connector or Email and connector"
         ],
-        "missing": []
+        "missing": [
+          "Monitor",
+          "Alerts",
+          "+ Alert rule",
+          "Notification type",
+          "Connector or Email and connector"
+        ]
       },
       {
         "index": 4,
         "side": "api",
         "governs": "Routing triggered custom alerts to a flow and on to other tools",
         "docs": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
-        "reachable": true,
+        "reachable": false,
         "token": "Power Platform",
-        "found": true
+        "found": false
       },
       {
         "index": 5,
         "side": "api",
         "governs": "Exporting Monitor daily metric aggregates out of the service",
         "docs": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
-        "reachable": true,
+        "reachable": false,
         "token": "api.powerplatform.com/monitoringhub/environments/{environmentId}/resourceType/{resourceType}/resourceSubType/{resourceSubType}/exports/metrics",
-        "found": true
+        "found": false
       },
       {
         "index": 6,
         "side": "ui",
         "governs": "Alert rule on a Copilot Managed Runtime app",
         "docs": "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/alerts",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Apps",
           "Monitor",
           "+ New alert",
           "Data review period"
         ],
-        "missing": []
+        "missing": [
+          "Apps",
+          "Monitor",
+          "+ New alert",
+          "Data review period"
+        ]
       }
     ],
     "roadmapDrift": []
@@ -1405,6 +1532,12 @@
     },
     {
       "date": "2026-12-12",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-16",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

@@ -135,14 +135,16 @@ changes:
     note: "Added the meeting policies overview as a source for policy assignment, and noted where the Set-CsTeamsMeetingPolicy reference differs on give-control scope and on the annotations parameter name."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -228,8 +230,9 @@ All rows are settings in a Teams meeting policy, assigned to users or groups as 
 - The Set-CsTeamsMeetingPolicy reference lists an **AllowScreenContentDigitization** parameter; does it decide whether AI features such as recap read on-screen content?
 - Is there an admin setting for pausing a screen share or for the new sharing panel?
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].api; Governance controls, rendered row 4 / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowExternalParticipantGiveRequestControl $False prevents external participants giving, receiving and requesting control. | Found: To prevent external participants from being given, giving, and requesting control in meetings and events organizers with this policy create, run the following command: Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowExternalParticipantGiveRequestControl $False | Fix: Keep the command. Add this governance note: 'Microsoft's presenter-management article documents Off ($False) to prevent external control. The sensitive-meetings article instead says to set External participants can give or request control to On to prevent it; these instructions disagree.' The conflicting instruction is at https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience under 'Teams admin policy: Participants can give or request control'. | Source: https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control
+- [supported, minor] controls[3].api / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowExternalParticipantGiveRequestControl $False prevents external participants giving, receiving and requesting control. | Found: To prevent external participants from being given, giving, and requesting control in meetings and events organizers with this policy create, run the following command: Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowExternalParticipantGiveRequestControl $False | Fix: Keep the command. Add this Governance controls note: 'Microsoft's presenter-management article documents Off ($False) to prevent external control. The sensitive-meetings article instead says to set External participants can give or request control to On to prevent it; these instructions disagree.' Cite https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience, under 'Teams admin policy: Participants can give or request control'. | Source: https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control
+- [supported, minor] controls[2].governs and scope; What it is; Why it matters / applicability: Participants can give or request control follows the assigned user and governs giving, receiving or requesting control of a shared desktop or window. | Found: This setting is a per-user policy that controls whether users with this assigned policy can give, be given, or request control of the shared desktop or window. | Fix: Keep the scope description and add to controls[2].note: 'This setting is not supported if either user is using Teams in a browser.' This qualification is documented at the already cited https://learn.microsoft.com/microsoftteams/settings-policies-reference, under Meetings > Content sharing. | Source: https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control
 -->

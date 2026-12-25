@@ -149,14 +149,16 @@ changes:
     note: "Corrected the town hall transcription control's note: the cmdlet reference documents Enabled/Disabled values, while the transcription admin page's PowerShell examples use $true/$false."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0

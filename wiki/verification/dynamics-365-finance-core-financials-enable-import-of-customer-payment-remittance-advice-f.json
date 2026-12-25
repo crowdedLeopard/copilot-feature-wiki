@@ -3,7 +3,7 @@
   "roadmapId": 576741,
   "title": "Dynamics 365 Finance: AI import of customer payment remittance advice for settlement",
   "status": "verified-with-gaps",
-  "date": "2026-12-17",
+  "date": "2026-12-25",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,43 +14,43 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 43,
-    "confirmed": 43,
+    "claims": 45,
+    "confirmed": 45,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The roadmap dates and planned behaviour are accurately reported, and no feature-specific enablement or billing documentation was found. The licensing section should acknowledge the published Dynamics 365 Finance subscription requirement while retaining the uncertainty about additional feature-specific charges.",
+  "summary": "The briefing accurately reports the roadmap's planned capability and target dates, and its feature-specific documentation gaps were confirmed. Licensing needs a minor clarification: Dynamics 365 Finance has published product-level subscription requirements, although requirements and charges specific to remittance advice import remain unpublished. Both Learn links flagged by the pre-check opened successfully.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope",
-      "type": "record",
-      "claim": "The planned capability belongs to Dynamics 365 Finance.",
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Open questions; rationale: risk",
+      "type": "default",
+      "claim": "Microsoft has not stated whether this feature is on or off on arrival, so its default state is unknown.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Finance\"]",
+      "source": null,
+      "quote": "Searched: \"Dynamics 365 Finance\" \"remittance advice\" \"import\" \"enable\" \"default\". Read roadmap record, Overview of Copilot capabilities in finance and operations apps, and Customer payment overview; no feature-specific default stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap plans automated import of customer payment and remittance advice.",
+      "where": "front matter: licensing.model; licensing.notes; summary; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is unknown because no licence specific to this feature is published.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Automated customer payment and remittance advice import, scanning, and mapping using AI processing in the integrated Power Platform environment.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement",
+      "quote": "Customers must acquire and assign appropriate subscription licenses for their users in the Microsoft 365 admin center, following Microsoft's product terms.",
+      "severity": "minor",
+      "fix": "Set licensing.model to included and cite https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement. Replace licensing.notes and the first sentence of Cost and licensing with: 'Dynamics 365 Finance user licensing requirements depend on assigned security roles; users with the System Administrator role are exempt. Additional licensing requirements specific to remittance advice import are not yet published.' Replace the summary's last sentence with: 'Feature-specific controls, default and additional licensing requirements are not yet documented.' Keep the uncertainty about feature-specific meters and prices."
     },
     {
       "n": 3,
-      "where": "What's changing; Risk assessment; rationale: risk",
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "The planned scanning uses AI processing.",
+      "claim": "The roadmap plans automated import of customer payment and remittance advice in Dynamics 365 Finance.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Automated customer payment and remittance advice import, scanning, and mapping using AI processing in the integrated Power Platform environment.",
@@ -59,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "What's changing; Risk assessment; rationale: risk",
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The planned mapping uses AI processing.",
+      "claim": "The planned import scans remittance advice using AI.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Automated customer payment and remittance advice import, scanning, and mapping using AI processing in the integrated Power Platform environment.",
@@ -70,9 +70,20 @@
     },
     {
       "n": 5,
+      "where": "What's changing; Risk assessment: Data exposure; Cost and licensing; rationale: risk",
+      "type": "record",
+      "claim": "The planned import maps remittance advice using AI.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Automated customer payment and remittance advice import, scanning, and mapping using AI processing in the integrated Power Platform environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "What's changing; Risk assessment: Data exposure; Cost and licensing",
       "type": "record",
-      "claim": "The roadmap places AI processing in the integrated Power Platform environment.",
+      "claim": "The roadmap places the AI processing in the integrated Power Platform environment.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "using AI processing in the integrated Power Platform environment.",
@@ -80,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap plans matching remittance advice data with Dynamics 365 Finance data.",
+      "claim": "The planned capability matches remittance advice data with data in Dynamics 365 Finance.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Matching remittance advice data with data in Dynamics 365 Finance.",
@@ -91,21 +102,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap plans integrating remittance advice details into customer payment journals.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Seamless integration of remittance advice details into Dynamics 365 Finance customer payment journals and the settlement process.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 8,
-      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "where": "summary; What's changing; Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The roadmap plans integrating remittance advice details into the settlement process.",
+      "claim": "The planned capability integrates remittance advice details into customer payment journals.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Seamless integration of remittance advice details into Dynamics 365 Finance customer payment journals and the settlement process.",
@@ -114,6 +114,17 @@
     },
     {
       "n": 9,
+      "where": "title; summary; What's changing; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The planned capability integrates remittance advice details into the settlement process.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Seamless integration of remittance advice details into Dynamics 365 Finance customer payment journals and the settlement process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap lists reports on payment status.",
@@ -124,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap lists reports on settlement status.",
@@ -135,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap lists reports on outstanding invoices.",
@@ -146,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap lists reports on overall cash flow.",
@@ -157,7 +168,40 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not identify which Power Platform components the import uses.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "using AI processing in the integrated Power Platform environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not specify accepted file or message formats.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Automated customer payment and remittance advice import, scanning, and mapping using AI processing in the integrated Power Platform environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; confidence; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this planned AI remittance advice import feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dynamics 365 Finance customer payment remittance advice import AI enable feature management roles review settlement Power Platform. Opened Copilot capabilities overview and Customer payment overview; results describe other imports, predictions and agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -168,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: previewDate; summary; What's changing; Risk assessment; Scope; Governance guidance",
+      "n": 18,
+      "where": "summary; previewDate; What's changing; Why it matters; Risk assessment; Scope; Governance guidance",
       "type": "record",
-      "claim": "Preview is targeted for March CY2027, not committed for that date.",
+      "claim": "Preview is targeted for March CY2027.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"March CY2027\"",
@@ -179,21 +223,32 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 19,
       "where": "front matter: targetDate; What's changing; Risk assessment; Scope; Governance guidance",
       "type": "record",
-      "claim": "General availability is targeted for June CY2027, not committed for that date.",
+      "claim": "General availability is targeted for June CY2027.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"June CY2027\"",
+      "quote": "\"targetDate\": \"June CY2027\", \"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 20,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "These dates are roadmap targets rather than commitments.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"targetDate\": \"June CY2027\", \"previewDate\": \"March CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -201,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 22,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Web is the platform listed in the record.",
+      "claim": "The listed platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -212,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 23,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists the General Availability release phase.",
+      "claim": "The listed release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -223,21 +278,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The record lists the Preview release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
+      "n": 24,
       "where": "front matter: products; Scope",
       "type": "record",
-      "claim": "The record also lists Microsoft Copilot (Microsoft 365) as a product.",
+      "claim": "The roadmap lists Dynamics 365 Finance and Microsoft Copilot (Microsoft 365) as products.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Finance\"]",
@@ -245,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 25,
       "where": "controls[0].note; What's changing; Scope; Governance controls; rationale: impact",
       "type": "record",
-      "claim": "The Enabled for line says admins, makers or marketers enable the feature for end users.",
+      "claim": "The roadmap says the feature is enabled by admins, makers or marketers for end users.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enabled for:\n\nEnabled by admins/makers/marketers for end users",
@@ -256,219 +300,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; Open questions; rationale: risk",
-      "type": "default",
-      "claim": "The feature's default state on arrival is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"remittance\" \"import\" \"default\" \"Copilot\"; Dynamics 365 Finance customer payment remittance advice AI import enable feature management default security roles formats review settlement. Read roadmap, Copilot overview and customer payment overview; none states this feature's default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap does not identify which Power Platform components perform the processing.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "using AI processing in the integrated Power Platform environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing; Scope; Open questions",
-      "type": "absence",
-      "claim": "Supported file formats and input channels for this AI import are not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"remittance advice\" \"roles\" \"review\" \"formats\"; Dynamics 365 Finance \"customer payment remittance advice\". Read roadmap, Copilot overview and customer payment overview; search excerpts concern other payment imports, not this AI import.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; front matter: confidence",
-      "type": "absence",
-      "claim": "No Microsoft Learn description of this planned AI remittance import was found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"remittance advice\" \"AI\" \"Finance\"; Dynamics 365 Finance \"customer payment remittance advice\". Read cited Copilot overview and customer payment overview; results describe other remittance or payment functionality.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 26,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "The processing and storage locations specific to imported remittance documents are not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"remittance advice\" \"data\" \"stored\" \"Power Platform\". Read Dynamics 365 and Power Platform data residency documentation: it gives general geography rules and preview exceptions, not this feature's components or document data flow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft has not documented which account this import runs as.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"remittance advice\" \"Finance\" \"identity\" \"security\". Read roadmap and cited Copilot overview; neither identifies an execution account for this import. Search results concern other remittance functionality.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls",
-      "type": "role",
-      "claim": "Specific supported or required roles for this feature are not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"remittance advice\" \"roles\" \"review\" \"formats\"; \"remittance advice\" \"Finance\" \"identity\" \"security\". Read roadmap and Copilot overview; the Enabled for categories do not name a security role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether a person reviews AI matches before settlement.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"remittance advice\" \"Finance\" \"human\" \"review\" \"import\". Read roadmap and customer payment overview; the latter explains existing manual settlement, not review of this planned AI matching.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Governance guidance: At rollout; Open questions",
-      "type": "absence",
-      "claim": "Whether imported AI matches wait for human review before reaching a payment journal remains open.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"remittance advice\" \"Finance\" \"human\" \"review\" \"import\". Read roadmap and customer payment overview; neither documents a human review gate for this AI import.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "front matter: licensing.model; licensing.notes; summary; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model is unknown because no feature-specific licence has been published.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement",
-      "quote": "Customers must acquire and assign appropriate subscription licenses for their users in the Microsoft 365 admin center, following Microsoft's product terms.",
-      "severity": "minor",
-      "fix": "Set licensing.model to included. Replace licensing.notes and the first sentence of Cost and licensing with: 'Dynamics 365 Finance users need appropriate subscription licences based on their assigned security roles. Licence requirements, meters and prices specific to this feature are not yet published.' Cite https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement. Replace the summary's last sentence with: 'Feature-specific controls, default and additional licensing requirements are not yet documented.' Retain the uncertainty about additional AI charges."
-    },
-    {
-      "n": 32,
-      "where": "licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "A meter or Power Platform or Copilot Credits rate specific to this feature is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dynamics 365 Finance remittance advice import AI licensing Copilot Credits pricing Power Platform data storage processing; Dynamics 365 Finance \"remittance advice\" \"licensing\". Read AI Builder billing and Power Platform licensing excerpts; none maps this feature to a meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft has not published a price specific to this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dynamics 365 Finance remittance advice import AI licensing Copilot Credits pricing Power Platform data storage processing; Dynamics 365 Finance \"remittance advice\" \"licensing\". Read product licensing and AI Builder pricing excerpts; no price identifies this feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "behaviour",
-      "claim": "The Copilot capabilities overview lists no entry for this AI remittance import.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-for-finance-operations",
-      "quote": "The following Copilot experiences are available in Dynamics 365 Finance",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Prerequisites specific to this feature are not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"remittance advice\" \"Finance\" \"prerequisites\" \"legal entities\". Read roadmap, Copilot overview and customer payment overview; no prerequisites for this AI import were found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Microsoft has not documented which users are covered by this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"remittance advice\" \"roles\" \"review\" \"formats\"; \"remittance advice\" \"Finance\" \"prerequisites\" \"legal entities\". Read roadmap and Copilot overview; neither defines covered users beyond the roadmap's generic end-user enablement category.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Microsoft has not documented which legal entities are covered by this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"remittance advice\" \"Finance\" \"prerequisites\" \"legal entities\". Read roadmap and customer payment overview; the overview's USMF demo company is not a scope statement for this planned AI feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Rollout mechanics beyond the roadmap target dates and enablement category are not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dynamics 365 Finance customer payment remittance advice AI import enable feature management default security roles formats review settlement. Read roadmap and cited Learn pages; no feature-specific rollout procedure was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[0].ui; controls[0].api; summary; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "Neither an admin UI enablement path nor an API to enable or disable this AI remittance import is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dynamics 365 Finance remittance advice import enable disable API Dataverse table entity reference; \"remittance\" \"enable\" \"API\" \"AI\". Read cited Learn pages and Dataverse reference search excerpts; no feature-specific switch or operation was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source found says this feature changes existing behaviour on arrival.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"remittance\" \"import\" \"default\" \"Copilot\"; Dynamics 365 Finance \"customer payment remittance advice\". Read roadmap, Copilot overview and customer payment overview; none states an automatic change to existing behaviour.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Customer payment journal lines participate in invoice settlement and payment posting.",
+      "claim": "Customer payment journal lines participate in payment posting and invoice settlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/cash-bank-management/tasks/customer-payment-overview",
       "quote": "Click Settle transactions to mark invoices that were paid. You're not required to settle the payment to any invoices. If this is a prepayment or if you don't know what invoice was paid, you can enter and post the payment.",
@@ -476,10 +311,87 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Why it matters",
+      "n": 27,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented the storage location of documents imported by this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"remittance advice\" \"AI\" \"Finance\" import API entity table default prerequisites formats data storage; \"remittance advice\" \"Finance\" \"AI\" \"roles\" \"storage\" \"review\". Read Copilot overview and Finance responsible AI search excerpt; no feature storage documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented the processing location beyond the roadmap's integrated Power Platform environment.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"remittance advice\" \"AI\" \"Finance\" import API entity table default prerequisites formats data storage. Read roadmap, Copilot overview and Finance responsible AI search excerpt; no processing destination for this import stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft has not documented the account under which this import runs.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dynamics 365 Finance customer payment remittance advice import AI enable feature management roles review settlement Power Platform; \"remittance advice\" \"Finance\" \"AI\" \"roles\" \"storage\" \"review\". Read Copilot overview; Invoice capture roles excerpt concerns a different feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft has not documented the specific security roles that configure or use this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"remittance advice\" \"Finance\" \"AI\" \"roles\" \"storage\" \"review\". Opened Copilot overview and Customer payment overview; read Invoice capture required-roles excerpt, which covers vendor invoice capture, not customer remittance import.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether a person reviews imported matches before they reach journals or settlement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dynamics 365 Finance customer payment remittance advice import AI enable feature management roles review settlement Power Platform; \"remittance advice\" \"Finance\" \"AI\" \"roles\" \"storage\" \"review\". Read roadmap and Customer payment overview; no new import review gate described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "licensing.notes; Cost and licensing",
       "type": "record",
-      "claim": "The roadmap presents time saving in accounts receivable as a business benefit.",
+      "claim": "The roadmap names no licence for this feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enabled for:\n\nEnabled by admins/makers/marketers for end users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap names no billing meter for this feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Automated customer payment and remittance advice import, scanning, and mapping using AI processing in the integrated Power Platform environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap publishes no price for this feature.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "By automating the import, scanning, and consumption of remittance advice data, businesses save valuable time and resources.",
@@ -487,22 +399,132 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 35,
       "where": "licensing.notes; Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap record names no licence, price or billing meter.",
+      "type": "absence",
+      "claim": "The Learn overview of Copilot capabilities in finance and operations apps has no entry for this feature.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Automated customer payment and remittance advice import, scanning, and mapping using AI processing in the integrated Power Platform environment.",
+      "source": null,
+      "quote": "Searched: Dynamics 365 Finance customer payment remittance advice import AI enable feature management roles review settlement Power Platform. Opened and read Overview of Copilot capabilities in finance and operations apps in full; no customer remittance advice import entry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a meter that it identifies as applying to this feature's AI processing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dynamics 365 Finance remittance advice import AI licensing price Copilot Credits capacity; \"remittance advice import\" \"Power Platform\" \"licensing\". Read Copilot overview, product licensing, AI Builder and December billing excerpts; no mapping to this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a price specific to this remittance advice import feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dynamics 365 Finance remittance advice import AI licensing price Copilot Credits capacity; \"remittance advice import\" \"Power Platform\" \"licensing\". Read product licensing and AI Builder pricing excerpts; no feature-specific price or identified AI Builder implementation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published a consumption rate specific to this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dynamics 365 Finance remittance advice import AI licensing price Copilot Credits capacity. Read AI Builder capability rate table and Licensing and Copilot Credits excerpts; rates exist for named AI tools, but no source identifies this import as one of those implementations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Microsoft has not documented prerequisites specific to this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"remittance advice\" \"AI\" \"Finance\" import API entity table default prerequisites formats data storage; \"Dynamics 365 Finance\" \"remittance advice\" \"import\" \"enable\" \"default\". Read Copilot overview and Customer payment overview; ISO20022 prerequisites concern a different import.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope; What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented the file formats or input channels supported by this new AI import.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"remittance advice\" \"AI\" \"Finance\" import API entity table default prerequisites formats data storage. Read roadmap, Copilot overview, Customer payment overview and ISO20022 import excerpts; existing bank-file formats are not stated to apply to this AI feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Microsoft has not specified which users this feature covers beyond the roadmap's broad enabled-for line.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dynamics 365 Finance customer payment remittance advice import AI enable feature management roles review settlement Power Platform. Read roadmap and Copilot overview; no detailed user scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Microsoft has not described the rollout mechanics of this feature beyond the roadmap targets.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Dynamics 365 Finance\" \"remittance advice\" \"import\" \"enable\" \"default\". Read roadmap and Copilot overview; results concern existing payment-file imports rather than rollout of this new AI import.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].ui; controls[0].api; summary; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No feature-specific UI setting or automation operation for enabling or disabling this AI remittance import is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Dynamics 365 Finance\" \"remittance advice\" \"import\" \"enable\" \"default\"; \"customer payment remittance advice\" import \"API\" \"entity\" \"Dataverse\". Read Copilot overview, Customer payment overview and Dataverse Import table excerpts; none documents this feature's enablement control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Microsoft has not documented which legal entities this feature covers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"remittance advice\" \"AI\" \"Finance\" import API entity table default prerequisites formats data storage. Read roadmap, Copilot overview and Customer payment overview; no legal-entity scope for the new AI import.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that this planned feature changes existing behaviour without someone choosing it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Dynamics 365 Finance\" \"remittance advice\" \"import\" \"enable\" \"default\". Read roadmap, Copilot overview and Customer payment overview; no automatic change to existing behaviour described for this feature.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-17T13:39:54.621Z",
+    "at": "2026-12-25T10:35:57.597Z",
     "summary": {
       "links": 3,
-      "unreachable": 0,
+      "unreachable": 2,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
@@ -517,13 +539,13 @@
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-for-finance-operations",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/finance/cash-bank-management/tasks/customer-payment-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [],
@@ -550,6 +572,12 @@
     },
     {
       "date": "2026-12-09",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

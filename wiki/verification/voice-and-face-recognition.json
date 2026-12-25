@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Voice and face recognition: who can enrol a biometric profile, and which rooms use it?",
   "status": "verified",
-  "date": "2026-12-16",
+  "date": "2026-12-25",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,87 +15,263 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 95,
-    "confirmed": 95,
+    "claims": 97,
+    "confirmed": 97,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The page passes: Microsoft's documentation supports the commands, recognition settings, licensing qualifications and retention rules. The two paths flagged by the pre-check use documented labels; Microsoft lists the voice and face switches separately rather than as one slash-separated phrase.",
+  "summary": "The page passes: the documented commands, room settings, licensing, retention periods and Education exception support its guidance. All six cited pages were readable in this check; the earlier rate-limit responses do not establish broken links. The page accurately flags Microsoft's conflicting BYOD guidance and the remaining documentation gaps.",
   "claims": [
     {
       "n": 1,
-      "where": "controls[0].api; Governance controls",
+      "where": "controls[0].api",
       "type": "command",
       "claim": "Set-CsTeamsAIPolicy -Identity <policy name> -EnrollVoice Disabled disables active voice enrollment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
-      "quote": "PS C:\\> Set-CsTeamsAIPolicy -Identity Global -EnrollVoice Disabled",
+      "quote": "Set-CsTeamsAIPolicy -Identity Global -EnrollVoice Disabled\nSet Teams AI policy \"EnrollVoice\" value to \"Disabled\" for global as default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "controls[0].ui; Governance controls",
-      "type": "absence",
-      "claim": "No administrator UI is documented for configuring EnrollVoice.",
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-CsTeamsAIPolicy -Identity <policy name> -PassiveVoiceEnrollment Disabled disables express voice enrollment.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams AI policy EnrollFace PassiveVoiceEnrollment SpeakerAttributionForBYOD Teams admin center configure policy express face enrollment; opened the enrollment overview and Set-CsTeamsAIPolicy. The overview says the policy is accessible only through PowerShell.",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
+      "quote": "Set-CsTeamsAIPolicy -Identity Global -PassiveVoiceEnrollment Disabled\nSet Teams AI policy \"PassiveVoiceEnrollment\" value to \"Disabled\" for global as default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "controls[0].note; Why it matters",
-      "type": "default",
-      "claim": "EnrollVoice has a documented default value of Enabled, with the Education-tenant exception explained in the body.",
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-CsTeamsAIPolicy -Identity <policy name> -EnrollFace Disabled disables face enrollment in Teams app settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
-      "quote": "### -EnrollVoice\n\nPolicy value of the Teams AI EnrollVoice policy. EnrollVoice controls user access to active voice enrollment in the Teams app settings.\n\n#### Parameter properties\n\n| Type: | String |\n| --- | --- |\n| Default value: | Enabled |",
+      "quote": "Set-CsTeamsAIPolicy -Identity Global -EnrollFace Disabled\nSet Teams AI policy \"EnrollFace\" value to \"Disabled\" for global as default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "controls[1].api; Governance controls",
+      "where": "controls[3].api",
       "type": "command",
-      "claim": "Set-CsTeamsAIPolicy -Identity <policy name> -PassiveVoiceEnrollment Disabled disables express voice enrollment.",
+      "claim": "Grant-CsTeamsAIPolicy -PolicyName <policy name> -Identity <user> assigns a Teams AI policy to a user.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
-      "quote": "PS C:\\> Set-CsTeamsAIPolicy -Identity Global -PassiveVoiceEnrollment Disabled",
+      "source": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsaipolicy",
+      "quote": "Grant-CsTeamsAIPolicy -PolicyName Test -Identity testuser@test.onmicrosoft.com\nAssigns a given policy to a user.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "controls[1].ui; Governance controls",
-      "type": "absence",
-      "claim": "No administrator UI is documented for configuring PassiveVoiceEnrollment.",
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "Set-CsTeamsAIPolicy -Identity <policy name> -SpeakerAttributionForBYOD Disabled turns off BYOD speaker attribution.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams AI policy EnrollFace PassiveVoiceEnrollment SpeakerAttributionForBYOD Teams admin center configure policy express face enrollment; opened the enrollment overview and Set-CsTeamsAIPolicy. The overview specifies PowerShell-only policy access.",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
+      "quote": "Set-CsTeamsAIPolicy -Identity Global -SpeakerAttributionForBYOD Disabled\nSetting to \"Enabled\" turns on speaker attribution in BYOD scenarios while \"Disabled\" will turn off the function.",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "controls[1].note; Why it matters",
-      "type": "default",
-      "claim": "PassiveVoiceEnrollment is normally Enabled by default.",
+      "where": "controls[5].ui",
+      "type": "admin-path",
+      "claim": "The portal path is Rooms > room > Settings > Recognition > Configure with device settings > Voice Recognition / Face Recognition.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
-      "quote": "This setting is typically enabled by default",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Select Rooms.\nSelect Settings followed by the Recognition tab\nEnable Configure with device settings\nVoice Recognition | Off\nFace Recognition | Off",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
+      "where": "controls[6].ui",
+      "type": "admin-path",
+      "claim": "The console path is Settings > Recognition > Configure with device settings (Recommended) > Voice recognition / Face recognition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "On the Teams Room console, go to Settings > Recognition.\nSelect Configure with device settings (Recommended).\nTurn on Voice recognition and/or Face recognition as applicable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "controls[7].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -roomAttributeUserOverride Attribute enables voice-based room attribution.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Set-CsTeamsMeetingPolicy -Identity PolicyName -roomAttributeUserOverride Attribute -roomPeopleNameUserOverride On\nAttribute\n- Rooms users who have their voice enrolled will be attributed in the transcription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[8].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -roomPeopleNameUserOverride On enables video-based room identification.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Set-CsTeamsMeetingPolicy -Identity PolicyName -roomAttributeUserOverride Attribute -roomPeopleNameUserOverride On\nOn\n- Room users captured by supported cameras will be identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[0].ui",
+      "type": "absence",
+      "claim": "An administrator UI for the EnrollVoice Teams AI policy setting is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams AI policy EnrollVoice EnrollFace PassiveVoiceEnrollment SpeakerAttributionForBYOD Teams admin center UI assign policy; \"CsTeamsAIPolicy\" \"admin center\". Read enrollment overview, Set-CsTeamsAIPolicy and unified policies search excerpts; no EnrollVoice admin UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[1].ui",
+      "type": "absence",
+      "claim": "An administrator UI for PassiveVoiceEnrollment is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams AI policy EnrollVoice EnrollFace PassiveVoiceEnrollment SpeakerAttributionForBYOD Teams admin center UI assign policy; \"CsTeamsAIPolicy\" \"admin center\". Read enrollment overview and AI policy reference; only PowerShell is documented for this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[2].ui",
+      "type": "absence",
+      "claim": "An administrator UI for the EnrollFace Teams AI policy setting is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams AI policy EnrollVoice EnrollFace PassiveVoiceEnrollment SpeakerAttributionForBYOD Teams admin center UI assign policy; \"CsTeamsAIPolicy\" \"admin center\". Read enrollment overview, AI policy reference and unified policies excerpts; no EnrollFace admin UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[3].ui",
+      "type": "absence",
+      "claim": "An administrator UI for assigning a custom Teams AI policy is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams AI policy EnrollVoice EnrollFace PassiveVoiceEnrollment SpeakerAttributionForBYOD Teams admin center UI assign policy; \"CsTeamsAIPolicy\" \"admin center\". Read Grant-CsTeamsAIPolicy, enrollment overview and unified policies excerpts; no AI-policy assignment UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[4].ui",
+      "type": "absence",
+      "claim": "An administrator UI for SpeakerAttributionForBYOD is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams AI policy EnrollVoice EnrollFace PassiveVoiceEnrollment SpeakerAttributionForBYOD Teams admin center UI assign policy; \"CsTeamsAIPolicy\" \"admin center\". Read AI policy reference, Intelligent Speaker and enrollment overview; no UI for this policy setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[5].api",
+      "type": "absence",
+      "claim": "An API or script call for the device-level Voice Recognition and Face Recognition settings is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms XML VoiceRecognition FaceRecognition Configure device settings recognition; \"Teams Rooms\" \"recognition\" \"Graph\" \"device settings\". Read People Recognition, portal settings and XML reference; no device-level recognition operation or XML setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[6].api",
+      "type": "absence",
+      "claim": "An API or script call equivalent to the console's device-level recognition settings is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms XML VoiceRecognition FaceRecognition Configure device settings recognition; \"Teams Rooms\" \"recognition\" \"Graph\" \"device settings\". Read People Recognition and XML reference; meeting-policy commands are documented, not console device-setting calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[7].ui",
+      "type": "absence",
+      "claim": "An administrator UI path for roomAttributeUserOverride is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams roomAttributeUserOverride roomPeopleNameUserOverride Teams admin center setting; \"roomAttributeUserOverride\" \"UI\". Read People Recognition, Intelligent Speaker and Teams settings reference excerpts; no UI path to this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[8].ui",
+      "type": "absence",
+      "claim": "An administrator UI path for roomPeopleNameUserOverride is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams roomAttributeUserOverride roomPeopleNameUserOverride Teams admin center setting; \"roomPeopleNameUserOverride\" \"admin center\". Read People Recognition and meeting-policy reference excerpts; no UI path to this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[9].ui; controls[9].api; Risks and limits",
+      "type": "absence",
+      "claim": "The Teams AI policy reference documents no separate switch for express face enrollment from meeting video.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams express face enrollment EnrollFace PassiveFaceEnrollment policy. Read the full Set-CsTeamsAIPolicy reference and enrollment overview; neither documents a separate express-face enrollment switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; Why it matters",
+      "type": "default",
+      "claim": "EnrollVoice defaults to Enabled, subject to the page's Education-tenant exception.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
+      "quote": "-EnrollVoice\nPolicy value of the Teams AI EnrollVoice policy. EnrollVoice controls user access to active voice enrollment in the Teams app settings.\nDefault value: | Enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].note; Why it matters",
+      "type": "default",
+      "claim": "EnrollFace defaults to Enabled, subject to the page's Education-tenant exception.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
+      "quote": "-EnrollFace\nPolicy value of the Teams AI EnrollFace policy. EnrollFace controls user access to user face enrollment in the Teams app settings.\nDefault value: | Enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Why it matters",
+      "type": "default",
+      "claim": "PassiveVoiceEnrollment is normally Enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
+      "quote": "This setting is typically enabled by default; however any organization that previously had EnrollVoice set to disabled will see a one-time manual state duplication",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
       "where": "controls[1].note; Why it matters",
       "type": "behaviour",
-      "claim": "At launch Microsoft copied a previously Disabled EnrollVoice state to PassiveVoiceEnrollment once.",
+      "claim": "At express voice enrollment launch, a previously Disabled EnrollVoice state was duplicated to PassiveVoiceEnrollment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
       "quote": "any organization that previously had EnrollVoice set to disabled will see a one-time manual state duplication so that both EnrollVoice and PassiveVoiceEnrollment will have the same state when launching this new functionality.",
@@ -103,10 +279,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 24,
       "where": "controls[1].note; Risks and limits",
       "type": "behaviour",
-      "claim": "PassiveVoiceEnrollment operates independently of EnrollVoice after that launch-state duplication.",
+      "claim": "PassiveVoiceEnrollment operates independently of EnrollVoice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
       "quote": "This setting can also be individually set to Enabled or Disabled and operates independently of EnrollVoice.",
@@ -114,76 +290,43 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 25,
       "where": "controls[1].note; Risks and limits; What to check",
-      "type": "command",
+      "type": "applicability",
       "claim": "Both EnrollVoice and PassiveVoiceEnrollment must be disabled to turn voice enrollment off completely.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
-      "quote": "To turn off voice enrollment completely, make sure to set both parameters to Disable.",
+      "quote": "As an organization, you have the option to Enable Active enrollment (via EnrollVoice) and/or Express enrollment (via PassiveVoiceEnrollment) for your users. To turn off voice enrollment completely, make sure to set both parameters to Disable.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
-      "where": "controls[2].api; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsAIPolicy -Identity <policy name> -EnrollFace Disabled disables access to face enrollment in Teams app settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
-      "quote": "PS C:\\> Set-CsTeamsAIPolicy -Identity Global -EnrollFace Disabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "controls[2].ui; Governance controls",
-      "type": "absence",
-      "claim": "No administrator UI is documented for configuring EnrollFace.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams AI policy EnrollFace PassiveVoiceEnrollment SpeakerAttributionForBYOD Teams admin center configure policy express face enrollment; opened the enrollment overview and Set-CsTeamsAIPolicy. Policy access is documented as PowerShell only.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "controls[2].note; Why it matters",
+      "n": 26,
+      "where": "controls[4].note; Why it matters",
       "type": "default",
-      "claim": "EnrollFace has a documented default value of Enabled, with the Education-tenant exception explained in the body.",
+      "claim": "SpeakerAttributionForBYOD defaults to Enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
-      "quote": "### -EnrollFace\n\nPolicy value of the Teams AI EnrollFace policy. EnrollFace controls user access to user face enrollment in the Teams app settings.\n\n#### Parameter properties\n\n| Type: | String |\n| --- | --- |\n| Default value: | Enabled |",
+      "quote": "SpeakerAttributionForBYOD, is also being added to csTeamsAIPolicy.\nThis setting can be set to Enabled or Disabled, and will be enabled by default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
-      "where": "controls[3].api; Governance controls",
-      "type": "command",
-      "claim": "Grant-CsTeamsAIPolicy -PolicyName <policy name> -Identity <user> assigns a Teams AI policy to a user.",
+      "n": 27,
+      "where": "controls[3].governs; Governance controls",
+      "type": "applicability",
+      "claim": "Teams AI policies can be assigned to particular users or groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsaipolicy",
-      "quote": "PS C:\\> Grant-CsTeamsAIPolicy -PolicyName Test -Identity testuser@test.onmicrosoft.com\n\nAssigns a given policy to a user.",
+      "quote": "This cmdlet applies an instance of the Teams AI policy to users or groups in a tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
-      "where": "controls[3].ui; Governance controls",
-      "type": "absence",
-      "claim": "No administrator UI is documented for assigning a custom Teams AI policy.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams AI policy EnrollFace PassiveVoiceEnrollment SpeakerAttributionForBYOD Teams admin center configure policy express face enrollment; opened Grant-CsTeamsAIPolicy and the enrollment overview, which describes PowerShell-only access and custom policy assignment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
+      "n": 28,
       "where": "controls[3].note; Governance controls",
       "type": "command",
-      "claim": "Grant-CsTeamsAIPolicy supports group assignment using -Group and -Rank.",
+      "claim": "Group assignment uses Grant-CsTeamsAIPolicy -Group with -Rank.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsaipolicy",
       "quote": "Grant-CsTeamsAIPolicy\n    [[-PolicyName] <String>]\n    [-Group] <String>\n    -Rank <Int32>\n    [<CommonParameters>]",
@@ -191,106 +334,40 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 29,
       "where": "controls[3].note; Governance controls",
       "type": "command",
-      "claim": "Grant-CsTeamsAIPolicy supports tenant-wide assignment using -Global.",
+      "claim": "Grant-CsTeamsAIPolicy -Global assigns a policy to the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsaipolicy",
-      "quote": "PS C:\\> Grant-CsTeamsAIPolicy -Global -PolicyName Test\n\nAssigns a given policy to the tenant.",
+      "quote": "Grant-CsTeamsAIPolicy -Global -PolicyName Test\nAssigns a given policy to the tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "controls[4].api; What it is; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsAIPolicy -Identity <policy name> -SpeakerAttributionForBYOD Disabled turns off BYOD speaker attribution.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
-      "quote": "PS C:\\> Set-CsTeamsAIPolicy -Identity Global -SpeakerAttributionForBYOD Disabled\n\nSet Teams AI policy \"SpeakerAttributionForBYOD\" value to \"Disabled\" for global as default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[4].ui; Governance controls",
-      "type": "absence",
-      "claim": "No administrator UI is documented for configuring SpeakerAttributionForBYOD.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams AI policy EnrollFace PassiveVoiceEnrollment SpeakerAttributionForBYOD Teams admin center configure policy express face enrollment; opened Set-CsTeamsAIPolicy, the enrollment overview and Intelligent Speaker guidance. Only PowerShell policy configuration was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[4].note; Why it matters",
-      "type": "default",
-      "claim": "SpeakerAttributionForBYOD is Enabled by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
-      "quote": "This setting can be set to Enabled or Disabled, and will be enabled by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[4].note; Cost and licensing",
-      "type": "licensing",
-      "claim": "The BYOD room host needs Teams Premium or a Copilot license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
-      "quote": "Room hosts should have either Teams Premium or Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[5].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The portal route is Rooms > room > Settings > Recognition > Configure with device settings > Voice Recognition / Face Recognition.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "Select Rooms.\n3. Select Settings followed by the Recognition tab\n4. Enable Configure with device settings\n5. Modify to the desired configuration",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[5].api; Governance controls",
-      "type": "absence",
-      "claim": "No API or script is documented for changing these per-device recognition switches.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams Rooms\" \"recognition\" \"XML\" and \"Teams Rooms\" \"recognition\" \"Graph\"; opened People Recognition, Pro portal settings and the XML configuration reference. No per-device recognition operation or XML element was found; meeting-policy commands are separate.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
+      "n": 30,
       "where": "controls[5].note; Why it matters",
       "type": "default",
-      "claim": "The device Voice Recognition setting is Off by default.",
+      "claim": "Device-level Voice Recognition is off by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "| Voice Recognition | Off | Users with enrolled voice profile are identified with their voice when using this device. Others are distinguished as meeting participants. |",
+      "quote": "Voice Recognition | Off | Users with enrolled voice profile are identified with their voice when using this device. Others are distinguished as meeting participants.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
+      "n": 31,
       "where": "controls[5].note; Why it matters",
       "type": "default",
-      "claim": "The device Face Recognition setting is Off by default.",
+      "claim": "Device-level Face Recognition is off by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "| Face Recognition | Off | Users with enrolled face profile are identified with their face when using this device. Others are distinguished as meeting participants. |",
+      "quote": "Face Recognition | Off | Users with enrolled face profile are identified with their face when using this device. Others are distinguished as meeting participants.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 32,
       "where": "controls[5].note; Cost and licensing",
       "type": "licensing",
       "claim": "People Recognition is exclusive to Teams Rooms devices with a Teams Rooms Pro license.",
@@ -301,175 +378,65 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 33,
       "where": "controls[5].note; What it is; Risks and limits",
       "type": "availability",
       "claim": "Teams Rooms on Android do not support face recognition.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "| Teams Rooms on Android | ✅ Supported | 🚫 Not supported | Device settings or meeting policy |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[6].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The console route is Settings > Recognition > Configure with device settings (Recommended) > Voice recognition / Face recognition.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "On the Teams Room console, go to Settings > Recognition.\n2. Select Configure with device settings (Recommended).\n3. Turn on Voice recognition and/or Face recognition as applicable.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[6].api; Governance controls",
-      "type": "absence",
-      "claim": "No separate API or script is documented for the console's per-device recognition settings.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams Rooms\" \"recognition\" \"XML\" and \"Teams Rooms\" \"recognition\" \"Graph\"; opened People Recognition, Pro portal settings and searched the XML reference for recognition, voice, face and biometric. No corresponding per-device setting operation was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[6].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The console and portal configure the same device settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-      "quote": "Any setting changes made directly on the device are synchronized back to the Teams Rooms Pro Management portal and reflected in the Settings tab of the device panel, providing visibility into the device's current configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[7].api; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -roomAttributeUserOverride Attribute enables enrolled-speaker attribution through meeting policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "Set-CsTeamsMeetingPolicy -Identity PolicyName -roomAttributeUserOverride Attribute -roomPeopleNameUserOverride On",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[7].ui; Governance controls",
-      "type": "absence",
-      "claim": "No administrator UI path is documented for the roomAttributeUserOverride meeting-policy setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"roomAttributeUserOverride\" \"admin center\"; read Set-CsTeamsMeetingPolicy reference excerpts and opened People Recognition and Intelligent Speaker guidance. Configuration was documented through PowerShell, not an administrator UI path.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[7].note; Governance controls",
-      "type": "command",
-      "claim": "roomAttributeUserOverride supports Off, Attribute and Distinguish.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "roomAttributeUserOverride | Control the voice-based user identification in meeting rooms. | Off",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[8].api; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -roomPeopleNameUserOverride On enables video-based room identification through meeting policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "Set-CsTeamsMeetingPolicy -Identity PolicyName -roomAttributeUserOverride Attribute -roomPeopleNameUserOverride On",
+      "quote": "Teams Rooms on Android | ✅ Supported | 🚫 Not supported | Device settings or meeting policy",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "controls[8].ui; Governance controls",
-      "type": "absence",
-      "claim": "No administrator UI path is documented for the roomPeopleNameUserOverride meeting-policy setting.",
+      "where": "What it is: Recognition",
+      "type": "availability",
+      "claim": "Teams Rooms on Windows support voice recognition.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"roomPeopleNameUserOverride\" \"admin center\"; read the meeting-policy reference excerpts and opened People Recognition. The documented setting route is PowerShell; no administrator UI route to this parameter was found.",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Device type | Voice recognition | Face recognition | Configuration method\nTeams Rooms on Windows | ✅ Supported | ✅ Supported | Device settings or meeting policy",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "controls[8].note; Governance controls",
-      "type": "command",
-      "claim": "roomPeopleNameUserOverride supports Off and On.",
+      "where": "What it is: Recognition",
+      "type": "availability",
+      "claim": "Teams Rooms on Windows support face recognition.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "roomPeopleNameUserOverride | Control the video-based user identification in meeting rooms. | Off",
+      "quote": "Device type | Voice recognition | Face recognition | Configuration method\nTeams Rooms on Windows | ✅ Supported | ✅ Supported | Device settings or meeting policy",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[7].governs; controls[8].governs; What it is; Open questions",
-      "type": "behaviour",
-      "claim": "Meeting-policy-based room recognition still works but Microsoft says it will be retired in the future.",
+      "where": "What it is: Recognition",
+      "type": "availability",
+      "claim": "Teams Rooms on Android support voice recognition.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "Recognition in Teams Rooms can be configured through either device-level settings or a Teams Meeting policy. We recommend using device-level settings because meeting policy-based configuration will be retired in the future.",
+      "quote": "Device type | Voice recognition | Face recognition | Configuration method\nTeams Rooms on Android | ✅ Supported | 🚫 Not supported | Device settings or meeting policy",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "controls[7].note; controls[8].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft recommends device settings instead of meeting-policy configuration.",
+      "where": "summary; What it is; Governance controls",
+      "type": "applicability",
+      "claim": "Enrollment permission and a room's permission to use profiles are separately configured.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "We recommend using device-level settings because meeting policy-based configuration will be retired in the future.",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "To provide granular controls for Enterprise administrators, there's a separate configuration to allow Teams Rooms to utilize user voice and face profiles to identify who is in a meeting room.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "controls[9]; Risks and limits",
-      "type": "absence",
-      "claim": "No separate express face enrollment switch is documented in the Teams AI policy reference or administrator UI.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"express\" \"face\" \"EnrollFace\" and express face enrollment policy; opened the enrollment overview and the complete Set-CsTeamsAIPolicy reference. No separate express face enrollment setting or UI was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "title; summary; What it is",
-      "type": "behaviour",
-      "claim": "Teams recognition identifies enrolled people using their voice and face profiles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "Voice recognition: Uses an enrolled user’s voice profile to identify who is speaking in the room.\nFace recognition: Uses an enrolled user’s face profile to identify them when they appear on camera in a meeting room.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "summary; What it is",
-      "type": "applicability",
-      "claim": "Voice profiles support speaker attribution in BYOD rooms.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
-      "quote": "For a BYOD meeting space, the CsTeamsAIPolicy must be configured to allow identification of speakers within that space.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "What it is: Enrolment; Governance controls",
+      "where": "What it is: Enrolment",
       "type": "admin-path",
-      "claim": "Users opt into enrollment at Settings > Recognition in the Teams app.",
+      "claim": "Users opt in to enrollment in the Teams app under Settings > Recognition.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "Enrollment starts in the Teams app: users go to Settings > Recognition and, depending on how their Enterprise administrator has enabled the feature for them, opt in to either express enrollment or active enrollment.",
@@ -477,10 +444,21 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 39,
       "where": "What it is: Enrolment table",
       "type": "behaviour",
-      "claim": "Active enrollment uses voice, images and video manually submitted by the user in Recognition settings.",
+      "claim": "Active voice enrollment uses voice data manually submitted in Recognition settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "For users who used active enrollment to submit their voice manually via the Recognition settings, an audio recording is available for exporting after active enrollment is complete.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What it is: Enrolment table",
+      "type": "behaviour",
+      "claim": "Active face enrollment uses images and video submitted through the manual Recognition experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "If users enroll via active enrollment, the audio, images, and videos submitted during active enrollment are retained for one year.",
@@ -488,10 +466,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "What it is: Enrolment table",
+      "n": 41,
+      "where": "What it is: Enrolment table; controls[1].governs",
       "type": "behaviour",
-      "claim": "Express voice enrollment builds a voice profile using the user's speech in Teams meetings.",
+      "claim": "Express voice enrollment builds a voice profile from the user's speech in Teams meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "For express enrollment, opt-in allows the Teams app to automatically capture users' voice data from Teams meetings and create and update their voice profile via their in-meeting speech.",
@@ -499,62 +477,7 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "What it is: Enrolment table; Risks and limits",
-      "type": "applicability",
-      "claim": "EnrollVoice governs active voice enrollment rather than express voice enrollment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
-      "quote": "EnrollVoice controls user access to active voice enrollment in the Teams app settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "What it is: Enrolment table",
-      "type": "applicability",
-      "claim": "EnrollFace governs manual face enrollment in Teams app settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
-      "quote": "EnrollFace controls user access to user face enrollment in the Teams app settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "What it is: Enrolment table",
-      "type": "applicability",
-      "claim": "PassiveVoiceEnrollment governs express voice enrollment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
-      "quote": "PassiveVoiceEnrollment controls user access to express voice enrollment in the Teams app settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "What it is: Enrolment; controls[0].note",
-      "type": "behaviour",
-      "claim": "Microsoft documents Teams AI policy access as PowerShell only.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
-      "quote": "Enterprise administrators can manage voice and face enrollment by using the CsTeamsAIPolicy. You can access this policy only through Microsoft PowerShell.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "What it is: Enrolment",
-      "type": "behaviour",
-      "claim": "CsTeamsAIPolicy replaces the older EnrollUserOverride setting in CsTeamsMeetingPolicy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
-      "quote": "It replaces the previous EnrollUserOverride setting in CsTeamsMeetingPolicy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
+      "n": 42,
       "where": "What it is: Enrolment",
       "type": "behaviour",
       "claim": "A voice profile serves speaker identification.",
@@ -565,7 +488,7 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 43,
       "where": "What it is: Enrolment",
       "type": "behaviour",
       "claim": "A voice profile serves transcription.",
@@ -576,7 +499,7 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 44,
       "where": "What it is: Enrolment",
       "type": "behaviour",
       "claim": "A voice profile serves voice isolation.",
@@ -587,54 +510,131 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "What it is: Enrolment; Why it matters",
-      "type": "behaviour",
-      "claim": "Allowing enrollment does not itself create a profile; each user must opt in.",
+      "n": 45,
+      "where": "controls[0].note; What it is: Enrolment",
+      "type": "applicability",
+      "claim": "Microsoft says the Teams AI policy is accessible only through PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
-      "quote": "Even if the feature is available, users still need to opt in to enroll their voice and face and create their voice and face profile before they can start using voice and face recognition",
+      "quote": "Enterprise administrators can manage voice and face enrollment by using the CsTeamsAIPolicy. You can access this policy only through Microsoft PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What it is: Enrolment",
+      "type": "behaviour",
+      "claim": "CsTeamsAIPolicy replaces the older EnrollUserOverride meeting-policy setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "It replaces the previous EnrollUserOverride setting in CsTeamsMeetingPolicy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What it is: Enrolment; Why it matters",
+      "type": "behaviour",
+      "claim": "Allowing enrollment does not itself create profiles because users still have to opt in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Even if the feature is available, users still need to opt in to enroll their voice and face and create their voice and face profile before they can start using voice and face recognition.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "title; summary; What it is; controls[5].governs",
+      "type": "behaviour",
+      "claim": "Rooms use an enrolled voice profile to identify who is speaking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Voice recognition: Uses an enrolled user’s voice profile to identify who is speaking in the room.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "title; summary; What it is; controls[5].governs",
+      "type": "behaviour",
+      "claim": "Rooms use an enrolled face profile to identify a person appearing on camera.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Face recognition: Uses an enrolled user’s face profile to identify them when they appear on camera in a meeting room.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What it is: Recognition",
+      "type": "behaviour",
+      "claim": "Unenrolled room participants appear as Speaker X in the transcript.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "If an in-room participant isn't enrolled, they're still displayed on video as Participant X and in the transcript as Speaker X.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What it is: Recognition",
+      "type": "behaviour",
+      "claim": "Unenrolled room participants appear as Participant X on video.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "If an in-room participant isn't enrolled, they're still displayed on video as Participant X and in the transcript as Speaker X.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[7].governs; controls[8].governs; What it is; What to check",
+      "type": "behaviour",
+      "claim": "Meeting-policy-based room recognition remains configurable but Microsoft says it will be retired.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Recognition in Teams Rooms can be configured through either device-level settings or a Teams Meeting policy. We recommend using device-level settings because meeting policy-based configuration will be retired in the future.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "What it is; Governance controls",
+      "where": "controls[7].note; controls[8].note; Governance controls",
       "type": "behaviour",
-      "claim": "Room recognition is configured separately from user enrollment.",
+      "claim": "Microsoft recommends device-level recognition settings instead of the meeting-policy route.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
-      "quote": "there's a separate configuration to allow Teams Rooms to utilize user voice and face profiles to identify who is in a meeting room.",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "We recommend using device-level settings because meeting policy-based configuration will be retired in the future.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "What it is: Recognition",
-      "type": "availability",
-      "claim": "Teams Rooms on Windows support both voice and face recognition.",
+      "where": "controls[7].note",
+      "type": "command",
+      "claim": "roomAttributeUserOverride supports Off, Attribute and Distinguish.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "| Teams Rooms on Windows | ✅ Supported | ✅ Supported | Device settings or meeting policy |",
+      "quote": "roomAttributeUserOverride | Control the voice-based user identification in meeting rooms. | Off\nAttribute\nDistinguish",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "What it is: Recognition",
-      "type": "availability",
-      "claim": "Teams Rooms on Android support voice recognition.",
+      "where": "controls[8].note",
+      "type": "command",
+      "claim": "roomPeopleNameUserOverride supports Off and On.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "| Teams Rooms on Android | ✅ Supported | 🚫 Not supported | Device settings or meeting policy |",
+      "quote": "roomPeopleNameUserOverride | Control the video-based user identification in meeting rooms. | Off\n- The room won't send video for identification.\nOn\n- Room users captured by supported cameras will be identified.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
       "where": "What it is: Recognition",
-      "type": "behaviour",
-      "claim": "The Intelligent Speaker page still calls roomAttributeUserOverride required for Rooms and BYOD user accounts.",
+      "type": "applicability",
+      "claim": "The Intelligent Speaker page still calls roomAttributeUserOverride required for Rooms and BYOD accounts, unlike the alternative-device-settings guidance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
       "quote": "roomAttributeUserOverride | Control the voice-based user identification in meeting rooms. This setting is required for Rooms accounts, and BYOD user accounts.",
@@ -645,48 +645,26 @@
       "n": 57,
       "where": "What it is: Recognition; Cost and licensing",
       "type": "behaviour",
-      "claim": "The BYOD room host is the person connecting their laptop to the room's speaker.",
+      "claim": "A BYOD room host is the person who connects their laptop to the room speaker.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
-      "quote": "The room host is the person who connects their laptop to the Intelligent Speaker.",
+      "quote": "The room host is the person who connects their laptop to the Intelligent Speaker.\nUsers can use any speaker microphone in a room and can connect it through USB to their laptops.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "What it is: Recognition",
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Unenrolled in-room people appear as Speaker X in transcripts.",
+      "claim": "The mechanism uses biometric profile data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "If an in-room participant isn't enrolled, they're still displayed on video as Participant X and in the transcript as Speaker X.",
+      "quote": "Voice and face recognition only works if end users have completed enrollment by creating their biometric profiles in Teams.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "What it is: Recognition",
-      "type": "behaviour",
-      "claim": "Unenrolled in-room people appear as Participant X on video.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "If an in-room participant isn't enrolled, they're still displayed on video as Participant X and in the transcript as Speaker X.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Enrollment collects biometric data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
-      "quote": "These can be individually set to Enabled or Disabled, offering more granular control over the available biometric enrollment flows.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
       "where": "Why it matters",
       "type": "availability",
       "claim": "Voice and face enrollment is disabled for all tenants with Education licenses.",
@@ -697,10 +675,10 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 60,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft tells educational institutions needing the features to contact Microsoft Support from the Microsoft 365 admin center.",
+      "claim": "Microsoft directs institutions needing enrollment features to Microsoft Support from the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "If your institution has questions about this or needs these features, contact Microsoft Support from the Microsoft 365 admin center.",
@@ -708,10 +686,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 61,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Without speaker recognition, the audio and video feed from people in a hybrid meeting room is attributed to the room.",
+      "claim": "Without speaker recognition, in-room audio and video are attributed to the room rather than individual speakers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
       "quote": "In a hybrid meeting, without speaker recognition, the video, and audio feed for people in the room would be attributed to the space (for example, Conference Room 1), not the individuals speaking",
@@ -719,30 +697,8 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Speaker recognition supports attributable transcripts and intelligent meeting recap.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
-      "quote": "With speaker recognition, speakers can be identified during live transcription in shared meeting rooms, ensuring clear and precise voice capture for every participant. This allows you to effortlessly track who said what during the meeting through intelligent meeting recap and Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Speaker identity improves Copilot's ability to answer questions about individual contributions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
-      "quote": "Copilot needs a meeting transcript, with attribution for every speaker, to deliver meeting summaries, insights, and action items.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Cost and licensing",
+      "n": 62,
+      "where": "Cost and licensing: Enrolment",
       "type": "licensing",
       "claim": "Microsoft describes voice and face recognition as a feature in Microsoft Teams Enterprise.",
       "status": "supported",
@@ -752,30 +708,30 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Cost and licensing",
+      "n": 63,
+      "where": "Cost and licensing: Enrolment",
       "type": "absence",
-      "claim": "The enrollment overview publishes no separate license for creating a profile.",
+      "claim": "The enrollment page publishes no separate license for creating a profile.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams voice face profile enrollment separate license charge; read the complete enrollment overview. It describes Microsoft Teams Enterprise and an Education-license exception, but names no separate profile-creation license.",
+      "quote": "Searched: \"voice and face\" \"enrollment\" \"price\" \"license\". Read the full enrollment overview, People Recognition and Intelligent Speaker pages. The enrollment overview names Teams Enterprise and the Education exception, not a separate profile-creation license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Cost and licensing",
+      "n": 64,
+      "where": "Cost and licensing: Enrolment",
       "type": "absence",
-      "claim": "The enrollment overview publishes no separate charge for creating a profile.",
+      "claim": "The enrollment page publishes no separate charge for creating a profile.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams voice face profile enrollment separate license charge; read the complete enrollment overview. No separate profile-creation charge, price or meter is published there.",
+      "quote": "Searched: \"voice and face\" \"enrollment\" \"price\" \"license\". Read the full enrollment overview; it specifies no profile-creation price, charge or meter. This confirms the statement about that page, not that enrollment is free.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Cost and licensing",
+      "n": 65,
+      "where": "Cost and licensing: Teams Rooms",
       "type": "licensing",
       "claim": "The Teams Rooms Pro license is assigned to the room resource account.",
       "status": "supported",
@@ -785,21 +741,32 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Cost and licensing",
+      "n": 66,
+      "where": "Cost and licensing: Teams Rooms",
       "type": "licensing",
       "claim": "Select Intelligent Speaker devices under legacy Teams Rooms Premium licenses continue to be supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
-      "quote": "Select devices under legacy Microsoft Teams Rooms Premium licenses continue to be supported.",
+      "quote": "Teams Rooms: Intelligent Speakers are available to customers with Teams Room Pro licenses. (Select devices under legacy Microsoft Teams Rooms Premium licenses continue to be supported.)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
+      "n": 67,
+      "where": "controls[4].note; Cost and licensing: BYOD rooms",
+      "type": "licensing",
+      "claim": "BYOD speaker recognition requires the room host to have Microsoft Teams Premium or a Copilot license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
+      "quote": "Room hosts should have either Teams Premium or Copilot license. The room host is the person who connects their laptop to the Intelligent Speaker.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
       "where": "Risks and limits: Express face enrolment",
       "type": "behaviour",
-      "claim": "The enrollment overview describes express face enrollment using meeting images and video.",
+      "claim": "The enrollment overview describes express face enrollment using face images and video from meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "a user can create their voice and face profile by \"express enrollment\" using their voice and images and videos of their face from Teams meetings",
@@ -807,18 +774,18 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 69,
       "where": "Risks and limits: Express face enrolment; Open questions",
       "type": "absence",
       "claim": "Whether EnrollFace governs express face enrollment is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"express\" \"face\" \"EnrollFace\"; opened the enrollment overview and Set-CsTeamsAIPolicy. EnrollFace is described for face enrollment in app settings; no passage specifies its reach over express face enrollment from meetings.",
+      "quote": "Searched: Teams express face enrollment EnrollFace PassiveFaceEnrollment policy. Read Set-CsTeamsAIPolicy and enrollment overview. They describe EnrollFace for manual enrollment and express face enrollment separately without explicitly stating EnrollFace's reach over express face enrollment.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
+      "n": 70,
       "where": "Risks and limits: Disabling enrolment; Governance controls",
       "type": "behaviour",
       "claim": "Users can still unenroll after administrators turn enrollment off.",
@@ -829,21 +796,21 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 71,
       "where": "Risks and limits: Disabling enrolment",
       "type": "absence",
-      "claim": "The enrollment overview does not say disabling enrollment removes existing profiles.",
+      "claim": "Microsoft's enrollment page does not say that disabling enrollment removes existing profiles.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"voice\" \"enrollment\" \"disabled\" \"existing\"; read the enrollment overview, including retention and enrollment settings, and Set-CsTeamsAIPolicy. Disabling enrollment is not documented there as deleting existing profiles.",
+      "quote": "Searched: Teams voice face enrollment status delete profile admin center navigation Graph PowerShell audit events existing profiles disabled enrollment. Read enrollment overview and retention section; disabling enrollment is not listed as a deletion trigger.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
+      "n": 72,
       "where": "Risks and limits: Disabling enrolment; Governance controls",
       "type": "behaviour",
-      "claim": "Administrators can delete end-user voice and face profiles and enrollment data in Teams admin center.",
+      "claim": "Administrators can delete users' voice and face profiles and enrollment data in the Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "Enterprise administrators can also delete end-user voice and face profiles and enrollment data directly from the Teams admin center.",
@@ -851,10 +818,10 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 73,
       "where": "Risks and limits: Disabling enrolment; Governance controls",
       "type": "behaviour",
-      "claim": "Administrators cannot export end-user voice or face enrollment data.",
+      "claim": "Administrators cannot export users' voice and face enrollment data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "No, data export is managed directly by end users. Admins don't have access to export voice and face data, giving users full control over their face and voice data and profiles.",
@@ -862,7 +829,7 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 74,
       "where": "Risks and limits: Retention",
       "type": "behaviour",
       "claim": "A voice or face profile unused for one year is removed automatically.",
@@ -873,10 +840,10 @@
       "fix": null
     },
     {
-      "n": 78,
+      "n": 75,
       "where": "Risks and limits: Retention",
       "type": "behaviour",
-      "claim": "A profile is removed within 90 days after its Teams account is deleted.",
+      "claim": "A profile belonging to a deleted Teams account is removed within 90 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "If the organization deletes the user's Teams account, the user's voice and face profile is removed within 90 days of the Teams account being deleted.",
@@ -884,10 +851,10 @@
       "fix": null
     },
     {
-      "n": 79,
+      "n": 76,
       "where": "Risks and limits: Retention",
       "type": "behaviour",
-      "claim": "Audio, images and video submitted through active enrollment are retained for one year.",
+      "claim": "Audio, images and video submitted during active enrollment are retained for one year.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "If users enroll via active enrollment, the audio, images, and videos submitted during active enrollment are retained for one year.",
@@ -895,10 +862,10 @@
       "fix": null
     },
     {
-      "n": 80,
+      "n": 77,
       "where": "Risks and limits: Retention",
       "type": "behaviour",
-      "claim": "Meeting audio and video used for express enrollment are not retained after the call.",
+      "claim": "Meeting audio and video used for express enrollment are not retained after the call ends.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "If users enroll via express enrollment, Teams audio and video used to create voice and face profiles aren't retained after the end of the Teams call.",
@@ -906,7 +873,7 @@
       "fix": null
     },
     {
-      "n": 81,
+      "n": 78,
       "where": "Risks and limits: Prerequisites",
       "type": "applicability",
       "claim": "Voice identification requires transcription enabled in the Teams meeting policy.",
@@ -917,10 +884,10 @@
       "fix": null
     },
     {
-      "n": 82,
-      "where": "Risks and limits: Prerequisites",
-      "type": "behaviour",
-      "claim": "People identified by voice in the room must be enrolled and invited to the scheduled meeting.",
+      "n": 79,
+      "where": "Risks and limits: Prerequisites; Governance controls",
+      "type": "applicability",
+      "claim": "People to be identified in the room must be invited to the scheduled meeting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
       "quote": "People to be identified in the room, need to be enrolled with their voice profile and be invited to the scheduled meeting.",
@@ -928,10 +895,10 @@
       "fix": null
     },
     {
-      "n": 83,
+      "n": 80,
       "where": "Risks and limits: Prerequisites",
       "type": "behaviour",
-      "claim": "The documented limit is 50 meeting invitees with a voice profile.",
+      "claim": "There is a limit of 50 meeting invitees with a voice profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
       "quote": "The limitation for people invited with a voice profile is 50 invitees (regardless of the quantity of participants in the room).",
@@ -939,32 +906,32 @@
       "fix": null
     },
     {
-      "n": 84,
+      "n": 81,
       "where": "Risks and limits: Prerequisites",
       "type": "applicability",
-      "claim": "Identification requires the organizer's mailbox to be in Exchange Online.",
+      "claim": "Identification requires the meeting organizer's mailbox to be in Exchange Online.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
-      "quote": "Identification features are supported only when the meeting organizer’s mailbox is in Exchange Online.",
+      "quote": "Identification features are supported only when the meeting organizer’s mailbox is in Exchange Online. They aren't supported for on-premises Exchange or third-party calendars (for example, Google Calendar).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 85,
+      "n": 82,
       "where": "Risks and limits: Conflicting BYOD guidance",
       "type": "behaviour",
-      "claim": "The Intelligent Speaker page also says hybrid deployments require calendar access in the cloud and BYOD scenarios are not supported for identification.",
+      "claim": "The Intelligent Speaker page both documents BYOD recognition and says BYOD identification scenarios are unsupported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
-      "quote": "Hybrid deployments are supported only if Teams can access the organizer’s calendar in the cloud. BYOD scenarios aren't supported for identification features.",
+      "quote": "Teams Rooms and BYOD Rooms use advanced technology called speaker recognition\nHybrid deployments are supported only if Teams can access the organizer’s calendar in the cloud. BYOD scenarios aren't supported for identification features.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 86,
+      "n": 83,
       "where": "Risks and limits: Hardware",
       "type": "applicability",
-      "claim": "Face recognition requires a supported camera or Cloud IntelliFrame enabled on Teams Rooms on Windows.",
+      "claim": "Face recognition needs a supported camera or Cloud IntelliFrame enabled on Teams Rooms on Windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
       "quote": "Face recognition requires a supported camera or Teams Rooms on Windows devices with Cloud IntelliFrame enabled.",
@@ -972,10 +939,10 @@
       "fix": null
     },
     {
-      "n": 87,
+      "n": 84,
       "where": "Risks and limits: Clouds",
       "type": "availability",
-      "claim": "Voice and face enrollment is available up to GCC, but not in GCC High or DoD.",
+      "claim": "Voice and face enrollment is available up to GCC.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "No, voice and face enrollments are currently available only up to GCC and aren't available in GCCH or DOD environments.",
@@ -983,7 +950,29 @@
       "fix": null
     },
     {
-      "n": 88,
+      "n": 85,
+      "where": "Risks and limits: Clouds",
+      "type": "availability",
+      "claim": "Voice and face enrollment is not available in GCC High.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Are voice and face enrollments available in GCCH and DOD?\nNo, voice and face enrollments are currently available only up to GCC and aren't available in GCCH or DOD environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Risks and limits: Clouds",
+      "type": "availability",
+      "claim": "Voice and face enrollment is not available in DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "No, voice and face enrollments are currently available only up to GCC and aren't available in GCCH or DOD environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
       "where": "Risks and limits: Policy delay",
       "type": "behaviour",
       "claim": "An assigned policy can take up to 48 hours to take effect.",
@@ -994,43 +983,21 @@
       "fix": null
     },
     {
-      "n": 89,
+      "n": 88,
       "where": "Risks and limits: Blocked endpoint; What to check",
       "type": "applicability",
-      "claim": "Blocking *.speech.microsoft.com can cause voice enrollment to fail with Couldn't capture your voice.",
+      "claim": "Blocking *.speech.microsoft.com can cause enrollment to fail with Couldn't capture your voice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
-      "quote": "This can be caused by network restrictions blocking required Microsoft speech service endpoints. Ensure the following endpoint is allow-listed:\n\n- *.speech.microsoft.com",
+      "quote": "Why does voice enrollment fail with errors like “Couldn't capture your voice”?\nThis can be caused by network restrictions blocking required Microsoft speech service endpoints. Ensure the following endpoint is allow-listed:\n*.speech.microsoft.com",
       "severity": null,
       "fix": null
     },
     {
-      "n": 90,
-      "where": "Governance controls: notes",
-      "type": "role",
-      "claim": "Changing device settings in the Pro Management portal requires its RBAC permissions for Rooms Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-      "quote": "you can configure settings for Microsoft Teams devices (Teams Rooms on Windows, Teams Rooms on Android, Teams Panels and Teams Phones), provided you have the necessary role-based access control permissions for Rooms Management.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 91,
-      "where": "Governance controls: notes",
+      "n": 89,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Custom Teams AI policy assignments allow enrollment for selected users rather than everyone.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
-      "quote": "Enterprise administrators can turn on or off use of voice and face recognition and voice and face enrollment for specific users or groups using the Teams AI Policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 92,
-      "where": "Governance controls: notes",
-      "type": "behaviour",
-      "claim": "Teams admin center shows users' voice and face enrollment status.",
+      "claim": "The Teams admin center lets administrators view users' voice and face enrollment status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "Enterprise administrators can now use Teams admin center to view end-user voice and face enrollment status and manage enrolled data directly from the admin experience.",
@@ -1038,19 +1005,19 @@
       "fix": null
     },
     {
-      "n": 93,
-      "where": "Governance controls: notes; Open questions",
+      "n": 90,
+      "where": "Governance controls; Open questions",
       "type": "absence",
-      "claim": "The enrollment overview names status viewing and profile deletion without giving a navigation path.",
+      "claim": "Microsoft's enrollment page does not give a navigation path for status viewing and profile deletion.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams voice face enrollment status delete profile Teams admin center navigation audit logs express face EnrollFace; read the overview's Manage enrollment data in Teams admin center section and FAQ. They name the capability but give no navigation path.",
+      "quote": "Searched: Teams voice face enrollment status delete profile admin center navigation Graph PowerShell audit events existing profiles disabled enrollment. Read the full enrollment overview and admin-feature release-note excerpt; the overview names the capabilities without navigation steps.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 94,
-      "where": "Governance controls: notes",
+      "n": 91,
+      "where": "Governance controls",
       "type": "behaviour",
       "claim": "Only the end user can export their enrollment data.",
       "status": "supported",
@@ -1060,58 +1027,113 @@
       "fix": null
     },
     {
-      "n": 95,
-      "where": "Governance controls: notes",
-      "type": "applicability",
-      "claim": "Recognition requires a completed voice or face profile and recognition enabled through device settings or meeting policy.",
+      "n": 92,
+      "where": "Governance controls; controls[5].ui",
+      "type": "role",
+      "claim": "Changing portal device settings requires role-based access control permissions for Rooms Management.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "Voice and face recognition only works if end users have completed enrollment by creating their biometric profiles in Teams.",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "you can configure settings for Microsoft Teams devices (Teams Rooms on Windows, Teams Rooms on Android, Teams Panels and Teams Phones), provided you have the necessary role-based access control permissions for Rooms Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Open questions: existing profiles",
+      "type": "absence",
+      "claim": "Whether existing profiles remain usable for room recognition after enrollment is disabled is left undocumented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams voice face enrollment status delete profile admin center navigation Graph PowerShell audit events existing profiles disabled enrollment. Read enrollment overview, People Recognition and AI policy reference; none explicitly settles this case.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Open questions: deletion API",
+      "type": "absence",
+      "claim": "An automation equivalent for biometric profile deletion remains an open question.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams voice face enrollment status delete profile admin center navigation Graph PowerShell audit events existing profiles disabled enrollment. Read enrollment overview and Graph search excerpts; the returned device-enrollment APIs are not biometric profile deletion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
+      "where": "Open questions: retirement",
+      "type": "absence",
+      "claim": "Microsoft does not give a retirement date for meeting-policy-based room recognition.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams roomAttributeUserOverride roomPeopleNameUserOverride Teams admin center setting; \"roomPeopleNameUserOverride\" \"admin center\". Read People Recognition and Intelligent Speaker; retirement is stated only as 'in the future', without a date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 96,
+      "where": "Open questions: audit events",
+      "type": "absence",
+      "claim": "Specific audit events for enrollment, unenrollment and administrator profile deletion remain undocumented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"voice\" \"face\" \"enrollment\" \"audit\" Teams. Read the enrollment overview and relevant Teams admin-feature release-note excerpts; no named audit events for biometric enrollment, unenrollment or administrator deletion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 97,
+      "where": "controls[5].ui: Rooms > room > Settings",
+      "type": "admin-path",
+      "claim": "For a single device in the Pro Management portal, select Rooms, the device, and its Settings tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "Go to Rooms/ Phones in the left navigation and click the device you want to configure.\nSelect the Settings tab in the device panel.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-16T22:02:39.400Z",
+    "at": "2026-12-25T10:35:56.948Z",
     "summary": {
       "links": 6,
-      "unreachable": 0,
+      "unreachable": 6,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 2,
       "apiCalls": 7,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 7,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsaipolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1120,52 +1142,52 @@
         "side": "api",
         "governs": "Whether users can actively enrol a voice profile in Recognition settings",
         "docs": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsAIPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether users can enrol their voice from meeting audio (express voice enrolment)",
         "docs": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsAIPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether users can enrol a face profile in the Teams app settings",
         "docs": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsAIPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Which users or groups get a custom Teams AI policy",
         "docs": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsaipolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "Grant-CsTeamsAIPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 4,
         "side": "api",
         "governs": "Whether speakers are attributed in BYOD rooms",
         "docs": "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsAIPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 5,
         "side": "ui",
         "governs": "Whether a Teams Rooms device identifies enrolled people by voice or face",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Rooms",
           "room",
@@ -1175,6 +1197,11 @@
           "Voice Recognition / Face Recognition"
         ],
         "missing": [
+          "Rooms",
+          "room",
+          "Settings",
+          "Recognition",
+          "Configure with device settings",
           "Voice Recognition / Face Recognition"
         ]
       },
@@ -1183,7 +1210,7 @@
         "side": "ui",
         "governs": "Voice and face recognition set locally on a Teams Rooms device",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Recognition",
@@ -1191,6 +1218,9 @@
           "Voice recognition / Face recognition"
         ],
         "missing": [
+          "Settings",
+          "Recognition",
+          "Configure with device settings",
           "Voice recognition / Face recognition"
         ]
       },
@@ -1199,18 +1229,18 @@
         "side": "api",
         "governs": "Voice-based identification in rooms through the meeting policy (to be retired)",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 8,
         "side": "api",
         "governs": "Video-based identification in rooms through the meeting policy (to be retired)",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1248,6 +1278,12 @@
     },
     {
       "date": "2026-12-04",
+      "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-16",
       "status": "verified",
       "version": 4,
       "model": "gpt-6.1-sol"

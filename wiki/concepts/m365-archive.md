@@ -145,14 +145,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 148 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 128 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 146 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 128
-  confirmed: 128
+  claims: 146
+  confirmed: 146
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -247,10 +249,11 @@ The setup page's licensing prerequisite is pay-as-you-go billing: an Azure subsc
 - Will the user Archive action and the reactivation request link get an admin centre setting, or stay PowerShell-only?
 - Will inactive files policies get an admin centre or API surface beyond the planned SharePoint Admin Agent support?
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table; What to check / admin-path: The earlier enablement path is Microsoft 365 admin center > Settings > Org settings > Pay-as-you-go services > Settings > Storage services > Archive > SharePoint site archive > status toggle. | Found: Under Storage services, select Archive. On the Microsoft 365 Archive panel, in the SharePoint site archive section, select the status toggle to turn on Microsoft 365 Archive for SharePoint sites. | Fix: Set controls[1].ui.path and the corresponding rendered path to 'Settings > Org settings > Pay-as-you-go services > Settings > Storage services > Archive > Microsoft 365 Archive > SharePoint site archive > status toggle'. The omitted panel name is a heading, not an intervening choice. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-setup
-- [supported, minor] controls[0].note; Governance controls table; What to check / behaviour: Connecting the billing policy turns Archive on in the new setup flow. | Found: Connecting the policy turns on Archive in this flow. | Fix: Append to controls[0].note and its rendered note: 'The overview gives a different GCC sequence: after connecting the billing policy, enable SharePoint Site Archive from Settings.' That differing sequence is stated at https://learn.microsoft.com/microsoft-365/archive/archive-overview. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-setup
-- [supported, minor] Governance controls: Roles / command: The Graph beta site: unarchive operation reactivates a site from an application. | Found: Unarchive an archived SharePoint site. Application | Sites.Archive.All | Sites.FullControl.All POST /sites/{site-id}/unarchive | Fix: Add https://learn.microsoft.com/graph/api/site-unarchive?view=graph-rest-beta to sources. It supports the existing statement about application-based site reactivation; no new control row is needed. | Source: https://learn.microsoft.com/graph/api/site-unarchive?view=graph-rest-beta
+- [supported, minor] controls[0].note / behaviour: Connecting the billing policy turns on Archive in the new setup flow. | Found: Connecting the policy turns on Archive in this flow. | Fix: Append to controls[0].note and its rendered note: 'The overview gives different GCC instructions: after connecting the billing policy, enable SharePoint Site Archive from the Settings page.' The differing instructions are at https://learn.microsoft.com/microsoft-365/archive/archive-overview. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-setup
+- [supported, minor] controls[1].ui / admin-path: The earlier enablement path is Settings > Org settings > Pay-as-you-go services > Settings > Storage services > Archive > SharePoint site archive > status toggle. | Found: Under Storage services, select Archive. On the Microsoft 365 Archive panel, in the SharePoint site archive section, select the status toggle | Fix: Set controls[1].ui.path and the rendered path to 'Settings > Org settings > Pay-as-you-go services > Settings > Storage services > Archive > Microsoft 365 Archive > SharePoint site archive > status toggle'. The missing panel name is a heading, not an intervening choice. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-setup
+- [supported, minor] Risks and limits: Unsupported content / applicability: Channel sites cannot be archived. | Found: Publishing sites, channel sites, and some legacy site template types aren't available to archive with Microsoft 365 Archive. | Fix: Replace the unqualified channel-site exclusion with: 'The overview still lists channel sites as unsupported, but the Manage guide documents separate PowerShell archiving and reactivation of shared and private channel sites in public preview for Worldwide tenants.' Cite https://learn.microsoft.com/microsoft-365/archive/archive-manage#archive-or-reactivate-shared-and-private-channel-sites-preview. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-overview
+- [supported, minor] Governance controls: Roles; sources / command: The Graph beta site unarchive operation can reactivate a site from an application. | Found: Unarchive an archived SharePoint site. ... Application | Sites.Archive.All | Sites.FullControl.All ... POST /sites/{site-id}/unarchive | Fix: Add https://learn.microsoft.com/graph/api/site-unarchive?view=graph-rest-beta to sources to support the existing application-based site reactivation statement. This is the only supporting Microsoft page read for the verdict that is missing from the page's citations. | Source: https://learn.microsoft.com/graph/api/site-unarchive?view=graph-rest-beta
 -->

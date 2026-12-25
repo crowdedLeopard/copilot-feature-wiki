@@ -140,14 +140,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 92
+  confirmed: 92
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -229,8 +231,9 @@ Changes made by a Teams admin through the admin centre or PowerShell are logged 
 - When does the Defender portal option for managing Teams blocked domains leave public preview, and does its licensing prerequisite change?
 - Does the External collaboration section in the Teams admin center replace the Users > External access path for these settings?
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What to check / command: Get-CsExternalAccessPolicy returns the Global and custom external access policies and exposes EnableFederationAccess. | Found: Calling the Get-CsExternalAccessPolicy cmdlet without any additional parameters always returns the complete collection of external access policies. [...] Get-CsExternalAccessPolicy | Where-Object {$_.EnableFederationAccess -eq $True} | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/get-csexternalaccesspolicy to sources to support the policy-inspection command in What to check. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/get-csexternalaccesspolicy
+- [supported, minor] controls[1].ui / admin-path: The tenant allow-list path ends at Allow only specific external domains > Add external domains under Users > External access. | Found: Next to Teams and Skype for Business users in external organizations, choose Allow only specific external domains. Select Add external domains. | Fix: Keep the cited path. Add the note 'Microsoft's Reduce the attack surface for Microsoft Teams guide calls the allow-list button Allow domains rather than Add external domains.' Cite https://learn.microsoft.com/defender-office-365/step-by-step-guides/reducing-attack-surface-in-microsoft-teams#limit-domains-for-external-access, whose instructions say 'Enter any external domains users should be able to communicate with by selecting Allow domains'. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
+- [supported, minor] What to check / Get-CsExternalAccessPolicy / command: Get-CsExternalAccessPolicy returns the Global and custom policies and exposes EnableFederationAccess for inspection. | Found: Calling the Get-CsExternalAccessPolicy cmdlet without any additional parameters always returns the complete collection of external access policies. Get-CsExternalAccessPolicy | Where-Object {$_.EnableFederationAccess -eq $True} | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/get-csexternalaccesspolicy to sources to support inspection of the Global and custom policies and their EnableFederationAccess values. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/get-csexternalaccesspolicy
 -->

@@ -116,14 +116,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 116 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 99
-  confirmed: 99
+  claims: 116
+  confirmed: 116
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -223,8 +225,8 @@ The page lists no separate licence, price or meter for the service itself. For a
 - Will Microsoft publish a Graph or PowerShell API for access policies and per-app attribute selection? Microsoft Learn documents none at the time of writing (November 2026).
 - How does the connector order under **Data prioritization** map to the Graph `prioritizedSourceUrls` order when Copilot connectors for people data are also configured?
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].ui; Governance controls table / admin-path: The data-staging route follows CSV import, Update current data, app selection and Import locally to Set up CSV import settings > Turn on data staging. | Found: On the Select connection type page, select Start CSV import. On the Setup CSV import details page, choose between "Import from SharePoint" and "Import locally." On the Set up CSV import settings page | Fix: Set controls[4].ui.path and the matching rendered cell to 'Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Data connections > New import > Select connection type > Start CSV import > Update current data > apps and services > Setup CSV import details > Import locally > Set up CSV import settings > Turn on data staging'. The omitted items are wizard-page headings; the printed choices and their order remain supported. | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata
+- [supported, minor] controls[4].ui; Governance controls table / admin-path: The printed data-staging route leads through CSV import, Update current data, app selection and Import locally to Set up CSV import settings > Turn on data staging. | Found: On the Select connection type page, select Start CSV import. On the Setup CSV import details page, choose between "Import from SharePoint" and "Import locally." On the Set up CSV import settings page | Fix: Set controls[4].ui.path and the matching rendered cell to 'Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Data connections > New import > Select connection type > Start CSV import > Update current data > apps and services > Setup CSV import details > Import locally > Set up CSV import settings > Turn on data staging'. The omitted items are wizard-page headings; the printed choices and their order are supported. | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata
 -->

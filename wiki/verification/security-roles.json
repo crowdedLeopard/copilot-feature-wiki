@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Dataverse security roles: who can read or change which data?",
   "status": "verified-with-gaps",
-  "date": "2026-12-16",
+  "date": "2026-12-25",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,54 +15,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 101,
-    "confirmed": 101,
+    "claims": 91,
+    "confirmed": 91,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The documented permissions, licensing qualifications, role assignments and automation are supported by Microsoft's documentation. The privilege-editing route stops on the role editor rather than at the privilege's access-level control; this is a minor navigation omission.",
+  "summary": "The page passes: Microsoft documentation supports the role model, licensing statements, assignment commands and audit controls. The privilege-editing path reaches the role editor but should continue to the table, privilege and access level. The cited pages were retrieved successfully; the earlier rate-limit responses do not establish broken links.",
   "claims": [
     {
       "n": 1,
       "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "Security roles define which records users can create, read, change, delete, assign or share.",
+      "claim": "Dataverse security roles group privileges controlling access to tables and records in an environment.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/security-roles-privileges",
-      "quote": "Table privileges define which tasks a user with access to a table record can do, such as Read, Create, Delete, Write, Assign, Share, Append, and Append To.",
+      "source": "https://learn.microsoft.com/power-platform/admin/database-security",
+      "quote": "A combination of access levels and permissions in a security role determines which apps and data users can view and how they can interact with those apps and data.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What it is",
-      "type": "behaviour",
-      "claim": "Security roles also grant privileges through teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
-      "quote": "Assign security roles directly to users or to Dataverse teams. Team members receive the privileges assigned to the team.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; What it is",
-      "type": "applicability",
-      "claim": "Application users have security roles controlling access to environment data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-application-users",
-      "quote": "This application user is given access to your environment's data on behalf of the user who's using your application. ... Select the edit icon to select security roles for the new application user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "What it is",
       "type": "applicability",
-      "claim": "The Dataverse security model applies within an environment that has a Dataverse database.",
+      "claim": "The Dataverse security model applies only to environments with a Dataverse database.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
       "quote": "The model applies only to environments that have a Dataverse database.",
@@ -70,13 +48,35 @@
       "fix": null
     },
     {
+      "n": 3,
+      "where": "What it is: How a role is built",
+      "type": "behaviour",
+      "claim": "Security roles contain table, miscellaneous and privacy-related privileges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/security-roles-privileges",
+      "quote": "A security role consists of record-level privileges and task-based privileges of the following three types:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What it is: How a role is built",
+      "type": "behaviour",
+      "claim": "Table privileges include Create, Read, Write, Delete, Append, Append To, Assign and Share.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/security-roles-privileges",
+      "quote": "Table privileges define which tasks a user with access to a table record can do, such as Read, Create, Delete, Write, Assign, Share, Append, and Append To.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 5,
       "where": "What it is: How a role is built",
       "type": "behaviour",
-      "claim": "Table privileges include Create, Read, Write, Delete, Append, Append to, Assign and Share.",
+      "claim": "Miscellaneous privileges grant permissions for specific nonrecord tasks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/security-roles-privileges",
-      "quote": "Read, Create, Delete, Write, Assign, Share, Append, and Append To.",
+      "quote": "These task-based privileges give a user permission to perform specific, miscellaneous (nonrecord) tasks, such as publish articles or activate business rules.",
       "severity": null,
       "fix": null
     },
@@ -84,10 +84,10 @@
       "n": 6,
       "where": "What it is: How a role is built",
       "type": "behaviour",
-      "claim": "Security roles include miscellaneous task privileges.",
+      "claim": "Privacy-related privileges include exporting data to Microsoft Excel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/security-roles-privileges",
-      "quote": "Miscellaneous privileges: These task-based privileges give a user permission to perform specific, miscellaneous (nonrecord) tasks, such as publish articles or activate business rules.",
+      "quote": "These privileges give a user permission to perform tasks that involve data that's integrated, downloaded, or exported outside of Dataverse, such as exporting data to Microsoft Excel or printing.",
       "severity": null,
       "fix": null
     },
@@ -95,10 +95,10 @@
       "n": 7,
       "where": "What it is: How a role is built",
       "type": "behaviour",
-      "claim": "Privacy-related privileges include exporting data to Excel.",
+      "claim": "The access levels are Organization, Parent: Child Business Unit, Business Unit, User and None.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/security-roles-privileges",
-      "quote": "Privacy-related privileges: These privileges give a user permission to perform tasks that involve data that's integrated, downloaded, or exported outside of Dataverse, such as exporting data to Microsoft Excel or printing.",
+      "quote": "Organization\nParent: Child Business Unit\nBusiness Unit\nUser\nNone",
       "severity": null,
       "fix": null
     },
@@ -106,10 +106,10 @@
       "n": 8,
       "where": "What it is: How a role is built",
       "type": "behaviour",
-      "claim": "Privilege access levels are Organization, Parent: Child Business Unit, Business Unit, User and None, determining reach in the business-unit hierarchy.",
+      "claim": "An access level determines the depth of a privilege in the business unit hierarchy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/security-roles-privileges",
-      "quote": "Access levels determine how deep in the business unit hierarchy the user can perform the privilege. ... Organization ... Parent: Child Business Unit ... Business Unit ... User ... None",
+      "quote": "Access levels determine how deep in the business unit hierarchy the user can perform the privilege.",
       "severity": null,
       "fix": null
     },
@@ -117,39 +117,17 @@
       "n": 9,
       "where": "What it is: How a role is built",
       "type": "behaviour",
-      "claim": "Privileges for organization-owned tables have only Organization or None access levels.",
+      "claim": "Organization-owned table privileges, miscellaneous privileges and privacy-related privileges have only Organization or None access levels.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
-      "quote": "Organization owned: A privilege either applies to all records or doesn't apply.",
+      "source": "https://learn.microsoft.com/power-platform/admin/security-roles-privileges",
+      "quote": "For organization-owned tables, miscellaneous privileges and privacy-related privileges only have access levels of Organization or None.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What it is: How a role is built",
-      "type": "behaviour",
-      "claim": "Miscellaneous privileges have only Organization or None access levels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/security-roles-privileges",
-      "quote": "For organization-owned tables, miscellaneous privileges and privacy-related privileges only have access levels of Organization or None.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What it is: How a role is built",
-      "type": "behaviour",
-      "claim": "Privacy-related privileges have only Organization or None access levels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/security-roles-privileges",
-      "quote": "For organization-owned tables, miscellaneous privileges and privacy-related privileges only have access levels of Organization or None.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
       "where": "What it is: How a role reaches a person",
-      "type": "behaviour",
+      "type": "role",
       "claim": "Security roles can be assigned directly to users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
@@ -158,9 +136,9 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 11,
       "where": "What it is: How a role reaches a person",
-      "type": "behaviour",
+      "type": "role",
       "claim": "Security roles can be assigned to Dataverse teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
@@ -169,10 +147,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 12,
       "where": "What it is: How a role reaches a person",
       "type": "behaviour",
-      "claim": "Members receive privileges assigned to their team.",
+      "claim": "Team members receive the privileges assigned to the team.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
       "quote": "Team members receive the privileges assigned to the team.",
@@ -180,9 +158,9 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 13,
       "where": "What it is: How a role reaches a person",
-      "type": "behaviour",
+      "type": "role",
       "claim": "A user can hold multiple security roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/security-roles-privileges",
@@ -191,10 +169,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 14,
       "where": "What it is; Why it matters; Risks and limits: Cumulative access",
       "type": "behaviour",
-      "claim": "Role and team privileges accumulate, so a narrower role cannot hide records exposed by a broader grant.",
+      "claim": "Security privileges are cumulative, so a narrower role cannot hide records exposed by a broader role or team membership.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
       "quote": "A user receives the broadest access granted by all their roles and team memberships. For example, if one role grants organization-level read access to all contact records, another role can't hide a specific contact from the user.",
@@ -202,7 +180,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 15,
       "where": "What it is: How a role reaches a person",
       "type": "behaviour",
       "claim": "Business units define security boundaries.",
@@ -213,8 +191,8 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What it is: How a role reaches a person; Governance controls",
+      "n": 16,
+      "where": "What it is: How a role reaches a person",
       "type": "behaviour",
       "claim": "Security roles are associated with business units.",
       "status": "supported",
@@ -224,7 +202,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 17,
       "where": "What it is: How a role reaches a person",
       "type": "behaviour",
       "claim": "Every user in an environment belongs to a business unit.",
@@ -235,32 +213,32 @@
       "fix": null
     },
     {
+      "n": 18,
+      "where": "What it is: Roles that are not Dataverse roles",
+      "type": "role",
+      "claim": "Tenant-level admin roles such as Power Platform administrator are assigned in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/database-security",
+      "quote": "Tenant-level admin roles such as Power Platform administrator and Dynamics 365 administrator are assigned in the Microsoft 365 admin center and grant administrative access across environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What it is; Risks and limits: Tenant admin is not data access",
+      "type": "role",
+      "claim": "A Power Platform administrator needs a separate System Administrator role in each Dataverse environment to work with its data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/database-security",
+      "quote": "To work with data in a Dataverse environment, a tenant admin must also be assigned the System Administrator Dataverse security role in that specific environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 20,
       "where": "What it is: Roles that are not Dataverse roles",
       "type": "role",
-      "claim": "Tenant-level roles such as Power Platform administrator are assigned in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/database-security",
-      "quote": "Tenant-level admin roles such as Power Platform administrator and Dynamics 365 administrator are assigned in the Microsoft 365 admin center",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What it is: Roles that are not Dataverse roles; Risks and limits",
-      "type": "role",
-      "claim": "Tenant-level administrator roles do not automatically grant Dataverse data access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/database-security",
-      "quote": "However, these roles don't automatically grant Dataverse data access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What it is: Roles that are not Dataverse roles",
-      "type": "role",
-      "claim": "Environments without Dataverse use Environment Admin and Environment Maker as their predefined environment roles.",
+      "claim": "Environments without a Dataverse database use Environment Admin and Environment Maker roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/database-security",
       "quote": "Environment Maker and Environment Admin are the only predefined roles for environments that have no Dataverse database.",
@@ -268,32 +246,32 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What it is; Risks and limits: Sharing is the exception",
-      "type": "behaviour",
-      "claim": "Microsoft recommends record sharing for exceptions to the ownership and business-unit model.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
-      "quote": "Share individual records with a user or team to handle exceptions that your ownership and business unit model doesn't cover. Use sharing only for exceptions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
+      "n": 21,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "Column-level security is configured separately from record-level role access.",
+      "claim": "Dataverse offers record sharing for exceptions beyond the ownership and business unit model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
-      "quote": "Enable column-level security separately for each column. Then create a column security profile that grants Create, Update, and Read access to secured columns.",
+      "quote": "Share individual records with a user or team to handle exceptions that your ownership and business unit model doesn't cover.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What it is; Risks and limits: Filtered record ownership",
+      "n": 22,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Column-level security is configured separately.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
+      "quote": "Enable column-level security separately for each column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What it is; Risks and limits: Filtered record ownership is preview",
       "type": "availability",
-      "claim": "Filtered record ownership is in preview.",
+      "claim": "Filtered record ownership is a preview feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
       "quote": "Filtered table record ownership (preview)",
@@ -301,10 +279,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 24,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "Filtered record ownership grants record access through column-value filters.",
+      "claim": "Filtered record ownership controls access with column-value filters.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
       "quote": "Filtered record ownership lets admins control access to Dataverse records with column-value filters.",
@@ -312,109 +290,76 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 25,
       "where": "Why it matters; What to check",
       "type": "default",
-      "claim": "Basic User is assigned automatically to all users added to Dataverse in the Default environment type.",
+      "claim": "Basic User is assigned automatically to every user added to Dataverse in the Default environment type.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
       "quote": "For the Default environment type, Basic User and Environment Maker roles are assigned automatically to all users added in Dataverse.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; What to check",
+      "type": "default",
+      "claim": "Environment Maker is assigned automatically to every user added to Dataverse in the Default environment type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
+      "quote": "For the Default environment type, Basic User and Environment Maker roles are assigned automatically to all users added in Dataverse.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters",
+      "type": "role",
+      "claim": "Microsoft recommends Environment Maker for Copilot Studio authors, or another predefined or custom role for different permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/guidance/sec-gov-phase3",
+      "quote": "Assign the Environment Maker role to users who need to author agents. If the user needs a different set of permissions, assign another predefined role or a custom role.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Why it matters; What to check",
+      "where": "Why it matters",
       "type": "default",
-      "claim": "Environment Maker is assigned automatically to all users added to Dataverse in the Default environment type.",
+      "claim": "Tenant admins no longer receive System Administrator in Dataverse automatically.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-      "quote": "For the Default environment type, Basic User and Environment Maker roles are assigned automatically to all users added in Dataverse.",
+      "source": "https://learn.microsoft.com/power-platform/admin/control-user-access",
+      "quote": "Power Platform, Dynamics 365, and Global Administrators are no longer automatically assigned the Dataverse System Administrator role.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Why it matters",
+      "where": "Why it matters; Risks and limits: Tenant admin is not data access",
       "type": "role",
-      "claim": "Microsoft recommends Environment Maker for users who author Copilot Studio agents.",
+      "claim": "Removing an Entra admin role does not automatically remove a previously assigned Dataverse System Administrator role.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/guidance/sec-gov-phase3",
-      "quote": "Assign the Environment Maker role to users who need to author agents.",
+      "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
+      "quote": "Removing them from the Power Platform admin and Dynamics 365 service admin roles will not automatically remove their System Administrator role in Dataverse.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Why it matters",
-      "type": "role",
-      "claim": "Another predefined or custom role can provide Copilot Studio authoring permissions.",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft's security-role pages publish no separate price, licence or meter specific to roles themselves.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/guidance/sec-gov-phase3",
-      "quote": "If the user needs a different set of permissions, assign another predefined role or a custom role.",
+      "source": null,
+      "quote": "Searched: Dataverse security roles separate price license meter charge. Read security-roles-privileges, database-security, assign-security-roles, wp-security-cds and pricing-billing-skus; no role-specific charge, licence or meter stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Why it matters",
-      "type": "default",
-      "claim": "Tenant administrators no longer receive Dataverse System Administrator automatically.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-      "quote": "Previously, Microsoft Entra ID admins, including Power Platform admins and Dynamics 365 service admins, were automatically assigned the System Administrator role in Dataverse. This is no longer the case.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Why it matters; Risks and limits: Tenant admin is not data access",
-      "type": "role",
-      "claim": "Removing the tenant administrator role does not automatically remove an existing Dataverse System Administrator assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-      "quote": "removing them from the Power Platform admin and Dynamics 365 service admin roles will not automatically remove their System Administrator role in Dataverse.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
       "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft's security-role documentation publishes no separate price for security roles themselves.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse security roles separate pricing license meter. Read security-roles-privileges, database-security, wp-security-cds and pricing-billing-skus; no separate role price found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft's security-role documentation names no separate license for security roles themselves.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse security roles separate pricing license meter. Read security-roles-privileges, database-security, wp-security-cds and pricing-billing-skus; product licensing is documented, not a separate role license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft's security-role documentation publishes no meter specific to security roles.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse security roles separate pricing license meter. Read security-roles-privileges, database-security, wp-security-cds and pricing-billing-skus; no role-specific meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "A user's presence in an environment does not itself grant Dataverse data access.",
+      "type": "licensing",
+      "claim": "A user's presence in an environment does not grant Dataverse data access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/pricing-billing-skus",
       "quote": "A user's presence in an environment doesn't grant access to Dataverse data.",
@@ -422,10 +367,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 32,
       "where": "Cost and licensing",
       "type": "role",
-      "claim": "The user must have an appropriate security role to access Dataverse data.",
+      "claim": "A user still needs an appropriate security role to access Dataverse data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/pricing-billing-skus",
       "quote": "The user must still have an appropriate security role and any required product license.",
@@ -433,10 +378,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 33,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The user must also have any required product license.",
+      "claim": "A user needs any required product licence in addition to the security role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/pricing-billing-skus",
       "quote": "The user must still have an appropriate security role and any required product license.",
@@ -444,32 +389,32 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 34,
       "where": "Cost and licensing",
       "type": "behaviour",
       "claim": "Dataverse tracks access separately for each database.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
-      "quote": "Dataverse tracks access separately for each database",
+      "quote": "Dataverse tracks access separately for each database, and the user must have an appropriate Dataverse license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 35,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Dataverse access requires an appropriate Dataverse license.",
+      "claim": "Dataverse expects the user to have an appropriate Dataverse licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
-      "quote": "the user must have an appropriate Dataverse license.",
+      "quote": "Dataverse tracks access separately for each database, and the user must have an appropriate Dataverse license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Cost and licensing; Governance controls; controls[3]",
+      "n": 36,
+      "where": "Cost and licensing; Governance controls: How the controls interact",
       "type": "behaviour",
-      "claim": "Where license-to-role mapping is defined, valid licenses automatically assign the corresponding mapped roles.",
+      "claim": "Where licence-to-role mapping is defined, users with a valid licence receive the mapped roles automatically.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
       "quote": "Users, with a valid license, get corresponding mapped roles assigned to them automatically.",
@@ -477,10 +422,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 37,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "Removing the corresponding license automatically removes its mapped role.",
+      "claim": "Removing the corresponding licence automatically removes the mapped role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
       "quote": "Removal of the respective license results in automatic role removal.",
@@ -488,10 +433,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 38,
       "where": "Cost and licensing; controls[3].note",
       "type": "applicability",
-      "claim": "License-based default role management does not apply to Dataverse for Teams, Trial or Developer environments.",
+      "claim": "Licence-based default role management does not apply in Dataverse for Teams, Trial or Developer environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
       "quote": "License-based default role management isn't applicable for users in these types of environments: Dataverse for Teams, Trial, and Developer.",
@@ -499,10 +444,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 39,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "An application user can be created without a license.",
+      "claim": "An application user can be created without a licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-application-users",
       "quote": "You can create an unlicensed application user in your environment.",
@@ -510,18 +455,7 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Cost and licensing; Governance controls",
-      "type": "behaviour",
-      "claim": "Dataverse auditing records changes to security roles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-      "quote": "Changes to security roles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
+      "n": 40,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "Dataverse audit logs consume log storage capacity.",
@@ -532,21 +466,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Risks and limits: Tenant admin is not data access",
-      "type": "role",
-      "claim": "A Power Platform administrator needs System Administrator in the particular Dataverse environment to work with its data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/database-security",
-      "quote": "To work with data in a Dataverse environment, a tenant admin must also be assigned the System Administrator Dataverse security role in that specific environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
+      "n": 41,
       "where": "Risks and limits: Everyone needs a role",
       "type": "role",
-      "claim": "Users need at least one role, assigned directly or through a group team, or the service denies access.",
+      "claim": "Users must have a security role directly or through a group team; the service denies access without one.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
       "quote": "You must assign at least one security role to every user either directly or indirectly as a member of a group team. The service doesn't allow access to users who don't have at least one security role.",
@@ -554,31 +477,31 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 42,
       "where": "Risks and limits: Elevation guard",
       "type": "role",
-      "claim": "An assigner cannot assign a security role with privileges greater than their own.",
+      "claim": "An assigner cannot assign a security role with more privileges than the assigner holds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-      "quote": "the person who is assigning the security role can't assign someone else to a security role that has more privileges than the assigner.",
+      "quote": "The person who is assigning the security role can't assign someone else to a security role that has more privileges than the assigner.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 43,
       "where": "Risks and limits: Elevation guard",
       "type": "role",
-      "claim": "Delegating role assignment to non-System Administrators calls for a custom administrative security role.",
+      "claim": "Delegating role assignment to non-System Administrators requires a custom role with the required privileges.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-      "quote": "If you have a need to allow non-System Administrators to assign security roles, you should consider creating a custom security role with all the privileges listed",
+      "quote": "If you have a need to allow non-System Administrators to assign security roles, you should consider creating a custom security role with all the privileges listed in Create an administrative user and prevent elevation of security role privilege.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 44,
       "where": "Risks and limits: Predefined roles cannot be edited; controls[0].note",
-      "type": "behaviour",
+      "type": "role",
       "claim": "The predefined-role reference says its listed predefined roles cannot be edited.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/database-security",
@@ -587,10 +510,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 45,
       "where": "Risks and limits: Predefined roles cannot be edited; controls[0].note",
-      "type": "behaviour",
-      "claim": "The editing guide documents editing privileges but excludes the System Administrator role.",
+      "type": "role",
+      "claim": "The editing guide documents editing role privileges but excludes System Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/create-edit-security-role",
       "quote": "You can't edit the System Administrator security role. Instead, copy the System Administrator security role and make changes to the new role.",
@@ -598,10 +521,21 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 46,
       "where": "Risks and limits: Predefined roles cannot be edited",
       "type": "behaviour",
-      "claim": "Some predefined roles cannot be copied.",
+      "claim": "Where copying is supported, a role can be copied and the copy's privileges changed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-edit-security-role",
+      "quote": "Go back to the Security roles page and select the new role you created.\nSpecify privileges for the security role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risks and limits: Predefined roles cannot be edited",
+      "type": "role",
+      "claim": "Some predefined roles cannot be copied; the overview advises creating a custom role instead.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/database-security",
       "quote": "Some predefined roles can't be copied. Try creating a custom security role instead.",
@@ -609,21 +543,10 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Risks and limits: Predefined roles cannot be edited",
-      "type": "behaviour",
-      "claim": "Where copying is supported, the copied role's privileges can be changed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/create-edit-security-role",
-      "quote": "Go back to the Security roles page and select the new role you created. ... Specify privileges for the security role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
+      "n": 48,
       "where": "Risks and limits: Predefined roles cannot be edited",
       "type": "applicability",
-      "claim": "The assignment documentation says custom security roles are not supported for canvas apps.",
+      "claim": "Custom security roles are not supported for canvas apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
       "quote": "It's important to note that custom security roles are not supported for canvas apps.",
@@ -631,10 +554,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Risks and limits: Organization-level access",
+      "n": 49,
+      "where": "Risks and limits: Organization-level access; What to check",
       "type": "behaviour",
-      "claim": "Organization-level access reaches records across all business units.",
+      "claim": "Organization-level access reaches all records regardless of business unit hierarchy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/security-roles-privileges",
       "quote": "Users can access all records in the organization, regardless of the business unit hierarchical level they or the environment belong to.",
@@ -642,10 +565,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 50,
       "where": "Risks and limits: Sharing is the exception",
       "type": "behaviour",
-      "claim": "Record sharing performs less efficiently than role-based access.",
+      "claim": "Microsoft advises using sharing only for exceptions because it is less efficient and harder to troubleshoot than role-based access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
       "quote": "Use sharing only for exceptions because it performs less efficiently and can be harder to troubleshoot than role-based access.",
@@ -653,32 +576,21 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Risks and limits: Sharing is the exception",
+      "n": 51,
+      "where": "Risks and limits: Roles do not unlock columns",
       "type": "behaviour",
-      "claim": "Record sharing is harder to troubleshoot than role-based access.",
+      "claim": "A user needs record access before column security can grant access to secured columns.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
-      "quote": "Use sharing only for exceptions because it performs less efficiently and can be harder to troubleshoot than role-based access.",
+      "quote": "Column-level security doesn't grant access to a record. A user must already have record access before a column security profile can grant access to secured columns.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 52,
       "where": "Risks and limits: Roles do not unlock columns",
       "type": "behaviour",
-      "claim": "Column-level security requires the user to have record access first.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
-      "quote": "A user must already have record access before a column security profile can grant access to secured columns.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Risks and limits: Roles do not unlock columns",
-      "type": "behaviour",
-      "claim": "A column security profile grants permissions to secured columns.",
+      "claim": "Secured columns use a column security profile to grant access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
       "quote": "Then create a column security profile that grants Create, Update, and Read access to secured columns. Assign the profile to users or teams.",
@@ -686,10 +598,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 53,
       "where": "Risks and limits: Moving between environments",
       "type": "behaviour",
-      "claim": "Solutions can move security roles between environments.",
+      "claim": "Dataverse solutions can move security roles between environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
       "quote": "Use Dataverse solutions to move security roles and column security profiles between environments.",
@@ -697,10 +609,10 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 54,
       "where": "Risks and limits: Moving between environments",
       "type": "behaviour",
-      "claim": "Business units must be managed separately in each environment.",
+      "claim": "Business units are created and managed separately in each environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
       "quote": "Create and manage business units and teams separately in each environment.",
@@ -708,10 +620,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 55,
       "where": "Risks and limits: Moving between environments",
       "type": "behaviour",
-      "claim": "Teams must be managed separately in each environment.",
+      "claim": "Teams are created and managed separately in each environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
       "quote": "Create and manage business units and teams separately in each environment.",
@@ -719,10 +631,10 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 56,
       "where": "Risks and limits: Moving between environments",
       "type": "behaviour",
-      "claim": "User assignments to security components are made separately in each environment.",
+      "claim": "Users must be assigned to the appropriate security components in each environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
       "quote": "You must also assign users to the appropriate security components in each environment.",
@@ -730,10 +642,10 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 57,
       "where": "Risks and limits: Filtered record ownership is preview",
-      "type": "behaviour",
-      "claim": "Microsoft says preview features are not intended for production use.",
+      "type": "availability",
+      "claim": "Microsoft says preview features are not meant for production use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
       "quote": "Preview features aren't meant for production use and may have restricted functionality.",
@@ -741,10 +653,10 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 58,
       "where": "Risks and limits: PowerShell gap; Open questions",
       "type": "command",
-      "claim": "Set-AdminPowerAppEnvironmentRoleAssignment applies to environments without Dataverse and returns 403 Forbidden when called against one with Dataverse.",
+      "claim": "Set-AdminPowerAppEnvironmentRoleAssignment applies to environments without Dataverse and returns 403 Forbidden when called for an environment with a Dataverse database.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-adminpowerappenvironmentroleassignment",
       "quote": "Sets permissions to an environment without a Dataverse database. If you make this call to an environment with a Dataverse database instance, you receive a 403 Forbidden error.",
@@ -752,54 +664,54 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[0].ui",
+      "n": 59,
+      "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Manage > Environments > environment > Settings > Users + Permissions > Security roles > security role reaches the role whose privileges are edited.",
+      "claim": "Manage > Environments > environment > Settings > Users + Permissions > Security roles > security role reaches the privilege editor.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/security-roles-privileges",
-      "quote": "Select Users + Permissions > Security roles. ... Each set of privilege types has its own tab. ... Each privilege has a menu that allows you to define its access level.",
+      "quote": "Select Users + Permissions > Security roles.\nEach set of privilege types has its own tab.\nEach privilege has a menu that allows you to define its access level.",
       "severity": "minor",
-      "fix": "Extend controls[0].ui.path, and its rendered table path, to 'Manage > Environments > environment > Settings > Users + Permissions > Security roles > security role > Tables > table > privilege > access level'. The current route reaches the editor but stops before choosing the table privilege and its access level."
+      "fix": "Extend controls[0].ui.path and the rendered path to 'Manage > Environments > environment > Settings > Users + Permissions > Security roles > security role > Tables > table > privilege > access level'. The current path stops on the correct editor; the extension identifies the table privilege and its access level."
     },
     {
-      "n": 68,
-      "where": "controls[0].api",
+      "n": 60,
+      "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "POST [Organization Uri]/api/data/v9.2/roles(<role-id>)/Microsoft.Dynamics.CRM.AddPrivilegesRole adds privileges to the specified role.",
+      "claim": "POST [Organization Uri]/api/data/v9.2/roles(<role-id>)/Microsoft.Dynamics.CRM.AddPrivilegesRole adds privileges to a security role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/web-api-functions-actions-sample",
-      "quote": "Use it to add privileges to a security role. ... POST [Organization Uri]/api/data/v9.2/roles(44ee44ee-ff55-aa66-bb77-88cc88cc88cc)/Microsoft.Dynamics.CRM.AddPrivilegesRole HTTP/1.1",
+      "quote": "Use it to add privileges to a security role.\nPOST [Organization Uri]/api/data/v9.2/roles(44ee44ee-ff55-aa66-bb77-88cc88cc88cc)/Microsoft.Dynamics.CRM.AddPrivilegesRole HTTP/1.1",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
-      "where": "controls[0].note",
+      "n": 61,
+      "where": "controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "AddPrivilegesRole takes a Privileges array of RolePrivilege entries including PrivilegeId and Depth.",
+      "claim": "The Privileges request-body array supplies RolePrivilege entries containing PrivilegeId and Depth.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/web-api-functions-actions-sample",
-      "quote": "Prepare a list of RolePrivilege ComplexType instances ... with the Depth property set to PrivilegeDepth.'Basic'. ... Pass the list as the AddPrivilegesRole.Privileges parameter. ... \"PrivilegeId\": \"886b280c-6396-4d56-a0a3-2c1b0a50ceb0\"",
+      "quote": "\"Privileges\": [\n       {\n          \"Depth\": \"Basic\",\n          \"PrivilegeId\": \"886b280c-6396-4d56-a0a3-2c1b0a50ceb0\",",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
-      "where": "controls[1].ui",
+      "n": 62,
+      "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Manage > Environments > environment > Settings > Users + permissions > Users > user > Manage security roles opens direct user role assignments.",
+      "claim": "Manage > Environments > environment > Settings > Users + permissions > Users > user > Manage security roles reaches user role management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-      "quote": "Select Users + permissions, and then select Users. ... On the Users page select a user, and then select Manage security roles. ... The specified steps help you manage only direct role assignments for the user.",
+      "quote": "Select Users + permissions, and then select Users.\nOn the Users page select a user, and then select Manage security roles.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
-      "where": "controls[1].api",
+      "n": 63,
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref assigns a role to the user.",
+      "claim": "POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref assigns a security role to a user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
       "quote": "POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref",
@@ -807,32 +719,21 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "controls[1].note",
-      "type": "command",
-      "claim": "The role-association request body uses @odata.id to identify the role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
-      "quote": "\"@odata.id\":\"[Organization URI]/api/data/v9.0/roles(<role ID>)\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
+      "n": 64,
       "where": "controls[1].note; Governance controls: Who can change roles",
       "type": "role",
-      "claim": "Assignment requires System Administrator or a custom Dataverse role with at least Read and Assign on the Security Role table.",
+      "claim": "Role assignment requires System Administrator or a custom role with at least Read and Assign on the Security Role table.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/control-user-access",
-      "quote": "Assign Dataverse security roles | System Administrator security role, or a custom Dataverse role with at least Read and Assign privileges on the Security Role table",
+      "quote": "System Administrator security role, or a custom Dataverse role with at least Read and Assign privileges on the Security Role table",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
-      "where": "controls[1].note",
+      "n": 65,
+      "where": "controls[1].note; Governance controls table",
       "type": "role",
-      "claim": "The role overview's troubleshooting table instead lists System Administrator or a tenant-level admin role for managing assignments.",
+      "claim": "The role overview's troubleshooting table lists only System Administrator or a tenant-level admin role for managing assignments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/database-security",
       "quote": "Only users with the System Administrator role or a tenant-level admin role can manage security role assignments.",
@@ -840,32 +741,32 @@
       "fix": null
     },
     {
-      "n": 75,
-      "where": "controls[2].ui; controls[2].note",
+      "n": 66,
+      "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The application-user creation route through Application users, + New app user, + Add an app, Add, Business Unit and the security-role edit icon reaches role selection.",
+      "claim": "The application-user path through Application users, + New app user, + Add an app, Add and Business Unit reaches the security-role edit icon.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-application-users",
-      "quote": "Select + Add an app to choose the registered Microsoft Entra application that was created for the selected user, and then select Add. ... Under Business Unit, select a business unit from the dropdown list. ... Select the edit icon to select security roles for the new application user.",
+      "quote": "Under Business Unit, select a business unit from the dropdown list.\nAfter choosing a business unit, enter an Email address.\nSelect the edit icon to select security roles for the new application user.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 76,
-      "where": "controls[2].api",
+      "n": 67,
+      "where": "controls[2].api; Governance controls table",
       "type": "command",
-      "claim": "pac admin assign-user --environment <environment-id> --user <application-id> --role <role> --application-user assigns an application user the specified role.",
+      "claim": "pac admin assign-user --environment <environment-id> --user <application-id> --role <role> --application-user assigns the specified security role to an application user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/admin",
-      "quote": "--role: Name or ID of security role to be applied to user ... --user: Object ID or user principal name (UPN) of Microsoft Entra ID user to be assigned to the environment or Application ID if assigning an Application User.",
+      "quote": "pac admin assign-user `\n  --environment 00000000-0000-0000-0000-000000000000 `\n  --user 00000000-0000-0000-0000-000000000000 `\n  --role \"System Administrator\"\n  --application-user",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
-      "where": "controls[2].note",
+      "n": 68,
+      "where": "controls[2].note; Governance controls table",
       "type": "behaviour",
-      "claim": "An environment permits only one application user per Microsoft Entra-registered application.",
+      "claim": "An environment can have only one application user for each Microsoft Entra app registration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-application-users",
       "quote": "In an environment, you can only have one application user for each Microsoft Entra–registered application.",
@@ -873,10 +774,10 @@
       "fix": null
     },
     {
-      "n": 78,
-      "where": "controls[3].ui",
+      "n": 69,
+      "where": "controls[3].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Environments > environment > Settings > Users + Permissions > License To Role mapping displays license-to-role mapping.",
+      "claim": "Environments > environment > Settings > Users + Permissions > License To Role mapping reaches the licence-to-role mapping page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
       "quote": "Go to Environments > [select an environment] > Settings > Users + Permissions > License To Role mapping.",
@@ -884,43 +785,43 @@
       "fix": null
     },
     {
-      "n": 79,
-      "where": "controls[3].api; Open questions",
+      "n": 70,
+      "where": "controls[3].api; Governance controls table; Open questions",
       "type": "absence",
-      "claim": "No API or command for License To Role mapping was found.",
+      "claim": "No documented API or command for the License To Role mapping was found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Dataverse security roles \"License To Role\" mapping API PowerShell; \"License To Role mapping\" \"API\"; \"license to role\" \"Power Platform API\" \"Dataverse\". Read assign-security-roles, pac admin and role table reference; no mapping operation found.",
+      "quote": "Searched: Dataverse License To Role mapping API PowerShell pac admin license role mapping; \"License To Role mapping\" \"API\" \"Dataverse\". Read assign-security-roles, pac admin and the Role table reference; none documents mapping automation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
-      "where": "controls[4].ui",
+      "n": 71,
+      "where": "controls[4].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Manage > Environments > environment > Settings > Product > Features > Record ownership across business units enables cross-business-unit role assignment.",
+      "claim": "Manage > Environments > environment > Settings > Product > Features > Record ownership across business units reaches the cross-business-unit control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
-      "quote": "Select Settings > Product > Features. ... Turn on Record ownership across business units. ... This option lets you assign roles from different business units to the user.",
+      "quote": "Select Settings > Product > Features.\nTurn on Record ownership across business units.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 81,
-      "where": "controls[4].api",
+      "n": 72,
+      "where": "controls[4].api; Governance controls table",
       "type": "command",
-      "claim": "Microsoft.Crm.SE.OrgDBOrgSettingsTool.exe Update /u <organization-unique-name> EnableOwnershipAcrossBusinessUnits <value> uses the documented update syntax for the setting.",
+      "claim": "Microsoft.Crm.SE.OrgDBOrgSettingsTool.exe Update /u <organization-unique-name> EnableOwnershipAcrossBusinessUnits <value> uses the documented syntax to update the feature setting.",
       "status": "supported",
       "source": "https://support.microsoft.com/help/2691237/orgdborgsettings-tool-for-microsoft-dynamics-crm",
-      "quote": "Microsoft.Crm.SE.OrgDBOrgSettingsTool.exe Update [/u] <OrgName> <SettingName> <Value> ... the /u symbol specifies that <Orgname> is the unique name.",
+      "quote": "To update Microsoft.Crm.SE.OrgDBOrgSettingsTool.exe Update [/u] <OrgName> <SettingName> <Value>",
       "severity": null,
       "fix": null
     },
     {
-      "n": 82,
-      "where": "controls[4].note",
+      "n": 73,
+      "where": "controls[4].note; Governance controls table",
       "type": "role",
-      "claim": "The ownership-across-business-units configuration requires a Dynamics 365 admin or Power Platform admin.",
+      "claim": "The ownership-across-business-units instructions require a Dynamics 365 admin or Power Platform admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
       "quote": "Sign in to the Power Platform admin center as a Dynamics 365 admin or Microsoft Power Platform admin.",
@@ -928,10 +829,10 @@
       "fix": null
     },
     {
-      "n": 83,
-      "where": "controls[4].note; controls[4].api",
+      "n": 74,
+      "where": "controls[4].note; Governance controls table",
       "type": "command",
-      "claim": "EnableOwnershipAcrossBusinessUnits stores the feature state and can be changed with OrgDBOrgSettings.",
+      "claim": "EnableOwnershipAcrossBusinessUnits stores the feature state and can be changed with the OrgDBOrgSettings tool.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
       "quote": "The EnableOwnershipAcrossBusinessUnits setting stores the state of this feature. You can also change the setting with the OrgDBOrgSettings tool for Microsoft Dynamics CRM.",
@@ -939,65 +840,65 @@
       "fix": null
     },
     {
-      "n": 84,
-      "where": "controls[5].ui; What to check",
+      "n": 75,
+      "where": "controls[5].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Environments > environment > Settings > Audit and logs > Entity and field audit settings > Entities > Security Role > General > Data Services > Auditing enables role auditing.",
+      "claim": "Environments > environment > Settings > Audit and logs > Entity and field audit settings > Entities > Security Role > General > Data Services > Auditing reaches role auditing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/audit-security-roles",
-      "quote": "Select Environments > [select an environment] > Settings > Audit and logs > Entity and field audit settings. ... under Entities, select Security Role. ... On the General tab, under Data Services, select Auditing.",
+      "quote": "In the left side panel, under Entities, select Security Role.\nOn the General tab, under Data Services, select Auditing.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 85,
-      "where": "controls[5].api",
+      "n": 76,
+      "where": "controls[5].api; Governance controls table",
       "type": "command",
       "claim": "PUT [Organization URI]/api/data/v9.2/EntityDefinitions(LogicalName='role') updates the Security Role table definition.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/create-update-entity-definitions-using-web-api",
-      "quote": "PUT [Organization URI]/api/data/v9.2/EntityDefinitions(LogicalName='new_bankaccount') HTTP/1.1 ... This example uses the LogicalName key to uniquely identify the table definition being updated.",
+      "quote": "PUT [Organization URI]/api/data/v9.2/EntityDefinitions(LogicalName='new_bankaccount') HTTP/1.1",
       "severity": null,
       "fix": null
     },
     {
-      "n": 86,
-      "where": "controls[5].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Environment auditing must be enabled before security-role auditing records changes.",
+      "n": 77,
+      "where": "controls[5].note; Governance controls: How the controls interact",
+      "type": "applicability",
+      "claim": "Auditing must be turned on for the environment before role auditing records changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/audit-security-roles",
-      "quote": "Prerequisites ... Turn on auditing in your environment.",
+      "quote": "Prerequisites\nTurn on auditing in your environment.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 87,
-      "where": "controls[5].note",
+      "n": 78,
+      "where": "controls[5].note; Governance controls table",
       "type": "command",
-      "claim": "IsAuditEnabled.Value controls whether a table is enabled for auditing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
-      "quote": "Tables and columns each have a managed property named IsAuditEnabled that controls whether they're enabled for auditing. ... Value | Determines whether the setting is enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
-      "where": "controls[5].note",
-      "type": "command",
-      "claim": "The PUT update must preserve existing table-definition properties that are not being changed.",
+      "claim": "Updating the table definition requires preserving its other existing properties.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/create-update-entity-definitions-using-web-api",
-      "quote": "you must use the PUT method when updating data model entities and be careful to include all the existing properties that you don't intend to change. You can't update individual properties.",
+      "quote": "You must use the PUT method when updating data model entities and be careful to include all the existing properties that you don't intend to change. You can't update individual properties.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 89,
-      "where": "controls[5].note",
+      "n": 79,
+      "where": "controls[5].note; Governance controls table",
       "type": "command",
-      "claim": "Table-definition changes must be published before taking effect in model-driven applications.",
+      "claim": "The table definition's IsAuditEnabled.Value controls table auditing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/create-update-entity-definitions-using-web-api",
+      "quote": "\"IsAuditEnabled\": {\n  \"Value\": false,\n  \"CanBeChanged\": true,\n  \"ManagedPropertyLogicalName\": \"canmodifyauditsettings\"\n },",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "controls[5].note; Governance controls table",
+      "type": "command",
+      "claim": "Table-definition changes require publishing customizations to take effect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/create-update-entity-definitions-using-web-api",
       "quote": "When you update a table or column definition, use the PublishXml Action before the changes you make are applied to the model-driven applications.",
@@ -1005,7 +906,7 @@
       "fix": null
     },
     {
-      "n": 90,
+      "n": 81,
       "where": "Governance controls: Who can change roles",
       "type": "role",
       "claim": "Power Platform, Dynamics 365 and Global Administrators must self-elevate before assigning Dataverse roles.",
@@ -1016,7 +917,7 @@
       "fix": null
     },
     {
-      "n": 91,
+      "n": 82,
       "where": "Governance controls: Who can change roles",
       "type": "role",
       "claim": "A Dynamics 365 Administrator must belong to the environment's security group.",
@@ -1027,76 +928,76 @@
       "fix": null
     },
     {
-      "n": 92,
+      "n": 83,
       "where": "Governance controls: How the controls interact",
       "type": "behaviour",
-      "claim": "Business-unit membership limits available roles unless record ownership across business units is enabled.",
+      "claim": "Business units limit available roles unless record ownership across business units is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-      "quote": "only those security roles associated with the business unit are available for the users in the business unit. ... When the allow record ownership across business units is enabled, you can assign security roles from different business units",
+      "quote": "When the allow record ownership across business units is enabled, you can assign security roles from different business units to your users irrespective of which business unit the users belong to.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 93,
+      "n": 84,
       "where": "Governance controls: How the controls interact",
       "type": "admin-path",
-      "claim": "Environments > environment > Settings > Users + permissions > Security roles > Audit report opens the security-role audit report.",
+      "claim": "Power Platform admin center > Environments > environment > Settings > Users + permissions > Security roles > Audit report reaches the audit report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/audit-security-roles",
-      "quote": "Select Environments > [select an environment] > Settings > Users + permissions > Security roles. ... Select Audit report in the command bar.",
+      "quote": "Select Environments > [select an environment] > Settings > Users + permissions > Security roles.\nSelect Audit report in the command bar.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 94,
+      "n": 85,
       "where": "Governance controls: How the controls interact",
       "type": "behaviour",
       "claim": "Audit event 53 records assigning a security role to a team.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/retrieve-audit-data",
-      "quote": "53 | Assign Role To Team | Associate | A security role is assigned to a team.",
+      "quote": "| 53 | Assign Role To Team | `Associate` | A security role is assigned to a team. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 95,
+      "n": 86,
       "where": "Governance controls: How the controls interact",
       "type": "behaviour",
       "claim": "Audit event 54 records removing a security role from a team.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/retrieve-audit-data",
-      "quote": "54 | Remove Role From Team | Disassociate | A security role is removed from a team.",
+      "quote": "| 54 | Remove Role From Team | `Disassociate` | A security role is removed from a team. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 96,
+      "n": 87,
       "where": "Governance controls: How the controls interact",
       "type": "behaviour",
       "claim": "Audit event 55 records assigning a security role to a user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/retrieve-audit-data",
-      "quote": "55 | Assign Role To User | Associate | A security role is assigned to a user.",
+      "quote": "| 55 | Assign Role To User | `Associate` | A security role is assigned to a user. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 97,
+      "n": 88,
       "where": "Governance controls: How the controls interact",
       "type": "behaviour",
       "claim": "Audit event 56 records removing a security role from a user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/retrieve-audit-data",
-      "quote": "56 | Remove Role From User | Disassociate | A security role is removed from a user.",
+      "quote": "| 56 | Remove Role From User | `Disassociate` | A security role is removed from a user. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 98,
+      "n": 89,
       "where": "Governance controls: What the controls do not enforce",
-      "type": "applicability",
-      "claim": "Data policies let administrators control access to connectors.",
+      "type": "behaviour",
+      "claim": "Data policies let administrators control connector access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/wp-data-loss-prevention",
       "quote": "Power Platform admin center data policies allow administrators to control access to these connectors in various ways to help reduce risk in your organization.",
@@ -1104,130 +1005,119 @@
       "fix": null
     },
     {
-      "n": 99,
-      "where": "Open questions: Power Platform admin PowerShell",
-      "type": "absence",
-      "claim": "A Power Platform administration PowerShell cmdlet for assigning Dataverse security roles was not found.",
+      "n": 90,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "The user-role association request body uses @odata.id to identify the role.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse assign security role PowerShell Microsoft.PowerApps.Administration.PowerShell. Opened Set-AdminPowerAppEnvironmentRoleAssignment; its scope excludes Dataverse. The documented Dataverse assignment alternatives read were Web API and pac admin assign-user.",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
+      "quote": "\"@odata.id\":\"[Organization URI]/api/data/v9.0/roles(<role ID>)\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 100,
-      "where": "Open questions: filtered record ownership",
-      "type": "absence",
-      "claim": "A date for filtered record ownership to leave preview was not found.",
+      "n": 91,
+      "where": "controls[5].api; Governance controls table",
+      "type": "command",
+      "claim": "The Security Role table's logical name is role, as used by the audit-configuration request.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse \"filtered record ownership\" licensing general availability. Read wp-security-cds and excerpts from filtered-view-record-ownership and filter-based-security; each marks it preview and none supplies a general-availability date.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 101,
-      "where": "Open questions: filtered record ownership",
-      "type": "absence",
-      "claim": "A license or add-on specific to filtered record ownership was not found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse \"filtered record ownership\" licensing general availability. Read wp-security-cds, pricing-billing-skus and search excerpts for filtered-view-record-ownership and filter-based-security; no feature-specific license or add-on found.",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/role",
+      "quote": "| **LogicalName** | `role` |",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-16T04:07:17.578Z",
+    "at": "2026-12-25T10:35:56.421Z",
     "summary": {
       "links": 21,
-      "unreachable": 0,
+      "unreachable": 20,
       "uiPaths": 6,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 6,
       "apiCalls": 5,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 4,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/power-platform/admin/security-roles-privileges",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/database-security",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/create-edit-security-role",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/manage-application-users",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/audit-security-roles",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/control-user-access",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/retrieve-audit-data",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/create-update-entity-definitions-using-web-api",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/role",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/web-api-functions-actions-sample",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/developer/cli/reference/admin",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://support.microsoft.com/help/2691237/orgdborgsettings-tool-for-microsoft-dynamics-crm",
@@ -1236,23 +1126,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/guidance/sec-gov-phase3",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-adminpowerappenvironmentroleassignment",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/wp-data-loss-prevention",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/pricing-billing-skus",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1261,7 +1151,7 @@
         "side": "ui",
         "governs": "Which privileges and access levels each security role grants",
         "docs": "https://learn.microsoft.com/power-platform/admin/security-roles-privileges",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Environments",
@@ -1270,23 +1160,30 @@
           "Security roles",
           "security role"
         ],
-        "missing": []
+        "missing": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Users + Permissions",
+          "Security roles",
+          "security role"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which privileges and access levels each security role grants",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/web-api-functions-actions-sample",
-        "reachable": true,
+        "reachable": false,
         "token": "POST [Organization",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which Dataverse roles a user holds in an environment",
         "docs": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Environments",
@@ -1295,23 +1192,30 @@
           "Users",
           "Manage security roles"
         ],
-        "missing": []
+        "missing": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Users + permissions",
+          "Users",
+          "Manage security roles"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which Dataverse roles a user holds in an environment",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
-        "reachable": true,
+        "reachable": false,
         "token": "POST [Organization",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which roles an application user (a Microsoft Entra app registration) holds",
         "docs": "https://learn.microsoft.com/power-platform/admin/manage-application-users",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Environments",
@@ -1327,37 +1231,56 @@
           "business unit",
           "edit icon"
         ],
-        "missing": []
+        "missing": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Users + permissions",
+          "Application users",
+          "+ New app user",
+          "Create a new app user",
+          "+ Add an app",
+          "application",
+          "Add",
+          "Business Unit",
+          "business unit",
+          "edit icon"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which roles an application user (a Microsoft Entra app registration) holds",
         "docs": "https://learn.microsoft.com/power-platform/developer/cli/reference/admin",
-        "reachable": true,
+        "reachable": false,
         "token": "pac admin assign-user",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Roles assigned automatically from a user's licence",
         "docs": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Environments",
           "Settings",
           "Users + Permissions",
           "License To Role mapping"
         ],
-        "missing": []
+        "missing": [
+          "Environments",
+          "Settings",
+          "Users + Permissions",
+          "License To Role mapping"
+        ]
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Whether a user can hold roles from business units other than their own",
         "docs": "https://learn.microsoft.com/power-platform/admin/wp-security-cds",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Environments",
@@ -1366,7 +1289,14 @@
           "Features",
           "Record ownership across business units"
         ],
-        "missing": []
+        "missing": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Product",
+          "Features",
+          "Record ownership across business units"
+        ]
       },
       {
         "index": 4,
@@ -1382,7 +1312,7 @@
         "side": "ui",
         "governs": "Audit trail of security role changes",
         "docs": "https://learn.microsoft.com/power-platform/admin/audit-security-roles",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Environments",
           "Settings",
@@ -1394,16 +1324,26 @@
           "Data Services",
           "Auditing"
         ],
-        "missing": []
+        "missing": [
+          "Environments",
+          "Settings",
+          "Audit and logs",
+          "Entity and field audit settings",
+          "Entities",
+          "Security Role",
+          "General",
+          "Data Services",
+          "Auditing"
+        ]
       },
       {
         "index": 5,
         "side": "api",
         "governs": "Audit trail of security role changes",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/create-update-entity-definitions-using-web-api",
-        "reachable": true,
+        "reachable": false,
         "token": "PUT [Organization",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1437,6 +1377,12 @@
       "date": "2026-12-08",
       "status": "verified-with-gaps",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-16",
+      "status": "verified-with-gaps",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -114,15 +114,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 105 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 105
-  confirmed: 105
+  claims: 104
+  confirmed: 104
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -232,9 +234,9 @@ cost: Medium. Dynamics 365 Customer Service users need a Dynamics 365 Enterprise
 impact: Medium. The audience is customer service representatives, leads and supervisors, a specific set of roles rather than most users in a tenant.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: final paragraph / availability: The cited use page calls Service Agent generally available as a Microsoft 365 Copilot agent. | Found: Service Agent is generally available as a Microsoft 365 Copilot agent. | Fix: Keep this statement, but add: 'Microsoft's separate Service Agent overview is marked preview, whereas the use page calls the Microsoft 365 Copilot agent generally available.' Add https://learn.microsoft.com/dynamics365/customer-service/use/service-agent-overview to sources; its overview says 'This is a preview feature.' | Source: https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent
-- [supported, minor] controls[3].ui; Governance controls table; Governance guidance: At rollout / admin-path: The tenant Dataverse control is documented at Microsoft 365 admin center > Copilot > Settings > Dataverse data available in Microsoft Copilot. | Found: Navigate to Copilot > Settings. ... Enable Dataverse data available in Microsoft Copilot. | Fix: Keep the cited path, but append to controls[3].note: 'Microsoft also documents this tenant control at Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot, with No users, All users or Specific groups; All users is the default.' Add https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings#tenant-level-setting to sources and carry this note into the rendered table. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp
+- [supported, minor] controls[3].ui; Governance controls table; Governance guidance: At rollout / admin-path: The cited ERP page documents Copilot > Settings > Dataverse data available in Microsoft Copilot in the Microsoft 365 admin center. | Found: Ask your Microsoft 365 tenant administrator to enable Dataverse data available in Microsoft Copilot under Copilot > Settings | Fix: Keep the cited route, but append to controls[3].note and its rendered note: 'Microsoft also documents this tenant control at Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot, with No users, All users or Specific groups; All users is the default.' Cite https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings#tenant-level-setting. The cited ERP page now also uses the Business Applications label in its enablement steps. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp
+- [supported, minor] What's changing: final paragraph / availability: The cited use page states that Service Agent is generally available as a Microsoft 365 Copilot agent. | Found: Service Agent is generally available as a Microsoft 365 Copilot agent. | Fix: Keep this statement, but add: 'Microsoft's separate Service Agent overview is marked preview, whereas the use page calls the Microsoft 365 Copilot agent generally available.' Add https://learn.microsoft.com/dynamics365/customer-service/use/service-agent-overview to sources; its overview says 'This is a preview feature.' | Source: https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent
 -->
