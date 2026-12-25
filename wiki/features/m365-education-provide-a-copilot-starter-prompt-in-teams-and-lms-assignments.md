@@ -108,10 +108,12 @@ changes:
     note: "Corrected What's changing: the December 15, 2026 Microsoft 365 Copilot release notes now describe this feature, so that sentence replaces the claim that Learn did not, and confidence moves to medium. Added two Learn sources."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"

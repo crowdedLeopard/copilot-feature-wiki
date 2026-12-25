@@ -99,15 +99,17 @@ changes:
     note: "Corrected: the Cost tab's billing scope is now stated as not yet documented, completion rate described as estimated, spending-policy scope qualified to Microsoft (1P) services, and two checklist steps without controls removed."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -205,8 +207,8 @@ cost: Low. Microsoft publishes no separate price or meter for the metrics; the b
 impact: Low. Only administrators who can open the agent registry in the Microsoft 365 admin center see the metrics; end users and makers notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments assigns an Entra directory role, but the note does not identify its deciding body properties. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments { "@odata.type": "#microsoft.graph.unifiedRoleAssignment", "principalId": "<Object ID of user or group>", "roleDefinitionId": "<ID of role definition>", "directoryScopeId": "/" } | Fix: Append to controls[1].note and the rendered row note: 'The request body sets principalId, roleDefinitionId and directoryScopeId; use directoryScopeId "/" for tenant scope.' Keep the API call unchanged. The existing cited role-assignment page documents these properties. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
+- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments assigns the directory role governing an administrator's registry access. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments { "@odata.type": "#microsoft.graph.unifiedRoleAssignment", "principalId": "<Object ID of user or group>", "roleDefinitionId": "<ID of role definition>", "directoryScopeId": "/" } | Fix: Keep the API call unchanged. Append to controls[1].note and the rendered row note: 'The request body sets principalId, roleDefinitionId and directoryScopeId; use directoryScopeId "/" for tenant scope.' The existing cited role-assignment page documents these properties. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
 -->

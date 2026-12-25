@@ -113,18 +113,20 @@ changes:
     note: "Preview target moved to January CY2027 and general availability to March CY2027; added Defender XDR alert tuning (custom Resolve alert rules and the built-in DLP rule) and Purview role-group controls."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 68 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-16"
+  status: "held"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
+  claims: 68
   confirmed: 66
-  unconfirmed: 0
+  unconfirmed: 2
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "dab3ed7c39b8ee63937aee77a3a17bc6"
 ---
 
@@ -228,10 +230,13 @@ cost: Low. The only cost the sources show is admin time to design and review rul
 impact: Low. The people who notice are the compliance and security staff who triage DLP alerts; end users are not described as affected.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] What's changing: third paragraph / date: The preview target moved one month later since the page was last written. | Found: Searched: Learn for '"568371" "February" "December"'; opened the supplied roadmap record and inspected raw/roadmap for earlier records. The record gives the current January CY2027 preview target, not a previous target. | Fix: Remove '; both targets have moved one month later since this page was last written'. Keep the supported January CY2027 preview and March CY2027 general availability targets.
+- [unsupported, blocker] What's changing: third paragraph / date: The general availability target moved one month later since the page was last written. | Found: Searched: Learn for '"568371" "February" "December"'; opened the supplied roadmap record and inspected raw/roadmap for earlier records. The record gives the current March CY2027 target, not a previous target. | Fix: Remove '; both targets have moved one month later since this page was last written'. Keep the supported January CY2027 preview and March CY2027 general availability targets.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: The custom Resolve alert tuning control is reached through Settings > Microsoft Defender XDR > Alert tuning > Add new rule > Action > Resolve alert. | Found: In the Tune alert pane, under Select service sources, select the service sources and detection sources where you want the rule to apply. | Fix: Expand the path to 'Settings > Microsoft Defender XDR > Alert tuning > Add new rule > Tune alert > Select service sources > service source > Conditions > Action > Resolve alert'. These are the pane, scope selection and condition area omitted from the otherwise correct route; the source is https://learn.microsoft.com/defender-xdr/alert-tuning. | Source: https://learn.microsoft.com/defender-xdr/alert-tuning
-- [supported, minor] Governance controls; controls[1].note / applicability: Alert tuning rules apply to the service sources and detection sources selected in the Tune alert pane. | Found: Detection-source selection, available in preview, lets you choose specific detection sources within each service source for more precise alert tuning. | Fix: Change the relevant Governance controls sentence to: 'Its page says a rule applies to the selected service sources; selection of specific detection sources within a service source is in preview.' Keep the existing permissions and Hide alert qualifications. | Source: https://learn.microsoft.com/defender-xdr/alert-tuning
-- [supported, minor] Governance controls / behaviour: Graph Update alert changes a single existing alert and can set its status to resolved, rather than defining an arrival-time rule. | Found: Update the properties of an alert object in an organization based on the specified alert id property. ... The possible values are: new, inProgress, resolved, unknownFutureValue. | Fix: Add 'Update alert' at https://learn.microsoft.com/graph/api/security-alert-update?view=graph-rest-1.0 to sources; that reference explicitly documents changing status to resolved. | Source: https://learn.microsoft.com/graph/api/security-alert-update?view=graph-rest-1.0
+- [supported, minor] controls[1].ui / admin-path: Custom automatic resolution is configured through Microsoft Defender portal > Settings > Microsoft Defender XDR > Alert tuning > Add new rule > Action > Resolve alert. | Found: In the Tune alert pane, under Select service sources, select the service sources and detection sources where you want the rule to apply. | Fix: Expand the front matter and rendered path to 'Settings > Microsoft Defender XDR > Alert tuning > Add new rule > Tune alert > Select service sources > service source > Conditions > Action > Resolve alert'. The omitted pane, scope selection and condition area are documented at https://learn.microsoft.com/defender-xdr/alert-tuning. | Source: https://learn.microsoft.com/defender-xdr/alert-tuning
+- [supported, minor] Governance controls; controls[1].note / applicability: Alert tuning rules apply to the service sources and detection sources selected in the Tune alert pane. | Found: Detection-source selection, available in preview, lets you choose specific detection sources within each service source for more precise alert tuning. | Fix: Replace the relevant Governance controls sentence with: 'Its page says a rule applies to the selected service sources; selection of specific detection sources within a service source is in preview.' Preserve the existing permissions and Hide alert qualifications. | Source: https://learn.microsoft.com/defender-xdr/alert-tuning
+- [supported, minor] Governance controls / behaviour: Graph Update alert modifies one existing alert and can resolve it, rather than defining a rule for incoming alerts. | Found: Update the properties of an alert object in an organization based on the specified alert id property. ... The status of the alert. The possible values are: new, inProgress, resolved, unknownFutureValue. | Fix: Add 'Update alert' at https://learn.microsoft.com/graph/api/security-alert-update?view=graph-rest-1.0 to sources. This reference explicitly documents updating the alert status to resolved. | Source: https://learn.microsoft.com/graph/api/security-alert-update?view=graph-rest-1.0
 -->

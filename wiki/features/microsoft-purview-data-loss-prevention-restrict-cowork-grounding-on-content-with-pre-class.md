@@ -90,15 +90,17 @@ changes:
     note: "General availability target moved from January to February CY2027 (preview still January CY2027); added Learn's E5 tenant licence requirement for label rules and the PowerShell reference's statement that SIT rules here support only the prompt setting."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -197,7 +199,7 @@ cost: Low. The Purview service description lists DLP to restrict Copilot from pr
 impact: Low. Compliance and security admins configure it; users notice only where a policy keeps content out of their Cowork responses.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] What's changing: definition of SITs / behaviour: Sensitive information types are the patterns Purview uses to recognise sensitive data. | Found: Sensitive information types (SITs) are pattern-based classifiers. They detect sensitive information like social security, credit card, or bank account numbers to identify sensitive items | Fix: Add https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about to sources to support the definition of sensitive information types. | Source: https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about

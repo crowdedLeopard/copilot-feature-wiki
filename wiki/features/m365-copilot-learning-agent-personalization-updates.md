@@ -105,15 +105,17 @@ changes:
     note: "First briefing: the Learning agent's planned memory-based homepage, the Enhanced personalization control and where Learn's agent FAQ still disagrees."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -222,10 +224,10 @@ cost: Low. No price or meter is published for this update. The Learning agent ne
 impact: Medium. People the Learning agent is deployed to get a personalised homepage and learning suggestions; administrators and privacy leads have to explain where the suggestions come from.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing; Governance controls / licensing: Admin-centre deployment and blocking are alternatives that do not require the separate Agent 365 licence needed for the APIs. | Found: Admin agent governance actions (publish, deploy, block, delete, approve, assign, reassign owner, pin, etc.) | Microsoft 365 admin center | Yes | Yes | Yes | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365 to sources for the statement that admin-centre deployment and blocking are core capabilities included with a Microsoft cloud subscription. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
-- [supported, minor] controls[0].api / command: PATCH /beta/copilot/settings/people/enhancedpersonalization updates isEnabledInOrganization and disabledForGroup. | Found: PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization Content-Type: application/json { "isEnabledInOrganization": true, "disabledForGroup": "edbfe4fb-ec70-4300-928f-dbb2ae86c981" } | Fix: Prefix controls[0].note with 'Beta API; use in production applications is not supported.' The reference explicitly marks this operation beta, as the page already explains for the package APIs. | Source: https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta
-- [supported, minor] Governance controls / behaviour: Administrators can search users' memory through Purview eDiscovery or Content Search. | Found: Admins can search their users' memory in Microsoft Copilot via Microsoft Purview eDiscovery or Content Search. Custom instructions aren't yet discoverable in these solutions. | Fix: Append 'Custom instructions are not yet discoverable in these solutions.' to the data subject request sentence. The search operation is correct, but the same source explicitly excludes this category of memory. | Source: https://learn.microsoft.com/copilot/manage/copilot-personalization-memory
+- [supported, minor] controls[0].api; controls[0].note; Governance controls / command: PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization updates isEnabledInOrganization and disabledForGroup. | Found: PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization Content-Type: application/json { "isEnabledInOrganization": true, "disabledForGroup": "edbfe4fb-ec70-4300-928f-dbb2ae86c981" } | Fix: Prefix controls[0].note with 'Beta API; use in production applications is not supported.' The cited reference marks the operation beta; retain the existing endpoint and body-property names. | Source: https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta
+- [supported, minor] Governance controls / behaviour: Admins can search users' Copilot memory through Microsoft Purview eDiscovery or Content Search. | Found: Admins can search their users' memory in Microsoft Copilot via Microsoft Purview eDiscovery or Content Search. Custom instructions aren't yet discoverable in these solutions. | Fix: Append 'Custom instructions are not yet discoverable in these solutions.' to the data subject request sentence in Governance controls. | Source: https://learn.microsoft.com/copilot/manage/copilot-personalization-memory
+- [supported, minor] Cost and licensing; Governance controls / licensing: Admin-center deployment and blocking are alternatives that do not require the separate Agent 365 license required for the Graph package APIs. | Found: Admin agent governance actions (publish, deploy, block, delete, approve, assign, reassign owner, pin, etc.) | Microsoft 365 admin center | Yes | Yes | Yes | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365 to sources for the statement that admin-center deployment and blocking are core capabilities included with a Microsoft cloud subscription. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
 -->

@@ -92,18 +92,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-16"
+  status: "held"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 66
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "250a02225f05fac6a20339bdf7c4d436"
 ---
 
@@ -190,4 +192,12 @@ The table lists the only control a page read ties to this feature's availability
 risk: Medium. Teams meeting and chat content becomes source material for presentation files, and Microsoft's pages say Copilot only surfaces data the user can already view, so existing permissions are the main control.
 cost: Medium. Microsoft Copilot is included with Microsoft 365 E7 or requires an add-on for eligible plans, so users without that entitlement may need an add-on licence. No separate meter or charge for this referencing feature is published.
 impact: Medium. People who build decks in PowerPoint on the web with Copilot will notice it, and they choose it by naming a meeting or chat in a prompt.
+-->
+
+<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: paragraph after table / absence: The table lists the only control a page read ties to this feature's availability: the Microsoft Copilot licence. | Found: Microsoft Copilot requires the Analyze Content connected experience category in Office to be enabled for Copilot to work in Microsoft 365 Apps, including Microsoft Teams. ... The web experiences and modern apps are controlled exclusively by the Cloud Policy. | Fix: Replace 'The table lists the only control a page read ties to this feature's availability: the licence that Microsoft's licensing page describes for Microsoft Copilot.' with 'The table lists general Microsoft Copilot licence assignment; it is not an exhaustive list of product-level availability controls.' Do not add control rows. | Source: https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] title; summary / behaviour: The presentation-creation experience is called Copilot Agent Mode in PowerPoint. | Found: In previous releases, this was marketed as "Agent Mode" but is now integrated into the regular Copilot experience. | Fix: Use the title 'PowerPoint on the web: reference a Teams meeting or chat when creating a presentation with Copilot'. In the summary, replace 'Copilot Agent Mode in PowerPoint' with 'Copilot in PowerPoint'. Retain Agent Mode when quoting the roadmap or release notes. | Source: https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office
 -->

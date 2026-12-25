@@ -3,7 +3,7 @@
   "roadmapId": 571394,
   "title": "Sales agent: follow Dataverse business skills for your sales processes",
   "status": "verified-with-gaps",
-  "date": "2026-12-16",
+  "date": "2026-12-25",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,30 +14,30 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 77,
-    "confirmed": 77,
+    "claims": 76,
+    "confirmed": 76,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The briefing passes: the roadmap facts, licensing prerequisites, control paths and API calls are supported. Minor corrections should acknowledge conflicting Work IQ default documentation and cite the additional pages supporting client defaults and Salesforce scope.",
+  "summary": "The briefing passes: the roadmap facts, control paths, REST operations and Sales agent prerequisites are supported. Minor corrections should cite the additional-client default and Salesforce instructions, and acknowledge the conflicting Work IQ default in the feature-settings reference.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; rationale: risk",
+      "where": "title; summary; What's changing; rationale: impact",
       "type": "behaviour",
-      "claim": "Business skills are natural-language process instructions that guide Sales agent.",
+      "claim": "Sales agent can use business skills to follow an organisation's processes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
-      "quote": "Business skills are natural-language instructions that help agents follow your organization's processes, policies, and domain knowledge to complete specific tasks.",
+      "quote": "After you enable the required Dataverse features, Sales agent can discover and use these skills with your Dynamics 365 data through the Dataverse Model Context Protocol (MCP) server.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Risk assessment",
+      "where": "summary; What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Business skills are stored in Dataverse.",
       "status": "supported",
@@ -48,42 +48,20 @@
     },
     {
       "n": 3,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap gives lead qualification, pipeline reviews, account planning, opportunity scoring and account brief creation as examples.",
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "Business skills are natural-language process instructions.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Business skills can represent common sales workflows such as lead qualification, pipeline reviews, account planning, opportunity scoring, account brief creation, or organization-specific sales methodologies.",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skill-overview",
+      "quote": "Business skills are natural-language instructions that capture how your organization gets work done. They represent your business processes, policies, and domain knowledge in a format that agents can understand and follow.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Sellers interact with Sales agent using natural language.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Sellers can interact with Sales agent using natural language and receive responses that are guided by their organization's Business Skills",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; Why it matters; rationale: impact",
-      "type": "record",
-      "claim": "Business skills guide Sales agent's responses to align with the organisation's processes.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Sales Agent uses the instructions in Business Skills to deliver responses that align with the customer's business processes and guidance.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: status; summary; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -91,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 5,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is December CY2026.",
@@ -102,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 6,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is September CY2026.",
@@ -113,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 7,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "claim": "The roadmap lists both General Availability and Preview phases.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -124,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) only.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -135,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Desktop and Web platforms.",
@@ -146,10 +124,21 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 10,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-12-16T00:18:55.",
+      "claim": "The roadmap record was modified on 2026-12-16T00:18:55.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-12-16T00:18:55\"",
@@ -157,32 +146,164 @@
       "fix": null
     },
     {
+      "n": 12,
+      "where": "front matter: defaultState; summary",
+      "type": "default",
+      "claim": "The Sales agent Dataverse business-skills route requires administrator opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
+      "quote": "By default, the Microsoft Copilot Studio client for Dataverse MCP is enabled for all environments. You must enable the additional clients in the Power Platform admin center before you can connect to the client.",
+      "severity": "minor",
+      "fix": "Keep defaultState as admin-opt-in. Cite https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable in sources and add to the setup explanation: 'The MCP configuration page says clients other than the default Copilot Studio client must be enabled in the Power Platform admin center.'"
+    },
+    {
       "n": 13,
-      "where": "What's changing; Scope",
-      "type": "behaviour",
-      "claim": "After the required features are enabled, Sales agent discovers and uses skills with Dynamics 365 data through the Dataverse MCP server.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The feature uses the existing product licences, represented by the included licensing model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
-      "quote": "After you enable the required Dataverse features, Sales agent can discover and use these skills with your Dynamics 365 data through the Dataverse Model Context Protocol (MCP) server.",
+      "quote": "The environment has an appropriate license for Dynamics 365 Sales and Dataverse.\nUsers who access Sales agent have the required Microsoft 365 Copilot and Dynamics 365 Sales licenses.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "summary; What's changing; Governance guidance",
-      "type": "applicability",
-      "claim": "Turning on Business Applications in Work IQ enables business skills in the environment.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature's prerequisites list Microsoft 365 Copilot licences for Sales agent users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
-      "quote": "In the Work IQ section, select Turn on Business Applications in Work IQ. This action enables business skills for the environment and allows agents to use them.",
+      "quote": "Users who access Sales agent have the required Microsoft 365 Copilot and Dynamics 365 Sales licenses.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Governance guidance: At rollout",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature's prerequisites list Dynamics 365 Sales licences for Sales agent users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
+      "quote": "Users who access Sales agent have the required Microsoft 365 Copilot and Dynamics 365 Sales licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The environment needs an appropriate licence for Dynamics 365 Sales and Dataverse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
+      "quote": "The environment has an appropriate license for Dynamics 365 Sales and Dataverse.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "A separate price, meter or credit rate is not published for the Sales agent business-skills route described here.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: business skills price licensing Sales agent; business skills Sales agent credits; business skills billing Skill Builder. Read business-skills-dataverse, use-sales-chat, data-platform-business-skills and Work IQ API licensing; no separate meter found for this Sales agent route.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The Work IQ environment control is at Power Platform admin center > Manage > environment > Settings > Product > Features > Work IQ.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-participation",
+      "quote": "Select Manage, and select the environment.\nSelect Settings > Product > Features.\nLocate Work IQ.\nTurn on Work IQ if it's currently off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no automation for the environment's Work IQ Features-page toggle.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Work IQ environment API enable organization setting; Work IQ environment pac env update-settings. Read manage-participation, default-settings, organization-table and pac env search excerpts; no supported setting-to-toggle mapping was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "The Power Platform Administrator role manages the Work IQ settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-participation",
+      "quote": "Power Platform Administrator role to manage settings and assign other roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].governs and note; Governance controls",
       "type": "applicability",
-      "claim": "The Sales agent setup includes selecting Allow MCP clients to interact with Dataverse MCP server (GA version).",
+      "claim": "Turning off Work IQ prevents agents from using Dataverse business skills in the environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
+      "quote": "On the environment's Features page, turn off the WorkIQ setting. This change prevents agents from using Dataverse business skills in the environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The Sales agent client switch is at Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Go to Advanced Settings > Active Allowed MCP Clients > Enterprise Copilot Platform > Is Enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
+      "quote": "In the Dataverse Model Context Protocol section, select Go to Advanced Settings.\nIn the Active Allowed MCP Clients list, find Enterprise Copilot Platform and verify that Is Enabled is set to Yes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "PATCH [organization URI]/api/data/v9.2/allowedmcpclients(allowedmcpclientid) updates the allowed MCP client record.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/allowedmcpclient",
+      "quote": "Entity set path: [organization URI]/api/data/v9.2/allowedmcpclients\nPrimary key: allowedmcpclientid\nOperations supported: POSTGETPATCHDELETE",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "The allowed MCP client request body sets isenabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/allowedmcpclient",
+      "quote": "isenabled | Edm.Boolean | Display name: Is Enabled\nDefault options\n1 | Yes\n0 | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].governs and note; What's changing; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling Enterprise Copilot Platform blocks Sales agent MCP access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
+      "quote": "Block MCP access for Sales agent | In Advanced Settings > Allowed MCP Clients, open Enterprise Copilot Platform, set Is Enabled to No, and then select Save & Close.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The environment MCP switch is at Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Allow MCP clients to interact with Dataverse MCP server (GA version).",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
       "quote": "In the Dataverse Model Context Protocol section, select Allow MCP clients to interact with Dataverse MCP server (GA version).",
@@ -190,32 +311,120 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Governance guidance: At rollout",
+      "n": 27,
+      "where": "controls[2].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no automation for the Allow MCP clients Features-page toggle.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Allow MCP clients API Dataverse organization; Dataverse MCP organization enablemcp. Read business-skills-dataverse, data-platform-mcp-disable, organization-table and CLI results; no supported operation for the environment toggle was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].governs and note; Governance controls",
       "type": "applicability",
-      "claim": "Sales agent uses the Enterprise Copilot Platform MCP client, which must be enabled.",
+      "claim": "Clearing Allow MCP clients to interact with Dataverse MCP server (GA version) blocks all MCP clients, not just Sales agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
-      "quote": "In the Active Allowed MCP Clients list, find Enterprise Copilot Platform and verify that Is Enabled is set to Yes. Its unique name is enterprisecopilotplatform. Sales agent uses this client to access the Dataverse MCP server.",
+      "quote": "Block all MCP clients | On the environment's Features page, clear Allow MCP clients to interact with Dataverse MCP server (GA version).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Authors can create a skill from scratch in Power Apps with help from the Skill Builder agent.",
+      "n": 29,
+      "where": "controls[3].ui; Governance guidance: After rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "An individual skill can be deactivated at Power Apps (maker) > environment > More > Business skills > skill > Deactivate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
-      "quote": "Skill Builder is a specialized agent that helps you create business skills through natural-language conversation.",
+      "quote": "Go to Power Apps and select your environment.\nIn the left navigation pane, select More, and then select Business skills.\nSelect a skill, and then select Deactivate from the command bar or the three-dot menu.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 30,
+      "where": "controls[3].api; Governance controls",
+      "type": "command",
+      "claim": "PATCH [organization URI]/api/data/v9.2/skills(skillid) updates a business skill record.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/skill",
+      "quote": "Entity set path: [organization URI]/api/data/v9.2/skills\nPrimary key: skillid\nOperations supported: POSTGETPATCHDELETE",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[3].note; Governance controls",
+      "type": "command",
+      "claim": "The skill update request body uses statecode to set whether the skill is active.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/skill",
+      "quote": "statecode | Edm.Int32 | Status of the Business Skill\nDisplay name: Status\nDefault options\n0 | Active\n1 | Inactive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[3].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Deactivating a business skill preserves its content and version history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
+      "quote": "Deactivating a skill preserves its content and version history. To reactivate, select the skill and then select Activate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Authors can upload an existing markdown or zip skill file.",
+      "claim": "Sales agent discovers and uses these skills with Dynamics 365 data through the Dataverse MCP server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
+      "quote": "Sales agent can discover and use these skills with your Dynamics 365 data through the Dataverse Model Context Protocol (MCP) server.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The feature setup tells administrators to select Turn on Business Applications in Work IQ.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
+      "quote": "In the Work IQ section, select Turn on Business Applications in Work IQ. This action enables business skills for the environment and allows agents to use them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "The Sales agent setup requires allowing MCP clients and enabling the Enterprise Copilot Platform client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
+      "quote": "In the Dataverse Model Context Protocol section, select Allow MCP clients to interact with Dataverse MCP server (GA version).\nIf the client isn't enabled, open Enterprise Copilot Platform, set Is Enabled to Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A skill can be created from scratch in Power Apps with the Skill Builder agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
+      "quote": "Start from scratch to define a skill with help from Skill Builder or write the instructions yourself.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A skill can be created by uploading a markdown or zip file.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
       "quote": "If you already have a skill in a Skill.md (markdown) or .zip file, upload it instead of creating the content from scratch.",
@@ -223,32 +432,32 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 38,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Activating a skill makes the prepared instructions available for agents to use.",
+      "claim": "Activating a skill makes it available to agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
-      "quote": "Select Save to keep working, or Save and activate when the instructions and resources are ready for agents to use.",
+      "quote": "Select Save to keep working, or Save and activate to make the updated skill available to agents.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 39,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Microsoft documents testing the setup by asking Sales agent What business skills do I have?",
+      "claim": "Microsoft's verification prompt is 'What business skills do I have?'",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
-      "quote": "Ask Sales agent, What business skills do I have?",
+      "quote": "Ask Sales agent, What business skills do I have?\nSales agent should list the skill that you created.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 40,
       "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "Business skills are not supported when using Sales agent on a mobile device.",
+      "claim": "Business skills are not supported when Sales agent is used on a mobile device.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
       "quote": "Business skills aren't supported when you use Sales agent on a mobile device.",
@@ -256,10 +465,43 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 41,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap gives lead qualification, pipeline reviews, account planning, opportunity scoring and account brief creation as examples.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Business skills can represent common sales workflows such as lead qualification, pipeline reviews, account planning, opportunity scoring, account brief creation, or organization-specific sales methodologies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Sellers interact with Sales agent in natural language and receive responses guided by the organisation's business skills.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Sellers can interact with Sales agent using natural language and receive responses that are guided by their organization's Business Skills",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Why it matters",
+      "type": "record",
+      "claim": "The roadmap says administrators enable the required Dataverse capabilities.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Administrators enable the required Dataverse capabilities, create and manage Business skills within Dataverse, and control Business skill access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "A skill must exist and be active before an agent can discover and use it.",
+      "claim": "A skill must exist, be active and be accessible to the seller before Sales agent can use it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
       "quote": "After you create and activate business skills in your environment, Copilot Chat, Copilot Cowork, and connected agents can discover and use the skills you have access to and follow your organization's processes.",
@@ -267,18 +509,7 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "The seller must have access to a skill for the agent to use it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skill-overview",
-      "quote": "The agent searches the connected environment for skills that the current identity can access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
+      "n": 45,
       "where": "Why it matters",
       "type": "default",
       "claim": "Business Applications in Work IQ is on by default for new public production environments.",
@@ -286,13 +517,13 @@
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "Business Applications in Work IQ is on by default for new public production environments created for new or existing tenants.",
       "severity": "minor",
-      "fix": "After the default-state sentence, add: 'The feature-settings reference separately lists Turn on Dataverse intelligence (Work IQ) for agents and AI experiences as Off by default.' Cite https://learn.microsoft.com/power-platform/admin/settings-features#dataverse-intelligence-preview, whose table gives that default; retain the newer default-settings page's statement and exceptions."
+      "fix": "Retain the default-settings statement and its exceptions. Add: 'The feature-settings reference separately lists Turn on Dataverse intelligence (Work IQ) for agents and AI experiences as Off by default.' Cite https://learn.microsoft.com/power-platform/admin/settings-features#dataverse-intelligence-preview, whose table gives that default."
     },
     {
-      "n": 25,
+      "n": 46,
       "where": "Why it matters",
       "type": "default",
-      "claim": "EU and EFTA environments are exceptions to Work IQ being on by default.",
+      "claim": "EU and EFTA environments are exceptions to the Work IQ enabled-by-default policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "European Union (EU) and European Free Trade Association (EFTA) environments: This exception applies to environments provisioned in the EU and EFTA macro region geography.",
@@ -300,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 47,
       "where": "Why it matters",
       "type": "default",
-      "claim": "Government-related environments are exceptions to Work IQ being on by default.",
+      "claim": "Government-related environments are exceptions to the Work IQ enabled-by-default policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "Government-related environments: This exception applies to environments provisioned by customers with current or previous government cloud deployments that are likely to depend on FedRAMP security controls.",
@@ -311,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 48,
       "where": "Why it matters",
       "type": "default",
-      "claim": "Non-production environments are exceptions to Work IQ being on by default.",
+      "claim": "Nonproduction environments are exceptions to the Work IQ enabled-by-default policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "Nonproduction environments: This exception applies to trial, sandbox, and developer environments.",
@@ -322,21 +553,21 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 49,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Skills can carry reference resources such as policy documents, standard operating procedures, templates, forms and calculations.",
+      "claim": "Skills can carry attached reference files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
-      "quote": "In Resources, select Add Files to attach reference materials that agents need when following the skill, such as policy documents, standard operating procedures, templates, forms, or calculations (20 MB limit).",
+      "quote": "In Resources, select Add Files to attach reference materials that agents need when following the skill",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 50,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The documented limit for attaching these reference materials is 20 MB.",
+      "claim": "Microsoft's reference-file examples include policies, standard operating procedures, templates, forms and calculations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
       "quote": "such as policy documents, standard operating procedures, templates, forms, or calculations (20 MB limit).",
@@ -344,7 +575,29 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 51,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The attached reference-material limit is 20 MB.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
+      "quote": "attach reference materials that agents need when following the skill, such as policy documents, standard operating procedures, templates, forms, or calculations (20 MB limit).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "General access can make a skill available to everyone in the environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
+      "quote": "General access—Makes the skill available to everyone in the environment. Use this option for skills that apply broadly across your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
       "where": "Risk assessment: Data exposure",
       "type": "default",
       "claim": "Skills are user-owned by default.",
@@ -355,18 +608,7 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Data exposure; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "General access makes a skill available to everyone in the environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
-      "quote": "General access—Makes the skill available to everyone in the environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
+      "n": 54,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
       "claim": "Business skills follow Dataverse security patterns.",
@@ -377,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 55,
       "where": "Risk assessment: Security & identity; Scope; Governance guidance: At rollout",
       "type": "role",
-      "claim": "Users need at least the Basic User security role to see organisation-level skills.",
+      "claim": "Users need at least the Basic User security role to see organisation-level business skills.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
       "quote": "Each user who needs to use business skills has at least the Basic User security role in the Dynamics 365 environment in Power Platform. Without this role, users can't see the organization-level business skills.",
@@ -388,10 +630,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 56,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Basic Users can create skills that they own.",
+      "claim": "The Basic User role can create skills its holder owns.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skill-overview",
       "quote": "Basic User | Can create skills that they own.Can use skills they have access to.",
@@ -399,32 +641,32 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 57,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Access through a security-role share requires both the selected role and Skill Sharing Role.",
+      "claim": "Access through a security role requires both that role and Skill Sharing Role; either alone is insufficient.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
-      "quote": "Security role access requires users to have two roles. An administrator must assign users the Skill Sharing Role, either directly or through a team. Users must also have the security role that the skill is shared with.",
+      "quote": "An administrator must assign users the Skill Sharing Role, either directly or through a team. Users must also have the security role that the skill is shared with.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 58,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Business skills are instructions rather than executable code.",
+      "claim": "Skills are instructions, not executable code.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skill-overview",
-      "quote": "Business skills are not executable code. They contain natural-language instructions that guide agent behavior, similar to how you might document a process for a new employee.",
+      "quote": "Business skills are not executable code. They contain natural-language instructions that guide agent behavior",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 59,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The agent uses its connected tools to carry out a skill's process.",
+      "claim": "An agent uses its connected tools to carry out the process described by a skill.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skill-overview",
       "quote": "The agent uses its connected tools to carry out the process.",
@@ -432,7 +674,7 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 60,
       "where": "Risk assessment: Autonomy & actions; Open questions",
       "type": "behaviour",
       "claim": "Sales agent can update opportunity records.",
@@ -443,7 +685,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 61,
       "where": "Risk assessment: Autonomy & actions; Open questions",
       "type": "behaviour",
       "claim": "Sales agent can add notes to opportunities.",
@@ -454,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 62,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Sales agent requires confirmation before saving an update to CRM.",
+      "claim": "Confirmation is required before any Sales agent update is saved to CRM.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
       "quote": "Confirmation is required before any update is saved to your CRM.",
@@ -465,43 +707,32 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
+      "n": 63,
+      "where": "Risk assessment: Autonomy & actions; Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "Copilot or an agent connected to Work IQ or Dataverse MCP can create or update skills outside the Power Apps editor.",
+      "claim": "Copilot or an agent connected to Work IQ or Dataverse MCP can create or update skills outside the Power Apps editor using upsert_skill.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
-      "quote": "You can also create and update skills through Copilot or an agent connected to Work IQ or the Dataverse MCP server:",
+      "quote": "You can also create and update skills through Copilot or an agent connected to Work IQ or the Dataverse MCP server:\nupsert_skill | Creates a new business skill or updates an existing one.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "command",
-      "claim": "The upsert_skill MCP tool creates a new business skill or updates an existing one.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
-      "quote": "upsert_skill | Creates a new business skill or updates an existing one.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "command",
-      "claim": "The delete_skill MCP tool deletes an existing business skill.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
-      "quote": "delete_skill | Deletes an existing business skill from the environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
+      "n": 64,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Agent skill selection is probabilistic, so repeated requests can select differently.",
+      "claim": "The delete_skill Dataverse MCP tool deletes an existing business skill.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
+      "quote": "The following Dataverse MCP server tools support business skill management:\ndelete_skill | Deletes an existing business skill from the environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Agent skill selection is probabilistic, so repeated requests need not select the same skill.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skill-overview",
       "quote": "Agent selection is probabilistic, so test representative requests before you share a skill broadly.",
@@ -509,21 +740,21 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 66,
       "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "The Business skills page does not currently show per-skill runtime usage or feedback.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
-      "quote": "The Business skills page doesn't currently show per-skill runtime usage or feedback.",
+      "quote": "The Business skills page doesn't currently show per-skill runtime usage or feedback. Use controlled test cases and any logs or traces provided by the agent experience to collect evidence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 67,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Changes to the documented Work IQ and MCP access settings apply to new agent interactions.",
+      "claim": "Changes to the described Work IQ and MCP settings apply to new agent interactions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
       "quote": "Changes apply to new agent interactions.",
@@ -531,10 +762,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 68,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Users might need to refresh existing sessions after these setting changes.",
+      "claim": "Users might need to refresh an existing session after changing the settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
       "quote": "Users might need to refresh an existing session.",
@@ -542,43 +773,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The feature's Learn page requires an appropriate Dynamics 365 Sales and Dataverse licence for the environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
-      "quote": "The environment has an appropriate license for Dynamics 365 Sales and Dataverse.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The feature's Learn page lists Microsoft 365 Copilot and Dynamics 365 Sales licences for Sales agent users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
-      "quote": "Users who access Sales agent have the required Microsoft 365 Copilot and Dynamics 365 Sales licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included under the named product licences rather than a separately documented business-skills entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
-      "quote": "The environment has an appropriate license for Dynamics 365 Sales and Dataverse. ... Users who access Sales agent have the required Microsoft 365 Copilot and Dynamics 365 Sales licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
+      "n": 69,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The general Sales agent page gives Microsoft 365 Copilot plus Dynamics 365 Sales or Salesforce access as the option providing CRM data and Microsoft 365 Graph grounding.",
+      "claim": "The Use Sales agent page offers CRM data and Microsoft 365 Graph grounding with a Microsoft 365 Copilot licence and Dynamics 365 Sales or Salesforce access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
       "quote": "An appropriate license to access Microsoft 365 Copilot and access to Dynamics 365 Sales or Salesforce | CRM data and Microsoft 365 Graph grounding",
@@ -586,10 +784,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 70,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The general Sales agent page gives Dynamics 365 Sales Enterprise or Premium without Microsoft 365 Copilot as an option providing CRM data only.",
+      "claim": "The Use Sales agent page offers CRM data only with Dynamics 365 Sales Enterprise or Premium access without a Microsoft 365 Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
       "quote": "Dynamics 365 Sales Enterprise or Premium access, without a Microsoft 365 Copilot license | CRM data only",
@@ -597,21 +795,10 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "A separate price, meter or credit rate specific to business skills in Sales agent is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: business skills pricing meter credits licensing; business skills Sales agent licensing price. Opened Sales agent setup/use and business-skills pages, Work IQ API overview, Understand costs for Business Applications in Work IQ, and Dataverse MCP FAQ; no separate skill-specific rate found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
+      "n": 71,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The Work IQ default-settings page identifies extra search-index storage for semantic modelling and access to Power Apps and Dynamics 365 data through Microsoft 365 Copilot Chat.",
+      "claim": "The Work IQ default-settings page says some features use extra search-index storage, including semantic modelling and access to Power Apps and Dynamics 365 data through Microsoft 365 Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "Some features use extra storage for search indexes. These features include semantic modeling and access to Power Apps and Dynamics 365 data through Microsoft 365 Copilot Chat.",
@@ -619,10 +806,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 72,
       "where": "Scope",
       "type": "role",
-      "claim": "The feature page lists System Administrator, System Customizer, Environment Maker or Power Platform Administrator permissions for administrators and skill authors.",
+      "claim": "The feature page names System Administrator, System Customizer, Environment Maker or Power Platform Administrator permissions for administrators and skill authors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
       "quote": "Administrators and skill authors have the System Administrator, System Customizer, Environment Maker, or Power Platform Administrator permissions for the Dynamics 365 environment in Power Platform.",
@@ -630,29 +817,18 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 73,
       "where": "Scope; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "Sales agent must connect to the same Dynamics 365 organisation in which business skills are enabled.",
+      "type": "behaviour",
+      "claim": "Sales agent must connect to the same Dynamics 365 organisation in which business skills are enabled, checked under Sources.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
-      "quote": "Verify that Sales agent is connected to the same Dynamics 365 organization in which you enabled business skills.",
+      "quote": "Open Sales agent.\nSelect Sources.\nVerify that Sales agent is connected to the same Dynamics 365 organization in which you enabled business skills.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Scope",
-      "type": "admin-path",
-      "claim": "The connected Dynamics 365 organisation can be checked under Sources in Sales agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
-      "quote": "Open Sales agent. ... Select Sources. ... Verify that Sales agent is connected to the same Dynamics 365 organization in which you enabled business skills.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
+      "n": 74,
       "where": "Scope",
       "type": "availability",
       "claim": "Microsoft Learn has separate instructions for business skills when Sales agent is connected to Salesforce.",
@@ -663,217 +839,30 @@
       "fix": "Cite https://learn.microsoft.com/microsoft-sales-copilot/business-skills-salesforce for the existing sentence about separate Salesforce instructions and add that URL to sources."
     },
     {
-      "n": 59,
-      "where": "controls[0].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Work IQ is configured in Power Platform admin center under Manage > environment > Settings > Product > Features > Work IQ.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-participation",
-      "quote": "Select Manage, and select the environment. ... Select Settings > Product > Features. ... Locate Work IQ. ... Turn on Work IQ if it's currently off.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[0].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn does not document automation for the environment's Work IQ Features-page toggle.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Work IQ environment toggle enable API organization table PowerShell pac admin settings; Work IQ Power Platform API settings; Work IQ organization PowerShell enable setting. Read participation/default settings, organization-table guidance and PAC search results; no operation for this toggle.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[0].note; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "The Power Platform Administrator role manages the documented participation settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-participation",
-      "quote": "Power Platform Administrator role to manage settings and assign other roles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[0].governs and note; Governance controls",
-      "type": "applicability",
-      "claim": "Turning off Work IQ prevents agents from using Dataverse business skills in that environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
-      "quote": "On the environment's Features page, turn off the WorkIQ setting. This change prevents agents from using Dataverse business skills in the environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The Enterprise Copilot Platform client is reached through Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Go to Advanced Settings > Active Allowed MCP Clients > Enterprise Copilot Platform > Is Enabled in Power Platform admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
-      "quote": "In the Dataverse Model Context Protocol section, select Go to Advanced Settings. ... In the Active Allowed MCP Clients list, find Enterprise Copilot Platform and verify that Is Enabled is set to Yes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[1].api and note; Governance controls",
-      "type": "command",
-      "claim": "PATCH [organization URI]/api/data/v9.2/allowedmcpclients(allowedmcpclientid) updates the allowed MCP client, with isenabled deciding whether it is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/allowedmcpclient",
-      "quote": "[organization URI]/api/data/v9.2/allowedmcpclients ... Primary key: ... allowedmcpclientid ... Operations supported: ... POSTGETPATCHDELETE ... isenabled | Edm.Boolean | Display name: Is Enabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[1].governs and note; Governance controls",
-      "type": "applicability",
-      "claim": "Disabling Enterprise Copilot Platform blocks Sales agent's Dataverse MCP access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
-      "quote": "Block MCP access for Sales agent | In Advanced Settings > Allowed MCP Clients, open Enterprise Copilot Platform, set Is Enabled to No, and then select Save & Close.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[2].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The environment-wide MCP toggle is reached in Power Platform admin center through Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Allow MCP clients to interact with Dataverse MCP server (GA version).",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
-      "quote": "Go to Manage > Environments, and then select the environment. ... On the command bar, select Settings. ... Expand Product, and then select Features. ... In the Dataverse Model Context Protocol section, select Allow MCP clients to interact with Dataverse MCP server (GA version).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[2].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn does not document automation for the environment-wide Allow MCP clients toggle.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Allow MCP clients API organization; Allow MCP clients to interact PowerShell; Dataverse MCP organization table settings enable. Opened MCP configuration, organization-table guidance and allowedmcpclient reference; no supported operation for the environment-wide toggle found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[2].governs and note; Governance controls",
-      "type": "applicability",
-      "claim": "Clearing the environment's Allow MCP clients setting blocks all MCP clients rather than Sales agent alone.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse",
-      "quote": "Block all MCP clients | On the environment's Features page, clear Allow MCP clients to interact with Dataverse MCP server (GA version).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[3].ui; Governance controls; Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "An individual skill can be deactivated in Power Apps through environment > More > Business skills > skill > Deactivate.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
-      "quote": "Go to Power Apps and select your environment. ... In the left navigation pane, select More, and then select Business skills. ... Select a skill, and then select Deactivate from the command bar or the three-dot menu",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[3].api and note; Governance controls",
-      "type": "command",
-      "claim": "PATCH [organization URI]/api/data/v9.2/skills(skillid) updates the business skill, with statecode deciding Active or Inactive status.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/skill",
-      "quote": "[organization URI]/api/data/v9.2/skills ... Primary key: ... skillid ... Operations supported: ... POSTGETPATCHDELETE ... statecode | Edm.Int32 | Status of the Business Skill ... 0 | Active ... 1 | Inactive",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "controls[3].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Deactivation preserves a skill's content and version history.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
-      "quote": "Deactivating a skill preserves its content and version history.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "front matter: defaultState",
-      "type": "default",
-      "claim": "Sales agent's Dataverse business-skills route is admin-opt-in because the required MCP client must be enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
-      "quote": "By default, the Microsoft Copilot Studio client for Dataverse MCP is enabled for all environments. You must enable the additional clients in the Power Platform admin center before you can connect to the client.",
-      "severity": "minor",
-      "fix": "Keep admin-opt-in and cite https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable in sources. Add to the existing setup explanation: 'The MCP configuration page says clients other than the default Copilot Studio client must be enabled in the Power Platform admin center.' This distinguishes the Sales agent client prerequisite from Work IQ already being on in some environments."
-    },
-    {
-      "n": 73,
-      "where": "Open questions",
-      "type": "behaviour",
-      "claim": "Microsoft has deferred the previously documented November 2026 plan to enable Work IQ in existing non-exception environments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "The plan to turn on Business Applications in Work IQ for existing environments that aren't listed as exceptions has been deferred from the previously documented November 2026 schedule.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "The Share command on the Business skills page configures access to a selected skill.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
-      "quote": "Select a skill, and then select Share from the command bar or the three-dot menu",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 75,
       "where": "Governance controls",
-      "type": "applicability",
-      "claim": "A skill can be shared through security-role access.",
+      "type": "admin-path",
+      "claim": "The Share command on the Business skills page controls general access, security role access and direct access to an individual skill.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
-      "quote": "Security role access—Provides access based on Dataverse security roles.",
+      "quote": "Select a skill, and then select Share from the command bar or the three-dot menu.\nChoose how to provide access:\nFor general access\nFor security role access\nFor direct access",
       "severity": null,
       "fix": null
     },
     {
       "n": 76,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "A skill can be shared directly with specific users or groups.",
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "The plan to turn on Business Applications in Work IQ for existing environments has been deferred.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
-      "quote": "Direct access—Shares the skill with specific users or groups and lets you choose whether they can view or edit the skill.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Why it matters; Governance controls; controls[3].governs",
-      "type": "applicability",
-      "claim": "Deactivating an active skill stops agents from discovering or using that skill.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills",
-      "quote": "To stop agents from discovering or using an active skill: ... Select a skill, and then select Deactivate from the command bar or the three-dot menu",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
+      "quote": "The plan to turn on Business Applications in Work IQ for existing environments that aren't listed as exceptions has been deferred from the previously documented November 2026 schedule.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-16T02:18:59.356Z",
+    "at": "2026-12-25T05:43:34.601Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -1064,6 +1053,12 @@
       "date": "2026-12-11",
       "status": "verified",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-16",
+      "status": "verified-with-gaps",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

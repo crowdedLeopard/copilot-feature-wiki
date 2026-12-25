@@ -97,15 +97,17 @@ changes:
     note: "Corrected: Why it matters now says Copilot-location DLP does not scan files uploaded into Cowork prompts, rather than that no DLP policy reads them; general availability target updated to March CY2027 to match the roadmap."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0

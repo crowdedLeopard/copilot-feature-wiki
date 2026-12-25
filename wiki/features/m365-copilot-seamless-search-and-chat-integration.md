@@ -132,15 +132,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-16"
+  status: "verified-with-gaps"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -235,4 +237,10 @@ The Microsoft Graph route for the web search policy is a preview Tenant Configur
 risk: Low. The chat works inside Copilot Search, which Microsoft says follows the same data protection and security configurations as Microsoft Copilot, so it reaches no data that licensed users' Copilot Chat could not already reach.
 cost: None. Microsoft's Copilot Search FAQ says there is no additional cost for Copilot Search itself and that it is included as part of the Microsoft Copilot licence.
 impact: Medium. Every user with a Microsoft Copilot licence who uses the Search module in the Microsoft Copilot app sees the new chat pane; users without that licence keep the classic Microsoft Search experience.
+-->
+
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].api and note; Governance controls table and following notes / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the web-search setting using mode applyOnce and the microsoft.copilot.allowwebsearch baseline resource. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode. | Fix: Append to controls[2].note and its rendered table note: 'Set baseline.resources[].properties.value to "0" to enable both experiences, "1" to disable both, or "2" to disable Work mode only.' The property and values are documented at https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type and already appear in the prose. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

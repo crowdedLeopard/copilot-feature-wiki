@@ -3218,3 +3218,12 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-25 lint: 1963 briefings ok, 0 errors (0 quarantined), 27 warnings, 2504 notes; 2074 checked, 0 awaiting correction, 13 held
 - 2026-12-25 index: 1943 briefings, 20 archived, 111 concepts indexed
 - 2026-12-25 digest: 2026-w52 written (184 updated briefings)
+- 2026-12-25 message-center: 836 posts read (federated credential (GitHub Actions OIDC)), 580 in scope and published, 0 new, 0 changed, 233 outside the topics, 23 withheld by the tenant screen (12 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 5 guid); 804 in the ledger, 25 with an act-by date ahead (4s)
+- 2026-12-25 ingest: 2422 roadmap items fetched, 1870 in scope, 0 new, 0 changed, 9 queued for compile (copilot-studio 4, power-platform 2, governance 2, m365-copilot 0, modern-work 1; 0 review due; 0 refresh after a Message Center post), 268 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 0 archived, 84 briefed item(s) missing from the feed (2s)
+- 2026-12-25 source watch: 800 of 4630 Microsoft pages cited by 2054 live pages re-read in 170s (3193 read earlier today), 11 read for the first time, 0 changed, 637 not reached (SOURCE_WATCH_LIMIT)
+- 2026-12-25 compile: 1 briefings written, 0 rejected by schema, 0 not reached, 1 attempted (copilot, claude-opus-5.5, 70 AI credits)
+- 2026-12-25 verify: 25 checked (8 verified, 15 verified with gaps, 2 held, 0 not reached, 2 live page(s) held on re-check (check-expired 2; blockers: date 2, absence 1)) on copilot gpt-6.1-sol; 14 page(s) held in total
+- 2026-12-25 spend: 1,363 AI credits this run (70 writing, 1,293 checking); 6,994 of 15,000 today over 5 runs; next run starts when this one finishes
+- 2026-12-25 lint: 1962 briefings ok, 0 errors (0 quarantined), 28 warnings, 2490 notes; 2073 checked, 0 awaiting correction, 14 held
+- 2026-12-25 index: 1942 briefings, 20 archived, 111 concepts indexed
+- 2026-12-25 digest: 2026-w52 written (185 updated briefings)

@@ -61,7 +61,7 @@ controls:
     note: "Office Deployment Tool: the configuration file's Updates element sets Channel (for example Channel=\"Current\"). Cloud Update and policy settings take precedence over it."
 confidence: "medium"
 created: "2026-12-10"
-updated: "2026-12-22"
+updated: "2026-12-25"
 roadmapModified: "2026-06-23T23:15:39"
 changes:
   - date: "2026-12-10"
@@ -84,19 +84,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 43 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-25"
+    note: "Corrected: removed the unsupported claims that Access databases are often shared across channels and that the change leaves data access and database permissions unchanged; the page now reports only what Microsoft describes."
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 42 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-25"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
+  claims: 42
   confirmed: 40
-  unconfirmed: 3
+  unconfirmed: 2
   contradicted: 0
-  attempts: 1
-  hash: "c2718274ed56322f1e74266f4406f7ee"
+  attempts: 0
+  hash: "adffd7bbbd28a45ff297abb15b1a4166"
 ---
 
 ## What's changing
@@ -109,7 +113,7 @@ The roadmap item lists the change as Rolling out, for General Availability, on D
 
 ## Why it matters
 
-For most tenants this is a design convenience, not a governance event: it changes what a designer can build, not what data Access reaches or who can open a database. The practical risk is compatibility. Access databases are often shared across desktops on different update channels and builds, and Microsoft has not said how a form or report wider than 22 inches behaves when opened in a build or Access Runtime installation that predates the change. A designer on a newer build could produce objects that colleagues on older builds cannot use as intended.
+For most tenants this is a design convenience, not a governance event: Microsoft describes a wider design surface and no change to data access or database permissions. The practical risk is compatibility. For databases shared across different update channels or builds, Microsoft has not said how a form or report wider than 22 inches behaves when opened in a build or Access Runtime installation that predates the change. A designer on a newer build could produce objects that colleagues on older builds cannot use as intended.
 
 If nobody acts, designers on builds that include the change can build wider objects whenever they choose. The lever an administrator has is the update channel each device follows, which decides when Access installations receive new builds.
 
@@ -183,10 +187,9 @@ cost: Low. It ships as a feature update to the Access desktop app in Microsoft 3
 impact: Low. Only Access database designers who choose to build wider forms or reports, and the people who use those databases, will notice.
 -->
 
-<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Access databases are often shared across desktops on different update channels and builds. | Found: Searched: Access shared databases different update channels builds. Read change-update-channels and search excerpts from overview-update-channels; they establish channel management and build differences, not how commonly shared Access databases span channels or builds. | Fix: Replace 'Access databases are often shared across desktops on different update channels and builds, and Microsoft has not said' with 'For databases shared across different update channels or builds, Microsoft has not said'.
-- [unsupported, major] Why it matters / behaviour: The change does not change what data Access reaches. | Found: Searched: Access 22 inch forms reports larger monitors data access permissions unchanged security. Read the roadmap and Current Channel (Preview) and Beta Channel entries; they describe wider layouts, not an explicit guarantee that data access remains unchanged. | Fix: Replace 'it changes what a designer can build, not what data Access reaches or who can open a database' with 'Microsoft describes a wider design surface and no change to data access or database permissions'. This reports the scope of the published description rather than guaranteeing unchanged behaviour.
-- [unsupported, major] Why it matters / behaviour: The change does not change who can open a database. | Found: Searched: Access 22 inch forms reports larger monitors data access permissions unchanged security. Read the roadmap and Current Channel (Preview) and Beta Channel entries; no passage states that database access permissions are unchanged. | Fix: Replace 'it changes what a designer can build, not what data Access reaches or who can open a database' with 'Microsoft describes a wider design surface and no change to data access or database permissions'. Apply this replacement once for both unsupported assurances.
+- [unsupported, major] Why it matters: first paragraph / behaviour: Microsoft describes no change to data access or database permissions. | Found: Searched: Access "22-inch" forms reports existing forms permissions data access automatic; "Access" "22-inch" "permissions". The roadmap and preview release note describe layouts and monitors, not an assurance that access or permissions remain unchanged. | Fix: Replace 'Microsoft describes a wider design surface and no change to data access or database permissions' with 'Microsoft describes a wider design surface; the release note does not discuss data access or database permissions'.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on its own as part of this change. | Found: Searched: "Access" "22-inch" "automatic"; Access "22-inch" forms reports existing forms permissions data access automatic. Read the roadmap, preview release note and Report.Width; none states this blanket assurance about automation. | Fix: Replace 'No change: nothing acts on its own; a designer chooses to widen a form or report' with 'The release note does not describe automated actions; a designer can choose to widen a form or report'.
 -->

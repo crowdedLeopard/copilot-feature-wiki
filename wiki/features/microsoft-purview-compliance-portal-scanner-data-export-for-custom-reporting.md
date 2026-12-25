@@ -124,15 +124,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 69
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -235,8 +237,8 @@ cost: Low. Microsoft has published no licence or meter specific to the export; t
 impact: Low. Administrators and reporting teams that run the information protection scanner would notice it; the roadmap item names no effect on end users.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, first bullet / consistency: The checklist asks readers to inventory portal administrator role membership without a corresponding controls-table row. | Found: Confirm which administrators hold Compliance Administrator, Compliance Data Administrator, Security Administrator or Organization Management ... Controls table: policy enforcement; scan timing; Custom Reporting switch. | Fix: Remove the first Before rollout bullet beginning 'Confirm which administrators hold'. Keep the documented role requirements in Scope and the existing enforcement-control note.
+- [contradicted, minor] Governance guidance: Before rollout, first bullet / consistency: The checklist asks readers to inventory portal administrator role membership without a corresponding controls-table row. | Found: Confirm which administrators hold Compliance Administrator, Compliance Data Administrator, Security Administrator or Organization Management ... Controls table: policy enforcement; scan timing; Custom Reporting switch. | Fix: Remove the first Before rollout bullet beginning 'Confirm which administrators hold'. Retain the documented portal role requirements in Scope and controls[0].note.
 -->

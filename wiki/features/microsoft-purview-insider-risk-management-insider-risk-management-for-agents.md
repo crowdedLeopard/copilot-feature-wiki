@@ -118,15 +118,17 @@ changes:
     note: "Corrected after the independent check: the agent-score gap now names only the unpublished scoring formula, as Learn shows IRM-derived agent risk levels on the AI observability page; added the Agent 365 service description's GCC and premium-capability entries."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0
