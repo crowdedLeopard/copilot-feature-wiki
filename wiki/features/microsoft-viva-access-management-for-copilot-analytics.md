@@ -144,15 +144,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -253,8 +255,9 @@ cost: Low. It sits inside Copilot Analytics; the introduction publishes a subscr
 impact: Medium. Admins, plus the leaders, managers and analysts who use Copilot Analytics and whose access the roadmap says moves to system-defined policies.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The Copilot Analytics introduction gives a Microsoft 365 or Office 365 business or enterprise subscription as the Copilot Dashboard entitlement. | Found: The Copilot Dashboard is available in the Viva Insights web app for any customer with a Microsoft 365 or Office 365 subscription for business or enterprise, who has an active Exchange Online account. | Fix: Keep the attributed introduction-page entitlement. Append to licensing.notes and Cost and licensing: "Microsoft's environment requirements page separately says at least 50 assigned Viva Insights licences are required for the Copilot Dashboard; this threshold can combine Microsoft Copilot and Viva Insights licences." Cite https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements, which states "At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard." Report both pages rather than silently choosing one. | Source: https://learn.microsoft.com/viva/insights/copilot-analytics-introduction
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The Copilot Analytics introduction gives a business or enterprise Microsoft 365 or Office 365 subscription and active Exchange Online account as the Copilot Dashboard entitlement. | Found: The Copilot Dashboard is available in the Viva Insights web app for any customer with a Microsoft 365 or Office 365 subscription for business or enterprise, who has an active Exchange Online account. | Fix: Keep the attributed introduction-page entitlement. Append to licensing.notes and Cost and licensing: "Microsoft's environment requirements page separately says at least 50 assigned Viva Insights licences are required for the Copilot Dashboard; this threshold can combine Microsoft Copilot and Viva Insights licences." Cite https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements, which states "At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard." Report both pages rather than choosing one. | Source: https://learn.microsoft.com/viva/insights/copilot-analytics-introduction
+- [supported, minor] controls[0].note; Risk assessment; Governance controls / role: The AI Administrator manages the Viva Insights web app control. | Found: Applies to: AI Administrator | Fix: Keep the role stated by the feature-specific settings article. Add to controls[0].note: "The feature-specific settings article names AI Administrator; the general VFAM feature table lists Global admin for the Viva Insights web app control." Cite https://learn.microsoft.com/viva/feature-access-management#viva-features-management for the differing role listing. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

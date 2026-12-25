@@ -71,16 +71,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 43 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 41 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 46 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 40
-  unconfirmed: 1
+  claims: 46
+  confirmed: 44
+  unconfirmed: 2
   contradicted: 0
   attempts: 0
   hash: "2b42e21354070ec9bda3f33c9df9b06f"
@@ -177,10 +179,11 @@ cost: Low. Teams subscription plans include the mobile apps, and Microsoft publi
 impact: Medium. Teams users on Android and iOS who open Word, PowerPoint or Excel files from Teams see a different viewer. Desktop and web users are outside the roadmap item.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: For most tenants, the change does not change who can reach which file. | Found: Searched: Teams mobile file preview permissions unchanged file access Word Excel PowerPoint. Read roadmap, Teams service description and configure-teams-mobile; none states that this preview leaves file access unchanged. | Fix: Replace 'For most tenants the effect is a different viewer screen, not a change to who can reach which file.' with 'The roadmap describes a different file viewer; it does not describe a change to file access.'
+- [unsupported, major] Why it matters / behaviour: For most tenants, the preview does not change who can reach which file. | Found: Searched: "Teams" "preview" "files" "permissions" "mobile". Read roadmap, Teams service description and returned SharePoint integration excerpt; none states that this preview leaves file access unchanged. | Fix: Replace 'For most tenants the effect is a different viewer screen, not a change to who can reach which file.' with 'The roadmap describes a different file viewer; it does not describe a change to file access.'
+- [unsupported, major] Risk assessment / Change & support / behaviour: Telling users and briefing the help desk is the only response available. | Found: Searched: Teams mobile Office file preview admin disable policy PowerShell Intune configuration; "Teams" "standardized preview" "disable" "policy". Read configure-teams-mobile and Set-CsTeamsFilesPolicy; neither establishes that communication is the only possible response. | Fix: Replace 'The only response available is to tell users and brief the help desk.' with 'Tell users and brief the help desk.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/deviceAppManagement/iosManagedAppProtections creates an iOS app protection policy with data-protection settings. | Found: POST https://graph.microsoft.com/v1.0/deviceAppManagement/iosManagedAppProtections ... saveAsBlocked ... Indicates whether users may use the "Save As" menu item to save a copy of protected files. | Fix: Append to controls[1].note: 'The request body sets saveAsBlocked to control whether users can save a copy of protected files.' The existing v1.0 reference documents this property. | Source: https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0
+- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/deviceAppManagement/iosManagedAppProtections can create an iOS protection policy with data-protection settings. | Found: POST https://graph.microsoft.com/v1.0/deviceAppManagement/iosManagedAppProtections ... saveAsBlocked ... Indicates whether users may use the "Save As" menu item to save a copy of protected files. | Fix: Append to controls[1].note: 'The request body sets saveAsBlocked to control whether users can save a copy of protected files.' Carry the same note into the rendered table. | Source: https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0
 -->

@@ -94,10 +94,12 @@ changes:
     note: "Removed two unsupported statements: that a wording mistake reaches every survey recipient at once, and that the organisation-wide Teams switch does not govern the editing."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"

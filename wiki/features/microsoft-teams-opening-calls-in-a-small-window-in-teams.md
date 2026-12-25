@@ -61,10 +61,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -169,9 +171,9 @@ cost: Low. Each user needs a Teams licence to use Teams; no licence or meter spe
 impact: Medium. Teams users who receive calls on desktop see a new way incoming calls are presented, and Microsoft's notice says the feature will be on by default.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: contextual PSTN setting path / admin-path: Open apps in browser for incoming PSTN calls is located at Teams admin center > Voice > Calling policies. | Found: The Open apps in browser for incoming PSTN calls setting, located in the Teams admin center at Voice > Calling policies, controls whether apps are automatically opened in the browser for incoming PSTN calls to your users. | Fix: Complete the path as 'Teams admin center > Voice > Calling policies > policy > Edit > Open apps in browser for incoming PSTN calls'. The already-cited https://learn.microsoft.com/microsoftteams/teams-calling-policy documents selecting the policy and Edit. | Source: https://learn.microsoft.com/microsoftteams/inbound-call-routing
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: Medium impact fits this on-by-default change to incoming-call presentation. | Found: impact: "medium"; rationale: "Microsoft's notice says the feature will be on by default." The assessment scale defines high as "most users, or a change to default behaviour." | Fix: Set impact to 'high' and replace the impact rationale with 'High. This changes default incoming-call presentation for Teams users; MC1045221 says the feature will be on by default.'
+- [supported, minor] Governance controls: contextual PSTN setting path / admin-path: The contextual Open apps in browser for incoming PSTN calls setting is at Teams admin center > Voice > Calling policies. | Found: The Open apps in browser for incoming PSTN calls setting, located in the Teams admin center at Voice > Calling policies, controls whether apps are automatically opened in the browser for incoming PSTN calls to your users. | Fix: Complete the path as 'Teams admin center > Voice > Calling policies > policy > Edit > Open apps in browser for incoming PSTN calls'. The already-cited https://learn.microsoft.com/microsoftteams/teams-calling-policy documents selecting the policy and Edit. | Source: https://learn.microsoft.com/microsoftteams/inbound-call-routing
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: Medium impact fits this on-by-default change to incoming-call presentation. | Found: Page: impact: "medium"; rationale: "Microsoft's notice says the feature will be on by default." Standard: impact high means "most users, or a change to default behaviour." | Fix: Set impact to 'high' and replace the impact rationale with 'High. This changes default incoming-call presentation for Teams users; MC1045221 says the feature will be on by default.'
 -->

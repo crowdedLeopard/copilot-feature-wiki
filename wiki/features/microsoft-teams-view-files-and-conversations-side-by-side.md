@@ -65,17 +65,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-16"
+  status: "verified-with-gaps"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
+  claims: 59
   confirmed: 58
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "508a29255e52e54109747155000c73ff"
 ---
@@ -167,4 +169,10 @@ Microsoft Learn documents no admin setting for this side-by-side view at the tim
 risk: Low. The record describes a new layout for files users already open from messages, with no new data source, agent or action described; the exposure that remains is a user-interface change nobody has switched on or off.
 cost: Low. The only cost the sources show is admin time to brief the help desk and users; no licence requirement or meter specific to this view is yet published.
 impact: Medium. Users on Teams for Windows, Mac and the web who open PDF, Markdown or HTML files from chat or channel messages will see a new pane, so the help desk may field questions.
+-->
+
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating does not match the scale for an automatic change to default behaviour. | Found: impact: "medium"; defaultState: "on". The rationale says users "will see a new pane". The standard defines high impact as "most users, or a change to default behaviour". | Fix: Set impact to "high" and replace the impact rationale with: "High. The pane appears automatically when Teams users open PDF, Markdown or HTML files from chat or channel messages, changing default behaviour on Windows, Mac and the web."
 -->

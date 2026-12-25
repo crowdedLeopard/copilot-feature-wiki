@@ -89,10 +89,12 @@ changes:
     note: "Corrected licensing: Advanced event features, including Manage what attendees see, also need the Microsoft Teams Events service plan enabled; the summary no longer says administrators need only brief event teams."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
