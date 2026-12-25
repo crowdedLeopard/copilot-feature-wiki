@@ -153,15 +153,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 87
+  claims: 99
+  confirmed: 99
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -266,9 +268,9 @@ cost: Low. The Teams service description lists Teams Apps and shared channels in
 impact: Medium. Shared channel owners, members and external participants see apps in the channels where an owner adds them; people outside shared channels see no change.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui; rendered table; Governance guidance / admin-path: Teams admin center > Teams > Teams policies > policy > Edit > Create shared channels controls shared channel creation. | Found: expand Teams, and then select Teams policies. 2. Select the policy for which you want to enable shared channels, and then select Edit. To allow team owners to create shared channels, turn Create shared channels on. | Fix: Keep the documented path. Add this sentence to Governance controls: 'In the new Teams admin center experience, Teams policies are under Settings & policies > Custom Policies for users and groups > Teams.' The alternative route is stated at https://learn.microsoft.com/microsoftteams/teams-policies. | Source: https://learn.microsoft.com/microsoft-365/solutions/collaborate-teams-direct-connect
-- [supported, minor] controls[4].ui; rendered table; Governance guidance / admin-path: Teams admin center > Teams > Teams policies > policy > Edit > Invite external users to shared channels controls external invitations. | Found: expand Teams, and then select Teams policies. 2. Select the policy for which you want to enable shared channels, and then select Edit. To allow team owners to share shared channels with people outside the organization, turn Invite external users to shared channels on. | Fix: Keep the documented path. The same single sentence requested for controls[3].ui covers this row: 'In the new Teams admin center experience, Teams policies are under Settings & policies > Custom Policies for users and groups > Teams.' Cite https://learn.microsoft.com/microsoftteams/teams-policies. | Source: https://learn.microsoft.com/microsoft-365/solutions/collaborate-teams-direct-connect
+- [supported, minor] controls[3].ui; rendered table; Governance guidance: Before rollout / admin-path: Shared channel creation is controlled in Teams admin center > Teams > Teams policies > policy > Edit > Create shared channels. | Found: expand Teams, and then select Teams policies. Select the policy for which you want to enable shared channels, and then select Edit. To allow team owners to create shared channels, turn Create shared channels on. | Fix: Keep the documented path. Add to Governance controls: 'In the new Teams admin center experience, Teams policies are under Settings & policies > Custom Policies for users and groups > Teams.' The alternative navigation is documented at https://learn.microsoft.com/microsoftteams/teams-policies. | Source: https://learn.microsoft.com/microsoft-365/solutions/collaborate-teams-direct-connect
+- [supported, minor] controls[4].ui; rendered table; Governance guidance / admin-path: External invitations are controlled in Teams admin center > Teams > Teams policies > policy > Edit > Invite external users to shared channels. | Found: expand Teams, and then select Teams policies. Select the policy for which you want to enable shared channels, and then select Edit. To allow team owners to share shared channels with people outside the organization, turn Invite external users to shared channels on. | Fix: Keep the documented path. The same single sentence requested for controls[3].ui covers this row: 'In the new Teams admin center experience, Teams policies are under Settings & policies > Custom Policies for users and groups > Teams.' Cite https://learn.microsoft.com/microsoftteams/teams-policies. | Source: https://learn.microsoft.com/microsoft-365/solutions/collaborate-teams-direct-connect
 -->

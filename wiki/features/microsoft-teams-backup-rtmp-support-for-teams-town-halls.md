@@ -89,15 +89,17 @@ changes:
     note: "Corrected: the licensing notes, cost rationale and Licence paragraph now state that the Microsoft Teams Events service plan must be enabled to use advanced event features such as RTMP-In."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -191,8 +193,8 @@ cost: Low. RTMP-In is listed as an Advanced event feature of licences such as Of
 impact: Low. Organisers and producers who run town halls from an external RTMP encoder notice it; MC1261595 says there is no change to the attendee experience.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Risk assessment: Autonomy & actions / record: Teams automatically fails over to the backup stream if the primary stream fails, without manual intervention. | Found: If the primary RTMP stream fails, Teams will automatically fail over to the backup stream with no manual intervention. | Fix: After the failover description in What's changing, add: 'Microsoft Support specifies that failover occurs only when the primary RTMP-In source completely drops from the meeting or event, not when it has streaming quality issues.' Cite and add to sources https://support.microsoft.com/office/use-rtmp-in-in-microsoft-teams-789d6090-8511-4e2e-add6-52a9f551be7f, which states: 'An additional RTMP-In source will only failover when the primary RTMP-In source completely drops from the meeting or event. It will not failover in the event of streaming quality issues.'
+- [supported, minor] summary; What's changing; Risk assessment: Autonomy & actions / record: Teams automatically fails over to the backup stream if the primary stream fails, without manual intervention. | Found: If the primary RTMP stream fails, Teams will automatically fail over to the backup stream with no manual intervention. | Fix: After the failover description in What's changing, add: 'Microsoft Support specifies that failover occurs only when the primary RTMP-In source completely drops from the meeting or event, not when it has streaming quality issues.' Cite and add to sources https://support.microsoft.com/office/use-rtmp-in-in-microsoft-teams-789d6090-8511-4e2e-add6-52a9f551be7f. That page states: 'An additional RTMP-In source will only failover when the primary RTMP-In source completely drops from the meeting or event. It will not failover in the event of streaming quality issues.'
 -->

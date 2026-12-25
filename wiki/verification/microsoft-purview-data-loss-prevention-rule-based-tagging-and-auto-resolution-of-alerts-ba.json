@@ -2,39 +2,33 @@
   "slug": "microsoft-purview-data-loss-prevention-rule-based-tagging-and-auto-resolution-of-alerts-ba",
   "roadmapId": 568371,
   "title": "Microsoft Purview DLP: rules to auto-resolve and tag alerts",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-25",
-  "version": 4,
+  "version": 5,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-25",
-    "reasons": [
-      "2 blocking findings (claims 14, 15)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 68,
-    "confirmed": 66,
-    "unconfirmed": 2,
+    "claims": 65,
+    "confirmed": 65,
+    "unconfirmed": 0,
     "contradicted": 0,
-    "blocker": 2,
+    "blocker": 0,
     "major": 0,
-    "minor": 3
+    "minor": 0
   },
-  "summary": "The current rollout targets and the documented controls are supported, but the statement that both targets moved one month later cannot be verified from the supplied roadmap record. Remove that historical comparison; minor corrections also concern the custom tuning route, preview detection-source selection, and a missing Graph reference.",
+  "summary": "The briefing accurately separates the planned DLP rules from existing Defender alert tuning. The roadmap targets, documented controls and licensing context are supported, and searches confirmed the narrowly stated gaps in documentation for the planned feature.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; controls[0]",
+      "where": "summary; What's changing; title",
       "type": "record",
-      "claim": "Microsoft plans Microsoft Purview DLP rules that automatically resolve predictable alerts.",
+      "claim": "Microsoft plans rules that automatically resolve predictable DLP alerts.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Alert auto-resolution & tagging rules let you tell DLP, in advance, how to handle predictable alerts.",
@@ -43,7 +37,7 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; controls[0]",
+      "where": "What's changing; summary",
       "type": "record",
       "claim": "The planned rules can tag alerts so they can be found and routed.",
       "status": "supported",
@@ -54,31 +48,20 @@
     },
     {
       "n": 3,
-      "where": "What's changing",
+      "where": "What's changing; Risk assessment: Autonomy & actions; Scope",
       "type": "record",
-      "claim": "The roadmap describes defining a rule once.",
+      "claim": "After a rule is defined once, DLP applies it automatically to every new alert.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "You define a rule once",
+      "quote": "You define a rule once, and from then on DLP applies it automatically to every new alert",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Scope",
-      "type": "record",
-      "claim": "The roadmap says DLP then applies the rule automatically to every new alert.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "from then on DLP applies it automatically to every new alert",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The roadmap's resolution example is Low-severity alerts for mail sent only to trusted partner domains.",
+      "claim": "The roadmap gives resolving Low-severity alerts for mail sent only to trusted partner domains as an example.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Resolve alerts you don't need to see - e.g., Low-severity alerts for mail sent only to your trusted partner domains, so they never reach your triage queue.",
@@ -86,18 +69,18 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "The roadmap's tagging example labels every alert from Legal as a Business Process.",
+      "claim": "The roadmap gives tagging Legal department alerts as Business Process as an example, not a stated default.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "label every alert from your Legal department as a “Business Process”.",
+      "quote": "Tag alerts so you can find and route them - e.g., label every alert from your Legal department as a “Business Process”.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: status; What's changing; controls[0].note",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -108,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: previewDate; summary; What's changing; Why it matters; Scope",
       "type": "record",
-      "claim": "Preview is targeted for January CY2027, not committed for that month.",
+      "claim": "The preview target is January CY2027.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"January CY2027\"",
@@ -119,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
-      "claim": "General availability is targeted for March CY2027, not committed for that month.",
+      "claim": "The general availability target is March CY2027.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"March CY2027\"",
@@ -130,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "front matter: releasePhase; Scope",
       "type": "record",
-      "claim": "The release phases listed are General Availability and Preview.",
+      "claim": "The listed release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Preview\"\n  ]",
@@ -141,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
@@ -152,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 11,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The listed platform is Web.",
@@ -163,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "Scope",
       "type": "record",
-      "claim": "The record lists no US Government cloud, without asserting that such clouds are unavailable.",
+      "claim": "No US Government cloud is listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
@@ -174,164 +157,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing: third paragraph",
-      "type": "date",
-      "claim": "The preview target moved one month later since the page was last written.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Learn for '\"568371\" \"February\" \"December\"'; opened the supplied roadmap record and inspected raw/roadmap for earlier records. The record gives the current January CY2027 preview target, not a previous target.",
-      "severity": "blocker",
-      "fix": "Remove '; both targets have moved one month later since this page was last written'. Keep the supported January CY2027 preview and March CY2027 general availability targets."
-    },
-    {
-      "n": 15,
-      "where": "What's changing: third paragraph",
-      "type": "date",
-      "claim": "The general availability target moved one month later since the page was last written.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Learn for '\"568371\" \"February\" \"December\"'; opened the supplied roadmap record and inspected raw/roadmap for earlier records. The record gives the current March CY2027 target, not a previous target.",
-      "severity": "blocker",
-      "fix": "Remove '; both targets have moved one month later since this page was last written'. Keep the supported January CY2027 preview and March CY2027 general availability targets."
-    },
-    {
-      "n": 16,
-      "where": "summary; What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the planned DLP alert auto-resolution and tagging feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Purview DLP alert auto-resolution tagging rules 568371 automatic resolve tags', '\"DLP\" \"auto-resolution\"', and '\"DLP\" \"alert tagging\"'; opened the cited DLP alerts, dashboard, investigation and Defender alert tuning pages. No feature-specific procedure found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[0].ui; controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No admin UI, PowerShell cmdlet or API is documented for configuring the planned DLP auto-resolution and tagging rules.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Purview\" \"alert\" \"auto-resolution\" \"rules\"' and '\"DLP\" \"alert tagging\"'; opened DLP alerts/dashboard, Set-DlpComplianceRule, Graph security overview and Update alert. These document alert generation or individual updates, not the planned rule configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Supported conditions for the planned rules have not been documented beyond the roadmap examples.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Purview DLP auto-resolution tagging rules default permissions retention conditions' and '\"DLP\" \"auto-resolution\"'; opened DLP alerts, dashboard and Defender alert tuning. No condition reference for the planned Purview feature found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft has not documented how tags for the planned DLP rules are named.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"DLP\" \"alert tagging\"' and '\"DLP\" \"tagging\" \"rules\" license default retention roles'; opened the DLP alerts and Defender DLP investigation pages. Existing incident tags are described, not naming rules for this feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Visibility and searchability of alerts resolved by the planned DLP rules have not been documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Purview DLP auto-resolution tagging rules default permissions retention conditions'; opened the DLP alerts dashboard, DLP investigation and Defender alert tuning pages. No visibility or searchability statement for the planned DLP rules found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "No retention period is documented specifically for alerts resolved by the planned rules.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Purview DLP auto-resolution tagging rules default permissions retention conditions'; opened DLP alerts, dashboard and investigation. General alert retention is documented, but no separate retention rule for this planned feature was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The planned feature's arrival state and whether any rule exists by default are not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Purview DLP auto-resolution tagging rules default permissions retention conditions'; read the roadmap description and DLP alerts/dashboard pages. Defining a rule once is described, but no arrival state or preconfigured rule is specified for this feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Why it matters; rationale: risk",
-      "type": "absence",
-      "claim": "No source found says this planned feature changes existing alert behaviour on arrival.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Purview DLP auto-resolution tagging rules default permissions retention conditions'; read the roadmap and cited DLP alert pages. No arrival-time change for this feature found; the separately documented October 2026 Defender tuning change is acknowledged.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Risk assessment: Security & identity; Scope; Open questions",
-      "type": "absence",
-      "claim": "The roles that can create or edit the planned auto-resolution and tagging rules are not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Purview DLP auto-resolution tagging rules default permissions retention conditions'; opened Purview permissions and DLP alerts/dashboard. They state dashboard and policy-alert permissions, not permissions for the planned alert-handling rule object.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Prerequisites specific to the planned rules have not been documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Purview DLP auto-resolution tagging rules default permissions retention conditions'; opened DLP alerts/dashboard and Purview permissions. No prerequisites specific to the planned rules found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Rollout mechanics beyond the roadmap targets have not been documented for the planned feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Purview DLP alert auto-resolution tagging rules 568371 automatic resolve tags'; read the roadmap and DLP alerts/dashboard pages. No feature-specific rollout mechanism found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Which DLP workloads the planned rules cover is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Purview DLP alert auto-resolution tagging rules 568371 automatic resolve tags' and '\"DLP\" \"alert tagging\"'; opened the DLP dashboard and alert pages. The roadmap does not enumerate workloads, and no feature-specific workload list was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
+      "n": 13,
       "where": "Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The roadmap describes alert handling, not new access to organizational data.",
+      "claim": "The roadmap description does not describe new data access.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Alert auto-resolution & tagging rules let you tell DLP, in advance, how to handle predictable alerts.",
@@ -339,7 +168,216 @@
       "fix": null
     },
     {
+      "n": 14,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "absence",
+      "claim": "The planned feature's arrival state and whether any rule exists by default are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP alert auto-resolution tagging rules create configure permissions default licensing; Purview alert auto-resolution licensing price default. Read roadmap, DLP alerts and dashboard pages, and Defender DLP investigation; none states this feature's default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the planned DLP auto-resolution and tagging feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: DLP auto-resolution tagging rules; Purview DLP alert auto-resolution tagging rules create configure permissions default licensing. Read DLP alerts, dashboard, investigation and Defender alert tuning; results describe existing mechanisms, not the planned feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].ui; controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI, PowerShell cmdlet or API is documented for the planned DLP auto-resolution and tagging rules.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP alert resolution tagging rules Set-DlpComplianceRule PowerShell API. Read Set-DlpComplianceRule, DLP alerts/dashboard, Graph Update alert and security automation rules overview; none documents the planned rule object or its configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The planned rules' supported conditions are not documented beyond the roadmap examples.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: DLP auto-resolution tagging rules; Purview DLP alert auto-resolution tagging rules create configure permissions default licensing. Read DLP alerts, dashboard and Defender alert tuning; no condition reference for the planned DLP rules was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "How the new tags are named is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: DLP auto-resolution tagging rules; Purview rule based alert tagging auto resolution retention searchable workloads tags preview licensing. Read DLP alerts/dashboard and Defender DLP investigation; no naming procedure for the new alert tags was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Searchability, continued visibility and retention of alerts automatically resolved by the planned feature are not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview rule based alert tagging auto resolution retention searchable workloads tags preview licensing. Read DLP alerts/dashboard and DLP alert investigation; they state general retention but do not describe alerts resolved by the planned feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Security & identity; Scope; Open questions",
+      "type": "absence",
+      "claim": "Roles allowed to create or edit the new rules are not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP alert auto-resolution tagging rules create configure permissions default licensing. Read DLP alerts/dashboard and Purview permissions; existing dashboard and role-group permissions do not specify permissions for the planned rule type.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "The DLP workloads covered by the planned rules are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview rule based alert tagging auto resolution retention searchable workloads tags preview licensing. Read roadmap and DLP alerts/dashboard; the dashboard lists existing workloads but no source specifies the planned rules' workload coverage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Prerequisites specific to the planned rules are not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP alert auto-resolution tagging rules create configure permissions default licensing. Read DLP alerts/dashboard and Defender DLP investigation prerequisites; none gives prerequisites for the planned DLP rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Rollout mechanics for the planned feature are not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP alert auto-resolution tagging rules create configure permissions default licensing. Read roadmap, DLP alerts/dashboard and Defender DLP investigation; roadmap targets are given, but no feature rollout procedure was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not explained how the planned DLP rules relate to Defender XDR alert tuning.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: DLP auto-resolution tagging rules; Defender XDR alert tuning rules Microsoft Graph API PowerShell disable built-in alert suppression. Read Defender alert tuning, Defender DLP investigation and DLP alerts; no relationship to the planned DLP rules is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Whether the planned alert tags are the existing custom DLP incident tags is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview rule based alert tagging auto resolution retention searchable workloads tags preview licensing. Read DLP alert investigation and Defender DLP investigation; they document incident tags but do not equate them with the planned alert tags.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model reflects Purview's existing Microsoft 365 E3/E5/A5/F5/G5 per-user licensing context.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "The per-user licensing model is the familiar Microsoft 365 E3/E5/A5/F5/G5 model. It remains unchanged.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A licence requirement specific to alert auto-resolution and tagging rules is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview alert auto-resolution licensing price default; Purview DLP alert auto-resolution tagging rules create configure permissions default licensing. Read Purview billing models, DLP alerts licensing and Defender DLP investigation licensing; none names the planned rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to the planned rules is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview alert auto-resolution licensing price default; Purview rule based alert tagging auto resolution retention searchable workloads tags preview licensing. Read Purview billing models and DLP alerts; neither publishes a meter for the planned rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 29,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No price specific to the planned rules is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview alert auto-resolution licensing price default. Read Purview billing models and DLP alerts licensing; neither publishes a price for alert auto-resolution and tagging rules. The roadmap description names no price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The DLP alerts page allows single-event alert configuration for organisations with the listed DLP subscriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "Single-event alert configuration: All organizations with a DLP subscription (E1, E3, E5, F1, G1, E3, G3, E5, G5) can configure policies to generate an alert for every time a triggering activity occurs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Aggregated alert configuration requires A5, E5 or G5, or one of the specified lower subscriptions with a listed add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "An A5 subscription\nAn E5 or G5 subscription\nAn E1, F1, or G1 subscription or an E3 or G3 subscription that includes one of the following features:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Investigating DLP incidents in Defender requires one of the four E5/A5 subscription families the briefing lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender",
+      "quote": "Microsoft Office 365 E5/A5\nMicrosoft 365 E5/A5\nMicrosoft 365 E5/A5 Compliance\nMicrosoft 365 E5/A5 Information Protection and Governance",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "What's changing; Governance controls",
       "type": "behaviour",
       "claim": "Existing DLP alerts are configured in DLP policy rules.",
@@ -350,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 34,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "DLP alerts can be investigated and managed in the Microsoft Purview portal.",
+      "claim": "DLP alerts can be managed in both Defender XDR and the Purview portal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "DLP alerts can be investigated and managed in the Microsoft Defender XDR dashboard and in the Microsoft Purview portal.",
@@ -361,21 +399,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing; controls[2].note; Why it matters",
-      "type": "behaviour",
-      "claim": "DLP alerts can be managed in Defender XDR when its built-in DLP alert tuning rule is disabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender",
-      "quote": "When the built-in DLP alert tuning rule is disabled, you can manage and respond to Microsoft Purview Data Loss Prevention (DLP) alerts and incidents in the Microsoft Defender portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
+      "n": 35,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Microsoft recommends the Defender XDR dashboard for investigating and managing DLP alerts.",
+      "claim": "Microsoft recommends Defender XDR for investigating and managing DLP alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "The Microsoft Defender XDR dashboard is the recommended location for investigating and managing DLP alerts.",
@@ -383,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 36,
       "where": "What's changing; controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "The documented standard Purview dashboard procedure has an analyst set an alert's Status to Resolved after taking the required action.",
+      "claim": "The documented Purview dashboard procedure has an analyst set Status to Resolved after taking required action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
       "quote": "After you take the required action for the alert, set the Status of the alert to Resolved.",
@@ -394,32 +421,43 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Existing Defender XDR alert tuning can hide alerts automatically when its rule conditions are met.",
+      "n": 37,
+      "where": "Risk assessment: Security & identity; controls[3].note; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Purview DLP dashboard access requires Manage alerts plus DLP Compliance Management or View-Only DLP Compliance Management.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-tuning",
-      "quote": "Alert tuning (previously alert suppression) lets you hide or resolve alerts automatically when expected organizational behavior occurs and rule conditions are met.",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
+      "quote": "To access the DLP alert management dashboard, you need the Manage alerts role and either of these two roles:\nDLP Compliance Management\nView-Only DLP Compliance Management",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing; controls[1]",
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Existing Defender XDR alert tuning can resolve matching alerts automatically.",
+      "claim": "Microsoft Learn states that the DLP alert management dashboard retains alerts for 30 days.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-tuning",
-      "quote": "Resolve alert: Automatically resolves the alert and related incidents. Matching alerts and their associated incidents are triggered with resolved status.",
+      "source": "https://learn.microsoft.com/purview/dlp-alert-investigation-learn",
+      "quote": "The DLP alert management dashboard retains alerts for 30 days.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 39,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Microsoft Learn also states that audit log retention policy configuration controls how long an alert remains visible in the console.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
+      "quote": "Your organization's audit log retention policy configuration controls how long an alert remains visible in the console.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "What's changing; controls[2].note",
       "type": "date",
-      "claim": "The Defender DLP investigation page dates the built-in DLP alert tuning rule to early October 2026.",
+      "claim": "A built-in Defender DLP alert tuning rule took effect in early October 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender",
       "quote": "A built-in alert tuning rule for DLP signals took effect in early October 2026.",
@@ -427,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "What's changing; Risk assessment: Change & support; controls[2]",
+      "n": 41,
+      "where": "What's changing; Risk assessment: Change & support; controls[2].note",
       "type": "behaviour",
-      "claim": "The built-in DLP tuning rule sets DLP signals as behaviors instead of alerts.",
+      "claim": "The built-in rule sets DLP signals as behaviors instead of alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender",
       "quote": "In Microsoft Defender XDR, the rule sets these signals as behaviors instead of alerts",
@@ -438,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 42,
       "where": "What's changing; Why it matters; Risk assessment: Change & support; controls[2]",
       "type": "behaviour",
-      "claim": "While the built-in DLP tuning rule is enabled, those signals do not generate alerts or appear in Defender's incident queue.",
+      "claim": "DLP signals handled by the built-in rule do not generate alerts or appear in Defender's incident queue.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender",
       "quote": "they don't generate alerts or appear in the incident queue.",
@@ -449,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 43,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "DLP signals converted to behaviors remain available for advanced hunting.",
+      "claim": "Those DLP signals remain available for advanced hunting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender",
       "quote": "The signals remain available for advanced hunting in the BehaviorInfo and BehaviorEntities tables.",
@@ -460,8 +498,8 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[2].note; What's changing; Governance guidance: Before rollout",
+      "n": 44,
+      "where": "What's changing; Why it matters; controls[2].note",
       "type": "behaviour",
       "claim": "Disabling the built-in rule allows DLP signals to be seen as alerts in Defender XDR.",
       "status": "supported",
@@ -471,65 +509,65 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Custom automatic resolution is configured through Microsoft Defender portal > Settings > Microsoft Defender XDR > Alert tuning > Add new rule > Action > Resolve alert.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-tuning",
-      "quote": "In the Tune alert pane, under Select service sources, select the service sources and detection sources where you want the rule to apply.",
-      "severity": "minor",
-      "fix": "Expand the front matter and rendered path to 'Settings > Microsoft Defender XDR > Alert tuning > Add new rule > Tune alert > Select service sources > service source > Conditions > Action > Resolve alert'. The omitted pane, scope selection and condition area are documented at https://learn.microsoft.com/defender-xdr/alert-tuning."
-    },
-    {
-      "n": 42,
-      "where": "controls[1].api; Governance controls",
-      "type": "absence",
-      "claim": "No Microsoft Graph or PowerShell operation was found for configuring custom Defender XDR alert tuning rules.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Defender\" \"alert tuning\" \"API\" rules PowerShell' and '\"alert tuning\" \"rules\" \"Graph\"'; opened Alert tuning and Graph security API overview. Individual alert updates and detection-rule APIs do not configure alert tuning rules.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[2].ui; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "A built-in tuning rule can be disabled through Microsoft Defender portal > Settings > Microsoft Defender XDR > Alert tuning > built-in rule > Disable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-tuning",
-      "quote": "In the Microsoft Defender portal, select Settings > Microsoft Defender XDR > Alert tuning. ... On the Alert tuning page, select the built-in rule. ... In the rule details pane, select Disable.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[2].api",
-      "type": "absence",
-      "claim": "No documented automation operation was found for disabling the built-in DLP alert tuning rule.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Defender XDR built-in alert tuning disable rule Microsoft Graph API PowerShell'; opened Alert tuning, Defender DLP investigation and Graph security API overview. The disabling procedure found is in the Defender portal, not an API or cmdlet.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 45,
-      "where": "Governance controls; controls[1].note",
-      "type": "applicability",
-      "claim": "Alert tuning rules apply to the service sources and detection sources selected in the Tune alert pane.",
+      "where": "What's changing; controls[1]",
+      "type": "behaviour",
+      "claim": "Existing Defender alert tuning rules can automatically resolve matching alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/alert-tuning",
-      "quote": "Detection-source selection, available in preview, lets you choose specific detection sources within each service source for more precise alert tuning.",
-      "severity": "minor",
-      "fix": "Replace the relevant Governance controls sentence with: 'Its page says a rule applies to the selected service sources; selection of specific detection sources within a service source is in preview.' Preserve the existing permissions and Hide alert qualifications."
+      "quote": "Resolve alert: Automatically resolves the alert and related incidents. Matching alerts and their associated incidents are triggered with resolved status.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 46,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Existing Defender alert tuning rules can automatically hide alerts when rule conditions are met.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-tuning",
+      "quote": "Alert tuning (previously alert suppression) lets you hide or resolve alerts automatically when expected organizational behavior occurs and rule conditions are met.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The printed Defender Settings route through Add new rule, service-source selection, Conditions and Action reaches Resolve alert.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-tuning",
+      "quote": "select Settings > Microsoft Defender XDR > Alert tuning.\nSelect Add new rule\nIn the Tune alert pane, under Select service sources\nIn the Conditions area\nIn the Action area of the Tune alert pane\nChoose from Hide alert, Resolve alert, or Set as behavior.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No Microsoft Graph or PowerShell operation is documented for custom Defender alert tuning rules.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: alert tuning API rules Graph; alert tuning PowerShell. Read alert-tuning, Graph security overview and security automation rules overview; the latter documents a distinct automation rule object, not the custom alert tuning settings described here.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "A custom alert tuning rule applies to the selected service sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-tuning",
+      "quote": "In the Tune alert pane, under Select service sources, select the service sources and detection sources where you want the rule to apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "Governance controls",
       "type": "role",
-      "claim": "The Tune alert source list shows only services for which the administrator has permissions.",
+      "claim": "The alert tuning service-source list shows only services for which the user has permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/alert-tuning",
       "quote": "Only services where you have permissions are shown in the list.",
@@ -537,7 +575,18 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 51,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "Selecting specific detection sources within a service source is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-tuning",
+      "quote": "Detection-source selection, available in preview, lets you choose specific detection sources within each service source for more precise alert tuning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "Governance controls",
       "type": "applicability",
       "claim": "The Hide alert action applies only to Defender for Endpoint alerts.",
@@ -548,76 +597,65 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 53,
       "where": "Governance controls; controls[1].note",
       "type": "absence",
-      "claim": "The cited alert tuning page does not enumerate the offered service sources, so it does not explicitly establish a custom Resolve alert rule's DLP applicability.",
+      "claim": "The alert tuning page does not enumerate the offered service sources, so the briefing does not assert custom-rule DLP applicability.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Defender\" \"alert tuning\" \"API\" rules PowerShell' and '\"DLP\" \"alert tagging\"'; read Alert tuning, including source selection, and Defender DLP investigation. The former gives no service-source enumeration; the latter documents the built-in DLP rule.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented how the planned Purview DLP rules relate to existing Defender XDR alert tuning or incident tags.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"DLP\" \"auto-resolution\"' and '\"DLP\" \"alert tagging\"'; opened Alert tuning and Defender DLP investigation alongside DLP alerts/dashboard. Existing tuning and incident tags are described without a mapping to the planned feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[3].note; Risk assessment: Security & identity; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "Access to the Purview DLP alert management dashboard requires Manage alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
-      "quote": "To access the DLP alert management dashboard, you need the Manage alerts role and either of these two roles:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[3].note; Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "Dashboard access additionally requires either DLP Compliance Management or View-Only DLP Compliance Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
-      "quote": "To access the DLP alert management dashboard, you need the Manage alerts role and either of these two roles:\n- DLP Compliance Management\n- View-Only DLP Compliance Management",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[3].ui",
-      "type": "admin-path",
-      "claim": "Built-in Purview role group membership is edited through Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Go to Settings > Roles and scopes ... Select Role groups. ... On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit ... On Edit members of the role group, select Choose users or Choose groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[3].api",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to a role group using documented parameters and an accepted member identifier.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... The Member parameter specifies who you want to add to the role group. ... User ID or user principal name (UPN)",
+      "quote": "Searched: Defender XDR alert tuning rules Microsoft Graph API PowerShell disable built-in alert suppression. Read the full alert-tuning page, including source selection; its text does not list the offered service sources or expressly promise custom DLP source selection.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
+      "where": "controls[2].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Settings > Microsoft Defender XDR > Alert tuning > built-in rule > Disable reaches the control to disable the built-in rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-tuning",
+      "quote": "In the Microsoft Defender portal, select Settings > Microsoft Defender XDR > Alert tuning.\nOn the Alert tuning page, select the built-in rule.\nIn the rule details pane, select Disable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "No API or PowerShell operation is documented for disabling the built-in DLP alert tuning rule.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Defender XDR alert tuning rules Microsoft Graph API PowerShell disable built-in alert suppression; alert tuning API rules Graph; alert tuning PowerShell. Read alert-tuning and Graph security automation rules overview; neither documents updating this built-in rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The printed Purview route through Roles and scopes, Role groups, the selected group and Edit reaches Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Go to Settings > Roles and scopes\nSelect Role groups.\nOn Role groups for Microsoft Purview solutions, select a Microsoft Purview role group you want to add users to. Select Edit on the control bar.\nOn Edit members of the role group, select Choose users or Choose groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to a role group and accepts the printed target and member identifiers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group.\nThe Identity parameter specifies the role group to add a member to.\nUser ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
       "where": "controls[3].note; Governance controls",
       "type": "role",
-      "claim": "Editing Purview role groups in the portal requires an admin account assigned Role management.",
+      "claim": "Editing Purview role groups uses an admin account assigned the Role management role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "Sign in to the Microsoft Purview portal by using credentials for an admin account assigned the Role management role.",
@@ -625,21 +663,54 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The included model is based on Purview's existing Microsoft 365 E3/E5/A5/F5/G5 per-user licensing, without asserting a feature-specific entitlement.",
+      "n": 59,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Microsoft Graph security API returns Microsoft Purview Data Loss Prevention alerts.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-models",
-      "quote": "The per-user licensing model is the familiar Microsoft 365 E3/E5/A5/F5/G5 model. It remains unchanged.",
+      "source": "https://learn.microsoft.com/graph/api/resources/security-api-overview?view=graph-rest-1.0",
+      "quote": "Alerts from the following security providers are available via these rich alerts and incidents:\nMicrosoft Purview Data Loss Prevention",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 60,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Graph Update alert changes properties of an existing alert selected by its ID rather than defining an arrival-time rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-alert-update?view=graph-rest-1.0",
+      "quote": "Update the properties of an alert object in an organization based on the specified alert id property.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Graph Update alert can set an existing alert's status to resolved.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-alert-update?view=graph-rest-1.0",
+      "quote": "The following table specifies the properties that can be updated.\nstatus | microsoft.graph.security.alertStatus | The status of the alert. The possible values are: new, inProgress, resolved, unknownFutureValue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "The Purview portal's documented alert workloads are Exchange, SharePoint, OneDrive, Teams, devices, instances, on-premises repositories, and Fabric and Power BI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
+      "quote": "Microsoft Purview portal shows alerts for DLP policies that are enforced on the following workloads:\nExchange email\nSharePoint sites\nOneDrive accounts\nTeams chat and channel messages\nDevices\nInstances\nOn-premises repositories\nFabric and Power BI",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Purview's per-user model applies controls and protections to Microsoft 365 and Windows/macOS endpoint-based assets.",
+      "claim": "The stated Purview per-user licensing context covers applying controls to Microsoft 365 and Windows/macOS endpoint assets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "This licensing model enables you to apply Microsoft Purview controls and protections to Microsoft 365 and Windows/macOS endpoint-based assets.",
@@ -647,142 +718,32 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "A licence requirement specific to the planned alert auto-resolution and tagging rules has not been published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Purview DLP auto resolution tagging rules licensing price meter'; opened Purview billing models, DLP alerts licensing and the Purview service description, searching its DLP and alert sections. No entitlement specific to the planned rules found; the roadmap names none.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter specific to the planned alert auto-resolution and tagging rules is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Purview DLP auto resolution tagging rules licensing price meter'; read Purview billing models and DLP alerts licensing, and searched the Purview service description for alert and auto-resolution references. No specific rule-execution meter found; the roadmap names none.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No price specific to the planned alert auto-resolution and tagging rules is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Purview DLP auto resolution tagging rules licensing price meter'; opened Purview billing models and DLP alerts licensing, and searched the Purview service description. No price specific to these planned rules found; the roadmap names none.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The DLP alerts page allows single-event alert configuration for organizations with a DLP subscription and prints the E1, E3, E5, F1, G1, E3, G3, E5, G5 list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
-      "quote": "Single-event alert configuration: All organizations with a DLP subscription (E1, E3, E5, F1, G1, E3, G3, E5, G5) can configure policies to generate an alert for every time a triggering activity occurs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Aggregate alert configuration requires A5, E5 or G5, or E1, F1, G1, E3 or G3 with one of the specified additional features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
-      "quote": "To configure aggregate alert policies based on a threshold, you must have either of the following configurations:\n- An A5 subscription\n- An E5 or G5 subscription\n- An E1, F1, or G1 subscription or an E3 or G3 subscription that includes one of the following features:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Investigating DLP incidents in Defender requires one of Office 365 E5/A5, Microsoft 365 E5/A5, Microsoft 365 E5/A5 Compliance, or Microsoft 365 E5/A5 Information Protection and Governance.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender",
-      "quote": "you need a license from one of the following subscriptions:\n- Microsoft Office 365 E5/A5\n- Microsoft 365 E5/A5\n- Microsoft 365 E5/A5 Compliance\n- Microsoft 365 E5/A5 Information Protection and Governance",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Scope",
-      "type": "availability",
-      "claim": "Purview's DLP dashboard lists alerts from Exchange, SharePoint, OneDrive, Teams, devices, instances, on-premises repositories, and Fabric and Power BI.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
-      "quote": "Microsoft Purview portal shows alerts for DLP policies that are enforced on the following workloads:\n- Exchange email\n- SharePoint sites\n- OneDrive accounts\n- Teams chat and channel messages\n- Devices\n- Instances\n- On-premises repositories\n- Fabric and Power BI",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 64,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Existing Defender DLP incident management supports associating custom tags with incidents.",
+      "where": "Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "No source states that the planned feature changes existing alert behaviour on arrival.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender",
-      "quote": "Associate custom tags to DLP incidents and filter by them.",
+      "source": null,
+      "quote": "Searched: Purview DLP alert auto-resolution tagging rules create configure permissions default licensing; Purview alert auto-resolution licensing price default. Read roadmap and DLP alerts/dashboard; no arrival-time behaviour change is stated for the planned feature.",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "Governance controls",
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The Microsoft Graph security API can return Microsoft Purview DLP alerts.",
+      "claim": "Microsoft documents associating custom tags with DLP incidents in the Defender portal.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/security-api-overview?view=graph-rest-1.0",
-      "quote": "Alerts from the following security providers are available via these rich alerts and incidents: ... Microsoft Purview Data Loss Prevention",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Graph Update alert modifies one existing alert and can resolve it, rather than defining a rule for incoming alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/security-alert-update?view=graph-rest-1.0",
-      "quote": "Update the properties of an alert object in an organization based on the specified alert id property. ... The status of the alert. The possible values are: new, inProgress, resolved, unknownFutureValue.",
-      "severity": "minor",
-      "fix": "Add 'Update alert' at https://learn.microsoft.com/graph/api/security-alert-update?view=graph-rest-1.0 to sources. This reference explicitly documents updating the alert status to resolved."
-    },
-    {
-      "n": 67,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Microsoft documents 30-day DLP dashboard alert retention.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-alert-investigation-learn",
-      "quote": "The DLP alert management dashboard retains alerts for 30 days.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The organization's audit log retention policy configuration controls how long an alert remains visible in the console.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
-      "quote": "Your organization's audit log retention policy configuration controls how long an alert remains visible in the console.",
+      "source": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender",
+      "quote": "Associate custom tags to DLP incidents and filter by them.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T05:43:46.645Z",
+    "at": "2026-12-25T06:44:44.211Z",
     "summary": {
-      "links": 11,
+      "links": 12,
       "unreachable": 0,
       "uiPaths": 3,
       "uiPathsWithMissingWords": 0,
@@ -827,6 +788,11 @@
         "status": 200
       },
       {
+        "url": "https://learn.microsoft.com/graph/api/security-alert-update?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
         "ok": true,
         "status": 200
@@ -859,6 +825,10 @@
           "Microsoft Defender XDR",
           "Alert tuning",
           "Add new rule",
+          "Tune alert",
+          "Select service sources",
+          "service source",
+          "Conditions",
           "Action",
           "Resolve alert"
         ],
@@ -937,6 +907,12 @@
     {
       "date": "2026-12-16",
       "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
+      "status": "held",
       "version": 4,
       "model": "gpt-6.1-sol"
     }

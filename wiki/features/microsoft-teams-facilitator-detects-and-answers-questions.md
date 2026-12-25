@@ -129,17 +129,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
+  claims: 95
   confirmed: 94
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "ec4c7f85597d68dfaf40721807472e02"
 ---
@@ -250,8 +252,9 @@ cost: Low. The notice says a user with a Microsoft 365 Copilot (Premium) licence
 impact: Low. A licensed user has to add Facilitator to a meeting, so only those meetings see the answers, and the notice says responses typically occur less than once per meeting. Everyone in such a meeting sees them.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Purview route through Solutions, Data Lifecycle Management, Policies, Retention policies, New retention policy, Assign admin units, the policy-type page, Static and the locations page reaches Teams chats. | Found: If you chose Static: On the Choose locations to apply the policy page, select one or more locations: Teams chats. For Decide if you want to retain content, delete it, or both page, specify the configuration options for retaining and deleting content. | Fix: Append ' > Decide if you want to retain content, delete it, or both' to controls[2].ui.path and the rendered table path. The full route is Microsoft Purview portal > Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams chats > Decide if you want to retain content, delete it, or both. This is documented at https://learn.microsoft.com/purview/create-retention-policies, already cited; retain the Facilitator link for its Teams chats applicability. | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Purview route through the Static retention-policy wizard reaches the Teams chats location for Facilitator interactions. | Found: If you chose Static: On the Choose locations to apply the policy page, select one or more locations: ... Teams chats ... For Decide if you want to retain content, delete it, or both page, specify the configuration options | Fix: Append ' > Decide if you want to retain content, delete it, or both' to controls[2].ui.path and the rendered route. The full route is Microsoft Purview portal > Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams chats > Decide if you want to retain content, delete it, or both. The wizard is documented at https://learn.microsoft.com/purview/create-retention-policies, already cited. | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [contradicted, minor] front matter: action / consistency: The prepare action rating still fits the briefing's medium-risk automatic behavior within existing Facilitator meetings on the run date. | Found: action: "prepare"; risk: "medium"; Targeted Release begins early February 2027; under this plan Facilitator can post an answer ... without anyone prompting it. | Fix: Change action from 'prepare' to 'act-now'. On the 25 December 2026 run date, the February 2027 target is within 60 days; the new medium-risk proactive behavior can reach meetings using Facilitator without a new administrator action, and the briefing identifies a web-search decision to take before rollout.
 -->

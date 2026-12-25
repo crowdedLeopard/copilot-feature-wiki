@@ -68,15 +68,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 66 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 69 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 68
+  claims: 68
+  confirmed: 67
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -172,12 +174,13 @@ cost: Low. The only cost the sources show is admin time, firewall changes and po
 impact: Low. Only organisers and production teams who run town halls from an external encoder notice; MC1323270 says there is no impact to users attending events.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: SRT-In does nothing on its own. | Found: Searched: '"SRT-In" "automatically" encoder start content access'; read meetings-events-srt-in, teams-encoder-setup and support.microsoft.com/teams/meetings/use-srt-teams. They document human setup, not an unrestricted absence of autonomous behaviour. | Fix: Replace 'No change: SRT-In does nothing on its own' with 'The organiser must turn SRT-In on in Meeting options', as stated at https://learn.microsoft.com/microsoftteams/teams-encoder-setup. Keep the claim limited to the documented setup prerequisite.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: SRT-In does nothing on its own. | Found: Searched: '"SRT-In" "automatically" "content"'; 'SRT-In automatically starts encoder access Microsoft 365 content backup automatic failover authentication rotate URL'. Read meetings-events-srt-in, teams-encoder-setup and use-srt-teams; setup steps do not establish this unrestricted absence. | Fix: Replace 'No change: SRT-In does nothing on its own' with 'The organiser must turn SRT-In on in Meeting options', as documented at https://learn.microsoft.com/microsoftteams/teams-encoder-setup.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: A person schedules the event. | Found: To schedule an event with SRT-In: 1. Select Calendar in Teams. 2. Select New or select an event type in the dropdown menu. 3. Enter your event details. | Fix: Add https://support.microsoft.com/teams/meetings/use-srt-teams to sources for the organiser scheduling and encoder-start workflow. | Source: https://support.microsoft.com/teams/meetings/use-srt-teams
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: A person starts streaming from the encoder. | Found: After you join the meeting, start streaming from your encoder using the ingest URL to display the stream to attendees. | Fix: Add https://support.microsoft.com/teams/meetings/use-srt-teams to sources for the organiser scheduling and encoder-start workflow. | Source: https://support.microsoft.com/teams/meetings/use-srt-teams
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: The licensing model is unknown because Microsoft has not published an SRT-In-specific entitlement. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to 'included'. Add to licensing.notes and Cost and licensing: 'Organisers must have a Teams licence to use Teams; Microsoft has not published an SRT-In-specific entitlement.' Cite https://learn.microsoft.com/microsoftteams/user-access. Do not infer the RTMP-In entitlement for SRT-In. | Source: https://learn.microsoft.com/microsoftteams/user-access
+- [supported, minor] controls[0].note; Governance controls / command: Setting AllowedStreamingMediaInput to SRT alone permits SRT-In rather than RTMP-In. | Found: SRT - this setting will allow the user access to SRT-In streaming encoders during a Teams meeting, webinar or town hall. RTMP, SRT - this setting will allow the user access to RTMP-In or SRT-In streaming encoders during a Teams meeting, webinar or town hall. | Fix: Add https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingpolicy to sources for the parameter's complete allowed-value definitions. | Source: https://learn.microsoft.com/en-us/powershell/module/teams/set-csteamsmeetingpolicy
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: A person schedules the event. | Found: To schedule an event with SRT-In: 1. Select **Calendar** in Teams. 2. Select **New** or select an event type in the dropdown menu. 3. Enter your event details. | Fix: Add https://support.microsoft.com/teams/meetings/use-srt-teams to sources for the organiser scheduling workflow. | Source: https://support.microsoft.com/teams/meetings/use-srt-teams
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: A person starts streaming from the encoder. | Found: After you join the meeting, start streaming from your encoder using the ingest URL to display the stream to attendees. | Fix: Add https://support.microsoft.com/teams/meetings/use-srt-teams to sources for the encoder-start workflow. | Source: https://support.microsoft.com/teams/meetings/use-srt-teams
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Licensing is marked unknown because an SRT-In-specific entitlement has not been published. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to 'included'. In licensing.notes and Cost and licensing, replace the unqualified licensing gap with 'Organisers must have a Teams licence to use Teams; Microsoft has not published an SRT-In-specific entitlement.' Cite https://learn.microsoft.com/microsoftteams/user-access; do not infer RTMP-In entitlements for SRT-In. | Source: https://learn.microsoft.com/en-us/microsoftteams/user-access
 -->

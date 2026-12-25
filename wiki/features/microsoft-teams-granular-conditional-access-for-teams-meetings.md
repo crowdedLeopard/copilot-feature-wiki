@@ -136,15 +136,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -250,9 +252,9 @@ cost: Low. The only cost the sources show is admin time; Conditional Access itse
 impact: Low. Administrators and the organisers who choose to protect a meeting notice it first; participants only see it when they join a meeting that carries a Conditional Access requirement.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls / admin-path: An authentication context can be published through Entra ID > Conditional Access > Authentication context > New authentication context > Publish to apps. | Found: Manage authentication contexts by going to Entra ID > Conditional Access > Authentication context. Select New authentication context to create an authentication context definition. Publish to apps checkbox | Fix: Keep the path. Add to controls[0].note: 'The Teams preview guide instead labels this route Protection > Conditional Access > Authentication contexts > New authentication context > Publish to apps.' That alternative appears at https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings#plan-your-deployment. | Source: https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-cloud-apps
-- [supported, minor] controls[1].ui; Governance controls / admin-path: A policy targets a context through Entra ID > Conditional Access > Policies > policy > Assignments > Target resources > Select what this policy applies to > Authentication context. | Found: Admins can select published authentication contexts in Conditional Access policies by going to Assignments > Target resources and selecting Authentication context from the Select what this policy applies to menu. | Fix: Keep the path; its Entra ID > Conditional Access > Policies entry is also documented at the cited Require device compliance with Conditional Access page. Add to controls[1].note: 'The Teams preview guide gives a different creation route: Protection > Conditional Access > New policy > Target resources > Authentication context.' See https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings#plan-your-deployment. | Source: https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-cloud-apps
+- [supported, minor] controls[0].ui; Governance controls / admin-path: Authentication contexts can be published through Entra ID > Conditional Access > Authentication context > New authentication context > Publish to apps. | Found: Manage authentication contexts by going to Entra ID > Conditional Access > Authentication context. Select New authentication context to create an authentication context definition. Publish to apps checkbox | Fix: Keep the path. Add to controls[0].note: 'The Teams preview guide labels this route Protection > Conditional Access > Authentication contexts > New authentication context > Publish to apps.' That alternative is documented at https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings#plan-your-deployment. | Source: https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-cloud-apps
+- [supported, minor] controls[1].ui; Governance controls / admin-path: A policy targets a context through Entra ID > Conditional Access > Policies > policy > Assignments > Target resources > Select what this policy applies to > Authentication context. | Found: Admins can select published authentication contexts in Conditional Access policies by going to Assignments > Target resources and selecting Authentication context from the Select what this policy applies to menu. | Fix: Keep the path; its Entra ID > Conditional Access > Policies entry is documented at the cited https://learn.microsoft.com/entra/identity/conditional-access/policy-all-users-device-compliance. Add to controls[1].note: 'The Teams preview guide gives the creation route Protection > Conditional Access > New policy > Target resources > Authentication context.' That route is at https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings#plan-your-deployment. | Source: https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-cloud-apps
 -->

@@ -102,15 +102,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-16"
+  status: "verified-with-gaps"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -201,4 +203,10 @@ The Teams admin center path sets the restriction one user at a time. For the who
 risk: Low. It extends the existing ability to dial a phone number into a meeting; each consult, keypress and merge is a user action, and Microsoft says existing administrator policies do not change.
 cost: Variable. Meeting dial-out draws on the tenant's Audio Conferencing pool of 60 Zone A minutes per licensed user a month; calls beyond it or outside Zone A are billed per minute through Communications Credits. Microsoft Customer Agreement customers use post-usage billing after existing Communication Credits are consumed. No price specific to this feature is published.
 impact: Medium. Meeting organisers who bring phone participants into meetings see a new consult and dial pad option in the Participants panel.
+-->
+
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing: Watching spend / admin-path: The cited subscription page gives Teams admin center > Analytics & reports > Usage reports > PSTN minute pools as the route to minute-pool reporting. | Found: In the left navigation, go to Analytics & reports > Usage reports, and then select PSTN minute pools. | Fix: The cited page supports this route, but the dedicated report guide adds an intervening tab and report selector. Replace it with 'Teams admin center > Analytics & reports > Usage reports > View reports > Report > PSTN minute pools' and cite https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/pstn-minute-pools-report, which then instructs the reader to select Run report. | Source: https://learn.microsoft.com/microsoftteams/audio-conferencing-subscription-dial-out
 -->

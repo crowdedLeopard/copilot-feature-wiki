@@ -109,15 +109,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -214,8 +216,8 @@ cost: Low. Microsoft's notice says the town hall default applies regardless of l
 impact: Medium. Organisers, co-organisers and presenters of webinars, structured meetings and town halls notice a new chat, and town halls without Teams Premium gain backroom chat by default.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity / record: External presenter support for event group chat is covered by a separate roadmap item. | Found: "id": 573706; "title": "Microsoft Teams: External presenter support for event group chat"; "description": "Event group chat, the private chat for organizers, co-organizers, and presenters in an event or structured meeting, will support external presenters." | Fix: Cite https://www.microsoft.com/microsoft-365/roadmap?id=573706 for the sentence about the separate external-presenter roadmap item; retain the internal related-briefing link.
+- [supported, minor] Risk assessment: Security & identity / record: External presenter support for event group chat is covered by a separate roadmap item. | Found: "id": 573706; "title": "Microsoft Teams: External presenter support for event group chat"; "description": "Event group chat, the private chat for organizers, co-organizers, and presenters in an event or structured meeting, will support external presenters." | Fix: Cite https://www.microsoft.com/microsoft-365/roadmap?id=573706 for the sentence about external presenter support being a separate roadmap item; retain the internal related-briefing link.
 -->

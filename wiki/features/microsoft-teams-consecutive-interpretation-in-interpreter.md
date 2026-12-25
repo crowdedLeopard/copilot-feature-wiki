@@ -156,15 +156,17 @@ changes:
     note: "Status moved to Launched; the alerts row now points to the alert settings reference and its separate recipient endpoints, and the page notes that moving an organiser between groups does not reset their consumption."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 110 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 105 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 110
-  confirmed: 110
+  claims: 105
+  confirmed: 105
   unconfirmed: 0
   contradicted: 0
   attempts: 0

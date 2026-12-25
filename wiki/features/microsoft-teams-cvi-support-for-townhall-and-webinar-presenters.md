@@ -86,15 +86,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 63 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 65 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 66
+  claims: 65
+  confirmed: 63
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -201,11 +203,11 @@ cost: Medium. Microsoft's CVI page requires a partner licence for each user who 
 impact: Low. Only town hall organisers with a CVI policy and the presenters who join from video room systems notice the change.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] front matter: licensing.notes; rationale: cost / cost: The CVI partner sets the licence price. | Found: Searched: 'Cloud Video Interop CVI license price partner sets pricing cost'. Read cloud-video-interop and pricing search results. Microsoft refers readers to their partner for exact licensing requirements, but does not state who sets the price. | Fix: Remove 'the partner sets it' from licensing.notes. In the cost rationale replace 'the partner sets the price and the licensing terms' with 'exact licensing requirements come from the CVI partner', as stated at https://learn.microsoft.com/microsoftteams/cloud-video-interop.
+- [unsupported, major] front matter: licensing.notes; rationale: cost / behaviour: The CVI partner sets the licence price. | Found: Searched: 'Cloud Video Interop CVI license price partner pricing cost'. Read cloud-video-interop and Microsoft pricing excerpts. Microsoft refers readers to partners for exact licensing requirements, but does not state who sets the price. | Fix: Remove 'the partner sets it' from licensing.notes. In the cost rationale replace 'the partner sets the price and the licensing terms' with 'exact licensing requirements come from the CVI partner', as stated at https://learn.microsoft.com/microsoftteams/cloud-video-interop.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api; controls[2].note; Governance controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents creation of large-audience events, rather than selectively disabling CVI. | Found: To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled | Fix: Append to controls[2].note: 'The TeamsEventsPolicy cmdlet references still label the policy as preview, although the event setup guide documents the controls without that qualification.' The already-cited https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamseventspolicy says 'Note that this policy is currently still in preview'; the Set reference says the same. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
-- [contradicted, minor] Governance guidance; Governance controls table / consistency: Every control the governance checklist directs readers to set or use is represented in the controls table. | Found: Checklist: 'not restrict event access to people and groups' and 'Use the partner's administrative interface for CVI reporting and device management.' Table: tenant CVI policy, user CVI policy, town hall creation, and the absent separate CVI switch. | Fix: Without adding rows, remove the After rollout partner-interface bullet and replace the At rollout sharing bullet with 'Tell organisers to copy joining details from Share event and send them separately to co-organisers and presenters.' The access restriction and partner management facts remain in the body.
+- [supported, minor] controls[2].api; controls[2].note; Governance controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organisers with that policy creating large-audience events. | Found: To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled | Fix: Append to controls[2].note: 'The TeamsEventsPolicy cmdlet references still label the policy as preview, although the event setup guide documents these controls without that qualification.' The cited https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamseventspolicy states 'Note that this policy is currently still in preview.' | Source: https://learn.microsoft.com/microsoftteams/set-up-events
+- [contradicted, minor] Governance guidance; Governance controls table / consistency: Every control the governance checklist directs readers to set or use is represented in the controls table. | Found: Checklist: 'not restrict event access to people and groups'; 'Use the partner's administrative interface for CVI reporting and device management.' Table: tenant CVI policy, user CVI policy, town hall creation, separate CVI switch absence. | Fix: Without adding rows, remove the After rollout partner-interface bullet and replace the At rollout sharing bullet with 'Tell organisers to copy joining details from Share event and send them separately to co-organisers and presenters.' The access restriction and partner-management facts remain elsewhere in the body.
 -->

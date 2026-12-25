@@ -137,15 +137,17 @@ changes:
     note: "Corrected the tenant federation PowerShell call to include -AllowedDomains with a domain object from New-CsEdgeAllowList, since enabling federation alone does not set the allowed domains."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
 version: 9
 verification:
   status: "verified"
-  date: "2026-12-16"
+  date: "2026-12-25"
   version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0

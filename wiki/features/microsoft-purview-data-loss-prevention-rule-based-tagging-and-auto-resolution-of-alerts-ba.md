@@ -43,6 +43,9 @@ sources:
   - title: "Use the Microsoft Graph security API"
     url: "https://learn.microsoft.com/graph/api/resources/security-api-overview?view=graph-rest-1.0"
     kind: "learn"
+  - title: "Update alert"
+    url: "https://learn.microsoft.com/graph/api/security-alert-update?view=graph-rest-1.0"
+    kind: "learn"
   - title: "Set-DlpComplianceRule"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule"
     kind: "learn"
@@ -67,7 +70,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Defender portal"
-      path: "Settings > Microsoft Defender XDR > Alert tuning > Add new rule > Action > Resolve alert"
+      path: "Settings > Microsoft Defender XDR > Alert tuning > Add new rule > Tune alert > Select service sources > service source > Conditions > Action > Resolve alert"
       docs: "https://learn.microsoft.com/defender-xdr/alert-tuning"
     api: null
     note: "Existing Defender XDR control, not the planned DLP feature. Applies to the service sources selected in the rule; confirm Microsoft Data Loss Prevention is offered."
@@ -92,7 +95,7 @@ controls:
     note: "Dashboard access needs Manage alerts plus DLP Compliance Management or View-Only DLP Compliance Management. Editing role groups needs the Role management role."
 confidence: "low"
 created: "2026-11-21"
-updated: "2026-12-16"
+updated: "2026-12-25"
 roadmapModified: "2026-12-16T00:19:05"
 changes:
   - date: "2026-11-21"
@@ -115,19 +118,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 68 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-25"
+    note: "Correction: removed the unsupported statement that the preview and general availability targets moved one month later; expanded the Defender alert tuning path, noted that detection-source selection is in preview, and cited the Graph Update alert reference."
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-25"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 66
-  unconfirmed: 2
+  claims: 65
+  confirmed: 65
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "dab3ed7c39b8ee63937aee77a3a17bc6"
+  attempts: 0
+  hash: "3b2e38890c76bfa8243be5858ced85c6"
 ---
 
 ## What's changing
@@ -136,7 +143,7 @@ Microsoft plans rules that tell Microsoft Purview Data Loss Prevention (DLP) in 
 
 The roadmap item states that a rule is defined once and that DLP then applies it automatically to every new alert. Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description: where rules are created, which conditions they support, how tags are named and whether a resolved alert stays visible are not documented at the time of writing (December 2026).
 
-The roadmap record lists the status as In development, with a preview target of January CY2027 and a general availability target of March CY2027; both targets have moved one month later since this page was last written. It lists Worldwide (Standard Multi-Tenant) as the cloud and Web as the platform. These are Microsoft's targets, not commitments.
+The roadmap record lists the status as In development, with a preview target of January CY2027 and a general availability target of March CY2027. It lists Worldwide (Standard Multi-Tenant) as the cloud and Web as the platform. These are Microsoft's targets, not commitments.
 
 For context, Microsoft Learn documents the alert handling that exists today. Alerts are configured in DLP policy rules and can be managed in the Microsoft Defender XDR dashboard (the recommended place) and the Microsoft Purview portal, where the documented procedure has an analyst set an alert's **Status** to **Resolved** after taking the required action. Microsoft Defender XDR separately offers alert tuning rules that hide or resolve alerts automatically when rule conditions are met, and its DLP investigation page says a built-in alert tuning rule for DLP signals took effect in early October 2026: it sets those signals as behaviors instead of alerts, so they do not appear in the incident queue unless the rule is disabled. Microsoft has not said how the planned DLP rules relate to Defender XDR alert tuning.
 
@@ -204,7 +211,7 @@ The roadmap says rules apply to every new alert once defined. Which DLP workload
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Rules that automatically resolve or tag DLP alerts</strong><br><small>Tenant</small><br><small class="controls__note">Planned per the roadmap item (In development). In the Purview dashboard procedure an analyst sets alert Status to Resolved by hand; no rule setting is documented.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Custom Defender XDR alert tuning rules that resolve matching alerts automatically</strong><br><small>Tenant</small><br><small class="controls__note">Existing Defender XDR control, not the planned DLP feature. Applies to the service sources selected in the rule; confirm Microsoft Data Loss Prevention is offered.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Settings › Microsoft Defender XDR › Alert tuning › Add new rule › Action › Resolve alert <a href="https://learn.microsoft.com/defender-xdr/alert-tuning" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Custom Defender XDR alert tuning rules that resolve matching alerts automatically</strong><br><small>Tenant</small><br><small class="controls__note">Existing Defender XDR control, not the planned DLP feature. Applies to the service sources selected in the rule; confirm Microsoft Data Loss Prevention is offered.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Settings › Microsoft Defender XDR › Alert tuning › Add new rule › Tune alert › Select service sources › service source › Conditions › Action › Resolve alert <a href="https://learn.microsoft.com/defender-xdr/alert-tuning" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether the built-in DLP alert tuning rule keeps DLP signals out of the Defender XDR incident queue</strong><br><small>Tenant</small><br><small class="controls__note">Effective early October 2026 per the Defender DLP investigation page. Disabling it returns DLP signals to Defender XDR as alerts.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Settings › Microsoft Defender XDR › Alert tuning › built-in rule › Disable <a href="https://learn.microsoft.com/defender-xdr/alert-tuning" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who holds the Purview roles needed to view and manage DLP alerts</strong><br><small>User</small><br><small class="controls__note">Dashboard access needs Manage alerts plus DLP Compliance Management or View-Only DLP Compliance Management. Editing role groups needs the Role management role.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and scopes › Role groups › Role groups for Microsoft Purview solutions › role group › Edit › Edit members of the role group › Choose users <a href="https://learn.microsoft.com/purview/purview-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;&lt;role-group&gt;&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -212,7 +219,7 @@ The roadmap says rules apply to every new alert once defined. Which DLP workload
 
 Microsoft Learn documents no admin setting, PowerShell cmdlet or API for the planned DLP auto-resolution and tagging rules at the time of writing (December 2026), so the first row records that gap. In the documented Purview dashboard procedure, an analyst sets an alert's Status to Resolved after the required action, and alerts themselves are configured in DLP policy rules.
 
-Defender XDR alert tuning is an existing, separate mechanism. Its page says a rule applies to the service sources and detection sources selected in the **Tune alert** pane, that only services where you have permissions are shown, and that the **Hide alert** action applies only to Defender for Endpoint alerts. The page does not list which service sources are offered, so confirm that Microsoft Data Loss Prevention appears before relying on a custom **Resolve alert** rule for DLP alerts. Microsoft Learn documents no Microsoft Graph or PowerShell operation for alert tuning rules at the time of writing (December 2026).
+Defender XDR alert tuning is an existing, separate mechanism. Its page says a rule applies to the selected service sources; selection of specific detection sources within a service source is in preview. It also says that only services where you have permissions are shown, and that the **Hide alert** action applies only to Defender for Endpoint alerts. The page does not list which service sources are offered, so confirm that Microsoft Data Loss Prevention appears before relying on a custom **Resolve alert** rule for DLP alerts. Microsoft Learn documents no Microsoft Graph or PowerShell operation for alert tuning rules at the time of writing (December 2026).
 
 The Microsoft Graph security API returns Microsoft Purview Data Loss Prevention alerts and offers an Update alert operation, which changes the properties of one existing alert. That is a scripted alternative to resolving alerts by hand, not a rule applied as alerts arrive. Editing Purview role groups needs an admin account assigned the Role management role.
 
@@ -228,15 +235,4 @@ The Microsoft Graph security API returns Microsoft Purview Data Loss Prevention 
 risk: Low. No source says current alert behaviour changes on arrival; the exposure rests on rules an admin later writes, where a rule that is too broad could resolve genuine alerts before anyone triages them.
 cost: Low. The only cost the sources show is admin time to design and review rules; DLP sits in the Purview per-user licensing model, and a licence or meter specific to this feature is not yet published.
 impact: Low. The people who notice are the compliance and security staff who triage DLP alerts; end users are not described as affected.
--->
-
-<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] What's changing: third paragraph / date: The preview target moved one month later since the page was last written. | Found: Searched: Learn for '"568371" "February" "December"'; opened the supplied roadmap record and inspected raw/roadmap for earlier records. The record gives the current January CY2027 preview target, not a previous target. | Fix: Remove '; both targets have moved one month later since this page was last written'. Keep the supported January CY2027 preview and March CY2027 general availability targets.
-- [unsupported, blocker] What's changing: third paragraph / date: The general availability target moved one month later since the page was last written. | Found: Searched: Learn for '"568371" "February" "December"'; opened the supplied roadmap record and inspected raw/roadmap for earlier records. The record gives the current March CY2027 target, not a previous target. | Fix: Remove '; both targets have moved one month later since this page was last written'. Keep the supported January CY2027 preview and March CY2027 general availability targets.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: Custom automatic resolution is configured through Microsoft Defender portal > Settings > Microsoft Defender XDR > Alert tuning > Add new rule > Action > Resolve alert. | Found: In the Tune alert pane, under Select service sources, select the service sources and detection sources where you want the rule to apply. | Fix: Expand the front matter and rendered path to 'Settings > Microsoft Defender XDR > Alert tuning > Add new rule > Tune alert > Select service sources > service source > Conditions > Action > Resolve alert'. The omitted pane, scope selection and condition area are documented at https://learn.microsoft.com/defender-xdr/alert-tuning. | Source: https://learn.microsoft.com/defender-xdr/alert-tuning
-- [supported, minor] Governance controls; controls[1].note / applicability: Alert tuning rules apply to the service sources and detection sources selected in the Tune alert pane. | Found: Detection-source selection, available in preview, lets you choose specific detection sources within each service source for more precise alert tuning. | Fix: Replace the relevant Governance controls sentence with: 'Its page says a rule applies to the selected service sources; selection of specific detection sources within a service source is in preview.' Preserve the existing permissions and Hide alert qualifications. | Source: https://learn.microsoft.com/defender-xdr/alert-tuning
-- [supported, minor] Governance controls / behaviour: Graph Update alert modifies one existing alert and can resolve it, rather than defining a rule for incoming alerts. | Found: Update the properties of an alert object in an organization based on the specified alert id property. ... The status of the alert. The possible values are: new, inProgress, resolved, unknownFutureValue. | Fix: Add 'Update alert' at https://learn.microsoft.com/graph/api/security-alert-update?view=graph-rest-1.0 to sources. This reference explicitly documents updating the alert status to resolved. | Source: https://learn.microsoft.com/graph/api/security-alert-update?view=graph-rest-1.0
 -->
