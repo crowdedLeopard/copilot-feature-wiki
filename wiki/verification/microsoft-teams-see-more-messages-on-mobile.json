@@ -3,7 +3,7 @@
   "roadmapId": 568067,
   "title": "Microsoft Teams: more messages on screen in the iOS and Android apps",
   "status": "verified",
-  "date": "2026-12-17",
+  "date": "2026-12-25",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 41,
-    "confirmed": 41,
+    "claims": 44,
+    "confirmed": 44,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its planned behaviour, target date and availability match the roadmap, and Microsoft documentation supports its mobile licensing and operating-system requirements. The updated messaging-policy reference still documents no control for this layout change; independent searches found no published default or feature-specific configuration.",
+  "summary": "The briefing matches the supplied roadmap record and the Microsoft documentation checked in this run. The mobile-app licensing background is supported, and targeted searches found no documented default or control for this particular layout change.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: title, products, roadmapId",
+      "where": "title; summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "This is Microsoft Teams roadmap item 568067, See more messages on mobile.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 568067, \"title\": \"Microsoft Teams: See more messages on mobile\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "summary; What's changing; Governance guidance; rationale: risk and impact",
-      "type": "record",
-      "claim": "Microsoft plans a streamlined mobile messaging layout that displays more content on screen.",
+      "claim": "Microsoft plans a Teams mobile message view that displays more content on screen.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We are introducing a more streamlined messaging experience that displays more content on screen while improving readability when using Teams on mobile.",
@@ -47,13 +36,24 @@
       "fix": null
     },
     {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes a more streamlined messaging experience.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are introducing a more streamlined messaging experience",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes improved readability.",
+      "claim": "The planned mobile messaging change is described as improving readability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "while improving readability when using Teams on mobile.",
+      "quote": "while improving readability when using Teams on mobile",
       "severity": null,
       "fix": null
     },
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says conversations will be easier to scan.",
+      "claim": "The roadmap says the updates make conversations easier to scan.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "These updates make it easier to scan conversations",
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says the discussion flow will be easier to follow.",
+      "claim": "The roadmap says the updates make the discussion flow easier to follow.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "and follow the discussion flow, helping users stay productive and engaged wherever they work.",
@@ -116,7 +116,7 @@
       "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -125,9 +125,9 @@
     },
     {
       "n": 10,
-      "where": "front matter: platforms; title; summary; What's changing; Scope",
+      "where": "title; front matter: platforms; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "Android is a listed platform.",
+      "claim": "Android is a listed platform for this change.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"iOS\"]",
@@ -136,9 +136,9 @@
     },
     {
       "n": 11,
-      "where": "front matter: platforms; title; summary; What's changing; Scope",
+      "where": "title; front matter: platforms; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "iOS is a listed platform.",
+      "claim": "iOS is a listed platform for this change.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"iOS\"]",
@@ -149,7 +149,7 @@
       "n": 12,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The record gives no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -158,108 +158,42 @@
     },
     {
       "n": 13,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-11-11T00:52:46.",
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state is unknown: Microsoft has not stated whether everyone receives this layout automatically or opts in.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-11T00:52:46\"",
+      "source": null,
+      "quote": "Searched: Teams \"568067\" \"See more messages\" mobile layout default rollout opt in; \"568067\"; opened the roadmap record, messaging policies, Set-CsTeamsMessagingPolicy, and Teams mobile Intune configuration. No default for this change was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The default state is unknown: Microsoft has not stated whether users receive the layout automatically or choose it.",
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn has no feature-specific description of this planned mobile layout change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams \"See more messages\" mobile 568067 layout default rollout; \"Teams\" \"See more messages on mobile\" default administrator rollout text size license. Read roadmap, Manage messaging policies in Teams and Set-CsTeamsMessagingPolicy; no feature-specific default found.",
+      "quote": "Searched: \"568067\"; \"Teams\" \"streamlined messaging\"; Teams \"568067\" \"See more messages\" mobile layout default rollout opt in. Read search excerpts and the cited Teams documentation; no feature-specific Learn description was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The layout is an included mobile-app option under the product's supported Teams subscription plans.",
+      "where": "What's changing; Governance guidance: At rollout; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether users can switch back or choose a message density for this new mobile layout.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps. Teams is available as part of qualifying Microsoft 365 offerings and as a standalone SKU.",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"mobile\" \"density\"; Teams \"See more messages on mobile\" administrator role layout switch revert iOS Android. Opened messaging policies, Set-CsTeamsMessagingPolicy, and Teams mobile Intune configuration; no feature-specific switch was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The Teams service description says all supported subscription plans are eligible for mobile-app access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate licence or add-on for this layout change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams streamlined messaging mobile layout license add-on accessibility text size rollout admin role. Read Teams service description and Teams add-on licenses search excerpts; no layout licence found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The service description lists Chat as available in Teams Business, Enterprise and Education plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this specific layout feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams \"See more messages\" mobile 568067 layout default rollout; \"Teams\" \"streamlined messaging\"; \"Teams\" \"mobile\" \"message density\". Read cited messaging, PowerShell, service-description, system-requirements and Intune pages; results describe other features.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap does not say whether the layout replaces the current one for everyone.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "We are introducing a more streamlined messaging experience that displays more content on screen while improving readability when using Teams on mobile.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap does not state whether users can switch between layouts.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "We are introducing a more streamlined messaging experience that displays more content on screen while improving readability when using Teams on mobile.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap does not identify which conversation types the layout covers.",
+      "claim": "The roadmap does not specify whether chats, channels, and meeting chats are all covered.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "These updates make it easier to scan conversations and follow the discussion flow, helping users stay productive and engaged wherever they work.",
@@ -267,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 17,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes display changes, not a change to which messages users can access.",
+      "claim": "The roadmap describes no change to which messages a user can access.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We are introducing a more streamlined messaging experience that displays more content on screen while improving readability when using Teams on mobile.",
@@ -278,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 18,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
       "claim": "The roadmap describes no change to message sharing.",
@@ -289,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 19,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap mentions no sign-in change.",
@@ -300,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 20,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap mentions no permission change.",
@@ -311,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 21,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap mentions no device change.",
@@ -322,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 22,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap does not mention existing Intune app protection or Conditional Access policies as affected.",
+      "claim": "Existing Intune app protection policies are not mentioned as affected by the roadmap item.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We are introducing a more streamlined messaging experience that displays more content on screen while improving readability when using Teams on mobile.",
@@ -333,10 +267,21 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 23,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "Existing Conditional Access policies are not mentioned as affected by the roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are introducing a more streamlined messaging experience that displays more content on screen while improving readability when using Teams on mobile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "No automated action is described in the roadmap.",
+      "claim": "The roadmap describes no automated action.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "These updates make it easier to scan conversations and follow the discussion flow, helping users stay productive and engaged wherever they work.",
@@ -344,32 +289,98 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 25,
       "where": "Risk assessment: Change & support; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not said how this layout treats device text-size settings.",
+      "claim": "Microsoft has not explained how this new layout handles device text-size or screen reader settings.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams streamlined messaging mobile layout license add-on accessibility text size rollout admin role. Read roadmap, system requirements, Intune page and accessibility-guide excerpts; no layout-specific answer.",
+      "quote": "Searched: Teams \"See more messages on mobile\" licensing price meter text size accessibility chats channels rollout app version; \"Teams\" \"mobile\" \"density\". Read the roadmap, Teams system requirements, and returned excerpts; no feature-specific treatment was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].ui and api; summary; Risk assessment; Governance guidance; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI or API is documented to enable this new mobile layout, retain the old layout, or set its density.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams iOS Android streamlined messaging more content screen layout density admin messaging policy Set-CsTeamsMessagingPolicy; \"Teams\" \"mobile\" \"density\". Opened messaging policies, the cmdlet reference, and Teams mobile Intune configuration; no control was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "All supported Teams subscription plans are eligible for access to the Teams mobile apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists Chat as available in Teams Business plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists Chat as available in Teams Enterprise plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists Chat as available in Education plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "controls[0] (ui and api null); summary; Risk assessment; Governance guidance; Governance controls",
-      "type": "absence",
-      "claim": "No admin UI or automation control is documented for keeping or selecting this mobile message layout, including in messaging policies.",
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model reflects the Teams subscription entitlement for a new view inside the mobile apps.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams mobile message layout density administrator policy Set-CsTeamsMessagingPolicy; \"Teams\" \"mobile\" \"message density\". Read Manage messaging policies in Teams, Set-CsTeamsMessagingPolicy and configure-teams-mobile; searched cmdlet text for layout, density and mobile; no such control.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps. Teams is available as part of qualifying Microsoft 365 offerings and as a standalone SKU.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence or add-on for this particular mobile message layout change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams \"See more messages on mobile\" licensing price meter text size accessibility chats channels rollout app version; \"568067\". Opened the Teams service description and roadmap record; no separate feature licence or add-on was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Cost and licensing: Meter",
       "type": "record",
-      "claim": "The roadmap record describes no meter for this feature.",
+      "claim": "The roadmap item describes no meter for this feature.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We are introducing a more streamlined messaging experience that displays more content on screen while improving readability when using Teams on mobile.",
@@ -377,7 +388,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 34,
       "where": "Scope: Devices",
       "type": "availability",
       "claim": "Teams mobile support is limited to the last four major versions of Android.",
@@ -388,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 35,
       "where": "Scope: Devices",
       "type": "availability",
       "claim": "Teams mobile support is limited to the two most recent major versions of iOS.",
@@ -399,32 +410,43 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 36,
       "where": "Scope: Rollout",
       "type": "absence",
-      "claim": "Rollout mechanics such as staging and app version have not been published for this feature.",
+      "claim": "Feature-specific staged rollout mechanics have not been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams \"See more messages\" mobile 568067 layout default rollout; \"Teams\" \"See more messages on mobile\" default administrator rollout text size license. Read roadmap and cited Teams and Intune pages; no feature-specific staging or app-version requirement found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Scope: Roles",
-      "type": "absence",
-      "claim": "No feature-specific configuration role is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams streamlined messaging mobile layout license add-on accessibility text size rollout admin role. Read messaging policy and cmdlet pages and Teams administrator-role excerpts; no layout role found.",
+      "quote": "Searched: Teams \"568067\" \"See more messages\" mobile layout default rollout opt in; Teams \"See more messages on mobile\" licensing price meter text size accessibility chats channels rollout app version. Read the record and Learn excerpts; no feature rollout stages were found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "Microsoft has not published an app version for this layout change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams \"See more messages on mobile\" licensing price meter text size accessibility chats channels rollout app version; \"568067\". Read the roadmap, Teams system requirements, and Learn excerpts; no feature-specific app version was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope: Roles",
+      "type": "absence",
+      "claim": "No feature-specific configuration role is documented for this layout change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams \"See more messages on mobile\" administrator role layout switch revert iOS Android. Read Teams administrator-role excerpts and opened messaging policies, Set-CsTeamsMessagingPolicy, and Teams mobile Intune configuration; no role for configuring this layout was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "Governance controls: closing paragraph",
       "type": "behaviour",
-      "claim": "Messaging policies in the Teams admin center control available chat features.",
+      "claim": "Messaging policies in the Teams admin center control which chat features users get.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
       "quote": "Messaging policies are used to control which chat and channel messaging features are available to users (owners and members) in Microsoft Teams.",
@@ -432,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 40,
       "where": "Governance controls: closing paragraph",
       "type": "behaviour",
-      "claim": "Messaging policies include an Immersive reader for messages setting.",
+      "claim": "Teams messaging policies include an Immersive reader for messages setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
       "quote": "Immersive reader for messages - Turn this setting ON to let users view messages in Microsoft Immersive Reader.",
@@ -443,32 +465,43 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Governance controls: closing paragraph",
-      "type": "command",
-      "claim": "Set-CsTeamsMessagingPolicy in Teams PowerShell controls messaging-policy features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
-      "quote": "The CsTeamsMessagingPolicy cmdlets enable administrators to control if a user is enabled to exchange messages. These also help determine the type of messages users can create and modify. This cmdlet updates a Teams messaging policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Governance controls: closing paragraph",
-      "type": "command",
-      "claim": "Set-CsTeamsMessagingPolicy can control whether users can use Immersive Reader for messages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
-      "quote": "### -AllowImmersiveReader\n\nDetermines whether a user is allowed to use Immersive Reader for reading conversation messages. Set this to TRUE to allow. Set this FALSE to prohibit.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 41,
+      "where": "Governance controls: closing paragraph",
+      "type": "command",
+      "claim": "Set-CsTeamsMessagingPolicy exists in Teams PowerShell and updates messaging policies controlling users' messaging features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+      "quote": "This cmdlet updates a Teams messaging policy. Custom policies can then be assigned to users using the Grant-CsTeamsMessagingPolicy cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls: closing paragraph",
+      "type": "command",
+      "claim": "Set-CsTeamsMessagingPolicy can control whether users may use Immersive Reader for messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+      "quote": "-AllowImmersiveReader\nDetermines whether a user is allowed to use Immersive Reader for reading conversation messages. Set this to TRUE to allow. Set this FALSE to prohibit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "rationale: impact",
       "type": "record",
-      "claim": "The record lists no desktop or web platforms.",
+      "claim": "The record lists no desktop platform for this feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "rationale: impact",
+      "type": "record",
+      "claim": "The record lists no web platform for this feature.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"iOS\"]",
@@ -477,7 +510,7 @@
     }
   ],
   "precheck": {
-    "at": "2026-12-17T18:37:28.306Z",
+    "at": "2026-12-25T19:26:05.655Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -531,6 +564,12 @@
     },
     {
       "date": "2026-11-27",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"

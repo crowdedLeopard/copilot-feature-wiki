@@ -109,15 +109,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -220,8 +222,8 @@ cost: Low. Each Teams user already needs a Teams licence; no separate charge or 
 impact: Medium. Users who block an external contact see a new Report this person option, and Teams or security admins get a new queue of reports to review.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Clouds / record: Security-concern reporting for government clouds has a separate roadmap item. | Found: 569609: "Microsoft Teams: Report a Message or an External User for Security Concern in Gov Clouds"; "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=569609 to sources for the statement that government clouds have a separate roadmap item.
+- [supported, minor] Scope: Clouds / record: Security-concern reporting for US Government clouds has a separate roadmap item. | Found: 569609: Microsoft Teams: Report a Message or an External User for Security Concern in Gov Clouds. "clouds": [ "GCC", "GCC High", "DoD" ] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=569609 to sources for the statement that US Government clouds have a separate roadmap item.
 -->

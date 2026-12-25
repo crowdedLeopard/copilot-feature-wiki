@@ -1,11 +1,11 @@
 # Lint report
 
-Generated 2026-12-25T14:07:27.982Z. 1963 briefings, 111 concepts, 0 quarantined.
-Independent check: 658 verified, 1416 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 13 held and not published.
+Generated 2026-12-25T19:53:09.588Z. 1962 briefings, 111 concepts, 0 quarantined.
+Independent check: 657 verified, 1416 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 14 held and not published.
 
 ## Errors (0)
 
-## Warnings (27)
+## Warnings (28)
 - _held/agent-365-control-plane-for-agents.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 30, 71, 73, 75)
 - _held/copilot-studio-computer-use-for-web-browsing-on-microsoft-copilot-harness.md: held (parked since 2026-11-16, 6 attempts): 5 blocking findings (claims 28, 48, 64, 66, 73)
 - _held/copilot-studio-mcp-tools-in-agents.md: held (parked since 2026-11-16, 6 attempts): 6 blocking findings (claims 20, 50, 51, 52, 68, 72)
@@ -14,7 +14,8 @@ Independent check: 658 verified, 1416 verified with gaps, 0 awaiting correction 
 - _held/m365-admin-center-cross-tenant-orchestrated-migration.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 25, 53, 59, 70)
 - _held/microsoft-copilot-studio-conversational-configuration-of-connectors-in-copilot-studio.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 28, 70)
 - _held/microsoft-purview-integration-with-entra-gsa-internet-access-to-enable-sensitive-file-filt.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 68, 73)
-- _held/microsoft-teams-app-deployment-in-teams-admin-center.md: held (failed since 2026-12-25, 1 attempt): 1 blocking finding (claim 17)
+- _held/microsoft-teams-update-user-labels-to-show-familiarity-with-external-users.md: held (failed since 2026-12-25, 1 attempt): 1 blocking finding (claim 59)
+- _held/microsoft-viva-insights-for-github-copilot-spend-and-usage.md: held (failed since 2026-12-25, 1 attempt): 1 blocking finding (claim 63)
 - _held/planner-support-for-microsoft-information-protection-mip-content-sensitivity-labels.md: held (parked since 2026-12-03, 5 attempts): 3 blocking findings (claims 25, 45, 54)
 - _held/power-apps-manage-model-driven-app-ai-features-from-consolidated-settings.md: held (parked since 2026-11-18, 6 attempts): 8 blocking findings (claims 24, 26, 27, 28, 29, 80, 81, 82)
 - _held/retention.md: held (parked since 2026-11-18, 4 attempts): 4 blocking findings (claims 71, 73, 77, 115)
@@ -34,7 +35,7 @@ Independent check: 658 verified, 1416 verified with gaps, 0 awaiting correction 
 - concepts/sensitivity-labels.md: body link to missing concepts/retention
 - concepts/version-history.md: body link to missing concepts/retention
 
-## Info (2336)
+## Info (2308)
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: control "Administrator switch for LinkMasterFields and LinkChildFields on Access combo and list boxes" has neither an admin UI nor an API documented
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: low confidence, roadmap text only
 - features/access-design-access-forms-and-reports-without-22-inch-size-constraints.md: control "Whether designers can build forms and reports wider than 22 inches" has neither an admin UI nor an API documented
@@ -876,7 +877,6 @@ Independent check: 658 verified, 1416 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-personal-message-reminders-for-chat-and-channels.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-personal-message-reminders-for-chat-and-channels.md: control "Tenant or policy switch for personal message reminders" has neither an admin UI nor an API documented
 - features/microsoft-teams-phishing-detection-in-teams-messaging.md: last checked 8 days ago (re-check due)
-- features/microsoft-teams-pick-up-where-you-left-off-in-channels-on-desktop.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-pick-up-where-you-left-off-in-channels-on-desktop.md: control "Admin switch for opening channels at the last read message" has neither an admin UI nor an API documented
 - features/microsoft-teams-pick-up-where-you-left-off-in-channels-on-desktop.md: low confidence, roadmap text only
 - features/microsoft-teams-pinch-to-zoom-in-on-shared-screens.md: control "Switch for pinch-to-zoom on shared screens" has neither an admin UI nor an API documented
@@ -891,9 +891,7 @@ Independent check: 658 verified, 1416 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-presenter-joins-townhalls-via-dial-in.md: control "Presenter dial-in to town halls, as a setting of its own" has neither an admin UI nor an API documented
 - features/microsoft-teams-prevent-presence-transition-to-do-not-disturb-setting-when-screen-sharing.md: control "Admin-side switch for the presenting Do not disturb opt-out" has neither an admin UI nor an API documented
 - features/microsoft-teams-preview-changes-before-sending-content-live-in-manage-what-attendees-see.md: control "Admin control over Manage what attendees see and its On with preview mode" has neither an admin UI nor an API documented
-- features/microsoft-teams-private-channels-increased-limits-and-transition-to-group-complianc-500380.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-private-channels-increased-limits-and-transition-to-group-complianc-500380.md: control "Tenant-wide switch to defer or opt out of the private channel migration" has neither an admin UI nor an API documented
-- features/microsoft-teams-private-channels-increased-limits-and-transition-to-group-compliance.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-private-channels-increased-limits-and-transition-to-group-compliance.md: control "Tenant-wide switch to defer or opt out of the private channel migration" has neither an admin UI nor an API documented
 - features/microsoft-teams-pro-management-portal-analytics-and-reports-design-refresh.md: control "Delaying or opting out of the refreshed Analytics & Reports experience" has neither an admin UI nor an API documented
 - features/microsoft-teams-profanity-filter-is-disabled-by-default-for-captions.md: last checked 8 days ago (re-check due)
@@ -913,9 +911,7 @@ Independent check: 658 verified, 1416 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-recently-used-emojis-sync-across-devices.md: low confidence, roadmap text only
 - features/microsoft-teams-refresh-your-deck-without-resharing.md: control "Separate switch for refreshing a shared PowerPoint Live deck" has neither an admin UI nor an API documented
 - features/microsoft-teams-refresh-your-deck-without-resharing.md: low confidence, roadmap text only
-- features/microsoft-teams-report-a-message-or-an-external-user-for-security-concern-in-gov-clouds.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-report-a-security-concern-in-meetings.md: last checked 8 days ago (re-check due)
-- features/microsoft-teams-report-external-users-for-security-concerns-in-teams.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-report-suspicious-guest-invitations.md: control "A switch for guest-invitation reporting separate from Report a security concern" has neither an admin UI nor an API documented
 - features/microsoft-teams-resizable-gallery-in-teams-meetings-528930.md: control "Whether users can resize the meeting video gallery while content is shared" has neither an admin UI nor an API documented
 - features/microsoft-teams-resizable-gallery-in-teams-meetings-528930.md: low confidence, roadmap text only
@@ -932,11 +928,9 @@ Independent check: 658 verified, 1416 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-school-connection-providing-access-to-parents-via-their-phone-number.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-scoped-search-for-sharepoint-app-in-teams-viva-connections.md: control "Tenant or user switch for scoped search inside the SharePoint app" has neither an admin UI nor an API documented
 - features/microsoft-teams-screen-and-window-sharing-on-mac-via-macos-native-experience.md: control "Tenant or policy switch for the native macOS sharing experience" has neither an admin UI nor an API documented
-- features/microsoft-teams-search-in-quick-sharing-experience.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-search-in-quick-sharing-experience.md: control "Whether the quick sharing search is available to users" has neither an admin UI nor an API documented
 - features/microsoft-teams-search-in-quick-sharing-experience.md: low confidence, roadmap text only
 - features/microsoft-teams-searchable-keyboard-shortcuts-from-the-dialog-in-teams.md: control "Tenant-wide or per-user switch for the keyboard shortcuts dialog and its search" has neither an admin UI nor an API documented
-- features/microsoft-teams-see-more-messages-on-mobile.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-see-more-messages-on-mobile.md: control "Whether users get the new mobile message layout or keep the current one" has neither an admin UI nor an API documented
 - features/microsoft-teams-see-more-messages-on-mobile.md: low confidence, roadmap text only
 - features/microsoft-teams-see-two-shared-screens-side-by-side-in-teams-rooms.md: control "Room or tenant switch for showing two screen shares side by side on Teams Rooms on Android" has neither an admin UI nor an API documented
@@ -947,7 +941,6 @@ Independent check: 658 verified, 1416 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-select-multiple-messages-to-forward.md: low confidence, roadmap text only
 - features/microsoft-teams-set-and-manage-meeting-timers-in-teams-rooms-on-windows.md: control "Per-room or tenant switch for the shared meeting timer" has neither an admin UI nor an API documented
 - features/microsoft-teams-set-new-ringtones-in-teams-mobile.md: control "Tenant or policy setting for which ringtones users can choose on Teams mobile" has neither an admin UI nor an API documented
-- features/microsoft-teams-share-file-in-chat-with-external-users.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-share-key-moments-from-your-large-events-with-event-highlights.md: control "Whether organisers can create Event Highlights (a setting specific to this feature)" has neither an admin UI nor an API documented
 - features/microsoft-teams-share-key-moments-from-your-large-events-with-event-highlights.md: low confidence, roadmap text only
 - features/microsoft-teams-share-reactions-at-events-with-up-to-100-000-attendees.md: last checked 8 days ago (re-check due)
@@ -959,11 +952,8 @@ Independent check: 658 verified, 1416 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-sharing-recap-access.md: control "Whether recording and transcript owners can grant access through the recap link" has neither an admin UI nor an API documented
 - features/microsoft-teams-short-meeting-url.md: control "Which format Teams uses for meeting join links (short or long)" has neither an admin UI nor an API documented
 - features/microsoft-teams-show-your-shared-content-on-both-room-displays.md: control "Whether HDMI content is shown on both displays in Teams Rooms on Android" has neither an admin UI nor an API documented
-- features/microsoft-teams-simplified-controls-to-manage-external-collaboration.md: last checked 9 days ago (re-check due)
-- features/microsoft-teams-simplified-teams-app-bar-to-create-a-cleaner-and-more-focused-experience.md: related "microsoft-teams-app-deployment-in-teams-admin-center" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-teams-simplified-teams-app-bar-to-create-a-cleaner-and-more-focused-experience.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-simplified-teams-app-bar-to-create-a-cleaner-and-more-focused-experience.md: control "Whether users can hide the Teams desktop app bar" has neither an admin UI nor an API documented
-- features/microsoft-teams-slash-commands-for-apps.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-slash-commands-for-apps.md: control "Tenant or policy switch for the slash command menu and targeted messages to agents" has neither an admin UI nor an API documented
 - features/microsoft-teams-specify-who-has-control-of-production-tools-in-teams-meetings-and-events.md: control "Whether organisers can use the production tools option (tenant switch or default)" has neither an admin UI nor an API documented
 - features/microsoft-teams-spoken-language-detection-is-now-automatic.md: control "Whether spoken language is detected automatically or chosen by hand" has neither an admin UI nor an API documented
@@ -975,7 +965,6 @@ Independent check: 658 verified, 1416 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-support-for-powerpoint-live-within-cloud-video-interop-cvi.md: control "Whether CVI room devices receive PowerPoint Live still images" has neither an admin UI nor an API documented
 - features/microsoft-teams-teams-admin-center-single-pane-for-monitoring-and-troubleshooting-for-meet.md: control "Tenant-wide switch to turn the organisation-wide Meetings & Calls pages on or off" has neither an admin UI nor an API documented
 - features/microsoft-teams-teams-button-support-on-multiple-connected-peripheral-devices.md: control "Whether Teams responds to the Teams button on every connected certified peripheral" has neither an admin UI nor an API documented
-- features/microsoft-teams-teams-events-attendance-and-engagement-report-policy.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-teams-phone-call-transfer-improvements.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-teams-phone-call-transfer-improvements.md: control "Whether the new desktop transfer workflow and transfer suggestions are available, per tenant or per user" has neither an admin UI nor an API documented
 - features/microsoft-teams-teams-phone-user-multi-line.md: last checked 8 days ago (re-check due)
@@ -992,32 +981,23 @@ Independent check: 658 verified, 1416 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-together-mode-new-flow.md: control "Whether Together mode or its new flow is available to users" has neither an admin UI nor an API documented
 - features/microsoft-teams-town-hall-media-optimization-for-vdi-attendees.md: control "Separate switch for town hall attendee offloading in VDI" has neither an admin UI nor an API documented
 - features/microsoft-teams-troubleshoot-meetings-and-calls-with-automatic-issue-identification-and-re.md: last checked 8 days ago (re-check due)
-- features/microsoft-teams-turn-meeting-discussions-into-powerpoint-presentations-with-facilitator.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-turn-meeting-discussions-into-powerpoint-presentations-with-facilitator.md: control "Separate switch for Facilitator's PowerPoint deck creation" has neither an admin UI nor an API documented
 - features/microsoft-teams-unblock-users-to-send-message-while-file-is-uploading-in-the-background.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-unblock-users-to-send-message-while-file-is-uploading-in-the-background.md: control "A tenant or policy switch for background file uploads in Teams" has neither an admin UI nor an API documented
 - features/microsoft-teams-unified-attachment-flow-on-teams-mobile.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-unified-attachment-flow-on-teams-mobile.md: control "Tenant or per-user switch for the unified attach picker in Teams for Android" has neither an admin UI nor an API documented
-- features/microsoft-teams-update-user-labels-to-show-familiarity-with-external-users.md: last checked 9 days ago (re-check due)
-- features/microsoft-teams-update-user-labels-to-show-familiarity-with-external-users.md: control "Whether Trust Indicator badges and the compose-box banner are shown" has neither an admin UI nor an API documented
-- features/microsoft-teams-updated-header-and-dashboard-for-chats-and-channels-on-mobile.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-updated-header-and-dashboard-for-chats-and-channels-on-mobile.md: control "Whether users get the redesigned mobile chat and channel header and dashboard" has neither an admin UI nor an API documented
-- features/microsoft-teams-upgraded-call-history-in-teams-calls-app.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-upgraded-call-history-in-teams-calls-app.md: control "Switch to turn the upgraded call history on or off for a tenant or user" has neither an admin UI nor an API documented
 - features/microsoft-teams-upload-custom-backgrounds-for-teams-events.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-upload-custom-backgrounds-for-teams-events.md: control "Whether organisers and presenters can upload custom backgrounds in Manage what attendees see" has neither an admin UI nor an API documented
 - features/microsoft-teams-usability-and-privacy-improvements-for-live-captions-and-live-transcript-i.md: control "Admin setting for caption scrolling, transcript panel auto-open and the switch-to-captions banner" has neither an admin UI nor an API documented
-- features/microsoft-teams-user-reported-security-signals-in-teams-admin-center.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-user-uploaded-custom-background-images-for-the-new-vdi-solution-for-micros.md: control "VDI-only switch for user-uploaded backgrounds" has neither an admin UI nor an API documented
 - features/microsoft-teams-video-recap-in-teams.md: control "Setting that turns off video recap alone, leaving the rest of intelligent recap on" has neither an admin UI nor an API documented
 - features/microsoft-teams-view-files-and-conversations-side-by-side.md: control "Admin setting for the side-by-side file and conversation view" has neither an admin UI nor an API documented
 - features/microsoft-teams-voice-and-face-enrollment-dashboard-for-admins.md: last checked 8 days ago (re-check due)
-- features/microsoft-teams-voice-phishing-detection-for-external-calls.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-voice-tethering.md: control "Whether voice tethering or Sign Language Mode is available to users" has neither an admin UI nor an API documented
 - features/microsoft-teams-voice-tethering.md: low confidence, roadmap text only
-- features/microsoft-teams-workflow-to-automatically-add-tag-members-to-relevant-channels.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-workflow-to-automatically-add-tag-members-to-relevant-channels.md: control "Tenant switch for the Join member to channel template alone" has neither an admin UI nor an API documented
-- features/microsoft-teams-workplace-check-in-via-wi-fi-allows-easy-coordination-in-the-office.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-workplace-check-in-via-wi-fi-allows-easy-coordination-in-the-office.md: control "Admin view of users' check-in locations or history" has neither an admin UI nor an API documented
 - features/microsoft-viva-access-management-for-copilot-analytics.md: control "Copilot Analytics access policies, permission sets and partitions in the new Access Management experience" has neither an admin UI nor an API documented
 - features/microsoft-viva-agent-metrics-for-custom-reporting-in-insights-analyst-workbench.md: control "A switch for the agent query alone" has neither an admin UI nor an API documented
@@ -1030,7 +1010,6 @@ Independent check: 658 verified, 1416 verified with gaps, 0 awaiting correction 
 - features/microsoft-viva-copilot-analytics-agent-dashboard.md: last checked 15 days ago (re-check due)
 - features/microsoft-viva-copilot-analytics-agent-dashboard.md: roadmap record modified 2026-12-11T23:02:19, briefing based on 2026-10-05T23:03:05
 - features/microsoft-viva-copilot-analytics-copilot-configuration-insights-in-the-copilot-dashboard-r.md: control "Separate switch for the Readiness page recommendation cards" has neither an admin UI nor an API documented
-- features/microsoft-viva-copilot-analytics-copilot-usage-snapshot-pbi-at-day-level-with-fresh-data.md: last checked 9 days ago (re-check due)
 - features/microsoft-viva-copilot-analytics-export-metrics-from-agent-dashboard.md: last checked 16 days ago (re-check due)
 - features/microsoft-viva-copilot-analytics-export-metrics-from-agent-dashboard.md: roadmap record modified 2026-12-11T23:02:19, briefing based on 2026-12-09T00:12:07
 - features/microsoft-viva-copilot-analytics-highlights-on-copilot-adoption-from-viva-engage.md: control "Switch for the Viva Engage highlights view on its own" has neither an admin UI nor an API documented
@@ -1039,7 +1018,6 @@ Independent check: 658 verified, 1416 verified with gaps, 0 awaiting correction 
 - features/microsoft-viva-copilot-analytics-onboarding-emails-for-leaders.md: control "Whether leader onboarding emails for the Copilot Dashboard are sent" has neither an admin UI nor an API documented
 - features/microsoft-viva-copilot-analytics-power-user-insights-in-copilot-dashboard.md: control "Separate switch for the power user insight" has neither an admin UI nor an API documented
 - features/microsoft-viva-copilot-dashboard-benchmarks.md: control "Tenant-wide switch for benchmarks alone" has neither an admin UI nor an API documented
-- features/microsoft-viva-copilot-dashboard-broader-access-to-m365-copilot-chat-insights.md: last checked 9 days ago (re-check due)
 - features/microsoft-viva-copilot-dashboard-enhanced-scope-drilldown.md: control "Separate switch for the indirect-group drilldown" has neither an admin UI nor an API documented
 - features/microsoft-viva-copilot-dashboard-trendline-additions.md: control "Separate switch for the weekly and monthly trendlines" has neither an admin UI nor an API documented
 - features/microsoft-viva-copilot-enhanced-topic-assignment.md: control "Separate switch for Copilot-enhanced topic assignment" has neither an admin UI nor an API documented
@@ -1066,8 +1044,6 @@ Independent check: 658 verified, 1416 verified with gaps, 0 awaiting correction 
 - features/microsoft-viva-hide-a-user-s-messages-in-viva-engage.md: low confidence, roadmap text only
 - features/microsoft-viva-inline-images-in-discussion-posts.md: control "Tenant-wide switch for inline images in discussion posts" has neither an admin UI nor an API documented
 - features/microsoft-viva-inline-images-in-discussion-posts.md: low confidence, roadmap text only
-- features/microsoft-viva-insights-and-copilot-analytics-in-gcc-and-gcc-high.md: last checked 9 days ago (re-check due)
-- features/microsoft-viva-insights-for-github-copilot-spend-and-usage.md: last checked 9 days ago (re-check due)
 - features/microsoft-viva-insights-new-copilot-metrics-available.md: last checked 8 days ago (re-check due)
 - features/microsoft-viva-interactive-insights-in-the-a365-business-analytics-app.md: control "Enabling Interactive insights outside Frontier and enabling file uploads" has neither an admin UI nor an API documented
 - features/microsoft-viva-list-based-forms-card-for-viva-connections-dashboard.md: control "Tenant-wide switch for the Forms dashboard card" has neither an admin UI nor an API documented
@@ -1076,7 +1052,6 @@ Independent check: 658 verified, 1416 verified with gaps, 0 awaiting correction 
 - features/microsoft-viva-new-post-creation-experience-in-viva-enage.md: control "Tenant switch for the redesigned post creation experience" has neither an admin UI nor an API documented
 - features/microsoft-viva-news-ai-audio-briefing-in-connections-mobile.md: control "Tenant-wide or per-user switch for the AI audio briefing of top news" has neither an admin UI nor an API documented
 - features/microsoft-viva-news-ai-audio-briefing-in-connections-mobile.md: low confidence, roadmap text only
-- features/microsoft-viva-organizational-data-in-m365-is-now-available-in-gcc-moderate.md: last checked 9 days ago (re-check due)
 - features/microsoft-viva-organizers-reply-privately-to-individuals.md: control "Whether organisers can reply privately in Engage events (tenant or community switch)" has neither an admin UI nor an API documented
 - features/microsoft-viva-organizers-reply-privately-to-individuals.md: low confidence, roadmap text only
 - features/microsoft-viva-recent-feed-in-viva-engage.md: control "Whether the Recent feed is available, and which Home feed users see first" has neither an admin UI nor an API documented
@@ -2129,7 +2104,6 @@ Independent check: 658 verified, 1416 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-test-your-microphone-before-you-join.md: orphan (no inbound related links)
 - features/microsoft-teams-together-mode-new-flow.md: orphan (no inbound related links)
 - features/microsoft-teams-unified-attachment-flow-on-teams-mobile.md: orphan (no inbound related links)
-- features/microsoft-teams-update-user-labels-to-show-familiarity-with-external-users.md: orphan (no inbound related links)
 - features/microsoft-teams-usability-and-privacy-improvements-for-live-captions-and-live-transcript-i.md: orphan (no inbound related links)
 - features/microsoft-teams-user-uploaded-custom-background-images-for-the-new-vdi-solution-for-micros.md: orphan (no inbound related links)
 - features/microsoft-teams-view-and-manage-auto-attendant-shared-voicemails-directly-in-the-queues-ap.md: orphan (no inbound related links)
@@ -2152,7 +2126,6 @@ Independent check: 658 verified, 1416 verified with gaps, 0 awaiting correction 
 - features/microsoft-viva-feature-conversations-to-all-network-members.md: orphan (no inbound related links)
 - features/microsoft-viva-glint-ai-generated-survey-insights-with-copilot-highlights.md: orphan (no inbound related links)
 - features/microsoft-viva-insights-and-copilot-analytics-in-dod.md: orphan (no inbound related links)
-- features/microsoft-viva-insights-for-github-copilot-spend-and-usage.md: orphan (no inbound related links)
 - features/microsoft-viva-list-based-forms-card-for-viva-connections-dashboard.md: orphan (no inbound related links)
 - features/microsoft-viva-manage-gdpr-requests-in-engage-admin-center.md: orphan (no inbound related links)
 - features/microsoft-viva-new-overview-experience-in-agent-dashboard.md: orphan (no inbound related links)

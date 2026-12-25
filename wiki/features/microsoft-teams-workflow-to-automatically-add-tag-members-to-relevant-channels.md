@@ -132,17 +132,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 6
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "verified-with-gaps"
+  date: "2026-12-25"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 72
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "b94c3c8178f49daa694bdb9aa58621ba"
 ---
@@ -236,4 +238,10 @@ The Teams admin center needs the Teams Administrator role. Creating tenant-level
 risk: Low. Microsoft's notice MC1540351 says nothing runs until someone in a team configures the template, and it covers only channels that all team members can access by default.
 cost: Low. The only cost the sources show is admin and team-owner time; the licence and connectors the template needs are not yet published.
 impact: Low. Team owners who set the template up and members added to the tag notice it; nothing changes for anyone else by default, according to MC1540351.
+-->
+
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist tells readers to check tag sizes, but no controls row covers checking tag membership or size. | Found: After rollout: "Check tag sizes against the 200-member tag limit for groups that grow." The table covers app availability, connector classification, tag-management permissions and a template-specific tenant switch, but not checking tag sizes. | Fix: Remove the After rollout bullet 'Check tag sizes against the 200-member tag limit for groups that grow.' It has no corresponding controls row; this correction does not add a row.
 -->

@@ -114,15 +114,17 @@ changes:
     note: "Corrected the GCC High G5 statements: Microsoft dates removal of the extra G5 requirement to mid-November through early December 2026, so the page no longer says G5 is still needed."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 87
+  claims: 89
+  confirmed: 89
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -230,9 +232,10 @@ cost: Medium. Access rests on Microsoft 365 Copilot or Viva Insights licences.
 impact: Medium. Analysts, leaders and Insights admins in GCC and GCC High tenants with eligible licences notice most; the roadmap also says eligible users see updated Insights app features.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / availability: The Copilot service description says a limited set of core Copilot Analytics metrics is currently available in GCC. | Found: Copilot Analytics in Viva Insights: A limited set of core metrics is currently available in GCC. | Fix: After the availability comparison, add: 'The Copilot in Viva overview still says the Copilot Dashboard is unavailable in national/regional deployments including US Government clouds, another discrepancy with the supported-environments table.' Cite https://learn.microsoft.com/viva/copilot/viva-copilot-overview#microsoft-copilot-dashboard-in-viva-insights, which states: 'The Microsoft Copilot Dashboard is currently not available for national/regional cloud deployments including but not limited to Microsoft’s U.S. Government clouds and Office 365 operated by 21Vianet.' | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [supported, minor] controls[0].api; Governance controls table / command: Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId "Viva Insights web app" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone creates the tenant-wide disabling policy. | Found: Example: Turn off the Viva Insights web app for all users in your tenant ModuleId : VivaInsights FeatureId : Viva Insights web app Name : DisableFeatureForAll IsFeatureEnabled : false Everyone | Fix: Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy to sources as 'Add-VivaModuleFeaturePolicy'. That reference confirms the Exchange Online module, the printed parameters, the Everyone switch and the false value used by both command rows; the settings page supplies this feature's values. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] What's changing: service description comparison / availability: The Copilot service description says a limited set of core Copilot Analytics metrics is available in GCC. | Found: Copilot Analytics in Viva Insights: A limited set of core metrics is currently available in GCC. | Fix: After the availability comparison, add: 'The Copilot in Viva overview separately says the Copilot Dashboard is not available in national/regional deployments including US Government clouds, another discrepancy with the supported-environments table.' Cite https://learn.microsoft.com/viva/copilot/viva-copilot-overview#microsoft-copilot-dashboard-in-viva-insights, which states: 'The Microsoft Copilot Dashboard is currently not available for national/regional cloud deployments including but not limited to Microsoft’s U.S. Government clouds and Office 365 operated by 21Vianet.' | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] controls[0].api; Governance controls table / command: Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId "Viva Insights web app" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone creates the tenant-wide disabling policy. | Found: Example: Turn off the Viva Insights web app for all users in your tenant ModuleId : VivaInsights FeatureId : Viva Insights web app Name : DisableFeatureForAll IsFeatureEnabled : false Everyone | Fix: Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy to sources as 'Add-VivaModuleFeaturePolicy'. Its Exchange Online reference confirms the command and its printed parameters; the already-cited settings page supplies the web app's feature values. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] controls[1].api; Governance controls table / command: Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AnalystReportPublish -Name <policy name> -IsFeatureEnabled $false -Everyone creates an all-user policy disabling analyst publishing. | Found: use the Add-VivaModuleFeaturePolicy PowerShell cmdlet to create an access policy for the feature. If you want to disable the feature for all users, use the -Everyone parameter instead. | Fix: Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy to sources as 'Add-VivaModuleFeaturePolicy'. That reference confirms the printed parameters and false value; the already-cited Publish reports page confirms ModuleID VivaInsights and FeatureId AnalystReportPublish. | Source: https://learn.microsoft.com/viva/manage-access-policies
 -->

@@ -108,15 +108,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 95
+  claims: 97
+  confirmed: 96
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -220,8 +222,8 @@ cost: Low. Teams comes with qualifying Microsoft 365 offerings or a standalone S
 impact: Low. Only administrators with a Teams admin center reporting role open the report; it lists what users have already reported.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks the reader to check the Defender Submissions view, but that view has no corresponding controls-table row. | Found: compare it with the User reported tab on the Defender portal's Submissions page ... The table covers the TAC report, two Teams reporting settings and the Defender monitoring toggle, not the Submissions view. | Fix: The At rollout comparison against Actions & submissions > Submissions > User reported has no controls-table row. Remove the clause beginning 'and compare it with' from that bullet, including its Defender link; retain the instruction to run the Teams report.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The rollout checklist asks administrators to compare the Defender Submissions view without a matching controls-table row. | Found: compare it with the User reported tab on the Defender portal's Submissions page ... The controls table covers the TAC report, two Teams reporting settings and the Defender monitoring toggle, not the Submissions view. | Fix: Remove the clause beginning 'and compare it with' from the first At rollout bullet, including its Defender link. Retain the instruction to run User reported security submissions for Chats and channels over Last 30 days.
 -->

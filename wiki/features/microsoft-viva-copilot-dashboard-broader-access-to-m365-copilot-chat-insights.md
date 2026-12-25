@@ -115,15 +115,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 108 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 100
+  claims: 108
+  confirmed: 108
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -223,10 +225,11 @@ cost: Low. Microsoft Learn says the dashboard is available to any business or en
 impact: Low. The people who notice are dashboard viewers: Global Administrators (in PIM-enabled tenants they might need to be added explicitly), users an admin has granted access, delegates and, in qualifying large tenants, automatically enabled senior leaders.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Upgrade path / licensing: The dashboard page lists agent insights for tenants with at least 50 Copilot licences or at least 50 Viva Insights licences. | Found: Tenants with at least 50 Copilot licenses or at least 50 Viva Insights licenses also have access to agent-related insights | Fix: Append to the upgrade-path bullet: 'The Copilot Analytics introduction separately says the Agent Dashboard requires at least 50 Microsoft Copilot licences and agent activity.' Cite https://learn.microsoft.com/viva/insights/copilot-analytics-introduction#how-to-access-and-set-up-the-agent-dashboard. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
-- [supported, minor] controls[1].note; Scope: Roles / role: The dashboard settings page assigns management of web-app access to the AI Administrator. | Found: Manage access to the Viva Insights web app for individual users and groups Applies to: AI Administrator | Fix: Append to controls[1].note: 'The dashboard settings page names the AI Administrator; the feature access management table lists Global admin for the Viva Insights web app.' The conflicting table is at https://learn.microsoft.com/viva/feature-access-management. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [supported, minor] Scope: Clouds / availability: The dashboard page says many Copilot Dashboard features are available in GCC. | Found: Many Microsoft Copilot Dashboard features are available in Government Community Cloud (GCC) environments in addition to Worldwide Multi-tenant environments. | Fix: Append to the Clouds bullet: 'The Viva Copilot overview separately says the Copilot Dashboard is not available in national or regional clouds, including U.S. Government clouds; the Microsoft pages disagree.' Cite https://learn.microsoft.com/viva/copilot/viva-copilot-overview#microsoft-copilot-dashboard-in-viva-insights. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
+- [supported, minor] Cost and licensing: Upgrade path / licensing: The dashboard page lists agent-related insights for tenants with at least 50 Copilot licences or at least 50 Viva Insights licences. | Found: Tenants with at least 50 Copilot licenses or at least 50 Viva Insights licenses also have access to agent-related insights | Fix: Append to the upgrade-path bullet: 'The Copilot Analytics introduction separately says the Agent Dashboard requires at least 50 Microsoft Copilot licences and agent activity.' Cite https://learn.microsoft.com/viva/insights/copilot-analytics-introduction#how-to-access-and-set-up-the-agent-dashboard. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
+- [supported, minor] Why it matters; Scope: Population / behaviour: The Copilot Chat view reports active users of the free, web-based Copilot Chat app. | Found: The **Copilot Chat** filter shows insights only for employees who are active users of the free, web-based Copilot Chat app. | Fix: Append to Scope's Population bullet: 'The same dashboard page's Metrics FAQ separately says usage is only reported for Copilot-licensed employees, which conflicts with its Copilot Chat filter description and introductory note about users without a Copilot licence.' Cite https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard#faqs. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
+- [supported, minor] controls[1].note; Scope: Roles; Risk assessment: Security & identity / role: The dashboard settings page assigns management of web-app access to the AI Administrator. | Found: ## Manage access to the Viva Insights web app for individual users and groups *Applies to: AI Administrator* | Fix: Append to controls[1].note: 'The dashboard settings page names the AI Administrator; the feature access management table lists Global admin for the Viva Insights web app.' The table is at https://learn.microsoft.com/viva/feature-access-management. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] Scope: Clouds / availability: The dashboard page separately says many Copilot Dashboard features are available in GCC. | Found: Many Microsoft Copilot Dashboard features are available in Government Community Cloud (GCC) environments in addition to Worldwide Multi-tenant environments. | Fix: Append to the Clouds bullet: 'The Viva Copilot overview separately says the Copilot Dashboard is not available in national or regional clouds, including U.S. Government clouds; the Microsoft pages disagree.' Cite https://learn.microsoft.com/viva/copilot/viva-copilot-overview#microsoft-copilot-dashboard-in-viva-insights. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
 -->

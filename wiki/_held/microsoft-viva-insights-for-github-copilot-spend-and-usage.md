@@ -120,18 +120,20 @@ changes:
     note: "Corrected: Cost and licensing now gives the Copilot Analytics introduction's Consumption Dashboard prerequisite of at least 50 Microsoft Copilot licenses alongside the roles, instead of saying access is by role only."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "held"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 76
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "cce6c053d247b2e71d9008df6e611776"
 ---
 
@@ -231,4 +233,13 @@ Microsoft Learn documents no PowerShell or API equivalent for Manager settings o
 risk: Medium. Consumption insights are enabled for managers by default, but Learn says the GitHub public preview must be enabled in Privacy settings; once it is, managers get team-scoped figures on developers' GitHub Copilot use and spend, inside existing Viva Insights privacy thresholds and access settings that an administrator needs to review.
 cost: Low. The dashboard reports GitHub AI Credits that GitHub bills; the Viva Insights web app needs applicable Viva Insights licensing, and no licence requirement specific to the GitHub page is published, so the known cost of this change is admin time on access settings.
 impact: Medium. Enabled people managers, Insights Analysts with global partition access and Global Administrators notice the new page; developers are the people measured.
+-->
+
+<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[3].api / absence: No automation is documented for which users and groups can open the Viva Insights web app. | Found: The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level ... ModuleId : VivaInsights FeatureId : Viva Insights web app Name : DisableFeatureForAll IsFeatureEnabled : false Everyone | Fix: Set controls[3].api to kind powershell, call 'Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId "Viva Insights web app" -Name DisableFeatureForUsers -IsFeatureEnabled $false -UserIds <users>', docs https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy. Add to its note: 'This policy disables web-app access for specified users; use -GroupIds for groups.' The reference documents both parameters. This is an access gate, not a command to add members to the UI access list. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[3].ui / admin-path: Individual users are added through Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > Add. | Found: Under Microsoft Copilot Dashboard, select Manage access settings for Microsoft Copilot Dashboard. ... At the top, select Users. Search for the people you'd like to add, and select them from the list. ... select Add. | Fix: Keep the individual-user path. Add to controls[3].note: 'To add groups, select Groups instead of Users, select the groups, then Add.' The row claims both users and groups, whereas its printed route is the individual-user route. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] controls[4].ui / admin-path: Web-app feature-access policies are configured through Microsoft 365 admin center > Settings > Viva > Settings > Manage feature access > Create a policy > Access setting. | Found: Select Viva from the settings menu. ... Settings ... Manage feature access. ... Create a policy. ... select the app and feature ... Access setting ... On or Off ... Everyone or Specific people and groups | Fix: Replace controls[4].ui.path with 'Settings > Viva > Settings > Manage feature access > Create a policy > Viva Insights > Viva Insights web app > Access setting'. The existing note correctly supplies the app and feature selection, but the route should include them. | Source: https://learn.microsoft.com/viva/control-access-admin-center
 -->

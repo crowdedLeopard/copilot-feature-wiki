@@ -94,15 +94,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 62
+  confirmed: 61
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -203,10 +205,10 @@ cost: Low. The only cost the sources show is admin time to triage reports; Learn
 impact: Medium. Every user in a messaging policy that allows it sees new report options, and security admins gain a report queue to review and act on.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: final sentence / behaviour: The roadmap is the later statement of plan relative to the conflicting Learn guidance. | Found: Searched: 569609 report government rollout November 2026; read roadmap modified 2026-11-12 and Learn submissions-teams updated 2026-12-05, teams-reporting-reference updated 2026-12-09. No evidence dates the conflicting passages before the roadmap. | Fix: Replace 'Both are reported here as written; the roadmap is the later statement of plan.' with 'Both are reported here as written; the roadmap states the Government-cloud rollout plan.' The current article revision dates do not establish which conflicting statement is newer.
+- [unsupported, major] What's changing: final sentence / behaviour: The roadmap is the later statement of plan relative to the conflicting Learn guidance. | Found: Searched: "569609" government Teams reporting rollout. Read roadmap modified 2026-11-12 and Learn metadata: submissions-teams updated 2026-12-05; teams-reporting-reference updated 2026-12-09. No evidence establishes that the conflicting passages predate the roadmap. | Fix: Replace 'Both are reported here as written; the roadmap is the later statement of plan.' with 'Both are reported here as written; the roadmap states the Government-cloud rollout plan.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support; Governance controls: final paragraph / behaviour: The Defender portal supports user-reported Teams messages. | Found: **Teams message** (Defender for Office 365 Plan 2 only; currently in Preview). | Fix: Add to the Defender-portal discussion: 'The Submissions page documentation labels Teams-message submissions as preview.' Cite https://learn.microsoft.com/defender-office-365/submissions-admin#admin-options-for-user-reported-messages. Preserve the existing explanation that Microsoft's licensing pages differ. | Source: https://learn.microsoft.com/defender-office-365/submissions-admin
+- [supported, minor] Risk assessment: Change & support; Governance controls / behaviour: The Defender portal supports user-reported Teams messages. | Found: Teams message (Defender for Office 365 Plan 2 only; currently in Preview). | Fix: Add to the Defender-portal discussion: 'The Submissions page documentation labels Teams-message submissions as preview.' Cite https://learn.microsoft.com/defender-office-365/submissions-admin#admin-options-for-user-reported-messages. Preserve the explanation that Microsoft's licensing pages differ. | Source: https://learn.microsoft.com/defender-office-365/submissions-admin
 -->
