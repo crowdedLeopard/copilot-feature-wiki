@@ -121,15 +121,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 93
-  confirmed: 92
+  claims: 94
+  confirmed: 93
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -240,9 +242,10 @@ cost: Variable. Learn says Work IQ API use is paid through a usage-based model t
 impact: Low. Developers and the administrators who enable Work IQ and billing notice it first; end users meet it only through apps that developers build.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Change & support / record: Both roadmap target months have passed, described relative to today (22 November 2026). | Found: "targetDate": "July CY2026", "previewDate": "June CY2026", "status": "In development" | Fix: Replace 'Both target months are earlier than today (22 November 2026)' with 'Both target months have passed as of 17 December 2026'. The target comparison is correct, but the stated date for today is outdated.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every monitoring control the governance checklist tells readers to review has a corresponding controls-table row. | Found: Review the Consumption view in Cost management by spending policy, user, group, agent or service ... Table rows cover spending limits, Work IQ enablement and app consent, not the Consumption view. | Fix: Remove the checklist bullet 'Review the Consumption view in Cost management by spending policy, user, group, agent or service to see what Work IQ API calls cost.' It names a monitoring control absent from the table; do not add a row as part of this correction.
+- [supported, minor] What's changing; Risk assessment: Change & support / record: Both target months have passed, described relative to today (22 November 2026). | Found: "targetDate": "July CY2026", "previewDate": "June CY2026", "status": "In development" | Fix: Replace 'Both target months are earlier than today (22 November 2026)' with 'Both target months have passed as of 25 December 2026'. The target comparison is correct, but the date labelled today is stale.
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope: Users and licences / licensing: Work IQ API access is independent of Microsoft 365 Copilot licensing. | Found: Work IQ API access is independent of Microsoft 365 Copilot licensing and available through usage-based billing. | Fix: Keep the cited general Work IQ licensing statement. Add: 'The Work IQ Foundry quickstart separately lists a Microsoft 365 Copilot licence for each user who calls Work IQ through a Foundry agent; confirm that integration's prerequisite before deployment.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/quickstart/foundry. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The Consumption monitoring control named in the checklist has a corresponding controls-table row. | Found: Review the Consumption view in Cost management by spending policy, user, group, agent or service ... Table rows cover spending limits, Work IQ enablement and app consent, not the Consumption view. | Fix: Remove the checklist bullet 'Review the Consumption view in Cost management by spending policy, user, group, agent or service to see what Work IQ API calls cost.' It names a monitoring control absent from the table; do not add a row as part of this correction.
 -->

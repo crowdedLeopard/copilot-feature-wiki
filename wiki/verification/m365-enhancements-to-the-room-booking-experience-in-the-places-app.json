@@ -3,7 +3,7 @@
   "roadmapId": 547829,
   "title": "Microsoft Places: room booking in the Places app redesigned to match desk booking",
   "status": "verified-with-gaps",
-  "date": "2026-12-17",
+  "date": "2026-12-25",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 67,
-    "confirmed": 67,
+    "claims": 79,
+    "confirmed": 79,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: its roadmap facts, room-booking licensing and documented controls are supported. Microsoft gives conflicting guidance about user-group scoping of Places app access; the briefing follows the cmdlet reference but should acknowledge the other guide.",
+  "summary": "The briefing passes: its roadmap facts, room-booking licensing and documented controls are supported. One minor correction is needed to acknowledge conflicting Microsoft guidance about scoping Places app access to specific users. The cited documentation opened successfully despite the pre-check's rate-limit responses.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Governance guidance; rationale: impact",
+      "where": "title; summary; What's changing; Governance guidance: At rollout; rationale: risk and impact",
       "type": "record",
-      "claim": "The Places app room-booking flow is being aligned with the desk-booking flow.",
+      "claim": "The Places app's room booking flow is being aligned with its desk booking flow.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We’re enhancing the room booking experience in the Places App to align with the desk booking flow and visuals.",
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing",
+      "where": "summary; What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "The room-booking visuals are being aligned with the desk-booking visuals.",
+      "claim": "The room booking visuals in the Places app are being aligned with desk booking visuals.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We’re enhancing the room booking experience in the Places App to align with the desk booking flow and visuals.",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes this as unifying the booking experience across rooms and desks.",
+      "claim": "The roadmap says the change unifies the booking experience across rooms and desks.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This unifies the booking experience across rooms and desks.",
@@ -59,7 +59,7 @@
     },
     {
       "n": 4,
-      "where": "front matter: status; What's changing; Why it matters; Scope",
+      "where": "front matter: status; What's changing; Why it matters; Scope: Release",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
@@ -70,7 +70,7 @@
     },
     {
       "n": 5,
-      "where": "front matter: targetDate; What's changing; Scope",
+      "where": "front matter: targetDate; What's changing; Scope: Release",
       "type": "record",
       "claim": "The roadmap target is June CY2026.",
       "status": "supported",
@@ -81,7 +81,18 @@
     },
     {
       "n": 6,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope: Release",
       "type": "record",
       "claim": "General Availability is a listed release phase.",
       "status": "supported",
@@ -91,8 +102,8 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope: Release",
       "type": "record",
       "claim": "Targeted Release is a listed release phase.",
       "status": "supported",
@@ -102,30 +113,8 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Desktop is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 9,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Web is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: clouds; What's changing; Scope: Cloud",
       "type": "record",
       "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
       "status": "supported",
@@ -135,219 +124,54 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: previewDate",
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "Desktop is a listed platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "Web is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: defaultState; What's changing; Why it matters",
+      "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated the redesigned room flow's default behaviour or whether everyone receives it on arrival.",
+      "claim": "Microsoft Learn does not yet describe this specific room booking redesign.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Places app room booking redesigned align desk flow 547829 rollout default previous experience switch. Read roadmap, Rooms, FAQ and Set-PlacesSettings; no redesign-specific arrival default found.",
+      "quote": "Searched: Microsoft Places new room booking experience app June 2026 enhancements flow documentation defer rollout. Opened Rooms, License requirements, Frequently Asked Questions and Places Administration Web App; none describes the redesign.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Room booking is included in the supported product licences rather than requiring a separate room-booking entitlement.",
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated what this redesigned room flow does on arrival, so its default state is unknown.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Core features\nThese features are available to all users with one of these plans.\nBook room and workspaces (also known as desk pools)",
+      "source": null,
+      "quote": "Searched: Microsoft Places room booking redesign desk booking flow visuals default rollout previous room booking disable switch. Read the roadmap, Rooms, Set-PlacesSettings and Places Administration Web App; no redesign-specific default is stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft lists booking rooms and workspaces among Places core features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Core features\nBook room and workspaces (also known as desk pools)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "Cost and licensing: Licence; Scope: Users",
-      "type": "licensing",
-      "claim": "Microsoft 365 Business Basic, Standard and Premium are supported user plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Users with one the following plans can access Microsoft Places:\nMicrosoft 365 Business Basic, Standard, Premium",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "Cost and licensing: Licence; Scope: Users",
-      "type": "licensing",
-      "claim": "Microsoft 365 or Office 365 E1, E3 and E5 are supported user plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft 365 or Office 365 (E1, E3, E5)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "Cost and licensing: Licence; Scope: Users",
-      "type": "licensing",
-      "claim": "A1, A3 and A5 are supported education plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft 365 or Office 365 for Education (A1, A3, A5)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "Cost and licensing: Licence; Scope: Users",
-      "type": "licensing",
-      "claim": "F1 and F3 are supported frontline-worker plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft 365 for frontline workers (F1, F3)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "Cost and licensing: Licence; Scope: Users",
-      "type": "licensing",
-      "claim": "Microsoft Teams Enterprise is a supported user plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft Teams Enterprise",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Cost and licensing: Licence; Scope: Users",
-      "type": "licensing",
-      "claim": "Microsoft Teams Essentials is a supported user plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft Teams Essentials",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Cost and licensing: Licence; Scope: Users",
-      "type": "licensing",
-      "claim": "Microsoft Teams standalone is a supported user plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft Teams standalone",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "front matter: cost; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Users can book rooms and workspaces without an additional licence, supporting cost none for this redesign.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions",
-      "quote": "Users can continue to book rooms and workspaces (also known as desk pools) without any additional license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "front matter: licensing.notes; Cost and licensing: Related paid features; rationale: cost",
-      "type": "licensing",
-      "claim": "Under the new licensing model, room autorelease requires a space licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Auto-release requires rooms and desks to have a space license",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "front matter: licensing.notes; Cost and licensing: Related paid features",
-      "type": "licensing",
-      "claim": "The supported room-autorelease space licences are Microsoft Teams Room, Microsoft Teams Shared Space and Microsoft Teams Shared Space – Single Space.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft Teams Room (\"MTR\")\nMicrosoft Teams Shared Space (\"MTSS\")\nMicrosoft Teams Shared Space – Single Space (\"MTSS-SS\")\nRoom | Autorelease | MTR, MTSS or MTSS-SS",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Cost and licensing: Related paid features",
-      "type": "licensing",
-      "claim": "Individual desk booking uses per-space licensing under the new model.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Individual desk booking shifts from a per-user to a per-space licensing model.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "front matter: licensing.notes; Cost and licensing: Related paid features; rationale: cost",
-      "type": "licensing",
-      "claim": "Customers who purchased Teams Premium before April 1, 2026 can continue using Places premium capabilities until renewal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions",
-      "quote": "Customers who purchased Teams Premium before April 1, 2026 can continue using Places premium capabilities until renewal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Cost and licensing: Related paid features",
-      "type": "licensing",
-      "claim": "The FAQ says Places premium features cease being included in Teams Premium after renewal and transition to per-space licensing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions",
-      "quote": "After renewal, Places premium features will no longer be included in Teams Premium and will transition to a per-space license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "The Places licence page names no room-booking meter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Places room booking pricing meter license. Read License requirements in full and FAQ Licensing; room booking is core and no booking meter is named.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing; Scope: Users; controls[0].governs",
-      "type": "availability",
-      "claim": "The Places app is available on the web and inside Outlook, Teams and the Microsoft 365 app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "The Microsoft Places app is available on the web, and on desktop and mobile as a connected app inside Outlook, Teams, and the Microsoft 365 app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Users can reserve rooms from Outlook, Teams or the Places app.",
+      "claim": "Users can reserve rooms from Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/rooms",
       "quote": "Microsoft Places enables room booking in Microsoft 365, allowing users to reserve meeting spaces directly from Outlook, Teams, or the Places app.",
@@ -355,21 +179,43 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing; Why it matters; Scope; Governance controls; rationale: risk",
+      "n": 15,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Each room is a bookable resource backed by an Exchange resource mailbox.",
+      "claim": "Users can reserve rooms from Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/rooms",
-      "quote": "Each room is a bookable resource backed by a mailbox, which acts as the scheduling engine for reservations.\nRoom booking relies on Exchange resource mailboxes for scheduling and availability management.",
+      "quote": "Microsoft Places enables room booking in Microsoft 365, allowing users to reserve meeting spaces directly from Outlook, Teams, or the Places app.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 16,
+      "where": "What's changing; summary",
       "type": "behaviour",
-      "claim": "The room resource calendar manages availability and scheduling.",
+      "claim": "Users can reserve rooms from the Places app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/rooms",
+      "quote": "Microsoft Places enables room booking in Microsoft 365, allowing users to reserve meeting spaces directly from Outlook, Teams, or the Places app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope: Prerequisites; Governance controls: Row 2; rationale: risk",
+      "type": "behaviour",
+      "claim": "Each room is a bookable resource backed by a mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/rooms",
+      "quote": "Each room is a bookable resource backed by a mailbox, which acts as the scheduling engine for reservations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Room resource calendars manage availability automatically.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/rooms",
       "quote": "Rooms are represented as resources with their own calendars, which manage availability, scheduling, and conflicts automatically.",
@@ -377,21 +223,21 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
+      "n": 19,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Room bookings are automatically enforced by the resource calendar and can be adjusted by administrators.",
+      "claim": "Room resource calendars manage scheduling automatically.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/rooms",
-      "quote": "Because the room is tied to a resource calendar, bookings are automatically enforced and conflicts are prevented. This can also be adjusted by IT admins.",
+      "quote": "Rooms are represented as resources with their own calendars, which manage availability, scheduling, and conflicts automatically.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 20,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Microsoft describes the room resource calendar as preventing booking conflicts.",
+      "claim": "Room resource calendars automatically prevent booking conflicts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/rooms",
       "quote": "Because the room is tied to a resource calendar, bookings are automatically enforced and conflicts are prevented.",
@@ -399,10 +245,76 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 21,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Bookings are automatically enforced through the room's resource calendar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/rooms",
+      "quote": "Because the room is tied to a resource calendar, bookings are automatically enforced and conflicts are prevented. This can also be adjusted by IT admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Room booking relies on Exchange resource mailboxes for scheduling and availability management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/rooms",
+      "quote": "Room booking relies on Exchange resource mailboxes for scheduling and availability management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Scope: Users; controls[0].governs",
+      "type": "availability",
+      "claim": "The Places app is available on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "The Microsoft Places app is available on the web, and on desktop and mobile as a connected app inside Outlook, Teams, and the Microsoft 365 app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Scope: Users; controls[0].governs",
+      "type": "availability",
+      "claim": "The Places app is available as a connected app inside Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "The Microsoft Places app is available on the web, and on desktop and mobile as a connected app inside Outlook, Teams, and the Microsoft 365 app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Scope: Users; controls[0].governs",
+      "type": "availability",
+      "claim": "The Places app is available as a connected app inside Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "The Microsoft Places app is available on the web, and on desktop and mobile as a connected app inside Outlook, Teams, and the Microsoft 365 app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Scope: Users; controls[0].governs",
+      "type": "availability",
+      "claim": "The Places app is available as a connected app inside the Microsoft 365 app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "The Microsoft Places app is available on the web, and on desktop and mobile as a connected app inside Outlook, Teams, and the Microsoft 365 app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "Scope: Prerequisites; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Rooms follow the hierarchy building, floor, optional section, room.",
+      "claim": "The Places room hierarchy is building, floor, optional section, then room.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/rooms",
       "quote": "Rooms are configured within the Places directory and follow a structured hierarchy: building > floor > (optional) section > room.",
@@ -410,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 28,
       "where": "Why it matters; Risk assessment: Change & support; Scope: Prerequisites",
       "type": "behaviour",
       "claim": "Rooms must be properly configured in the Places hierarchy to appear in Places Finder and booking experiences.",
@@ -421,21 +333,21 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 29,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Room setup requires Exchange Online resource-mailbox support.",
+      "claim": "Rooms require Exchange Online resource-mailbox support.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/rooms",
-      "quote": "Ensure Exchange Online is configured to support resource mailboxes.\nIf not, create a new room mailbox using Exchange Online.",
+      "quote": "Ensure Exchange Online is configured to support resource mailboxes. Rooms require a resource mailbox, which is used for scheduling. If not, create a new room mailbox using Exchange Online.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 30,
       "where": "Risk assessment: Change & support; Scope: Out of scope; Governance guidance: At rollout",
       "type": "availability",
-      "claim": "Users with an on-premises mailbox in an Exchange hybrid organisation cannot access the Places app.",
+      "claim": "Users with on-premises mailboxes in an Exchange hybrid organisation cannot access the Places app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
       "quote": "In Exchange hybrid environments, Places features are only available for users with a mailbox managed in Exchange Online. Users with an on-premises mailbox can't access the Places app, Places finder, or other Places features such as work plans.",
@@ -443,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 31,
       "where": "Scope: Out of scope",
       "type": "availability",
-      "claim": "Users with an on-premises mailbox in an Exchange hybrid organisation cannot access Places finder.",
+      "claim": "Users with on-premises mailboxes in an Exchange hybrid organisation cannot access Places finder.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
       "quote": "Users with an on-premises mailbox can't access the Places app, Places finder, or other Places features such as work plans.",
@@ -454,7 +366,7 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 32,
       "where": "Scope: Out of scope; Governance guidance: At rollout",
       "type": "availability",
       "claim": "Those on-premises-mailbox users can continue using Room Finder in Outlook.",
@@ -465,43 +377,263 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "absence",
-      "claim": "Microsoft does not document an admin UI equivalent for the EnablePlacesWebApp app-access control.",
+      "n": 33,
+      "where": "front matter: licensing.model and notes",
+      "type": "licensing",
+      "claim": "Room booking is included in the supported user plans rather than requiring a separate room-booking licence.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Places EnablePlacesWebApp admin center user interface disable app access. Read Set-PlacesSettings and admin-web-app; turn-off-places results give PowerShell for core access, with UI only for the different Places Enhanced service plan.",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Core features: These features are available to all users with one of these plans. Book room and workspaces (also known as desk pools).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The licence page lists Book room and workspaces as a Places core feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Core features: Book room and workspaces (also known as desk pools).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Licence; Scope: Users",
+      "type": "licensing",
+      "claim": "Microsoft 365 Business Basic, Standard and Premium are supported user plans for Places core features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Users with one the following plans can access Microsoft Places: Microsoft 365 Business Basic, Standard, Premium. These features are available to all users with one of these plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Licence; Scope: Users",
+      "type": "licensing",
+      "claim": "Microsoft 365 or Office 365 E1, E3 and E5 are supported user plans for Places core features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft 365 or Office 365 (E1, E3, E5). These features are available to all users with one of these plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Licence; Scope: Users",
+      "type": "licensing",
+      "claim": "Microsoft 365 or Office 365 Education A1, A3 and A5 are supported user plans for Places core features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft 365 or Office 365 for Education (A1, A3, A5). These features are available to all users with one of these plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: Licence; Scope: Users",
+      "type": "licensing",
+      "claim": "Microsoft 365 F1 and F3 are supported user plans for Places core features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft 365 for frontline workers (F1, F3). These features are available to all users with one of these plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Licence; Scope: Users",
+      "type": "licensing",
+      "claim": "Microsoft Teams Enterprise is a supported user plan for Places core features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft Teams Enterprise. These features are available to all users with one of these plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Licence; Scope: Users",
+      "type": "licensing",
+      "claim": "Microsoft Teams Essentials is a supported user plan for Places core features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft Teams Essentials. These features are available to all users with one of these plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: Licence; Scope: Users",
+      "type": "licensing",
+      "claim": "Microsoft Teams standalone is a supported user plan for Places core features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft Teams standalone. These features are available to all users with one of these plans.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "controls[0].api; Governance controls table; Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "Set-PlacesSettings -EnablePlacesWebApp 'Default:false' disables Places app access for the tenant.",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Users can book rooms and workspaces without any additional licence.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
-      "quote": "This parameter controls whether users can access the Places app, on the web or inside Outlook, Teams and in Microsoft 365 app.\nTo disable a feature for everyone in your tenant, set the Default value to False.",
+      "source": "https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions",
+      "quote": "No. Users can continue to book rooms and workspaces (also known as desk pools) without any additional license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "controls[0].note; Governance controls table; Governance guidance: Before rollout",
-      "type": "default",
-      "claim": "EnablePlacesWebApp is on by default for all users.",
+      "where": "front matter: licensing.notes; Cost and licensing: Related paid features; rationale: cost",
+      "type": "licensing",
+      "claim": "Under the new licensing model, room autorelease requires a room space licence.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
-      "quote": "-EnablePlacesWebApp\nBy default, this is ON for all users in your tenant.",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Auto-release requires rooms and desks to have a space license. Room | Autorelease | MTR, MTSS or MTSS-SS.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "controls[0].note; Governance controls table; Governance controls: Row 1",
+      "where": "front matter: licensing.notes; Cost and licensing: Related paid features",
+      "type": "licensing",
+      "claim": "Microsoft Teams Room (MTR) is a supported space licence for room autorelease.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft Teams Room (\"MTR\"), which can be used on meeting rooms. Room | Autorelease | MTR, MTSS or MTSS-SS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing: Related paid features",
+      "type": "licensing",
+      "claim": "Microsoft Teams Shared Space (MTSS) is a supported space licence for room autorelease.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft Teams Shared Space (\"MTSS\"). Room | Autorelease | MTR, MTSS or MTSS-SS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing: Related paid features",
+      "type": "licensing",
+      "claim": "Microsoft Teams Shared Space - Single Space (MTSS-SS) is a supported space licence for room autorelease.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft Teams Shared Space – Single Space (\"MTSS-SS\"). Room | Autorelease | MTR, MTSS or MTSS-SS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Related paid features",
+      "type": "licensing",
+      "claim": "Individual desk booking uses a space licence under the new model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Individual desk booking shifts from a per-user to a per-space licensing model. Individual desk | Booking, Autorelease | MTSS or MTSS-SS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing: Related paid features; rationale: cost",
+      "type": "licensing",
+      "claim": "Customers who purchased Teams Premium before April 1, 2026 can continue using Places premium capabilities until renewal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions",
+      "quote": "Customers who purchased Teams Premium before April 1, 2026 can continue using Places premium capabilities until renewal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Related paid features",
+      "type": "licensing",
+      "claim": "After renewal, Places premium features will no longer be included in Teams Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions",
+      "quote": "After renewal, Places premium features will no longer be included in Teams Premium and will transition to a per-space license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: Related paid features",
+      "type": "licensing",
+      "claim": "The FAQ says Places premium features transition to a per-space licence after Teams Premium renewal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions",
+      "quote": "After renewal, Places premium features will no longer be included in Teams Premium and will transition to a per-space license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The Places licence page names no meter for room booking.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Places room booking meter pricing license requirements. Read the complete License requirements page and the FAQ licensing section; the licence page lists room booking as core and names no room-booking meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The redesign's cost rating is none because ordinary room booking is included without an additional licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions",
+      "quote": "No. Users can continue to book rooms and workspaces (also known as desk pools) without any additional license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].api; Governance controls: row 1; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Set-PlacesSettings -EnablePlacesWebApp 'Default:false' disables Places app access for the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+      "quote": "This parameter controls whether users can access the Places app, on the web or inside Outlook, Teams and in Microsoft 365 app. To disable a feature for everyone in your tenant, set the Default value to False.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[0].ui; Governance controls: row 1",
+      "type": "absence",
+      "claim": "Microsoft has not documented an admin UI setting equivalent to EnablePlacesWebApp.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Places EnablePlacesWebApp disable admin UI tenant settings turn off specific users. Opened Set-PlacesSettings, Places Administration Web App and How to turn off Microsoft Places; its admin UI steps govern Places Enhanced, not EnablePlacesWebApp.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].note; Governance controls: row 1; Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "Places app access through EnablePlacesWebApp is on by default for all tenant users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+      "quote": "-EnablePlacesWebApp: By default, this is ON for all users in your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].note; Governance controls: Row 1",
       "type": "applicability",
-      "claim": "Disabling EnablePlacesWebApp also blocks administrators from accessing the Places management web app.",
+      "claim": "Turning off EnablePlacesWebApp also blocks admin access to the Places management web app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
       "quote": "The \"EnablePlacesWebApp\" setting must be enabled for the tenant in order for the admin users to access the Management Web App.",
@@ -509,173 +641,107 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[0].note; Governance controls table; Governance controls: Roles",
-      "type": "role",
-      "claim": "Running Set-PlacesSettings requires the Exchange MailRecipients role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
-      "quote": "You must have both the Exchange MailRecipients role and the Places TenantPlacesManagement role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[0].note; Governance controls table; Governance controls: Roles",
-      "type": "role",
-      "claim": "Running Set-PlacesSettings also requires the Places TenantPlacesManagement role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
-      "quote": "You must have both the Exchange MailRecipients role and the Places TenantPlacesManagement role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[0].scope; Governance controls: Row 1",
-      "type": "applicability",
-      "claim": "The cmdlet reference documents OID-based scoping only for PlacesFinderEnabled, so the briefing presents app access as tenant-wide.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
-      "quote": "OID-based scoping is currently supported only for the -PlacesFinderEnabled setting.",
-      "severity": "minor",
-      "fix": "After the OID-scoping sentence, add: \"Microsoft's How to turn off Microsoft Places guide instead describes turning off EnablePlacesWebApp and EnableBuildings for specific users; this conflicts with the cmdlet reference.\" Cite https://learn.microsoft.com/microsoft-365/places/powershell/turn-off-places in sources."
-    },
-    {
-      "n": 48,
-      "where": "Governance controls: Row 1",
-      "type": "behaviour",
-      "claim": "Places settings changes can take up to 12 hours to propagate.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
-      "quote": "It can take up to 12 hours for settings changes to propagate and take effect across your tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Governance controls: Roles",
-      "type": "role",
-      "claim": "The management web app is available to Places Admins.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
-      "quote": "The Microsoft Places Management web application enables Places, Building, and Desk Admins to manage the Places directory",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Governance controls: Roles",
-      "type": "role",
-      "claim": "The management web app is available to Building Admins.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
-      "quote": "The Microsoft Places Management web application enables Places, Building, and Desk Admins to manage the Places directory",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Governance controls: Roles",
-      "type": "role",
-      "claim": "The management web app is available to Desk Admins.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
-      "quote": "The Microsoft Places Management web application enables Places, Building, and Desk Admins to manage the Places directory",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Governance controls: Roles",
-      "type": "licensing",
-      "claim": "The management web app administrator account needs an Exchange licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
-      "quote": "The admin account must have an Exchange license assigned and a mailbox enabled to access the Management Web App.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Governance controls: Roles",
-      "type": "behaviour",
-      "claim": "The management web app administrator account needs an enabled mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
-      "quote": "The admin account must have an Exchange license assigned and a mailbox enabled to access the Management Web App.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[1].ui; Governance controls table; Risk assessment: Security & identity",
-      "type": "admin-path",
-      "claim": "The Places management web app path place > ellipsis (...) > Edit reservation settings reaches room reservation settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
-      "quote": "In the Places management web app, find the place you want to configure.\nSelect the ellipsis (...) next to it, then select Edit reservation settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[1].governs; controls[1].note; Risk assessment; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "Room reservation settings can restrict reservations to specified users or groups on a per-room basis.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
-      "quote": "You can customize the reservation settings for rooms, desks, and desk pools.\nRestrict reservation to specific users or groups | ✅ | ✅ | ✅",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[1].note; Governance controls table; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Room reservation settings include how far ahead users can book.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
-      "quote": "Reservation setting | Rooms | Reservable desks/desk pools | Drop-in desks/desk pools\nSet how far in advance users can book | ✅ | ✅ | ❌",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 57,
-      "where": "controls[1].note; Governance controls table; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Room reservation settings include maximum reservation duration.",
+      "where": "controls[0].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Set-PlacesSettings requires the Exchange MailRecipients role.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
-      "quote": "Reservation setting | Rooms | Reservable desks/desk pools | Drop-in desks/desk pools\nLimit maximum reservation duration | ✅ | ❌ | ❌",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+      "quote": "You must have both the Exchange MailRecipients role and the Places TenantPlacesManagement role.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "controls[1].note; Governance controls table; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Room reservation settings allow or disallow recurring reservations.",
+      "where": "controls[0].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Set-PlacesSettings also requires the Places TenantPlacesManagement role.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
-      "quote": "Reservation setting | Rooms | Reservable desks/desk pools | Drop-in desks/desk pools\nAllow/disallow recurring reservations | ✅ | ✅ | ❌",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+      "quote": "You must have both the Exchange MailRecipients role and the Places TenantPlacesManagement role.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "controls[1].api; Governance controls table; Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "Exchange Online PowerShell supports Set-CalendarProcessing -Identity <room mailbox> -BookInPolicy <group> -AllBookInPolicy $false for controlling in-policy automatic approval.",
+      "where": "controls[1].ui; Governance controls: row 2; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "In the Places management web app, place > ellipsis (...) > Edit reservation settings reaches a room's booking restrictions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-calendarprocessing",
-      "quote": "The BookInPolicy parameter specifies users or groups who are allowed to submit in-policy meeting requests to the resource mailbox that are automatically approved.\n$false: In-policy requests from all users aren't automatically approved (approval by a delegate is required).",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "In the Places management web app, find the place you want to configure. Select the ellipsis (...) next to it, then select Edit reservation settings. Restrict reservation to specific users or groups | Rooms: ✅.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "controls[1].note; Governance controls: Row 2",
+      "where": "controls[1].api; Governance controls: row 2; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Set-CalendarProcessing -Identity <room mailbox> -BookInPolicy <group> -AllBookInPolicy $false configures a room's in-policy booking access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-calendarprocessing",
+      "quote": "BookInPolicy specifies users or groups who are allowed to submit in-policy meeting requests to the resource mailbox that are automatically approved. AllBookInPolicy: $false: In-policy requests from all users aren't automatically approved (approval by a delegate is required).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[1].governs and note; Risk assessment: Security & identity; Governance controls: Row 2",
+      "type": "applicability",
+      "claim": "Booking access restrictions can be configured for each room.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "You can customize the reservation settings for rooms, desks, and desk pools. Restrict reservation to specific users or groups | Rooms: ✅. In the Places management web app, find the place you want to configure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls: row 2",
+      "type": "behaviour",
+      "claim": "The web app's room reservation settings include how far in advance users can book.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "Set how far in advance users can book | Rooms: ✅.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls: row 2",
+      "type": "behaviour",
+      "claim": "The web app's room reservation settings include maximum reservation duration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "Limit maximum reservation duration | Rooms: ✅.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls: row 2",
+      "type": "behaviour",
+      "claim": "The web app's room reservation settings allow or disallow recurring reservations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "Allow/disallow recurring reservations | Rooms: ✅.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[1].note; Governance controls: row 2",
+      "type": "command",
+      "claim": "The row's Set-CalendarProcessing command is available through Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-calendarprocessing",
+      "quote": "Module: Exchange PowerShell. This cmdlet is available in on-premises Exchange and in the cloud-based service. BookInPolicy and AllBookInPolicy: Applicable: Exchange Online.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: Row 2",
       "type": "applicability",
       "claim": "Set-CalendarProcessing is effective only on resource mailboxes.",
       "status": "supported",
@@ -685,32 +751,109 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[2].ui; controls[2].api; Risk assessment: Change & support; Governance controls",
+      "n": 67,
+      "where": "controls[2]; Risk assessment: Change & support; Governance controls",
       "type": "absence",
-      "claim": "Microsoft does not document a separate UI or automation switch to retain the previous Places app room-booking flow.",
+      "claim": "Microsoft Learn documents no separate UI or automation switch to retain the previous Places app room booking flow.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Places room booking flow redesign disable keep old flow PowerShell Graph settings. Read Rooms, Set-PlacesSettings, admin-web-app and turn-off-places excerpts; no legacy-room-flow switch found.",
+      "quote": "Searched: Places app room booking redesign PowerShell Set-PlacesSettings switch old flow disable. Opened Set-PlacesSettings, Places Administration Web App and How to turn off Microsoft Places; none documents a separate room-flow switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[2].note; Governance controls table",
+      "n": 68,
+      "where": "controls[2].note; Governance controls: row 3",
       "type": "command",
-      "claim": "The Set-PlacesSettings reference documents EnableBuildings, EnablePlacesWebApp, PlacesFinderEnabled and SpaceAnalyticsEnabled as feature parameters.",
+      "claim": "The Set-PlacesSettings reference documents EnableBuildings, EnablePlacesWebApp, PlacesFinderEnabled and SpaceAnalyticsEnabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
-      "quote": "Set-PlacesSettings\n [-EnableBuildings]\n [-EnablePlacesWebApp]\n [-PlacesFinderEnabled]\n [-SpaceAnalyticsEnabled]",
+      "quote": "Set-PlacesSettings [-EnableBuildings] [-EnablePlacesWebApp] [-PlacesFinderEnabled] [-SpaceAnalyticsEnabled]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 69,
+      "where": "controls[0].scope; Governance controls: Row 1",
+      "type": "applicability",
+      "claim": "The cmdlet reference supports OID-based scoping only for PlacesFinderEnabled, so the briefing presents Places app access as tenant-wide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+      "quote": "OID-based scoping is currently supported only for the -PlacesFinderEnabled setting.",
+      "severity": "minor",
+      "fix": "After the OID-scoping sentence, add: \"Microsoft's How to turn off Microsoft Places guide instead says to turn off EnablePlacesWebApp and EnableBuildings for specific users; this conflicts with the cmdlet reference.\" Add https://learn.microsoft.com/microsoft-365/places/powershell/turn-off-places to sources."
+    },
+    {
+      "n": 70,
+      "where": "Governance controls: Row 1",
+      "type": "behaviour",
+      "claim": "Set-PlacesSettings changes can take up to 12 hours to propagate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+      "quote": "It can take up to 12 hours for settings changes to propagate and take effect across your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "Places Admins can use the management web app to manage the Places directory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "The Microsoft Places Management web application enables Places, Building, and Desk Admins to manage the Places directory.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "Building Admins can use the management web app to manage the Places directory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "The Microsoft Places Management web application enables Places, Building, and Desk Admins to manage the Places directory.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "Desk Admins can use the management web app to manage the Places directory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "The Microsoft Places Management web application enables Places, Building, and Desk Admins to manage the Places directory.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls: Roles",
+      "type": "licensing",
+      "claim": "The admin account needs an Exchange licence to access the management web app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "The admin account must have an Exchange license assigned and a mailbox enabled to access the Management Web App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance controls: Roles",
+      "type": "behaviour",
+      "claim": "The admin account needs an enabled mailbox to access the management web app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "The admin account must have an Exchange license assigned and a mailbox enabled to access the Management Web App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
       "where": "Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The roadmap describes a flow and visual change rather than describing new data access.",
+      "claim": "The roadmap describes changes to flow and visuals, not new data access.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We’re enhancing the room booking experience in the Places App to align with the desk booking flow and visuals. This unifies the booking experience across rooms and desks.",
@@ -718,10 +861,10 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 77,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap description does not describe new automated actions.",
+      "claim": "No new automated action is described for this redesign.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We’re enhancing the room booking experience in the Places App to align with the desk booking flow and visuals. This unifies the booking experience across rooms and desks.",
@@ -729,48 +872,37 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this particular room-flow redesign.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Places app room booking redesigned align desk flow 547829 rollout default previous experience switch. Read Rooms, FAQ, licensing and management-app pages; results describe surrounding booking features, not this redesign.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "rationale: impact",
+      "n": 78,
+      "where": "rationale: impact; Cost and licensing: Related paid features",
       "type": "record",
-      "claim": "This roadmap item concerns room booking in the Places app, not the Outlook or Teams calendar booking experience.",
+      "claim": "This item concerns room booking in the Places app, rather than calendar booking in Outlook or Teams or a new desk-booking entitlement.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft 365: Enhancements to the room booking experience in the Places app\nWe’re enhancing the room booking experience in the Places App",
+      "quote": "Microsoft 365: Enhancements to the room booking experience in the Places app. We’re enhancing the room booking experience in the Places App to align with the desk booking flow and visuals.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
+      "n": 79,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not published whether organisations can defer this redesigned room flow.",
+      "claim": "Microsoft has not documented whether an organisation can defer this redesigned room flow.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Places app room booking redesigned align desk flow 547829 rollout default previous experience switch; Microsoft Places room booking flow redesign disable keep old flow PowerShell Graph settings. Read roadmap, Rooms and Set-PlacesSettings; no redesign deferral documented.",
+      "quote": "Searched: Microsoft Places new room booking experience app June 2026 enhancements flow documentation defer rollout. Read the roadmap, Rooms, Set-PlacesSettings and How to turn off Microsoft Places; no redesign-specific deferral is documented.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-17T06:17:37.247Z",
+    "at": "2026-12-25T12:40:59.330Z",
     "summary": {
       "links": 7,
-      "unreachable": 0,
+      "unreachable": 6,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -781,33 +913,33 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/rooms",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-calendarprocessing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -816,31 +948,35 @@
         "side": "api",
         "governs": "Whether users can open the Places app on the web and inside Outlook, Teams and the Microsoft 365 app",
         "docs": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-PlacesSettings",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which users or groups may book a given room",
         "docs": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "place",
           "ellipsis",
           "Edit reservation settings"
         ],
-        "missing": []
+        "missing": [
+          "place",
+          "ellipsis",
+          "Edit reservation settings"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which users or groups may book a given room",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-calendarprocessing",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CalendarProcessing",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -868,6 +1004,12 @@
       "date": "2026-12-17",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
+      "status": "verified-with-gaps",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

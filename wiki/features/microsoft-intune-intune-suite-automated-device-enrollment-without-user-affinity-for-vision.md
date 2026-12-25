@@ -135,15 +135,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 85
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -245,8 +247,10 @@ cost: Medium. Microsoft Learn states that Microsoft Intune Plan 2 (an add-on to 
 impact: Low. Endpoint administrators and the people using a small fleet of shared headsets or Apple TVs notice; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: status paragraph / behaviour: The in-development page still says Intune will be adding this capability. | Found: Microsoft Intune will be adding support for userless automated device enrollment (ADE) for visionOS and tvOS devices, enabling you to enroll and manage Apple Vision Pro and Apple TV through Apple Business Manager or Apple School Manager. | Fix: Delete the final clause beginning ', while the "In development for Microsoft Intune" page still says' from the status paragraph. The Learn search excerpt supports the quotation, but the fetched current page contains no tvOS or visionOS passage; retain the comparison between the roadmap and the setup articles. | Source: https://learn.microsoft.com/intune/whats-new/in-development#device-enrollment
+- [supported, minor] What's changing; Risk assessment: Security & identity / behaviour: Enrollment without user affinity does not tie the device to a single person. | Found: Enroll without User Affinity - Choose this option for devices unaffiliated with a single user, such as a shared device. | Fix: Add https://learn.microsoft.com/intune/device-enrollment/apple/school-manager-step-2 to sources for the explanation that no user is tied to the device. | Source: https://learn.microsoft.com/intune/device-enrollment/apple/school-manager-step-2
+- [supported, minor] What's changing: status paragraph / behaviour: The In development for Microsoft Intune page still says Intune will be adding this capability. | Found: Microsoft Intune will be adding support for userless automated device enrollment (ADE) for visionOS and tvOS devices, enabling you to enroll and manage Apple Vision Pro and Apple TV through Apple Business Manager or Apple School Manager. | Fix: Replace the final clause of the status paragraph with ', while a Learn search excerpt of the in-development page still describes the capability as forthcoming; that passage is absent from the current fetched page.' The excerpt supports the quotation, but a search of the fetched page for tvOS and visionOS found neither. | Source: https://learn.microsoft.com/intune/whats-new/in-development#device-enrollment
+- [supported, minor] Governance controls: Graph paragraph / behaviour: The depTvOSEnrollmentProfile reference says the type supports no operations. | Found: it won't support any operations, as the new entity is supported in device configuration(DCV2) graph calls | Fix: Replace the first sentence of the Graph paragraph with 'The depTvOSEnrollmentProfile reference says in its introduction that the type supports no operations and points to device configuration (DCV2) Graph calls without naming them, but its Methods table also lists create and update operations; it does not document a Locked enrollment property.' | Source: https://learn.microsoft.com/graph/api/resources/intune-enrollment-deptvosenrollmentprofile?view=graph-rest-beta
 -->

@@ -58,6 +58,12 @@ sources:
   - title: "Whether read-only users can use Copilot, including Microsoft 365 Copilot Chat, on a semantic model (Power BI service)"
     url: "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models"
     kind: "learn"
+  - title: "Datasets - Update Dataset"
+    url: "https://learn.microsoft.com/rest/api/power-bi/datasets/update-dataset"
+    kind: "learn"
+  - title: "Governance and security for Fabric IQ integrations"
+    url: "https://learn.microsoft.com/fabric/iq/connectors/governance"
+    kind: "learn"
 videos: []
 related: ["m365-copilot-power-bi-reports-as-references-in-copilot-notebooks","sensitivity-labels","oversharing","data-residency"]
 controls:
@@ -97,11 +103,14 @@ controls:
       surface: "Power BI service"
       path: "semantic model > Settings > Explore and AI access > Allow any person with only read permissions to use AI (for example, Copilot, Microsoft's MCP tools) on this model and its related reports"
       docs: "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models"
-    api: null
-    note: "Set per semantic model by its owner or a user with Write permission. Enabled by default; not inherited by models built on another model."
+    api:
+      kind: "rest"
+      call: "PATCH https://api.powerbi.com/v1.0/myorg/datasets/{datasetId}"
+      docs: "https://learn.microsoft.com/rest/api/power-bi/datasets/update-dataset"
+    note: "Set per semantic model by its owner or a user with Write permission. Enabled by default; not inherited by models built on another model. The request body sets copilotSettings.allowCopilotForReaders to Enabled or Disabled."
 confidence: "high"
 created: "2026-11-30"
-updated: "2026-12-13"
+updated: "2026-12-25"
 roadmapModified: "2026-09-01T23:00:02"
 changes:
   - date: "2026-11-30"
@@ -122,19 +131,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 96 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-25"
+    note: "Corrected the semantic model read-only Copilot access row: it can be scripted with the Power BI REST API Update Dataset call (copilotSettings.allowCopilotForReaders)."
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-25"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 95
+  claims: 102
+  confirmed: 102
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "bb4aca33bb1f37cd89e1f439fca5e442"
+  contradicted: 0
+  attempts: 0
+  hash: "5fe9dd5175edfe40a3142bc223738163"
 ---
 
 ## What's changing
@@ -208,7 +221,7 @@ Because the Microsoft 365 setting is on by default and the roadmap item is rolli
 <tr><td data-label="Control"><strong>Which users can use Power BI and Fabric data in Microsoft 365 Copilot</strong><br><small>Tenant</small><br><small class="controls__note">Options are No users, All users or Specific groups. Enabled by default.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › Fabric data in Microsoft Copilot › Step 1 <a href="https://learn.microsoft.com/copilot/manage/copilot-powerbi-copilot-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether Fabric shares Power BI report metadata with Microsoft 365 for Copilot search and attachment</strong><br><small>Tenant</small><br><small class="controls__note">Fabric administrator. On by default when Fabric and Microsoft 365 tenants share a geography. If geographies do not align, or in a sovereign cloud, sharing also needs the second, cross-geography toggle. The request body sets enabled.</small></td><td data-label="Admin UI"><strong>Microsoft Fabric</strong><br>OneLake catalog › Govern › Configurations › Tenant settings › Share Fabric data with your Microsoft 365 services <a href="https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update</code> <a href="https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Power BI data can be processed outside the Fabric tenant's geography</strong><br><small>Tenant</small><br><small class="controls__note">Fabric administrator. Needed only for Fabric tenants outside the United States or European Union. The request body sets enabled.</small></td><td data-label="Admin UI"><strong>Microsoft Fabric</strong><br>OneLake catalog › Govern › Configurations › Tenant settings › Copilot and AI › Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance <a href="https://learn.microsoft.com/fabric/admin/service-admin-portal-copilot" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update</code> <a href="https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether read-only users can use Copilot, including Microsoft 365 Copilot Chat, on a semantic model</strong><br><small class="controls__note">Set per semantic model by its owner or a user with Write permission. Enabled by default; not inherited by models built on another model.</small></td><td data-label="Admin UI"><strong>Power BI service</strong><br>semantic model › Settings › Explore and AI access › Allow any person with only read permissions to use AI (for example, Copilot, Microsoft's MCP tools) on this model and its related reports <a href="https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether read-only users can use Copilot, including Microsoft 365 Copilot Chat, on a semantic model</strong><br><small class="controls__note">Set per semantic model by its owner or a user with Write permission. Enabled by default; not inherited by models built on another model. The request body sets copilotSettings.allowCopilotForReaders to Enabled or Disabled.</small></td><td data-label="Admin UI"><strong>Power BI service</strong><br>semantic model › Settings › Explore and AI access › Allow any person with only read permissions to use AI (for example, Copilot, Microsoft's MCP tools) on this model and its related reports <a href="https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH https://api.powerbi.com/v1.0/myorg/datasets/{datasetId}</code> <a href="https://learn.microsoft.com/rest/api/power-bi/datasets/update-dataset" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -230,10 +243,8 @@ cost: Medium. Needs a Microsoft 365 Copilot Premium licence, and each question r
 impact: Medium. Microsoft 365 Copilot licence holders who can open Power BI reports notice it, along with the owners of busy semantic models and capacities.
 -->
 
-<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[3].api; Governance controls / absence: An API for the semantic model's read-only-user Copilot access control is not yet documented. | Found: PATCH https://api.powerbi.com/v1.0/myorg/datasets/{datasetId} ... "copilotSettings": { "allowCopilotForReaders": "Disabled" } | Fix: Replace controls[3].api and its rendered table cell with kind rest, call 'PATCH https://api.powerbi.com/v1.0/myorg/datasets/{datasetId}', and docs https://learn.microsoft.com/rest/api/power-bi/datasets/update-dataset. Add to the row note: 'The request body sets copilotSettings.allowCopilotForReaders to Enabled or Disabled.' Add that reference to sources. | Source: https://learn.microsoft.com/rest/api/power-bi/datasets/update-dataset
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Scope: Roles; Governance controls / role: Fabric administrators manage the cross-geography processing control. | Found: Control data processing across geographies. | The applicable metadata-sharing and processing settings. | Fabric administrators. | Fix: Add https://learn.microsoft.com/fabric/iq/connectors/governance to sources; it explicitly identifies Fabric administrators as managers of the metadata-sharing and processing settings. | Source: https://learn.microsoft.com/fabric/iq/connectors/governance
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: The Power BI route is semantic model > Settings > Explore and AI access > Allow any person with only read permissions to use AI (for example, Copilot, Microsoft's MCP tools) on this model and its related reports. | Found: Allow any person with only read permissions to use AI (for example, Copilot, Microsoft's MCP tools) on this model and its related reports ... full semantic model settings page under the Explore and AI access section. | Fix: Expand the path to 'Workspaces > workspace > semantic model > Settings > Explore and AI access > Allow any person with only read permissions to use AI (for example, Copilot, Microsoft's MCP tools) on this model and its related reports'. Cite https://learn.microsoft.com/power-bi/collaborate-share/service-create-the-new-workspaces for Workspaces navigation and https://learn.microsoft.com/fabric/enterprise/powerbi/service-premium-scale-out-configure for opening the workspace and selecting the model's Settings. Keep the setting's current docs link. | Source: https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models
 -->

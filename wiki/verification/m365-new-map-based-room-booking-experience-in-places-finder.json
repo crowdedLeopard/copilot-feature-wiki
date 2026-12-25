@@ -3,7 +3,7 @@
   "roadmapId": 553225,
   "title": "Microsoft Places: map view replaces the side panel for room booking in Places finder",
   "status": "verified",
-  "date": "2026-12-17",
+  "date": "2026-12-25",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,40 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 70,
-    "confirmed": 70,
+    "claims": 76,
+    "confirmed": 76,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its roadmap facts, licensing statements and documented PowerShell controls are supported. It correctly distinguishes the planned map redesign from existing Places finder behaviour and leaves the map-specific default and controls unconfirmed.",
+  "summary": "The briefing passes: the roadmap description, licensing and documented PowerShell controls support its statements. The cited Learn pages opened successfully, and targeted searches found no separate map-view switch or published map-view default.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "Microsoft plans a map view within Places finder for finding and booking rooms.",
+      "claim": "Microsoft plans to introduce a map view within Places finder for room booking.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "introducing a map view within Places Finder",
+      "quote": "We are enhancing the room booking experience in the new calendar experience across Outlook for Windows, Outlook for the web, and Teams by introducing a map view within Places Finder.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; Why it matters; Governance guidance; rationale: impact",
-      "type": "record",
-      "claim": "The planned interface replaces the existing side panel with a full-screen interface.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This update replaces the existing side panel with a full screen, easier to use interface that helps people quickly find and book the right space.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "summary; What's changing; Scope; rationale: impact",
       "type": "record",
       "claim": "The roadmap names the new calendar experience in Outlook for Windows, Outlook for the web and Teams.",
@@ -58,18 +47,40 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: status; What's changing; Open questions",
+      "n": 3,
+      "where": "title; summary; What's changing; Risk assessment; Governance guidance",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The planned update replaces the existing side panel with a full-screen interface.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\"",
+      "quote": "This update replaces the existing side panel with a full screen, easier to use interface",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes the interface as intended to help people find and book the right space.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "helps people quickly find and book the right space",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap item remains In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -80,18 +91,18 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap target is August CY2026, a target already past on the run date.",
+      "claim": "The roadmap target is August CY2026, not a confirmed availability date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"August CY2026\"",
+      "quote": "\"targetDate\": \"August CY2026\", \"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -102,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -113,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: platforms; What's changing",
       "type": "record",
-      "claim": "The roadmap lists Desktop and Web platforms.",
+      "claim": "Desktop is a listed roadmap platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
@@ -124,21 +135,21 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: roadmapModified; What's changing",
+      "n": 11,
+      "where": "front matter: platforms; What's changing",
       "type": "record",
-      "claim": "The record was created in January 2026 and its modification timestamp is identical to its creation timestamp.",
+      "claim": "Web is a listed roadmap platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"created\": \"2026-01-30T23:15:49\", \"modified\": \"2026-01-30T23:15:49\"",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap products are Microsoft 365 and Microsoft 365 app.",
+      "claim": "The record associates the item with Microsoft 365 and Microsoft 365 app.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft 365\", \"Microsoft 365 app\"]",
@@ -146,195 +157,52 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this full-screen map redesign.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Places finder new full screen map view side panel 553225 automatic default enable disable setting. Read Enable Places finder and Set-PlacesSettings; results described existing Places finder, not the roadmap redesign.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 13,
-      "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The default state of the map redesign, including whether existing Places finder users receive it automatically, is not stated.",
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "The record's modification timestamp is unchanged from its creation in January 2026.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Places finder new full screen map view side panel 553225 automatic default enable disable setting. Read roadmap, Enable Places finder, FAQ and Set-PlacesSettings; none states the redesign's arrival default.",
+      "source": "roadmap record",
+      "quote": "\"created\": \"2026-01-30T23:15:49\", \"modified\": \"2026-01-30T23:15:49\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Places finder is a core feature included with the supported Microsoft Places user plans.",
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The August CY2026 target has passed as of the December 25, 2026 run.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Core features\nThese features are available to all users with one of these plans.\nPlaces finder",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2026\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Supported plans include Microsoft 365 Business Basic, Standard and Premium.",
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not yet describe this planned full-screen map-view redesign.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft 365 Business Basic, Standard, Premium",
+      "source": null,
+      "quote": "Searched: Microsoft Places finder full screen map view side panel rollout default enable disable setting floorplans. Opened Enable Places finder, Set-PlacesSettings, Configure floorplans (maps) and the Places FAQ; none describes the redesign.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Supported plans include Microsoft 365 or Office 365 E1, E3 and E5.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Places finder can replace Room finder in Outlook and Teams calendar.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft 365 or Office 365 (E1, E3, E5)",
+      "source": "https://learn.microsoft.com/microsoft-365/places/enable-places-finder",
+      "quote": "Places finder can replace the Room finder experience in Outlook and Teams calendar.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Supported education plans include A1, A3 and A5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft 365 or Office 365 for Education (A1, A3, A5)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Supported frontline plans include F1 and F3.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft 365 for frontline workers (F1, F3)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Teams Enterprise is a supported plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft Teams Enterprise",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Teams Essentials is a supported plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft Teams Essentials",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Teams standalone is a supported plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft Teams standalone",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft has published no separate licensing requirement specific to the map view.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Places finder map view license pricing consumption meter floorplans missing building IMDF. Read License requirements and FAQ; Places finder is core and neither describes separate licensing for this redesign.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The licensing summary table shows Places finder moving from Teams Premium to core.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "| Places finder | Book rooms and desks with rich metadata such as photos, floor plans, A/V capabilities, accessibility, and more. | Calendar in new Outlook; Calendar in Teams | Teams Premium | Core |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "No meter is documented for Places finder.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Places finder map view license pricing consumption meter floorplans missing building IMDF. Read License requirements and FAQ; neither publishes a Places finder consumption meter, and search returned none.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Cost and licensing: Meter",
-      "type": "licensing",
-      "claim": "Space licences apply to individual desk booking.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions",
-      "quote": "Licenses are required for individual desk booking and for autorelease on rooms and desks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Cost and licensing: Meter",
-      "type": "licensing",
-      "claim": "Space licences apply to autorelease.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions",
-      "quote": "However, autorelease requires a space license",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Cost and licensing: Meter",
-      "type": "licensing",
-      "claim": "Booking rooms does not require a space licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions",
-      "quote": "Is a space license required to book rooms or workspaces?\nNo. Users can continue to book rooms and workspaces (also known as desk pools) without any additional license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Places finder uses the meeting-room and workspace data configured in Exchange Online.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/enable-places-finder",
-      "quote": "Places finder and Room finder rely on the same meeting rooms and workspaces data configured in Exchange Online, but Places finder also uses building and floor hierarchical data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "Places finder browses by building and floor hierarchy rather than Room Lists.",
       "status": "supported",
@@ -344,21 +212,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing",
+      "n": 18,
+      "where": "What's changing; rationale: risk",
       "type": "behaviour",
-      "claim": "Places finder takes City, State and CountryorRegion from the building.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/enable-places-finder",
-      "quote": "Places finder sources the City, State, and CountryorRegion properties from the building instead of the room.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Other room properties are read from the Exchange Online room object.",
+      "claim": "Places finder reads room properties from the room object in Exchange Online.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/enable-places-finder",
       "quote": "Other room properties are read from the room object in Exchange Online.",
@@ -366,7 +223,18 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Places finder sources room location properties from the building.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/enable-places-finder",
+      "quote": "Places finder sources the City, State, and CountryorRegion properties from the building instead of the room.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "What's changing; Governance controls",
       "type": "behaviour",
       "claim": "Each user sees either Room finder or Places finder, not both.",
@@ -377,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 21,
       "where": "What's changing; Governance controls; rationale: impact",
       "type": "default",
       "claim": "Room finder remains the default and is replaced for users enabled for Places finder.",
@@ -388,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 22,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "The setup page says Microsoft is evaluating deprecation of Room finder.",
+      "claim": "The Places finder setup page says Microsoft is evaluating Room finder deprecation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/enable-places-finder",
       "quote": "We are evaluating deprecation of the Room finder experiences",
@@ -399,21 +267,43 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 23,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "The FAQ instead says Room finder is not going away and remains the default experience.",
+      "claim": "The FAQ, in contrast to the setup page, says Room finder is not going away and remains available by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions",
-      "quote": "Is Room finder going away?\nNo. Room finder remains available and continues to be the default experience in the Outlook and Teams calendar.",
+      "quote": "Is Room finder going away? No. Room finder remains available and continues to be the default experience in the Outlook and Teams calendar.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 24,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new data source or data access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "introducing a map view within Places Finder. This update replaces the existing side panel with a full screen, easier to use interface that helps people quickly find and book the right space.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Places finder already uses rooms and workspaces from Exchange Online together with building and floor hierarchical data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/enable-places-finder",
+      "quote": "Places finder and Room finder rely on the same meeting rooms and workspaces data configured in Exchange Online, but Places finder also uses building and floor hierarchical data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "Risk assessment: Data exposure; Governance controls",
-      "type": "applicability",
-      "claim": "Hiding a room mailbox with Set-Mailbox can hide the room in both Room finder and Places finder.",
+      "type": "behaviour",
+      "claim": "Hiding a room or workspace mailbox with Set-Mailbox hides it in both finders.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/enable-places-finder",
       "quote": "A room or workspace can be hidden in both Places finder and Room finder. Learn more about how you can hide mailboxes by using the Set-Mailbox cmdlet.",
@@ -421,21 +311,54 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The Places finder setup page directs administrators with missing rooms to check the building and floor hierarchy.",
+      "n": 27,
+      "where": "Why it matters; Risk assessment; controls[2].note",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether the planned Places finder map view uses the uploaded floorplans.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/enable-places-finder",
-      "quote": "Some meeting rooms are missing in Places finder\nMake sure you've curated your building and floor hierarchy",
+      "source": null,
+      "quote": "Searched: Microsoft Places finder full screen map view side panel rollout default enable disable setting floorplans. Opened Configure floorplans (maps), Enable Places finder and License requirements; floorplans are described generally, not as the redesign's implementation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Change & support; Scope: Out of scope",
+      "n": 28,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes an interface change, not a change to sign-in or room-booking permissions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This update replaces the existing side panel with a full screen, easier to use interface that helps people quickly find and book the right space.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes people finding and booking rooms, without describing autonomous action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "helps people quickly find and book the right space",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The setup page directs administrators to curate the building and floor hierarchy when rooms are missing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/enable-places-finder",
+      "quote": "Some meeting rooms are missing in Places finder. Make sure you've curated your building and floor hierarchy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Change & support; Scope",
       "type": "availability",
-      "claim": "Hybrid users with on-premises mailboxes cannot access Places finder and can continue using Room finder.",
+      "claim": "Users with an on-premises mailbox in an Exchange hybrid environment cannot access Places finder and can continue using Room finder.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
       "quote": "Users with an on-premises mailbox can't access the Places app, Places finder, or other Places features such as work plans. These users can continue to use Room Finder in Outlook.",
@@ -443,21 +366,32 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Scope: Who; Open questions",
+      "n": 32,
+      "where": "Scope; Open questions",
       "type": "availability",
-      "claim": "Existing Places finder is available in classic and new Outlook on Windows and in Outlook on the web.",
+      "claim": "Places finder itself is available in classic and new Outlook on Windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/enable-places-finder",
-      "quote": "Places finder is available:\n- in Classic Outlook and New Outlook, on Windows\n- in Outlook web app (OWA)",
+      "quote": "Places finder is available: in Classic Outlook and New Outlook, on Windows",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Scope: Who",
+      "n": 33,
+      "where": "Scope",
       "type": "availability",
-      "claim": "Existing Places finder is available in Teams on Windows, macOS and the web.",
+      "claim": "Places finder itself is available in Outlook on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/enable-places-finder",
+      "quote": "in Outlook web app (OWA)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "Places finder itself is available in Teams on Windows, macOS and the web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/enable-places-finder",
       "quote": "in Teams, on Windows, macOS and on the web",
@@ -465,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Scope: Who; Open questions",
+      "n": 35,
+      "where": "Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap does not say whether classic Outlook receives the map view.",
+      "claim": "The roadmap does not say whether classic Outlook gets the new map view.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "the new calendar experience across Outlook for Windows, Outlook for the web, and Teams",
@@ -476,10 +410,186 @@
       "fix": null
     },
     {
+      "n": 36,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Places finder is included as a core feature with the supported Microsoft Places user plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Core features. These features are available to all users with one of these plans. Some features need to be explicitly enabled ... Places finder",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Business Basic, Standard and Premium are supported user plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft 365 Business Basic, Standard, Premium",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 or Office 365 E1, E3 and E5 are supported user plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft 365 or Office 365 (E1, E3, E5)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 or Office 365 for Education A1, A3 and A5 are supported user plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft 365 or Office 365 for Education (A1, A3, A5)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 for frontline workers F1 and F3 are supported user plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft 365 for frontline workers (F1, F3)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Teams Enterprise, Essentials and standalone are supported user plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft Teams Enterprise; Microsoft Teams Essentials; Microsoft Teams standalone",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 42,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The licence summary table shows Places finder moving from Teams Premium to core.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "| Places finder | Book rooms and desks with rich metadata such as photos, floor plans, A/V capabilities, accessibility, and more. | Calendar in new Outlook; Calendar in Teams | Teams Premium | Core |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published licensing specific to the planned map view within Places finder.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Places finder map view licensing price consumption meter. Opened License requirements and Frequently Asked Questions; they cover Places finder as core but publish no separate entitlement for this redesign.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No consumption meter is documented for Places finder.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Places finder map view licensing price consumption meter. Opened License requirements and Frequently Asked Questions; neither names a Places finder consumption meter. Other returned pricing results concern unrelated products.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Meter",
+      "type": "licensing",
+      "claim": "Individual desk booking requires a space licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "| Individual desk | Booking, Autorelease | MTSS or MTSS-SS |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Meter",
+      "type": "licensing",
+      "claim": "Autorelease requires a space licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Auto-release requires rooms and desks to have a space license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Meter",
+      "type": "licensing",
+      "claim": "Booking rooms does not require a space licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions",
+      "quote": "Is a space license required to book rooms or workspaces? No. Users can continue to book rooms and workspaces (also known as desk pools) without any additional license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Floorplans supplied to Microsoft Places must use georeferenced IMDF, meaning Indoor Mapping Data Format.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/end-user/configure-floorplans-maps",
+      "quote": "IMDF, indoor mapping data format, is an open standard based on GeoJSON ... Each file in the IMDF package must meet the following requirements: Must be georeferenced.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Microsoft says creating and correlating IMDF files can be complex.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/end-user/configure-floorplans-maps",
+      "quote": "Creating and correlating IMDF files can be complex.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Microsoft recommends a specialised partner for IMDF preparation, with third-party services on their own terms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/end-user/configure-floorplans-maps",
+      "quote": "Microsoft recommends working with a specialized partner to streamline the process. ... All third-party services are subject to their own terms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Prerequisites; Cost and licensing; rationale: cost",
+      "type": "behaviour",
+      "claim": "Places finder requires a properly configured building and floor hierarchy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/enable-places-finder",
+      "quote": "Before enabling Places finder, make sure you've properly configured your building and floor hierarchy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Places finder needs the building and floor hierarchy configured and rooms associated to the right floor and building.",
+      "claim": "Rooms must be associated with the right floor and building to appear in Places finder.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/enable-places-finder",
       "quote": "Step 3: Associate the room to the right floor and building (see Set-PlaceV3). This step will make the room visible in Places finder.",
@@ -487,32 +597,32 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[0].api; Governance guidance: At rollout; Governance controls",
+      "n": 53,
+      "where": "controls[0].api; Governance guidance; Governance controls",
       "type": "command",
-      "claim": "Set-PlacesSettings -PlacesFinderEnabled 'Default:false,OID:[OID]@[TID]:true' enables Places finder for the specified group instead of everyone.",
+      "claim": "Set-PlacesSettings -PlacesFinderEnabled 'Default:false,OID:[OID]@[TID]:true' enables Places finder for the selected group instead of everyone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
-      "quote": "Here's an example of how Places Finder can be disabled for everyone except a specific group of users:\nSet-PlacesSettings -PlacesFinderEnabled 'Default:false,OID:53612aff-a481-41c1-970b-2ca512e6ae53@ef2a97524-022c7-4bab7-8a8c-bc2c4756201c:true'",
+      "quote": "Here's an example of how Places Finder can be disabled for everyone except a specific group of users: Set-PlacesSettings -PlacesFinderEnabled 'Default:false,OID:53612aff-a481-41c1-970b-2ca512e6ae53@ef2a97524-022c7-4bab7-8a8c-bc2c4756201c:true'",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 54,
       "where": "controls[0].ui; Governance controls",
       "type": "absence",
-      "claim": "An admin UI for enabling or scoping Places finder is not documented.",
+      "claim": "An admin UI for enabling or group-scoping Places finder is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Places finder enable disable admin portal UI PlacesFinderEnabled settings. Read Enable Places finder, Set-PlacesSettings, FAQ and Administration Portal; enablement is documented through PowerShell, not a UI.",
+      "quote": "Searched: Microsoft Places finder enable admin portal UI PlacesFinderEnabled map view PowerShell Microsoft Graph setting. Opened Enable Places finder, Set-PlacesSettings, Frequently Asked Questions and Administration Portal; enablement is documented through PowerShell, not a UI.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 55,
       "where": "controls[0].note; Scope: Roles",
       "type": "role",
-      "claim": "Set-PlacesSettings requires both Exchange MailRecipients and Places TenantPlacesManagement roles.",
+      "claim": "Running Set-PlacesSettings requires the Exchange MailRecipients role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
       "quote": "You must have both the Exchange MailRecipients role and the Places TenantPlacesManagement role.",
@@ -520,21 +630,43 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Group scoping requires a mail-enabled security group; a standard security group may not work.",
+      "n": 56,
+      "where": "controls[0].note; Scope: Roles",
+      "type": "role",
+      "claim": "Running Set-PlacesSettings also requires the Places TenantPlacesManagement role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
-      "quote": "If you plan to use a standard security group, your configuration may not work as expected. To ensure proper functionality, the security group must be set as a mail-enabled security group.",
+      "quote": "You must have both the Exchange MailRecipients role and the Places TenantPlacesManagement role.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 57,
       "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The group used for Places finder scoping must be mail-enabled security.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+      "quote": "To ensure proper functionality, the security group must be set as a mail-enabled security group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "A maximum of 20 OIDs can be used when limiting Places finder access.",
+      "claim": "A standard security group may not work as expected for scoping.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+      "quote": "If you plan to use a standard security group, your configuration may not work as expected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "At most 20 OIDs may be used for limiting feature access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
       "quote": "A maximum of 20 OIDs can be used when limiting feature access.",
@@ -542,9 +674,9 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 60,
       "where": "Governance controls",
-      "type": "behaviour",
+      "type": "command",
       "claim": "OID-based scoping is supported only for -PlacesFinderEnabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
@@ -553,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 61,
       "where": "controls[0].note; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Places settings changes can take up to 12 hours to take effect.",
+      "claim": "Places settings changes can take up to 12 hours to propagate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
       "quote": "It can take up to 12 hours for settings changes to propagate and take effect across your tenant.",
@@ -564,54 +696,54 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[1].ui; controls[1].api; Why it matters; Governance controls; Open questions",
+      "n": 62,
+      "where": "controls[1].ui and api; controls[1].note; Why it matters; Governance controls",
       "type": "absence",
-      "claim": "Microsoft has not documented a separate control to choose the map view or retain the side panel within Places finder.",
+      "claim": "No separate UI or API switch between the map view and side panel is documented, including in Set-PlacesSettings.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Places finder new full screen map view side panel 553225 automatic default enable disable setting. Read Set-PlacesSettings, Enable Places finder and Administration Portal; no map-versus-panel control was documented.",
+      "quote": "Searched: Microsoft Places finder enable admin portal UI PlacesFinderEnabled map view PowerShell Microsoft Graph setting. Opened Set-PlacesSettings, Enable Places finder and Administration Portal; none documents a separate map-view or side-panel switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[1].note",
-      "type": "absence",
-      "claim": "The Set-PlacesSettings reference lists no map-view parameter at the time of writing.",
+      "n": 63,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The map-view default is unknown: Microsoft has not stated whether it arrives automatically for existing Places finder users.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Places finder new full screen map view side panel 553225 automatic default enable disable setting. Read the full Set-PlacesSettings syntax and feature parameters; none selects the map view.",
+      "quote": "Searched: Microsoft Places finder full screen map view side panel rollout default enable disable setting floorplans. Read the roadmap record and opened Enable Places finder, Set-PlacesSettings and the Places FAQ; no map-redesign arrival default is stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[2].api; Governance guidance: Before rollout; Governance controls",
+      "n": 64,
+      "where": "controls[2].api; Governance guidance; Governance controls",
       "type": "command",
-      "claim": "New-Map -BuildingId <BuildingPlaceId> -FilePath <IMDF zip file path> imports a building's floorplans.",
+      "claim": "New-Map -BuildingId <BuildingPlaceId> -FilePath <IMDF zip file path> imports floorplans for the specified building.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/new-map",
-      "quote": "New-Map -BuildingId <BuildingPlaceId> -FilePath \"[path\\to\\your\\imdf_correlated.zip]\"\n-FilePath\nFile path for the IMDF zip file.",
+      "quote": "Use the New-Map cmdlet to import floorplans (maps) for a building. ... New-Map -BuildingId <BuildingPlaceId> -FilePath \"[path\\to\\your\\imdf_correlated.zip]\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 65,
       "where": "controls[2].ui; Governance controls",
       "type": "absence",
-      "claim": "An admin UI for uploading Places floorplans is not documented.",
+      "claim": "An admin UI for uploading floorplans is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Places upload floorplans maps admin portal UI PowerShell only. Read Configure floorplans (maps) and Administration Portal; floorplan setup is explicitly described as only available via PowerShell.",
+      "quote": "Searched: Microsoft Places floorplan map upload administration portal UI PowerShell New-Map. Opened Configure floorplans (maps), New-Map and Administration Portal. Configure floorplans states that setting up floor plans is only available via PowerShell.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 66,
       "where": "controls[2].note; Scope: Roles",
       "type": "role",
-      "claim": "The floorplan configuration page requires Exchange Administrator or Places Administrator for floorplan setup.",
+      "claim": "The floorplan setup page requires Exchange Administrator or Places Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/end-user/configure-floorplans-maps",
       "quote": "Setting up floor plans in Places is only available via PowerShell and requires the Exchange Administrator role or Places Administrator role.",
@@ -619,98 +751,21 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 67,
       "where": "controls[2].note; Scope: Roles",
       "type": "role",
-      "claim": "The Places administrator roles page also lists map creation, reading, updating and deletion for Places Building Administrators.",
+      "claim": "The administrator roles page additionally lists map creation, reading, updating and deletion for Places Building Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins",
-      "quote": "Places Building Administrator | Manage day-to-day aspects of one or more buildings | Exchange PowerShell | - Configure occupancy sensors - Create, read, update, and delete maps",
+      "quote": "Places Building Administrator ... Create, read, update, and delete maps",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[2].note; Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "Microsoft has not specified whether this Places finder redesign draws on the uploaded IMDF floorplans.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Places finder map view license pricing consumption meter floorplans missing building IMDF. Read Configure floorplans, New-Map, License requirements and Enable Places finder; none specifies the roadmap redesign's floorplan dependency.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "behaviour",
-      "claim": "Uploaded floorplans need georeferenced IMDF files correlated with building data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/end-user/configure-floorplans-maps",
-      "quote": "To add your floorplans to Microsoft Places, you need files in the IMDF format, with spatial information properly correlated to your building data, and georeferenced.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "behaviour",
-      "claim": "IMDF means Indoor Mapping Data Format.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/end-user/configure-floorplans-maps",
-      "quote": "IMDF, indoor mapping data format, is an open standard based on GeoJSON",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "behaviour",
-      "claim": "Microsoft says creating and correlating IMDF files can be complex and recommends a specialised partner.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/end-user/configure-floorplans-maps",
-      "quote": "Creating and correlating IMDF files can be complex. Microsoft recommends working with a specialized partner to streamline the process.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "cost",
-      "claim": "A floorplan partner's charges are governed by that provider's own terms.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/end-user/configure-floorplans-maps",
-      "quote": "All third-party services are subject to their own terms.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
+      "n": 68,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Floorplans are uploaded one building at a time.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/new-map",
-      "quote": "You can only upload data for one building at a time. To upload another building, you should follow the process again for that new building.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Governance guidance: After rollout; Governance controls",
-      "type": "command",
-      "claim": "Updating floorplans requires removing the building's map with Remove-Map and uploading the updated package with New-Map.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/end-user/configure-floorplans-maps",
-      "quote": "In order to make any updates, first delete the map data for that building using the Remove-Map cmdlet, and then reupload with the updated IMDF package using New-Map.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "New maps may take up to an hour to appear in Microsoft Places.",
+      "claim": "New maps can take up to one hour to appear in Microsoft Places.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/powershell/new-map",
       "quote": "New maps may take up to 1 hour to be reflected in Microsoft Places.",
@@ -718,10 +773,32 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 69,
+      "where": "controls[2]; Governance controls",
+      "type": "behaviour",
+      "claim": "Floorplan upload is performed one building at a time through PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/new-map",
+      "quote": "You can only upload data for one building at a time. To upload another building, you should follow the process again for that new building.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "command",
+      "claim": "To update floorplans, delete the building's map data with Remove-Map and reupload using New-Map.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/end-user/configure-floorplans-maps",
+      "quote": "In order to make any updates, first delete the map data for that building using the Remove-Map cmdlet, and then reupload with the updated IMDF package using New-Map.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
       "where": "Governance guidance: Before rollout",
       "type": "command",
-      "claim": "Get-PlacesSettings can verify which users Places finder is enabled for.",
+      "claim": "Get-PlacesSettings can be used to verify which users Places finder is enabled for.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/enable-places-finder",
       "quote": "You can also use Get-PlacesSettings to verify which users Places finder is enabled for.",
@@ -729,81 +806,70 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 72,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The Places Admin Portal is described as providing Space Management and Space Analytics.",
+      "claim": "The Places Admin Portal is documented for space management and analytics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/administration-portal",
-      "quote": "Space Management – Where administrators configure and maintain the workplace environment\nSpace Analytics – Where administrators review usage and performance insights",
+      "quote": "The portal is organized into two primary areas: Space Management ... Space Analytics",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap description does not describe a new data source or new data access.",
+      "n": 73,
+      "where": "Why it matters; Scope: Out of scope",
+      "type": "availability",
+      "claim": "The announced redesign concerns Places finder, not the Room finder experience used by users not enabled for Places finder.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "This update replaces the existing side panel with a full screen, easier to use interface that helps people quickly find and book the right space.",
+      "quote": "introducing a map view within Places Finder. This update replaces the existing side panel",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap describes a new interface rather than a change to sign-in or booking permissions.",
+      "n": 74,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The documented Places finder setting turns Places finder on or off for users as a whole rather than selecting a view inside it.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "We are enhancing the room booking experience in the new calendar experience across Outlook for Windows, Outlook for the web, and Teams by introducing a map view within Places Finder.",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+      "quote": "-PlacesFinderEnabled. This parameter controls whether users can access Places finder and book individual desks.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes people finding and booking spaces and describes no autonomous actions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "a full screen, easier to use interface that helps people quickly find and book the right space",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
+      "n": 75,
       "where": "Why it matters; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not specified what the redesigned map view shows for a building with no uploaded floorplans.",
+      "claim": "Microsoft has not specified what the planned map view displays for a building without uploaded floorplans.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Places finder\" \"map\" \"without\" floorplans fallback building. Read Configure floorplans and Enable Places finder; search results covered existing hierarchy, maps and Graph objects, not a fallback for this redesign.",
+      "quote": "Searched: Microsoft Places finder full screen map view side panel rollout default enable disable setting floorplans. Opened Configure floorplans (maps), Enable Places finder and the Places FAQ; none specifies this redesign's no-floorplan behaviour.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
-      "where": "controls[0].governs; Why it matters; Scope: Who; Scope: Out of scope",
-      "type": "availability",
-      "claim": "The described redesign is within Places finder, not a replacement of Room finder for users who remain on that experience.",
+      "n": 76,
+      "where": "Cost and licensing: Indirect costs; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Floorplans are optional for the general Microsoft Places experience.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/enable-places-finder",
-      "quote": "Each user can either see Room finder or Places finder. Room finder remains the default experience and is replaced by Places Finder for users who are enabled.",
+      "source": "https://learn.microsoft.com/microsoft-365/places/end-user/configure-floorplans-maps",
+      "quote": "While not strictly required, setting up floorplans makes the Microsoft Places experience better for end users.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-17T06:17:38.143Z",
+    "at": "2026-12-25T12:41:00.178Z",
     "summary": {
       "links": 10,
-      "unreachable": 0,
+      "unreachable": 9,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -814,48 +880,48 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/enable-places-finder",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/end-user/configure-floorplans-maps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/administration-portal",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/powershell/new-map",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions#licensing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -864,18 +930,18 @@
         "side": "api",
         "governs": "Which users get Places finder, and so the map view, instead of Room finder",
         "docs": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-PlacesSettings",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which buildings have floorplans uploaded to Microsoft Places",
         "docs": "https://learn.microsoft.com/microsoft-365/places/powershell/new-map",
-        "reachable": true,
+        "reachable": false,
         "token": "New-Map",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -897,6 +963,12 @@
       "date": "2026-12-17",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
+      "status": "verified",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -2,8 +2,8 @@
   "slug": "microsoft-clipchamp-copilot-features-and-interface-improvements-for-clipchamp-player-in-we",
   "roadmapId": 580874,
   "title": "Microsoft Clipchamp: Copilot enhancements and interface changes in the Clipchamp Player on the web",
-  "status": "verified",
-  "date": "2026-12-17",
+  "status": "verified-with-gaps",
+  "date": "2026-12-25",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -20,15 +20,15 @@
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "The briefing is supported by the roadmap and Microsoft's documentation. The updated Copilot service description still identifies the licence as an add-on, and the transcription control's admin path and PowerShell command are documented. The briefing correctly distinguishes existing player capabilities from the planned enhancements and their unpublished rollout details.",
+  "summary": "The briefing passes: the roadmap facts, existing player requirements and Teams transcription controls are supported. The licensing paragraph should acknowledge Microsoft's newer purchasing announcement alongside the cited service description; existing add-on subscriptions remain valid.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: impact",
+      "where": "title; What's changing; rationale: impact",
       "type": "record",
-      "claim": "Microsoft plans Copilot features and interface improvements for the Clipchamp Player web app.",
+      "claim": "Microsoft plans Copilot features and interface improvements in the Clipchamp Player.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Clipchamp: Copilot features and interface improvements for Clipchamp Player in web app",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The planned enhancements let people ask questions about video content without leaving the player.",
+      "claim": "The planned experience lets users ask questions about video content.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Ask questions, understand key information, and interact with video content through a familiar Microsoft 365 Copilot experience, all without leaving the player.",
@@ -48,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes understanding key information and interacting with video content.",
+      "claim": "The planned experience helps users understand key information in videos.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Ask questions, understand key information, and interact with video content through a familiar Microsoft 365 Copilot experience, all without leaving the player.",
@@ -61,106 +61,40 @@
       "n": 4,
       "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "The planned player experience is described as a familiar Microsoft 365 Copilot experience.",
+      "claim": "The planned interaction uses a familiar Microsoft 365 Copilot experience.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "interact with video content through a familiar Microsoft 365 Copilot experience, all without leaving the player.",
+      "quote": "interact with video content through a familiar Microsoft 365 Copilot experience",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "front matter: status; What's changing; Scope: Rollout",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap item is In development.",
+      "claim": "Users can use the planned experience without leaving the player.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "all without leaving the player.",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "front matter: targetDate; What's changing; Scope: Rollout; Risk assessment: Change & support",
-      "type": "record",
-      "claim": "The roadmap target is December CY2026.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Clipchamp Player plays video files stored in SharePoint, OneDrive and Teams.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"December CY2026\"",
+      "source": "https://learn.microsoft.com/clipchamp/features-clipchamp",
+      "quote": "Adaptive bitrate playback backed by CDN for any video file uploaded to SharePoint, OneDrive, Teams, or Yammer",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: platforms; What's changing; Scope: Platforms",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
+      "where": "What's changing; rationale: risk",
       "type": "behaviour",
-      "claim": "The Clipchamp video experience plays video files stored in SharePoint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/clipchamp/features-clipchamp",
-      "quote": "Adaptive bitrate playback backed by CDN for any video file uploaded to SharePoint, OneDrive, Teams, or Yammer",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Clipchamp video experience plays video files stored in OneDrive.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/clipchamp/features-clipchamp",
-      "quote": "Adaptive bitrate playback backed by CDN for any video file uploaded to SharePoint, OneDrive, Teams, or Yammer",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Scope: Content; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The Clipchamp video player supports Teams videos and meeting recordings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/clipchamp/features-clipchamp",
-      "quote": "Adaptive bitrate playback backed by CDN for any video file uploaded to SharePoint, OneDrive, Teams, or Yammer\nMulti-speed play back for Teams meeting recordings",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; rationale: risk; rationale: cost",
-      "type": "behaviour",
-      "claim": "Copilot in the Clipchamp video player already exists independently of the planned enhancements.",
+      "claim": "Copilot in the Clipchamp video player already exists.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card",
       "quote": "Microsoft Copilot in the Microsoft Clipchamp video player helps get information from any video with a transcript.",
@@ -168,21 +102,21 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure; Scope: Content; controls[1].note",
+      "n": 8,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; controls[1].note; rationale: risk",
       "type": "behaviour",
-      "claim": "The existing Copilot player experience uses the video's transcript.",
+      "claim": "Existing Copilot in the player works from a video's transcript.",
       "status": "supported",
       "source": "https://support.microsoft.com/clipchamp/stream-pages/ask-questions-get-summaries-of-any-video-with-microsoft-copilot-in-the-clipchamp-player",
-      "quote": "Copilot in Clipchamp leverages the video transcript. If the video doesn't have a transcript, follow these steps:",
+      "quote": "Copilot in Clipchamp leverages the video transcript.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 9,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Existing Copilot in the player can summarise videos.",
+      "claim": "Existing Copilot in the player can summarise a video.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card",
       "quote": "Microsoft Copilot in the Clipchamp video player can provide a summary of the video",
@@ -190,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 10,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Existing Copilot in the player can answer specific questions.",
@@ -201,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 11,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Existing Copilot in the player can navigate to specific topics.",
+      "claim": "Existing Copilot in the player can jump to topics in a video.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card",
       "quote": "quickly jump to specific topics or points of discussion",
@@ -212,197 +146,120 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 12,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Existing Copilot in the player can identify calls to action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card",
-      "quote": "and identify calls to action.",
+      "quote": "identify calls to action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the new enhancements.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Clipchamp Copilot player enhancements default automatic December 2026. Read Current features and upcoming roadmap, the application card and search excerpts from Copilot release notes; these describe existing or different features, not this planned update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state of the planned enhancements is unknown: Microsoft has not stated whether rollout is automatic or requires administrator action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Clipchamp Copilot player enhancements default automatic December 2026. Read roadmap record, feature guide, application card and player support article. The article's existing pane-opening default does not state the rollout default for the planned enhancements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: targetDate; What's changing; Scope; Risk assessment",
+      "type": "record",
+      "claim": "The roadmap target is December CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: platforms; title; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the enhancements specific to this roadmap item.",
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Clipchamp Player Copilot enhancements 580874 default automatic rollout license requirements; opened features-clipchamp, the Copilot application card and the player support article; found existing capabilities, not documentation of the planned enhancements.",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The default and whether the planned enhancements arrive automatically or require admin action are not stated.",
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Clipchamp Player Copilot enhancements 580874 default automatic rollout license requirements; read roadmap, features-clipchamp and player support article. Existing pane opening by default is documented; arrival behaviour of these enhancements is not.",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "front matter: licensing.notes; summary; Why it matters; Cost and licensing; Scope; Governance guidance",
-      "type": "licensing",
-      "claim": "Copilot in the Clipchamp player requires a Microsoft 365 Copilot licence.",
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap description names no new data source.",
       "status": "supported",
-      "source": "https://support.microsoft.com/clipchamp/stream-pages/ask-questions-get-summaries-of-any-video-with-microsoft-copilot-in-the-clipchamp-player",
-      "quote": "To use Copilot in Clipchamp through the player page, you need to have a Microsoft 365 Copilot license and the Microsoft 365 Copilot for SharePoint service plan.",
+      "source": "roadmap record",
+      "quote": "Enhancements to the Copilot experience in Clipchamp Player help deliver insights from your videos faster on the web.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance; Open questions",
-      "type": "licensing",
-      "claim": "Copilot in the Clipchamp player also requires the Microsoft 365 Copilot for SharePoint service plan.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/clipchamp/stream-pages/ask-questions-get-summaries-of-any-video-with-microsoft-copilot-in-the-clipchamp-player",
-      "quote": "To use Copilot in Clipchamp through the player page, you need to have a Microsoft 365 Copilot license and the Microsoft 365 Copilot for SharePoint service plan.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites, supporting the add-on licensing model.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Licensing requirements specific to the planned enhancements have not been published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Clipchamp Player Copilot enhancements 580874 default automatic rollout license requirements; read the player support article and Microsoft Copilot service description. They document existing licensing, not additional requirements for these enhancements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Clipchamp Standard is included with Microsoft 365 E3.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
-      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Clipchamp Standard is included with Microsoft 365 E5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
-      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Clipchamp Standard is included with Microsoft 365 Business Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
-      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Clipchamp Standard is included with Microsoft 365 Business Standard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
-      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Clipchamp Standard is included with Office 365 E3.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
-      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard, Office 365 E3",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Clipchamp Standard is included with Office 365 E5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
-      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard, Office 365 E3, Office 365 E5",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Clipchamp Standard is included with Office 365 Business Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
-      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard, Office 365 E3, Office 365 E5, Office 365 Business Premium, and Office 365 Business Standard.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Clipchamp Standard is included with Office 365 Business Standard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
-      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard, Office 365 E3, Office 365 E5, Office 365 Business Premium, and Office 365 Business Standard.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Cost and licensing: Licence",
-      "type": "absence",
-      "claim": "The Clipchamp service description's feature table lists no Copilot feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot in the complete Feature availability table of the Microsoft Clipchamp service description; opened and read the table at learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description. No Copilot entry.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "No meter or Copilot Credits charge is documented for Copilot video questions in the Clipchamp player.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Clipchamp player Copilot credits metered pricing video questions; read player support article, Copilot service description and usage-based billing search results. The billing list names Clipchamp video creation, not the player question-and-answer experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Teams transcripts are stored together with meeting recordings in OneDrive and SharePoint.",
+      "claim": "Teams transcripts are stored with meeting recordings in OneDrive and SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "Transcripts are stored together with meeting recordings in OneDrive and SharePoint storage.",
@@ -410,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 23,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "A Teams recording made with transcription turned off has no transcript file stored next to it.",
@@ -421,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 24,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Microsoft states that Copilot only accesses data the individual user already has access to under existing access controls.",
+      "claim": "Microsoft Copilot only accesses data the individual user can already access, based on existing Microsoft 365 role-based access controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card",
       "quote": "Microsoft Copilot only accesses data that an individual user has existing access to, based on, for example, existing Microsoft 365 role-based access controls.",
@@ -432,109 +289,65 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes player interaction improvements but no new data source.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enhancements to the Copilot experience in Clipchamp Player help deliver insights from your videos faster on the web. Ask questions, understand key information, and interact with video content through a familiar Microsoft 365 Copilot experience, all without leaving the player.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
+      "n": 25,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft has not described a different identity or permission model for the planned enhanced player experience.",
+      "claim": "Microsoft has not described a different identity or permission mechanism for the enhanced experience.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Clipchamp player Copilot enhancements identity permissions authentication change; read roadmap, player support article and Copilot application card. No identity or permission change specific to these enhancements was described.",
+      "quote": "Searched: Clipchamp Copilot player pricing meter credits requirements permissions; Clipchamp Copilot player enhancements default automatic December 2026. Read roadmap, application card, player support article and FAQ; none describes a changed identity mechanism for this update.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 26,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The roadmap does not describe Copilot taking actions on the video or elsewhere.",
+      "claim": "The roadmap describes questions and understanding video content, not autonomous actions on videos or elsewhere.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Enhancements to the Copilot experience in Clipchamp Player help deliver insights from your videos faster on the web. Ask questions, understand key information, and interact with video content through a familiar Microsoft 365 Copilot experience, all without leaving the player.",
+      "quote": "Ask questions, understand key information, and interact with video content through a familiar Microsoft 365 Copilot experience, all without leaving the player.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[0]; Risk assessment: Change & support; Governance controls; Open questions",
+      "n": 27,
+      "where": "controls[0]; Risk assessment: Change & support; Governance controls",
       "type": "absence",
-      "claim": "No tenant-wide admin UI switch or API specific to enabling, disabling or staging Copilot in the Clipchamp player is documented.",
+      "claim": "Microsoft documents no tenant-wide UI setting or API specifically switching Copilot in the Clipchamp player on or off.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Clipchamp player Copilot disable tenant admin setting PowerShell Graph policy; opened configure-copilot-admin-center, copilotAdminSetting reference and player support article. No Clipchamp-player switch or corresponding API was documented.",
+      "quote": "Searched: Clipchamp Copilot player admin disable settings Graph PowerShell; Clipchamp player tenant Copilot disable admin setting. Read Configure Microsoft Copilot settings, copilotAdminSetting, player support article and FAQ; no player-specific tenant switch is documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[1].ui; Governance controls; Governance guidance: Before rollout",
+      "n": 28,
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
       "type": "admin-path",
-      "claim": "The transcription control is in Teams admin center > Meetings > Meeting policies > policy > Transcription.",
+      "claim": "The transcription control is at Teams admin center > Meetings > Meeting policies > policy > Transcription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies.\nSelect the policy that you want to edit or create a new one.\nToggle Transcription On or Off.",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy that you want to edit or create a new one. Toggle Transcription On or Off.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[1].api; Governance controls",
+      "n": 29,
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true enables transcription in the selected meeting policy.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true enables meeting transcription for the named policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "To manage meeting transcription using PowerShell, use the -AllowTranscription parameter in Set-CsTeamsMeetingPolicy.\nSet-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowTranscription $true",
+      "quote": "Set-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowTranscription $true",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 30,
       "where": "controls[1].note; Governance controls",
-      "type": "default",
-      "claim": "Transcription is On by default for new Teams meeting policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Toggle Transcription On or Off. This setting is On by default for new policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Governance controls",
       "type": "applicability",
-      "claim": "The transcription policy is a per-organiser setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Transcription is both a per-organizer and per-user policy setting. For meetings and events to include transcripts, the organizer must have this setting turned on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "front matter: controls[1].scope; Governance controls",
-      "type": "applicability",
-      "claim": "The transcription policy also applies per user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Transcription is both a per-organizer and per-user policy setting.\nThe user who starts the recording or transcript must also have this setting turned on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[1].note; Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "The existing Teams transcription policy governs meeting transcription for covered users rather than switching Copilot itself.",
+      "claim": "The Teams Transcription policy governs transcript availability, rather than directly switching Copilot in the Clipchamp player.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "As an admin, you can manage whether your users can use and access transcripts and captions for Teams meetings and events.",
@@ -542,7 +355,183 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 31,
+      "where": "controls[1].note; Governance controls",
+      "type": "default",
+      "claim": "Teams meeting transcription is On by default for new policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "This setting is On by default for new policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Transcription is both a per-organiser and per-user setting that applies to the users covered by the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Transcription is both a per-organizer and per-user policy setting. For meetings and events to include transcripts, the organizer must have this setting turned on. The user who starts the recording or transcript must also have this setting turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "summary; licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Copilot in the Clipchamp player requires a Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/clipchamp/stream-pages/ask-questions-get-summaries-of-any-video-with-microsoft-copilot-in-the-clipchamp-player",
+      "quote": "To use Copilot in Clipchamp through the player page, you need to have a Microsoft 365 Copilot license and the Microsoft 365 Copilot for SharePoint service plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "licensing.notes; Cost and licensing; Scope; Governance guidance",
+      "type": "licensing",
+      "claim": "Copilot in the Clipchamp player requires the Microsoft 365 Copilot for SharePoint service plan.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/clipchamp/stream-pages/ask-questions-get-summaries-of-any-video-with-microsoft-copilot-in-the-clipchamp-player",
+      "quote": "To use Copilot in Clipchamp through the player page, you need to have a Microsoft 365 Copilot license and the Microsoft 365 Copilot for SharePoint service plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot is an add-on plan with licensing prerequisites, as the cited service description states.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
+      "severity": "minor",
+      "fix": "Add to the licensing paragraph: 'Microsoft's October 2026 purchasing announcement says new Microsoft 365 Copilot offers replace add-on offers for new purchases from December 1, 2026, without a qualifying base-subscription purchase prerequisite; existing add-on customers can continue to renew and adjust seats.' Cite https://learn.microsoft.com/partner-center/announcements/2026-october#copilot-offers-and-name-updates alongside the service description."
+    },
+    {
+      "n": 36,
+      "where": "licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published requirements specific to the planned enhancements.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Clipchamp Copilot player license SharePoint; Clipchamp Copilot player pricing meter credits requirements permissions; Clipchamp Copilot player enhancements default automatic December 2026. Read player support article and both service descriptions; no update-specific requirement is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Clipchamp Standard is included with Microsoft 365 E3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Clipchamp Standard is included with Microsoft 365 E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Clipchamp Standard is included with Microsoft 365 Business Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Clipchamp Standard is included with Microsoft 365 Business Standard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Clipchamp Standard is included with Office 365 E3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard, Office 365 E3",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Clipchamp Standard is included with Office 365 E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard, Office 365 E3, Office 365 E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Clipchamp Standard is included with Office 365 Business Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard, Office 365 E3, Office 365 E5, Office 365 Business Premium",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Clipchamp Standard is included with Office 365 Business Standard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard, Office 365 E3, Office 365 E5, Office 365 Business Premium, and Office 365 Business Standard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "The Clipchamp service description's feature table lists no Copilot feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Clipchamp Copilot player license SharePoint. Read the entire Feature availability table in Microsoft Clipchamp service description; it lists AI editing features but no Copilot feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft documents no meter or Copilot Credits charge for Copilot in the Clipchamp player.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Clipchamp Copilot player pricing meter credits requirements permissions. Read player support article, Copilot service description and Understand usage-based billing and cost management for Copilot Credits; the latter lists Clipchamp video creation, not player questions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "Scope: Content",
       "type": "behaviour",
       "claim": "Clipchamp can automatically generate transcripts for the language spoken in a video.",
@@ -553,37 +542,48 @@
       "fix": null
     },
     {
+      "n": 48,
+      "where": "Scope: Content; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The Clipchamp player plays Teams meeting recordings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/clipchamp/features-clipchamp",
+      "quote": "Multi-speed play back for Teams meeting recordings",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 49,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The documented Microsoft Graph Copilot admin settings resource exposes only the Teams meetings limited-mode relationship.",
+      "type": "absence",
+      "claim": "The Microsoft 365 admin center Copilot settings documentation lists no Clipchamp-specific setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotadminsetting",
-      "quote": "Properties\nNone.\nlimitedMode | copilotAdminLimitedMode | Represents a setting that controls whether users of Microsoft 365 Copilot in Teams meetings can receive responses to sentiment-related prompts. Read-only. Nullable.",
+      "source": null,
+      "quote": "Searched: Clipchamp player tenant Copilot disable admin setting. Read the entire Configure Microsoft Copilot settings in the Microsoft 365 admin center article, including all setting tables; it lists no Clipchamp-specific setting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The cited Microsoft Graph copilotAdminSetting resource exposes only the Teams meetings limited-mode setting.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotadminsetting",
+      "quote": "Properties: None. limitedMode | copilotAdminLimitedMode | Represents a setting that controls whether users of Microsoft 365 Copilot in Teams meetings can receive responses to sentiment-related prompts. Read-only. Nullable.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-17T03:44:45.748Z",
+    "at": "2026-12-25T12:41:01.186Z",
     "summary": {
       "links": 9,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -599,38 +599,38 @@
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/clipchamp/features-clipchamp",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotadminsetting",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -639,22 +639,26 @@
         "side": "ui",
         "governs": "Whether users' Teams meeting recordings get a transcript",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Meetings",
           "Meeting policies",
           "Transcription"
         ],
-        "missing": []
+        "missing": [
+          "Meetings",
+          "Meeting policies",
+          "Transcription"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether users' Teams meeting recordings get a transcript",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -674,6 +678,12 @@
     },
     {
       "date": "2026-12-02",
+      "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
       "status": "verified",
       "version": 3,
       "model": "gpt-6.1-sol"

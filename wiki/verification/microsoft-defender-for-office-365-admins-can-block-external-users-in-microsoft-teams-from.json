@@ -3,7 +3,7 @@
   "roadmapId": 542189,
   "title": "Microsoft Defender for Office 365: block external Teams domains and users from the Tenant Allow/Block List",
   "status": "verified-with-gaps",
-  "date": "2026-12-17",
+  "date": "2026-12-25",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 56,
-    "confirmed": 55,
+    "claims": 58,
+    "confirmed": 57,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
-    "minor": 3
+    "minor": 4
   },
-  "summary": "The documented controls, commands, prerequisites and roadmap facts are supported, including the disabled delegation default. Minor corrections should acknowledge the overview's statement about deleting existing communication, flag an inconsistency in the subdomain command reference, and reconcile the role-review checklist with the controls table.",
+  "summary": "The briefing passes: the documented control paths, commands, defaults and licensing statements are supported. Minor corrections should qualify the description of organisation-wide blocking, report additional documentation differences and remove a role-review instruction that has no corresponding controls-table row. The cited Learn pages opened successfully; the earlier HTTP 429 responses do not establish broken links.",
   "claims": [
     {
       "n": 1,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap item is marked Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
@@ -48,17 +48,6 @@
     },
     {
       "n": 3,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap target is February CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"February CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -69,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Web as the platform.",
@@ -80,21 +69,43 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "summary; What's changing; Risk assessment; Open questions",
+      "n": 5,
+      "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap description records a January 28, 2026 rollout pause to address an ongoing issue.",
+      "claim": "The roadmap target is February CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Updated January 28, 2026: We are pausing rollout at this time as we address an ongoing issue.",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "What's changing",
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The supplied roadmap record does not say that rollout has resumed.",
+      "claim": "The roadmap modification timestamp is 2026-02-24T00:15:57.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-24T00:15:57\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; What's changing; Risk assessment; Open questions",
+      "type": "record",
+      "claim": "The roadmap description records a January 28, 2026 update pausing rollout to address an ongoing issue.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Updated January 28, 2026: We are pausing rollout at this time as we address an ongoing issue. We apologize for any inconvenience.",
@@ -102,32 +113,43 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "title; summary; What's changing",
-      "type": "behaviour",
-      "claim": "Security administrators can manage external Teams domain block entries in the Defender Tenant Allow/Block List.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
-      "quote": "The following guidance explains how security admins can manage blocked domain and sender entries for Teams in the Microsoft Defender portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 9,
-      "where": "summary; What's changing",
-      "type": "behaviour",
-      "claim": "The Defender capability also supports block entries for individual external email addresses.",
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The supplied roadmap record does not state that the paused rollout has resumed.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
-      "quote": "In all organizations with Microsoft Teams and cloud mailboxes, admins can create and manage block entries for domains and email addresses in Microsoft Teams using the Tenant Allow/Block List.",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"; \"description\": \"Security admins with Defender for Office 365 Plan 1 and above ... Updated January 28, 2026: We are pausing rollout at this time as we address an ongoing issue. We apologize for any inconvenience.\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "record",
+      "claim": "The roadmap describes this capability for security admins with Defender for Office 365 Plan 1 and above.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Security admins with Defender for Office 365 Plan 1 and above can block external users from sending messages, calls, meetings invitation over Microsoft Teams via the Tenant Allow Block List in Microsoft Defender portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Security admins can manage Teams block entries for external domains and email addresses through the Defender Tenant Allow/Block List.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "The following guidance explains how security admins can manage blocked domain and sender entries for Teams in the Microsoft Defender portal. These entries also appear in the Microsoft Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Governance guidance; Governance controls",
       "type": "admin-path",
-      "claim": "The Defender feature page calls the relevant Tenant Allow/Block Lists tab Teams senders.",
+      "claim": "The Defender Tenant Allow/Block Lists page has a Teams senders tab for these entries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
       "quote": "On the Tenant Allow/Block Lists page, select the Teams senders tab.",
@@ -135,21 +157,21 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support",
+      "n": 13,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The feature page says adding a domain or sender entry blocks all new Teams communication from that organisation, including meetings, chats, channels and calls.",
+      "claim": "The Defender feature page says adding a domain or sender entry blocks all new Teams communication from that organisation, including meetings, chats, channels and calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
       "quote": "After you add the block entry for the domain or sender address in Teams, all new Teams communication from that organization is blocked. Block communication includes new Teams meetings, chats, channels, and calls.",
       "severity": "minor",
-      "fix": "Retain the attributed feature-page description and add: \"The Tenant Allow/Block List overview additionally says that all incoming Teams communication from that domain and email address is blocked, and existing communication is deleted.\" Cite https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-about."
+      "fix": "Keep the attributed feature-page description and add: \"The Tenant Allow/Block List overview additionally says that all incoming Teams communication from that domain and email address is blocked, and existing communication is deleted.\" Cite https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-about."
     },
     {
-      "n": 12,
-      "where": "What's changing; controls[1].note; Governance controls",
+      "n": 14,
+      "where": "What's changing; Why it matters; controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "The Teams and Defender portals share the same blocked-domain list.",
+      "claim": "The Defender and Teams admin centre use the same blocked-domain list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
       "quote": "The blocked domain lists in both the Teams admin center and Microsoft Defender security portal are the same.",
@@ -157,32 +179,21 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 15,
       "where": "What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "Defender's blocked email-address entries also appear under Block specific users from communicating with people in my organization in Teams external access.",
+      "claim": "Defender Teams domain and address entries also appear in the corresponding sections of Teams External access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
-      "quote": "Blocked email addresses: Entries are in the Block specific users from communicating with people in my organization section:",
+      "quote": "Blocked domains: Entries are in the Allow or block external domains section: ... Blocked email addresses: Entries are in the Block specific users from communicating with people in my organization section:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing",
-      "type": "admin-path",
-      "claim": "Defender's blocked domains appear in the Teams External access page's Allow or block external domains section.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
-      "quote": "These entries also appear on the Organization settings tab of the External access page in the Microsoft Teams admin center ... Blocked domains: Entries are in the Allow or block external domains section:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: defaultState; summary; controls[0].note; What's changing; Why it matters; rationale: risk",
+      "n": 16,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "Delegation defaults to Disabled, so the Defender management capability is admin-opt-in and is not delegated if nobody acts.",
+      "claim": "The feature is admin-opt-in because security-team delegation is Disabled by default and requires a Teams administrator to enable it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
       "quote": "Example 17 shows how you let your security operations team edit the blocked domains and blocked users lists from Defender for Office 365 (default value is Disabled).",
@@ -190,21 +201,21 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "What's changing; Scope: Prerequisites; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "The Defender page requires Teams external access to allow all external domains or block only specific external domains; an allow-only-specific-domains configuration does not meet that prerequisite.",
+      "claim": "Defender management requires Teams external access to allow all external domains or block only specific external domains, rather than use an allow-list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
-      "quote": "the following settings are required ... Teams and Skype for Business users in external organizations must be Allow all external domains or Block only specific external domains.",
+      "quote": "Teams and Skype for Business users in external organizations must be Allow all external domains or Block only specific external domains.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "summary; What's changing; Scope: Prerequisites; Governance controls",
+      "n": 18,
+      "where": "What's changing; Scope: Prerequisites; Governance guidance: At rollout",
       "type": "applicability",
-      "claim": "Allow my security team to manage blocked domains must be on before security staff can manage the Defender entries.",
+      "claim": "Allow my security team to manage blocked domains must be on to create and manage Defender Teams block entries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
       "quote": "the following settings are required to create and manage block entries for domains and senders in Teams using the Tenant Allow/Block List: ... Allow my security team to manage blocked domains must be On.",
@@ -212,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "controls[2].note; What's changing; Scope: Prerequisites; Governance guidance: At rollout",
+      "n": 19,
+      "where": "What's changing; controls[2].note; Scope; Governance guidance: At rollout",
       "type": "applicability",
-      "claim": "The Defender prerequisites also require Block specific users from communicating with people in my organization to be on.",
+      "claim": "Block specific users from communicating with people in my organization must be on for Defender Teams block entries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
       "quote": "the following settings are required to create and manage block entries for domains and senders in Teams using the Tenant Allow/Block List: ... Block specific users from communicating with people in my organization On.",
@@ -223,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "controls[2].note; What's changing",
+      "n": 20,
+      "where": "What's changing; controls[2].note",
       "type": "default",
-      "claim": "The blocked-users functionality is off by default.",
+      "claim": "Teams blocked-user enforcement is off by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
       "quote": "If chats already exist before a user is added to the blocklist, the blocked user is removed from the chat. This feature is turned off by default.",
@@ -234,24 +245,13 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 21,
       "where": "What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "Teams domain and sender block entries never expire.",
+      "claim": "Teams domain and sender block entries never expire and must be deleted to remove them.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
-      "quote": "Block entries for domains and senders in Teams never expire.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The feature page says a blocked domain or sender entry should be active within 24 hours.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
-      "quote": "A blocked domain or sender entry in Teams should be active within 24 hours.",
+      "quote": "Block entries for domains and senders in Teams never expire. ... Deleting entries removes the blocked domains or addresses from the Teams senders list.",
       "severity": null,
       "fix": null
     },
@@ -259,18 +259,18 @@
       "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The general Tenant Allow/Block List overview instead says entries start working within 5 minutes.",
+      "claim": "The Defender feature page says a Teams blocked-domain or sender entry should be active within 24 hours.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-about",
-      "quote": "After you add an allow entry on the Submissions page or a block entry in the Tenant Allow/Block List, the entry starts working within 5 minutes.",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "A blocked domain or sender entry in Teams should be active within 24 hours.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing; Cost and licensing; Scope: Limits; Governance guidance: After rollout",
+      "where": "What's changing; Cost and licensing; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "The maximum is 4,000 Teams domain block entries.",
+      "claim": "The Teams domain block list is limited to 4,000 entries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
       "quote": "The maximum number of domain block entries for Microsoft Teams is 4,000.",
@@ -279,9 +279,9 @@
     },
     {
       "n": 24,
-      "where": "controls[2].note; What's changing; Cost and licensing; Scope: Limits; Governance guidance: After rollout",
+      "where": "What's changing; controls[2].note; Cost and licensing; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "The maximum is 200 Teams user block entries.",
+      "claim": "The Teams user block list is limited to 200 entries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
       "quote": "The maximum number of users block entries for Microsoft Teams is 200.",
@@ -290,9 +290,20 @@
     },
     {
       "n": 25,
-      "where": "controls[0].note; What's changing; Risk assessment; Open questions",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The general Tenant Allow/Block List overview instead says entries start working within five minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-about",
+      "quote": "After you add an allow entry on the Submissions page or a block entry in the Tenant Allow/Block List, the entry starts working within 5 minutes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; controls[0].note; Risk assessment; Open questions",
       "type": "availability",
-      "claim": "The Teams external access page marks delegation as Public Preview and associates it with MC1133508.",
+      "claim": "The Teams external access page still marks the delegation feature Public Preview and associates it with MC1133508.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
       "quote": "This feature is currently in Public Preview and corresponds to Message center post MC1133508.",
@@ -300,24 +311,13 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 27,
       "where": "What's changing",
       "type": "admin-path",
-      "claim": "The Teams external access page calls the Defender tab Teams domains, unlike the feature page's Teams senders label.",
+      "claim": "The Teams page calls the Defender tab Teams domains, whereas the Defender feature page calls it Teams senders.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-      "quote": "Select the Teams domains tab.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "record",
-      "claim": "The roadmap describes the capability for security admins with Defender for Office 365 Plan 1 and above.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Security admins with Defender for Office 365 Plan 1 and above can block external users from sending messages, calls, meetings invitation over Microsoft Teams via the Tenant Allow Block List in Microsoft Defender portal.",
+      "quote": "Microsoft Defender portal: ... Select the Teams domains tab.",
       "severity": null,
       "fix": null
     },
@@ -325,7 +325,7 @@
       "n": 28,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "licensing",
-      "claim": "The Teams external access page lists Defender Plan 1 or Plan 2 as a prerequisite.",
+      "claim": "The Teams external access page lists Defender for Office 365 Plan 1 or Plan 2 as a prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
       "quote": "Prerequisites: - Microsoft Defender for Office 265 Plan 1 or Plan 2.",
@@ -336,7 +336,7 @@
       "n": 29,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "licensing",
-      "claim": "The Defender feature page instead says admins in all organisations with Teams and cloud mailboxes can manage these block entries.",
+      "claim": "The Defender feature page says admins in all organisations with Microsoft Teams and cloud mailboxes can manage these entries, a broader requirement than the Teams page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
       "quote": "In all organizations with Microsoft Teams and cloud mailboxes, admins can create and manage block entries for domains and email addresses in Microsoft Teams using the Tenant Allow/Block List.",
@@ -347,7 +347,7 @@
       "n": 30,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The included licensing model describes a capability within the named product licences, with the disagreement about which licences qualify disclosed in the notes.",
+      "claim": "The licensing model is included, with the named Defender plans and the broader Defender-page entitlement explicitly distinguished in the notes.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Security admins with Defender for Office 365 Plan 1 and above can block external users from sending messages, calls, meetings invitation over Microsoft Teams via the Tenant Allow Block List in Microsoft Defender portal.",
@@ -356,12 +356,12 @@
     },
     {
       "n": 31,
-      "where": "Cost and licensing: Meter and caps",
+      "where": "Cost and licensing: Meter and caps; rationale: cost",
       "type": "absence",
-      "claim": "The cited pages name licensing rather than a consumption meter for these Teams block entries.",
+      "claim": "The cited feature documentation names licence requirements and list capacities, not a feature-specific spending meter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams senders Tenant Allow Block List pricing meter license Plan 1. Read the Teams external access page, Defender Teams block-entry page and Tenant Allow/Block List overview; no Teams block-entry meter is stated.",
+      "quote": "Searched: Teams Tenant Allow/Block List meter pricing. Read the cited Defender Teams configuration, Teams external access and Tenant Allow/Block List overview pages; they give prerequisites and entry limits, not a meter for creating Teams blocks.",
       "severity": null,
       "fix": null
     },
@@ -369,7 +369,7 @@
       "n": 32,
       "where": "Risk assessment: Security & identity; Scope; Governance controls",
       "type": "role",
-      "claim": "Global Administrator, Teams Administrator, Security Administrator and Security Operator can add, modify and delete Teams block entries.",
+      "claim": "Global Administrators have permission to add, modify and delete Teams block entries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
       "quote": "Add, modify, and delete entries: Membership in the Global Administrator, Teams Administrator, Security Administrator, or Security Operator roles.",
@@ -378,9 +378,42 @@
     },
     {
       "n": 33,
+      "where": "Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "role",
+      "claim": "Teams Administrators have permission to add, modify and delete Teams block entries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "Add, modify, and delete entries: Membership in the Global Administrator, Teams Administrator, Security Administrator, or Security Operator roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "role",
+      "claim": "Security Administrators have permission to add, modify and delete Teams block entries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "Add, modify, and delete entries: Membership in the Global Administrator, Teams Administrator, Security Administrator, or Security Operator roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "role",
+      "claim": "Security Operators have permission to add, modify and delete Teams block entries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "Add, modify, and delete entries: Membership in the Global Administrator, Teams Administrator, Security Administrator, or Security Operator roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "Risk assessment: Security & identity; Scope",
       "type": "role",
-      "claim": "Global Reader and Security Reader have read-only access to the entries.",
+      "claim": "Global Readers have read-only access to Teams block entries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
       "quote": "Read-only access to entries: Global Reader or Security Reader roles.",
@@ -388,21 +421,21 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "summary; Scope: Who configures it; What's changing",
+      "n": 37,
+      "where": "Risk assessment: Security & identity; Scope",
       "type": "role",
-      "claim": "A Teams administrator can enable the delegation setting.",
+      "claim": "Security Readers have read-only access to Teams block entries.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-      "quote": "Microsoft Teams Administrators can let Security Administrators manage blocked external domains in the Microsoft Defender for Office security portal.",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "Read-only access to entries: Global Reader or Security Reader roles.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 38,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "behaviour",
-      "claim": "People from blocked domains can still join meetings anonymously if anonymous access is allowed.",
+      "claim": "People from blocked domains can still join meetings anonymously when anonymous access is allowed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
       "quote": "People from blocked domains can still join meetings anonymously if anonymous access is allowed.",
@@ -410,7 +443,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 39,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "default",
       "claim": "Blocking a domain does not block its subdomains by default.",
@@ -421,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 40,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Teams documents removing an individually blocked user from existing chats.",
+      "claim": "Teams removes a blocked individual user from existing chats.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
       "quote": "If chats already exist before a user is added to the blocklist, the blocked user is removed from the chat.",
@@ -432,7 +465,18 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 41,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "The feature page does not describe message-content access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: tenant-allow-block-list-teams-domains-configure content. Read the complete Defender Teams configuration page, including prerequisites, roles, creation, viewing and deletion; it describes blocking and list entries, not message-content access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "Scope: Limits",
       "type": "behaviour",
       "claim": "The Defender Block flyout accepts up to 20 domains at a time.",
@@ -443,98 +487,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Delegation is at Teams admin center > Users > External Access > Allow my security team to manage blocked domains.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-      "quote": "In the left navigation, select Users > External Access. ... Turn on Allow my security team to manage blocked domains.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[0].api; Governance guidance: At rollout; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTenantFederationConfiguration -SecurityTeamAllowBlockListDelegation Enabled enables the Defender delegation in Teams PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
-      "quote": "Set-CsTenantFederationConfiguration -SecurityTeamAllowBlockListDelegation \"Enabled\"\nExample 17 shows how you let your security operations team edit the blocked domains and blocked users lists from Defender for Office 365 (default value is Disabled).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Domain blocking is at Teams admin center > Users > External access > Teams and Skype for Business users in external organizations > Block only specific external domains > Block external domains.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-      "quote": "go to Users > External access. ... Next to Teams and Skype for Business users in external organizations, choose Block only specific external domains. ... Select Block external domains.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTenantFederationConfiguration -BlockedDomains @{Add=$x} adds the domain object to the existing blocked-domain list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
-      "quote": "Set-CsTenantFederationConfiguration -BlockedDomains @{Add=$x}\n... the second command then uses the Set-CsTenantFederationConfiguration cmdlet and the Add method to add fabrikam.com to any domains already on the blocked domains list.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 43,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "$x is a domain object created with New-CsEdgeDomainPattern.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
-      "quote": "$x = New-CsEdgeDomainPattern -Domain \"fabrikam.com\"\n... the first command in the example uses the New-CsEdgeDomainPattern cmdlet to create a domain object for fabrikam.com. This object is stored in a variable named $x.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Individual-user blocking is at Teams admin center > Users > External access > Block specific users from communicating with people in my organization > Block a user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-      "quote": "go to Users > External access. ... Turn Block specific users from communicating with people in my organization setting on. ... Add users to the blocklist by selecting the Block a user button.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers @(\"<email address>\") configures the individual external-user block list in Teams PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration",
-      "quote": "Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers @(\"user1@malicious.com\", \"user2@malicious.com\")\nIn this example, the admin has added two malicious users into the blocked list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Governance guidance: At rollout",
-      "type": "command",
-      "claim": "Blocked-user enforcement is enabled separately using Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockExternalAccessUserAccess $true.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration",
-      "quote": "Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockExternalAccessUserAccess $true\n... The users in the BlockedUsers will be blocked from communicating with the internal users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
       "where": "Governance controls",
       "type": "admin-path",
-      "claim": "The Defender entry route is Email & collaboration > Policies & rules > Threat policies > Rules > Tenant Allow/Block Lists > Teams senders > Block.",
+      "claim": "The Defender route is Email & collaboration > Policies & rules > Threat policies > Rules > Tenant Allow/Block Lists > Teams senders > Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
       "quote": "go to Email & collaboration > Policies & rules > Threat policies > Rules section > Tenant Allow/Block Lists. ... select the Teams senders tab. ... select Block.",
@@ -542,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 44,
       "where": "Governance controls; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "New Defender block entries appear in Teams external access after a few minutes.",
+      "claim": "Entries created in Defender appear in Teams External access after a few minutes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
       "quote": "After a few minutes, the blocked domains and addresses also appear on the Organization settings tab of the External access page in the Microsoft Teams admin center",
@@ -553,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 45,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Deleting a Defender block entry also removes it from Teams external access after a few minutes.",
+      "claim": "Deleting Defender Teams entries removes them from Teams External access after a few minutes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
       "quote": "Deleting entries removes the blocked domains or addresses from the Teams senders list. The change also propagates to Teams external access settings after a few minutes.",
@@ -564,46 +520,90 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "The feature page describes block-entry management rather than message-content access.",
+      "n": 46,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Teams admin center > Users > External Access > Allow my security team to manage blocked domains enables security-team management from Defender.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: tenant-allow-block-list-teams-domains-configure message content access. Read the entire Defender Teams block-entry page; it describes creating, viewing and deleting entries, not message-content access.",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "In the left navigation, select Users > External Access. ... Turn on Allow my security team to manage blocked domains.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].api; Governance guidance: At rollout; Governance controls",
+      "type": "command",
+      "claim": "MicrosoftTeams Set-CsTenantFederationConfiguration -SecurityTeamAllowBlockListDelegation Enabled enables Defender security-team delegation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "Set-CsTenantFederationConfiguration -SecurityTeamAllowBlockListDelegation \"Enabled\" ... Example 17 shows how you let your security operations team edit the blocked domains and blocked users lists from Defender for Office 365 (default value is Disabled).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Teams admin center > Users > External access > Teams and Skype for Business users in external organizations > Block only specific external domains > Block external domains reaches domain blocking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "go to Users > External access. ... Next to Teams and Skype for Business users in external organizations, choose Block only specific external domains. ... Select Block external domains.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "MicrosoftTeams Set-CsTenantFederationConfiguration -BlockedDomains @{Add=$x} adds a domain object to the tenant blocked-domain list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "Set-CsTenantFederationConfiguration -BlockedDomains @{Add=$x} ... After the domain object has been created, the second command then uses the Set-CsTenantFederationConfiguration cmdlet and the Add method to add fabrikam.com to any domains already on the blocked domains list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "The $x value in the blocked-domain command is a domain object created with New-CsEdgeDomainPattern.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "$x = New-CsEdgeDomainPattern -Domain \"fabrikam.com\" ... To add a new blocked domain, the first command in the example uses the New-CsEdgeDomainPattern cmdlet to create a domain object for fabrikam.com. This object is stored in a variable named $x.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "New-TenantAllowBlockListItems documents no Teams list type at the time of writing.",
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Teams admin center > Users > External access > Block specific users from communicating with people in my organization > Block a user reaches individual-user blocking.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: New-TenantAllowBlockListItems ListType Teams blocked domains users. Opened its Exchange PowerShell reference and the Teams block-entry page; ListType lists FileHash, Sender, Url and IP, with no Teams type.",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "go to Users > External access. ... Turn Block specific users from communicating with people in my organization setting on. ... Add users to the blocklist by selecting the Block a user button.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Governance controls",
+      "where": "controls[2].api; Governance controls",
       "type": "command",
-      "claim": "The documented New-TenantAllowBlockListItems list types are FileHash, Sender, Url and IP.",
+      "claim": "MicrosoftTeams Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers @(\"<email address>\") sets blocked individual users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-tenantallowblocklistitems",
-      "quote": "The ListType parameter specifies the type of entry to add. Valid values are: - FileHash - Sender - Url - IP",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration",
+      "quote": "Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers @(\"user1@malicious.com\", \"user2@malicious.com\") ... In this example, the admin has added two malicious users into the blocked list.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "Governance controls",
+      "where": "Governance guidance: At rollout",
       "type": "command",
-      "claim": "New-TenantAllowBlockListItems belongs to Exchange PowerShell and is a cloud-service cmdlet.",
+      "claim": "Blocked-user enforcement is enabled separately with Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockExternalAccessUserAccess $true.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-tenantallowblocklistitems",
-      "quote": "Module: Exchange PowerShell\nThis cmdlet is available only in the cloud-based service.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration",
+      "quote": "Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockExternalAccessUserAccess $true ... Designates whether BlockedUsers list is taking effect or not. $true means BlockedUsers are blocked and can't communicate with internal users.",
       "severity": null,
       "fix": null
     },
@@ -611,45 +611,67 @@
       "n": 54,
       "where": "Governance controls",
       "type": "command",
-      "claim": "Teams documents Set-CsTenantFederationConfiguration -BlockAllSubdomains $True for blocking subdomains.",
+      "claim": "Teams documents Set-CsTenantFederationConfiguration -BlockAllSubdomains $True to block subdomains.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
       "quote": "If you want to block all subdomains, you can use the Set-CsTenantFederationConfiguration PowerShell cmdlet with the -BlockAllSubdomains parameter. For example: Set-CsTenantFederationConfiguration -BlockAllSubdomains $True",
       "severity": "minor",
-      "fix": "Keep the documented command, but add: \"The cmdlet reference is inconsistent: its syntax lists BlockAllSubdomains as Boolean, while its parameter section labels it SwitchParameter and applicable to Skype for Business Online.\" Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration."
+      "fix": "Keep the command and add: \"The cmdlet reference is inconsistent: its syntax lists BlockAllSubdomains as Boolean, while its parameter section labels it SwitchParameter and applicable to Skype for Business Online.\" Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration."
     },
     {
       "n": 55,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "The Defender Tenant Allow/Block List also provides email-sender blocking.",
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The Exchange PowerShell New-TenantAllowBlockListItems reference lists FileHash, Sender, Url and IP but no Teams list type.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-about",
-      "quote": "Domains and email addresses ... Email messages from blocked domains and email addresses are marked as high confidence phishing and then moved to quarantine.",
+      "source": null,
+      "quote": "Searched: New-TenantAllowBlockListItems Teams ListType. Read https://learn.microsoft.com/powershell/module/exchangepowershell/new-tenantallowblocklistitems, including syntax, examples, Entries and ListType: valid ListType values are FileHash, Sender, Url and IP, with no Teams value.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Governance guidance: Before rollout; controls",
+      "where": "controls[0].scope; controls[1].scope; controls[2].scope; Scope",
+      "type": "applicability",
+      "claim": "These controls operate at tenant or organisation scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "The organization settings apply to your entire organization. ... You can block specific external users from collaborating with your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance guidance: Before rollout; Governance controls",
       "type": "consistency",
-      "claim": "The checklist instructs readers to review Security Operator and Security Administrator role holders, but the controls table has no corresponding role-management control.",
+      "claim": "The checklist asks readers to review Security Operator and Security Administrator role holders, but the controls table has no corresponding role-management control.",
       "status": "contradicted",
       "source": "page",
-      "quote": "\"review who holds Security Operator and Security Administrator\"; the table covers Teams delegation, blocked domains and blocked individual users, not role management.",
+      "quote": "\"review who holds Security Operator and Security Administrator\"; the controls table covers security-team delegation, blocked domains and blocked individual users, not role management.",
       "severity": "minor",
-      "fix": "The Before rollout instruction to review Security Operator and Security Administrator role holders has no corresponding controls-table row. Remove that instruction to resolve the mismatch without adding a control row."
+      "fix": "Remove \"and review who holds Security Operator and Security Administrator\" from the Before rollout bullet, leaving: \"Decide with the Teams owners whether the security team should block Teams senders.\" Do not add a controls-table row."
+    },
+    {
+      "n": 58,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "After delegation, a Security Operator can end a partner organisation's Teams communication by changing the shared domain list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "all new Teams communication from that organization is blocked. ... Add, modify, and delete entries: Membership in the Global Administrator, Teams Administrator, Security Administrator, or Security Operator roles.",
+      "severity": "minor",
+      "fix": "Narrow \"It also lets a Security Operator end a partner organisation's Teams communication without the Teams owners being involved\" to \"It also lets a Security Operator change shared organisation-level Teams block lists without the Teams owners being involved\". Narrow \"Security Operator gains a way to stop a whole organisation's Teams traffic\" to \"Security Operator gains a way to change organisation-level Teams block lists\". The cited Teams external access page also says a user's custom external access policy takes precedence over organisation domain settings."
     }
   ],
   "precheck": {
-    "at": "2026-12-17T10:08:17.500Z",
+    "at": "2026-12-25T12:41:01.376Z",
     "summary": {
       "links": 7,
-      "unreachable": 2,
+      "unreachable": 6,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 3,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -660,23 +682,23 @@
       },
       {
         "url": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-tenantallowblocklistitems",
@@ -695,29 +717,33 @@
         "side": "ui",
         "governs": "Whether the security team can manage Teams blocked domains and users from the Defender portal",
         "docs": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Users",
           "External Access",
           "Allow my security team to manage blocked domains"
         ],
-        "missing": []
+        "missing": [
+          "Users",
+          "External Access",
+          "Allow my security team to manage blocked domains"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether the security team can manage Teams blocked domains and users from the Defender portal",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTenantFederationConfiguration",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which external domains are on the Teams blocked domains list",
         "docs": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Users",
           "External access",
@@ -725,39 +751,50 @@
           "Block only specific external domains",
           "Block external domains"
         ],
-        "missing": []
+        "missing": [
+          "Users",
+          "External access",
+          "Teams and Skype for Business users in external organizations",
+          "Block only specific external domains",
+          "Block external domains"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which external domains are on the Teams blocked domains list",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTenantFederationConfiguration",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which individual external users are blocked from communicating with the organisation in Teams",
         "docs": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Users",
           "External access",
           "Block specific users from communicating with people in my organization",
           "Block a user"
         ],
-        "missing": []
+        "missing": [
+          "Users",
+          "External access",
+          "Block specific users from communicating with people in my organization",
+          "Block a user"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which individual external users are blocked from communicating with the organisation in Teams",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsExternalAccessConfiguration",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -771,6 +808,12 @@
     },
     {
       "date": "2026-11-29",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

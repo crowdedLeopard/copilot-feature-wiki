@@ -3,7 +3,7 @@
   "roadmapId": 406907,
   "title": "Microsoft Intune: enrollment time grouping for iOS/iPadOS automated device enrollment",
   "status": "verified-with-gaps",
-  "date": "2026-12-17",
+  "date": "2026-12-25",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,19 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 76,
-    "confirmed": 74,
+    "claims": 71,
+    "confirmed": 69,
     "unconfirmed": 2,
     "contradicted": 0,
     "blocker": 0,
     "major": 2,
     "minor": 3
   },
-  "summary": "The briefing passes: its configuration paths, Graph operations, licensing and optional setup are supported, and it reports the differences between Learn and the roadmap. Two descriptive overstatements need narrowing: Microsoft does not explicitly say that no new data source is involved or that the failure report is the only report covering the feature.",
+  "summary": "The enrollment controls, Graph operations, default state and licensing model are supported by Microsoft documentation. Two descriptive assertions remain unconfirmed: that grouping introduces no new data source and that the failure report is the only report covering the feature. Two paths should be completed, and the differing documentation about role-assignment permissions should be acknowledged.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products; What's changing",
+      "where": "front matter: title, products",
       "type": "record",
       "claim": "This roadmap item concerns Microsoft Intune enrollment time grouping for iOS/iPadOS automated device enrollment.",
       "status": "supported",
@@ -42,12 +42,23 @@
       "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\"",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is January CY2026.",
@@ -58,43 +69,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 5,
-      "where": "front matter: clouds; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\",\n    \"GCC High\",\n    \"DoD\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; Scope",
-      "type": "record",
-      "claim": "The record lists iOS as the platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\n    \"iOS\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record supplies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -102,10 +80,65 @@
       "fix": null
     },
     {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap was modified on 2025-09-09T23:15:14.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-09-09T23:15:14\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Intune adds devices to the enrollment policy's chosen Entra security group during enrollment rather than afterwards.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
+      "quote": "With enrollment time grouping, you can add a Microsoft Entra security group in the enrollment policy so that devices are added to the group during enrollment, rather than after.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Earlier group membership enables targeted apps and policies to reach the device during setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/",
+      "quote": "With enrollment time grouping, you can identify a device's Microsoft Entra security group during enrollment, so policies, apps, and settings can be applied earlier in the setup process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "Enrollment time grouping is administrator opt-in through the optional Device group selection in an enrollment policy.",
+      "claim": "Enrollment time grouping is admin-opt-in: the administrator optionally selects a group on the Device group tab.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
       "quote": "On the Device group tab, optionally select a Microsoft Entra security group to use for enrollment time grouping.",
@@ -113,18 +146,18 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 12,
       "where": "front matter: licensing.model; rationale: cost",
       "type": "licensing",
-      "claim": "The feature is covered by the Intune licence the product already requires.",
+      "claim": "The feature is included within the Intune licensing required for iOS/iPadOS device management.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
-      "quote": "An Intune license is required for any user or device that benefits directly or indirectly from the Microsoft Intune service, including access through a Microsoft API.",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+      "quote": "Microsoft Intune Plan 1 is the minimum requirement for iOS/iPadOS device management.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
+      "n": 13,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
       "claim": "An Intune licence is required for any user or device benefiting directly or indirectly from Intune.",
@@ -135,46 +168,13 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Microsoft says most organisations obtain Intune as part of a Microsoft 365 bundle.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
-      "quote": "Most organizations get Intune as part of a Microsoft 365 bundle (such as Microsoft 365 E3, E5, or E7) rather than buying these plans directly.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
+      "n": 14,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Apple Device Enrollment Program without user affinity is among the enrollment methods eligible for device-only licences.",
+      "claim": "Intune device-only licences apply to Apple Device Enrollment Program enrollment without user affinity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
-      "quote": "Device licenses apply when a device is enrolled through any of the following methods:\n- Windows Autopilot Self-Deploying mode\n- Apple Device Enrollment Program without user affinity or Entra Shared Device Mode",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Microsoft Graph API access for Intune requires an active Intune licence for the tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-setenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
-      "quote": "The Microsoft Graph API for Intune requires an active Intune license for the tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing: Meter and price; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate licence or plan for enrollment time grouping in the cited licensing and feature documentation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"enrollment time grouping\" \"license\" \"price\". Opened learn.microsoft.com/intune/fundamentals/licensing and /intune/device-enrollment/setup-time-grouping; neither names a separate feature licence or plan.",
+      "quote": "Device licenses apply when a device is enrolled through any of the following methods: ... Apple Device Enrollment Program without user affinity or Entra Shared Device Mode",
       "severity": null,
       "fix": null
     },
@@ -182,422 +182,59 @@
       "n": 15,
       "where": "front matter: licensing.notes; Cost and licensing: Meter and price; rationale: cost",
       "type": "absence",
-      "claim": "The cited licensing and enrollment time grouping pages publish no separate price for enrollment time grouping.",
+      "claim": "Microsoft publishes no separate licence, plan, price or meter for enrollment time grouping in the cited licensing and feature documentation.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"enrollment time grouping\" \"license\" \"price\". Read learn.microsoft.com/intune/fundamentals/licensing and /intune/device-enrollment/setup-time-grouping; no separate feature price is stated.",
+      "quote": "Searched: Intune enrollment time grouping licensing price meter additional license. Read licensing, setup-time-grouping, setup-automated-ios and overview-automated-enrollment-apple; no feature-specific licence, plan, price or meter is named.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "Cost and licensing: Meter and price; rationale: cost",
-      "type": "absence",
-      "claim": "The cited licensing and enrollment time grouping pages name no separate feature meter.",
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Most organisations obtain Intune as part of a Microsoft 365 bundle.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"enrollment time grouping\" \"license\" \"price\". Read learn.microsoft.com/intune/fundamentals/licensing and /intune/device-enrollment/setup-time-grouping, including their licensing and requirements sections; neither names a feature meter.",
+      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
+      "quote": "Most organizations get Intune as part of a Microsoft 365 bundle (such as Microsoft 365 E3, E5, or E7) rather than buying these plans directly.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The Intune path Devices > Device onboarding > Enrollment > Apple mobile > Enrollment program tokens > token > Enrollment policies > Create policy > iOS/iPadOS > Basics > Device group reaches enrollment time grouping.",
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Microsoft Graph API for Intune requires an active Intune licence for the tenant.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
-      "quote": "Choose a token, and then select Enrollment policies.\nSelect Create policy > iOS/iPadOS.\nFor Basics, give the policy a Name and Description for administrative purposes.\nOn the Device group tab, optionally select a Microsoft Entra security group to use for enrollment time grouping.",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-setenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
+      "quote": "The Microsoft Graph API for Intune requires an active Intune license for the tenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/setEnrollmentTimeDeviceMembershipTarget sets the enrollment time membership target.",
+      "where": "What's changing; Scope: Devices",
+      "type": "behaviour",
+      "claim": "ADE is an enrollment method for company-owned devices purchased through Apple Business or Apple School Manager.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-setenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
-      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/setEnrollmentTimeDeviceMembershipTarget",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+      "quote": "Automated device enrollment (ADE) is an Apple enrollment method for corporate-owned devices purchased through Apple Business or Apple School Manager.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "The set action takes enrollmentTimeDeviceMembershipTargets in its request body.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Without enrollment time grouping, enrolled devices are grouped using inventory properties and group tags.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-setenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
-      "quote": "| enrollmentTimeDeviceMembershipTargets | enrollmentTimeDeviceMembershipTarget collection |  |",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
+      "quote": "If you don't configure enrollment time grouping, enrolled devices are grouped based on inventory properties and group tag IDs.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "controls[0].note; Governance controls table",
-      "type": "role",
-      "claim": "The set action requires the Graph permission DeviceManagementConfiguration.ReadWrite.All.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-setenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
-      "quote": "| Delegated (work or school account) | DeviceManagementConfiguration.ReadWrite.All |\n| Delegated (personal Microsoft account) | Not supported. |\n| Application | DeviceManagementConfiguration.ReadWrite.All |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[0].note; controls[1].api; controls[5].api; Governance controls notes",
-      "type": "command",
-      "claim": "The enrollment time grouping actions printed in the table use Microsoft Graph beta.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-setenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
-      "quote": "Microsoft supports Intune /beta APIs, but they are subject to more frequent change. Microsoft recommends using version v1.0 when possible.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[1].ui; controls[1].note; Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "The direct Remove option for an enrollment time group is unavailable when editing an existing policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "When editing an existing enrollment policy under Enrollment policies, the Remove option for the enrollment time grouping (ETG) group isn't available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[1].api; Governance controls table; Governance guidance: After rollout",
-      "type": "command",
-      "claim": "POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/clearEnrollmentTimeDeviceMembershipTarget removes the enrollment time membership target.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-clearenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
-      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/clearEnrollmentTimeDeviceMembershipTarget",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Deleting and re-creating the policy is a documented workaround for the unavailable Remove option.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "Workarounds:\n- Delete the existing policy and create a new policy.\n- Use Microsoft Graph to remove the ETG group from the policy:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Tenant administration > Roles > All roles > Create > Basics > Permissions reaches the custom-role permission choices in Intune.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
-      "quote": "choose Tenant administration > Roles > All roles > Create.\nOn the Basics page, enter a name and description for the new role, then choose Next.\nOn the Permissions page, choose the permissions you want to use with this role.",
-      "severity": "minor",
-      "fix": "Complete controls[2].ui.path and its table rendering to 'Tenant administration > Roles > All roles > Create > Basics > Permissions > Enrollment programs > Enrollment time device membership assignment'. The cited page lists this action under Enrollment programs."
-    },
-    {
-      "n": 26,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /v1.0/deviceManagement/roleDefinitions creates an Intune role definition carrying its permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
-      "quote": "POST https://graph.microsoft.com/v1.0/deviceManagement/roleDefinitions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[2].note; Governance controls table",
-      "type": "command",
-      "claim": "The role definition request body sets rolePermissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
-      "quote": "| rolePermissions | rolePermission collection | List of Role Permissions this role is allowed to perform. These must match the actionName that is defined as part of the rolePermission. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[2].note; Risk assessment: Security & identity; Scope: Roles; Governance guidance",
-      "type": "role",
-      "claim": "Configuring the group requires Enrollment programs > Enrollment time device membership assignment in a custom Intune role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
-      "quote": "To configure this setting, you must have the enrollment time device membership assignment permission in a custom RBAC role (under Enrollment programs).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[3].ui; Governance controls table; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Tenant administration > Roles > All roles > role > Assignments > + Assign > Basics > Admin Groups > Add groups > group > Scope (Groups) reaches role-assignment scope groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role",
-      "quote": "Select the role you want to assign and then select Assignments > + Assign.\nOn the Admin Groups page, select Add groups and then choose a group that contains the users you want to assign the roles permissions to.\nOn the Scope (Groups) page, add groups",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[3].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /v1.0/deviceManagement/roleAssignments creates a role assignment with scope groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0",
-      "quote": "POST https://graph.microsoft.com/v1.0/deviceManagement/roleAssignments",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[3].note; Governance controls table",
-      "type": "command",
-      "claim": "The role assignment request body uses resourceScopes for scope-group identifiers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0",
-      "quote": "| resourceScopes | String collection | Indicates the list of resource scope security group Entra IDs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[3].note; Governance controls table",
-      "type": "role",
-      "claim": "Role assignments can be managed by an Intune Role Administrator or a custom role with Roles Assign, Create, Delete, Read and Update plus Organization Read.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role",
-      "quote": "The Intune built-in role of Intune Role Administrator. Least privileged built-in role\nA custom role that includes the following permissions and actions:\nRoles:\n- Assign\n- Create\n- Delete\n- Read\n- Update\nOrganization:\n- Read",
-      "severity": "minor",
-      "fix": "Retain the requirement and append to controls[3].note and its table rendering: 'Microsoft documentation differs: Create a custom role in Intune says creating, editing or assigning roles requires the Microsoft Entra Intune Service Administrator role (https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role).'"
-    },
-    {
-      "n": 33,
-      "where": "controls[3].governs; Risk assessment: Security & identity; Governance controls notes",
-      "type": "applicability",
-      "claim": "Administrators can select only enrollment time groups authorised in their Intune role's scope groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "As an Intune admin, you can only add Microsoft Entra groups that are authorized in the scope group for your Intune role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[4].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Groups > All groups > New group > Owners reaches the group-owner field in the Intune admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "Go to Groups.\nSelect All groups, and then select New group.\nOwners: Select the No owners selected link.\nOn the Add owners screen that opens, add the Intune Provisioning Client as owner:",
-      "severity": "minor",
-      "fix": "Complete controls[4].ui.path and its table rendering to 'Groups > All groups > New group > Owners > No owners selected > Add owners > Intune Provisioning Client', following the cited page. Retain the AppId in the note."
-    },
-    {
-      "n": 35,
-      "where": "controls[4].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /v1.0/groups/{id}/owners/$ref adds a service principal as a security-group owner.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0",
-      "quote": "Add a user or service principal to a Microsoft 365 or security group's owners.\nPOST https://graph.microsoft.com/v1.0/groups/{id}/owners/$ref",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[4].note; Governance controls table",
-      "type": "command",
-      "claim": "The add-owner request body sets @odata.id to the servicePrincipal object being added.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0",
-      "quote": "In the request body, supply a JSON representation with the @odata.id of a user or servicePrincipal object to be added",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "What's changing; Risk assessment: Security & identity; controls[4]; Governance guidance",
-      "type": "behaviour",
-      "claim": "The Intune Provisioning Client must be an owner of the selected group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "To configure enrollment time grouping, you must add the Intune Provisioning Client as an owner of the security group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[4].note; Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The Intune Provisioning Client service principal has AppId f1346770-5b25-470b-88bd-d5744ab7952c.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "select the service principal Intune Provisioning Client with AppId of f1346770-5b25-470b-88bd-d5744ab7952c.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[4].note; Risk assessment: Security & identity; Scope: Roles; Governance guidance",
-      "type": "role",
-      "claim": "A Microsoft Entra Group Administrator can add the Intune app as a security-group owner.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "To add the Intune first-party app as a security group owner, you must be a Microsoft Entra Group Administrator (or hold the microsoft.directory/groups/owners/update permission), or be an existing owner of the security group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[4].note; Risk assessment: Security & identity; Governance controls notes",
-      "type": "role",
-      "claim": "Holding microsoft.directory/groups/owners/update is another documented way to add that owner.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "To add the Intune first-party app as a security group owner, you must be a Microsoft Entra Group Administrator (or hold the microsoft.directory/groups/owners/update permission), or be an existing owner of the security group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[4].note; Risk assessment: Security & identity; Scope: Roles; Governance guidance",
-      "type": "role",
-      "claim": "An existing security-group owner can add the Intune app as owner.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "To add the Intune first-party app as a security group owner, you must be a Microsoft Entra Group Administrator (or hold the microsoft.directory/groups/owners/update permission), or be an existing owner of the security group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Microsoft Graph describes group owners as users or service principals allowed to modify the group object.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0",
-      "quote": "The owners are a set of users or service principals who are allowed to modify the group object.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Governance controls notes",
-      "type": "role",
-      "claim": "The Graph add-owner reference lists Groups Administrator as able to modify security-group owners.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0",
-      "quote": "| Groups Administrator | Can modify all types of group owners | microsoft.directory/groups/owners/update |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Governance controls notes",
-      "type": "role",
-      "claim": "The Graph add-owner reference lists Intune Administrator as able to modify security-group owners.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0",
-      "quote": "| Intune Administrator | Can modify owners of security groups only | microsoft.directory/groups.security/owners/update |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[5].ui; Governance controls table; Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "Devices > Monitor > Enrollment time grouping failures opens the enrollment time grouping failure report.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "To access reporting for enrollment time grouping, go to Devices > Monitor > Enrollment time grouping failures.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[5].api; Governance controls table; Governance guidance: After rollout",
-      "type": "command",
-      "claim": "POST /beta/deviceManagement/reports/retrieveEnrollmentTimeGroupingFailureReport retrieves the failure report.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-reporting-devicemanagementreports-retrieveenrollmenttimegroupingfailurereport?view=graph-rest-beta",
-      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/reports/retrieveEnrollmentTimeGroupingFailureReport",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[5].note; Why it matters; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The Enrollment time grouping failures report shows only failed attempts to join the configured static group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "The available report shows only failures. Specifically, information about devices that failed to become members of a specific static device group during these setup processes:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[5].note; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Report updates can take up to 20 minutes to appear.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "Recently updated information can take up to 20 minutes to appear in the report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[5].note; Scope: Roles; Governance controls notes",
-      "type": "role",
-      "claim": "Viewing the failure report requires Microsoft.Intune/ManagedDevices/Read.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "You must have the Microsoft.Intune/ManagedDevices/Read RBAC permission to view the report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Devices enrolling under the configured policy join its security group during enrollment rather than afterwards.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "With enrollment time grouping, you can add a Microsoft Entra security group in the enrollment policy so that devices are added to the group during enrollment, rather than after.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: impact",
-      "type": "behaviour",
-      "claim": "Targeted apps and policies can arrive during setup and should be present or installing when the device reaches the home screen.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "After the admin or end user completes the initial device setup, they land on the home screen of the device. At this point, all targeted apps and policies should already be on the device or in the process of being installed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Without enrollment time grouping, enrolled devices are grouped from inventory properties and group tag IDs before Intune delivers their apps and policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "If you don't configure enrollment time grouping, enrolled devices are grouped based on inventory properties and group tag IDs. Then Microsoft Intune delivers apps and policies based on the group membership.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Without enrollment time grouping, receiving all apps and policies can take up to eight hours after enrollment.",
@@ -608,21 +245,10 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "summary; What's changing; Scope: Policies; Governance guidance",
+      "n": 21,
+      "where": "What's changing; Why it matters; Scope: Policies",
       "type": "behaviour",
-      "claim": "Only static Microsoft Entra security groups can be selected for the policy's enrollment time grouping setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
-      "quote": "Only static Microsoft Entra security groups are available for selection.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "What's changing; Why it matters; Scope: Policies; controls[0].note",
-      "type": "behaviour",
-      "claim": "One static security group can be configured per enrollment policy.",
+      "claim": "Only static Entra security groups can be selected, with one group per enrollment policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
       "quote": "You can add one static Microsoft Entra security group per enrollment policy.",
@@ -630,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "What's changing; Scope: Devices",
+      "n": 22,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Enrollment time grouping applies only to new device enrollments, not devices already enrolled.",
+      "claim": "Enrollment time grouping applies only to new enrollments, not devices already enrolled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
       "quote": "The enrollment time grouping feature only applies to new device enrollments. It doesn't affect or apply to devices that are already enrolled.",
@@ -641,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Later edits to the policy's group settings do not apply to devices already enrolled with that policy.",
+      "claim": "Later policy group-setting changes do not apply to devices already enrolled under that policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
       "quote": "Updates you make to the group settings don't apply to devices already enrolled with the policy.",
@@ -652,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "summary; What's changing; Cost and licensing: Indirect costs; Scope: Policies",
+      "n": 24,
+      "where": "What's changing; Cost and licensing: Indirect costs; Scope: Policies",
       "type": "record",
-      "claim": "The roadmap limits this feature to new iOS/iPadOS enrollment policies rather than older profiles.",
+      "claim": "The roadmap limits enrollment time grouping to new iOS/iPadOS enrollment policies.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "ETG will only be part of new iOS/iPadOS enrollment policies.",
@@ -663,43 +289,32 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 25,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "Microsoft says the older Enrollment program tokens > Profiles experience will eventually be retired.",
+      "claim": "The older Profiles experience will eventually be retired and will not receive new features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
-      "quote": "The older experience (Enrollment program tokens > Profiles) differs and will eventually be retired.",
+      "quote": "The older experience (Enrollment program tokens > Profiles) differs and will eventually be retired. The older experience won't receive new features",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The older Profiles experience will not receive new features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
-      "quote": "The older experience won't receive new features, so be sure to create new policies under Enrollment policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "What's changing; Scope: Status",
+      "n": 26,
+      "where": "What's changing; Scope: Status; changes",
       "type": "date",
-      "claim": "The What's new entry for the week of June 15, 2026 reports general availability for Apple ADE enrollment time grouping on iOS/iPadOS and macOS.",
+      "claim": "Learn's week of June 15, 2026 announcement states that grouping is generally available for Apple ADE on iOS/iPadOS and macOS.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/whats-new/",
-      "quote": "Week of June 15, 2026\nEnrollment time grouping for new Apple ADE enrollment policies generally available\nEnrollment time grouping is now generally available for Apple automated device enrollment (ADE) on iOS/iPadOS and macOS.",
+      "quote": "Week of June 15, 2026 ... Enrollment time grouping is now generally available for Apple automated device enrollment (ADE) on iOS/iPadOS and macOS.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "What's changing; Risk assessment: Change & support; Scope: Clouds; Open questions",
+      "n": 27,
+      "where": "What's changing; Risk assessment: Change & support; Scope: Clouds",
       "type": "availability",
-      "claim": "Learn excludes some sovereign clouds, including Azure Government and Azure operated by 21Vianet, for Apple ADE enrollment time grouping.",
+      "claim": "Learn excludes some sovereign clouds, including Azure Government and Azure operated by 21Vianet, for Apple ADE grouping.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
       "quote": "Enrollment time grouping for Apple automated device enrollment policies isn't available in some sovereign cloud environments, including Azure operated by 21Vianet and Azure Government.",
@@ -707,21 +322,197 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "What's changing; Why it matters",
+      "n": 28,
+      "where": "Why it matters; Governance guidance: At rollout; rationale: impact",
       "type": "behaviour",
-      "claim": "ADE is an enrollment method for corporate-owned devices purchased through Apple Business or Apple School Manager, including devices shipped directly to users.",
+      "claim": "When initial setup completes and the device reaches its home screen, targeted apps and policies should be present or installing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
-      "quote": "Automated device enrollment (ADE) is an Apple enrollment method for corporate-owned devices purchased through Apple Business or Apple School Manager.\nZero-touch deployment | ✅ Devices can ship directly to users. Enrollment starts when they turn on the device.",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
+      "quote": "At this point, all targeted apps and policies should already be on the device or in the process of being installed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Scope: Devices; Governance guidance: At rollout",
+      "n": 29,
+      "where": "Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "The iOS/iPadOS ADE setup page requires new or wiped devices purchased from Apple Business or Apple School Manager.",
+      "claim": "Failure to join the group during enrollment might cause configuration to change or be removed after enrollment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
+      "quote": "Failure to join the group during enrollment might cause configuration to change or be removed from the device after enrollment",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The failure report is the only report covering enrollment time grouping.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Intune enrollment time grouping only report success failures reports. Read setup-time-grouping and retrieveEnrollmentTimeGroupingFailureReport; they describe a failure report but do not establish that no other report covers grouping.",
+      "severity": "major",
+      "fix": "Replace 'the only report covering this lists failures' with 'the Enrollment time grouping failures report lists only failures'."
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Enrollment time grouping introduces no new data source.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Intune enrollment time grouping data sources privacy security new data source. Read setup-time-grouping and setup-automated-ios; they describe group membership and policy delivery, not the absence of new data sources.",
+      "severity": "major",
+      "fix": "Remove 'No new data source:' and retain 'The feature changes when a device joins a group, and therefore when the apps and policies assigned to that group arrive.'"
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "The static security group must have the Intune Provisioning Client as an owner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
+      "quote": "To configure enrollment time grouping, you must add the Intune Provisioning Client as an owner of the security group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[4].note; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The Intune Provisioning Client service principal has AppId f1346770-5b25-470b-88bd-d5744ab7952c.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
+      "quote": "select the service principal Intune Provisioning Client with AppId of f1346770-5b25-470b-88bd-d5744ab7952c.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Graph describes group owners as users or service principals allowed to modify the group object.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0",
+      "quote": "The owners are a set of users or service principals who are allowed to modify the group object.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[4].note; Risk assessment: Security & identity; Scope: Roles; Governance guidance",
+      "type": "role",
+      "claim": "Adding the first-party app as owner requires Entra Group Administrator, owners/update permission, or existing group ownership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
+      "quote": "you must be a Microsoft Entra Group Administrator (or hold the microsoft.directory/groups/owners/update permission), or be an existing owner of the security group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].note; Risk assessment: Security & identity; Scope: Roles; Governance guidance",
+      "type": "role",
+      "claim": "Selecting a group requires Enrollment programs > Enrollment time device membership assignment in a custom Intune role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
+      "quote": "To configure this setting, you must have the enrollment time device membership assignment permission in a custom RBAC role (under Enrollment programs).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[3]; Risk assessment: Security & identity; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "Administrators can select only groups authorised in their Intune role's scope groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
+      "quote": "As an Intune admin, you can only add Microsoft Entra groups that are authorized in the scope group for your Intune role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "When a device is removed from the group, Intune reevaluates policy configurations and forces it to check in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
+      "quote": "If you remove a device from the group, Microsoft Intune reevaluates policy configurations and forces the device to check in to obtain new configurations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[5].note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The Enrollment time grouping failures report shows only devices that failed to join the group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
+      "quote": "The available report shows only failures. Specifically, information about devices that failed to become members of a specific static device group",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[5].note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Recently updated information can take up to 20 minutes to appear in the failure report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
+      "quote": "Recently updated information can take up to 20 minutes to appear in the report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[5].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Viewing the failure report requires Microsoft.Intune/ManagedDevices/Read.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
+      "quote": "You must have the Microsoft.Intune/ManagedDevices/Read RBAC permission to view the report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "The Remove option for the group is unavailable when editing an existing Apple ADE policy under Enrollment policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
+      "quote": "When editing an existing enrollment policy under Enrollment policies, the Remove option for the enrollment time grouping (ETG) group isn't available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Deleting the existing policy and creating a new one is a documented workaround for removing its group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
+      "quote": "Workarounds: ... Delete the existing policy and create a new policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The grouping article prints the clear action as DELETE, whereas its Graph reference documents POST.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
+      "quote": "DELETE https://graph.microsoft.com/beta/deviceManagement/configurationPolicies('{policyId}')/clearEnrollmentTimeDeviceMembershipTarget",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Devices; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "The iOS/iPadOS ADE setup applies to new or wiped devices purchased from Apple Business or Apple School Manager.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
       "quote": "New or wiped iOS/iPadOS devices purchased from Apple Business or Apple School Manager.",
@@ -729,9 +520,9 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 46,
       "where": "Scope: Prerequisites",
-      "type": "behaviour",
+      "type": "applicability",
       "claim": "ADE setup requires access to Apple Business or Apple School Manager.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
@@ -740,9 +531,9 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 47,
       "where": "Scope: Prerequisites",
-      "type": "behaviour",
+      "type": "applicability",
       "claim": "ADE setup requires an active Apple token.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
@@ -751,9 +542,9 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 48,
       "where": "Scope: Prerequisites",
-      "type": "behaviour",
+      "type": "applicability",
       "claim": "ADE setup requires an Apple MDM push certificate in Intune.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
@@ -762,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 49,
       "where": "Scope: Policies",
       "type": "behaviour",
-      "claim": "There is a limit of 1,000 enrollment policies per enrollment token.",
+      "claim": "Learn gives a limit of 1,000 enrollment policies per enrollment token.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
       "quote": "There's a limit of 1,000 enrollment policies per enrollment token.",
@@ -773,103 +564,257 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 50,
       "where": "Scope: Devices",
-      "type": "availability",
-      "claim": "Learn also documents enrollment time grouping for macOS, tvOS, visionOS, Android Enterprise and Windows Autopilot device preparation.",
+      "type": "applicability",
+      "claim": "Learn also documents grouping for macOS, tvOS, visionOS, Android Enterprise and Windows Autopilot device preparation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "Enrollment time grouping is supported on devices provisioned via:\n- Automated device enrollment for Apple mobile (iOS/iPadOS, tvOS, and visionOS)\n- Automated device enrollment for macOS\n- Windows Autopilot device preparation\n- Android Enterprise",
+      "quote": "Enrollment time grouping is supported on devices provisioned via: ... Automated device enrollment for Apple mobile (iOS/iPadOS, tvOS, and visionOS) ... Automated device enrollment for macOS ... Windows Autopilot device preparation ... Android Enterprise",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].ui; Governance controls table; What's changing; Governance guidance",
+      "type": "admin-path",
+      "claim": "The printed Intune path through Enrollment program tokens and Create policy > iOS/iPadOS reaches Device group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
+      "quote": "Select the Apple mobile tab. ... Choose Enrollment program tokens. ... select Enrollment policies. ... Select Create policy > iOS/iPadOS. ... For Basics ... On the Device group tab, optionally select a Microsoft Entra security group",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/setEnrollmentTimeDeviceMembershipTarget sets the policy's enrollment-time membership target.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-setenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/setEnrollmentTimeDeviceMembershipTarget",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The set action's request body uses enrollmentTimeDeviceMembershipTargets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-setenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
+      "quote": "enrollmentTimeDeviceMembershipTargets | enrollmentTimeDeviceMembershipTarget collection",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[0].note; Governance controls table",
+      "type": "role",
+      "claim": "The set action requires DeviceManagementConfiguration.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-setenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
+      "quote": "Delegated (work or school account) | DeviceManagementConfiguration.ReadWrite.All ... Application | DeviceManagementConfiguration.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "absence",
+      "claim": "There is no documented usable portal option for directly removing the group from an existing enrollment policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune Apple ADE enrollment time grouping remove group enrollment policy portal Remove option. Read setup-time-grouping and setup-automated-ios; Remove is unavailable, and the documented workarounds are policy recreation or Graph.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/clearEnrollmentTimeDeviceMembershipTarget clears the policy's group target.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-clearenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/clearEnrollmentTimeDeviceMembershipTarget",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Tenant administration > Roles > All roles > Create > Basics > Permissions reaches the custom-role permission choices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
+      "quote": "choose Tenant administration > Roles > All roles > Create. ... On the Basics page ... On the Permissions page, choose the permissions you want to use with this role.",
+      "severity": "minor",
+      "fix": "Complete the path and its table rendering to 'Tenant administration > Roles > All roles > Create > Basics > Permissions > Enrollment programs > Enrollment time device membership assignment'. The cited custom-role page lists this permission."
+    },
+    {
+      "n": 58,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/deviceManagement/roleDefinitions creates a role with its permitted actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/deviceManagement/roleDefinitions ... rolePermissions ... List of Role Permissions this role is allowed to perform.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "The role-definition request body sets rolePermissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
+      "quote": "rolePermissions | rolePermission collection | List of Role Permissions this role is allowed to perform.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[3].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The printed role-assignment path through Admin Groups reaches Scope (Groups) in the Intune admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role",
+      "quote": "Tenant administration > Roles > All roles. ... select Assignments > + Assign. ... On the Basics page ... On the Admin Groups page, select Add groups ... On the Scope (Groups) page, add groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/deviceManagement/roleAssignments creates a role assignment with scope-group IDs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/deviceManagement/roleAssignments ... resourceScopes ... Indicates the list of resource scope security group Entra IDs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[3].note; Governance controls table",
+      "type": "command",
+      "claim": "The role-assignment request body sets resourceScopes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0",
+      "quote": "resourceScopes | String collection | Indicates the list of resource scope security group Entra IDs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[3].note; Governance controls table",
+      "type": "role",
+      "claim": "Managing role assignments requires Intune Role Administrator or a custom role with Roles Assign, Create, Delete, Read and Update, plus Organization Read.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role",
+      "quote": "The Intune built-in role of Intune Role Administrator. Least privileged built-in role ... Roles: ... Assign ... Create ... Delete ... Read ... Update ... Organization: ... Read",
+      "severity": "minor",
+      "fix": "Retain the requirement and append: 'Microsoft documentation differs: Create a custom role in Intune says creating, editing or assigning roles requires the Microsoft Entra Intune Service Administrator role (https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role).'"
+    },
+    {
+      "n": 64,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Groups > All groups > New group > Owners reaches the group-owner field in the Intune admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
+      "quote": "Go to Groups. ... Select All groups, and then select New group. ... Owners: Select the No owners selected link. ... On the Add owners screen that opens, add the Intune Provisioning Client as owner",
+      "severity": "minor",
+      "fix": "Complete the path and its table rendering to 'Groups > All groups > New group > Owners > No owners selected > Add owners > Intune Provisioning Client', as documented at https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping. Retain the AppId in the note."
+    },
+    {
+      "n": 65,
+      "where": "controls[4].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/groups/{id}/owners/$ref adds a user or service principal as a group owner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0",
+      "quote": "Add a user or service principal to a Microsoft 365 or security group's owners. ... POST https://graph.microsoft.com/v1.0/groups/{id}/owners/$ref",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[4].note; Governance controls table",
+      "type": "command",
+      "claim": "The add-owner request body supplies @odata.id for the servicePrincipal object to add.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0",
+      "quote": "In the request body, supply a JSON representation with the @odata.id of a user or servicePrincipal object to be added",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[5].ui; Governance controls table; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Devices > Monitor > Enrollment time grouping failures reaches the report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
+      "quote": "To access reporting for enrollment time grouping, go to Devices > Monitor > Enrollment time grouping failures.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[5].api; Governance controls table; Governance guidance: After rollout",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/reports/retrieveEnrollmentTimeGroupingFailureReport retrieves the failure report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-reporting-devicemanagementreports-retrieveenrollmenttimegroupingfailurereport?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/reports/retrieveEnrollmentTimeGroupingFailureReport",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The Graph add-owners reference permits Groups Administrator and Intune Administrator to modify owners of security groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0",
+      "quote": "Groups Administrator | Can modify all types of group owners ... Intune Administrator | Can modify owners of security groups only",
       "severity": null,
       "fix": null
     },
     {
       "n": 70,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Removing a device from the group causes Intune to reevaluate policy configurations.",
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Adding the service principal as group owner is governed by Microsoft Entra group permissions, separately from Intune enrollment-role permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "If you remove a device from the group, Microsoft Intune reevaluates policy configurations and forces the device to check in to obtain new configurations.",
+      "quote": "To add the Intune first-party app as a security group owner, you must be a Microsoft Entra Group Administrator (or hold the microsoft.directory/groups/owners/update permission), or be an existing owner of the security group.",
       "severity": null,
       "fix": null
     },
     {
       "n": 71,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Removing a device from the group forces a device check-in to obtain new configurations.",
+      "where": "Cost and licensing: Indirect costs; Scope: Policies",
+      "type": "applicability",
+      "claim": "Devices using the older Profiles experience need a new enrollment policy before they can use this feature.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "If you remove a device from the group, Microsoft Intune reevaluates policy configurations and forces the device to check in to obtain new configurations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Why it matters; rationale: risk",
-      "type": "behaviour",
-      "claim": "Failure to join the group during enrollment might cause device configuration to change or be removed after enrollment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "Failure to join the group during enrollment might cause configuration to change or be removed from the device after enrollment",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Enrollment time grouping introduces no new data source.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"enrollment time grouping\" \"data\" \"security\" \"sources\". Read setup-time-grouping and the choose-targeting-method search excerpt; they describe earlier group membership and policy delivery, not the absence of new data sources.",
-      "severity": "major",
-      "fix": "Remove 'No new data source:' and retain 'The feature changes when a device joins a group, and therefore when the apps and policies assigned to that group arrive.'"
-    },
-    {
-      "n": 74,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "The failure report is the only report covering enrollment time grouping.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Intune enrollment time grouping reports success failures reporting only report. Read setup-time-grouping, the Graph failure-report reference and Intune Reports search excerpts; they describe the failure report without stating that no other report covers the feature.",
-      "severity": "major",
-      "fix": "Replace 'the only report covering this lists failures' with 'the Enrollment time grouping failures report lists only failures'."
-    },
-    {
-      "n": 75,
-      "where": "Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "The static security group used for enrollment time grouping has membership type Assigned.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "Create a static Microsoft Entra security group for use in enrollment policies.\nMembership type: Select Assigned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "Governance controls notes",
-      "type": "command",
-      "claim": "The feature page prints the clear workaround with DELETE, whereas its Graph action reference documents POST.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "DELETE https://graph.microsoft.com/beta/deviceManagement/configurationPolicies('{policyId}')/clearEnrollmentTimeDeviceMembershipTarget",
+      "source": "https://learn.microsoft.com/intune/whats-new/",
+      "quote": "Enrollment time grouping is supported in new Apple ADE enrollment policies.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-17T10:08:06.770Z",
+    "at": "2026-12-25T12:41:03.304Z",
     "summary": {
       "links": 14,
-      "unreachable": 0,
+      "unreachable": 13,
       "uiPaths": 5,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 5,
       "apiCalls": 6,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 6,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -880,68 +825,68 @@
       },
       {
         "url": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/intune/whats-new/",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/intune/fundamentals/licensing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-setenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-clearenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/intune-reporting-devicemanagementreports-retrieveenrollmenttimegroupingfailurereport?view=graph-rest-beta",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -950,7 +895,7 @@
         "side": "ui",
         "governs": "Static Entra security group that devices join during iOS/iPadOS ADE enrollment",
         "docs": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Devices",
           "Device onboarding",
@@ -964,32 +909,44 @@
           "Basics",
           "Device group"
         ],
-        "missing": []
+        "missing": [
+          "Devices",
+          "Device onboarding",
+          "Enrollment",
+          "Apple mobile",
+          "Enrollment program tokens",
+          "token",
+          "Enrollment policies",
+          "Create policy",
+          "iOS/iPadOS",
+          "Basics",
+          "Device group"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Static Entra security group that devices join during iOS/iPadOS ADE enrollment",
         "docs": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-setenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/deviceManagement/configurationPolicies",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Removing the enrollment time group from an existing enrollment policy",
         "docs": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-clearenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/deviceManagement/configurationPolicies",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which custom Intune roles may set enrollment time grouping",
         "docs": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Tenant administration",
           "Roles",
@@ -998,23 +955,30 @@
           "Basics",
           "Permissions"
         ],
-        "missing": []
+        "missing": [
+          "Tenant administration",
+          "Roles",
+          "All roles",
+          "Create",
+          "Basics",
+          "Permissions"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which custom Intune roles may set enrollment time grouping",
         "docs": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/deviceManagement/roleDefinitions",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Which groups an administrator can select for enrollment time grouping (scope groups)",
         "docs": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Tenant administration",
           "Roles",
@@ -1027,37 +991,53 @@
           "Add groups",
           "Scope"
         ],
-        "missing": []
+        "missing": [
+          "Tenant administration",
+          "Roles",
+          "All roles",
+          "role",
+          "Assignments",
+          "+ Assign",
+          "Basics",
+          "Admin Groups",
+          "Add groups",
+          "Scope"
+        ]
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Which groups an administrator can select for enrollment time grouping (scope groups)",
         "docs": "https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/deviceManagement/roleAssignments",
-        "found": true
+        "found": false
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Intune Provisioning Client as owner of the enrollment time group",
         "docs": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Groups",
           "All groups",
           "New group",
           "Owners"
         ],
-        "missing": []
+        "missing": [
+          "Groups",
+          "All groups",
+          "New group",
+          "Owners"
+        ]
       },
       {
         "index": 4,
         "side": "api",
         "governs": "Intune Provisioning Client as owner of the enrollment time group",
         "docs": "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/groups/owners",
         "found": false
       },
@@ -1066,22 +1046,26 @@
         "side": "ui",
         "governs": "Report of devices that failed to join the enrollment time group",
         "docs": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Devices",
           "Monitor",
           "Enrollment time grouping failures"
         ],
-        "missing": []
+        "missing": [
+          "Devices",
+          "Monitor",
+          "Enrollment time grouping failures"
+        ]
       },
       {
         "index": 5,
         "side": "api",
         "governs": "Report of devices that failed to join the enrollment time group",
         "docs": "https://learn.microsoft.com/graph/api/intune-reporting-devicemanagementreports-retrieveenrollmenttimegroupingfailurereport?view=graph-rest-beta",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/deviceManagement/reports",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1113,6 +1097,12 @@
     },
     {
       "date": "2026-12-15",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

@@ -2,1037 +2,30 @@
   "slug": "m365-copilot-power-bi-integration-in-m365-copilot",
   "roadmapId": 567891,
   "title": "Microsoft 365 Copilot: answers from Power BI reports and semantic models",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-25",
-  "version": 3,
+  "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-25",
-    "reasons": [
-      "1 blocking finding (claim 27)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 96,
-    "confirmed": 95,
+    "claims": 102,
+    "confirmed": 102,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "Hold: Microsoft now documents a Power BI REST API for controlling read-only users' Copilot access, but the briefing says that automation is not yet documented. The roadmap facts, default, licensing and listed controls are otherwise supported; the processing-administrator role needs an additional source citation.",
+  "summary": "The briefing passes: the roadmap facts, licensing, defaults and automation calls are supported. The semantic-model UI route needs a minor expansion to include selecting its workspace and a citation for that part of the route.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft 365 Copilot can answer questions from Power BI reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-powerbi-copilot-chat",
-      "quote": "Microsoft Copilot can answer user questions using Power BI reports and semantic models.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "title; summary; What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft 365 Copilot can answer questions from Power BI semantic models.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-powerbi-copilot-chat",
-      "quote": "Microsoft Copilot can answer user questions using Power BI reports and semantic models.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "The Microsoft 365 feature is enabled by default and reaches eligible users without an administrator enabling it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-powerbi-copilot-chat",
-      "quote": "This feature is enabled by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: status; What's changing; Why it matters",
-      "type": "record",
-      "claim": "The roadmap item is Rolling out.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The roadmap release phases are General Availability and Preview.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap general availability target is August CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"August CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap preview target is June CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"June CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: clouds; Scope: Clouds",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: platforms; Scope: Platforms",
-      "type": "record",
-      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on September 1, 2026 at 23:00:02.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-09-01T23:00:02\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "controls[0].ui; Governance controls; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "The user-access control is in Microsoft 365 admin center > Copilot > Settings > View all > Fabric data in Microsoft Copilot > Step 1.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-powerbi-copilot-chat",
-      "quote": "select Copilot > Settings. ... select View all. ... Select Fabric data in Microsoft Copilot. ... Under Step 1, choose which users can access Fabric data in Microsoft Copilot",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "controls[0].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "An API for the Microsoft 365 Fabric data access setting is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Fabric data in Microsoft Copilot\" \"Graph\" API policy setting. Read the admin feature page and copilotPolicySetting resource supported-settings list; no Fabric data identifier or operation was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "controls[0].note; Governance controls; Governance guidance: Before rollout; Scope: Users",
-      "type": "behaviour",
-      "claim": "The Microsoft 365 access setting offers No users, All users and Specific groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-powerbi-copilot-chat",
-      "quote": "Under Step 1, choose which users can access Fabric data in Microsoft Copilot: No users, All users, or Specific groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "controls[0].governs; Risk assessment: Data exposure; Cost and licensing: Controlling the load",
-      "type": "applicability",
-      "claim": "The Microsoft 365 setting controls users' access to Fabric context in Copilot responses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "This setting controls whether Fabric data appears in Microsoft 365 Copilot experiences. ... When an admin turns it off, users don't see Fabric context in Copilot responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The metadata-sharing control is in Microsoft Fabric > OneLake catalog > Govern > Configurations > Tenant settings > Share Fabric data with your Microsoft 365 services.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
-      "quote": "Go to OneLake catalog > Govern > Configurations > Tenant settings > Share Fabric data with your Microsoft 365 services.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[1].api; Governance controls",
-      "type": "command",
-      "claim": "POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update updates the metadata-sharing tenant setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
-      "quote": "Update a given tenant setting. ... POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[1].note; controls[2].note; Governance controls",
-      "type": "command",
-      "claim": "The Fabric REST update request body sets enabled to enable or disable the tenant setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
-      "quote": "enabled | True | boolean | The status of the tenant setting. False - Disabled, True - Enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[1].note; Scope: Roles; Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "A Fabric administrator manages Fabric metadata sharing with Microsoft 365.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-powerbi-copilot-chat",
-      "quote": "a Fabric administrator will need to enable the Share data with your Microsoft 365 services tenant setting in the Fabric admin portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[1].note; Governance controls",
-      "type": "default",
-      "claim": "Metadata sharing is on by default when Fabric and Microsoft 365 tenant geographies align.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
-      "quote": "The setting is turned on by default when your Fabric tenant and Microsoft 365 tenant are in the same geographic region.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[1].note; What's changing; Risk assessment: Data exposure; Governance controls",
-      "type": "applicability",
-      "claim": "When tenant geographies differ, sharing also requires the second cross-geography toggle.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
-      "quote": "Enabling the main Share Fabric data with your Microsoft 365 services toggle alone isn't sufficient. The admin must also enable the second toggle, which is a sub-setting for sharing across geographies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[1].note; What's changing; Risk assessment: Data exposure; Governance controls",
-      "type": "applicability",
-      "claim": "Sovereign cloud customers require second-toggle consent even when tenant geographies align.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
-      "quote": "For sovereign cloud customers, cross-geography consent is always required. Fabric doesn't share data through this setting unless a Fabric admin explicitly enables the second toggle, even when the tenant geographies align.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[2].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The cross-geography Azure OpenAI processing setting is in Microsoft Fabric > OneLake catalog > Govern > Configurations > Tenant settings > Copilot and AI.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/admin/service-admin-portal-copilot",
-      "quote": "Copilot in Fabric and Agent settings are controlled by the Copilot and AI tenant settings group. ... Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[2].api; Governance controls",
-      "type": "command",
-      "claim": "POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update updates the cross-geography processing tenant setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
-      "quote": "Update a given tenant setting. ... POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[2].note; Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "Fabric administrators manage the cross-geography processing control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/governance",
-      "quote": "Control data processing across geographies. | The applicable metadata-sharing and processing settings. | Fabric administrators.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/fabric/iq/connectors/governance to sources; it explicitly identifies Fabric administrators as managers of the metadata-sharing and processing settings."
-    },
-    {
-      "n": 25,
-      "where": "controls[2].note; Why it matters; Scope: Regions; Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "Fabric tenants outside the United States or European Union must enable cross-geography processing for Power BI data answering.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Power BI data answering requires Azure OpenAI processing in the United States or European Union. For Fabric tenants outside these geographies, enable this setting to allow the required cross-geography processing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[3].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The Power BI semantic model Settings page exposes Explore and AI access > Allow any person with only read permissions to use AI (for example, Copilot, Microsoft's MCP tools) on this model and its related reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models",
-      "quote": "\"Allow any person with only read permissions to use AI (for example, Copilot, Microsoft's MCP tools) on this model and its related reports\". You can also find this setting on the full semantic model settings page under the Explore and AI access section.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[3].api; Governance controls",
-      "type": "absence",
-      "claim": "An API for the semantic model's read-only-user Copilot access control is not yet documented.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/rest/api/power-bi/datasets/update-dataset",
-      "quote": "PATCH https://api.powerbi.com/v1.0/myorg/datasets/{datasetId} ... \"copilotSettings\": { \"allowCopilotForReaders\": \"Disabled\" }",
-      "severity": "blocker",
-      "fix": "Replace controls[3].api and its rendered table cell with kind rest, call 'PATCH https://api.powerbi.com/v1.0/myorg/datasets/{datasetId}', and docs https://learn.microsoft.com/rest/api/power-bi/datasets/update-dataset. Add to the row note: 'The request body sets copilotSettings.allowCopilotForReaders to Enabled or Disabled.' Add that reference to sources."
-    },
-    {
-      "n": 28,
-      "where": "controls[3].note; Scope: Roles; Governance controls; Governance guidance: At rollout",
-      "type": "role",
-      "claim": "Model owners or users with Write permission can change semantic model settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-bi/connect-data/service-semantic-model-settings-pane",
-      "quote": "To change settings for a semantic model, you need to be the model owner or have Write permission on the semantic model.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[3].note; Risk assessment: Security & identity; Governance controls",
-      "type": "default",
-      "claim": "The per-model read-only-user AI access setting is enabled by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models",
-      "quote": "By default, this setting is enabled, allowing users with read-only permissions to use supported Copilot and Microsoft MCP experiences to access the semantic model.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[3].note; Governance guidance: At rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "Copilot access settings are not inherited between semantic models and must be configured separately.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models",
-      "quote": "Copilot access settings aren't inherited across semantic models. If a semantic model is built on another semantic model, configure Copilot access separately for each model.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[3].governs; Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "The semantic model AI access setting applies to Microsoft 365 Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models",
-      "quote": "This setting applies across the following experiences: ... M365 Copilot Chat and Cowork",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Security & identity; Cost and licensing: Controlling the load; Governance controls",
-      "type": "behaviour",
-      "claim": "Disabling the per-model setting prevents read-only users from accessing that model through supported Copilot experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models",
-      "quote": "Users with read-only permissions can't access the semantic model through any supported Copilot or remote Microsoft MCP tool experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Governance controls: Row 4 explanation",
-      "type": "behaviour",
-      "claim": "Disabling model AI access excludes restricted models and reports from search for all users in multi-model experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models",
-      "quote": "In experiences that support multiple semantic models, restricted models and reports are excluded from search results for all users including users with build and write permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Governance controls: Row 4 explanation",
-      "type": "behaviour",
-      "claim": "Users with Build or Write permission can still access restricted models and reports directly.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models",
-      "quote": "Users with build and write permissions can still access restricted models and reports through direct access methods, such as pasting the model or report URL.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "summary; What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Copilot queries Power BI using the signed-in user's existing permissions, not expanded access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
-      "quote": "A DAX query runs against the semantic model with the signed-in user's permissions. Row-level security (RLS) and object-level security (OLS) apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "applicability",
-      "claim": "Row-level security applies to Copilot's Power BI data access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Copilot respects RLS and OLS applied to the underlying semantic model. Answers only reflect the data the user has permission to see.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Object-level security applies to Copilot's Power BI data access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Copilot respects RLS and OLS applied to the underlying semantic model. Answers only reflect the data the user has permission to see.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Different users can receive different answers to the same question because of their permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
-      "quote": "RLS and OLS restrict the returned data, so different users can receive different answers to the same question.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Answers reflect the most recent successful semantic model refresh.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Answers are only as current as the most recent successful refresh.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Answers do not reflect real-time data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Answers reflect the data from the last refresh of the semantic model, not real-time data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Copilot can automatically find a relevant Power BI report the user can access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Copilot can search the Power BI content you have permission to view and select related content based on your question.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "What's changing; Scope: Content",
-      "type": "behaviour",
-      "claim": "Users can reference a Power BI report by pasting its link into Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Paste a report link: Copy a link from Power BI and paste it directly into the Copilot Chat pane to reference a specific report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "What's changing; Scope: Content",
-      "type": "behaviour",
-      "claim": "Users can attach a Power BI report in Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Use the attachment menu: Select the + button in Copilot Chat, then look under the Other category to find Power BI reports you viewed recently.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "What's changing; Scope: Content; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Users can name a report in a prompt, although similar report names make matching less reliable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Copilot uses fuzzy matching to find the right report, even if you don't type the name exactly right. This method works less well when many reports have similar names.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Copilot combines Power BI data answers with the user's files, chats and emails.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Copilot interprets and reconciles data answers with your broader Microsoft 365 context, including your files, chats, and emails.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "What's changing; Scope: Content",
-      "type": "behaviour",
-      "claim": "Direct semantic model references use a pasted model URL rather than the attachment menu.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
-      "quote": "Semantic models referenced directly. | Paste the model's browser URL. Models don't appear in the attachment menu.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "What's changing; Scope: Content",
-      "type": "behaviour",
-      "claim": "Paginated reports are not supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Paginated reports (RDL), dashboards, and top-level apps aren't supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "What's changing; Scope: Content",
-      "type": "behaviour",
-      "claim": "Dashboards are not supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Paginated reports (RDL), dashboards, and top-level apps aren't supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "What's changing; Scope: Content",
-      "type": "behaviour",
-      "claim": "Top-level apps are not supported directly.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Paginated reports (RDL), dashboards, and top-level apps aren't supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Scope: Content",
-      "type": "behaviour",
-      "claim": "Report share links are not supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Report share links aren't supported. Open the report in a browser and copy the resolved, long-form URL from the address bar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Scope: Content",
-      "type": "behaviour",
-      "claim": "Reports in workspace apps support link paste, attachment and name search.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Power BI reports and reports in workspace apps support link paste, item attachment, and name search.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Scope: Content",
-      "type": "behaviour",
-      "claim": "Reports in org apps must be attached or named rather than referenced by pasted links.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Reports in org apps appear in the item-attachment menu, but link paste doesn't work for these reports. Attach the report or name it in your prompt instead.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "What's changing; Risk assessment: Data exposure; Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The documented data-answering flow finds content, runs a DAX query against the semantic model and explains the result.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
-      "quote": "Find content. ... Query the data. A DAX query runs against the semantic model with the signed-in user's permissions. ... Answer. The agent explains the result.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Metadata sharing sends report names to Microsoft 365.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
-      "quote": "Power BI reports | Detailed item context including the report name, description, web address, who has access",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Metadata sharing sends report descriptions to Microsoft 365.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
-      "quote": "Detailed item context including the report name, description, web address, who has access",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Metadata sharing sends information about who has access to reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
-      "quote": "ACL | Access Control List (ACL) with permissions and Microsoft Entra user, security group, and distribution list identifiers",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Metadata sharing sends report page names.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
-      "quote": "PageNames | Display names for pages within the report",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Metadata sharing sends chart titles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
-      "quote": "ChartTitles | Display names for visuals in the report layout",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Metadata sharing sends column or measure names.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
-      "quote": "FieldNames | Names of columns and measures used in the report",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[1].governs; Risk assessment: Data exposure; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "The sharing control governs proactive metadata used for Copilot search and report attachment discovery.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "This setting controls whether Fabric proactively shares metadata without user action. The shared metadata enables Power BI content to appear in Copilot search and the item-attachment menu.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Disabling metadata sharing does not prevent users from pasting report links or naming reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "When this setting is off, users can still paste report links or name reports in their prompts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Query data from Microsoft Copilot is shared with Fabric.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-powerbi-copilot-chat",
-      "quote": "When you allow Microsoft Copilot users to search and retrieve data stored in Fabric, their query data from Microsoft Copilot will be shared with Fabric.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Fabric operates separately from Microsoft Copilot and processes data under Fabric Product Terms.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-powerbi-copilot-chat",
-      "quote": "Fabric operates separately from Microsoft Copilot and has different commitments. Data processed in Fabric is subject to Fabric Product Terms.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "applicability",
-      "claim": "Copilot honors sensitivity labels on Power BI reports and semantic models used in a conversation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Copilot honors the sensitivity labels applied to Power BI reports and semantic models used in a conversation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The conversation receives the most restrictive label on content used in it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "The conversation's sensitivity label reflects the most restrictive label on any content used in the conversation, including Power BI content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Content created from the conversation, such as an exported spreadsheet, inherits its sensitivity label.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Content that you create from the conversation, such as an exported spreadsheet, inherits the conversation's sensitivity label.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "A DLP policy prohibiting Copilot from processing a label also prevents it from using Power BI content with that label.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "If a DLP policy prohibits Copilot from processing content with a specific sensitivity label, Copilot doesn't use Power BI content with that label.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "front matter: licensing.notes; Risk assessment: Security & identity; Cost and licensing; Scope: Users",
-      "type": "licensing",
-      "claim": "Users need both permission and licensed access to the Power BI reports and semantic models they ask about.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "The user must have both permission and licensed access to view the Power BI reports and semantic models they want to ask questions about.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope: Users; rationale: cost",
-      "type": "licensing",
-      "claim": "Fabric IQ in the Microsoft 365 Copilot app or web experience requires a Microsoft 365 Copilot Premium license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
-      "quote": "Copilot Chat in the Microsoft 365 Copilot app or web experience. | You need a Microsoft 365 Copilot Premium license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Users do not need access to Copilot in Fabric.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "The user doesn't need access to Copilot in Fabric.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Basic licenses support Fabric IQ only through the embedded Microsoft Copilot entry points in Power BI and Fabric, not the broader app or web experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/copilot-power-bi-fabric",
-      "quote": "Basic licenses support Fabric IQ through the embedded Microsoft Copilot entry points in Power BI and Fabric only. To use Fabric IQ in the broader Microsoft Copilot app or web experience, you need Copilot (Premium).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is mixed: a user license covers Copilot Chat and query execution can consume the hosting capacity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
-      "quote": "You need a Microsoft 365 Copilot Premium license. Copilot Chat usage is covered by the applicable license. ... If the semantic model is hosted on Premium or Fabric capacity, query execution consumes that model's capacity as interactive usage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Cost and licensing: Licence",
-      "type": "cost",
-      "claim": "Copilot Chat usage is covered by the applicable license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
-      "quote": "Copilot Chat usage is covered by the applicable license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Cost and licensing: Capacity",
-      "type": "cost",
-      "claim": "Copilot Chat does not charge customer Fabric capacity units for DAX generation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
-      "quote": "Neither Copilot Chat nor Cowork charges customer Fabric capacity units (CUs) for DAX generation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Cost and licensing: Capacity",
-      "type": "cost",
-      "claim": "Cowork does not charge customer Fabric capacity units for DAX generation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
-      "quote": "Neither Copilot Chat nor Cowork charges customer Fabric capacity units (CUs) for DAX generation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "front matter: licensing.notes; Why it matters; Cost and licensing: Capacity; rationale: cost",
-      "type": "cost",
-      "claim": "Executing queries against models hosted on Premium or Fabric capacity consumes that hosting capacity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
-      "quote": "If the semantic model is hosted on Premium or Fabric capacity, query execution consumes that model's capacity as interactive usage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Risk assessment: Change & support; Cost and licensing: Capacity; rationale: cost",
-      "type": "cost",
-      "claim": "Power BI query execution counts as interactive usage on Premium or Fabric capacity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
-      "quote": "query execution consumes that model's capacity as interactive usage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "Cost and licensing: Capacity",
-      "type": "cost",
-      "claim": "Queries against shared-capacity models, such as Pro models, add no customer capacity charge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
-      "quote": "If the semantic model is hosted on shared capacity, as Pro models are, the query doesn't introduce an additional customer capacity charge. Standard Power BI technical limits still apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "Cost and licensing: Controlling the load",
-      "type": "behaviour",
-      "claim": "Microsoft recommends the Microsoft Fabric Capacity Metrics app for query execution, compute consumption and throttling on Premium or Fabric capacity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
-      "quote": "Query execution, compute consumption, and throttling on Premium or Fabric capacity. | Microsoft Fabric Capacity Metrics app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "Scope: Regions; Open questions",
-      "type": "availability",
-      "claim": "The feature is supported in regions with broad Fabric support.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "This feature is supported in all regions with broad Fabric support.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "Scope: Regions",
-      "type": "availability",
-      "claim": "Regions where Power BI is the only available Fabric workload are not supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Regions where Power BI is the only available Fabric workload aren't supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "Scope: Related preview",
-      "type": "availability",
-      "claim": "Microsoft Copilot embedded in Power BI and Fabric is a separate preview experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/copilot-power-bi-fabric",
-      "quote": "Microsoft Copilot is integrated directly into Power BI and Microsoft Fabric in public preview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "Scope: Related preview",
-      "type": "date",
-      "claim": "The embedded experience's own tenant setting is off by default until December 8, 2026, when its default changes to on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/copilot-power-bi-fabric",
-      "quote": "The setting is off by default until December 8, 2026, when the default changes to on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "Scope: Related preview",
-      "type": "applicability",
-      "claim": "The embedded experience also depends on the Microsoft 365 Fabric data setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/copilot-power-bi-fabric",
-      "quote": "Microsoft 365 administrators must also enable Fabric data available in Microsoft Copilot. If that Microsoft 365 setting is disabled, the entry point might still be visible, but Copilot can't use Fabric data in its responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Microsoft says search for Power BI content is still improving.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Search for Power BI content is still improving.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Answers can be wrong and Microsoft advises validating important results against source data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
-      "quote": "Answers depend on the source content, the question, and the agent, so validate important results against the source data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Microsoft advises pasting or attaching the intended report if Copilot does not find the expected report.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "If Copilot doesn't find the expected report, paste a direct report link, attach the report, or name it in the prompt.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "A medium cost rating reflects the user license requirement and query workload on existing hosting capacity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
-      "quote": "You need a Microsoft 365 Copilot Premium license. ... More questions can add query workload, just as more report interactions do.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
-      "where": "Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "The Fabric tenant-setting REST API caller must be a Fabric administrator or authenticate using a service principal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
-      "quote": "The caller must be a Fabric administrator or authenticate using a service principal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 90,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "Learn calls Power BI data answering in Microsoft 365 Copilot Chat generally available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Data answering from Power BI content in Microsoft 365 Copilot Chat is a generally available (GA) feature of Microsoft Fabric.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 91,
-      "where": "Governance controls: Setting-name explanation",
-      "type": "behaviour",
-      "claim": "The Microsoft 365 admin page calls the setting Fabric data in Microsoft Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-powerbi-copilot-chat",
-      "quote": "Select Fabric data in Microsoft Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 92,
       "where": "front matter: products",
       "type": "record",
       "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
@@ -1043,10 +36,758 @@
       "fix": null
     },
     {
-      "n": 93,
-      "where": "What's changing",
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The general availability target is August CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The preview target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Copilot answers questions grounded in Power BI reports and semantic models users can access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-powerbi-copilot-chat",
+      "quote": "Microsoft Copilot can answer user questions using Power BI reports and semantic models. Copilot will ground responses in Power BI data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The Microsoft 365 Power BI data-answering feature is enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-powerbi-copilot-chat",
+      "quote": "This feature is enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, combining user licensing with the source model's capacity workload.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
+      "quote": "Copilot Chat usage is covered by the applicable license. ... If the semantic model is hosted on Premium or Fabric capacity, query execution consumes that model's capacity as interactive usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Fabric IQ in the Microsoft 365 Copilot app or web experience requires a Microsoft 365 Copilot Premium license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
+      "quote": "Copilot Chat in the Microsoft 365 Copilot app or web experience. | You need a Microsoft 365 Copilot Premium license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; Risk assessment; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Users need permission and licensed access to the Power BI reports and semantic models they ask about.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "The user must have both permission and licensed access to view the Power BI reports and semantic models they want to ask questions about.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Risk assessment; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Query execution on Premium or Fabric capacity consumes the hosting model's capacity as interactive usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
+      "quote": "If the semantic model is hosted on Premium or Fabric capacity, query execution consumes that model's capacity as interactive usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 admin center route is Copilot > Settings > View all > Fabric data in Microsoft Copilot > Step 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-powerbi-copilot-chat",
+      "quote": "select Copilot > Settings. ... select View all. ... Select Fabric data in Microsoft Copilot. ... Under Step 1, choose which users can access Fabric data in Microsoft Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].api; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "An API or automation operation for the Microsoft 365 Fabric data setting is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Fabric data in Microsoft Copilot\" API PowerShell policy settings; \"Fabric data\" \"Copilot\" \"policySettings\". Opened the feature's admin page and copilotPolicySetting reference; its supported settings omit Fabric data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; Governance guidance; Governance controls table",
+      "type": "behaviour",
+      "claim": "The user-selection options are No users, All users and Specific groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-powerbi-copilot-chat",
+      "quote": "Under Step 1, choose which users can access Fabric data in Microsoft Copilot: No users, All users, or Specific groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].governs; Risk assessment; Scope; Governance controls",
       "type": "applicability",
-      "claim": "The metadata-sharing page says access to Fabric IQ integrations requires Microsoft 365 admin approval.",
+      "claim": "The Microsoft 365 setting controls which users can receive Fabric data in Copilot responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "This setting controls whether Fabric data appears in Microsoft 365 Copilot experiences. ... When an admin turns it off, users don't see Fabric context in Copilot responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The metadata-sharing route in Fabric is OneLake catalog > Govern > Configurations > Tenant settings > Share Fabric data with your Microsoft 365 services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
+      "quote": "Go to OneLake catalog > Govern > Configurations > Tenant settings > Share Fabric data with your Microsoft 365 services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].api; controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update changes the metadata-sharing tenant setting using the enabled body property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
+      "quote": "POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update ... enabled | True | boolean | The status of the tenant setting. False - Disabled, True - Enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].note; controls[2].note; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Fabric administrators manage metadata-sharing and cross-geography processing settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/governance",
+      "quote": "Control data processing across geographies. | The applicable metadata-sharing and processing settings. | Fabric administrators.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].note; Governance controls table",
+      "type": "default",
+      "claim": "Metadata sharing is on by default when Fabric and Microsoft 365 tenants share a geography.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
+      "quote": "The setting is turned on by default when your Fabric tenant and Microsoft 365 tenant are in the same geographic region.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Risk assessment; Governance controls table",
+      "type": "applicability",
+      "claim": "When tenant geographies do not align, metadata sharing also requires the second cross-geography toggle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
+      "quote": "Enabling the main Share Fabric data with your Microsoft 365 services toggle alone isn't sufficient. The admin must also enable the second toggle, which is a sub-setting for sharing across geographies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note; Risk assessment; Governance controls table",
+      "type": "applicability",
+      "claim": "Sovereign cloud customers require second-toggle consent even when tenant geographies align.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
+      "quote": "For sovereign cloud customers, cross-geography consent is always required. Fabric doesn't share data through this setting unless a Fabric admin explicitly enables the second toggle, even when the tenant geographies align.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Enabled metadata sharing sends Power BI report names to Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
+      "quote": "Power BI reports | Detailed item context including the report name",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Enabled metadata sharing sends Power BI report descriptions to Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
+      "quote": "Detailed item context including the report name, description, web address",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Enabled metadata sharing sends information about who has access to reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
+      "quote": "Detailed item context including the report name, description, web address, who has access",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Enabled metadata sharing sends report page names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
+      "quote": "PageNames | Display names for pages within the report",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Enabled metadata sharing sends chart titles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
+      "quote": "ChartTitles | Display names for visuals in the report layout",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Enabled metadata sharing sends column or measure names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
+      "quote": "FieldNames | Names of columns and measures used in the report",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].governs; Why it matters; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Proactively shared metadata enables Copilot search discovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "The shared metadata enables Power BI content to appear in Copilot search and the item-attachment menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].governs; Risk assessment; Governance guidance",
+      "type": "applicability",
+      "claim": "Proactively shared metadata enables Power BI content in Copilot's attachment menu.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "The shared metadata enables Power BI content to appear in Copilot search and the item-attachment menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning metadata sharing off does not stop users explicitly pasting supported report links.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "When this setting is off, users can still paste report links or name reports in their prompts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning metadata sharing off does not stop users explicitly naming reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "When this setting is off, users can still paste report links or name reports in their prompts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Metadata-sharing setting changes can take up to 24 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
+      "quote": "Changes can take up to 24 hours to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The cross-geography route is OneLake catalog > Govern > Configurations > Tenant settings > Copilot and AI > Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/service-admin-portal-copilot",
+      "quote": "Copilot in Fabric and Agent settings are controlled by the Copilot and AI tenant settings group. ... Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].api; controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update changes the cross-geography tenant setting using enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
+      "quote": "Update a given tenant setting. ... POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update ... enabled ... False - Disabled, True - Enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; Scope; Open questions",
+      "type": "availability",
+      "claim": "Power BI data answering requires processing in the United States or European Union.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Power BI data answering requires Azure OpenAI processing in the United States or European Union.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].note; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "The cross-geography processing setting is required for this feature only for Fabric tenants outside the United States or European Union.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "For Fabric tenants outside these geographies, enable this setting to allow the required cross-geography processing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Power BI route is semantic model > Settings > Explore and AI access > Allow any person with only read permissions to use AI (for example, Copilot, Microsoft's MCP tools) on this model and its related reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models",
+      "quote": "Allow any person with only read permissions to use AI (for example, Copilot, Microsoft's MCP tools) on this model and its related reports ... full semantic model settings page under the Explore and AI access section.",
+      "severity": "minor",
+      "fix": "Expand the path to 'Workspaces > workspace > semantic model > Settings > Explore and AI access > Allow any person with only read permissions to use AI (for example, Copilot, Microsoft's MCP tools) on this model and its related reports'. Cite https://learn.microsoft.com/power-bi/collaborate-share/service-create-the-new-workspaces for Workspaces navigation and https://learn.microsoft.com/fabric/enterprise/powerbi/service-premium-scale-out-configure for opening the workspace and selecting the model's Settings. Keep the setting's current docs link."
+    },
+    {
+      "n": 40,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "PATCH https://api.powerbi.com/v1.0/myorg/datasets/{datasetId} updates a semantic model's Copilot settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/power-bi/datasets/update-dataset",
+      "quote": "Updates the properties for the specified semantic model. ... PATCH https://api.powerbi.com/v1.0/myorg/datasets/{datasetId} ... copilotSettings | DatasetCopilotSettings | Copilot settings of the dataset.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[3].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "Model owners or users with Write permission can change semantic-model settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-bi/connect-data/service-semantic-model-settings-pane",
+      "quote": "To change settings for a semantic model, you need to be the model owner or have Write permission on the semantic model.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[3].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Read-only AI access is configured separately on each semantic model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models",
+      "quote": "If a semantic model is built on another semantic model, configure Copilot access separately for each model.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[3].note; Risk assessment; Governance controls table",
+      "type": "default",
+      "claim": "The semantic-model read-only AI access setting is enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models",
+      "quote": "By default, this setting is enabled, allowing users with read-only permissions to use supported Copilot and Microsoft MCP experiences to access the semantic model.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[3].note; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Copilot access settings are not inherited by models built on another model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models",
+      "quote": "Copilot access settings aren't inherited across semantic models.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[3].governs; Risk assessment; Governance controls table",
+      "type": "applicability",
+      "claim": "The semantic-model access setting covers Microsoft 365 Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models",
+      "quote": "This setting applies across the following experiences: ... M365 Copilot Chat and Cowork",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Disabling the semantic-model setting withdraws supported Copilot access for read-only users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models",
+      "quote": "Users with read-only permissions can't access the semantic model through any supported Copilot or remote Microsoft MCP tool experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling model AI access excludes restricted models and reports from multi-model Copilot search for all users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models",
+      "quote": "In experiences that support multiple semantic models, restricted models and reports are excluded from search results for all users including users with build and write permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Users with Build permission can still directly access restricted models and reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models",
+      "quote": "Users with build and write permissions can still access restricted models and reports through direct access methods, such as pasting the model or report URL.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Users with Write permission can still directly access restricted models and reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models",
+      "quote": "Users with build and write permissions can still access restricted models and reports through direct access methods, such as pasting the model or report URL.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[3].note; Governance controls table",
+      "type": "command",
+      "claim": "The Update Dataset body property copilotSettings.allowCopilotForReaders controls read-only users' AI access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/power-bi/datasets/update-dataset",
+      "quote": "\"copilotSettings\": { \"allowCopilotForReaders\": \"Disabled\" } ... Whether users with only Read permission on the dataset can use Copilot and Microsoft's MCP tools with the dataset and its related reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[3].note; Governance controls table",
+      "type": "command",
+      "claim": "allowCopilotForReaders accepts Enabled or Disabled to allow or restrict read-only Copilot access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/power-bi/datasets/update-dataset",
+      "quote": "Enabled | Read-only users can use Copilot with the dataset. ... Disabled | Copilot is restricted for read-only users of the dataset.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What's changing; Risk assessment; rationale: cost",
+      "type": "behaviour",
+      "claim": "The documented data-answering flow runs a DAX query against the semantic model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
+      "quote": "Query the data. A DAX query runs against the semantic model with the signed-in user's permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Copilot can reconcile Power BI answers with users' files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Copilot interprets and reconciles data answers with your broader Microsoft 365 context, including your files, chats, and emails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Copilot can reconcile Power BI answers with users' chats.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Copilot interprets and reconciles data answers with your broader Microsoft 365 context, including your files, chats, and emails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Copilot can reconcile Power BI answers with users' email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Copilot interprets and reconciles data answers with your broader Microsoft 365 context, including your files, chats, and emails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Copilot can automatically find a relevant report without the user naming one.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Ask without naming a report: Ask a business or data question directly. Copilot searches for related Power BI content and can use a relevant report and semantic model to answer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Users can reference a report by pasting its supported link into Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Paste a report link: Copy a link from Power BI and paste it directly into the Copilot Chat pane to reference a specific report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Users can attach Power BI reports in Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Use the attachment menu: Select the + button in Copilot Chat, then look under the Other category to find Power BI reports you viewed recently.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Users can name a report in their prompt and Copilot uses fuzzy matching.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Name a report in your prompt: Mention a Power BI report by name in your question. Copilot uses fuzzy matching to find the right report, even if you don't type the name exactly right.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Semantic models are the underlying data models used to answer questions from reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Copilot can search for relevant Power BI reports and use the underlying semantic models to answer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "applicability",
+      "claim": "Copilot queries use the signed-in user's existing Power BI permissions and row-level security.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
+      "quote": "A DAX query runs against the semantic model with the signed-in user's permissions. Row-level security (RLS) and object-level security (OLS) apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "What's changing; Risk assessment",
+      "type": "applicability",
+      "claim": "Object-level security on the semantic model applies to Copilot queries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
+      "quote": "Row-level security (RLS) and object-level security (OLS) apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Different users can receive different answers to the same question because their permissions differ.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
+      "quote": "RLS and OLS restrict the returned data, so different users can receive different answers to the same question.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Answers reflect the last semantic-model refresh rather than real-time data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Answers reflect the data from the last refresh of the semantic model, not real-time data. Answers are only as current as the most recent successful refresh.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Paginated reports are not supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Unsupported content: Paginated reports (RDL), dashboards, and top-level apps aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Dashboards are not supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Unsupported content: Paginated reports (RDL), dashboards, and top-level apps aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Top-level apps are not supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Unsupported content: Paginated reports (RDL), dashboards, and top-level apps aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Direct semantic-model references use a pasted model URL rather than the attachment menu.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Power BI semantic models don't appear in the item-attachment menu. You can paste a semantic model URL into Copilot Chat to ask questions directly against the model.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The Fabric IQ page describes Power BI data answering in Microsoft 365 Copilot Chat as generally available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Data answering from Power BI content in Microsoft 365 Copilot Chat is a generally available (GA) feature of Microsoft Fabric.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The metadata-sharing page says Fabric IQ integration access requires Microsoft 365 admin approval.",
       "status": "supported",
       "source": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
       "quote": "Access to these Fabric IQ integrations requires Microsoft 365 admin approval.",
@@ -1054,48 +795,367 @@
       "fix": null
     },
     {
-      "n": 94,
-      "where": "Governance controls: Setting-name explanation",
+      "n": 71,
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The Fabric IQ Copilot Chat page calls the setting Fabric data available in M365 Copilot.",
+      "claim": "Microsoft Copilot query data is shared with Fabric when users search and retrieve Fabric data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-powerbi-copilot-chat",
+      "quote": "When you allow Microsoft Copilot users to search and retrieve data stored in Fabric, their query data from Microsoft Copilot will be shared with Fabric.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Fabric operates separately from Microsoft Copilot and its processed data is subject to Fabric Product Terms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-powerbi-copilot-chat",
+      "quote": "Fabric operates separately from Microsoft Copilot and has different commitments. Data processed in Fabric is subject to Fabric Product Terms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Risk assessment; rationale: risk",
+      "type": "applicability",
+      "claim": "Copilot Chat honors sensitivity labels on Power BI reports and semantic models.",
       "status": "supported",
       "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Fabric data available in M365 Copilot: This setting controls whether Fabric data appears in Microsoft 365 Copilot experiences.",
+      "quote": "Copilot honors the sensitivity labels applied to Power BI reports and semantic models used in a conversation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The conversation takes the most restrictive sensitivity label from content used in it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "The conversation's sensitivity label reflects the most restrictive label on any content used in the conversation, including Power BI content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Risk assessment; Why it matters",
+      "type": "behaviour",
+      "claim": "Content created from the conversation, such as an exported spreadsheet, inherits the conversation label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Content that you create from the conversation, such as an exported spreadsheet, inherits the conversation's sensitivity label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "A DLP policy that prohibits processing a sensitivity label also stops Copilot using Power BI content carrying that label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "If a DLP policy prohibits Copilot from processing content with a specific sensitivity label, Copilot doesn't use Power BI content with that label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Copilot answers can be inaccurate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/copilot-power-bi-fabric",
+      "quote": "Copilot responses can be inaccurate. Review generated answers and validate important decisions against the source data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Microsoft says Power BI content search is still improving.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Search for Power BI content is still improving.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Microsoft advises validating important results against source data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
+      "quote": "Answers depend on the source content, the question, and the agent, so validate important results against the source data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Basic Copilot licenses support Fabric IQ through embedded Power BI and Fabric entry points only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/copilot-power-bi-fabric",
+      "quote": "Basic licenses support Fabric IQ through the embedded Microsoft Copilot entry points in Power BI and Fabric only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Copilot Chat usage is covered by the applicable license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
+      "quote": "Copilot Chat usage is covered by the applicable license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Users do not need access to Copilot in Fabric for this integration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "The user doesn't need access to Copilot in Fabric.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Cost and licensing: Capacity",
+      "type": "cost",
+      "claim": "Copilot Chat does not charge customer Fabric capacity units for DAX generation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
+      "quote": "Neither Copilot Chat nor Cowork charges customer Fabric capacity units (CUs) for DAX generation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Cost and licensing: Capacity",
+      "type": "cost",
+      "claim": "Cowork does not charge customer Fabric capacity units for DAX generation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
+      "quote": "Neither Copilot Chat nor Cowork charges customer Fabric capacity units (CUs) for DAX generation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Cost and licensing: Capacity",
+      "type": "cost",
+      "claim": "Queries against shared-capacity models, such as Pro models, add no customer capacity charge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
+      "quote": "If the semantic model is hosted on shared capacity, as Pro models are, the query doesn't introduce an additional customer capacity charge. Standard Power BI technical limits still apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Cost and licensing: Controlling the load",
+      "type": "behaviour",
+      "claim": "Microsoft points to the Fabric Capacity Metrics app for query execution, compute consumption and throttling on Premium or Fabric capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/overview",
+      "quote": "Query execution, compute consumption, and throttling on Premium or Fabric capacity. | Microsoft Fabric Capacity Metrics app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Scope: Regions; Open questions",
+      "type": "availability",
+      "claim": "The feature is supported in regions with broad Fabric support.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "This feature is supported in all regions with broad Fabric support.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Scope: Regions",
+      "type": "availability",
+      "claim": "Regions where Power BI is the only available Fabric workload are not supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Regions where Power BI is the only available Fabric workload aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Scope: Content",
+      "type": "behaviour",
+      "claim": "Reports in workspace apps support link paste.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Power BI reports and reports in workspace apps support link paste, item attachment, and name search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "Scope: Content",
+      "type": "behaviour",
+      "claim": "Reports in workspace apps support attachment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Power BI reports and reports in workspace apps support link paste, item attachment, and name search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Scope: Content",
+      "type": "behaviour",
+      "claim": "Reports in workspace apps support name search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Power BI reports and reports in workspace apps support link paste, item attachment, and name search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "Scope: Content",
+      "type": "behaviour",
+      "claim": "Reports in org apps support attachment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Reports in org apps appear in the item-attachment menu, but link paste doesn't work for these reports. Attach the report or name it in your prompt instead.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Scope: Content",
+      "type": "behaviour",
+      "claim": "Reports in org apps support naming in a prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Reports in org apps appear in the item-attachment menu, but link paste doesn't work for these reports. Attach the report or name it in your prompt instead.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Scope: Content",
+      "type": "behaviour",
+      "claim": "Report share links are not supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
+      "quote": "Report share links aren't supported. Open the report in a browser and copy the resolved, long-form URL from the address bar.",
       "severity": null,
       "fix": null
     },
     {
       "n": 95,
-      "where": "Governance controls: Setting-name explanation",
-      "type": "behaviour",
-      "claim": "The embedded Power BI and Fabric guide calls the setting Fabric data available in Microsoft Copilot.",
+      "where": "Scope: Related preview",
+      "type": "availability",
+      "claim": "Microsoft Copilot embedded in Power BI and Fabric is a related preview experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/fabric/iq/connectors/copilot-power-bi-fabric",
-      "quote": "Microsoft 365 administrators must also enable Fabric data available in Microsoft Copilot.",
+      "quote": "This feature is in preview.",
       "severity": null,
       "fix": null
     },
     {
       "n": 96,
-      "where": "Why it matters; Scope: Regions; Open questions",
-      "type": "availability",
-      "claim": "Power BI data answering requires processing in the United States or European Union.",
+      "where": "Scope: Related preview",
+      "type": "behaviour",
+      "claim": "The embedded experience has its own Fabric tenant setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/copilot-power-bi-fabric",
+      "quote": "Enable the new Users can access Microsoft Copilot available in Power BI and Fabric tenant setting introduced for this preview. ... This setting is separate from the existing standalone Power BI Copilot setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 97,
+      "where": "Scope: Related preview",
+      "type": "default",
+      "claim": "The embedded experience's setting was off by default until December 8, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/copilot-power-bi-fabric",
+      "quote": "The setting is off by default until December 8, 2026, when the default changes to on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 98,
+      "where": "Scope: Related preview",
+      "type": "date",
+      "claim": "The embedded experience's default changes to on on December 8, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/copilot-power-bi-fabric",
+      "quote": "December 8, 2026 | The standalone Power BI Copilot tenant setting switches to off by default, and Users can access Microsoft Copilot available in Power BI and Fabric switches to on by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 99,
+      "where": "Scope: Related preview",
+      "type": "applicability",
+      "claim": "The embedded experience also depends on the Microsoft 365 Fabric data setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/copilot-power-bi-fabric",
+      "quote": "Microsoft 365 administrators must also enable Fabric data available in Microsoft Copilot. If that Microsoft 365 setting is disabled, the entry point might still be visible, but Copilot can't use Fabric data in its responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 100,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft's pages use Fabric data in Microsoft Copilot, Fabric data available in M365 Copilot and Fabric data available in Microsoft Copilot for the Microsoft 365 setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/governance",
+      "quote": "Fabric data available in M365 Copilot. | Microsoft 365 admin center. ... The embedded Power BI and Fabric guide calls it Fabric data available in Microsoft Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 101,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The three tenant controls are in two portals and govern separate aspects of the feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-      "quote": "Power BI data answering requires LLM processing in the United States or European Union.",
+      "quote": "Three tenant settings affect this feature: one in the Microsoft 365 admin center and two in the Fabric admin portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 102,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The Fabric tenant-setting REST operation requires a Fabric administrator or authentication using a service principal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
+      "quote": "The caller must be a Fabric administrator or authenticate using a service principal.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T11:38:27.394Z",
+    "at": "2026-12-25T12:40:57.162Z",
     "summary": {
-      "links": 12,
-      "unreachable": 10,
+      "links": 14,
+      "unreachable": 0,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 4,
-      "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "uiPathsWithMissingWords": 2,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1106,38 +1166,38 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/manage/copilot-powerbi-copilot-chat",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/fabric/iq/connectors/overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/fabric/iq/connectors/copilot-power-bi-fabric",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/fabric/admin/about-tenant-settings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-bi/connect-data/service-semantic-model-settings-pane",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
@@ -1146,18 +1206,28 @@
       },
       {
         "url": "https://learn.microsoft.com/fabric/admin/service-admin-portal-copilot",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/rest/api/power-bi/datasets/update-dataset",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/fabric/iq/connectors/governance",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -1166,7 +1236,7 @@
         "side": "ui",
         "governs": "Which users can use Power BI and Fabric data in Microsoft 365 Copilot",
         "docs": "https://learn.microsoft.com/copilot/manage/copilot-powerbi-copilot-chat",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Copilot",
           "Settings",
@@ -1174,20 +1244,14 @@
           "Fabric data in Microsoft Copilot",
           "Step 1"
         ],
-        "missing": [
-          "Copilot",
-          "Settings",
-          "View all",
-          "Fabric data in Microsoft Copilot",
-          "Step 1"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether Fabric shares Power BI report metadata with Microsoft 365 for Copilot search and attachment",
         "docs": "https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "OneLake catalog",
           "Govern",
@@ -1195,29 +1259,23 @@
           "Tenant settings",
           "Share Fabric data with your Microsoft 365 services"
         ],
-        "missing": [
-          "OneLake catalog",
-          "Govern",
-          "Configurations",
-          "Tenant settings",
-          "Share Fabric data with your Microsoft 365 services"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether Fabric shares Power BI report metadata with Microsoft 365 for Copilot search and attachment",
         "docs": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
-        "reachable": false,
+        "reachable": true,
         "token": "api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether Power BI data can be processed outside the Fabric tenant's geography",
         "docs": "https://learn.microsoft.com/fabric/admin/service-admin-portal-copilot",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "OneLake catalog",
           "Govern",
@@ -1228,11 +1286,7 @@
         ],
         "missing": [
           "OneLake catalog",
-          "Govern",
-          "Configurations",
-          "Tenant settings",
-          "Copilot and AI",
-          "Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance"
+          "Configurations"
         ]
       },
       {
@@ -1240,16 +1294,16 @@
         "side": "api",
         "governs": "Whether Power BI data can be processed outside the Fabric tenant's geography",
         "docs": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
-        "reachable": false,
+        "reachable": true,
         "token": "api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Whether read-only users can use Copilot, including Microsoft 365 Copilot Chat, on a semantic model",
         "docs": "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "semantic model",
           "Settings",
@@ -1257,11 +1311,17 @@
           "Allow any person with only read permissions to use AI  on this model and its related reports"
         ],
         "missing": [
-          "semantic model",
-          "Settings",
-          "Explore and AI access",
           "Allow any person with only read permissions to use AI  on this model and its related reports"
         ]
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether read-only users can use Copilot, including Microsoft 365 Copilot Chat, on a semantic model",
+        "docs": "https://learn.microsoft.com/rest/api/power-bi/datasets/update-dataset",
+        "reachable": true,
+        "token": "/v1.0/myorg/datasets",
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1294,6 +1354,12 @@
     {
       "date": "2026-12-17",
       "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
+      "status": "held",
       "version": 3,
       "model": "gpt-6.1-sol"
     }

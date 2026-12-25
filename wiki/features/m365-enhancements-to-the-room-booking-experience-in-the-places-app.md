@@ -91,15 +91,17 @@ changes:
     note: "Corrected: occupancy reports are no longer described as needing a room space licence (room autorelease does); the After rollout step no longer tells admins to add rooms to the Places hierarchy."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -201,8 +203,8 @@ cost: None. Microsoft's Places licensing FAQ says users can book rooms without a
 impact: Medium. Staff who book meeting rooms through the Places app notice a different flow; booking from the Outlook or Teams calendar is not the subject of this item.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].scope; Governance controls: Row 1 / applicability: The cmdlet reference documents OID-based scoping only for PlacesFinderEnabled, so the briefing presents app access as tenant-wide. | Found: OID-based scoping is currently supported only for the -PlacesFinderEnabled setting. | Fix: After the OID-scoping sentence, add: "Microsoft's How to turn off Microsoft Places guide instead describes turning off EnablePlacesWebApp and EnableBuildings for specific users; this conflicts with the cmdlet reference." Cite https://learn.microsoft.com/microsoft-365/places/powershell/turn-off-places in sources. | Source: https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings
+- [supported, minor] controls[0].scope; Governance controls: Row 1 / applicability: The cmdlet reference supports OID-based scoping only for PlacesFinderEnabled, so the briefing presents Places app access as tenant-wide. | Found: OID-based scoping is currently supported only for the -PlacesFinderEnabled setting. | Fix: After the OID-scoping sentence, add: "Microsoft's How to turn off Microsoft Places guide instead says to turn off EnablePlacesWebApp and EnableBuildings for specific users; this conflicts with the cmdlet reference." Add https://learn.microsoft.com/microsoft-365/places/powershell/turn-off-places to sources. | Source: https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings
 -->

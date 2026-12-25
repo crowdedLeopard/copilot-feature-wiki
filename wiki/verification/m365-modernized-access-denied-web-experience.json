@@ -3,7 +3,7 @@
   "roadmapId": 553214,
   "title": "Microsoft 365: redesigned Access Denied page for requesting access to files, sites and meeting recordings",
   "status": "verified-with-gaps",
-  "date": "2026-12-17",
+  "date": "2026-12-25",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 61,
-    "confirmed": 61,
+    "claims": 65,
+    "confirmed": 65,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: its roadmap facts, access-request controls and audit operations are supported. Two minor corrections remain: cite Microsoft's support article for site-owner configuration, and acknowledge that article's broader list of administrators permitted to use the Access Requests page.",
+  "summary": "The briefing passes: the roadmap facts, access-request settings, commands and audit events are supported. Two minor corrections remain: cite Microsoft's site-owner guidance and acknowledge that its support article also lists SharePoint administrators among users permitted to use the Access Requests page. The cited Learn pages opened successfully in this check; the earlier rate-limit responses do not establish missing documentation.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: risk",
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk and impact",
       "type": "record",
-      "claim": "Microsoft is introducing a visual refresh of the Access Denied experience across Microsoft 365.",
+      "claim": "The change is a visual refresh of the Access Denied web experience across Microsoft 365.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We’re introducing a visual refresh of the Access Denied web experience across Microsoft 365",
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "where": "title; summary; What's changing; Scope: Who sees it; rationale: impact",
       "type": "record",
-      "claim": "The roadmap describes an experience where users can request access to files, sites and meeting recordings.",
+      "claim": "The roadmap describes an experience for requesting access to files, sites and meeting recordings.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "where users can request access to files, sites, and meeting recordings.",
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "The redesigned experience has new illustrations.",
+      "claim": "The redesigned page has new illustrations.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "with new illustrations, animations, and clearer messaging",
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "What's changing",
       "type": "record",
-      "claim": "The redesigned experience has animations.",
+      "claim": "The redesigned page has animations.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "with new illustrations, animations, and clearer messaging",
@@ -81,12 +81,12 @@
     },
     {
       "n": 6,
-      "where": "summary; What's changing; Why it matters; Risk assessment: Change & support",
+      "where": "summary; What's changing; Why it matters; Risk assessment: Change & support; Governance guidance",
       "type": "record",
-      "claim": "The roadmap describes clearer messaging in the redesigned experience.",
+      "claim": "The update brings clearer messaging.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "clearer messaging to help users quickly gain confidence and seamlessly continue their collaboration.",
+      "quote": "with new illustrations, animations, and clearer messaging",
       "severity": null,
       "fix": null
     },
@@ -125,9 +125,9 @@
     },
     {
       "n": 10,
-      "where": "front matter: products; Scope",
+      "where": "front matter: products; Scope: Products",
       "type": "record",
-      "claim": "The roadmap lists Microsoft 365, OneDrive and SharePoint as products.",
+      "claim": "The record lists Microsoft 365, OneDrive and SharePoint as products.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft 365\", \"OneDrive\", \"SharePoint\"]",
@@ -136,20 +136,9 @@
     },
     {
       "n": 11,
-      "where": "front matter: platforms; summary; What's changing; Scope",
+      "where": "front matter: clouds; Scope: Clouds",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: clouds; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
@@ -157,13 +146,24 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "n": 12,
+      "where": "front matter: releasePhase; What's changing; Scope: Release phase",
       "type": "record",
-      "claim": "The roadmap release phases are General Availability and Targeted Release.",
+      "claim": "The release phases are General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "The listed platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
@@ -180,20 +180,20 @@
     },
     {
       "n": 15,
-      "where": "front matter: defaultState; Why it matters",
+      "where": "front matter: defaultState; summary; Why it matters",
       "type": "default",
-      "claim": "The sources do not state the redesigned page's default state or what happens on arrival.",
+      "claim": "The redesign's default state is unknown, and no administrator action on arrival is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Modernized Access Denied Web Experience\"; \"access denied\" \"redesign\" \"default\" \"SharePoint\". Read roadmap, request-access-to-resource and access-denied-or-need-permission-error-sharepoint-online-or-onedrive-for-business; no redesign default stated.",
+      "quote": "Searched: SharePoint modernized Access Denied page Fluent redesign disable opt out automatic default. Read roadmap description, request-access-to-resource, request-approval-failed and Set-SPOTenant; none states this redesign's default or required admin action.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "front matter: licensing.model; Cost and licensing",
+      "where": "front matter: licensing.model and notes",
       "type": "licensing",
-      "claim": "The redesign is treated as included within the product's existing licensing, with OneDrive included in Microsoft 365, Office 365 and SharePoint plans.",
+      "claim": "Included is the licensing model for this new screen inside the already licensed OneDrive service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
       "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.",
@@ -202,108 +202,119 @@
     },
     {
       "n": 17,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The OneDrive service description lists sharing and collaboration in stand-alone, small business, enterprise, education, government and nonprofit plan families.",
+      "claim": "OneDrive is included in Microsoft 365, Office 365 and SharePoint plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
-      "quote": "| Feature | Stand-alone plans | Small business | Enterprise | Education | Government | Nonprofits |\n...\n| Sharing and collaboration features^3^ | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No licence specific to the redesigned Access Denied page is published.",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "The OneDrive service description lists sharing and collaboration features in all six plan families.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint modernized Access Denied page licensing price meter. Read OneDrive service description and roadmap; results concerned existing access errors and product licensing, not a separate redesign licence.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "| Feature | Stand-alone plans | Small business | Enterprise | Education | Government | Nonprofits |\n| Sharing and collaboration features^3^ | Yes | Yes | Yes | Yes | Yes | Yes |",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "Cost and licensing: Meter; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "absence",
-      "claim": "Microsoft publishes no meter or charge specific to this change.",
+      "claim": "A licence specific to this Access Denied redesign is not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint modernized Access Denied page licensing price meter. Read OneDrive service description and roadmap; neither states a redesign meter or price and search returned no applicable billing page.",
+      "quote": "Searched: Microsoft 365 redesigned Access Denied web experience licence pricing charge meter. Read OneDrive service description and roadmap; search found no licensing page for this redesign, only unrelated product meters and pricing.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "controls[0]; Why it matters; Governance controls",
+      "where": "What's changing",
       "type": "absence",
-      "claim": "No tenant-wide UI or automation switch to enable, disable or defer the redesigned page is documented as of December 2026.",
+      "claim": "Microsoft Learn does not yet describe the redesign itself.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Modernized Access Denied Web Experience\"; SharePoint modernized Access Denied page tenant switch disable visual refresh PowerShell. Read Set-SPOTenant and searched its text for redesign, modernized, Fluent and Access Denied; no design switch documented.",
+      "quote": "Searched: modernized Access Denied web experience Microsoft 365; SharePoint modernized Access Denied page Fluent redesign disable opt out automatic default. Read current access-error and request articles; results describe existing controls or unrelated modernization, not this redesign.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The SharePoint site route is gear icon > Site permissions > Sharing settings > Change how members can share > Allow access requests.",
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not specify a change to when the request option appears.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/solutions/microsoft-365-limit-sharing",
-      "quote": "In the site, select the gear icon, and then select **Site permissions**.\nUnder **Sharing settings**, select **Change how members can share**.\nTurn off **Allow access requests**, and then select **Save**.",
+      "source": "roadmap record",
+      "quote": "We’re introducing a visual refresh of the Access Denied web experience across Microsoft 365, where users can request access to files, sites, and meeting recordings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "Microsoft has not documented an automation operation that enables or disables SharePoint site access requests.",
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not specify a change to who receives an access request.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint\" \"access requests\" \"RequestAccessEmail\" \"Set-SPOSite\"; \"RequestAccessEmail\" \"access requests\" enable disable; RequestAccessEmail. Read Set-SPOSite and Web.RequestAccessEmail; no enable/disable operation or property semantics documented.",
+      "source": "roadmap record",
+      "quote": "This update features a modern Fluent design with new illustrations, animations, and clearer messaging to help users quickly gain confidence and seamlessly continue their collaboration.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "controls[1].note; Governance controls",
-      "type": "role",
-      "claim": "Site owners can configure the site's access-request feature.",
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not say the redesign covers every kind of access denial.",
       "status": "supported",
-      "source": "https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3",
-      "quote": "As a site owner, you can configure the feature to send you mail when someone requests access to a site.",
-      "severity": "minor",
-      "fix": "Add https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3 to sources for the statement that site owners configure access requests."
+      "source": "roadmap record",
+      "quote": "where users can request access to files, sites, and meeting recordings.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 24,
-      "where": "controls[1].note; What's changing; Risk assessment: Change & support",
+      "where": "What's changing; Why it matters; controls[1].note; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Users without resource permissions have no request-access option when access requests are disabled for the associated site collection.",
+      "claim": "Users without permissions have no request-access option when access requests are disabled for the site collection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/request-access-to-resource",
-      "quote": "However, users don't have an option to request access to the resource.\n\n## Cause\n\nThe errors occur because access requests aren't enabled for the site collection that's associated with the resource.",
+      "quote": "However, users don't have an option to request access to the resource.\n\nThe errors occur because access requests aren't enabled for the site collection that's associated with the resource.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "What's changing; Why it matters",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Documented permission-error messages include Sorry, this site hasn't been shared with you, Access Denied and You can't access this item.",
+      "claim": "One documented error when requests are disabled is \"Sorry, this site hasn't been shared with you.\"",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/request-access-to-resource",
-      "quote": "- Sorry, this site hasn't been shared with you.\n- Error: Access Denied.\n- You can't access this item.\n- You don't have permission to access this item.",
+      "quote": "Sorry, this site hasn't been shared with you.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Another documented error when requests are disabled is \"You can't access this item.\"",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/request-access-to-resource",
+      "quote": "You can't access this item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Site access-request settings determine the email address to which requests are sent.",
+      "claim": "The site's access-request configuration determines the request recipient.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/request-access-to-resource",
       "quote": "Requests for access are sent to the email address that's specified in step 5.",
@@ -311,153 +322,32 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Scope: Roles today",
-      "type": "role",
-      "claim": "The cited troubleshooting procedure requires a site collection administrator to enable access requests.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/request-access-to-resource",
-      "quote": "To resolve the errors, enable access requests for the affected site collection. You must be a site collection administrator to enable this feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 28,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "absence",
-      "claim": "No tenant-level admin UI for the OneDrive ODBAccessRequests policy is documented.",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Access depends on site and item permissions.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"OneDrive\" \"ODBAccessRequests\" \"admin center\"; \"access requests\" \"OneDrive\" \"tenant\" \"UI\"; ODBAccessRequests. Read Set-SPOTenant and OneDrive overview search excerpt; no tenant access-request UI path found.",
+      "source": "https://learn.microsoft.com/troubleshoot/sharepoint/administration/access-denied-or-need-permission-error-sharepoint-online-or-onedrive-for-business",
+      "quote": "If the user doesn't have appropriate permissions, grant the user permissions to the file or site.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "controls[2].api; Governance controls table; Governance guidance",
-      "type": "command",
-      "claim": "Set-SPOTenant -ODBAccessRequests Off configures the tenant policy to prevent OneDrive access requests.",
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "No change to who can access content or to what the page grants or reveals is documented for the redesign.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "### -ODBAccessRequests\n...\nLets administrators set policy on access requests and requests to share in OneDrive for Business.\n...\n- Off - Prevent access requests and requests to share on OneDrive for Business.",
+      "source": null,
+      "quote": "Searched: Access Denied Fluent Microsoft 365 permissions sign-in Conditional Access autonomous actions. Read roadmap, access-denied-or-need-permission-error, request-access-to-resource and request-approval-failed; none describes new permissions or disclosure from this redesign.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "controls[2].note; Why it matters; Governance controls",
-      "type": "behaviour",
-      "claim": "The On value allows users without file or folder permissions to trigger access requests to the OneDrive owner.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "Also, users without permission to a file or folder can trigger access requests to the OneDrive for Business owner when they attempt to access an item they do not have permissions to.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[2].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Off is a valid ODBAccessRequests value that prevents access requests and requests to share.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "Off - Prevent access requests and requests to share on OneDrive for Business.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[2].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Unspecified lets each OneDrive owner enable or disable access requests on their own OneDrive.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "Unspecified - Let each OneDrive for Business owner enable or disable access requests and requests to share on their OneDrive.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[2].note; Scope: Roles today",
-      "type": "role",
-      "claim": "Running Set-SPOTenant requires a SharePoint Online administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[3].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "Audit searches are available in the Microsoft Purview portal at Audit > Search.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "Sign in to the [Microsoft Purview portal](https://purview.microsoft.com).\nSelect the **Audit** solution card. ...\nOn the **Search** page, configure the following search criteria as applicable:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[3].api; Governance controls table",
-      "type": "command",
-      "claim": "Search-UnifiedAuditLog -Operations AccessRequestCreated,AccessRequestAccepted,AccessRequestDenied searches for the named audit operations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
-      "quote": "The Operations parameter filters the log entries by operation. The available values for this parameter depend on the RecordType value. For a list of the available values for this parameter, see [Audited activities](/en-us/purview/audit-log-activities).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[3].note; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "AccessRequestCreated is the audit operation for a user requesting access to a site, folder or document they cannot access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "| Created access request | AccessRequestCreated | User requests access to a site, folder, or document they don't have permissions to access. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[3].note; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "AccessRequestAccepted is the audit operation for an accepted access request.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "| Accepted access request | AccessRequestAccepted | An access request to a site, folder, or document was accepted and the requesting user was granted access. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[3].note; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "AccessRequestDenied is the audit operation for a denied access request.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "| Denied access request | AccessRequestDenied | An access request to a site, folder, or document was denied. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[3]; Governance guidance: After rollout",
-      "type": "applicability",
-      "claim": "The cited access-request audit activities cover SharePoint and OneDrive.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "The following table lists the user sharing and access request activities in SharePoint and OneDrive recorded in the Microsoft 365 audit log.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Approving an access request grants access to the requesting user.",
+      "claim": "An approved access request grants the requesting user access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-activities",
       "quote": "An access request to a site, folder, or document was accepted and the requesting user was granted access.",
@@ -465,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 31,
       "where": "Risk assessment: Data exposure; Scope: Roles today; Governance guidance: At rollout",
       "type": "role",
       "claim": "Only site admins or members of the site's Owners group can process requests in the Access Requests list.",
@@ -473,10 +363,10 @@
       "source": "https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/request-approval-failed",
       "quote": "These issues occur because the affected users are not site admins (previously called site collection administrators) or members of the Owners group for the site. Only users with these specific permissions can process requests to the Access Requests list.",
       "severity": "minor",
-      "fix": "Keep the cited troubleshooting statement and add: \"Microsoft's Set up and manage access requests article also lists SharePoint administrators in Microsoft 365 among users permitted to use the Access Requests page.\" Cite https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3."
+      "fix": "Keep the cited troubleshooting statement and add: \"Microsoft's Set up and manage access requests article also lists SharePoint administrators in Microsoft 365 among users permitted to use the Access Requests page.\" Cite and add to sources https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3."
     },
     {
-      "n": 42,
+      "n": 32,
       "where": "Risk assessment: Data exposure; Scope: Roles today; Governance guidance: At rollout",
       "type": "role",
       "claim": "The site's Owners group must have Full Control permissions to the Access Requests list.",
@@ -487,18 +377,84 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Scope: Support tools",
-      "type": "role",
-      "claim": "Microsoft 365 administrators can run the Check User Access diagnostic to investigate access problems.",
+      "n": 33,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No alteration to sign-in or Conditional Access behaviour is documented for this redesign.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/sharepoint/administration/access-denied-or-need-permission-error-sharepoint-online-or-onedrive-for-business",
-      "quote": "**Option 1**: Run the \"Check User Access\" diagnostic\n...\nMicrosoft 365 administrators can run diagnostics within the tenant to identify possible issues that affect user access.",
+      "source": null,
+      "quote": "Searched: Access Denied Fluent Microsoft 365 permissions sign-in Conditional Access autonomous actions. Read roadmap, access-denied-or-need-permission-error and control-access-from-unmanaged-devices; none documents a sign-in or Conditional Access change from this redesign.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 34,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "No change to autonomous actions is documented for the redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access Denied Fluent Microsoft 365 permissions sign-in Conditional Access autonomous actions. Read roadmap and existing request-access and approval articles; no autonomous action is described for this redesign.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter for this redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 redesigned Access Denied web experience licence pricing charge meter. Read OneDrive service description and roadmap; returned pricing and meter excerpts cover other services, not the Access Denied visual refresh.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft publishes no charge specific to this redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 redesigned Access Denied web experience licence pricing charge meter. Read OneDrive service description and roadmap; no charge for this redesign was found. This confirms an unpublished charge, not an explicit promise of no charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Roles today",
+      "type": "role",
+      "claim": "A site collection administrator can enable access requests for a site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/request-access-to-resource",
+      "quote": "To resolve the errors, enable access requests for the affected site collection. You must be a site collection administrator to enable this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].note; Scope: Roles today",
+      "type": "role",
+      "claim": "Running Set-SPOTenant requires a SharePoint Online administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope: Support tools",
+      "type": "role",
+      "claim": "Microsoft 365 administrators can run the Check User Access diagnostic for SharePoint and OneDrive access errors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/sharepoint/administration/access-denied-or-need-permission-error-sharepoint-online-or-onedrive-for-business",
+      "quote": "Option 1: Run the \"Check User Access\" diagnostic\nMicrosoft 365 administrators can run diagnostics within the tenant to identify possible issues that affect user access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "Scope: Support tools",
       "type": "availability",
       "claim": "The Check User Access diagnostic is unavailable in GCC High.",
@@ -509,7 +465,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 41,
       "where": "Scope: Support tools",
       "type": "availability",
       "claim": "The Check User Access diagnostic is unavailable in DoD.",
@@ -520,134 +476,178 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "What's changing; front matter: confidence",
+      "n": 42,
+      "where": "controls[0]; Why it matters; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the redesign itself, so its description rests on the roadmap.",
+      "claim": "No tenant-wide UI or API switch to enable, disable or defer the redesigned Access Denied page is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Modernized Access Denied Web Experience\"; \"access denied\" \"redesign\" \"default\" \"SharePoint\". Read access-request troubleshooting, limit-sharing and CSOM reference pages; results describe existing requests, not this redesign.",
+      "quote": "Searched: SharePoint modernized Access Denied page Fluent redesign disable opt out automatic default. Read Set-SPOTenant and current access-request articles; found only request-flow controls, policy help links and unrelated modernization switches, not a switch for this design.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The site control is at gear icon > Site permissions > Sharing settings > Change how members can share > Allow access requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/solutions/microsoft-365-limit-sharing",
+      "quote": "In the site, select the gear icon, and then select Site permissions.\nUnder Sharing settings, select Change how members can share.\nTurn off Allow access requests, and then select Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No documented automation operation that enables or disables the SharePoint site's access-request setting was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint access requests Allow access requests CSOM RequestAccessEmail API enable disable; RequestAccessEmail access requests. Read Set-SPOSite and Web.RequestAccessEmail; the former has no request parameter, the latter gives no effect or enable/disable operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "Site owners can configure the site's access-request feature inside the site.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3",
+      "quote": "As a site owner, you can configure the feature to send you mail when someone requests access to a site.",
+      "severity": "minor",
+      "fix": "Add https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3 to sources and cite it for the statement that site owners configure access requests."
+    },
+    {
+      "n": 46,
+      "where": "controls[2].ui; Governance controls",
+      "type": "absence",
+      "claim": "A tenant admin UI for the OneDrive ODBAccessRequests policy is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive ODBAccessRequests admin center UI enable disable access requests owner; ODBAccessRequests UI admin center. Read Set-SPOTenant and OneDrive overview search excerpt; no UI for this tenant policy was found. Site-owner settings and file requests are different controls.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap does not say whether the redesign changes when the request option appears.",
+      "where": "controls[2].api; Governance controls; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Set-SPOTenant -ODBAccessRequests Off prevents OneDrive access requests to the owner.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "We’re introducing a visual refresh of the Access Denied web experience across Microsoft 365, where users can request access to files, sites, and meeting recordings.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "### -ODBAccessRequests\nLets administrators set policy on access requests and requests to share in OneDrive for Business.\nOff - Prevent access requests and requests to share on OneDrive for Business.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap does not say whether the redesign changes who receives access requests.",
+      "where": "controls[2].note; Governance controls; Why it matters",
+      "type": "behaviour",
+      "claim": "On is a valid ODBAccessRequests value and allows users without item permission to request access from the OneDrive owner.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "This update features a modern Fluent design with new illustrations, animations, and clearer messaging to help users quickly gain confidence and seamlessly continue their collaboration.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Also, users without permission to a file or folder can trigger access requests to the OneDrive for Business owner when they attempt to access an item they do not have permissions to.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap does not establish that the redesign covers every kind of access denial.",
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Off is a valid ODBAccessRequests value.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "We’re introducing a visual refresh of the Access Denied web experience across Microsoft 365, where users can request access to files, sites, and meeting recordings.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "The valid values are:\nOff - Prevent access requests and requests to share on OneDrive for Business.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "summary",
-      "type": "absence",
-      "claim": "No admin action specific to enabling the redesign is documented.",
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Unspecified is a valid ODBAccessRequests value that lets each OneDrive owner enable or disable requests.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Modernized Access Denied Web Experience\"; SharePoint modernized Access Denied page tenant switch disable visual refresh PowerShell. Read roadmap and Set-SPOTenant; no redesign enablement action or prerequisite stated.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Unspecified - Let each OneDrive for Business owner enable or disable access requests and requests to share on their OneDrive.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "The sources do not document the redesign granting access or revealing additional content.",
+      "where": "controls[2].scope; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "The OneDrive access-request policy is an organization-level policy.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Modernized Access Denied Web Experience\"; \"access denied\" \"redesign\" \"default\" \"SharePoint\". Read roadmap and access-request troubleshooting; only a visual refresh is described, with no new content access or disclosure mechanism.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Sets properties on the SharePoint Online organization.\nLets administrators set policy on access requests and requests to share in OneDrive for Business.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Access to SharePoint and OneDrive resources depends on site and item permissions.",
+      "where": "controls[3].ui; Governance controls; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Audit searches are reached in the Microsoft Purview portal through Audit > Search.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/sharepoint/administration/access-denied-or-need-permission-error-sharepoint-online-or-onedrive-for-business",
-      "quote": "Review the permissions that the user has on the site, and also check the related security group (if applicable).\nIf the user doesn't have appropriate permissions, grant the user permissions to the [file]",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Sign in to the Microsoft Purview portal.\nSelect the Audit solution card.\nOn the Search page, configure the following search criteria as applicable:",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "No change to sign-in behaviour is documented for the redesign.",
+      "where": "controls[3].api; Governance controls",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog -Operations AccessRequestCreated,AccessRequestAccepted,AccessRequestDenied searches those access-request operations.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Modernized Access Denied Web Experience\"; \"access denied\" \"redesign\" \"default\" \"SharePoint\". Read roadmap and access-denied-or-need-permission-error-sharepoint-online-or-onedrive-for-business; no redesigned sign-in behaviour stated.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+      "quote": "The Operations parameter filters the log entries by operation. The available values for this parameter depend on the RecordType value. For a list of the available values for this parameter, see Audited activities.\nYou can enter multiple values separated by commas.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "No change to Conditional Access behaviour is documented for the redesign.",
+      "where": "controls[3].note; Governance controls; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "AccessRequestCreated is the audit operation for a user requesting access to a site, folder or document.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Modernized Access Denied Web Experience\"; SharePoint modernized Access Denied page tenant switch disable visual refresh PowerShell. Read roadmap, limit-sharing and control-access-from-unmanaged-devices; no redesign-specific Conditional Access change stated.",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Created access request | AccessRequestCreated | User requests access to a site, folder, or document they don't have permissions to access. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "No change to autonomous actions is documented for the redesign.",
+      "where": "controls[3].note; Governance controls; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "AccessRequestAccepted is the audit operation for an accepted access request.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Modernized Access Denied Web Experience\"; SharePoint modernized Access Denied page tenant switch disable visual refresh PowerShell. Read roadmap and request-access-to-resource; no autonomous-action change described.",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Accepted access request | AccessRequestAccepted | An access request to a site, folder, or document was accepted and the requesting user was granted access. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The Set-SPOSite reference has no access-request parameter as of December 2026.",
+      "where": "controls[3].note; Governance controls; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "AccessRequestDenied is the audit operation for a denied access request.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint\" \"access requests\" \"RequestAccessEmail\" \"Set-SPOSite\". Opened Set-SPOSite and searched its complete reference text for RequestAccess, AccessRequest and access request; no matches.",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Denied access request | AccessRequestDenied | An access request to a site, folder, or document was denied. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The SharePoint client object model reference lists a writable Web.RequestAccessEmail string property.",
+      "type": "applicability",
+      "claim": "The documented controls govern the existing access-request flow and its audit records, not the redesign's visual appearance.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.web.requestaccessemail",
-      "quote": "[Microsoft.SharePoint.Client.Remote]\npublic string RequestAccessEmail { get; set; }",
+      "source": "https://learn.microsoft.com/microsoft-365/solutions/microsoft-365-limit-sharing",
+      "quote": "You can prevent users who aren't members of the site from requesting access by turning off access requests.",
       "severity": null,
       "fix": null
     },
@@ -655,56 +655,100 @@
       "n": 58,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "The cited Web.RequestAccessEmail property page does not describe the property's effect.",
+      "claim": "The Set-SPOSite reference has no access-request parameter at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: RequestAccessEmail; \"RequestAccessEmail\" \"empty\". Read the complete Web.RequestAccessEmail page: it gives namespace, assembly, signatures, String property value and RemoteAttribute, but no behavioural description.",
+      "quote": "Searched: SharePoint access requests Allow access requests CSOM RequestAccessEmail API enable disable. Opened Set-SPOSite and searched its full text for AccessRequest, RequestAccess, access requests and access request; no matches.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Open questions",
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Blocking access from unmanaged devices can display the quoted organization-policy Access Denied message.",
+      "claim": "The SharePoint client object model reference lists a Web.RequestAccessEmail property.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/control-access-from-unmanaged-devices",
-      "quote": "When access is blocked, users see the following error:\n\nAccess Denied. Due to organization policy, you can't access this resource from this untrusted device.",
+      "source": "https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.web.requestaccessemail",
+      "quote": "[Microsoft.SharePoint.Client.Remote]\npublic string RequestAccessEmail { get; set; }",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "You need permission to access this site is an existing documented SharePoint and OneDrive error message.",
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The cited Web.RequestAccessEmail reference does not describe the property's effect.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/sharepoint/administration/access-denied-or-need-permission-error-sharepoint-online-or-onedrive-for-business",
-      "quote": "- You need permission to access this site",
+      "source": null,
+      "quote": "Searched: RequestAccessEmail access requests. Opened the complete Web.RequestAccessEmail reference; it supplies namespace, assembly, getter/setter declarations, String property value and RemoteAttribute, but no description of its effect.",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "An unmanaged-device policy denial can display \"Access Denied. Due to organization policy, you can't access this resource from this untrusted device.\"",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/control-access-from-unmanaged-devices",
+      "quote": "When access is blocked, users see the following error:\nAccess Denied. Due to organization policy, you can't access this resource from this untrusted device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "\"Access Denied\" is a documented SharePoint and OneDrive access-error message.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/sharepoint/administration/access-denied-or-need-permission-error-sharepoint-online-or-onedrive-for-business",
+      "quote": "When users try to access a SharePoint Online or OneDrive site, they receive one of the following error messages:\nAccess Denied",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "\"You need permission to access this site\" is a documented SharePoint and OneDrive access-error message.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/sharepoint/administration/access-denied-or-need-permission-error-sharepoint-online-or-onedrive-for-business",
+      "quote": "You need permission to access this site",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The permission-error page appears when the user lacks permissions to the requested resource.",
+      "claim": "The permission-denial page appears when the user lacks permissions to the resource.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/request-access-to-resource",
-      "quote": "When existing users in an organization try to access a SharePoint Online resource, but they don't have permissions to the resource, they receive one of the following error messages:\n...\n- Error: Access Denied.",
+      "quote": "When existing users in an organization try to access a SharePoint Online resource, but they don't have permissions to the resource, they receive one of the following error messages:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[3].scope and note; Governance controls; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "Microsoft 365 auditing records the existing SharePoint and OneDrive sharing and access-request activities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "The following table lists the user sharing and access request activities in SharePoint and OneDrive recorded in the Microsoft 365 audit log.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-17T03:44:34.025Z",
+    "at": "2026-12-25T12:40:59.923Z",
     "summary": {
       "links": 12,
-      "unreachable": 0,
+      "unreachable": 11,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -715,58 +759,58 @@
       },
       {
         "url": "https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/request-access-to-resource",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/request-approval-failed",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/troubleshoot/sharepoint/administration/access-denied-or-need-permission-error-sharepoint-online-or-onedrive-for-business",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/solutions/microsoft-365-limit-sharing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-activities",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/control-access-from-unmanaged-devices",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.web.requestaccessemail",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-search",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -775,7 +819,7 @@
         "side": "ui",
         "governs": "Whether people without permission can request access to a SharePoint site",
         "docs": "https://learn.microsoft.com/microsoft-365/solutions/microsoft-365-limit-sharing",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "gear icon",
           "Site permissions",
@@ -783,37 +827,46 @@
           "Change how members can share",
           "Allow access requests"
         ],
-        "missing": []
+        "missing": [
+          "gear icon",
+          "Site permissions",
+          "Sharing settings",
+          "Change how members can share",
+          "Allow access requests"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether OneDrive users can send access requests to the OneDrive owner",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-SPOTenant",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Searching audit records of access requests created, accepted and denied",
         "docs": "https://learn.microsoft.com/purview/audit-search",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Audit",
           "Search"
         ],
-        "missing": []
+        "missing": [
+          "Audit",
+          "Search"
+        ]
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Searching audit records of access requests created, accepted and denied",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
-        "reachable": true,
+        "reachable": false,
         "token": "Search-UnifiedAuditLog",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -833,6 +886,12 @@
     },
     {
       "date": "2026-12-07",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

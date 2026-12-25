@@ -105,15 +105,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 69 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
+  claims: 69
+  confirmed: 68
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -213,11 +215,11 @@ cost: Low. Microsoft lists user-reported Teams items as a Defender for Office 36
 impact: Medium. The security team gets a new queue of Teams reports and alerts; users see a Report this message option in Teams, which the Teams admin center setting controls.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The Teams alert policies raise an alert for each report by default. | Found: Searched: Teams user reported messages "each report" alerts default aggregation. Read submissions-teams and defender-xdr/alert-policies: default alert generation is stated, but one alert per report is not; the alert reference also describes aggregation. | Fix: Replace 'the four Teams alert policies raise alerts for each report by default' with 'the Teams reporting alert policies generate alerts by default', as documented at https://learn.microsoft.com/defender-office-365/submissions-teams.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The Teams alert policies raise an alert for each report by default. | Found: Searched: Teams user reported messages "each report" alerts default aggregation. Read submissions-teams and defender-xdr/alert-policies: default alert generation is stated, but one alert per report is not; the alert reference describes aggregation. | Fix: Replace 'the four Teams alert policies raise alerts for each report by default' with 'the Teams reporting alert policies generate alerts by default', as documented at https://learn.microsoft.com/defender-office-365/submissions-teams.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing; title; summary; Cost and licensing; Scope; rationale: cost / licensing: Teams user reporting is included for organisations with Defender for Office 365 Plan 1 or Plan 2, or Microsoft Defender XDR. | Found: In organizations with Microsoft Defender for Office 365 Plan 1 or Plan 2, or Microsoft Defender XDR, admins can decide whether users can report messages, calls, meetings, or meeting participants in Microsoft Teams. | Fix: Add to Cost and licensing: 'The separately cited Teams end-user reporting page still names Plan 2 or Microsoft Defender XDR, whereas the Defender user reporting page explicitly includes Plan 1.' The differing page is https://learn.microsoft.com/microsoftteams/end-user-reporting-security. | Source: https://learn.microsoft.com/defender-office-365/submissions-teams
-- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Reports can include up to fifteen messages before and after the reported message, shortened to fifteen surrounding messages in Risk assessment. | Found: Specifically, up to fifteen messages before and after the reported message might also be shared for analysis. | Fix: In Risk assessment: Data exposure, replace 'up to fifteen surrounding messages may be shared' with 'up to fifteen messages before and after the reported message might also be shared for analysis'. | Source: https://learn.microsoft.com/defender-office-365/submissions-teams
+- [supported, minor] front matter: licensing.model and notes; title; summary; Cost and licensing; Scope; rationale: cost / licensing: Teams user reporting is included for organisations with Defender for Office 365 Plan 1 or Plan 2, or Microsoft Defender XDR. | Found: In organizations with Microsoft Defender for Office 365 Plan 1 or Plan 2, or Microsoft Defender XDR, admins can decide whether users can report messages, calls, meetings, or meeting participants in Microsoft Teams. | Fix: Add to Cost and licensing: 'The separately cited Teams end-user reporting page still names Plan 2 or Microsoft Defender XDR, whereas the Defender user reporting page explicitly includes Plan 1.' The differing source is https://learn.microsoft.com/microsoftteams/end-user-reporting-security. | Source: https://learn.microsoft.com/defender-office-365/submissions-teams
+- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Reports may include up to fifteen messages before and after the reported message, shortened to fifteen surrounding messages in Risk assessment. | Found: Specifically, up to fifteen messages before and after the reported message might also be shared for analysis. | Fix: In Risk assessment: Data exposure, replace 'up to fifteen surrounding messages may be shared' with 'up to fifteen messages before and after the reported message might also be shared for analysis'. | Source: https://learn.microsoft.com/defender-office-365/submissions-teams
 -->

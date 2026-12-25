@@ -135,15 +135,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -253,8 +255,9 @@ cost: Low. Learn says Edge for Business connectors extend security investments a
 impact: Low. Admins who run a Symantec, Trellix or Cisco Secure Access connector configure it. Learn documents user-entered bypass justification and custom_messages guidance for non-clean results; the roadmap does not explain how its planned change relates to those fields.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Microsoft 365 admin center > Settings > Microsoft Edge > Connectors reaches the connector configuration list. | Found: In the main left navigation bar, go to Settings > Microsoft Edge. Navigate to the Connectors tab. | Fix: Keep the connector-list path and extend the Symantec example in controls[0].note and the rendered table to 'For Symantec: Settings > Microsoft Edge > Connectors > Discover Connectors > Symantec DLP Connector > Set up > Chosen policy > Enable data loss prevention for browser actions', following https://learn.microsoft.com/deployedge/microsoft-edge-connectors-symantec. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-connectors-overview
+- [supported, minor] controls[0].ui; controls[0].note; Governance controls table / admin-path: Microsoft 365 admin center > Settings > Microsoft Edge > Connectors reaches connector setup, with Discover Connectors > Symantec DLP Connector > Set up as the Symantec example. | Found: In the main left navigation bar, go to Settings > Microsoft Edge. Navigate to the Connectors tab. | Fix: Extend the Symantec example in controls[0].note and the rendered table to 'For Symantec: Settings > Microsoft Edge > Connectors > Discover Connectors > Symantec DLP Connector > Set up > Chosen policy > Enable data loss prevention for browser actions', as documented at https://learn.microsoft.com/deployedge/microsoft-edge-connectors-symantec. The current connector-list path is correct. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-connectors-overview
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Intune admin center > Devices > Configuration > policy > Configuration settings > Microsoft Edge > Configuration policy for files attached for Microsoft Edge for Business Data Loss Prevention Connectors reaches the upload setting. | Found: Under the Configuration settings ... Upload: Microsoft Edge > Configuration policy for files attached for Microsoft Edge for Business Data Loss Prevention Connectors | Fix: Add https://learn.microsoft.com/intune/device-configuration/monitor-device-profile to sources for the existing-policy route. Expand the path in controls[1].ui and the rendered table to 'Devices > Manage devices > Configuration > Policies > policy > Configuration settings > Microsoft Edge > Configuration policy for files attached for Microsoft Edge for Business Data Loss Prevention Connectors'. Manage devices is a heading and Policies selects the policy list; the current path's printed steps are supported by the cited management-service and Symantec pages. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-connectors-symantec
 -->

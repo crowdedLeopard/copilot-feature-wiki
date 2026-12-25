@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap item 497914"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=497914"
     kind: "roadmap"
+  - title: "Microsoft 365 Roadmap item 497913"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=497913"
+    kind: "roadmap"
   - title: "Get started with Researcher agent in Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/manage/researcher-agent"
     kind: "learn"
@@ -42,6 +45,15 @@ sources:
     kind: "learn"
   - title: "Governance and lifecycle actions for agents available in Microsoft 365 admin center"
     url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions"
+    kind: "learn"
+  - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-copilot-resources"
+    kind: "learn"
+  - title: "Supported resources for remediation and applyOnce (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources"
+    kind: "learn"
+  - title: "Create configurationMonitor"
+    url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
     kind: "learn"
   - title: "Whether Researcher is available to anyone in the organisation (Microsoft Graph)"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
@@ -83,8 +95,11 @@ controls:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > Policy configurations > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot"
       docs: "https://learn.microsoft.com/copilot/plan/manage-public-web-access"
-    api: null
-    note: "Applies to users or groups. The policy is available only in Cloud Policy service; Office Apps Administrator is the recommended role."
+    api:
+      kind: "graph"
+      call: "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors"
+      docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    note: "Applies to users or groups. The policy is available only in Cloud Policy service; Office Apps Administrator is the recommended role. The Graph call is preview and tenant-level only; the request body sets mode."
   - governs: "Separate switch for Researcher entry points in Word"
     scope: "tenant"
     ui: null
@@ -92,7 +107,7 @@ controls:
     note: "Microsoft Learn documents no Word-specific or per-app setting for Researcher at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-26"
-updated: "2026-11-26"
+updated: "2026-12-25"
 roadmapModified: "2025-07-10T23:00:59"
 changes:
   - date: "2026-11-26"
@@ -109,19 +124,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-25"
+    note: "Corrected the web search policy row: its automation side now gives the Microsoft Graph beta Tenant Configuration Management call (preview, tenant-level only); added the web search query logging note and roadmap item 497913 as a source."
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 86 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-25"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 74
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "9852d9ee579df46926d3f3e10810dd11"
+  claims: 86
+  confirmed: 85
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "c21964d84779f0b1d33d64fade1c070e"
 ---
 
 ## What's changing
@@ -152,7 +171,7 @@ Microsoft has not stated what happens on arrival in Word for Mac. No source says
 
 **Change & support**
 - Users can't disable Researcher, or remove or unpin it, according to the FAQ. Administrators can block it only for the whole tenant (row 1).
-- The FAQ states that, by default, the content of Researcher sessions isn't directly accessible to admins or compliance tools. Tell compliance teams before Mac users start running reports from Word.
+- The FAQ states that, by default, the content of Researcher sessions isn't directly accessible to admins or compliance tools. The cited [web search page](https://learn.microsoft.com/copilot/plan/manage-public-web-access#web-search-query-logging) also applies to Researcher and says admins can search, audit and eDiscover prompts, responses and generated web queries; this differs from the FAQ's statement about session content. Tell compliance teams before Mac users start running reports from Word.
 
 ## Cost and licensing
 
@@ -192,7 +211,7 @@ Neither page names a meter or a separate charge for Researcher, and nothing spec
 <tbody>
 <tr><td data-label="Control"><strong>Whether Researcher is available to anyone in the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Tenant-wide only for Researcher: the Edit users panel is disabled. The Graph call is beta and requires a Microsoft Agent 365 licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users hold the Microsoft 365 Copilot licence that brings Researcher</strong><br><small>User</small><br><small class="controls__note">At least License or User Administrator. Researcher is available to Microsoft 365 Copilot licence holders.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot, including Researcher, can use web search</strong><br><small>Group</small><br><small class="controls__note">Applies to users or groups. The policy is available only in Cloud Policy service; Office Apps Administrator is the recommended role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › policy configuration › Choose the scope › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/copilot/plan/manage-public-web-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot, including Researcher, can use web search</strong><br><small>Group</small><br><small class="controls__note">Applies to users or groups. The policy is available only in Cloud Policy service; Office Apps Administrator is the recommended role. The Graph call is preview and tenant-level only; the request body sets mode.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › policy configuration › Choose the scope › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/copilot/plan/manage-public-web-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for Researcher entry points in Word</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no Word-specific or per-app setting for Researcher at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -201,6 +220,7 @@ Neither page names a meter or a separate charge for Researcher, and nothing spec
 - Disabling Copilot agents for users does not remove Researcher: the FAQ says it remains accessible in Microsoft Copilot Chat under **Tools** even when Copilot agents are disabled for some or all users. Use **Block** (row 1).
 - The Graph block call is a `/beta` API, needs the delegated permission CopilotPackages.ReadWrite.All, and requires a Microsoft Agent 365 licence.
 - If **Allow web search in Copilot** is not configured, web search is available unless **Allow the use of additional optional connected experiences in Office** is set to **Disabled**. Choosing **Disabled in Microsoft Copilot Work mode; Enabled in Microsoft Copilot Web mode and Microsoft Copilot Chat** disables web search in Researcher. Cloud Policy settings take effect when the Office app is restarted.
+- The Graph automation for **Allow web search in Copilot** (row 3) is a [Tenant Configuration Management](https://learn.microsoft.com/graph/utcm-copilot-resources) (TCM) monitor in Microsoft Graph beta. It is in preview and is tenant-level only, not group-scoped, unlike the Cloud Policy setting. Set `mode` to `applyOnce` and, in the baseline resource, `resourceType` to `microsoft.copilot.allowwebsearch`, `resourceVersion` to 1 and `properties.value` to the string `0` (enabled), `1` (disabled) or `2` (disabled in Work mode). It fails if the setting is configured in a group-level policy in the Microsoft 365 Apps admin center. The calling app needs delegated ConfigurationMonitoring.ReadWrite.All, the TCM service principal needs delegated CopilotPolicySettings.ReadWrite, and the signed-in user needs AI Administrator.
 
 ## Open questions
 
@@ -215,11 +235,10 @@ cost: None. Researcher is available to everyone with a Microsoft 365 Copilot lic
 impact: Medium. Noticed by Microsoft 365 Copilot licence holders who write in Word for Mac; other users and platforms are not covered by this item.
 -->
 
-<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].api; Governance controls table / absence: Automation for Allow web search in Copilot is not yet documented. | Found: These resources also support remediation and applyOnce. The 20 Copilot resources are Office Cloud Policy Service (OCPS) settings. TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center. | Fix: Replace controls[2].api with kind graph, call 'POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors', docs 'https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta'. Add to its note: 'Automation is preview and tenant-level only, not group-scoped. Set mode to applyOnce and baseline.resources[].resourceType to microsoft.copilot.allowwebsearch, resourceVersion to 1, and properties.value to the string 0 (enabled), 1 (disabled), or 2 (disabled in Work mode). It fails if the setting is configured in a group-level policy. The calling app needs delegated ConfigurationMonitoring.ReadWrite.All, the TCM service principal needs delegated CopilotPolicySettings.ReadWrite, and the signed-in user needs AI Administrator.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources in sources. Keep the UI scope group and explicitly preserve this different automation scope. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources
+- [unsupported, major] What's changing: first paragraph / behaviour: A user can go from an idea to a research report without leaving the document. | Found: Searched: Researcher Word report canvas; Researcher Word entry points. Read the roadmap record and Learn researcher-agent and faq-researcher. They describe easier entry points and reports, but do not establish an end-to-end workflow within the open document. | Fix: Replace the first sentence with 'Microsoft plans easier ways to start the Researcher agent from the document canvas in Word for Mac.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope; Open questions / record: Roadmap item 497913 describes the same Researcher entry-point feature. | Found: 497913: "title": "Microsoft Copilot (Microsoft 365): Easier access to Researcher in Microsoft Word"; "description": "The Researcher agent now has easier entry points on the Word canvas" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=497913 to sources as a roadmap source for the comparison with the web item.
-- [supported, minor] Risk assessment: Change & support; Governance guidance: At rollout / behaviour: The FAQ states that Researcher session content is not directly accessible to admins or compliance tools by default. | Found: By default, no. The content of Researcher sessions isn't directly accessible to admins or compliance tools. Admins can see usage metrics (like how many times it's used) but not the actual conversation content. | Fix: After this FAQ statement add: 'The cited web search page also applies to Researcher and says admins can search, audit and eDiscover prompts, responses and generated web queries; this differs from the FAQ's statement about session content.' Cite https://learn.microsoft.com/copilot/plan/manage-public-web-access#web-search-query-logging. | Source: https://learn.microsoft.com/copilot/manage/faq-researcher
+- [supported, minor] controls[2].api and note; Governance controls table / command: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply a web search policy baseline in applyOnce mode. | Found: Create a new configurationMonitor object ... applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: In controls[2].note and the rendered note, replace 'the request body sets mode' with 'The request body sets mode to applyOnce; the baseline resource uses resourceType microsoft.copilot.allowwebsearch, resourceVersion 1 and properties.value as the string 0 (enabled), 1 (disabled) or 2 (disabled in Work mode).' These values are documented at https://learn.microsoft.com/graph/utcm-copilot-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 115482,
   "title": "Microsoft Purview Information Barriers: opt-in upgrade from IB v1 to IB v2",
   "status": "verified-with-gaps",
-  "date": "2026-12-17",
+  "date": "2026-12-25",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 69,
-    "confirmed": 69,
+    "claims": 63,
+    "confirmed": 63,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: the roadmap dates, licensing statements and documented controls are supported. Microsoft documents two different navigation routes for applying policies; the briefing should acknowledge that discrepancy beside its supported route.",
+  "summary": "The briefing passes: the opt-in default, licensing basis, commands and segment-creation route are supported. Microsoft gives two different portal routes for applying policies; the briefing should acknowledge the alternative. All cited pages were accessible during this check, and no Legacy upgrade procedure was found.",
   "claims": [
     {
       "n": 1,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "Roadmap item 115482 is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\"",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
       "severity": null,
       "fix": null
     },
@@ -59,7 +59,7 @@
     },
     {
       "n": 4,
-      "where": "front matter: products; What's changing; Scope",
+      "where": "front matter: products; What's changing; Scope: Workloads",
       "type": "record",
       "claim": "The record lists Exchange, Microsoft Teams, OneDrive, SharePoint and Microsoft 365.",
       "status": "supported",
@@ -70,9 +70,9 @@
     },
     {
       "n": 5,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: clouds; What's changing; Scope: Cloud",
       "type": "record",
-      "claim": "The roadmap cloud is Worldwide (Standard Multi-Tenant).",
+      "claim": "Worldwide (Standard Multi-Tenant) is the cloud listed by the roadmap.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -81,9 +81,9 @@
     },
     {
       "n": 6,
-      "where": "front matter: platforms; Scope",
+      "where": "front matter: platforms; Scope: Platforms and release",
       "type": "record",
-      "claim": "The roadmap platforms are Desktop and Web.",
+      "claim": "The listed platforms are Desktop and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
@@ -92,9 +92,9 @@
     },
     {
       "n": 7,
-      "where": "front matter: releasePhase; Scope",
+      "where": "front matter: releasePhase; Scope: Platforms and release",
       "type": "record",
-      "claim": "The roadmap release phases are Current Channel and Preview.",
+      "claim": "The listed release phases are Current Channel and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"Current Channel\", \"Preview\"]",
@@ -103,9 +103,64 @@
     },
     {
       "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-12-17T00:08:03.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-17T00:08:03\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "IB v2 brings larger segment scale support.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Information Barriers (IB) V2 brings new capabilities including larger segment scale support",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "IB v2 brings multi-segment support.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Information Barriers (IB) V2 brings new capabilities including larger segment scale support, multi-segment support",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "IB v2 brings flexible people discoverability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "multi-segment support, and flexible people discoverability etc.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "Existing IB v1 tenants need an upgrade to obtain the new IB v2 capabilities.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Existing IB v1 tenants require an upgrade to IB v2 to take advantage of these new capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "Scope: Who; rationale: impact",
       "type": "record",
-      "claim": "The upgrade roadmap item is intended only for IB v1 customers.",
+      "claim": "This roadmap item is intended only for IB v1 customers.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This roadmap item is intended only for all IB v1 customers.",
@@ -113,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 14,
       "where": "What's changing; Scope: Who",
       "type": "record",
       "claim": "Other customers get IB v2 capabilities when they enable IB.",
@@ -124,87 +179,32 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "summary; What's changing; Why it matters",
-      "type": "record",
-      "claim": "Existing IB v1 tenants require an upgrade to obtain the new IB v2 capabilities.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Existing IB v1 tenants require an upgrade to IB v2 to take advantage of these new capabilities.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: defaultState; summary; What's changing; Scope; rationales",
-      "type": "default",
-      "claim": "The planned upgrade is admin-opt-in, so an existing tenant does not upgrade merely by doing nothing.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "IB v2 upgrade will be opt-in.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap says IB v2 brings larger segment scale.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Information Barriers (IB) V2 brings new capabilities including larger segment scale support",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap says IB v2 brings multi-segment support.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Information Barriers (IB) V2 brings new capabilities including larger segment scale support, multi-segment support",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap says IB v2 brings flexible people discoverability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "multi-segment support, and flexible people discoverability etc.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
-      "where": "What's changing: definition of IB",
-      "type": "behaviour",
-      "claim": "IB policies can prevent restricted users from finding each other.",
+      "where": "front matter: defaultState; summary; Why it matters; Scope: Rollout; rationale: risk",
+      "type": "default",
+      "claim": "The upgrade is admin-opt-in, so an existing tenant does not upgrade merely by doing nothing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-barriers",
-      "quote": "When you create IB policies, users who can't communicate or share files with other specific users can't find, select, chat, or call those users.",
+      "source": "roadmap record",
+      "quote": "Existing IB v1 tenants require an upgrade to IB v2 to take advantage of these new capabilities. ... IB v2 upgrade will be opt-in.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing: definition of IB",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "IB policies can prevent restricted users from chatting with each other.",
+      "claim": "Information Barriers restrict communication and discovery between designated users and groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers",
-      "quote": "When you create IB policies, users who can't communicate or share files with other specific users can't find, select, chat, or call those users.",
+      "quote": "users who can't communicate or share files with other specific users can't find, select, chat, or call those users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing: definition of IB",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "IB restricts file sharing between defined users and groups in Teams, SharePoint and OneDrive.",
+      "claim": "Information Barriers can restrict file sharing and collaboration in Teams, SharePoint and OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers",
       "quote": "Microsoft Purview Information Barriers (IB) is a compliance solution that restricts two-way communication and collaboration between groups and users in Microsoft Teams, SharePoint, and OneDrive.",
@@ -215,7 +215,7 @@
       "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn describes Legacy, SingleSegment and MultiSegment organisation modes.",
+      "claim": "The three organisation modes are Legacy, SingleSegment and MultiSegment, depending on when IB was enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-policies",
       "quote": "Depending on when you enabled IB in your organization, your organization is in either Legacy, SingleSegment, or MultiSegment organization mode.",
@@ -224,20 +224,9 @@
     },
     {
       "n": 19,
-      "where": "What's changing",
+      "where": "controls[3].note; What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The organisation mode depends on when IB was enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-barriers-policies",
-      "quote": "Depending on when you enabled IB in your organization, your organization is in either Legacy, SingleSegment, or MultiSegment organization mode.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; controls[3].note; Why it matters",
-      "type": "behaviour",
-      "claim": "Legacy organisations support at most 250 segments.",
+      "claim": "Legacy mode supports a maximum of 250 segments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-multi-segment",
       "quote": "For organizations in Legacy mode, the maximum number of segments supported is 250",
@@ -245,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; controls[3].note",
+      "n": 20,
+      "where": "controls[3].note; What's changing",
       "type": "behaviour",
-      "claim": "Legacy users can belong to only one segment.",
+      "claim": "Legacy mode restricts each user to one segment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-multi-segment",
       "quote": "users are restricted to being assigned to only one segment.",
@@ -256,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; controls[3].note; Governance guidance",
+      "n": 21,
+      "where": "controls[3].note; What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Non-Legacy organisations support up to 5,000 segments.",
+      "claim": "Non-Legacy organisations can have up to 5,000 segments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-multi-segment",
       "quote": "Support for 5,000 segments and assigning users to multiple segments is only available when your organization isn't in Legacy mode.",
@@ -267,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; controls[3].note; Governance guidance",
+      "n": 22,
+      "where": "controls[3].note; What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "A user can be assigned up to 10 segments with MultiSegment mode enabled.",
+      "claim": "MultiSegment mode permits assigning a user to up to 10 segments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-multi-segment",
       "quote": "By using the multi-segment mode, you can assign users in your organization to up to 10 segments in Information Barriers instead of being limited to just one segment.",
@@ -278,85 +267,52 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "controls[1].note; Governance controls",
+      "n": 23,
+      "where": "controls[0].note; What's changing",
       "type": "behaviour",
-      "claim": "Enabling multi-segment is not supported for a Legacy organisation.",
+      "claim": "Learn describes Legacy organisations as eligible for a future upgrade and links to the roadmap.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-multi-segment",
-      "quote": "If the value of the InformationBarrierMode property is Legacy, enabling multi-segment isn't supported for your organization.",
+      "quote": "Organizations in Legacy mode are eligible to upgrade to the newest version of Information Barriers in the future. For more information, see the Information Barriers roadmap.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].ui; controls[0].api; summary; What's changing; Scope; Governance guidance",
+      "type": "absence",
+      "claim": "No portal or API procedure for upgrading a Legacy organisation to IB v2 is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Information Barriers Legacy IB v1 upgrade IB v2 opt in procedure PowerShell portal revert rollback. Read Learn information-barriers, information-barriers-policies, information-barriers-multi-segment and Set-PolicyConfig; only future eligibility and non-Legacy mode changes were documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "What's changing; controls[0].note",
-      "type": "behaviour",
-      "claim": "Learn describes Legacy organisations as eligible to upgrade in the future and links to the roadmap.",
+      "where": "controls[1].ui; Governance controls: PowerShell only",
+      "type": "absence",
+      "claim": "No portal steps for setting the organisation's SingleSegment or MultiSegment mode are documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-barriers-multi-segment",
-      "quote": "Legacy organizations are eligible to upgrade to the newest version of Information Barriers in the future. For more information, see the Information Barriers roadmap.",
+      "source": null,
+      "quote": "Searched: InformationBarrierMode SingleSegment MultiSegment Microsoft Purview portal configure mode. Read information-barriers-multi-segment, information-barriers-policies, moderated-meetings and Set-PolicyConfig; organisation-mode changes were documented through PowerShell, not a portal control.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[0]; summary; What's changing; Scope; Governance guidance; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No Legacy-to-v2 upgrade procedure, portal switch or automation operation is documented as of December 2026.",
+      "where": "controls[1].api; Governance controls: No upgrade switch",
+      "type": "command",
+      "claim": "Set-PolicyConfig -InformationBarrierMode MultiSegment sets the organisation to MultiSegment mode.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Information Barriers Legacy IB v1 v2 upgrade procedure opt in rollback prerequisites. Opened Learn information-barriers, information-barriers-policies, information-barriers-multi-segment and Set-PolicyConfig; found only future eligibility and non-Legacy configuration.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig?view=exchange-ps",
+      "quote": "The InformationBarrierMode parameter specifies the mode that controls the total number of segments and how many segments a user can be part of. ... Accepted values: SingleSegment, MultiSegment",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[1].ui; Governance controls",
-      "type": "absence",
-      "claim": "Learn documents no portal control for the organisation's SingleSegment or MultiSegment mode.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Information Barriers InformationBarrierMode MultiSegment portal UI setting. Opened information-barriers-multi-segment, information-barriers-policies and information-barriers-teams-moderated-meetings; organisation-mode instructions use Set-PolicyConfig, not a portal switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "Set-PolicyConfig -InformationBarrierMode MultiSegment enables multi-segment mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig?view=exchange-ps",
-      "quote": "The InformationBarrierMode parameter specifies the mode that controls the total number of segments and how many segments a user can be part of. Valid values are: SingleSegment ... MultiSegment",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[1].note; Governance controls",
-      "type": "command",
-      "claim": "The InformationBarrierMode parameter accepts SingleSegment and MultiSegment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig?view=exchange-ps",
-      "quote": "| Accepted values: | SingleSegment, MultiSegment |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[1].note; Scope; Governance guidance",
-      "type": "command",
-      "claim": "Get-PolicyConfig in Security & Compliance PowerShell exposes InformationBarrierMode for checking the current mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-barriers-multi-segment",
-      "quote": "Run the following cmdlet to verify your IB mode in the Security & Compliance PowerShell: Get-PolicyConfig",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[1].note; Governance controls",
+      "where": "controls[1].note; Governance controls: PowerShell only",
       "type": "command",
       "claim": "Set-PolicyConfig is available only in Security & Compliance PowerShell.",
       "status": "supported",
@@ -366,30 +322,52 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[2].ui; Governance controls",
+      "n": 28,
+      "where": "controls[1].note; Scope: Who; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-PolicyConfig in Security & Compliance PowerShell exposes the InformationBarrierMode property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/information-barriers-multi-segment",
+      "quote": "Run the following cmdlet to verify your IB mode in the Security & Compliance PowerShell: Get-PolicyConfig. If the value of the InformationBarrierMode property is SingleSegment",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Governance controls: No upgrade switch",
+      "type": "applicability",
+      "claim": "Enabling multi-segment is not supported for a Legacy organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/information-barriers-multi-segment",
+      "quote": "If the value of the InformationBarrierMode property is Legacy, enabling multi-segment isn't supported for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].ui; Governance controls: PowerShell only",
       "type": "absence",
-      "claim": "Learn gives no portal steps for enabling or disabling the IB people picker restriction.",
+      "claim": "No portal steps for configuring the IB people picker search restriction are documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: InformationBarrierPeopleSearchRestriction people picker restriction enable disable Purview portal. Opened information-barriers-policies, information-barriers-edit-segments-policies and information-barriers-teams-moderated-meetings; all give PowerShell for this setting.",
+      "quote": "Searched: InformationBarrierPeopleSearchRestriction Microsoft Purview portal people picker disable search restrictions. Read information-barriers-policies, edit-segments-policies, moderated-meetings and Set-PolicyConfig; no portal control for this property was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[2].api; Governance guidance",
+      "n": 31,
+      "where": "controls[2].api; Risk assessment: Data exposure; Governance guidance: At rollout",
       "type": "command",
-      "claim": "Set-PolicyConfig -InformationBarrierPeopleSearchRestriction Disabled disables the people picker restriction.",
+      "claim": "Set-PolicyConfig -InformationBarrierPeopleSearchRestriction Disabled disables the IB people picker restriction.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig?view=exchange-ps",
-      "quote": "### -InformationBarrierPeopleSearchRestriction\n| Accepted values: | Enabled, Disabled |",
+      "source": "https://learn.microsoft.com/purview/information-barriers-policies",
+      "quote": "To disable the people picker search restriction by using PowerShell ... Use the Set-PolicyConfig cmdlet to disable the people picker restriction: Set-PolicyConfig -InformationBarrierPeopleSearchRestriction 'Disabled'",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[2].note; Risk assessment",
+      "n": 32,
+      "where": "controls[2].note; Risk assessment: Data exposure",
       "type": "default",
       "claim": "The people picker restriction is enabled by default for IB policies.",
       "status": "supported",
@@ -399,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing; controls[2].note",
-      "type": "behaviour",
-      "claim": "Legacy organisations cannot enable or disable the people picker search restriction.",
+      "n": 33,
+      "where": "controls[2].note; What's changing; Why it matters",
+      "type": "applicability",
+      "claim": "Legacy organisations cannot enable or disable the search restriction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-policies",
       "quote": "Organizations in Legacy mode can't enable or disable search restrictions.",
@@ -410,21 +388,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Data exposure; controls[2]",
-      "type": "behaviour",
-      "claim": "Disabling the restriction stops IB from hiding restricted users in the people picker.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-barriers-policies",
-      "quote": "To disable the people picker search restriction by using PowerShell ... Set-PolicyConfig -InformationBarrierPeopleSearchRestriction 'Disabled'",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
+      "n": 34,
       "where": "controls[3].ui; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Segment membership filters are configured in Microsoft Purview portal > Information Barriers > Segments > New segment > User group filter > Add.",
+      "claim": "Segments are created through Microsoft Purview portal > Information Barriers > Segments > New segment > User group filter > Add.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-policies",
       "quote": "Select the Information Barriers solution card. ... Select Segments. ... select New segment ... On the User group filter page, select Add to configure the group and user attributes for the segment.",
@@ -432,32 +399,32 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 35,
       "where": "controls[3].api",
       "type": "command",
-      "claim": "New-OrganizationSegment -Name <segment name> -UserGroupFilter <filter> defines a segment's membership filter.",
+      "claim": "New-OrganizationSegment -Name <segment name> -UserGroupFilter <filter> creates a segment using a user-group filter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-multi-segment",
-      "quote": "New-OrganizationSegment -Name \"School1\" -UserGroupFilter \"Department -eq 'School1'\"",
+      "quote": "North School District uses the Department attribute in Microsoft Entra ID to define segments, as follows: ... New-OrganizationSegment -Name \"School1\" -UserGroupFilter \"Department -eq 'School1'\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 36,
       "where": "controls[4].ui; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "Policies are applied in Microsoft Purview portal > Information Barriers > Policies > Policy applications > Apply all policies.",
+      "claim": "Policies are applied through Microsoft Purview portal > Information Barriers > Policies > Policy applications > Apply all policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-teams-moderated-meetings",
-      "quote": "go to Information Barriers > Policies > Policy applications and select Apply all policies.",
+      "quote": "To apply these changes in your organization, go to Information Barriers > Policies > Policy applications and select Apply all policies.",
       "severity": "minor",
-      "fix": "Keep the cited route and add: 'The Get started with Information Barriers page instead lists Information Barriers > Policy application > Apply all policies (https://learn.microsoft.com/purview/information-barriers-policies#apply-policies-using-the-portals).' This reports the differing Microsoft instructions without replacing the supported path."
+      "fix": "Keep the cited route and add: 'The Get started with Information Barriers page instead lists Information Barriers > Policy application > Apply all policies (https://learn.microsoft.com/purview/information-barriers-policies#apply-policies-using-the-portals).' The two Microsoft pages give different routes."
     },
     {
-      "n": 40,
+      "n": 37,
       "where": "controls[4].api",
       "type": "command",
-      "claim": "Start-InformationBarrierPoliciesApplication applies the defined active IB policies.",
+      "claim": "Start-InformationBarrierPoliciesApplication applies the organisation's IB policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-multi-segment",
       "quote": "After defining segments and policies, North School District runs the Start-InformationBarrierPoliciesApplication cmdlet to apply the policies.",
@@ -465,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[4].note; Cost and licensing; Governance guidance",
+      "n": 38,
+      "where": "controls[4].note; Cost and licensing: Indirect cost; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Applying all policies can take several hours, depending on organisation size.",
+      "claim": "Applying all policies may take several hours depending on organisation size.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-teams-moderated-meetings",
       "quote": "Applying all policies might take several hours, depending on the size of your organization.",
@@ -476,7 +443,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 39,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "IB policies take effect when set to active status and applied.",
@@ -487,32 +454,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Why it matters; Cost and licensing",
-      "type": "applicability",
-      "claim": "Moderated meetings require IB v2 architecture.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-barriers-teams-moderated-meetings",
-      "quote": "Your organization must use the IBv2 architecture to use moderated meetings in IB and must be in MultiSegment mode.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Moderated meetings require MultiSegment mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-barriers-teams-moderated-meetings",
-      "quote": "Your organization must use the IBv2 architecture to use moderated meetings in IB and must be in MultiSegment mode.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Why it matters; Risk assessment; Governance guidance",
+      "n": 40,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "In Legacy mode, users under allow policies cannot see non-IB users and groups.",
+      "claim": "In Legacy mode, non-IB users and groups are not visible to users under allow policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-policies",
       "quote": "For organizations in Legacy mode: For users defined in allow policies, non-IB groups and users aren't visible to users included in IB segments and policies.",
@@ -520,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Why it matters; Risk assessment; Governance guidance",
+      "n": 41,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "In SingleSegment and MultiSegment modes, non-IB users and groups are visible to users in IB segments and policies.",
+      "claim": "In SingleSegment or MultiSegment mode, non-IB users and groups are visible to IB users, including those under allow policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-policies",
       "quote": "For organizations in SingleSegment or MultiSegment mode: Non-IB groups and users are visible to users included in IB segments and policies.",
@@ -531,10 +476,21 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 42,
       "where": "Why it matters; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Hiding or disabling an account, or creating a guest, automatically sets HiddenFromAddressListEnabled to True.",
+      "claim": "In Legacy mode, IB is not enforced in Teams for hidden, disabled and guest accounts while HiddenFromAddressListEnabled is True.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/information-barriers-policies",
+      "quote": "Hidden or disabled user and guest accounts ... When the organization mode is Legacy for IB-enabled organizations, IB policies aren't enforced for these accounts in Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "HiddenFromAddressListEnabled is automatically set to True when accounts are hidden or disabled or a guest is created.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-policies",
       "quote": "the HiddenFromAddressListEnabled parameter is automatically set to True when you hide or disable user accounts, or when you create a guest.",
@@ -542,21 +498,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 44,
       "where": "Why it matters; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "In Legacy mode, Teams does not enforce IB for these hidden, disabled or guest accounts while HiddenFromAddressListEnabled is True.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-barriers-policies",
-      "quote": "When the organization mode is Legacy for IB-enabled organizations, IB policies aren't enforced for these accounts in Microsoft Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Why it matters; Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Setting HiddenFromAddressListEnabled to False allows Legacy IB enforcement for these accounts.",
+      "claim": "Setting HiddenFromAddressListEnabled to False allows Legacy IB enforcement for those accounts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-policies",
       "quote": "Administrators can change this behavior by manually setting the HiddenFromAddressListEnabled parameter to False, which allows IB policy enforcement for these users.",
@@ -564,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Why it matters; Risk assessment: Security & identity; Governance guidance",
+      "n": 45,
+      "where": "Why it matters; Risk assessment: Security & identity; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "SingleSegment and MultiSegment organisations enforce IB for hidden users.",
+      "claim": "SingleSegment and MultiSegment modes enforce IB for hidden accounts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-policies",
       "quote": "When the organization is in SingleSegment or MultiSegment mode, IB policies are enforced for hidden users.",
@@ -575,18 +520,18 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Why it matters",
+      "n": 46,
+      "where": "Why it matters; Open questions: Exchange address book policies",
       "type": "behaviour",
-      "claim": "Legacy IB relies on Exchange Online address book policies.",
+      "claim": "Legacy IB relies on Exchange Online address book policies and creates them for IB policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers",
-      "quote": "If your organization uses legacy mode, IB policies rely on Exchange Online Address Book Policies (ABPs).",
+      "quote": "If your organization uses legacy mode, IB policies rely on Exchange Online Address Book Policies (ABPs). ... When you create IB policies, the system automatically creates ABPs for the policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 47,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "SingleSegment and MultiSegment IB no longer rely on Exchange Online address book policies.",
@@ -597,7 +542,7 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 48,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Multi-segment does not work if any Block policies are configured.",
@@ -608,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 49,
       "where": "Risk assessment: Change & support; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Multi-segment IB v2 requires Allow policies only.",
+      "type": "applicability",
+      "claim": "An organisation using multi-segment must configure Allow policies rather than Block policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-teams-moderated-meetings",
       "quote": "For multi-segment IBv2 to work, configure your organization with Allow policies only.",
@@ -619,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Risk assessment: Change & support; Governance controls",
+      "n": 50,
+      "where": "Risk assessment: Change & support; Governance controls: Order matters",
       "type": "behaviour",
-      "claim": "Microsoft advises against reverting to single segment support after enabling multiple segments and configuring IB.",
+      "claim": "Learn says not to revert to single-segment support after enabling multiple segments and configuring IB.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-multi-segment",
       "quote": "If you enable multiple segments and configure IB in your organization, don't revert to single segment support.",
@@ -630,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Governance controls: Order matters; Open questions",
-      "type": "behaviour",
-      "claim": "Before enabling multi-segment for a SingleSegment organisation, no IB segments or policies may already be defined.",
+      "n": 51,
+      "where": "Governance controls: Order matters; Open questions: existing segments",
+      "type": "applicability",
+      "claim": "Before enabling multiple segments in a SingleSegment organisation, no IB segments or policies may be defined.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-multi-segment",
       "quote": "To enable multiple segment support for organizations in SingleSegment mode, make sure that you don't currently have any IB segments or policies defined for your organization.",
@@ -641,32 +586,32 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Risk assessment: Change & support; Open questions",
+      "n": 52,
+      "where": "Risk assessment: Change & support; Open questions: return to Legacy",
       "type": "absence",
-      "claim": "Reversibility of the future Legacy-to-v2 upgrade has not been published.",
+      "claim": "The reversibility of the Legacy upgrade is not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Information Barriers Legacy IB v1 v2 upgrade procedure opt in rollback prerequisites. Opened information-barriers-policies and information-barriers-multi-segment; the only reversal warning concerns configured multi-segment support, not a Legacy upgrade.",
+      "quote": "Searched: Information Barriers Legacy IB v1 upgrade IB v2 opt in procedure PowerShell portal revert rollback. Read information-barriers-multi-segment and information-barriers-policies; no Legacy upgrade rollback procedure was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Governance controls: Order matters; Open questions",
+      "n": 53,
+      "where": "Governance controls: Order matters; Open questions: existing segments",
       "type": "absence",
       "claim": "Microsoft has not published whether the Legacy upgrade requires removing existing segments and policies.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Information Barriers Legacy IB v1 v2 upgrade procedure opt in rollback prerequisites. Opened information-barriers-policies and information-barriers-multi-segment; the no-existing-segments-or-policies prerequisite is explicitly for SingleSegment organisations.",
+      "quote": "Searched: Information Barriers Legacy IB v1 upgrade IB v2 opt in procedure PowerShell portal revert rollback. Read information-barriers-multi-segment and information-barriers-policies; the no-existing-segments prerequisite concerns SingleSegment, not a Legacy upgrade.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "n": 54,
+      "where": "front matter: licensing.model and notes; Cost and licensing: Licence; rationale: cost",
       "type": "licensing",
-      "claim": "The per-user licensing model reflects the requirement to license users in the policy's Assigned Segments.",
+      "claim": "The IB licensing basis is per-user: users in segments defined under Assigned Segments require licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "While defining IB Policy (Block or Allow), users belonging to segments defined under \"Assigned Segments\" require licenses.",
@@ -674,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 55,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Get started with Information Barriers directs administrators to verify supporting subscriptions or add-ons.",
+      "claim": "Get started with Information Barriers requires confirming supporting subscriptions or add-ons and links to subscription requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-policies",
       "quote": "Before you get started with IB, confirm your Microsoft 365 subscription and any add-ons. To access and use IB, your organization must have supporting subscriptions or add-ons.",
@@ -685,21 +630,43 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "n": 56,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
       "type": "absence",
-      "claim": "A licence, price or meter specific to the Legacy-to-v2 upgrade has not been published.",
+      "claim": "A licence specific to the IB v2 upgrade is not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Information barriers v2 upgrade license price meter licensing. Opened the Microsoft Purview service description and information-barriers-policies; reviewed multi-segment guidance. These state IB licensing requirements but no separate upgrade licence, price or meter.",
+      "quote": "Searched: Information Barriers IB v2 upgrade licensing price meter additional license. Read the Purview service description's Information Barriers section, information-barriers-policies and moderated-meetings; requirements concern IB or moderated meetings, not a separate Legacy upgrade licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 57,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "A price specific to the IB v2 upgrade is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Information Barriers IB v2 upgrade licensing price meter additional license. Read the Purview service description's Information Barriers section, information-barriers-policies and information-barriers-multi-segment; no upgrade-specific price was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "A meter specific to the IB v2 upgrade is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Information Barriers IB v2 upgrade licensing price meter additional license. Read the Purview service description's Information Barriers section, information-barriers-policies and information-barriers-multi-segment; no upgrade-specific meter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
       "where": "Cost and licensing: Licences for v2-only features",
       "type": "licensing",
-      "claim": "All users included in a moderated meeting and the admin must have Microsoft 365 E5.",
+      "claim": "All users included in moderated meetings and the admin must have a Microsoft 365 E5 licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-teams-moderated-meetings",
       "quote": "Additionally, all users included in Moderated Meeting must meet the following prerequisites: All users and the admin must have a Microsoft 365 E5 license",
@@ -707,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 60,
       "where": "Cost and licensing: Licences for v2-only features",
       "type": "licensing",
-      "claim": "Users scheduling moderated meetings in Teams require Microsoft Teams Premium.",
+      "claim": "Users scheduling moderated meetings in Teams require a Microsoft Teams Premium licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-barriers-teams-moderated-meetings",
       "quote": "All users scheduling a Moderated Meeting in Teams must have a Microsoft Teams Premium license.",
@@ -718,81 +685,48 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Scope: Roles; Governance controls: Roles",
-      "type": "role",
-      "claim": "Learn lists Microsoft 365 global administrator as a role that can manage IB policies.",
+      "n": 61,
+      "where": "Why it matters; Cost and licensing: Licences for v2-only features",
+      "type": "applicability",
+      "claim": "Moderated meetings require IBv2 architecture.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-barriers-policies",
-      "quote": "To manage IB policies, you must be assigned one of the following roles: Microsoft 365 global administrator",
+      "source": "https://learn.microsoft.com/purview/information-barriers-teams-moderated-meetings",
+      "quote": "Your organization must use the IBv2 architecture to use moderated meetings in IB",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Scope: Roles; Governance controls: Roles",
-      "type": "role",
-      "claim": "Learn lists Office 365 global administrator as a role that can manage IB policies.",
+      "n": 62,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Moderated meetings require MultiSegment mode.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-barriers-policies",
-      "quote": "To manage IB policies, you must be assigned one of the following roles: ... Office 365 global administrator",
+      "source": "https://learn.microsoft.com/purview/information-barriers-teams-moderated-meetings",
+      "quote": "Your organization must use the IBv2 architecture to use moderated meetings in IB and must be in MultiSegment mode.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Scope: Roles; Governance controls: Roles",
-      "type": "role",
-      "claim": "Learn lists Compliance administrator as a role that can manage IB policies.",
+      "n": 63,
+      "where": "controls[1].note; Governance controls: No upgrade switch",
+      "type": "command",
+      "claim": "The accepted values of Set-PolicyConfig's InformationBarrierMode parameter are SingleSegment and MultiSegment.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-barriers-policies",
-      "quote": "To manage IB policies, you must be assigned one of the following roles: ... Compliance administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Scope: Roles; Governance controls: Roles",
-      "type": "role",
-      "claim": "Learn lists IB Compliance Management as a role that can manage IB policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-barriers-policies",
-      "quote": "To manage IB policies, you must be assigned one of the following roles: ... IB Compliance Management",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-12-17T00:08:03.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-12-17T00:08:03\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Open questions: Exchange Online address book policies",
-      "type": "behaviour",
-      "claim": "Legacy IB automatically creates Exchange Online address book policies for its policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-barriers",
-      "quote": "When you create IB policies, the system automatically creates ABPs for the policies.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig?view=exchange-ps",
+      "quote": "Accepted values: SingleSegment, MultiSegment",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-17T02:12:17.727Z",
+    "at": "2026-12-25T12:40:59.466Z",
     "summary": {
       "links": 9,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 4,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 4,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -803,33 +737,33 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/information-barriers",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/information-barriers-policies",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/information-barriers-multi-segment",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/information-barriers-edit-segments-policies",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/information-barriers-teams-moderated-meetings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig?view=exchange-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
@@ -838,8 +772,8 @@
       },
       {
         "url": "https://learn.microsoft.com/troubleshoot/microsoft-365/information-barriers/information-barriers-troubleshooting",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -848,25 +782,25 @@
         "side": "api",
         "governs": "Information Barriers organisation mode (SingleSegment or MultiSegment)",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig?view=exchange-ps",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-PolicyConfig",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether IB policies hide restricted users in the people picker",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig?view=exchange-ps",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-PolicyConfig",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Which users belong to each Information Barriers segment",
         "docs": "https://learn.microsoft.com/purview/information-barriers-policies",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Information Barriers",
           "Segments",
@@ -874,39 +808,50 @@
           "User group filter",
           "Add"
         ],
-        "missing": []
+        "missing": [
+          "Information Barriers",
+          "Segments",
+          "New segment",
+          "User group filter",
+          "Add"
+        ]
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Which users belong to each Information Barriers segment",
         "docs": "https://learn.microsoft.com/purview/information-barriers-multi-segment",
-        "reachable": true,
+        "reachable": false,
         "token": "New-OrganizationSegment",
-        "found": true
+        "found": false
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Applying active Information Barriers policies across the organisation",
         "docs": "https://learn.microsoft.com/purview/information-barriers-teams-moderated-meetings",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Information Barriers",
           "Policies",
           "Policy applications",
           "Apply all policies"
         ],
-        "missing": []
+        "missing": [
+          "Information Barriers",
+          "Policies",
+          "Policy applications",
+          "Apply all policies"
+        ]
       },
       {
         "index": 4,
         "side": "api",
         "governs": "Applying active Information Barriers policies across the organisation",
         "docs": "https://learn.microsoft.com/purview/information-barriers-multi-segment",
-        "reachable": true,
+        "reachable": false,
         "token": "Start-InformationBarrierPoliciesApplication",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -922,6 +867,12 @@
       "date": "2026-12-01",
       "status": "verified-with-gaps",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
+      "status": "verified-with-gaps",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]
