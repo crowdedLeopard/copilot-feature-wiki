@@ -131,15 +131,17 @@ changes:
     note: "Corrected after the independent check: the 100-test-case limit is now stated for standard harness single-response test sets, an unsupported claim about richer results exposing more source material is reworded, and a checklist step without a controls row is removed."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 107 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 101
-  confirmed: 101
+  claims: 107
+  confirmed: 107
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -255,8 +257,8 @@ cost: Variable. Microsoft documents that evaluating Copilot harness agents can c
 impact: Low. Makers who build and test agents notice the change; end users and most administrators do not.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Who; Governance controls / role: An owner can grant Agent viewer to give access to evaluations without access to the agent itself. | Found: share the agent and enable the agent viewer sharing role. Users with this role can manage evaluations for a specific agent without access to the agent itself. | Fix: After the Agent viewer paragraph in Scope, add: "The About agent evaluation page gives different access guidance: it says at least Editor or co-owner access is needed and view-only access might show a permission message (https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-intro)." | Source: https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results
+- [supported, minor] Scope: Who; Governance controls / role: An owner can grant Agent viewer to give access to evaluations without access to the agent itself. | Found: share the agent and enable the *agent viewer* sharing role. Users with this role can manage evaluations for a specific agent without access to the agent itself. | Fix: After the Agent viewer paragraph in Scope, add: "The About agent evaluation page gives different access guidance: it says at least Editor or co-owner access is needed and view-only access might show a permission message (https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-intro)." | Source: https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results
 -->

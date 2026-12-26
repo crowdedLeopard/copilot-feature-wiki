@@ -69,7 +69,7 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Teams & groups > Active teams & groups > group > Membership"
+      path: "Teams & groups > Active teams & groups > group > Membership > Owners or Members > Add or X"
       docs: "https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups"
     api:
       kind: "graph"
@@ -78,7 +78,7 @@ controls:
     note: "Existing group controls. On Membership, choose Owners or Members, then Add or X. The Graph call adds members only; its request body sets @odata.id to a reference to the user being added."
 confidence: "low"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-26"
 roadmapModified: "2024-11-22T23:15:35"
 changes:
   - date: "2026-11-22"
@@ -95,26 +95,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-26"
+    note: "Corrected the Google Identity Sync group mapping to groups whose email addresses belong to mapped domains, and extended the membership path to Owners or Members > Add or X."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-26"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 56
+  confirmed: 55
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "29c23471d33a8aca25c55120869013f7"
+  attempts: 2
+  hash: "145caae4c0fac4da540f06c4dab1f3e8"
 ---
 
 ## What's changing
 
 Microsoft plans a first-party service in the Microsoft 365 admin center that migrates Google Groups into Microsoft 365 Groups. The roadmap item describes it as a way for customers moving from Google to create the groups, their members, member conversations and all permissions in Microsoft 365 Groups automatically, without recreating the groups by hand.
 
-Microsoft Learn does not describe this service yet, so what follows about its behaviour is the roadmap's description. Microsoft Learn does document an existing tool, Google Identity Sync, which does one-way synchronisation of user and group identities from Google Workspace to Microsoft 365. For groups it maps each Google Workspace group to a Microsoft 365 unified group and synchronises owners and members; that page documents identity synchronisation, not conversation migration. [Google Identity Sync](https://learn.microsoft.com/sharepointmigration/google-identity-sync)
+Microsoft Learn does not describe this service yet, so what follows about its behaviour is the roadmap's description. Microsoft Learn does document an existing tool, Google Identity Sync, which does one-way synchronisation of user and group identities from Google Workspace to Microsoft 365. For groups whose email addresses belong to mapped domains, it maps each source group to a Microsoft 365 unified group and synchronises owners and members; that page documents identity synchronisation, not conversation migration. [Google Identity Sync](https://learn.microsoft.com/sharepointmigration/google-identity-sync)
 
 The roadmap record lists the status as In development, with a preview target of January CY2025 and a general availability target of February CY2025, for Worldwide (Standard Multi-Tenant) on the web. Both targets are earlier than today's date (22 November 2026) while the status is still In development, and the record was last modified on 22 November 2024, so treat the dates as unreliable and watch for an update.
 
@@ -156,7 +160,7 @@ For comparison, the existing Google Identity Sync page states that it is availab
 ## Governance guidance
 
 ### Before rollout
-- Inventory the Google Groups you intend to move, and decide which should become Microsoft 365 Groups; the Google Identity Sync page maps Google Workspace groups to unified groups.
+- Inventory the Google Groups you intend to move, and decide which should become Microsoft 365 Groups; the Google Identity Sync page maps Google Workspace groups whose email addresses belong to mapped domains to unified groups.
 - Check who can create Microsoft 365 groups in your tenant (Entra group settings row) and record the current value before any migration run.
 - Decide who in your team reviews owners and members of destination groups afterwards.
 
@@ -178,7 +182,7 @@ For comparison, the existing Google Identity Sync page states that it is availab
 <tbody>
 <tr><td data-label="Control"><strong>Availability of the Google Groups migration service</strong><br><small>Tenant</small><br><small class="controls__note">No tenant switch, role or API for this service is documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who can create Microsoft 365 groups</strong><br><small>Tenant</small><br><small class="controls__note">Existing control. The page says it affects users, not service principals; whether it applies to this service is not documented. The EnableGroupCreation value is set through the group setting's values.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Microsoft Entra ID › All groups › Groups › General settings › Users can create Microsoft 365 groups in Azure portals, API or PowerShell <a href="https://learn.microsoft.com/entra/identity/users/groups-self-service-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/groupSettings/{groupSettingId}</code> <a href="https://learn.microsoft.com/graph/api/groupsetting-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Owners and members of a migrated Microsoft 365 group</strong><br><small>Group</small><br><small class="controls__note">Existing group controls. On Membership, choose Owners or Members, then Add or X. The Graph call adds members only; its request body sets @odata.id to a reference to the user being added.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Teams &amp; groups › Active teams &amp; groups › group › Membership <a href="https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/groups/{group-id}/members/$ref</code> <a href="https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Owners and members of a migrated Microsoft 365 group</strong><br><small>Group</small><br><small class="controls__note">Existing group controls. On Membership, choose Owners or Members, then Add or X. The Graph call adds members only; its request body sets @odata.id to a reference to the user being added.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Teams &amp; groups › Active teams &amp; groups › group › Membership › Owners or Members › Add or X <a href="https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/groups/{group-id}/members/$ref</code> <a href="https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -203,7 +207,5 @@ impact: Low. Only tenants moving from Google Workspace and their administrators 
 <!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Governance guidance: Before rollout / behaviour: Google Identity Sync maps each Google Workspace group to a Microsoft 365 unified group. | Found: Only Google Workspace groups whose email addresses belong to the mapped domains are synchronized. Each source Google Workspace group is mapped to a Microsoft 365 unified group, using the default Microsoft 365 domain for the group email address. | Fix: Replace 'For groups it maps each Google Workspace group to a Microsoft 365 unified group' with 'For groups whose email addresses belong to mapped domains, it maps each source group to a Microsoft 365 unified group' in What's changing. Retain the citation to https://learn.microsoft.com/sharepointmigration/google-identity-sync. | Source: https://learn.microsoft.com/sharepointmigration/google-identity-sync
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Teams & groups > Active teams & groups > group > Membership reaches owner and member management in the Microsoft 365 admin center. | Found: expand Teams & groups ... Active teams & groups. ... Click the name of the group ... On the Membership tab, choose if you want to manage Owners or Members. Choose Add to add someone or click X to remove someone. | Fix: Set controls[2].ui.path and the rendered table path to 'Teams & groups > Active teams & groups > group > Membership > Owners or Members > Add or X', as documented at https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups. The existing path stops on the correct page but does not reach the operation. | Source: https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups
+- [contradicted, blocker] What's changing; front matter: updated / consistency: The briefing calls 22 November 2026 today's date despite being updated on 26 December 2026. | Found: updated: "2026-12-26"; Both targets are earlier than today's date (22 November 2026) | Fix: Replace 'Both targets are earlier than today's date (22 November 2026)' with 'Both targets are in the past'. The supplied run date is 26 December 2026.
 -->

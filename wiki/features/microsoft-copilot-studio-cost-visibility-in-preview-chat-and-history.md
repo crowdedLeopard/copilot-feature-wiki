@@ -82,15 +82,17 @@ changes:
     note: "Corrected: History column now named Estimated credits used; History replay described as stored messages with an activity view; admin path and API call for credit allocation completed and trimmed."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
+  claims: 64
+  confirmed: 63
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -189,8 +191,9 @@ cost: Variable. Testing agents powered by the Microsoft Copilot harness consumes
 impact: Medium. Makers who test agents in Copilot Studio are the people who see the figures; end users and most administrators do not notice it.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist's instruction to check the agent's Monitor figures has a corresponding monitoring row in the controls table. | Found: Compare a sample of Preview estimates with the agent's Monitor figures to see how far they diverge. / The sole controls row is Prepaid Copilot Credits allocated to an environment, and whether it can draw on tenant capacity. | Fix: Remove the After rollout checklist bullet 'Compare a sample of Preview estimates with the agent's Monitor figures to see how far they diverge.' It asks readers to check Monitor, which has no row in the controls table; do not add a control row in this correction.
+- [supported, minor] summary; Why it matters; Cost and licensing; controls[0].note / applicability: Power Platform environment allocations and linked pay-as-you-go plans govern the consumption described in the briefing. | Found: Copilot Credits are charged to the environment where the agent runs, from prepaid capacity or through the environment's pay-as-you-go billing plan | Fix: Add this qualification to the environment-capacity discussion and controls[0].note: 'For environments covered by a Microsoft 365 admin center resource-based spending policy, that policy takes precedence; Power Platform capacity allocations and linked billing plans do not apply while the policy manages their spending.' Cite https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs, whose 'Understand what happens to Power Platform controls' section states this exception. Do not add a control row. | Source: https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist's instruction to check the agent's Monitor figures is represented by a corresponding row in the controls table. | Found: Compare a sample of Preview estimates with the agent's Monitor figures to see how far they diverge. / The sole controls row is Prepaid Copilot Credits allocated to an environment, and whether it can draw on tenant capacity. | Fix: Remove the After rollout bullet 'Compare a sample of Preview estimates with the agent's Monitor figures to see how far they diverge.' It names a monitoring control with no controls-table row. Do not add a row.
 -->

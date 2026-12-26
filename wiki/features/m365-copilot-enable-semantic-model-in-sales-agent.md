@@ -157,15 +157,17 @@ changes:
     note: "Corrected after verification: removed the preview label from the Sales agent setup step and from the Work IQ, tenant and glossary control notes, and limited the SalesSpecificQnA model name to Dynamics 365."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 90
+  claims: 100
+  confirmed: 100
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -279,8 +281,8 @@ cost: Low. The only costs Learn shows are admin time and extra Dataverse storage
 impact: Medium. Sellers using Sales agent will notice changed answers; the admins and makers who manage the CRM environment do the configuring.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: preview paragraph / licensing: The semantic model documentation's preview notice says underlying application services may continue to incur licence fees for consumption-based services. | Found: Create a custom semantic model (preview) ... For consumption-based services, usage of underlying application services may continue to incur license fees during the preview period. | Fix: Remove the preview-fee paragraph in Cost and licensing. The notice is under 'Create a custom semantic model (preview)', not a blanket preview qualification for configuring Sales agent's generated model. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals
+- [supported, minor] Cost and licensing: preview paragraph / licensing: The semantic-model documentation includes a preview notice that underlying consumption-based services may continue to incur licence fees. | Found: Create a custom semantic model (preview) ... For consumption-based services, usage of underlying application services may continue to incur license fees during the preview period. | Fix: Remove the preview-fee paragraph in Cost and licensing. The notice at https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals is under 'Create a custom semantic model (preview)', not a blanket qualification for Sales agent's generated model. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals
 -->

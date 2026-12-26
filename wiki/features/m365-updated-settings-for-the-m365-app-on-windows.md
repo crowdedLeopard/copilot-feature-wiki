@@ -93,15 +93,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 47
+  confirmed: 47
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,8 +201,8 @@ cost: Low. The only cost the sources show is admin and communication time; no li
 impact: Low. The roadmap describes a taskbar-pinning setting; Microsoft has not stated that anything is pinned on arrival.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; controls[0].note; Cost and licensing; rationale: cost / licensing: The separate admin centre taskbar-pinning policy applies only to users with an active Intune licence. | Found: This setting applies only to users who have an active Intune license. | Fix: Replace the unqualified per-user requirement wherever repeated with: "Microsoft's pages differ: the Chat pinning page says this setting applies only to users with an active Intune licence, while the taskbar pinning page says the tenant must have at least one active Intune licence to configure it." Cite https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar and https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar; the latter states: "To configure this setting in the Microsoft 365 admin center, your tenant must have at least one active Intune license." | Source: https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar
+- [supported, minor] front matter: licensing.notes; controls[0].note; Cost and licensing; rationale: cost / licensing: The separate admin centre pinning policy applies only to users with an active Intune licence. | Found: This setting applies only to users who have an active Intune license. | Fix: Replace the unqualified requirement wherever repeated with: "Microsoft's pages differ: the Chat pinning page says this setting applies only to users with an active Intune licence, while the taskbar pinning page says the tenant must have at least one active Intune licence to configure it." Cite https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar and https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar. | Source: https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar
 -->

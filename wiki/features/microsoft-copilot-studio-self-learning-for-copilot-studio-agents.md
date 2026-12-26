@@ -90,15 +90,17 @@ changes:
     note: "Corrected the pay-as-you-go access entitlement to the Copilot Studio pay-as-you-go users tenant setting, and removed two checklist steps on workflow connections and agent sharing that had no matching control row."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 86 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 86
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0

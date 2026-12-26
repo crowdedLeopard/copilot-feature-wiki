@@ -122,15 +122,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 105 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 95
+  claims: 105
+  confirmed: 105
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -235,9 +237,10 @@ cost: Variable. Microsoft 365 Backup is pay-as-you-go at a list price of $0.15/G
 impact: Low. Backup administrators notice it; the notice names admins managing Microsoft 365 Backup policies as the affected group.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity; Scope / role: Learn describes Microsoft 365 Backup Administrator as controlling the entire tool. | Found: the Microsoft 365 Backup Administrator, that can control the entire tool. ... | Microsoft 365 Backup Administrator | ✓ | ✓ | ✓ |  | | Fix: Replace 'can control the entire tool' and 'for the whole tool' with 'can manage SharePoint, OneDrive and Exchange backups'. The same setup page's roles table excludes Entra from this role despite the broader preceding prose. | Source: https://learn.microsoft.com/microsoft-365/backup/backup-setup
-- [supported, minor] controls[2].ui; rendered controls table / admin-path: Notification recipients are controlled at Settings > Microsoft 365 Backup > Email notifications. | Found: Go to the Email notifications option on the Microsoft 365 Backup home page. ... Add users, distribution lists, or security groups (only email enabled) to the Backup Notification List. | Fix: Extend controls[2].ui.path and the rendered path to 'Settings > Microsoft 365 Backup > Email notifications > Backup Notification List'. The printed route reaches the correct page but stops before the recipient control. | Source: https://learn.microsoft.com/microsoft-365/backup/backup-setup
+- [supported, minor] Risk assessment: Security & identity; Scope / role: Learn describes the dedicated Microsoft 365 Backup Administrator role as controlling the entire tool. | Found: the Microsoft 365 Backup Administrator, that can control the entire tool. ... | Microsoft 365 Backup Administrator | ✓ | ✓ | ✓ |  | | Fix: Replace 'can control the entire tool' with 'can manage SharePoint, OneDrive and Exchange backups', and 'for the whole tool' with 'for SharePoint, OneDrive and Exchange backups'. The same setup page's roles table excludes Entra from this role. | Source: https://learn.microsoft.com/microsoft-365/backup/backup-setup
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / cost: The pricing page lists $0.15/GiB/month of protected content. | Found: The list price is $0.15/GiB/month of protected content. | Fix: Keep the pricing page's $0.15/GiB/month rate. Add the qualification 'The overview's feature summary still expresses this rate as $0.15 per GB per month; this briefing follows the pricing page's GiB unit.' Cite https://learn.microsoft.com/microsoft-365/backup/backup-overview#feature-summary. | Source: https://learn.microsoft.com/microsoft-365/backup/backup-pricing
+- [supported, minor] controls[2].ui; rendered controls table / admin-path: The notification-recipient route reaches Settings > Microsoft 365 Backup > Email notifications. | Found: Go to the Email notifications option on the Microsoft 365 Backup home page. ... Add users, distribution lists, or security groups (only email enabled) to the Backup Notification List. | Fix: Extend controls[2].ui.path and the rendered path to 'Settings > Microsoft 365 Backup > Email notifications > Backup Notification List'. The current path reaches the correct page but stops before the recipient control. | Source: https://learn.microsoft.com/microsoft-365/backup/backup-setup
 -->

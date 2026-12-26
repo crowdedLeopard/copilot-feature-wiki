@@ -108,15 +108,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 86
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -214,8 +216,8 @@ cost: Low. The Learn pages for these tools name no licence or meter, so the only
 impact: Medium. It affects Workforce Engagement Management supervisors, who review requests for their planning group, and customer service representatives, who see their own requests.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Change & support; Open questions / behaviour: The roadmap names Microsoft 365 Copilot while the Learn overview gives Service Agent as its example experience. | Found: These tools connect conversational experiences, such as Service Agent, with Dynamics 365 Customer Service and Dataverse so users can complete workforce management tasks through natural language. | Fix: Replace the surface-comparison paragraph and matching Change & support bullet with: 'The roadmap names Microsoft 365 Copilot, while the Learn overview gives Service Agent as an example host. The Service Agent FAQ identifies Service Agent as a Microsoft 365 Copilot agent.' Remove the final Open questions bullet asking whether they are the same surface. The supporting FAQ is already cited: https://learn.microsoft.com/dynamics365/customer-service/use/service-agent-faq, which says 'Service Agent is a Microsoft 365 Copilot agent'. Do not say the current WEM overview explicitly names Microsoft 365 Copilot; it names Service Agent. | Source: https://learn.microsoft.com/dynamics365/customer-service/develop/workforce-mcp-tools-overview-service-agent
+- [supported, minor] What's changing; Risk assessment: Change & support; Open questions / behaviour: The roadmap names Microsoft 365 Copilot while the Learn overview gives Service Agent as an example experience. | Found: These tools connect conversational experiences, such as Service Agent, with Dynamics 365 Customer Service and Dataverse so users can complete workforce management tasks through natural language. | Fix: Replace the surface-comparison paragraph and corresponding Change & support bullet with: 'The roadmap names Microsoft 365 Copilot, while the Learn overview gives Service Agent as an example host. The Service Agent FAQ identifies Service Agent as a Microsoft 365 Copilot agent.' Remove the final Open questions bullet asking whether they are the same surface. The FAQ is already cited at https://learn.microsoft.com/dynamics365/customer-service/use/service-agent-faq. | Source: https://learn.microsoft.com/dynamics365/customer-service/develop/workforce-mcp-tools-overview-service-agent
 -->

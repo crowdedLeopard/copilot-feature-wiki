@@ -75,15 +75,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 66
+  claims: 70
+  confirmed: 68
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -188,10 +190,10 @@ cost: Low. Microsoft's People Skills overview says the service comes with Micros
 impact: Low. Only administrators see the control and nothing changes until it is used. If it is used, users lose skills on profile cards and in Copilot and Viva skills experiences.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Settings > Viva > Settings > Feature access management > People Skills in Microsoft 365 admin center reaches the page for configuring People Skills user-experiences policies. | Found: Navigate to Settings ... Select Viva ... Select Settings ... Select Feature access management ... select People Skills ... Click on Add policy ... Select People Skills in Apps and services ... Select the Feature ... Select your Access setting | Fix: Extend controls[1].ui.path and its rendered path to 'Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services: People Skills > Feature: People Skills user experiences > Access setting'. The existing route stops early on the correct page. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The governance checklist directs an export using a control that has no controls-table row. | Found: Export anything you need to keep, using the import or export option on the manage page ... / Controls table rows: Permanent removal ...; Whether People Skills user experiences are on ... | Fix: Remove the 'Export anything you need to keep, using the import or export option on the manage page, which covers the custom skills library and confirmed user skills' bullet from Governance guidance: Before rollout. Keep the export advice in Risk assessment; do not add a row.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The governance checklist directs an audit-log search, but the controls table has no audit row. | Found: Search the audit log for the People Skills activities TenantSkillsLibraryDeleted, UserDataDeleted and TenantOffboardCompleted ... / Controls table rows: Permanent removal ...; Whether People Skills user experiences are on ... | Fix: Remove the 'Search the audit log for the People Skills activities TenantSkillsLibraryDeleted, UserDataDeleted and TenantOffboardCompleted, and note which appear for your run' bullet, including its concept link, from Governance guidance: After rollout. Keep the operation names in Open questions; do not add a row.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Settings > Viva > Settings > Feature access management > People Skills in Microsoft 365 admin center reaches the page for configuring People Skills policies. | Found: Navigate to Settings ... Select Viva ... Select Settings ... Select Feature access management ... select People Skills ... Click on Add policy ... Select People Skills in Apps and services ... Select the Feature ... Select your Access setting | Fix: Extend controls[1].ui.path and its rendered path to 'Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services: People Skills > Feature: People Skills user experiences > Access setting'. The printed route stops early on the correct page. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The governance checklist directs an export using a control that has no controls-table row. | Found: Export anything you need to keep, using the import or export option on the manage page ... / Controls table: Permanent removal of the tenant's People Skills library and all users' skills data; Whether People Skills user experiences are on for the tenant, groups or users | Fix: Remove the 'Export anything you need to keep, using the import or export option on the manage page, which covers the custom skills library and confirmed user skills' bullet from Governance guidance: Before rollout. Keep the export advice in Risk assessment; do not add a control row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The governance checklist directs an audit-log search, but the controls table has no audit row. | Found: Search the audit log for the People Skills activities TenantSkillsLibraryDeleted, UserDataDeleted and TenantOffboardCompleted ... / Controls table: Permanent removal ...; Whether People Skills user experiences are on for the tenant, groups or users | Fix: Remove the 'Search the audit log for the People Skills activities TenantSkillsLibraryDeleted, UserDataDeleted and TenantOffboardCompleted, and note which appear for your run' bullet, including its concept link, from Governance guidance: After rollout. Keep the operation names in Open questions; do not add a control row.
 -->

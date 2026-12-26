@@ -149,15 +149,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 110
-  confirmed: 110
+  claims: 102
+  confirmed: 102
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -264,9 +266,9 @@ cost: Variable. Microsoft Copilot harness experiences consume Copilot Credits fo
 impact: Low. Makers who connect a UI-enabled MCP server and the users of those agents notice it; nothing in the sources says existing agents change.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope; Open questions / availability: The supported-surface list is attributed to Learn using the name Microsoft 365 Copilot. | Found: MCP apps are supported in Microsoft Copilot and Copilot Studio preview chat. | Fix: When quoting or attributing this page's supported-surface list in What's changing, Scope and Open questions, replace 'Microsoft 365 Copilot' with 'Microsoft Copilot', the current name used at https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/mcp-apps. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/mcp-apps
-- [supported, minor] controls[3].note; Governance controls / applicability: The row qualifies the documented data-policy control by saying its page does not mention MCP apps. | Found: These data policies apply to Copilot Studio agents in the environments included in the policy's scope. | Fix: Replace 'General control: the page does not mention MCP apps.' in controls[3].note and the rendered row with 'Applies to Copilot Studio agents in the environments included in the policy scope; blocking Power Platform connectors also blocks access to tools in connected MCP servers.' Keep the existing cmdlet notes. Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention
+- [supported, minor] What's changing; Scope; Open questions / availability: Learn's supported-surface list is attributed using the name Microsoft 365 Copilot. | Found: MCP apps are supported in Microsoft Copilot and Copilot Studio preview chat. | Fix: In What's changing, Scope and Open questions, replace 'Microsoft 365 Copilot' in the attributed supported-surface list with 'Microsoft Copilot', the name used at https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/mcp-apps. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/mcp-apps
+- [supported, minor] controls[3].note; Governance controls table / applicability: The correctly documented data-policy row qualifies applicability by noting that its page does not mention MCP apps. | Found: These data policies apply to Copilot Studio agents in the environments included in the policy's scope. ... Blocking Power Platform connectors also blocks access to tools in connected MCP servers | Fix: Replace 'General control: the page does not mention MCP apps.' in controls[3].note and the rendered row with 'Applies to Copilot Studio agents in the environments included in the policy scope; blocking Power Platform connectors also blocks access to tools in connected MCP servers.' Keep the cmdlet notes. Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention
 -->

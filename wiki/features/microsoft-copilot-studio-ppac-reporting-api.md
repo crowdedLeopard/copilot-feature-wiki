@@ -87,15 +87,17 @@ changes:
     note: "Corrected after the independent check: the licensing notes now describe the Copilot Studio pay-as-you-go users tenant setting as an access route for applicable pay-as-you-go scenarios, in place of an unqualified authors access route."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-19"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -190,4 +192,10 @@ A per-agent limit has a hard stop that turns the agent off, but the Learn page s
 risk: Low. The roadmap describes a reporting API for usage data, not a change to agent behaviour or spend settings; the main exposure is that user-level usage could be copied into dashboards.
 cost: Low. Microsoft has not published a licence or charge for this API, so the only cost the sources show is admin and engineering time to build reports and dashboards.
 impact: Low. Administrators, FinOps analysts and report builders would notice it; the roadmap describes no change for makers or end users.
+-->
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].ui; Governance controls; Governance guidance / admin-path: Monthly limits and hard stops can be managed through Power Platform admin center > Licensing > Products > Copilot Studio > Summary > Manage Agents. | Found: On the Summary tab, select Manage Agents. The Agents page appears ... You can set a monthly limit for any agent directly from this page. | Fix: Extend the UI path to 'Licensing > Products > Copilot Studio > Summary > Manage Agents > agent > Set limit > Stop usage'. Add https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness, which documents selecting the agent, Set limit and Stop usage; retain the existing capacity citation for the initial navigation. | Source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity
 -->

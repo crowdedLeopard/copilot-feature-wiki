@@ -125,15 +125,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 89
+  confirmed: 89
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -233,9 +235,9 @@ cost: Low. The only incremental cost the sources show for registry discovery is 
 impact: Medium. Makers in Copilot Studio are the people who would notice, because the roadmap says discovery of plugins and connectors becomes easier for them; end users are not named.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support / behaviour: A plugin blocked by organisational settings stays discoverable. | Found: If a plugin is restricted by organization-level availability settings or by its user availability configuration, users can still discover the plugin in the Copilot channel. | Fix: Replace the discoverability clause with 'A plugin restricted by organization-level availability settings or its user availability configuration remains discoverable in the Copilot channel.' Keep this as background, not a statement about the Copilot Studio registry view; the same source says Cowork tenant settings can prevent visibility. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
-- [supported, minor] Cost and licensing / cost: Learn describes Copilot Credits as the common currency across Copilot Studio capabilities. | Found: Copilot Credits are the common currency across Copilot Studio capabilities. ... Starting on September 1, 2025, the common currency for agents changed from messages to Copilot Credits. | Fix: Add: 'The Power Platform licensing FAQ still describes Copilot Studio capacity in messages; the Copilot Studio licensing page says the common currency changed to Copilot Credits on September 1, 2025.' Cite https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#microsoft-copilot-studio alongside the existing licensing source. | Source: https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing
+- [supported, minor] Risk assessment: Change & support / behaviour: A plugin blocked by organisational settings stays discoverable. | Found: If a plugin is restricted by organization-level availability settings or by its user availability configuration, users can still discover the plugin in the Copilot channel. | Fix: Replace the discoverability clause with 'A plugin restricted by organization-level availability settings or its user availability configuration remains discoverable in the Copilot channel.' Keep it as background, not a claim about the Copilot Studio registry view; the source also says Cowork tenant settings can prevent visibility. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
+- [supported, minor] Cost and licensing / cost: Learn describes Copilot Credits as the common currency across Copilot Studio capabilities. | Found: Copilot Credits are the common currency across Copilot Studio capabilities. ... Starting on September 1, 2025, the common currency for agents changed from messages to Copilot Credits. | Fix: Add 'The Power Platform licensing FAQ still describes Copilot Studio capacity in messages; the Copilot Studio licensing page says the common currency changed to Copilot Credits on September 1, 2025.' Cite https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#microsoft-copilot-studio alongside the existing licensing source. | Source: https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing
 -->
