@@ -89,16 +89,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 101 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 97
-  unconfirmed: 0
+  claims: 101
+  confirmed: 100
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "512dfd32c01a9f0911ad11db8a7940a4"
@@ -201,8 +203,11 @@ cost: Medium. Microsoft's notice says target users need a Microsoft 365 Copilot 
 impact: Low. Only users for whom the page is enabled see it; everyone else keeps the existing Edge new tab page, so the people who notice are those in the groups you target.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Why it matters / behaviour: The new tab page is the page users see most often. | Found: Searched: Microsoft Edge Copilot new tab page "most often" "frequently"; opened the feature configure page and read Enterprise new tab page, Edge privacy and release-note search excerpts. None establishes that users see this page more often than other pages. | Fix: Replace "on the page users see most often" with "on the new tab page".
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] summary / record: No administrator action is needed unless the organisation wants to enable the page. | Found: No admin action required before rollout as this change applies only to organizations that enabled the Copilot new tab page via CopilotNewTabPageEnabled. | Fix: Replace the summary's last sentence with: "No rollout action is required, but users can turn it on themselves if the policy is unconfigured." The user opt-in qualification is documented at https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled and already appears in the body.
 - [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: The service description describes Microsoft 365 Copilot as an add-on plan, so obtaining the entitlement may require add-on licences. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Keep the attributed service-description statement and add: "Microsoft's separate licensing page says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. Microsoft 365 Copilot can also be purchased without a qualifying Microsoft 365 subscription; available experiences depend on the user's Microsoft 365 apps and services licence." Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

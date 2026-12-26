@@ -87,18 +87,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-18"
+  status: "held"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 57
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "7bca863afec9b9a45e445cadf623d700"
 ---
 
@@ -187,4 +189,10 @@ The setting is per managed domain. The pages read describe no per-user or per-gr
 risk: Medium. Enabling the setting changes the sAMAccountName source for existing hybrid users, so applications, scripts and access-control entries that rely on the generated value can break.
 cost: Variable. Domain Services charges accrue per hour based on the selected SKU; Standard domains need Enterprise or Premium to use this feature. For domains already on an eligible SKU, the feature page names no separate charge and the rollout work is administrator time.
 impact: Low. An administrator has to enable it on an existing domain; users notice only if their sAMAccountName changes and a dependent application or script is affected.
+-->
+
+<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: defaultState / default: The feature's unqualified default state is admin-opt-in. | Found: For new managed domain deployments, enhanced synchronization is enabled by default. ... For new domain deployments, samaccountName will need to be enabled, by default it is disabled. | Fix: Set defaultState to "unknown" because one field cannot assert admin opt-in across existing and new deployments while Microsoft's new-domain statements conflict. Retain the existing-domain opt-in statement and the explicit new-domain default conflict in What's changing and Open questions. | Source: https://learn.microsoft.com/entra/identity/domain-services/security-account-name
 -->

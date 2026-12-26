@@ -4,7 +4,7 @@ slug: "m365-copilot-ask-copilot-about-highlighted-response-content"
 roadmapId: 522616
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)"]
-summary: "Microsoft is rolling out a web feature that lets users highlight part of a Copilot response and ask about that selection alone. Microsoft has not stated its default or licensing; no setting for highlighted-response questions alone is documented."
+summary: "A web feature rolling out lets users highlight part of a Copilot response and ask about that selection alone. Microsoft has not stated its default or feature-specific licensing; no setting for highlighted-response questions alone is documented."
 status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
-  notes: "Microsoft's requirements page says Microsoft Copilot needs a Microsoft Copilot licence plus a qualifying prerequisite licence, and Copilot Chat is available with an eligible Microsoft 365 subscription. Nothing specific to this feature is published."
+  notes: "Microsoft's requirements page says users need a Microsoft Copilot licence and that Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription; Copilot Chat is included with eligible Microsoft 365 licences. Nothing specific to this feature is published."
 audiences: ["m365-admin","end-user","change-adoption"]
 tags: ["copilot","copilot-chat","m365-copilot","m365-admin-center","admin-controls"]
 sources:
@@ -27,6 +27,9 @@ sources:
     kind: "roadmap"
   - title: "Microsoft Copilot requirements"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
+    kind: "learn"
+  - title: "Microsoft Copilot overview"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
     kind: "learn"
   - title: "Manage Copilot Chat"
     url: "https://learn.microsoft.com/copilot/manage/manage-copilot-chat"
@@ -58,7 +61,7 @@ controls:
     note: "Microsoft Learn documents no setting for this feature at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-26"
 roadmapModified: "2026-09-22T22:57:16"
 changes:
   - date: "2026-11-23"
@@ -79,19 +82,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-26"
+    note: "Corrected the Microsoft Copilot licensing statement: the requirements page now says Copilot can be bought without a qualifying Microsoft 365 subscription. Cited the overview for Copilot Chat and named the Blocked Apps list in the checklist."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-26"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 65
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "a4f077728fc2a622718eeab688aed135"
+  contradicted: 0
+  attempts: 0
+  hash: "12ac73c3e1cc974542a3e9c984d6c9c7"
 ---
 
 ## What's changing
@@ -126,7 +133,7 @@ If nobody acts, Microsoft has not stated what happens on arrival, and no source 
 
 ## Cost and licensing
 
-Microsoft has not published a licence requirement, price or meter for this feature. The product's requirements page states the general rule: Microsoft Copilot needs a Microsoft Copilot licence and a qualifying prerequisite licence, and Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription, with no Copilot licence required for eligible users ([Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements)).
+Microsoft has not published a licence requirement, price or meter for this feature. The product's requirements page states the general rule: users need a Microsoft Copilot licence, Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription, and users need licences for the Microsoft 365 apps and services where they plan to use Copilot ([Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements)). Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription, with no Copilot licence required for eligible users ([Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview); [Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements)).
 
 A licence or credit rate specific to this feature is not yet published, and the roadmap record states none. The indirect cost known today is admin time to review availability and user-communication time. Which of the two licensing tiers gets the feature has not been stated.
 
@@ -139,7 +146,7 @@ Users in scope are those using Copilot on the web. The requirements page says bo
 ## Governance guidance
 
 ### Before rollout
-- Check whether the Copilot app is already blocked in Integrated Apps (Microsoft 365 admin center > Settings > Integrated Apps), since a blocked app removes Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web.
+- Check whether the Copilot app is already blocked in Integrated Apps (Microsoft 365 admin center > Settings > Integrated Apps > Blocked Apps), since a blocked app removes Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web.
 - Decide that the existing Copilot availability decision is enough, because no setting for this feature alone is documented.
 - Brief the service desk that users may see a highlight-and-ask option in the Copilot response view on the web, and that availability can differ between users during rollout.
 
@@ -178,14 +185,4 @@ The Integrated Apps page says its controls are available to Global Administrator
 risk: Low. The roadmap describes a selection inside an existing Copilot response, previewed and editable before it is sent, and names no new data source, connector or autonomous action.
 cost: Low. The only cost the sources show is admin and communication time; Microsoft has not published a separate licence, price or meter for this feature.
 impact: Medium. Users of Copilot on the web would see a new way to act on a response; Microsoft has not said which licences or Copilot experiences get it, or whether it arrives switched on.
--->
-
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] licensing.notes; Cost and licensing / licensing: The requirements page says Microsoft Copilot also needs a qualifying prerequisite licence. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace the qualifying-prerequisite assertion in licensing.notes and Cost and licensing with: 'Users need a Microsoft Copilot licence. The current requirements page says Copilot can be purchased without a qualifying Microsoft 365 subscription, with licences needed for the Microsoft 365 apps and services users plan to use; the service description still describes an add-on with specific licensing prerequisites, so confirm purchase eligibility.' Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements and https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; licensing.notes; What's changing; Cost and licensing; rationale: cost / absence: Licensing specific to highlighted-response questions has not been published. | Found: Searched: Copilot "522616" "highlight" response default license settings; "Copilot" "highlighted response content" price meter default prerequisites. Read requirements, overview and service description; none names feature-specific licensing. | Fix: In the summary replace 'Microsoft has not stated its default or licensing' with 'Microsoft has not stated its default or feature-specific licensing'. Keep the separately documented general product licensing.
-- [supported, minor] licensing.notes; Cost and licensing / licensing: Copilot Chat is available with an eligible Microsoft 365 subscription. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Cite https://learn.microsoft.com/copilot/plan/copilot-overview for the eligible-Microsoft-365-subscription statement in licensing.notes and Cost and licensing, and add that page to sources. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Microsoft 365 admin center > Settings > Integrated Apps reaches the app-management page for checking whether Copilot is blocked. | Found: Select Settings, then select Integrated Apps. ... Select the Available Apps or Blocked Apps list. Here you can view the status of all apps | Fix: Replace the checklist path with 'Microsoft 365 admin center > Settings > Integrated Apps > Blocked Apps' to check whether Copilot is blocked, as documented at https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-see-the-available-and-blocked-apps-in-your-organization. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
 -->

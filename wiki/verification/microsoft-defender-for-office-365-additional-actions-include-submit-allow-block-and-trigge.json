@@ -3,7 +3,7 @@
   "roadmapId": 488095,
   "title": "Microsoft Defender for Office 365: submit, block and start automated investigations from advanced hunting",
   "status": "verified-with-gaps",
-  "date": "2026-12-18",
+  "date": "2026-12-26",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 64,
-    "confirmed": 64,
+    "claims": 67,
+    "confirmed": 67,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 7
   },
-  "summary": "The briefing passes: its roadmap facts, licensing, permissions and documented actions are supported. Minor corrections should complete two control paths, flag the beta API and qualify expiry and audit defaults; Microsoft's separate automation guide also qualifies the overview's description of automatic remediation.",
+  "summary": "The briefing passes: the roadmap facts, licences, actions and control operations are supported. Minor corrections should complete two navigation paths, flag the beta API and explain Microsoft's differing automatic-remediation guidance and audit-default exceptions.",
   "claims": [
     {
       "n": 1,
@@ -37,42 +37,9 @@
     },
     {
       "n": 2,
-      "where": "What's changing: roadmap quotation",
-      "type": "record",
-      "claim": "The roadmap plans submissions from Advanced Hunting.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "SoC  will be able to do submissions and tenant level block and trigger investigation actions from Advanced Hunting",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing: roadmap quotation",
-      "type": "record",
-      "claim": "The roadmap plans tenant-level blocking from Advanced Hunting.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "SoC  will be able to do submissions and tenant level block and trigger investigation actions from Advanced Hunting",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing: roadmap quotation",
-      "type": "record",
-      "claim": "The roadmap plans triggering investigations from Advanced Hunting.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "SoC  will be able to do submissions and tenant level block and trigger investigation actions from Advanced Hunting",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "front matter: status; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap still lists the item as In development despite Learn documenting the actions.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -80,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 3,
       "where": "front matter: targetDate; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap target is June CY2025.",
@@ -91,21 +58,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
+      "n": 4,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -113,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the cloud listed by the roadmap; other clouds are not listed.",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), with no other clouds listed.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -124,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -135,21 +91,54 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing: definition of advanced hunting",
-      "type": "behaviour",
-      "claim": "Advanced hunting is a query-based threat-hunting tool in the Microsoft Defender portal.",
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview",
-      "quote": "Advanced hunting is a query-based threat hunting tool",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/defender-xdr/advanced-hunting-overview to sources for the definition. Its revised retention and access documentation does not contradict this definition."
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 12,
-      "where": "summary; What's changing: Take actions wizard",
+      "n": 8,
+      "where": "What's changing: first paragraph",
+      "type": "record",
+      "claim": "The roadmap says the security operations centre will be able to submit, block at tenant level and trigger investigations from advanced hunting.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "SoC  will be able to do submissions and tenant level block and trigger investigation actions from Advanced Hunting",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing: definition of advanced hunting",
       "type": "behaviour",
-      "claim": "Analysts can choose the additional email actions after selecting advanced hunting results and Take actions.",
+      "claim": "Advanced hunting is a query-based threat-hunting tool in Microsoft Defender.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview",
+      "quote": "Advanced hunting is a query-based threat hunting tool that you use to explore up to 30 days of raw Defender data",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/defender-xdr/advanced-hunting-overview to sources for the definition of advanced hunting."
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing: first paragraph",
+      "type": "behaviour",
+      "claim": "The update adds submission, Tenant Allow/Block List and automated-investigation actions directly to advanced hunting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/defender-for-office-365-whats-new#october-2025",
+      "quote": "This update introduces the ability to perform Submit to Microsoft, Add to TABL and Initiate automated investigation actions directly from the Advanced Hunting interface in Microsoft Defender XDR.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "Analysts select query results and Take actions to choose email actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
       "quote": "Select the records you want to take action on, select Take actions, and then under Choose actions, select your choice from the following options:",
@@ -157,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "summary; What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Submit to Microsoft sends selected false-positive or false-negative emails to Microsoft for evaluation.",
+      "claim": "Submit to Microsoft submits false-positive or false-negative emails to Microsoft for analysis.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
       "quote": "Submit to Microsoft - select this action to submit false positive or false negative emails to Microsoft.",
@@ -168,21 +157,43 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "summary; What's changing; rationale: risk",
+      "n": 13,
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
-      "claim": "During submission, analysts can add URLs, URL domains, sender domains and file attachments to the Tenant Allow/Block List.",
+      "claim": "The submission can add URLs and URL domains to the Tenant Allow/Block List while Microsoft evaluates it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
-      "quote": "As part of the submission, you can also add URLs and URL domains, sender domains, and file attachments to the Tenant Allow/Block List to immediately mitigate the reported false positive or false negative while Microsoft evaluates the submission.",
+      "quote": "As part of the submission, you can also add URLs and URL domains, sender domains, and file attachments to the Tenant Allow/Block List",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "The submission can add sender domains to the Tenant Allow/Block List.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
+      "quote": "As part of the submission, you can also add URLs and URL domains, sender domains, and file attachments to the Tenant Allow/Block List",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "summary; What's changing; rationale: risk",
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
-      "claim": "Initiate automated investigation starts an investigation on email, sender, recipient or contact recipients.",
+      "claim": "The submission can add file attachments to the Tenant Allow/Block List.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
+      "quote": "As part of the submission, you can also add URLs and URL domains, sender domains, and file attachments to the Tenant Allow/Block List",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "Initiate automated investigation can trigger an investigation on an email.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
       "quote": "Initiate automated investigation - select this action to trigger Automated investigation on email, sender, recipient, or contact recipients.",
@@ -190,9 +201,42 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing: custom detections",
-      "type": "applicability",
+      "n": 17,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "Initiate automated investigation can trigger an investigation on a sender.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
+      "quote": "Initiate automated investigation - select this action to trigger Automated investigation on email, sender, recipient, or contact recipients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "Initiate automated investigation can trigger an investigation on a recipient.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
+      "quote": "Initiate automated investigation - select this action to trigger Automated investigation on email, sender, recipient, or contact recipients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "Initiate automated investigation can trigger an investigation on contact recipients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
+      "quote": "Initiate automated investigation - select this action to trigger Automated investigation on email, sender, recipient, or contact recipients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
       "claim": "The documented email remediation actions also apply to custom detections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
@@ -201,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 21,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "A remediation name and description help track the action in Action center history.",
+      "claim": "An action can have a remediation name for tracking in Action center history.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
       "quote": "You can provide a remediation name and a short description of the action to track it in the action center history.",
@@ -212,10 +256,21 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing: Approval ID",
+      "n": 22,
+      "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The wizard provides an Approval ID that can filter the resulting actions in Action center.",
+      "claim": "An action can have a short description for tracking in Action center history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
+      "quote": "You can provide a remediation name and a short description of the action to track it in the action center history.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "The wizard supplies an Approval ID that can filter the actions in Action center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
       "quote": "Use the Approval ID provided at the end of the wizard to filter for these actions in the action center:",
@@ -223,21 +278,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing: tracking actions",
+      "n": 24,
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
-      "claim": "Action center history records the individual actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
-      "quote": "The Action center history page (Action center > History) records each action individually.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing: prerelease notice",
-      "type": "availability",
-      "claim": "The take-action documentation carries a prereleased-product notice.",
+      "claim": "The advanced hunting action page warns that some information concerns a prereleased product.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
       "quote": "Some information in this article relates to a prereleased product which may be substantially modified before it's commercially released.",
@@ -245,32 +289,43 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 25,
+      "where": "What's changing: third paragraph; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not explained why Learn documents the actions while the supplied roadmap record still says In development.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Defender Office 365 488095 June 2025 In development advanced hunting rollout; read the roadmap record, advanced-hunting-take-action and defender-for-office-365-whats-new, including October 2025; no reconciliation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "Why it matters; Risk assessment: Security & identity; rationale: risk",
       "type": "applicability",
-      "claim": "Tenant Allow/Block List entries govern organization-wide email filtering rather than a single analyst's mailbox.",
+      "claim": "Tenant Allow/Block List entries affect filtering at organisation rather than individual-mailbox scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-about",
-      "quote": "Users in the organization can't send email to these blocked domains and addresses.",
+      "quote": "The Tenant Allow/Block List in the Microsoft Defender portal gives you a way to manually override filtering verdicts. The list is used during mail flow (for email) or time of click (for email, Teams, or Office apps).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Why it matters: allow entries",
+      "n": 27,
+      "where": "Why it matters: first paragraph",
       "type": "behaviour",
-      "claim": "An allow entry skips filters associated with the allowed entity.",
+      "claim": "Allow entries skip filters associated with the allowed entities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-about",
-      "quote": "all filters associated with the allowed entities are skipped",
+      "quote": "During mail flow or time of click, if messages containing the entities in the allow entries pass other checks in the filtering stack, the messages are delivered (all filters associated with the allowed entities are skipped).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Why it matters: delivery with allow entries",
+      "n": 28,
+      "where": "Why it matters: first paragraph",
       "type": "behaviour",
-      "claim": "Messages containing allowed entities are delivered if they pass the remaining filtering checks.",
+      "claim": "Messages containing an allowed entity are delivered if they pass the other filtering checks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-about",
       "quote": "During mail flow or time of click, if messages containing the entities in the allow entries pass other checks in the filtering stack, the messages are delivered",
@@ -278,32 +333,21 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Why it matters: block entries",
+      "n": 29,
+      "where": "Why it matters: first paragraph",
       "type": "behaviour",
-      "claim": "Block entries prevent delivery of matching email across the organization.",
+      "claim": "A Tenant Allow/Block List block entry blocks matching mail across the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-about",
-      "quote": "Email messages that contain file block entries are blocked as malware. Messages containing blocked file entries are quarantined.",
+      "quote": "Email messages from blocked domains and email addresses are marked as high confidence phishing and then moved to quarantine.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "front matter: defaultState; Why it matters: user changes",
-      "type": "default",
-      "claim": "The actions are user-opt-in choices for authorized analysts, with no documented separate admin enablement switch or automatic end-user change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com advanced hunting Submit to Microsoft Initiate automated investigation disable enable administrator switch. Opened advanced-hunting-take-action, advanced-hunting-overview and air-about: analyst-selected actions and permissions, no separate feature switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Submitting email to Microsoft is an existing route newly exposed in Advanced Hunting.",
+      "claim": "Submission is an existing action newly reachable from advanced hunting query results.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/defender-for-office-365-whats-new#october-2025",
       "quote": "These actions, previously only available in Threat Explorer, are now accessible via custom queries in Advanced Hunting",
@@ -311,10 +355,32 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Scope: Who; Risk assessment: Security & identity",
+      "n": 31,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The capability is user-opt-in: a permitted analyst chooses the actions in the wizard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
+      "quote": "Select the records you want to take action on, select Take actions, and then under Choose actions, select your choice from the following options:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters: second paragraph",
+      "type": "absence",
+      "claim": "No source states that this addition changes user behaviour automatically on arrival or requires an administrator to enable the actions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: advanced hunting Submit to Microsoft Initiate automated investigation admin enable disable default; read advanced-hunting-take-action, air-about and the October 2025 what's-new entry; no feature-enablement switch or automatic user change found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity; Scope; controls[0].note; Governance guidance",
       "type": "role",
-      "claim": "The legacy permission route for email actions requires a Defender for Office 365 role to search and purge emails.",
+      "claim": "Advanced hunting email actions require a search-and-purge role or the documented unified RBAC Response and Email & collaboration advanced actions permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
       "quote": "To take action on emails through advanced hunting, you need a role in Microsoft Defender for Office 365 to search and purge emails.",
@@ -322,32 +388,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "controls[0].note; Risk assessment; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "Email & collaboration advanced actions (manage) is a documented unified RBAC permission for taking email actions from advanced hunting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
-      "quote": "Security operations > Security data > Email & collaboration advanced actions (manage): Required to take actions on emails (move, soft delete, hard delete).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[0].note; Risk assessment; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "Response (manage) is also documented for advanced hunting actions and approves or dismisses remediation actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/defender-office-365-unified-rbac-permissions",
-      "quote": "| Take actions from advanced hunting | Response (manage) and Email & collaboration advanced actions (manage) |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
+      "n": 34,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "The Defender for Office 365 unified RBAC page lists Response (manage) for submitting messages to Microsoft.",
+      "claim": "The unified RBAC reference lists Response (manage) for submitting messages to Microsoft.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/defender-office-365-unified-rbac-permissions",
       "quote": "| Submit messages to Microsoft | Response (manage) |",
@@ -355,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 35,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Detection tuning (manage) governs management of Tenant Allow/Block List entries.",
+      "claim": "The unified RBAC reference lists Detection tuning (manage) for managing Tenant Allow/Block List entries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/defender-office-365-unified-rbac-permissions",
       "quote": "| Manage Tenant Allow/Block List entries | Detection tuning (manage) |",
@@ -366,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "n": 36,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "AIR queues recommended remediation actions for security operations personnel to approve or reject.",
+      "claim": "AIR queues threat-remediation actions for security operations personnel to approve.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-about",
       "quote": "When AIR identifies threats, it queues threat remediation actions for SecOps personnel to approve.",
@@ -377,7 +421,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 37,
       "where": "controls[1].note; Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The AIR overview says malicious URL and file cluster actions are automatically approved without manual intervention.",
@@ -385,13 +429,24 @@
       "source": "https://learn.microsoft.com/defender-office-365/air-about",
       "quote": "For these cluster types, AIR automatically approves the pending remediation actions it generates, which eliminates the need for manual intervention and streamlines the response process for SOC teams.",
       "severity": "minor",
-      "fix": "Replace the automatic-approval statement in controls[1].note and the corresponding prose with: 'The AIR overview says malicious URL and file cluster actions are automatically approved. The separate automated-remediation guide describes opting in to automatic remediation for selected cluster types and says clusters larger than 10,000 messages remain pending review.' Cite https://learn.microsoft.com/defender-office-365/air-auto-remediation alongside the existing AIR overview; these Microsoft pages give different qualifications."
+      "fix": "Replace the automatic-approval statement in controls[1].note and the corresponding prose with: 'The AIR overview says malicious URL and file cluster actions are automatically approved. The separate automated-remediation guide describes opting in for selected cluster types and says clusters larger than 10,000 messages remain pending review.' Cite https://learn.microsoft.com/defender-office-365/air-auto-remediation alongside air-about; the pages give differing qualifications."
     },
     {
-      "n": 34,
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Security personnel can approve or reject pending AIR remediation actions through Action center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-review-approve-pending-completed-actions",
+      "quote": "Approve: Initiate the pending action. Reject: Prevent the pending action from being taken.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "Risk assessment: Change & support",
       "type": "default",
-      "claim": "Block entries for domains and email addresses, files and URLs expire after 30 days by default.",
+      "claim": "Domain and email-address, file and URL block entries expire after 30 days by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-about",
       "quote": "By default, the following types of block entries expire after 30 days, but you can set them to expire up to 90 days or to never expire:",
@@ -399,32 +454,32 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 40,
       "where": "Risk assessment: Change & support",
       "type": "default",
       "claim": "Allow entries for domains and email addresses, files and URLs are kept for 45 days after the filtering system determines the entity is clean.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-about",
-      "quote": "By default, allow entries for domains and email addresses, files, and URLs are kept for 45 days after the filtering system determines that the entity is clean",
+      "quote": "By default, allow entries for domains and email addresses, files, and URLs are kept for 45 days after the filtering system determines that the entity is clean, and then the allow entry is removed.",
       "severity": "minor",
-      "fix": "Replace 'and keeps allow entries for these entity types for 45 days' with 'and, by default, keeps allow entries for these entity types for 45 days'. The same source permits setting expiry up to 30 days after creation."
+      "fix": "Replace 'and keeps allow entries for these entity types for 45 days' with 'and, by default, keeps allow entries for these entity types for 45 days'. The same page permits an expiry up to 30 days after creation."
     },
     {
-      "n": 36,
-      "where": "front matter: licensing.model; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model is included within the named Defender for Office 365 Plan 2 entitlement.",
+      "n": 41,
+      "where": "Risk assessment: Change & support; controls[3].governs; Governance guidance",
+      "type": "applicability",
+      "claim": "AIR requires audit logging to be turned on.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/mdo-about",
-      "quote": "Everything in Defender for Office 365 Plan 1 --- plus --- ... AIR ... Proactively hunt for threats with advanced hunting in Microsoft Defender XDR",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "AIR in Defender for Office 365 Plan 2 requires that audit logging is turned on (it's on by default).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "n": 42,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "Automated investigation and response requires Microsoft Defender for Office 365 Plan 2 licenses.",
+      "claim": "AIR is included in Microsoft Defender for Office 365 Plan 2 and requires Plan 2 licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-about",
       "quote": "To use Automated Investigation and Response (AIR), you must have Microsoft Defender for Office 365 Plan 2 licenses (included with eligible subscriptions or available as an add-on).",
@@ -432,54 +487,65 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Defender for Office 365 Plan 2 is included in Microsoft 365 licenses such as E5 or available as a standalone subscription.",
+      "claim": "Defender for Office 365 Plan 2 is included in Microsoft 365 licences such as E5.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "Microsoft Defender for Office 365 Plan 2 (included in Microsoft 365 licenses like E5 or as a standalone subscription) includes automated investigation and response (AIR) capabilities",
+      "quote": "Microsoft Defender for Office 365 Plan 2 (included in Microsoft 365 licenses like E5 or as a standalone subscription)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Defender for Office 365 Plan 2 is available as a standalone subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "Microsoft Defender for Office 365 Plan 2 (included in Microsoft 365 licenses like E5 or as a standalone subscription)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Cost and licensing: Licence; rationale: cost",
       "type": "licensing",
       "claim": "The Defender for Office 365 overview lists advanced hunting among Plan 2 capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/mdo-about",
-      "quote": "Investigate and respond capabilities: ... AIR ... Proactively hunt for threats with advanced hunting in Microsoft Defender XDR",
+      "quote": "Defender for Office 365 Plan 2 ... Proactively hunt for threats with advanced hunting in Microsoft Defender XDR",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 46,
       "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "No separate meter or per-action charge for these advanced hunting email actions is documented.",
+      "claim": "No separate meter, price or per-action charge is documented for these advanced hunting actions.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: site:learn.microsoft.com advanced hunting email actions submissions Tenant Allow Block licensing meter per action charge Plan 2. Opened advanced-hunting-take-action, mdo-about and air-about; no action-specific meter or charge found.",
+      "quote": "Searched: Defender Office 365 advanced hunting submissions Tenant Allow Block actions licensing additional charge pricing meter; read advanced-hunting-take-action, air-about, mdo-about and Tenant Allow/Block List references; no action-specific charge found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 47,
       "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
       "type": "absence",
-      "claim": "Licensing specific to submissions and Tenant Allow/Block List entries made from advanced hunting beyond Plan 2 is not published.",
+      "claim": "Microsoft has not published an additional licence requirement specific to submissions and Tenant Allow/Block List actions made from advanced hunting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: site:learn.microsoft.com advanced hunting email actions submissions Tenant Allow Block licensing meter per action charge Plan 2. Opened mdo-about, air-about and advanced-hunting-take-action; no extra entitlement for this entry point found.",
+      "quote": "Searched: Defender Office 365 advanced hunting submissions Tenant Allow Block actions licensing additional charge pricing meter; read advanced-hunting-take-action, air-about, mdo-about and list prerequisites; no requirement specific to this entry point found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 48,
       "where": "Scope: Query requirements",
       "type": "behaviour",
-      "claim": "Submit to Microsoft might be disabled when mandatory result columns are missing.",
+      "claim": "Submit to Microsoft might be disabled when mandatory query-result columns are missing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
       "quote": "Submit to Microsoft might be disabled if mandatory columns are missing.",
@@ -487,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 49,
       "where": "Scope: Query requirements",
       "type": "behaviour",
-      "claim": "Initiate automated investigation might be disabled when mandatory result columns are missing.",
+      "claim": "Initiate automated investigation might be disabled when mandatory query-result columns are missing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
       "quote": "Initiate automated investigation might be disabled if mandatory columns are missing.",
@@ -498,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 50,
       "where": "Scope: Query requirements",
       "type": "behaviour",
-      "claim": "Blocking a URL or URL domain requires joining the URL table to obtain its details.",
+      "claim": "Blocking a URL or URL domain requires joining the email URL table to obtain the required details.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
       "quote": "To block a URL or URL domain, join the EmailUrlInfo table with NetworkMessageId to get the required details.",
@@ -509,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 51,
       "where": "Scope: Query requirements",
       "type": "behaviour",
-      "claim": "Blocking an attachment requires joining the attachment table to obtain the file hash.",
+      "claim": "Blocking an attachment requires joining the email attachment table to obtain the file hash.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
       "quote": "To block an attachment (file), join the EmailAttachmentInfo table with NetworkMessageId to get the file's hash.",
@@ -520,7 +586,7 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 52,
       "where": "controls[0].ui; Governance controls: row 1",
       "type": "admin-path",
       "claim": "Permissions > Microsoft Defender XDR > Roles > Create custom role > Choose permissions > Security operations reaches the custom-role permission area in the Defender portal.",
@@ -528,24 +594,24 @@
       "source": "https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles",
       "quote": "On the Permissions page, under Microsoft Defender XDR, select Roles > Create custom role. ... On the Choose permissions page ... Security operations",
       "severity": "minor",
-      "fix": "Extend controls[0].ui.path and the rendered row to 'Permissions > Microsoft Defender XDR > Roles > Create custom role > Choose permissions > Security operations > Security data > Email & collaboration advanced actions (manage)'. Retain the note to select Response (manage). The final permission hierarchy is documented at the already cited https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action."
+      "fix": "Extend controls[0].ui.path and the rendered row to 'Permissions > Microsoft Defender XDR > Roles > Create custom role > Choose permissions > Security operations > Security data > Email & collaboration advanced actions (manage)'. Retain the note to select Response (manage). The final permission hierarchy is on the already cited https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action."
     },
     {
-      "n": 47,
+      "n": 53,
       "where": "controls[0].api; controls[0].note; Governance controls: row 1",
       "type": "command",
-      "claim": "POST /beta/roleManagement/defender/roleAssignments assigns principals to a role identified by roleDefinitionId, with principals supplied in principalIds.",
+      "claim": "POST /beta/roleManagement/defender/roleAssignments assigns principals to an existing role using roleDefinitionId and principalIds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta",
       "quote": "POST https://graph.microsoft.com/beta/roleManagement/defender/roleAssignments ... \"roleDefinitionId\": \"b5c08161-a7af-481c-ace2-a20a69a48fb1\", \"principalIds\":",
       "severity": "minor",
-      "fix": "Append to controls[0].note and the rendered row: 'This Microsoft Graph API is beta, subject to change and not supported for production applications.' The reference explicitly gives that warning."
+      "fix": "Append to controls[0].note and the rendered row: 'This Microsoft Graph API is beta, subject to change and not supported for production applications.' The cited reference explicitly states this warning."
     },
     {
-      "n": 48,
-      "where": "controls[0].note; Governance controls: unified RBAC activation",
+      "n": 54,
+      "where": "controls[0].note; Governance controls: notes",
       "type": "applicability",
-      "claim": "Unified RBAC roles and assignments are enforced after the unified RBAC model is activated.",
+      "claim": "Unified RBAC roles and assignments are enforced once Microsoft Defender unified RBAC is activated.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles",
       "quote": "For the Microsoft Defender portal to start enforcing the permissions and assignments configured in your new or imported roles, you need to activate the new Microsoft Defender unified RBAC model.",
@@ -553,7 +619,7 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 55,
       "where": "controls[1].ui; Governance controls: row 2",
       "type": "admin-path",
       "claim": "Actions & submissions > Action center > Pending reaches the pending AIR action list in the Defender portal.",
@@ -564,43 +630,43 @@
       "fix": "Extend controls[1].ui.path and the rendered row to 'Actions & submissions > Action center > Pending > investigation > Pending actions > entry > Approve'. Append to controls[1].note: 'Reject is the alternative to Approve.' The current path stops on the correct list before the approval control."
     },
     {
-      "n": 50,
+      "n": 56,
       "where": "controls[1].api; Governance controls: row 2",
       "type": "absence",
-      "claim": "An API or PowerShell operation to approve or reject pending Defender for Office 365 AIR remediation actions is not documented.",
+      "claim": "No API or PowerShell operation is documented for approving or rejecting these pending Defender for Office 365 AIR actions.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: site:learn.microsoft.com \"Office 365\" \"approve\" \"API\" \"remediation\"; site:learn.microsoft.com \"AIR\" \"PowerShell\" \"approve\". Read AIR approval and remediation results and air-review-approve-pending-completed-actions; no applicable approval call found.",
+      "quote": "Searched: Defender Office 365 AIR approve reject pending remediation actions API PowerShell automated investigation; Microsoft Graph Defender Office 365 AIR approve reject pending actions API. Read air-review-approve-pending-completed-actions and AIR results; no operation found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[2].ui; Governance controls: row 3; Governance guidance: After rollout",
+      "n": 57,
+      "where": "controls[2].ui; Governance controls: row 3",
       "type": "admin-path",
-      "claim": "Email & collaboration > Policies & rules > Threat policies > Rules > Tenant Allow/Block Lists > Files > entry > Delete removes a file entry.",
+      "claim": "Email & collaboration > Policies & rules > Threat policies > Rules > Tenant Allow/Block Lists > Files > entry > Delete removes a file entry in the Defender portal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-files-configure",
-      "quote": "Select the Files tab. ... Select the entry from the list by clicking anywhere in the row other than the check box. In the details flyout that opens, select Delete at the top of the flyout.",
+      "quote": "go to Email & collaboration > Policies & rules > Threat policies > Rules section > Tenant Allow/Block Lists. ... Select the Files tab. ... select the entry ... select the Delete action that appears.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 58,
       "where": "controls[2].api; controls[2].note; Governance controls: row 3",
       "type": "command",
-      "claim": "Exchange Online PowerShell removes a file entry with Remove-TenantAllowBlockListItems -ListType FileHash -Ids <Identity value>.",
+      "claim": "Exchange Online PowerShell Remove-TenantAllowBlockListItems -ListType FileHash -Ids <Identity value> removes a file-hash list entry by identity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-files-configure",
-      "quote": "Remove-TenantAllowBlockListItems -ListType FileHash <-Ids <Identity value> | -Entries <Value>>",
+      "quote": "In Exchange Online PowerShell ... Remove-TenantAllowBlockListItems -ListType FileHash <-Ids <Identity value> | -Entries <Value>>",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[2].note; Governance controls: URL entries",
+      "n": 59,
+      "where": "controls[2].note; Governance controls: notes",
       "type": "admin-path",
-      "claim": "URL entries are managed on the URLs tab of the Tenant Allow/Block List page.",
+      "claim": "URL entries are on the URLs tab of the Tenant Allow/Block Lists page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-urls-configure",
       "quote": "On the Tenant Allow/Block List page, select the URLs tab.",
@@ -608,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[2].note; Governance controls: URL entries",
+      "n": 60,
+      "where": "controls[2].note; Governance controls: notes",
       "type": "command",
-      "claim": "Removing URL entries uses the same cmdlet with -ListType Url.",
+      "claim": "Removing URL entries uses Remove-TenantAllowBlockListItems with -ListType Url.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-urls-configure",
       "quote": "Remove-TenantAllowBlockListItems -ListType Url <-Ids <Identity value> | -Entries <Value>>",
@@ -619,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[3].ui; Governance controls: row 4; Governance guidance: Before rollout",
+      "n": 61,
+      "where": "controls[3].ui; Governance controls: row 4",
       "type": "admin-path",
-      "claim": "Audit > Start recording user and admin activity enables auditing in the Microsoft Purview portal.",
+      "claim": "Microsoft Purview portal > Audit > Start recording user and admin activity turns on auditing when it is disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
       "quote": "Select the Audit solution card. ... If auditing isn't turned on for your organization, a banner is displayed ... Select the Start recording user and admin activity banner.",
@@ -630,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 62,
       "where": "controls[3].api; Governance controls: row 4",
       "type": "command",
-      "claim": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true turns on auditing.",
+      "claim": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true turns on unified auditing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
       "quote": "Run the following PowerShell command to turn on auditing. ... Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true",
@@ -641,18 +707,7 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[3].governs; Risk assessment: Change & support; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "AIR requires audit logging to be turned on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "AIR in Defender for Office 365 Plan 2 requires that audit logging is turned on (it's on by default).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
+      "n": 63,
       "where": "controls[3].note; Governance controls: row 4",
       "type": "default",
       "claim": "The AIR page says audit logging is on by default.",
@@ -660,35 +715,24 @@
       "source": "https://learn.microsoft.com/defender-office-365/air-about",
       "quote": "AIR in Defender for Office 365 Plan 2 requires that audit logging is turned on (it's on by default).",
       "severity": "minor",
-      "fix": "Append to controls[3].note and the rendered row: 'The Purview auditing page qualifies this: auditing is not enabled by default for SMB licences, including Business Basic, Business Standard and Business Premium, or unmanaged tenants using enterprise free trials.' This qualification is documented at the already cited https://learn.microsoft.com/purview/audit-log-enable-disable."
+      "fix": "Append to controls[3].note and the rendered row: 'The Purview auditing page qualifies this: auditing is not enabled by default for SMB licences, including Business Basic, Business Standard and Business Premium, or unmanaged tenants using enterprise free trials.' Cite the already listed https://learn.microsoft.com/purview/audit-log-enable-disable."
     },
     {
-      "n": 59,
-      "where": "Governance controls: unified RBAC scope",
+      "n": 64,
+      "where": "Governance controls: first note",
       "type": "applicability",
-      "claim": "Unified RBAC applies to the Defender portal, not PowerShell.",
+      "claim": "AIR unified RBAC applies when Email & collaboration > Defender for Office 365 permissions is Active and affects the Defender portal, not PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "Affects the Defender portal only, not PowerShell",
+      "quote": "If Email & collaboration > Defender for Office 365 permissions is Active. Affects the Defender portal only, not PowerShell",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Governance controls: AIR unified RBAC activation",
-      "type": "applicability",
-      "claim": "The AIR page applies unified RBAC when Email & collaboration > Defender for Office 365 permissions is Active.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "If Email & collaboration > Defender for Office 365 permissions is Active.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Governance controls: legacy investigation permissions",
+      "n": 65,
+      "where": "Governance controls: first note",
       "type": "role",
-      "claim": "The legacy AIR investigation route combines a role group such as Security Administrator or Security Operator with Search and Purge.",
+      "claim": "Under Email & collaboration permissions, starting AIR requires membership in a listed role group such as Security Administrator or Security Operator plus Search and Purge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-about",
       "quote": "Membership in the Organization Management, Security Administrator, Security Operator, Security Reader, or Global Reader role groups. ... The Search and Purge role",
@@ -696,8 +740,8 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Governance controls: Search and Purge default assignments",
+      "n": 66,
+      "where": "Governance controls: first note",
       "type": "role",
       "claim": "Search and Purge is assigned only to Data Investigator or Organization Management role groups by default.",
       "status": "supported",
@@ -707,8 +751,8 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Open questions: Tenant Allow/Block List auditing",
+      "n": 67,
+      "where": "Open questions: first bullet",
       "type": "behaviour",
       "claim": "Microsoft documents Tenant Allow/Block List events as part of the Microsoft 365 unified audit log.",
       "status": "supported",
@@ -716,21 +760,10 @@
       "quote": "Represents an audit record for Tenant Allow/Block List events. This resource captures information about these activities as part of the Microsoft 365 unified audit log.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 64,
-      "where": "rationale: impact; Scope: Who",
-      "type": "role",
-      "claim": "The additional actions are an advanced hunting experience gated by Defender permissions, aimed at security operations staff.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/defender-office-365-unified-rbac-permissions",
-      "quote": "| Advanced hunting | Read data | Security data basics (read) | ... | Take actions | Response (manage) and Email & collaboration advanced actions (manage) |",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-18T06:52:03.608Z",
+    "at": "2026-12-26T02:59:24.713Z",
     "summary": {
       "links": 14,
       "unreachable": 0,
@@ -923,6 +956,12 @@
     },
     {
       "date": "2026-12-14",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-18",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

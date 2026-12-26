@@ -109,15 +109,17 @@ changes:
     note: "Correction: added the billing-policy and security-group prerequisites for pay-as-you-go access to SharePoint-grounded agents, and limited the Copilot Studio per-user licence requirement to the earlier viewing-and-testing sharing workflow."
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -102,18 +102,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-18"
+  status: "held"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 75
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "f6c9a81005c441fe565a104a3f11838d"
 ---
 
@@ -217,4 +219,12 @@ A separate tenant setting, User access (Agents > Settings > User access), select
 risk: Medium. Charts and screenshots in files an agent can reach now inform its answers, and Microsoft Learn documents no setting that turns image reading off; the agent block and site-level discovery limits are the controls that exist.
 cost: Low. No charge or meter specific to this feature is published; the cost the sources show is admin time, plus the licence or metered usage that Microsoft says some agent knowledge sources already need.
 impact: Medium. People who use declarative agents grounded on Word, PowerPoint or PDF files may see answers that reflect images; Microsoft has not stated whether this is on by default.
+-->
+
+<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Change & support; Governance guidance: At rollout; controls[0].note; Governance controls / applicability: Blocking an agent from Microsoft 365 admin center stops it for every user, without qualifying agents behind a Power Platform firewall. | Found: Active enforcement mode – Admin actions that you initiate from the Microsoft 365 admin center fail and aren't applied to the agent. | Fix: Qualify the blocking guidance and controls[0].note with: 'For agents in a Power Platform environment with its firewall in active enforcement mode, admin actions initiated from Microsoft 365 admin center fail and are not applied. Microsoft advises running the action directly against the Power Platform API.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing / record: A separate roadmap item covers embedded-image understanding in Copilot Chat. | Found: "id": 560540; "title": "Microsoft Copilot (Microsoft 365): Now smarter with visuals: Copilot Chat leverages embedded images for richer, more accurate answers." | Fix: Add 'Microsoft 365 roadmap item 560540' at https://www.microsoft.com/microsoft-365/roadmap?id=560540 to sources to support the statement about the separate Copilot Chat item.
 -->

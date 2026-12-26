@@ -49,6 +49,9 @@ sources:
   - title: "Governance and lifecycle actions for agents available in Microsoft 365 admin center"
     url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions"
     kind: "learn"
+  - title: "Agent settings in Microsoft 365 admin center"
+    url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings"
+    kind: "learn"
   - title: "Publishing a custom app or agent package to the organisation's catalogue (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/teamsapp-publish?view=graph-rest-1.0"
     kind: "learn"
@@ -82,7 +85,7 @@ controls:
     note: "The Graph call needs a Microsoft Agent 365 licence and is a /beta API. The UI blocks the selected agent for the organisation; the documented effects across host products vary by agent type."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-26"
 roadmapModified: "2025-01-10T23:15:46"
 changes:
   - date: "2026-11-22"
@@ -101,19 +104,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 70 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-26"
+    note: "Corrected after verification: removed the open question on end-user licensing, which Microsoft's prerequisites page answers, and checklist steps that pointed to controls not in the table; added the agent settings page as a source."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-26"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 68
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "4af5fa15fd66871ca92206e69bca4958"
+  contradicted: 0
+  attempts: 0
+  hash: "7b1baf39c916cf84088da0e5cc158701"
 ---
 
 ## What's changing
@@ -162,17 +169,14 @@ The agents surface in Microsoft 365 Copilot, Teams and other channels the develo
 ## Governance guidance
 
 ### Before rollout
-- Decide who may upload custom apps: review the **Upload custom apps** option in the Teams admin center app setup policy and the org-wide custom app settings, which Learn describes as controlling who can upload custom apps.
 - Ask each development team for the agent's app manifest version, the permissions it requests and where its orchestration, models and hosting run.
 - Agree a budget owner for the hosting and model costs the developer's stack will incur.
 
 ### At rollout
 - Upload the package in the Teams admin center, or review a user's submission, using the first row of the controls table.
-- Use the Microsoft 365 admin center upload to start with a small audience such as **Just me** or a single test group, and review the agent permissions step before finishing deployment.
 
 ### After rollout
 - Open Agents > All agents > Registry in the Microsoft 365 admin center to see how the agent is listed, and use the block action in the second table row if it must be withdrawn.
-- Use Content Search or Microsoft Purview to review stored prompts and responses of the agent in Copilot Chat and Teams.
 - Re-check the roadmap item, because the May CY2025 target has passed with the status still In development.
 
 ## Governance controls
@@ -194,21 +198,10 @@ The Microsoft 365 admin center also takes an agent ZIP file under Agents > All a
 ## Open questions
 
 - Will Microsoft move the roadmap item off In development, and will the May CY2025 target be updated? Watch the roadmap item and Message center.
-- Which licence, if any, is required for end users of an Agents SDK agent in Microsoft 365 Copilot? Watch the Copilot extensibility cost and licensing page.
 - Is the default for a newly published custom engine agent on or off for users? Microsoft has not stated it.
 
 <!-- rationale
 risk: Medium. A custom engine agent brings its own orchestration, models and hosting and can read Microsoft 365 data through Microsoft Graph APIs; existing admin controls decide which agents are published and available.
 cost: Variable. Microsoft's cost page tells builders to budget for their own orchestration, models and hosting (Azure services are its examples); a licence or meter specific to the Agents SDK is not yet published.
 impact: Low. Developers and the admins who publish agents notice first; end users are affected only when a custom engine agent is made available to them. No source says the SDK changes existing Copilot behaviour.
--->
-
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: end-user licensing / absence: Which licence, if any, covers end users of an Agents SDK custom engine agent in Copilot remains an unpublished licensing question. | Found: Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) ... Custom engine agents | ✅ | ✅ | ✅ ... * Usage limits apply to all included features. | Fix: Remove the second Open questions bullet: https://learn.microsoft.com/plugins/prerequisites lists custom engine agents as available in Copilot Chat without usage-based billing, Copilot Chat with usage-based billing, and licensed Microsoft 365 Copilot, subject to usage limits. Keep the narrower statement that no separate Agents SDK licence is published. | Source: https://learn.microsoft.com/plugins/prerequisites
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: Data sent to the agent's own non-Microsoft services is handled by those services. | Found: Data processed by non-Microsoft services isn't subject to Microsoft agreements. Review the terms provided by non-Microsoft agent and plugin publishers | Fix: Add https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings to sources for the sentence about the agent's own models or hosting handling data. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings
-- [supported, minor] Governance guidance: Before rollout / applicability: Learn describes org-wide custom app settings as contributing to control of user uploads. | Found: To allow all users to upload custom apps, use the custom app setting in Org-wide app settings. ... Once an app or agent is available in your organization's app catalog, the Let users interact with custom apps in preview setting no longer governs access to it. | Fix: Remove the first Before rollout bullet as specified by the checklist finding. If retained, replace it with: 'Decide who may upload custom apps: review Upload custom apps in the Teams admin center app setup policy. The org-wide Let users interact with custom apps in preview setting governs preview-package access, not packages already in the organisation's catalogue.' | Source: https://learn.microsoft.com/microsoftteams/teams-custom-app-policies-and-settings
-- [contradicted, minor] Governance guidance; Governance controls / consistency: Every control the governance checklist tells the reader to review or use appears in the controls table. | Found: Checklist: review Upload custom apps and org-wide settings; select Just me or a test group and review permissions; use Content Search or Microsoft Purview. Table: publishing a package and blocking an agent only. | Fix: Remove the first Before rollout bullet about upload policy and org-wide settings, the second At rollout bullet about Microsoft 365 upload audience and permissions review, and the second After rollout bullet about Content Search or Microsoft Purview. Do not add control rows.
 -->

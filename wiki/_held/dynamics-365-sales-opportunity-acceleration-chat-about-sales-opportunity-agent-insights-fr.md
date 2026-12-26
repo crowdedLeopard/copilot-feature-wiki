@@ -49,6 +49,9 @@ sources:
   - title: "Sales agent FAQ"
     url: "https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq"
     kind: "learn"
+  - title: "Privileges required to use Sales agent"
+    url: "https://learn.microsoft.com/microsoft-sales-copilot/privileges"
+    kind: "learn"
   - title: "Which users and apps can use Sales agent, including in Microsoft 365 Copilot (Sales agent administrator settings (Sales app in Outlook or Teams))"
     url: "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps"
     kind: "learn"
@@ -73,10 +76,10 @@ controls:
       path: "Sales > Settings > Environment > Access settings > Allow access to Sales Chat"
       docs: "https://learn.microsoft.com/microsoft-sales-copilot/access-settings"
     api: null
-    note: "Dynamics 365 needs System Administrator or System Customizer. Turning it off keeps Sales agent visible but removes Sales data from answers."
+    note: "For built-in Dynamics 365 roles, System Administrator or System Customizer includes Sales agent administration privileges. Turning it off keeps Sales agent visible but removes Sales data from answers."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-12-03"
+updated: "2026-12-26"
 roadmapModified: "2026-10-16T19:09:24"
 changes:
   - date: "2026-11-21"
@@ -103,26 +106,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 93 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-26"
+    note: "Corrected after the independent check: the Dynamics 365 admin role note now says built-in System Administrator or System Customizer includes Sales agent admin privileges; narrowed the Sales Opportunity Agent data sources; removed the switch-absence sentence."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 77 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 4
 verification:
   status: "held"
   date: "2026-12-26"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 93
-  confirmed: 91
+  claims: 77
+  confirmed: 76
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "41a37182b58b06eaeaa609d130a8052c"
+  contradicted: 1
+  attempts: 2
+  hash: "fb2cf7bf3e62cd0b80d9423cded42e98"
 ---
 
 ## What's changing
 
 Sellers can ask Sales agent in Microsoft 365 Copilot about opportunity research and get short, action-oriented insights first, then ask for deeper analysis when they want it. The roadmap item describes this as asking "about opportunity research from Sales agent". It lists status Launched, a preview date of June CY2026 and a target date of July CY2026, with General Availability and Preview as release phases, the Web platform and the Worldwide (Standard Multi-Tenant) cloud.
 
-Microsoft Learn has no page for this item itself, so what follows about its behaviour is the roadmap's description plus background from related pages. The roadmap title identifies the insights as Sales Opportunity Agent insights; its description does not specify how Sales agent retrieves them. Learn describes Sales Opportunity Agent (previously known as Opportunity Research Agent), which synthesises insights from CRM, emails, meetings and web research. A Learn reference page for an "Opportunity research" tool in Dynamics 365 Sales says it retrieves the persisted Sales Opportunity Agent research for an opportunity, including deal overview, account, competitor, stakeholder, historical-pattern and custom insight sections when available. Microsoft has not said that this tool is how the roadmap item works.
+Microsoft Learn has no page for this item itself, so what follows about its behaviour is the roadmap's description plus background from related pages. The roadmap title identifies the insights as Sales Opportunity Agent insights; its description does not specify how Sales agent retrieves them. Learn describes Sales Opportunity Agent (previously known as Opportunity Research Agent), which synthesises insights from available CRM data, emails, synchronized meeting activities and web research. A Learn reference page for an "Opportunity research" tool in Dynamics 365 Sales says it retrieves the persisted Sales Opportunity Agent research for an opportunity, including deal overview, account, competitor, stakeholder, historical-pattern and custom insight sections when available. Microsoft has not said that this tool is how the roadmap item works.
 
 Sales agent itself is a chat interface in Microsoft 365 Copilot, reached under Agents > Sales. Learn documents summaries of an opportunity, account or lead, meeting catch-up and CRM look-ups as existing uses. The research tool page is marked as illustrating current capabilities, with tool names and behaviour liable to change.
 
@@ -135,7 +142,7 @@ The roadmap describes this capability as enabled by admins/makers/marketers for 
 ## Risk assessment
 
 **Data exposure**
-- The research report that the Learn reference page describes covers deal overview, account, competitor and stakeholder sections, and Sales Opportunity Agent draws on CRM, emails, meetings and web research. The tool requires read access to Dynamics 365 Sales opportunities and the agent's research results for the selected environment. Check which sellers hold that read access, because the report can carry email- and meeting-derived content as well as CRM fields.
+- The research report that the Learn reference page describes covers deal overview, account, competitor and stakeholder sections, and Sales Opportunity Agent draws on available CRM data, emails, synchronized meeting activities and web research. The tool requires read access to Dynamics 365 Sales opportunities and the agent's research results for the selected environment. Check which sellers hold that read access, because the report can carry email- and synchronized-meeting-activity-derived content as well as CRM fields.
 - Sales agent only surfaces information the user has permission to access, and tenant access settings do not grant access to CRM data. CRM security roles are the control that bounds what a seller sees.
 
 **Security & identity**
@@ -185,15 +192,15 @@ Learn lists these prerequisites for Sales agent: it is installed, the user is si
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which users and apps can use Sales agent, including in Microsoft 365 Copilot</strong><br><small>Tenant</small><br><small class="controls__note">Needs Global Administrator, Exchange Administrator or Power Platform Administrator. Controls access only; it does not install the app or grant CRM data.</small></td><td data-label="Admin UI"><strong>Sales agent administrator settings (Sales app in Outlook or Teams)</strong><br>Sales › Settings › Tenant › Access settings › Allow access to Sales agent › Sales agent › Microsoft 365 Copilot <a href="https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Sales Chat is available in a CRM environment, and to which security groups</strong><br><small>Environment</small><br><small class="controls__note">Dynamics 365 needs System Administrator or System Customizer. Turning it off keeps Sales agent visible but removes Sales data from answers.</small></td><td data-label="Admin UI"><strong>Sales agent administrator settings (Sales app in Outlook or Teams)</strong><br>Sales › Settings › Environment › Access settings › Allow access to Sales Chat <a href="https://learn.microsoft.com/microsoft-sales-copilot/access-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Sales Chat is available in a CRM environment, and to which security groups</strong><br><small>Environment</small><br><small class="controls__note">For built-in Dynamics 365 roles, System Administrator or System Customizer includes Sales agent administration privileges. Turning it off keeps Sales agent visible but removes Sales data from answers.</small></td><td data-label="Admin UI"><strong>Sales agent administrator settings (Sales app in Outlook or Teams)</strong><br>Sales › Settings › Environment › Access settings › Allow access to Sales Chat <a href="https://learn.microsoft.com/microsoft-sales-copilot/access-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Both controls need the Sales agent administrator settings, which are visible only to administrators signed in to the Sales agent in Outlook or Teams. Tenant access settings need one of the Microsoft Entra roles Global Administrator, Exchange Administrator or Power Platform Administrator. Environment settings in Dynamics 365 need the System Administrator or System Customizer role.
+Both controls need the Sales agent administrator settings, which are visible only to administrators signed in to the Sales agent in Outlook or Teams. Tenant access settings need one of the Microsoft Entra roles Global Administrator, Exchange Administrator or Power Platform Administrator. For built-in Dynamics 365 roles, System Administrator or System Customizer includes Sales agent administration privileges.
 
 The two switches work together: Learn says tenant access settings do not override environment-level Sales chat access, app installation, licensing or CRM privileges. When the environment-level Sales Chat access is turned off, users still see Sales as an agent and can ask questions, but responses do not include Sales data. The Sales agent FAQ's end-user answer says instead that such users will not receive responses to their queries.
 
-Microsoft Learn documents no API for either access setting at the time of writing (November 2026). Learn documents no switch specific to opportunity research in chat, so these existing Sales agent settings are what an admin has today. Agent capacity is allocated through the Power Platform admin center, as the consumption billing page describes.
+Microsoft Learn documents no API for either access setting at the time of writing (November 2026). Agent capacity is allocated through the Power Platform admin center, as the consumption billing page describes.
 
 ## Open questions
 
@@ -211,8 +218,5 @@ impact: Medium. Sellers who use Sales agent in Microsoft 365 Copilot notice it; 
 <!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].note; Governance controls / role: Dynamics 365 environment administration needs the System Administrator or System Customizer role. | Found: If you're using custom security roles, you must assign the Sales Copilot Administrator security role or add the following privileges to custom roles assigned to Dynamics 365 administrators who need to customize the Sales agent. | Fix: Replace 'Dynamics 365 needs System Administrator or System Customizer' in controls[1].note and the rendered note with 'For built-in Dynamics 365 roles, System Administrator or System Customizer includes Sales agent administration privileges'. Replace 'Environment settings in Dynamics 365 need the System Administrator or System Customizer role' with 'For built-in Dynamics 365 roles, System Administrator or System Customizer includes Sales agent administration privileges'. Cite https://learn.microsoft.com/microsoft-sales-copilot/privileges. This removes the implication that custom-role administrators must obtain one of those privileged built-in roles. | Source: https://learn.microsoft.com/microsoft-sales-copilot/privileges
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Data exposure / behaviour: Sales Opportunity Agent draws on meetings and its report can carry meeting-derived content. | Found: The sections you see depend on administrator configuration and available data. The agent can use CRM data, email, synchronized meeting activities, and web research. | Fix: In What's changing and Risk assessment: Data exposure, replace 'CRM, emails, meetings and web research' with 'available CRM data, emails, synchronized meeting activities and web research'. Replace 'email- and meeting-derived content' with 'email- and synchronized-meeting-activity-derived content'. This narrows the source description without changing the access controls. | Source: https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent
-- [contradicted, minor] Governance controls: feature-specific switch absence / consistency: The prose states that a feature-specific switch is undocumented, but the controls table does not represent that absence. | Found: Learn documents no switch specific to opportunity research in chat ... Table: Which users and apps can use Sales agent; Whether Sales Chat is available in a CRM environment. | Fix: Remove 'Learn documents no switch specific to opportunity research in chat, so these existing Sales agent settings are what an admin has today.' Retain the feature-specific switch question in Open questions; do not add a control row.
+- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The cost rating is low even though its rationale and body include Sales Opportunity Agent's metered tenant capacity. | Found: cost: "low"; "Sales Opportunity Agent draws on tenant capacity"; "Dynamics 365 Sales bills these agent capabilities in Copilot Studio messages". The standard defines low as indirect cost only and variable as metered. | Fix: Set cost to "variable". Replace the cost rationale with "Variable. Sales Opportunity Agent uses prepaid or pay-as-you-go tenant capacity billed in Copilot Studio messages; a rate specific to asking about research in Sales agent chat is not yet published."
 -->
