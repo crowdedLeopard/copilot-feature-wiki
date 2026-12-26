@@ -109,15 +109,17 @@ changes:
     note: "Added the licensing overview's requirement that the Microsoft Teams Events service plan be enabled to use advanced event features, which include production controls."
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -220,8 +222,11 @@ cost: Low. The only cost the sources show is admin and organiser time; licensing
 impact: Low. Only organisers who work with external producers and the presenters they pick notice it, and Microsoft's notice says existing events and configurations are not changed automatically.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Risk assessment: Security & identity; Open questions / applicability: Join verification is documented as a general external-presenter control, while the briefing leaves its production-control applicability unconfirmed. | Found: When organizers with this policy create events, external presenters must verify their identity before joining by signing in to their personal Microsoft account or their work or school account, or by entering a one-time email passcode. | Fix: Replace 'Microsoft has not confirmed it covers production control' in controls[1].note with 'When set to EOTP, external presenters joining events created by organisers with this policy must verify their identity by signing in or entering a one-time email passcode.' Retain the separate statement that the default is No verification needed. Source: https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification. | Source: https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification
+- [supported, minor] What's changing; Governance guidance: At rollout; Open questions / record: MC1443517 gives General Availability as beginning early August 2026 and expected to complete by late November 2026. | Found: General Availability (Worldwide, GCC, GCC High, DoD): Beginning early August 2026 and expected to complete by late November 2026 | Fix: Keep the attributed rollout window. Replace 'General Availability is expected to finish by late November 2026' with 'MC1443517 expected General Availability to complete by late November 2026; confirm availability in your tenant.' Replace the final open question with 'Has General Availability completed in our tenant following MC1443517's late-November 2026 expected completion window?'
+- [supported, minor] controls[1].api; Governance controls / command: Set-CsTeamsEventsPolicy -Identity <policy name> -ExternalPresenterJoinVerification EOTP requires external-presenter verification. | Found: To require external presenters to verify their identity before joining events created by organizers with this policy, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -ExternalPresenterJoinVerification EOTP | Fix: Retain the command and its cited join-verification page. Add to controls[1].note: 'The join-verification article documents this command, but the Set-CsTeamsEventsPolicy reference currently omits ExternalPresenterJoinVerification from its syntax and parameter list (https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps).' | Source: https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification
+- [supported, minor] controls[1].note; Risk assessment: Security & identity; Open questions / applicability: The briefing describes join verification as a general external-presenter control but leaves production-control applicability unconfirmed. | Found: When organizers with this policy create events, external presenters must verify their identity before joining by signing in to their personal Microsoft account or their work or school account, or by entering a one-time email passcode. | Fix: Replace 'Microsoft has not confirmed it covers production control' and the matching prose caveat with 'When set to EOTP, external presenters joining events created by organisers with this policy must verify their identity by signing in or entering a one-time email passcode; this verifies joining, not production-control assignment.' Replace the corresponding open question with 'How does the documented join-verification flow work for our invited federated and guest presenters?' | Source: https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification
+- [supported, minor] controls[2].api; Governance controls / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organisers with the policy creating events optimised for large audiences. | Found: To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled | Fix: Retain the command and its cited scheduling article. Add to controls[2].note: 'The scheduling article documents this control without a preview label; the Set-CsTeamsEventsPolicy reference still labels the policy preview (https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps).' | Source: https://learn.microsoft.com/microsoftteams/set-up-events
 -->

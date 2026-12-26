@@ -115,18 +115,20 @@ changes:
     note: "Corrected the Attendee Capacity Pack statement in Cost and licensing and the cost rationale: the organisation must have a base licence from the advanced event features category to purchase attendee packs."
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-18"
+  status: "held"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 58
-  confirmed: 58
+  confirmed: 55
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "3c3c14f8a213d4ff44bcfbb8e386c7af"
 ---
 
@@ -223,8 +225,12 @@ cost: Low. Microsoft's events licensing overview says eligible Teams licences in
 impact: High. The Events app is preinstalled for all Teams users, so everyone sees the Meet app renamed and the new discovery view.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Why it matters; Risk assessment: Data exposure; Open questions / absence: Microsoft has not documented which events appear in the Events app discovery view. | Found: Using the Discover tab, browse events you’re invited to, find new ones that are open for registration, and stay connected to events you care about, all from within Teams. | Fix: Replace the statements that event discovery is undocumented with: "Microsoft documents that Discover shows invited events and new events open for registration, and lets users track registered or invited events and view available past recordings." Cite and add https://support.microsoft.com/teams/meetings-events/events-app-discover-events to sources. Remove the corresponding answered part of the first Open questions bullet. | Source: https://support.microsoft.com/teams/meetings-events/events-app-discover-events
+- [contradicted, blocker] Why it matters; Risk assessment: Data exposure; Open questions / absence: Microsoft has not documented to whom events are visible in discovery. | Found: For events accessible to specific people or groups only, only invited people will see the event in their Discover feeds, regardless of whether the Allow attendees to discover the event toggle is turned on. | Fix: Replace the unknown-audience statement with: "Microsoft documents discovery for public and in-org events; for events restricted to specific people or groups, only invited people see the event in Discover. Organisers, co-organisers, presenters and invited attendees always see event details regardless of the discovery toggle." Cite and add https://support.microsoft.com/teams/meetings-events/publicize-events-teams-app to sources. Remove the answered audience question and do not imply every event title is visible across the organisation. | Source: https://support.microsoft.com/teams/meetings-events/publicize-events-teams-app
+- [contradicted, blocker] Risk assessment: Data exposure; Open questions / absence: Microsoft has not documented whether organisers can keep an event out of discovery. | Found: Turn on the Allow attendees to discover the event toggle to surface your event in the Events app Discover feed. | Fix: Replace the undocumented-control statement with: "Organisers control whether an event is surfaced in Discover using Events > Manage > Published > event > Share > Allow attendees to discover the event. Organisers, co-organisers, presenters and invited attendees still see event details regardless of the toggle." Cite and add https://support.microsoft.com/teams/meetings-events/publicize-events-teams-app to sources. Remove the corresponding answered question; no additional controls-table row is required by this correction. | Source: https://support.microsoft.com/teams/meetings-events/publicize-events-teams-app
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; controls[0].note; Governance controls / applicability: Interactive events up to 1,000 attendees use webinar policy settings. | Found: Interactive events up to 1,000 attendees use webinar policy settings, while events optimized for large audiences use town hall policy settings. | Fix: After the general policy mapping, add: "The separate Teams service description lists Webinars (Teams events) as unavailable in DoD, while Town halls (Teams events) are available; do not treat the general policy guidance as confirmation of DoD webinar availability." Cite and add https://learn.microsoft.com/office365/servicedescriptions/teams-service-description to sources. | Source: https://learn.microsoft.com/microsoftteams/plan-events
+- [supported, minor] What's changing; controls[0].note; Governance controls / applicability: Interactive events up to 1,000 attendees use webinar policy settings. | Found: Interactive events up to 1,000 attendees use webinar policy settings, while events optimized for large audiences use town hall policy settings. | Fix: After the policy mapping, add: "The separate Teams service description lists Webinars (Teams events) as unavailable in DoD, while Town halls (Teams events) are available; do not treat the general policy guidance as confirmation of DoD webinar availability." Cite and add https://learn.microsoft.com/office365/servicedescriptions/teams-service-description to sources; its availability table has DOD No for Webinars and Yes for Town halls. | Source: https://learn.microsoft.com/microsoftteams/plan-events
 -->

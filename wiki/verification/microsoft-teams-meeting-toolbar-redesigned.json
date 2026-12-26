@@ -3,7 +3,7 @@
   "roadmapId": 560321,
   "title": "Microsoft Teams: redesigned meeting controls with pin, unpin and reorder",
   "status": "verified",
-  "date": "2026-12-18",
+  "date": "2026-12-26",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,95 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 67,
-    "confirmed": 67,
+    "claims": 74,
+    "confirmed": 74,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing agrees with the roadmap, the supplied Microsoft notice and the current documentation. The app setup policy path and PowerShell parameter are documented, including Microsoft's warning to edit policies in the admin center instead of using the cmdlet.",
+  "summary": "The briefing passes: its rollout windows, default state and tenant-control limitations match Microsoft's supplied notice. Microsoft documentation supports the app-pinning path, the qualified PowerShell reference and the general Teams licensing requirement; no corrections are needed.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Rolling out.",
+      "claim": "Microsoft Teams is redesigning the meeting toolbar.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "quote": "Microsoft Teams: Meeting toolbar redesigned",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap target is July CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"July CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Desktop and Mac.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Desktop\", \"Mac\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: releasePhase; Scope",
-      "type": "record",
-      "claim": "The roadmap release phases are General Availability and Targeted Release.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "title; front matter: products; What's changing",
-      "type": "record",
-      "claim": "This roadmap item concerns a redesigned Microsoft Teams meeting toolbar.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"title\": \"Microsoft Teams: Meeting toolbar redesigned\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "title; summary; What's changing; Governance guidance",
       "type": "record",
       "claim": "Users can pin meeting controls.",
@@ -113,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 3,
       "where": "title; summary; What's changing; Governance guidance",
       "type": "record",
       "claim": "Users can unpin meeting controls.",
@@ -124,8 +58,8 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "title; What's changing; Governance guidance",
+      "n": 4,
+      "where": "title; summary; What's changing; Governance guidance",
       "type": "record",
       "claim": "Users can reorder meeting controls.",
       "status": "supported",
@@ -135,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Risk assessment; Governance guidance",
+      "n": 5,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "record",
-      "claim": "Raise Hand is grouped under Reactions to reduce mis-clicks.",
+      "claim": "Raise Hand is grouped under Reactions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Raise Hand is grouped under Reactions to reduce mis-clicks",
@@ -146,8 +80,19 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Risk assessment; Governance guidance",
+      "n": 6,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The stated aim of grouping Raise Hand under Reactions is to reduce mis-clicks.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Raise Hand is grouped under Reactions to reduce mis-clicks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "record",
       "claim": "Leave is clearly separated on the right.",
       "status": "supported",
@@ -157,43 +102,164 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing",
+      "n": 8,
+      "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "Microsoft's notice says meeting controls will be centre-aligned.",
+      "claim": "The roadmap status is Rolling out.",
       "status": "supported",
-      "source": "Message Center post MC1317197",
-      "quote": "Meeting controls will be center‑aligned, with microphone, camera, and share grouped together.",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is July CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Mac\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Mac\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing",
+      "where": "front matter: clouds; Scope",
       "type": "record",
-      "claim": "Microphone, camera and share are grouped together.",
+      "claim": "The roadmap lists GCC.",
       "status": "supported",
-      "source": "Message Center post MC1317197",
-      "quote": "Meeting controls will be center‑aligned, with microphone, camera, and share grouped together.",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Risk assessment",
+      "where": "front matter: clouds; Scope",
       "type": "record",
-      "claim": "Less-used actions move into a reorganised More menu.",
+      "claim": "The roadmap lists GCC High.",
       "status": "supported",
-      "source": "Message Center post MC1317197",
-      "quote": "Less‑used actions will move into a reorganized More menu.",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: releasePhase; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: releasePhase; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Meeting controls are centre-aligned.",
+      "status": "supported",
+      "source": "Message Center post MC1317197",
+      "quote": "Meeting controls will be center-aligned, with microphone, camera, and share grouped together.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Microphone, camera and share are grouped together.",
+      "status": "supported",
+      "source": "Message Center post MC1317197",
+      "quote": "Meeting controls will be center-aligned, with microphone, camera, and share grouped together.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment",
+      "type": "record",
+      "claim": "Less-used actions move into a reorganised More menu.",
+      "status": "supported",
+      "source": "Message Center post MC1317197",
+      "quote": "Less-used actions will move into a reorganized More menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Users personalise meeting controls using drag and drop.",
+      "claim": "Users personalise controls by drag and drop.",
       "status": "supported",
       "source": "Message Center post MC1317197",
       "quote": "Users can personalize meeting controls by pinning, unpinning, and rearranging controls using drag and drop.",
@@ -201,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 23,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope; rationale: impact",
       "type": "default",
-      "claim": "The redesign is on by default and reaches users without tenant enablement.",
+      "claim": "The new experience is on by default and reaches users during rollout without administrator action.",
       "status": "supported",
       "source": "Message Center post MC1317197",
       "quote": "The new experience is enabled by default and cannot be disabled at the tenant level.",
@@ -212,18 +278,18 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Why it matters; Scope; controls[0].note; Governance controls; rationale: impact",
-      "type": "record",
-      "claim": "The notice says the new experience cannot be disabled at the tenant level.",
+      "n": 24,
+      "where": "controls[0]; summary; What's changing; Why it matters; Scope; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No tenant-wide UI or API switch for disabling this redesign is documented.",
       "status": "supported",
-      "source": "Message Center post MC1317197",
-      "quote": "The new experience is enabled by default and cannot be disabled at the tenant level.",
+      "source": null,
+      "quote": "Searched: Teams redesigned meeting controls disable; Teams new meeting controls PowerShell policy. Read MC1317197, adoption page, app setup policies and Set-CsTeamsAppSetupPolicy; no tenant redesign switch found. MC1317197 explicitly says it cannot be disabled at the tenant level.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
+      "n": 25,
       "where": "What's changing",
       "type": "record",
       "claim": "Users may opt in early during rollout.",
@@ -234,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 26,
       "where": "What's changing",
       "type": "record",
-      "claim": "During rollout users can temporarily return to the previous experience from Teams settings.",
+      "claim": "Users can temporarily return to the previous experience from Teams settings.",
       "status": "supported",
       "source": "Message Center post MC1317197",
       "quote": "During rollout, users may opt in early and can temporarily return to the previous experience from Teams settings.",
@@ -245,43 +311,43 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "controls[0].note; Risk assessment; Governance controls",
+      "n": 27,
+      "where": "controls[0].note; What's changing; Risk assessment; Governance controls",
       "type": "record",
       "claim": "The opt-out toggle is controlled by individual users and cannot be managed at the tenant level.",
       "status": "supported",
       "source": "Message Center post MC1317197",
-      "quote": "The opt‑out toggle for the new meeting experience is controlled by individual users and cannot be managed at the tenant level.",
+      "quote": "The opt-out toggle for the new meeting experience is controlled by individual users and cannot be managed at the tenant level.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
+      "n": 28,
       "where": "What's changing; Risk assessment; Governance guidance",
       "type": "record",
-      "claim": "Microsoft calls the opt-out a temporary adoption aid.",
+      "claim": "Microsoft describes the opt-out as a temporary adoption aid.",
       "status": "supported",
       "source": "Message Center post MC1317197",
-      "quote": "This opt‑out is a temporary adoption aid",
+      "quote": "This opt-out is a temporary adoption aid and will be retired in a future release.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Risk assessment; Open questions",
+      "n": 29,
+      "where": "What's changing; Risk assessment; Governance guidance; Open questions",
       "type": "record",
-      "claim": "The opt-out will be retired in a future release.",
+      "claim": "Microsoft says the opt-out will be retired in a future release without specifying when.",
       "status": "supported",
       "source": "Message Center post MC1317197",
-      "quote": "This opt‑out is a temporary adoption aid and will be retired in a future release.",
+      "quote": "This opt-out is a temporary adoption aid and will be retired in a future release.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Governance guidance: After rollout; Open questions",
+      "n": 30,
+      "where": "What's changing; Governance guidance; Open questions",
       "type": "record",
-      "claim": "Microsoft says a separate Message Center post will give advance notice before opt-out removal.",
+      "claim": "Microsoft will provide advance notice of opt-out removal in a separate Message Center post.",
       "status": "supported",
       "source": "Message Center post MC1317197",
       "quote": "Microsoft will provide advance notice via a separate Message Center post before removal.",
@@ -289,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 31,
       "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "record",
-      "claim": "Personalised meeting-control preferences do not sync across devices at launch.",
+      "claim": "Pinned-control preferences do not sync across devices at launch.",
       "status": "supported",
       "source": "Message Center post MC1317197",
       "quote": "Meeting controls customization preferences (such as pinned controls) do not sync across devices at launch.",
@@ -300,7 +366,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 32,
       "where": "What's changing",
       "type": "record",
       "claim": "Preferences persist across meetings on the same client.",
@@ -311,18 +377,18 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 33,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "Cross-device sync is planned for a future release.",
+      "claim": "Cross-device sync is planned for a future release without a stated date.",
       "status": "supported",
       "source": "Message Center post MC1317197",
-      "quote": "Cross‑device sync is planned for a future release.",
+      "quote": "Cross-device sync is planned for a future release.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 34,
       "where": "What's changing; Governance controls",
       "type": "record",
       "claim": "Existing meeting app pinning policies continue to be honoured.",
@@ -333,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 35,
       "where": "What's changing; Why it matters; Risk assessment; Governance guidance; Governance controls",
       "type": "record",
       "claim": "New meeting app pinning policies support up to two apps on the main meeting controls.",
@@ -344,32 +410,21 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing; Risk assessment; Governance controls",
-      "type": "record",
-      "claim": "Additional pinned meeting apps are available in the More menu.",
+      "n": 36,
+      "where": "What's changing; Risk assessment; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "The in-meeting bar displays only two agents and apps, with additional apps under More.",
       "status": "supported",
-      "source": "Message Center post MC1317197",
-      "quote": "New meeting app pinning policies will support up to two apps pinned to the main meeting controls, with additional apps available in the More menu.",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
+      "quote": "The in-meeting bar displays only two agents and apps and the rest, if added, display under the More option.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Scope; Why it matters; rationale: impact",
-      "type": "record",
-      "claim": "The notice identifies all Teams work and school users joining meetings as affected.",
-      "status": "supported",
-      "source": "Message Center post MC1317197",
-      "quote": "Who is affected:\n\n- All Teams work and school users joining meetings",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
+      "n": 37,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice applies to Teams for Windows desktop, Mac desktop and the web.",
+      "claim": "The notice applies to Teams for Windows desktop.",
       "status": "supported",
       "source": "Message Center post MC1317197",
       "quote": "It applies to Teams for Windows desktop, Teams for Mac desktop, and Teams for the web.",
@@ -377,10 +432,32 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 38,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice lists consumer Teams, iOS, Android, Teams Rooms and Linux as not in scope.",
+      "claim": "The notice applies to Teams for Mac desktop.",
+      "status": "supported",
+      "source": "Message Center post MC1317197",
+      "quote": "It applies to Teams for Windows desktop, Teams for Mac desktop, and Teams for the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The notice includes Teams for the web, beyond the roadmap's listed Desktop and Mac platforms.",
+      "status": "supported",
+      "source": "Message Center post MC1317197",
+      "quote": "It applies to Teams for Windows desktop, Teams for Mac desktop, and Teams for the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "Consumer Teams is explicitly out of scope in the notice.",
       "status": "supported",
       "source": "Message Center post MC1317197",
       "quote": "Not in scope: Teams (consumer), iOS, Android, Teams Rooms, Linux",
@@ -388,7 +465,62 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 41,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "iOS is explicitly out of scope in the notice.",
+      "status": "supported",
+      "source": "Message Center post MC1317197",
+      "quote": "Not in scope: Teams (consumer), iOS, Android, Teams Rooms, Linux",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "Android is explicitly out of scope in the notice.",
+      "status": "supported",
+      "source": "Message Center post MC1317197",
+      "quote": "Not in scope: Teams (consumer), iOS, Android, Teams Rooms, Linux",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "Teams Rooms is explicitly out of scope in the notice.",
+      "status": "supported",
+      "source": "Message Center post MC1317197",
+      "quote": "Not in scope: Teams (consumer), iOS, Android, Teams Rooms, Linux",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "Linux is explicitly out of scope in the notice.",
+      "status": "supported",
+      "source": "Message Center post MC1317197",
+      "quote": "Not in scope: Teams (consumer), iOS, Android, Teams Rooms, Linux",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope; rationale: impact",
+      "type": "record",
+      "claim": "All Teams work and school users joining meetings are affected.",
+      "status": "supported",
+      "source": "Message Center post MC1317197",
+      "quote": "Who is affected: All Teams work and school users joining meetings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
       "where": "What's changing; changes[0]",
       "type": "record",
       "claim": "The supplied notice was updated on 23 September 2026.",
@@ -399,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing",
+      "n": 47,
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice gives a Targeted Release window from late July to mid-August 2026.",
+      "claim": "The notice targets redesigned meeting controls for Targeted Release from late July to mid-August 2026.",
       "status": "supported",
       "source": "Message Center post MC1317197",
       "quote": "Targeted Release: We will begin rolling out redesigned meeting controls in late July 2026 (previously early July) and expect to complete by mid-August 2026 (previously late July).",
@@ -410,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "What's changing",
+      "n": 48,
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice gives a Worldwide General Availability window from mid-October to late October 2026.",
+      "claim": "The notice targets Worldwide General Availability from mid-October to late October 2026, later than the roadmap target.",
       "status": "supported",
       "source": "Message Center post MC1317197",
       "quote": "General Availability (Worldwide): We will begin rolling out in mid-October 2026 (previously late September) and expect to complete by late October 2026 (previously late September).",
@@ -421,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "What's changing",
+      "n": 49,
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice gives GCC and GCC High a window from late October to mid-December 2026.",
+      "claim": "The notice targets GCC and GCC High rollout from late October to mid-December 2026.",
       "status": "supported",
       "source": "Message Center post MC1317197",
       "quote": "General Availability (GCC, GCC High): We will begin rolling out in late October 2026 (previously late September) and expect to complete by mid-December 2026 (previously late November).",
@@ -432,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "What's changing",
+      "n": 50,
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice gives DoD a window from mid-December 2026 to early January 2027.",
+      "claim": "The notice targets DoD rollout from mid-December 2026 to early January 2027.",
       "status": "supported",
       "source": "Message Center post MC1317197",
       "quote": "General Availability (DoD): We will begin rolling out in mid-December 2026 (previously late November) and expect to complete by early January 2027 (previously late December 2026).",
@@ -443,21 +575,21 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 51,
       "where": "What's changing",
       "type": "record",
-      "claim": "The same notice covers the share-panel redesign and associates the updates with roadmap IDs 560321 and 502520.",
+      "claim": "The same notice also covers redesigned sharing controls associated with roadmap ID 502520.",
       "status": "supported",
       "source": "Message Center post MC1317197",
-      "quote": "we’re introducing two coordinated updates: redesigned meeting and sharing controls. Together, they make core actions easier to find, reduce accidental clicks, and give users more confidence when sharing content.\n\nThis message is associated with Microsoft 365 Roadmap ID 560321 and 502520.",
+      "quote": "We're introducing two coordinated updates: redesigned meeting and sharing controls. This message is associated with Microsoft 365 Roadmap ID 560321 and 502520.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 52,
       "where": "summary; Why it matters",
       "type": "record",
-      "claim": "Microsoft's notice requires no immediate action.",
+      "claim": "Microsoft requires no immediate action for this change.",
       "status": "supported",
       "source": "Message Center post MC1317197",
       "quote": "No immediate action is required.",
@@ -465,43 +597,43 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Why it matters; Governance guidance: Before rollout",
+      "n": 53,
+      "where": "Why it matters; Governance guidance",
       "type": "record",
-      "claim": "Microsoft recommends reviewing existing meeting app pinning policies and planning future policies around the two-app limit.",
+      "claim": "Microsoft recommends reviewing existing meeting app pinning policies and planning around the two-app limit.",
       "status": "supported",
       "source": "Message Center post MC1317197",
-      "quote": "Review existing Teams meeting app pinning policies and plan future policies around the two‑app limit.",
+      "quote": "Review existing Teams meeting app pinning policies and plan future policies around the two-app limit.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 54,
       "where": "Why it matters; Cost and licensing; rationale: cost",
       "type": "record",
-      "claim": "Microsoft recommends briefing users, helpdesk and internal support teams about the change.",
+      "claim": "Microsoft recommends communicating the change to users, helpdesk and internal support teams.",
       "status": "supported",
       "source": "Message Center post MC1317197",
-      "quote": "Communicate ​the redesiged meeting control changes to users, helpdesk, and internal support teams ahead of the July 2026 rollout.",
+      "quote": "Communicate the redesiged meeting control changes to users, helpdesk, and internal support teams ahead of the July 2026 rollout.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 55,
       "where": "Why it matters; Cost and licensing; rationale: cost",
       "type": "record",
       "claim": "Microsoft recommends updating internal documentation and training materials.",
       "status": "supported",
       "source": "Message Center post MC1317197",
-      "quote": "Update internal documentation and training materials to reflect:",
+      "quote": "Update internal documentation and training materials to reflect: The new meeting controls layout. User customization options. The updated share panel experience.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 56,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The notice states that no compliance considerations were identified.",
+      "claim": "Microsoft's notice says no compliance considerations were identified.",
       "status": "supported",
       "source": "Message Center post MC1317197",
       "quote": "No compliance considerations identified, review as appropriate for your organization.",
@@ -509,74 +641,74 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The sources describe no new permission or identity mechanism for this redesign.",
+      "n": 57,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "licensing",
+      "claim": "The included model reflects the general Teams licence requirement for organisational users, except anonymous meeting joiners.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams redesigned meeting controls tenant disable opt out PowerShell CsTeamsMeetingPolicy toolbar pin controls; read the roadmap, full MC1317197, adoption page and setup-policy reference. None describes a new permission or identity mechanism for the redesign.",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Risk assessment: Security & identity; rationale: risk",
+      "n": 58,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "The sources do not describe meeting roles or policy permissions as changing with the toolbar layout.",
+      "claim": "No licence specific to this redesign is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams redesigned meeting controls tenant disable opt out PowerShell CsTeamsMeetingPolicy toolbar pin controls; read roadmap, MC1317197, adoption and app setup policies. The redesign changes layout and personalisation; no meeting-role or policy-permission change is described.",
+      "quote": "Searched: Teams meeting toolbar licensing meter. Read Manage Teams licenses, adoption page and MC1317197; inspected Teams Premium licensing search excerpts; no redesign-specific licence found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 59,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "No autonomous behaviour is described for the redesign.",
+      "claim": "No charge specific to this redesign is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"meeting controls\" \"redesigned\"; read roadmap, full MC1317197 and the adoption page. These describe user-operated controls and layout changes, not autonomous actions.",
+      "quote": "Searched: Teams meeting toolbar licensing meter. Read Manage Teams licenses, adoption page and MC1317197; inspected Teams Premium licensing search excerpts; no redesign-specific charge found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Risk assessment: Data exposure",
+      "n": 60,
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "No data-exposure change is identified in the roadmap or supplied notice.",
+      "claim": "No meter is documented for this feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"meeting controls\" \"redesigned\"; read roadmap and full MC1317197. The toolbar description concerns layout and customisation; the notice identifies no compliance considerations or new data access for this redesign.",
+      "quote": "Searched: Teams meeting toolbar licensing meter. Read Manage Teams licenses, adoption page and MC1317197; inspected Teams Premium licensing search excerpts; no toolbar meter found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[1].ui",
+      "n": 61,
+      "where": "controls[1].ui; Governance controls",
       "type": "admin-path",
-      "claim": "An existing setup policy is edited in Teams admin center at Teams apps > Setup policies > policy > Edit > Pinned apps > Add apps.",
+      "claim": "Pinned apps can be edited at Teams admin center > Teams apps > Setup policies > policy > Edit > Pinned apps > Add apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
-      "quote": "Sign in to the Teams admin center and go to Teams apps > Setup policies.\nChoose the policy you want to edit and then select Edit.\nUnder Pinned apps, select Add apps.",
+      "quote": "Sign in to the Teams admin center and go to Teams apps > Setup policies. Choose the policy you want to edit and then select Edit. Under Pinned apps, select Add apps.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[1].api",
+      "n": 62,
+      "where": "controls[1].api; Governance controls",
       "type": "command",
-      "claim": "MicrosoftTeams documents Set-CsTeamsAppSetupPolicy -Identity <policy name> -AppPresetMeetingList <list> for managing pinned meeting apps.",
+      "claim": "MicrosoftTeams documents Set-CsTeamsAppSetupPolicy -Identity <policy name> -AppPresetMeetingList <list> for meeting app pins.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
-      "quote": "### -AppPresetMeetingList\n\nThis parameter is used to manage the list of preset apps that are available during meetings. It allows admins to control which apps are pinned and set the order in which they appear",
+      "quote": "-Identity: Name of app setup policy. -AppPresetMeetingList: This parameter is used to manage the list of preset apps that are available during meetings. It allows admins to control which apps are pinned and set the order in which they appear",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[1].note; Scope",
+      "n": 63,
+      "where": "controls[1].note; Scope; Governance controls",
       "type": "role",
       "claim": "A Teams Administrator or an administrator with a higher role can manage app setup policies.",
       "status": "supported",
@@ -586,32 +718,10 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[1].note; Governance controls",
-      "type": "command",
-      "claim": "Microsoft documents Set-CsTeamsAppSetupPolicy for completeness but explicitly says not to use it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
-      "quote": "The existence of this cmdlet is being documented for completeness, but do not use this cmdlet.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft requires creation and modification of app setup policies in the admin center, excluding assignment or removal from users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
-      "quote": "We require that all creation and modification of app setup polices (not including the assignment or removal of policies from users) happens in the Microsoft Teams & Skype for Business Admin Center",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[1].governs; controls[1].note; Governance controls; Governance guidance: At rollout",
+      "n": 64,
+      "where": "controls[1].governs and note; Governance guidance; Governance controls",
       "type": "applicability",
-      "claim": "When apps are pinned for specific users, meeting extensions are available only in meetings organised by users assigned the setup policy.",
+      "claim": "For specific users, pinned meeting extensions are available only in meetings organised by users assigned the setup policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
       "quote": "When apps are pinned for specific users, the meeting extension is available only in meetings organized by users assigned the app setup policy.",
@@ -619,10 +729,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 65,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "In those meetings, the meeting extensions are also available to other participants.",
+      "claim": "The meeting extension is also available to other participants in those meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
       "quote": "In those meetings, the meeting extension is also available to other participants.",
@@ -630,147 +740,114 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Governance controls; Risk assessment; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Learn says only two pinned agents and apps display in the in-meeting bar, with the rest under More.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
-      "quote": "The in-meeting bar displays only two agents and apps and the rest, if added, display under the More option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Changes can take a few hours to take effect after a policy is edited.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
-      "quote": "After you edit or assign a policy, it can take a few hours for changes to take effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Changes can take a few hours to take effect after a policy is assigned.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
-      "quote": "After you edit or assign a policy, it can take a few hours for changes to take effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "licensing",
-      "claim": "The included licensing model uses the product's general requirement that organisational users have a Teams licence, subject to the anonymous-meeting exception.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "licensing",
-      "claim": "Joining Teams meetings anonymously is an exception to that general Teams licence requirement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No licence specific to the redesigned meeting toolbar is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams redesigned meeting controls license pricing meter charge meeting toolbar; \"meeting controls\" \"license\" \"redesign\". Opened Manage Teams licenses and the adoption page; read MC1317197. No redesign-specific licence was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No charge specific to the redesigned meeting toolbar is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams redesigned meeting controls license pricing meter charge meeting toolbar. Opened Manage Teams licenses and adoption; read pricing search excerpts for Teams clients and full MC1317197. No charge specific to the redesign was published.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No meter is documented specifically for this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams redesigned meeting controls license pricing meter charge meeting toolbar. Read Manage Teams licenses, adoption, MC1317197 and Teams interoperability pricing search excerpts. No toolbar-redesign meter was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "The Teams adoption page provides an end-user visual guide to download.",
-      "status": "supported",
-      "source": "https://adoption.microsoft.com/microsoft-teams/new-meeting-controls-experience",
-      "quote": "How to use the redesigned meeting controls experience\n\nNew meeting controls give you more flexibility during Teams meetings.\n\nDownload the visual guide",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "The Teams adoption page provides IT Pro and administrator onboarding documentation to download.",
-      "status": "supported",
-      "source": "https://adoption.microsoft.com/microsoft-teams/new-meeting-controls-experience",
-      "quote": "For Champions, IT Pros, and admins\n\nGet the rollout guidance you need to help your organization prepare for redesigned meeting controls.\n\nDownload onboarding documentation",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 66,
-      "where": "What's changing; Governance controls",
+      "where": "controls[1].note; Governance controls",
       "type": "absence",
-      "claim": "Learn documents app setup policy pinning but no administrator setting for the layout of the redesigned built-in controls.",
+      "claim": "The sources document app setup policies for pinned apps, not an administrator control over the layout of built-in meeting controls.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"meeting controls\" \"redesigned\"; \"meeting controls\" \"opt-out\"; \"Set-CsTeamsMeetingPolicy\" \"toolbar\". Read setup-policy and Set-CsTeamsAppSetupPolicy references, adoption and meeting-policy search excerpts. No built-in toolbar layout setting was documented.",
+      "quote": "Searched: Teams redesigned meeting controls disable; Teams new meeting controls PowerShell policy. Read app setup policies, Set-CsTeamsAppSetupPolicy, adoption page and MC1317197; meeting pinning covers apps, with no admin layout control for built-in meeting buttons found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "controls[0]; summary; Governance controls; Open questions",
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "Microsoft documents the cmdlet for completeness but explicitly says not to use it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
+      "quote": "The existence of this cmdlet is being documented for completeness, but do not use this cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft requires app setup policy creation and modification, excluding assignment or removal from users, to happen in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
+      "quote": "We require that all creation and modification of app setup polices (not including the assignment or removal of policies from users) happens in the Microsoft Teams & Skype for Business Admin Center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Changes can take a few hours to take effect after editing or assigning an app setup policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
+      "quote": "After you edit or assign a policy, it can take a few hours for changes to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The Teams adoption page provides an end-user visual guide to download.",
+      "status": "supported",
+      "source": "https://adoption.microsoft.com/microsoft-teams/new-meeting-controls-experience",
+      "quote": "How to use the redesigned meeting controls experience ... Download the visual guide",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The Teams adoption page provides onboarding documentation for Champions, IT Pros and admins.",
+      "status": "supported",
+      "source": "https://adoption.microsoft.com/microsoft-teams/new-meeting-controls-experience",
+      "quote": "For Champions, IT Pros, and admins ... Get the rollout guidance you need to help your organization prepare for redesigned meeting controls. ... Download onboarding documentation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Risk assessment: Security & identity; rationale: risk",
       "type": "absence",
-      "claim": "No tenant-wide UI switch or API for disabling the redesign or managing the per-user opt-out is documented.",
+      "claim": "The sources describe no new permission or identity mechanism for this toolbar redesign.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams redesigned meeting controls tenant disable opt out PowerShell CsTeamsMeetingPolicy toolbar pin controls; \"Set-CsTeamsMeetingPolicy\" \"toolbar\". Read MC1317197, adoption, setup-policy references and meeting-policy excerpts. No tenant UI or API switch was found.",
+      "quote": "Searched: Teams redesigned meeting controls permissions identity roles. Read roadmap description, MC1317197, adoption page and app setup policies; search results contained no redesign passage. No new permission or identity mechanism for the toolbar redesign described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Meeting role and policy settings are not described as changing with the redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams redesigned meeting controls permissions identity roles; Teams new meeting controls PowerShell policy. Read roadmap, MC1317197, adoption page and setup policies; no meeting role change described. The notice says existing meeting app pinning policies continue to be honored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "No autonomous behaviour is described for this redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams redesigned meeting controls autonomous. Read roadmap, MC1317197 and adoption page; inspected search excerpts for Teams controls and admin release notes. No autonomous behaviour for this redesign described.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-18T07:57:39.901Z",
+    "at": "2026-12-26T05:16:02.081Z",
     "summary": {
       "links": 6,
-      "unreachable": 3,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -791,18 +868,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/user-access",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -811,7 +888,7 @@
         "side": "ui",
         "governs": "Which apps are pinned in meetings organised by users assigned a setup policy",
         "docs": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Teams apps",
           "Setup policies",
@@ -819,22 +896,16 @@
           "Pinned apps",
           "Add apps"
         ],
-        "missing": [
-          "Teams apps",
-          "Setup policies",
-          "Edit",
-          "Pinned apps",
-          "Add apps"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which apps are pinned in meetings organised by users assigned a setup policy",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsAppSetupPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -854,6 +925,12 @@
     },
     {
       "date": "2026-12-07",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-18",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"

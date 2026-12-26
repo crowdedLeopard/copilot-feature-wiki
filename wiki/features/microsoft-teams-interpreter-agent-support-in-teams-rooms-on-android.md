@@ -65,15 +65,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -182,9 +184,9 @@ cost: Low. Learn says Teams Rooms Pro includes 20 hours of interpretation per ro
 impact: Medium. People in Pro-licensed Android rooms and the remote participants who share their meetings notice it; it does not touch users who never join through such a room.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: supported languages / behaviour: The Interpreter admin page lists Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese and Spanish for speaking and listening. | Found: Interpreter supports the following languages for speaking and listening: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, Spanish. | Fix: After the language list, add: "Microsoft's Teams admin release notes for May 20, 2026 also say Traditional Chinese is officially supported." Cite https://learn.microsoft.com/officeupdates/teams-admin#may-20,-2026, which states "Traditional Chinese is now officially supported." | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [supported, minor] Risk assessment: Autonomy & actions / default: The Interpreter admin page says voice simulation is enabled by default. | Found: **By default, this parameter is set to enabled.** | Fix: After the voice-simulation default sentence, add: "The Interpreter admin page says voice simulation defaults to Enabled; the Set-CsTeamsMeetingPolicy reference also labels Enabled as the default in its value list, but its parameter-properties table says Disabled. Check the assigned policy." Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] What's changing: supported languages / behaviour: The Interpreter admin page lists Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese and Spanish for speaking and listening. | Found: Interpreter supports the following languages for speaking and listening: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, Spanish. | Fix: After the language list add: "Microsoft's Teams admin release notes for May 20, 2026 also say Traditional Chinese is officially supported." Cite https://learn.microsoft.com/officeupdates/teams-admin#may-20,-2026, which states "Traditional Chinese is now officially supported." | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] Risk assessment: Autonomy & actions / default: The Interpreter admin page says voice simulation is enabled by default. | Found: **By default, this parameter is set to enabled.** | Fix: After the voice-simulation default sentence add: "The Interpreter admin page says voice simulation defaults to Enabled; the Set-CsTeamsMeetingPolicy reference also labels Enabled as the default in its value list, but its parameter-properties table says Disabled. Check the assigned policy." Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
 -->

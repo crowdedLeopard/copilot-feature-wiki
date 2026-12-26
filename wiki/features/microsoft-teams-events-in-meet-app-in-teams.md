@@ -114,15 +114,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-18"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -218,4 +220,10 @@ These are the existing Teams events policy settings, which Learn says continue t
 risk: Medium. The app reaches every Teams user, and on an events policy left at its defaults any user can attend the events organisers create from it; the events policies cover this but need checking.
 cost: Low. Microsoft's events licensing overview says all eligible Teams licences include the foundational event capabilities; the cost shown is admin time and communication. Attendee Capacity Packs are an add-on only for larger events.
 impact: High. Learn says the Events app is preinstalled for all Teams users, so every user meets the new name and organisers meet a new creation flow.
+-->
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Governance controls; summary; Why it matters / applicability: Existing Teams webinar and town hall policies continue to apply to the Events app without a new policy model. | Found: Existing Teams webinar and town hall policies continue to apply, so admins can control who can create events and which capabilities organizers can use without adopting a new policy model. | Fix: Add to Governance controls: 'The administrator guidance describes these existing policies as continuing to apply; the Set-CsTeamsEventsPolicy reference still labels the policy as preview.' Cite https://learn.microsoft.com/powershell/module/teams/set-csteamseventspolicy, which says 'Note that this policy is currently still in preview.' | Source: https://learn.microsoft.com/microsoftteams/plan-events
 -->

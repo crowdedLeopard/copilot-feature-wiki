@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
-  notes: "Microsoft Learn states that audio recap requires a Microsoft Copilot licence, alongside a Microsoft 365 subscription that includes Teams. No separate licence or price for the added languages is published."
+  notes: "Microsoft Learn states that audio recap requires a Microsoft Copilot licence, alongside either a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams licence. No separate licence or price for the added languages is published."
 audiences: ["m365-admin","change-adoption","end-user"]
 tags: ["teams","m365-copilot","intelligent-recap","meeting-transcripts","meeting-policy","onedrive","licensing"]
 sources:
@@ -89,7 +89,7 @@ controls:
     note: "Microsoft Learn documents no such setting in the meeting policy or the Set-CsTeamsMeetingPolicy reference at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-11"
-updated: "2026-12-11"
+updated: "2026-12-26"
 roadmapModified: "2026-05-11T23:15:11"
 changes:
   - date: "2026-12-11"
@@ -104,19 +104,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-26"
+    note: "Corrected the licence requirement: audio recap needs a Microsoft Copilot licence plus either a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams licence."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-26"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 55
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "9b3fa05d79494de2a61edf28e5ebaaff"
+  contradicted: 0
+  attempts: 0
+  hash: "6f99986747f2fef893429b99303bfcd0"
 ---
 
 ## What's changing
@@ -158,7 +162,7 @@ The practical work is communication and support. Learn warns that audio recaps, 
 
 ## Scope
 
-- **Users:** those with a Microsoft Copilot licence and a Microsoft 365 subscription that includes Teams (Learn). Licence assignment in the Microsoft 365 admin center needs at least the License or User Administrator role.
+- **Users:** those with a Microsoft Copilot licence and either a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams licence (Learn). Licence assignment in the Microsoft 365 admin center needs at least the License or User Administrator role.
 - **Meetings:** Learn says audio recap is only available for scheduled meetings, and users generate it for transcribed (or recorded) scheduled meetings.
 - **Languages:** Chinese, variations across English, French, German, Italian, Japanese, Portuguese and Spanish, as the roadmap item lists them; specific variants are not yet published.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists it.
@@ -211,12 +215,10 @@ cost: Low. Microsoft Learn says audio recap needs a Microsoft Copilot licence; n
 impact: Medium. Copilot-licensed users who hold meetings in the eight listed languages notice it; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] licensing.notes; Scope: Users / licensing: Audio recap requires a Microsoft 365 subscription that includes Teams alongside the Microsoft Copilot licence. | Found: You must assign your users a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams license. | Fix: Replace the first sentence of licensing.notes with: "Microsoft Learn states that audio recap requires a Microsoft Copilot licence, alongside either a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams licence." Replace the first sentence of Scope: Users with: "Users: those with a Microsoft Copilot licence and either a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams licence (Learn)." Keep the existing role sentence. Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; controls[1].note; Scope: Meetings; Governance guidance: Before rollout / behaviour: Learn describes users generating and listening to audio recaps for transcribed (or recorded) scheduled meetings. | Found: Users can generate and listen to audio recaps for transcribed (or recorded) scheduled meetings on Teams desktop and mobile clients. | Fix: Keep the attributed Learn statement and append in What's changing: "Microsoft Support gives a narrower prerequisite: 'Only meetings that have transcripts can be used to generate audio recaps.'" Cite https://support.microsoft.com/office/04bd2828-5c4e-4132-ac86-a87b9ec28984. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
-- [supported, minor] licensing.notes; Cost and licensing: Licence; controls[2].governs; rationale: cost / licensing: The feature-specific Learn page requires a Microsoft Copilot licence for audio recap. | Found: You must assign a Teams Premium license or Microsoft Copilot license to your users. For audio recap, you must assign a Microsoft Copilot license. | Fix: Keep the attributed feature-specific requirement and append in Cost and licensing: "Microsoft's AI overview separately lists audio recap under 'AI features included with Teams Premium', conflicting with this feature-specific licensing requirement." Cite https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview#ai-features-included-with-teams-premium. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
-- [supported, minor] controls[0].ui; Governance guidance: Before rollout; Governance controls table / admin-path: The intelligent recap setting is at Teams admin center > Meetings > Meeting policies > policy > Copilot and other AI > Intelligent recap. | Found: go to Meetings > Meeting policies. 2. Select the policy you want to change. 3. Under Copilot and other AI, choose one of the Intelligent recap options | Fix: Keep the path and append in Governance controls: "The Teams Premium overview still says to contact support to turn intelligent meeting recap on or off, whereas this meeting-policy guidance documents administrator controls." Cite https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#intelligent-meeting-features. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
+- [supported, minor] What's changing; Scope: Meetings; controls[1].note; Governance guidance / behaviour: Learn describes audio recap as available for transcribed (or recorded) scheduled meetings. | Found: Users can generate and listen to audio recaps for transcribed (or recorded) scheduled meetings on Teams desktop and mobile clients. | Fix: After the first occurrence, add: 'Microsoft Support is more restrictive: it says only meetings with transcripts can generate audio recaps (https://support.microsoft.com/office/04bd2828-5c4e-4132-ac86-a87b9ec28984).' | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope: Users; controls[2]; rationale: cost / licensing: The cited Learn feature page requires a Microsoft Copilot license for audio recap. | Found: For audio recap, you must assign a Microsoft Copilot license. | Fix: Add to Cost and licensing: 'Microsoft Learn's AI overview lists audio recap under features included with Teams Premium, unlike the feature-specific prerequisite that requires Microsoft Copilot (https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview#ai-features-included-with-teams-premium).' Keep the feature-specific prerequisite. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
+- [supported, minor] summary; What's changing / behaviour: Copilot generates the audio recap. | Found: Select the Generate button, and Copilot will generate an audio recap. | Fix: Add 'Listen to audio recaps of your meetings' at https://support.microsoft.com/office/04bd2828-5c4e-4132-ac86-a87b9ec28984 to sources; it explicitly documents Copilot generating the audio recap. | Source: https://support.microsoft.com/office/04bd2828-5c4e-4132-ac86-a87b9ec28984
 -->

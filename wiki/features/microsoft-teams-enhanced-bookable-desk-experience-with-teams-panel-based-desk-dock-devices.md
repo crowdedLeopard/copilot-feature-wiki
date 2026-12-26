@@ -134,15 +134,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -252,9 +254,10 @@ cost: Medium. Each desk hub needs its own Teams Shared Space licence, an add-on 
 impact: Low. Only people who sit at desks fitted with a Teams desk hub, and the facilities and Teams device admins who deploy them, notice the change.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Cost and licensing: Price / admin-path: Purchase through Microsoft 365 admin center > Billing > Purchase services > View products > Collaboration and communication > Microsoft Teams Shared Space > Details. | Found: go to Billing > Purchase services. Find the Purchase from Microsoft section, and select View products. Select the Collaboration and communication filter. In the product list, find Microsoft Teams Shared Space, and select Details. | Fix: Replace the purchase path with 'Microsoft 365 admin center > Billing > Purchase services > Purchase from Microsoft > View products > Collaboration and communication > Microsoft Teams Shared Space > Details' to include the documented section heading. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license
-- [supported, minor] Scope: Admin roles; controls[0].note; Governance controls: Roles / role: Places, Building and Desk Admins manage desk modes and reservation settings in the Places management web app. | Found: enables Places, Building, and Desk Admins to manage the Places directory, including creating and deleting desks and rooms, configuring desk modes and reservation settings | Fix: Narrow the Scope role sentence to 'Places and Building Admins manage desk modes and reservation settings; Desk Admins manage desk modes.' Cite https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins, whose role-capabilities table lists reservation policy management for Places and Building Admins but not Desk Admins. The cited web-app overview groups the three roles together. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app
+- [supported, minor] controls[1].note; rendered controls table / behaviour: AllBookInPolicy $false ends automatic approval for other users, with delegate approval needed. | Found: $false: In-policy requests from all users aren't automatically approved (approval by a delegate is required). | Fix: Remove '(delegate approval needed)' from controls[1].note and the rendered table. The reference supports ending automatic approval, but https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes#appendix-common-booking-and-delegation-scenarios also documents scoped auto-approval where other requests are denied, and delegate approval requires additional settings. | Source: https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing
+- [supported, minor] Scope: Admin roles; controls[0].note; Governance controls: Roles / role: Places, Building and Desk Admins manage desk modes and reservation settings through the Places management web app. | Found: enables Places, Building, and Desk Admins to manage the Places directory, including creating and deleting desks and rooms, configuring desk modes and reservation settings | Fix: Replace the Scope role sentence with 'Places and Building Admins manage desk modes and reservation settings; Desk Admins manage desk modes.' Cite https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins, whose role-capabilities table lists reservation-policy management for Places and Building Admins but only desk-mode management for Desk Admins. The cited web-app overview groups the roles together. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app
 -->

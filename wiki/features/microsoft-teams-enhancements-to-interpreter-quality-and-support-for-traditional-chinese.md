@@ -79,17 +79,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 78 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 72 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 85 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 71
+  claims: 85
+  confirmed: 83
   unconfirmed: 1
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "952a7234ddc417d5e1daba7eb9ede089"
 ---
@@ -184,8 +186,9 @@ cost: Low. Simultaneous interpretation stays under the Microsoft Copilot licence
 impact: Medium. Users with a Microsoft Copilot licence who use Interpreter notice better accuracy, and Traditional Chinese speakers gain a supported language.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: The tenant dictionary is the Interpreter quality update's only new input. | Found: Searched: "Interpreter" "custom dictionary" "new" "input". Read interpreter-agent-teams, copilot-custom-dictionary and the May 20 teams-admin entry. These establish dictionary support but do not describe an exhaustive boundary of new inputs. | Fix: Replace 'the only new input is a tenant dictionary whose upload requires the AI administrator role' with 'the update adds support for a tenant dictionary whose upload requires the AI administrator role'. Dictionary support is documented at https://learn.microsoft.com/officeupdates/teams-admin and the role at https://learn.microsoft.com/microsoftteams/copilot-custom-dictionary.
+- [unsupported, minor] rationale: risk / behaviour: The tenant dictionary is the Interpreter quality update's only new input. | Found: Searched: Teams Interpreter quality update "only" "new input" custom dictionary. Read interpreter-agent-teams, copilot-custom-dictionary and the May 20 teams-admin entry. They document dictionary support but do not establish an exhaustive list of new inputs. | Fix: Replace 'the only new input is a tenant dictionary whose upload requires the AI administrator role' with 'the update adds support for a tenant dictionary whose upload requires the AI administrator role'. Support is documented at https://learn.microsoft.com/officeupdates/teams-admin and the role at https://learn.microsoft.com/microsoftteams/copilot-custom-dictionary.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist tells administrators to use Add entries, but the controls table has no row for that operation. | Found: Checklist: 'Add new terms with Add entries rather than re-uploading'. Table: meeting policy, calling policy and 'Copilot > Settings > Copilot Custom Dictionary > Upload Dictionary > Upload'; no Add entries operation. | Fix: Remove the After rollout bullet 'Add new terms with Add entries rather than re-uploading, unless a full replacement is intended.' It names a control operation absent from the table; do not add a row.
 -->

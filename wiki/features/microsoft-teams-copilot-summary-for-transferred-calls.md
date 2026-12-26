@@ -49,6 +49,9 @@ sources:
   - title: "Get started with Microsoft Copilot in Teams Phone"
     url: "https://support.microsoft.com/office/97c55ffb-1499-4b0a-8caa-980ebb4b697b"
     kind: "docs"
+  - title: "Data protection and auditing for Microsoft Copilot"
+    url: "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-copilot-chat-for-teams-chats-channels-calling-and-meetings","meeting-transcripts","intelligent-recap","microsoft-teams-intelligent-call-recaps-in-queues-app","licensing"]
 controls:
@@ -92,7 +95,7 @@ controls:
     note: "Not documented at the time of writing (December 2026); use the Copilot calling policy setting."
 confidence: "medium"
 created: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-26"
 roadmapModified: "2025-06-05T23:00:34"
 changes:
   - date: "2026-12-06"
@@ -115,19 +118,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-26"
+    note: "Corrected the storage statement: Microsoft documents mailbox storage, eDiscovery and retention for Copilot prompts and responses generally, but not where the summary copy delivered to the receiving colleague is stored; narrowed the open question to match."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-26"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "2e4a940f1b0195bd0896d0c2a0ed7cf9"
+  contradicted: 0
+  attempts: 0
+  hash: "775c68a59688a9d88309963f596f13e8"
 ---
 
 ## What's changing
@@ -148,7 +155,7 @@ If nobody acts, each licensed user decides at each transfer whether to send a su
 
 **Data exposure**
 - The summary carries call content (caller's name, reason for the call, actions taken) to the transferee. The user chooses whether to send it; the Copilot setting in the calling policy decides whether Copilot is available in that user's calls at all.
-- Transfer summaries on Teams phones depend on transcription or recording, and turning those on keeps a transcript or recording after the call, available "depending on your organization's retention settings". Where the summary itself is kept is not documented.
+- Transfer summaries on Teams phones depend on transcription or recording, and turning those on keeps a transcript or recording after the call, available "depending on your organization's retention settings". Microsoft documents Exchange Online mailbox storage, eDiscovery and retention for Copilot prompts and responses generally ([Data protection and auditing for Microsoft Copilot](https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing)); the Teams phones documentation does not identify where the summary copy delivered to the receiving colleague is stored.
 
 **Security & identity**
 - Microsoft Copilot in Teams calls isn't available in end-to-end encrypted calls, so calls protected that way get no Copilot summary.
@@ -214,7 +221,7 @@ The default is reported two ways. [Manage Microsoft Copilot in Teams calls](http
 
 ## Open questions
 
-- Where is the transfer summary stored after the call, and is it covered by retention and eDiscovery? Watch the Teams phones Copilot page and Message center.
+- Where is the summary copy delivered to the receiving colleague stored after the call? Watch the Teams phones Copilot page and Message center.
 - Does the receiving colleague need a Microsoft Copilot licence to see the summary, and what happens when the call goes to an external number?
 - Will Microsoft add a calling policy setting for transfer summaries separate from the **Copilot** setting?
 
@@ -224,10 +231,8 @@ cost: Low. It uses the add-on Microsoft Copilot licence that Copilot in Teams ca
 impact: Medium. Noticed by licensed users who transfer calls, such as receptionists and service desk staff, and by the colleagues who receive those calls.
 -->
 
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; Open questions: storage and retention / absence: Where the summary itself is kept is not documented. | Found: A hidden folder in the user's mailbox stores user prompts and Copilot responses. You can search this content by using eDiscovery, monitor it by using Communication Compliance, and manage it by using retention policies. | Fix: Replace "Where the summary itself is kept is not documented" with "Microsoft documents Exchange Online mailbox storage, eDiscovery and retention for Copilot prompts and responses generally; the Teams phones documentation does not identify where the summary copy delivered to the receiving colleague is stored." Cite https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing. Narrow the first Open question to "Where is the summary copy delivered to the receiving colleague stored after the call? Watch the Teams phones Copilot page and Message center." | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Why it matters; Risk assessment; controls[1-2].governs / behaviour: Teams phone transfer summaries require transcription or recording to be turned on. | Found: Copilot doesn't generate a summary if transcription or recording isn't turned on. | Fix: Add to the phone prerequisite paragraph: "Microsoft Support's phone-device instructions specifically require the admin to allow transcription, while Microsoft Learn also describes recording as an alternative." Cite https://support.microsoft.com/office/97c55ffb-1499-4b0a-8caa-980ebb4b697b, which states "your admin needs to allow the transcription policy". | Source: https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones
+- [supported, minor] summary; What's changing; Why it matters; Risk assessment; Governance guidance; controls[1-2].governs / behaviour: Teams phone transfer summaries depend on transcription or recording being turned on. | Found: Copilot doesn't generate a summary if transcription or recording isn't turned on. | Fix: After the dependency sentence in What's changing, add: "However, the Teams device release notes for May 26, 2025 state: 'Transcription needs to be enabled in Calling policies for both transferor and transferee.'" Cite https://learn.microsoft.com/microsoftteams/devices/devices-release-notes#may-26,-2025 and add that page to sources, preserving the cited Teams phones page's transcription-or-recording statement. | Source: https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones
 -->

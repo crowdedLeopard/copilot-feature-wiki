@@ -77,14 +77,11 @@ controls:
       surface: "Teams admin center"
       path: "Voice > Calling policies > policy > Report call"
       docs: "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling"
-    api:
-      kind: "powershell"
-      call: "Set-CsTeamsCallingPolicy -Identity <policy name> -ReportCall Enabled"
-      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy"
-    note: "Preview. User reporting of Teams calls is not supported in Microsoft 365 GCC, GCC High or DoD. Needs Defender for Office 365 or Defender XDR and the Defender portal setting on. -ReportCall has no effect until fully released."
+    api: null
+    note: "Preview. User reporting of Teams calls is not supported in Microsoft 365 GCC, GCC High or DoD. Needs Defender for Office 365 or Defender XDR and the Defender portal setting on."
 confidence: "low"
 created: "2026-12-06"
-updated: "2026-12-07"
+updated: "2026-12-26"
 roadmapModified: "2026-05-12T23:00:33"
 changes:
   - date: "2026-12-06"
@@ -113,19 +110,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-26"
+    note: "Corrected: removed Set-CsTeamsCallingPolicy -ReportCall as the automation for call reporting; the reference documents it only as showing or hiding the Report call toggle, and says it currently has no effect."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-26"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 58
   confirmed: 57
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "d01ea4f0927aa15bea2671509e2d7ede"
+  attempts: 0
+  hash: "6e525f4fdaf8de80fd90078ba4b115af"
 ---
 
 ## What's changing
@@ -196,13 +197,15 @@ No meter is documented for this feature. Reporting suspicious calls (row 3) is d
 <tbody>
 <tr><td data-label="Control"><strong>Whether brand impersonation protection applies to Teams calls from external users</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no admin setting or cmdlet parameter for this protection at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which external domains users can find, call, chat and meet with</strong><br><small>Tenant</small><br><small class="controls__note">$x is created with New-CsEdgeDomainPattern. Not specific to impersonation. The cmdlet reference says the blocked list is ignored unless AllowedDomains is AllowAllKnownDomains; a custom external access policy can override it.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Teams and Skype for Business users in external organizations › Block only specific external domains › Block external domains <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -BlockedDomains @{Add=$x}</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether users can report suspicious Teams calls as a security concern</strong><br><small>User</small><br><small class="controls__note">Preview. User reporting of Teams calls is not supported in Microsoft 365 GCC, GCC High or DoD. Needs Defender for Office 365 or Defender XDR and the Defender portal setting on. -ReportCall has no effect until fully released.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Calling policies › policy › Report call <a href="https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -ReportCall Enabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can report suspicious Teams calls as a security concern</strong><br><small>User</small><br><small class="controls__note">Preview. User reporting of Teams calls is not supported in Microsoft 365 GCC, GCC High or DoD. Needs Defender for Office 365 or Defender XDR and the Defender portal setting on.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Calling policies › policy › Report call <a href="https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 Microsoft Learn documents no setting that turns this protection on or off or tunes it at the time of writing (December 2026); row 1 records that gap. Rows 2 and 3 are existing controls that sit beside it and do not govern the protection itself.
 
 The tenant blocked-domain list applies when users inherit organisation settings; a custom external access policy can override the organisation domain list. People from blocked domains can still join meetings anonymously if anonymous access is allowed.
+
+The Set-CsTeamsCallingPolicy reference documents -ReportCall as showing or hiding the Report call toggle in calling settings, not as enabling report submissions; it also says the parameter currently has no effect.
 
 The calling policy reference also documents `-VoicePhishingDetection` on `Set-CsTeamsCallingPolicy`, for AI-based detection of voice phishing during live inbound Teams calls, with a note that the setting has no effect until the feature is fully released. Microsoft does not describe it as part of this brand impersonation protection.
 
@@ -220,10 +223,9 @@ cost: Low. The only cost the sources show is admin and communication time; licen
 impact: Low. Per the roadmap item, only users of Teams on desktop and Mac who receive a first-contact call from an external user are in scope.
 -->
 
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].api; Governance controls: row 3 / command: Set-CsTeamsCallingPolicy -Identity <policy name> -ReportCall Enabled is the automation equivalent for deciding whether users can report suspicious calls. | Found: Controls if the Report call toggle should show up in calling settings for a tenant. ... **Enabled**: Report call toggle is shown in calling settings. ... This feature has not been fully released yet, so the setting will have no effect. | Fix: Set controls[2].api to null and remove this command from the rendered API cell. Replace the note's final sentence with: "The Set-CsTeamsCallingPolicy reference documents -ReportCall as showing or hiding the Report call toggle in calling settings, not as enabling report submissions; it also says the parameter currently has no effect." Keep the UI control and its existing licensing, preview and government-cloud qualifications. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls: row 3; Governance guidance: Before rollout / admin-path: The preview guide gives Teams admin center > Voice > Calling policies > policy > Report call. | Found: In the left navigation of the Teams Admin Center, go to **Voice > Calling policies**. Select a policy. Turn on the setting: **Report call**. | Fix: Append to controls[2].note and the rendered row note: "The preview guide gives this route; https://learn.microsoft.com/defender-office-365/submissions-teams instead directs admins to Calling settings at https://admin.teams.microsoft.com/one-policy/settings/calling, then General > Report a call." Preserve the preview, government-cloud and licensing qualifications. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
+- [supported, minor] controls[2].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The cited Teams Calling reporting page gives Teams admin center > Voice > Calling policies > policy > Report call to enable reporting. | Found: go to Voice > Calling policies. Select a policy. Turn on the setting: Report call. | Fix: Keep the cited path and add to row 3's note: 'The User reported settings in Microsoft Teams page instead gives Teams admin center > Calling settings > General > Report a call (https://learn.microsoft.com/defender-office-365/submissions-teams).' | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist tells administrators to review user-reported calls in Defender, but the controls table has no monitoring row for that review. | Found: After rollout: 'review calls users report as security concerns in the Microsoft Defender portal'. The table contains only the protection-setting gap, external-domain blocking and enabling user call reporting. | Fix: Remove the After rollout bullet 'For non-government tenants, review calls users report as security concerns in the Microsoft Defender portal, where reporting is enabled.' It names a monitoring control with no table row; do not add a row.
 -->

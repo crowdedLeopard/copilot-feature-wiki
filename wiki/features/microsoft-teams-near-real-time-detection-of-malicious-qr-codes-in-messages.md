@@ -74,15 +74,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 52
+  confirmed: 51
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -179,8 +181,8 @@ cost: Low. Learn says malicious URL protection is available to all Teams users a
 impact: Medium. Every Teams messaging user is covered, but users see something new only when a malicious QR code is detected, so the people who notice are recipients of flagged messages and the help desk.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: QR codes in images can carry a phishing link past text-based link checks. | Found: Searched: Microsoft Teams QR codes phishing bypass text based link checks. Read malicious URL protection, QR obscuring and the Phishing trends and techniques excerpt; these describe QR phishing and moving away from email scanning, not the claimed bypass of text-based checks. | Fix: Replace 'QR codes in images are a way to carry a phishing link past text-based link checks, and this change brings them under the same protection as typed URLs.' with 'This change brings destinations in QR codes under the same malicious URL protection as typed URLs.'
+- [unsupported, major] Why it matters / behaviour: QR codes in images can carry a phishing link past text-based link checks. | Found: Searched: Microsoft Teams QR codes phishing bypass text-based link checks. Read malicious URL protection, QR obscuring and Phishing trends and techniques excerpts; these establish QR phishing and moving away from email link scanning, not bypass of text-based link checks. | Fix: Replace 'QR codes in images are a way to carry a phishing link past text-based link checks, and this change brings them under the same protection as typed URLs.' with 'This change brings destinations in QR codes under the same malicious URL protection as typed URLs.'
 -->

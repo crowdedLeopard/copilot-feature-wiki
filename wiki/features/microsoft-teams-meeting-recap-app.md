@@ -96,15 +96,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -200,9 +202,10 @@ cost: Medium. All Teams users can open the homepage, but AI recaps require addit
 impact: Medium. Every Teams user can open the app, but it is not pinned by default, so most people notice it only if they look for it or an admin pins it.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Governance guidance: After rollout; Open questions / availability: Microsoft still marks audio recap Public preview, attributed to the intelligent recap admin article. | Found: ### Audio recap Note This feature is currently in Public preview. | Fix: In What's changing, Governance guidance and Open questions, replace references to 'the intelligent recap admin article' as the source of audio recap's preview status with 'Intelligent recap for Teams calls, meetings, and events', linking to https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings#audio-recap. Manage intelligent recap for Teams meetings does not carry this notice. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
-- [supported, minor] controls[1].ui; Governance controls: second row / admin-path: The app pinning route is Teams admin center > Teams apps > Setup policies > policy > Pinned apps > Add apps. | Found: go to Teams apps > Setup policies. 2. Select the Global (Org-wide default) policy or select Add to create a new policy. 3. Under Pinned apps, select Add apps. 4. Search for and select Meeting Recaps, and then select Add. | Fix: Set controls[1].ui.path and the corresponding rendered table path to 'Teams apps > Setup policies > policy > Pinned apps > Add apps > Meeting Recaps'. The current route reaches the correct selection surface but stops before choosing the app. | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app
+- [supported, minor] What's changing; Governance guidance: After rollout; Open questions / availability: Audio recap is still marked Public preview, attributed to the intelligent recap admin article. | Found: ### Audio recap Note This feature is currently in Public preview. | Fix: In What's changing, Governance guidance: After rollout and Open questions, replace 'the intelligent recap admin article' with 'Intelligent recap for Teams calls, meetings, and events', linking to https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings#audio-recap. Manage intelligent recap for Teams meetings does not carry this preview notice. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
+- [supported, minor] controls[1].ui; Governance controls: second row / admin-path: The app pinning route is Teams admin center > Teams apps > Setup policies > policy > Pinned apps > Add apps. | Found: go to Teams apps > Setup policies. 2. Select the Global (Org-wide default) policy or select Add to create a new policy. 3. Under Pinned apps, select Add apps. 4. Search for and select Meeting Recaps, and then select Add. | Fix: Set controls[1].ui.path and the corresponding rendered table path to 'Teams apps > Setup policies > policy > Pinned apps > Add apps > Meeting Recaps'. The existing path reaches the correct selection surface but stops before selecting the app. | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app
+- [supported, minor] Scope: Configuration / role: Teams administrators can manage the app setup policies used to pin the app. | Found: A Teams Administrator or an admin with a higher role can manage these policies. | Fix: Add 'Use setup policies to manage, install and pin agents and apps for users' at https://learn.microsoft.com/microsoftteams/teams-app-setup-policies to sources to support the Teams administrator role stated in Scope. | Source: https://learn.microsoft.com/microsoftteams/teams-app-setup-policies
 -->
