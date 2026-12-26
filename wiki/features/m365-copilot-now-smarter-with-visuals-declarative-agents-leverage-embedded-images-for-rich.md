@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 roadmap item 531758"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=531758"
     kind: "roadmap"
+  - title: "Microsoft 365 roadmap item 560540"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=560540"
+    kind: "roadmap"
   - title: "Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes"
     kind: "learn"
@@ -68,7 +71,7 @@ controls:
       kind: "graph"
       call: "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
-    note: "Blocks the whole agent, not image reading. Beta; the Package Management API requires a Microsoft Agent 365 licence and the call blocks the Copilot package identified by {id}."
+    note: "Blocks the whole agent, not image reading. Beta; the Package Management API requires a Microsoft Agent 365 licence. Admin center actions fail on agents behind Power Platform Firewall in active enforcement mode."
   - governs: "Which SharePoint sites Microsoft Copilot can discover content from"
     scope: "site"
     ui:
@@ -87,7 +90,7 @@ controls:
     note: "No setting for this feature is documented on the Copilot settings page or in the Copilot admin setting API resource at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-24"
-updated: "2026-11-24"
+updated: "2026-12-26"
 roadmapModified: "2026-05-27T23:15:50"
 changes:
   - date: "2026-11-24"
@@ -104,19 +107,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-26"
+    note: "Correction: the agent block guidance now says Microsoft 365 admin center actions fail for agents behind Power Platform Firewall in active enforcement mode, with the Power Platform API as Microsoft's workaround; added the Copilot Chat roadmap item as a source."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-26"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 74
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "f6c9a81005c441fe565a104a3f11838d"
+  contradicted: 0
+  attempts: 0
+  hash: "7b91e4f6f0d3a848ee9ef9906f9cb6c7"
 ---
 
 ## What's changing
@@ -152,7 +159,7 @@ Microsoft has not stated what happens on arrival or whether an administrator has
 **Change & support**
 
 - Answers from the same agent about the same file may change when its images are read. Expect questions about why a chart or screenshot is reflected, or not, in an answer.
-- No setting specifically for image reading is documented; the whole-agent block shown in the controls table stops the agent for every user.
+- No setting specifically for image reading is documented; the whole-agent block shown in the controls table stops the agent for every user. For agents in a Power Platform environment with its firewall in active enforcement mode, admin actions initiated from the Microsoft 365 admin center fail and are not applied; Microsoft advises running the action directly against the Power Platform API.
 
 ## Cost and licensing
 
@@ -183,7 +190,7 @@ Indirect costs: admin time for an oversharing review and user communication. Emb
 ### At rollout
 
 - Tell agent owners and users that answers may now reflect charts, diagrams and screenshots in files, and that the default is not stated by Microsoft.
-- Block an agent from the Microsoft 365 admin center if it grounds on sensitive files you cannot review in time; this stops the agent for every user, so agree it with the owner first.
+- Block an agent from the Microsoft 365 admin center if it grounds on sensitive files you cannot review in time; this stops the agent for every user, so agree it with the owner first. For agents in a Power Platform environment with its firewall in active enforcement mode, admin actions initiated from the Microsoft 365 admin center fail and are not applied; Microsoft advises running the action directly against the Power Platform API.
 
 ### After rollout
 
@@ -197,13 +204,13 @@ Indirect costs: admin time for an oversharing review and user communication. Emb
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether one agent is available to anyone in the organisation</strong><br><small>Agent</small><br><small class="controls__note">Blocks the whole agent, not image reading. Beta; the Package Management API requires a Microsoft Agent 365 licence and the call blocks the Copilot package identified by {id}.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether one agent is available to anyone in the organisation</strong><br><small>Agent</small><br><small class="controls__note">Blocks the whole agent, not image reading. Beta; the Package Management API requires a Microsoft Agent 365 licence. Admin center actions fail on agents behind Power Platform Firewall in active enforcement mode.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which SharePoint sites Microsoft Copilot can discover content from</strong><br><small>Site</small><br><small class="controls__note">Limits discovery, not permissions. Needs a Microsoft Copilot licence and the SharePoint Advanced Management prerequisites. Does not affect content already in use by the user.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Sites › Active sites › site › Settings › Restrict content from Microsoft Copilot <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSite -Identity &lt;site-url&gt; -RestrictContentOrgWideSearch $true</code> <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether declarative agents read images embedded in Word, PowerPoint and PDF files</strong><br><small>Tenant</small><br><small class="controls__note">No setting for this feature is documented on the Copilot settings page or in the Copilot admin setting API resource at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-No row covers a switch for image reading because Microsoft Learn documents none at the time of writing (November 2026): the Copilot settings page and the Copilot admin setting API resource list nothing for it. The block action is the nearest agent-level control and applies to the whole agent. Microsoft says blocking an agent built with Agent Builder or Copilot Studio affects it in Microsoft Copilot and in other host products, while blocking one built with SharePoint or Microsoft Foundry affects only Copilot Chat.
+No row covers a switch for image reading because Microsoft Learn documents none at the time of writing (November 2026): the Copilot settings page and the Copilot admin setting API resource list nothing for it. The block action is the nearest agent-level control and applies to the whole agent. For agents in a Power Platform environment with its firewall in active enforcement mode, admin actions initiated from the Microsoft 365 admin center fail and are not applied; Microsoft advises running the action directly against the Power Platform API. Microsoft says blocking an agent built with Agent Builder or Copilot Studio affects it in Microsoft Copilot and in other host products, while blocking one built with SharePoint or Microsoft Foundry affects only Copilot Chat.
 
 A separate tenant setting, User access (Agents > Settings > User access), selects All users, No users or specific users or groups for agents and plugins; Microsoft documents All users as its default. It governs who can use agents, not what an agent reads. The Package Management API behind the block call is in beta and, per its page, is not available in the US Government clouds listed there.
 
@@ -219,12 +226,4 @@ A separate tenant setting, User access (Agents > Settings > User access), select
 risk: Medium. Charts and screenshots in files an agent can reach now inform its answers, and Microsoft Learn documents no setting that turns image reading off; the agent block and site-level discovery limits are the controls that exist.
 cost: Low. No charge or meter specific to this feature is published; the cost the sources show is admin time, plus the licence or metered usage that Microsoft says some agent knowledge sources already need.
 impact: Medium. People who use declarative agents grounded on Word, PowerPoint or PDF files may see answers that reflect images; Microsoft has not stated whether this is on by default.
--->
-
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support; Governance guidance: At rollout; controls[0].note; Governance controls / applicability: Blocking an agent from Microsoft 365 admin center stops it for every user, without qualifying agents behind a Power Platform firewall. | Found: Active enforcement mode – Admin actions that you initiate from the Microsoft 365 admin center fail and aren't applied to the agent. | Fix: Qualify the blocking guidance and controls[0].note with: 'For agents in a Power Platform environment with its firewall in active enforcement mode, admin actions initiated from Microsoft 365 admin center fail and are not applied. Microsoft advises running the action directly against the Power Platform API.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / record: A separate roadmap item covers embedded-image understanding in Copilot Chat. | Found: "id": 560540; "title": "Microsoft Copilot (Microsoft 365): Now smarter with visuals: Copilot Chat leverages embedded images for richer, more accurate answers." | Fix: Add 'Microsoft 365 roadmap item 560540' at https://www.microsoft.com/microsoft-365/roadmap?id=560540 to sources to support the statement about the separate Copilot Chat item.
 -->

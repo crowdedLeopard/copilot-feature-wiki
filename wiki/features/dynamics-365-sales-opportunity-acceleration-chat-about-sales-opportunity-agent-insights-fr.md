@@ -12,7 +12,7 @@ platforms: ["Web"]
 targetDate: "July CY2026"
 previewDate: "June CY2026"
 risk: "low"
-cost: "low"
+cost: "variable"
 impact: "medium"
 defaultState: "admin-opt-in"
 action: "review"
@@ -110,19 +110,23 @@ changes:
     note: "Corrected after the independent check: the Dynamics 365 admin role note now says built-in System Administrator or System Customizer includes Sales agent admin privileges; narrowed the Sales Opportunity Agent data sources; removed the switch-absence sentence."
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 77 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-26"
+    note: "Corrected after the independent check: cost rating changed from low to variable, with a rationale naming Sales Opportunity Agent's prepaid or pay-as-you-go capacity billed in Copilot Studio messages."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-26"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 76
+  claims: 81
+  confirmed: 81
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "fb2cf7bf3e62cd0b80d9423cded42e98"
+  contradicted: 0
+  attempts: 0
+  hash: "bfa7b4fd32c506ab7cf6bc99d9a1dff6"
 ---
 
 ## What's changing
@@ -211,12 +215,6 @@ Microsoft Learn documents no API for either access setting at the time of writin
 
 <!-- rationale
 risk: Low. The questions are asked in Sales agent, which Learn says surfaces only information the user has permission to access, and the related research tool is documented as read-only.
-cost: Low. Sales agent needs the licences Learn lists, and Sales Opportunity Agent draws on tenant capacity, but Microsoft has not published a meter or rate specific to asking about research in chat.
+cost: Variable. Sales Opportunity Agent uses prepaid or pay-as-you-go tenant capacity billed in Copilot Studio messages; a rate specific to asking about research in Sales agent chat is not yet published.
 impact: Medium. Sellers who use Sales agent in Microsoft 365 Copilot notice it; admins are affected only through access settings, licensing and agent capacity.
--->
-
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The cost rating is low even though its rationale and body include Sales Opportunity Agent's metered tenant capacity. | Found: cost: "low"; "Sales Opportunity Agent draws on tenant capacity"; "Dynamics 365 Sales bills these agent capabilities in Copilot Studio messages". The standard defines low as indirect cost only and variable as metered. | Fix: Set cost to "variable". Replace the cost rationale with "Variable. Sales Opportunity Agent uses prepaid or pay-as-you-go tenant capacity billed in Copilot Studio messages; a rate specific to asking about research in Sales agent chat is not yet published."
 -->

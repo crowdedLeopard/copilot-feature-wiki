@@ -115,15 +115,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 60
+  confirmed: 59
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -226,8 +228,8 @@ cost: Medium. Organisers need a Teams Premium add-on licence on top of their Tea
 impact: Low. No one notices until an admin uploads reactions; after that, participants in meetings run by organisers under that customization policy see the branded images.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: Every control the governance checklist asks readers to check has a corresponding controls-table row. | Found: Check which organisers hold Teams Premium, since only they can run themed meetings. ... The table covers uploaded images, customization-policy assignment, the two organiser overrides and the reactions default, but not checking licence assignments. | Fix: Remove the Before rollout bullet 'Check which organisers hold Teams Premium, since only they can run themed meetings.' Keep the licence requirement elsewhere; do not add a control row as part of this correction.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: Every control the governance checklist asks administrators to check is represented in the controls table. | Found: Check which organisers hold Teams Premium, since only they can run themed meetings. The table covers reaction uploads, policy assignment, organiser overrides and the reactions default, but contains no licence-assignment row. | Fix: Remove the Before rollout bullet 'Check which organisers hold Teams Premium, since only they can run themed meetings.' Keep the licence requirement elsewhere; do not add a controls-table row.
 -->

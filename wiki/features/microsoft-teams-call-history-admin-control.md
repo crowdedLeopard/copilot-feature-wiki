@@ -75,16 +75,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 34 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 32 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 35 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-18"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 32
-  confirmed: 32
-  unconfirmed: 0
+  claims: 35
+  confirmed: 34
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "534cf7b706bb4bea6620c9022a3a54d8"
@@ -173,4 +175,10 @@ Microsoft Learn documents no admin centre path or PowerShell parameter for this 
 risk: Low. This is a new control and no source says existing behaviour on iPhones changes; the exposure it addresses is Teams call and meeting entries in users' iPhone call logs.
 cost: Low. The only cost the sources show is admin time to find and decide on the setting; Teams calling comes with a Teams licence, and nothing specific to this control is published.
 impact: Low. The roadmap describes an administrator control for iPhone call logs; Microsoft has not stated its default or whether existing behaviour changes.
+-->
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The control takes no action of its own. | Found: Searched: Teams iPhone call logs admin control 503106 policy CallKit default licensing; Teams iPhone call history admin; Teams call log control default. Read roadmap, settings-policies-reference, teams-calling-policy and teams-admin; no description establishes absence of autonomous action. | Fix: Replace the bullet with: "The roadmap describes a control over whether Teams meetings and calls appear in users' iPhone call logs."
 -->

@@ -109,15 +109,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 81
+  confirmed: 81
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -213,8 +215,10 @@ cost: Low. Advanced hunting comes with the Defender licences on Microsoft's prer
 impact: Low. Only compliance and security administrators who report on Endpoint DLP device health notice the change; no source reviewed states that existing user or device behaviour changes.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls; Governance guidance: Before rollout / admin-path: Per-device configuration and policy sync status is reached through Microsoft Purview portal > Settings > Device onboarding > Devices. | Found: Sign in to the Microsoft Purview portal > Settings (gear icon in the upper right corner) > Device onboarding > Devices. Select a device to open the details pane for more information on the configuration status. | Fix: Extend controls[1].ui.path and the corresponding rendered control path to 'Settings > Device onboarding > Devices > device'. The cited page opens the individual device's details pane for its configuration and policy sync status. Leave the checklist's route to the device list unchanged. | Source: https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync
+- [supported, minor] controls[1].ui; Governance controls; Governance guidance: Before rollout / admin-path: Per-device configuration and policy sync status is reached through Microsoft Purview portal > Settings > Device onboarding > Devices. | Found: Sign in to the Microsoft Purview portal > Settings (gear icon in the upper right corner) > Device onboarding > Devices. Select a device to open the details pane for more information on the configuration status. | Fix: Extend controls[1].ui.path and its rendered table path to 'Settings > Device onboarding > Devices > device'. The cited page opens a device's details pane for its configuration and policy sync status. Leave the checklist's path to the device list unchanged. | Source: https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync
+- [supported, minor] controls[2].api; Governance controls / command: POST /beta/roleManagement/defender/roleAssignments assigns an existing Defender role. | Found: To create role assignment for a Defender provider: POST /roleManagement/defender/roleAssignments. APIs under the /beta version in Microsoft Graph are subject to change. | Fix: Append to controls[2].note: 'The create-operation reference lists Defender as supported, although the unifiedRoleAssignmentMultiple resource reference lists only Cloud PC and Microsoft Intune.' The other reference is https://learn.microsoft.com/graph/api/resources/unifiedroleassignmentmultiple?view=graph-rest-beta, already cited by the briefing. Keep the operation unchanged. | Source: https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta
+- [supported, minor] Governance guidance: After rollout / behaviour: A false HasDlpValidUpn flag points to users outside policy scope. | Found: Valid user: This indicates if the currently logged on user has a corresponding Entra ID account and is in scope of a DLP policy that's targeted at Devices. HasDlpValidUpn: Indicates whether the device is associated with a valid user principal name (UPN). | Fix: Replace the final After rollout bullet with 'Watch for devices where HasDlpValidUpn is false or HasDlpACBandwidthExceeded is true, which point to an invalid user principal name or the DLP Advanced Classification bandwidth threshold.' The cited description does not make policy scope the sole explanation for an invalid user flag. | Source: https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync
 -->

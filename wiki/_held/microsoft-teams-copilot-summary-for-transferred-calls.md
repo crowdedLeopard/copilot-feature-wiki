@@ -113,18 +113,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-18"
+  status: "held"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 64
+  confirmed: 63
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "2e4a940f1b0195bd0896d0c2a0ed7cf9"
 ---
 
@@ -222,8 +224,10 @@ cost: Low. It uses the add-on Microsoft Copilot licence that Copilot in Teams ca
 impact: Medium. Noticed by licensed users who transfer calls, such as receptionists and service desk staff, and by the colleagues who receive those calls.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure; Open questions: storage and retention / absence: Where the summary itself is kept is not documented. | Found: A hidden folder in the user's mailbox stores user prompts and Copilot responses. You can search this content by using eDiscovery, monitor it by using Communication Compliance, and manage it by using retention policies. | Fix: Replace "Where the summary itself is kept is not documented" with "Microsoft documents Exchange Online mailbox storage, eDiscovery and retention for Copilot prompts and responses generally; the Teams phones documentation does not identify where the summary copy delivered to the receiving colleague is stored." Cite https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing. Narrow the first Open question to "Where is the summary copy delivered to the receiving colleague stored after the call? Watch the Teams phones Copilot page and Message center." | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Why it matters; Risk assessment; controls[1-2].governs / behaviour: Teams phone transfer summaries require transcription or recording to be turned on. | Found: Copilot doesn't generate a summary if transcription or recording isn't turned on. | Fix: Add to the phone prerequisite discussion: "Microsoft Support's Teams phone-device instructions specifically require the admin to allow transcription, while Microsoft Learn also describes recording as an alternative." Cite https://support.microsoft.com/office/97c55ffb-1499-4b0a-8caa-980ebb4b697b, which says "your admin needs to allow the transcription policy". | Source: https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones
+- [supported, minor] summary; What's changing; Why it matters; Risk assessment; controls[1-2].governs / behaviour: Teams phone transfer summaries require transcription or recording to be turned on. | Found: Copilot doesn't generate a summary if transcription or recording isn't turned on. | Fix: Add to the phone prerequisite paragraph: "Microsoft Support's phone-device instructions specifically require the admin to allow transcription, while Microsoft Learn also describes recording as an alternative." Cite https://support.microsoft.com/office/97c55ffb-1499-4b0a-8caa-980ebb4b697b, which states "your admin needs to allow the transcription policy". | Source: https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones
 -->

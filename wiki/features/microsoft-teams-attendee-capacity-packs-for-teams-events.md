@@ -96,15 +96,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 51
+  claims: 60
+  confirmed: 59
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -208,9 +210,9 @@ cost: Medium. Attendee Capacity Packs are add-on licences bought per pack size a
 impact: Medium. Event organisers who run town halls or webinars above 3,000 attendees, and their audiences, notice; other users do not.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance: At rollout; Governance controls table / admin-path: Assignment is at Teams admin center > Add-on Licenses > Teams Events > Licenses > Assign to new users > Assign Add-on licenses > Attendee pack. | Found: In the Search for a user field, search for and select the organizer or organizers you want to assign the pack to. For each individual user, select the pack size that you want to assign in the Attendee pack column. | Fix: Include the target organiser in controls[0].ui.path and both printed assignment routes: 'Teams admin center > Add-on Licenses > Teams Events > Licenses > Assign to new users > Assign Add-on licenses > organizer > Attendee pack'. Select the organiser using Search for a user before choosing the pack size, as documented at https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage. | Source: https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage
+- [supported, minor] controls[0].ui; Governance guidance: At rollout; Governance controls table / admin-path: Assignment is at Teams admin center > Add-on Licenses > Teams Events > Licenses > Assign to new users > Assign Add-on licenses > Attendee pack. | Found: In the Search for a user field, search for and select the organizer or organizers you want to assign the pack to. For each individual user, select the pack size that you want to assign in the Attendee pack column. | Fix: Include the target organiser in controls[0].ui.path and both printed assignment routes: 'Add-on Licenses > Teams Events > Licenses > Assign to new users > Assign Add-on licenses > organizer > Attendee pack', in Teams admin center. Select the organiser using Search for a user before choosing the pack size, as documented at https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage. | Source: https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage
 - [contradicted, minor] Governance guidance: After rollout / consistency: The checklist instructs readers to monitor concurrent events without a corresponding monitoring control row. | Found: 'Watch the number of concurrent events against the 50-event organisation limit' has no matching row; the table covers only 'Which organisers hold an attendee pack, and of what size' and 'Removal of an attendee pack from an organiser'. | Fix: Remove the checklist bullet 'Watch the number of concurrent events against the 50-event organisation limit around company-wide announcements.' Keep the documented 50-event limit in Risk assessment.
 -->

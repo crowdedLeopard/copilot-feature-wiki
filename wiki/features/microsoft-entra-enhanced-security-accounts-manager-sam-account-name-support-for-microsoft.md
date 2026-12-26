@@ -14,7 +14,7 @@ previewDate: "August CY2026"
 risk: "medium"
 cost: "variable"
 impact: "low"
-defaultState: "admin-opt-in"
+defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
@@ -68,7 +68,7 @@ controls:
     note: "Per managed domain. Portal change needs Application Administrator and Groups Administrator. The preview Python SDK accepts a DomainService whose properties.domain_security_settings.sync_on_prem_sam_account_name sets Enabled or Disabled."
 confidence: "high"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-26"
 roadmapModified: "2026-09-01T22:59:38"
 changes:
   - date: "2026-11-22"
@@ -89,19 +89,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-26"
+    note: "Correction: default state changed from admin opt-in to Not stated, because Microsoft Learn gives conflicting defaults for new managed domains; existing domains still need an administrator to enable the setting."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-26"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 56
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "7bca863afec9b9a45e445cadf623d700"
+  contradicted: 0
+  attempts: 0
+  hash: "efba4dbcf160e1aef116ce4e95eca66e"
 ---
 
 ## What's changing
@@ -189,10 +193,4 @@ The setting is per managed domain. The pages read describe no per-user or per-gr
 risk: Medium. Enabling the setting changes the sAMAccountName source for existing hybrid users, so applications, scripts and access-control entries that rely on the generated value can break.
 cost: Variable. Domain Services charges accrue per hour based on the selected SKU; Standard domains need Enterprise or Premium to use this feature. For domains already on an eligible SKU, the feature page names no separate charge and the rollout work is administrator time.
 impact: Low. An administrator has to enable it on an existing domain; users notice only if their sAMAccountName changes and a dependent application or script is affected.
--->
-
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState / default: The feature's unqualified default state is admin-opt-in. | Found: For new managed domain deployments, enhanced synchronization is enabled by default. ... For new domain deployments, samaccountName will need to be enabled, by default it is disabled. | Fix: Set defaultState to "unknown" because one field cannot assert admin opt-in across existing and new deployments while Microsoft's new-domain statements conflict. Retain the existing-domain opt-in statement and the explicit new-domain default conflict in What's changing and Open questions. | Source: https://learn.microsoft.com/entra/identity/domain-services/security-account-name
 -->

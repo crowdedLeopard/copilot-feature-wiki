@@ -111,18 +111,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-18"
+  status: "held"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 58
-  confirmed: 58
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "d01ea4f0927aa15bea2671509e2d7ede"
 ---
 
@@ -218,8 +220,10 @@ cost: Low. The only cost the sources show is admin and communication time; licen
 impact: Low. Per the roadmap item, only users of Teams on desktop and Mac who receive a first-contact call from an external user are in scope.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].api; Governance controls: row 3 / command: Set-CsTeamsCallingPolicy -Identity <policy name> -ReportCall Enabled is the automation equivalent for deciding whether users can report suspicious calls. | Found: Controls if the Report call toggle should show up in calling settings for a tenant. ... **Enabled**: Report call toggle is shown in calling settings. ... This feature has not been fully released yet, so the setting will have no effect. | Fix: Set controls[2].api to null and remove this command from the rendered API cell. Replace the note's final sentence with: "The Set-CsTeamsCallingPolicy reference documents -ReportCall as showing or hiding the Report call toggle in calling settings, not as enabling report submissions; it also says the parameter currently has no effect." Keep the UI control and its existing licensing, preview and government-cloud qualifications. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls: row 3; Governance guidance: Before rollout / admin-path: The preview reporting guide gives Teams admin center > Voice > Calling policies > policy > Report call. | Found: In the left navigation of the Teams Admin Center, go to **Voice > Calling policies**. Select a policy. Turn on the setting: **Report call**. | Fix: Append to controls[2].note and its rendered note: "The preview guide gives this route; https://learn.microsoft.com/defender-office-365/submissions-teams instead directs admins to https://admin.teams.microsoft.com/one-policy/settings/calling, then General > Report a call." Preserve the existing qualifications. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
+- [supported, minor] controls[2].ui; Governance controls: row 3; Governance guidance: Before rollout / admin-path: The preview guide gives Teams admin center > Voice > Calling policies > policy > Report call. | Found: In the left navigation of the Teams Admin Center, go to **Voice > Calling policies**. Select a policy. Turn on the setting: **Report call**. | Fix: Append to controls[2].note and the rendered row note: "The preview guide gives this route; https://learn.microsoft.com/defender-office-365/submissions-teams instead directs admins to Calling settings at https://admin.teams.microsoft.com/one-policy/settings/calling, then General > Report a call." Preserve the preview, government-cloud and licensing qualifications. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
 -->

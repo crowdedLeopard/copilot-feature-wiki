@@ -118,15 +118,17 @@ changes:
     note: "Corrected desk-report licensing: the December 16, 2026 release notes require a Shared Space or Single Space licence for desk utilization analytics, while the bookable-desks FAQ calls preview reports free; narrowed the five-user filter to BYOD peripherals."
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0

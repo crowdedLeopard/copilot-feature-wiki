@@ -2,50 +2,110 @@
   "slug": "microsoft-entra-enhanced-security-accounts-manager-sam-account-name-support-for-microsoft",
   "roadmapId": 569446,
   "title": "Microsoft Entra Domain Services: sAMAccountName synchronised from on-premises Active Directory",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-26",
-  "version": 3,
+  "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-26",
-    "reasons": [
-      "1 blocking finding (claim 51)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 57,
-    "confirmed": 56,
+    "claims": 46,
+    "confirmed": 46,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The portal control, preview SDK operation, licensing prerequisites and roadmap facts are supported. The unqualified admin-opt-in default is misleading for new managed domains: Microsoft also describes them as enabled by default, and Learn contains conflicting statements. The body correctly reports that uncertainty, but the default field must reflect it.",
+  "summary": "The briefing passes: the portal control, preview SDK operation, SKU requirements and roadmap facts are supported. It explicitly reports Microsoft's conflicting defaults for new managed domains rather than assuming either default is reliable.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment",
+      "where": "title; summary; What's changing; Scope",
       "type": "behaviour",
-      "claim": "Domain Services can populate sAMAccountName from onPremisesSamAccountName in Microsoft Entra ID.",
+      "claim": "Enhanced synchronisation populates sAMAccountName from onPremisesSamAccountName in Microsoft Entra ID for hybrid users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "This feature allows sAMAccountName to be populated from the onPremisesSamAccountName attribute in Microsoft Entra ID.",
+      "quote": "Microsoft Entra Domain Services sources sAMAccountName from onPremisesSamAccountName in Microsoft Entra ID for hybrid users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "summary; What's changing; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "Existing managed domains retain current behaviour until an administrator enables enhanced synchronisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
+      "quote": "Existing managed domains continue to use the current behavior until an administrator enables sAMAccountName synchronization from on-premises.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Enabling the setting changes the name source and updates existing hybrid users during synchronisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
+      "quote": "Enabling the setting changes the sAMAccountName source for existing hybrid users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: licensing.model; summary; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature is included within eligible Enterprise or Premium Domain Services SKUs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
+      "quote": "An Enterprise or Premium SKU. The feature is not available with the Standard SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature is not available with the Standard SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
+      "quote": "The feature is not available with the Standard SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The feature's Learn page names no separate charge for enhanced sAMAccountName synchronisation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Entra Domain Services enhanced sAMAccountName synchronization pricing separate charge Enterprise Premium. Read security-account-name in full and the licensing, FAQs and administration-concepts pages; the feature page names SKU prerequisites, not a separate charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The overall default is unknown because Microsoft publishes conflicting defaults for new managed domains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
+      "quote": "For new managed domain deployments, enhanced synchronization is enabled by default. / For new domain deployments, samaccountName will need to be enabled, by default it is disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "sAMAccountName stores the legacy logon name in Active Directory.",
+      "claim": "sAMAccountName stores the legacy logon name from Active Directory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
       "quote": "The security account manager account name (sAMAccountName) attribute stores a user’s legacy logon name in Active Directory Domain Services",
@@ -53,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 9,
       "where": "What's changing; Scope; Open questions",
       "type": "availability",
-      "claim": "Microsoft Learn describes the feature as public preview.",
+      "claim": "Microsoft Learn describes the enhanced synchronisation feature as public preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
       "quote": "Enhanced support for synchronizing the security account manager account name (sAMAccountName) with Microsoft Entra Domain Services is now in public preview.",
@@ -64,73 +124,40 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "When the setting is disabled, mailNickname is a source for generated sAMAccountName.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "Setting disabled: Microsoft Entra Domain Services generates sAMAccountName from mailNickname or the user principal name prefix.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "When the setting is disabled, the user principal name prefix is an alternative source for generated sAMAccountName.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "Setting disabled: Microsoft Entra Domain Services generates sAMAccountName from mailNickname or the user principal name prefix.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Disabled-setting generation truncates values when needed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "Truncation and de-duplication are applied when needed to meet legacy constraints.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Disabled-setting generation de-duplicates values when needed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "Truncation and de-duplication are applied when needed to meet legacy constraints.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing; Why it matters; Scope",
-      "type": "behaviour",
-      "claim": "Enabling the setting sources hybrid users' sAMAccountName from onPremisesSamAccountName.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "Setting enabled: Microsoft Entra Domain Services sources sAMAccountName from onPremisesSamAccountName in Microsoft Entra ID for hybrid users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "Enabling the setting updates existing hybrid users during synchronisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "Existing hybrid users are updated during synchronization.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "With the setting disabled, Domain Services generates sAMAccountName from mailNickname or the user principal name prefix.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
+      "quote": "Setting disabled: Microsoft Entra Domain Services generates sAMAccountName from mailNickname or the user principal name prefix.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Generated names are truncated when needed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
+      "quote": "Truncation and de-duplication are applied when needed to meet legacy constraints.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Generated names are de-duplicated when needed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
+      "quote": "Truncation and de-duplication are applied when needed to meet legacy constraints.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "What's changing; Scope",
       "type": "behaviour",
       "claim": "Cloud-only users without onPremisesSamAccountName continue to use mailNickname-based generation.",
@@ -141,21 +168,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "summary; What's changing; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "Existing managed domains retain current behaviour until an administrator enables the setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "Existing managed domains continue to use the current behavior until an administrator enables sAMAccountName synchronization from on-premises.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
+      "n": 14,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says enhanced synchronisation is enabled by default for new managed domains.",
+      "claim": "The roadmap description says enhanced synchronisation is enabled by default for new managed domains.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Existing managed domains can enable the new synchronization behavior, while it is enabled by default for new managed domains.",
@@ -163,29 +179,18 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Open questions",
-      "type": "default",
-      "claim": "A Learn passage says enhanced synchronisation is enabled by default for new managed domains.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "For new managed domain deployments, enhanced synchronization is enabled by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Open questions",
-      "type": "default",
-      "claim": "Another passage on the same Learn page says new deployments need enablement and are disabled by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "For new domain deployments, samaccountName will need to be enabled, by default it is disabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
+      "where": "What's changing; Open questions",
+      "type": "default",
+      "claim": "One passage on Learn says new domains are enabled by default and another says they need enablement and are disabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
+      "quote": "For new managed domain deployments, enhanced synchronization is enabled by default. / For new domain deployments, samaccountName will need to be enabled, by default it is disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -196,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview target is August CY2026.",
@@ -207,18 +212,18 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap target is November CY2026.",
+      "claim": "The roadmap target is November CY2026, not a confirmed general availability date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"November CY2026\"",
+      "quote": "\"status\": \"In development\", \"targetDate\": \"November CY2026\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -229,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 20,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists the Web platform.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -240,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 21,
       "where": "front matter: releasePhase; Scope",
       "type": "record",
-      "claim": "The record lists General Availability and Preview as release phases.",
+      "claim": "The roadmap lists General Availability and Preview as release phases.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -251,7 +256,18 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 22,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-09-01T22:59:38.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-01T22:59:38\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Applications using legacy authentication commonly expect a unique sAMAccountName.",
@@ -262,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Applications using legacy authentication commonly expect sAMAccountName to be no longer than 20 characters.",
@@ -273,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Applications using legacy authentication commonly expect sAMAccountName to be free of unsupported special characters.",
@@ -284,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Enhanced synchronisation preserves account-name consistency with on-premises Active Directory for hybrid identities.",
+      "claim": "Enhanced synchronisation preserves consistency with on-premises names for applications and scripts that depend on those values.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
       "quote": "This helps preserve account-name consistency with on-premises Active Directory and improves compatibility with applications and scripts that depend on existing sAMAccountName values.",
@@ -295,53 +311,9 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Learn advises reviewing applications, scripts, scheduled tasks and access-control configurations before enabling.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "Review applications, scripts, scheduled tasks, and access-control configurations that use sAMAccountName.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Cost and licensing; Scope",
-      "type": "applicability",
-      "claim": "The feature requires a Microsoft Entra Domain Services managed domain.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "Prerequisites\n- A Microsoft Entra Domain Services managed domain.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 27,
-      "where": "summary; licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "The feature requires the Enterprise or Premium Domain Services SKU.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "An Enterprise or Premium SKU. The feature is not available with the Standard SKU.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The feature is unavailable with the Standard SKU.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "The feature is not available with the Standard SKU.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
       "where": "Risk assessment; Scope; Governance guidance",
-      "type": "applicability",
+      "type": "behaviour",
       "claim": "Users synchronised from on-premises Active Directory must have onPremisesSamAccountName populated in Microsoft Entra ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
@@ -350,87 +322,87 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[0].note; Risk assessment; Scope; Governance guidance",
+      "n": 28,
+      "where": "Risk assessment; Scope; controls[0].note; Governance guidance",
       "type": "role",
-      "claim": "The administrator changing the setting must hold Application Administrator alongside Groups Administrator.",
+      "claim": "The administrator changing the setting must hold both Application Administrator and Groups Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
       "quote": "To change the setting, the administrator must have both the Application Administrator and Groups Administrator roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity; Governance guidance",
+      "type": "behaviour",
+      "claim": "Learn tells administrators to review applications, scripts, scheduled tasks and access-control configurations before enabling the setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
+      "quote": "Review applications, scripts, scheduled tasks, and access-control configurations that use sAMAccountName.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Learn recommends comparing representative hybrid users' Domain Services values with their source values in Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
+      "quote": "Confirm that their sAMAccountName values in Microsoft Entra Domain Services match the source values in Microsoft Entra ID.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "controls[0].note; Risk assessment; Scope; Governance guidance",
-      "type": "role",
-      "claim": "The administrator changing the setting must hold Groups Administrator alongside Application Administrator.",
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Learn recommends testing authentication for applications and scripts that depend on sAMAccountName.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "To change the setting, the administrator must have both the Application Administrator and Groups Administrator roles.",
+      "quote": "Test authentication for applications and scripts that depend on sAMAccountName.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The feature is included within an eligible Enterprise or Premium Domain Services SKU.",
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "For an unexpected value, Learn says to check the source attribute and whether enhanced synchronisation is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "An Enterprise or Premium SKU. The feature is not available with the Standard SKU.",
+      "quote": "If a user doesn’t receive the expected value, confirm that onPremisesSamAccountName is populated in Microsoft Entra ID and verify that the enhanced synchronization setting is enabled.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The feature page names no separate charge for the feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"sAMAccountName\" \"Domain Services\" \"charge\"; opened Public preview of enhanced security account manager support, Microsoft Entra licensing and Domain Services FAQs. The feature page lists SKU prerequisites but no separate charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "Domain Services is a paid service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/domain-services/faqs",
-      "quote": "Is Microsoft Entra Domain Services a paid service?\nYes. For more information, see the pricing page.",
+      "quote": "Is Microsoft Entra Domain Services a paid service? Yes. For more information, see the pricing page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Domain Services charges accrue per hour based on the SKU selected by the tenant owner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/fundamentals/licensing",
+      "quote": "Microsoft Entra Domain Services charges accrue per hour based on the SKU the tenant owner selects.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Domain Services charges accrue per hour.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/fundamentals/licensing",
-      "quote": "Microsoft Entra Domain Services charges accrue per hour based on the SKU the tenant owner selects.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Domain Services charges depend on the SKU selected by the tenant owner.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/fundamentals/licensing",
-      "quote": "Microsoft Entra Domain Services charges accrue per hour based on the SKU the tenant owner selects.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "A managed domain's SKU can be switched after the domain is created.",
+      "claim": "A managed domain's SKU can be switched after creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/domain-services/administration-concepts",
       "quote": "You select a SKU when you create the managed domain, and you can switch SKUs as your business requirements change after the managed domain is created.",
@@ -438,43 +410,32 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 36,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Microsoft directs readers to the Azure Domain Services pricing page for pricing.",
+      "claim": "Microsoft directs readers to the Azure Domain Services pricing page for prices.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/administration-concepts",
-      "quote": "For more information, see the Domain Services pricing page.",
+      "source": "https://learn.microsoft.com/entra/identity/domain-services/faqs",
+      "quote": "Yes. For more information, see the pricing page (https://azure.microsoft.com/pricing/details/active-directory-ds/).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The synchronisation setting is configured per managed domain.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "Select your managed domain.\nIn the left navigation, select Security settings.\nFor sAMAccountName synchronization from on-premises, select Enable.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[0].ui; Governance guidance; Governance controls",
+      "n": 37,
+      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls table",
       "type": "admin-path",
-      "claim": "The Microsoft Entra admin center path is Microsoft Entra Domain Services > managed domain > Security settings > sAMAccountName synchronization from on-premises > Enable.",
+      "claim": "The portal route is Microsoft Entra admin center > Microsoft Entra Domain Services > managed domain > Security settings > sAMAccountName synchronization from on-premises > Enable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "Search for and select Microsoft Entra Domain Services.\nSelect your managed domain.\nIn the left navigation, select Security settings.\nFor sAMAccountName synchronization from on-premises, select Enable.",
+      "quote": "Search for and select Microsoft Entra Domain Services. / Select your managed domain. / In the left navigation, select Security settings. / For sAMAccountName synchronization from on-premises, select Enable.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[0].api; Governance controls",
+      "n": 38,
+      "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "The preview Python SDK supports client.domain_services.begin_update(resource_group_name, domain_service_name, domain_service) to update an existing deployment using a DomainService body.",
+      "claim": "The preview SDK provides client.domain_services.begin_update(resource_group_name, domain_service_name, domain_service) to update an existing managed domain.",
       "status": "supported",
       "source": "https://learn.microsoft.com/python/api/azure-mgmt-domainservices/azure.mgmt.domainservices.operations.domainservicesoperations?view=azure-python-preview",
       "quote": "begin_update(resource_group_name: str, domain_service_name: str, domain_service: _models.DomainService, *, content_type: str = 'application/json', **kwargs: Any) -> LROPoller[_models.DomainService]",
@@ -482,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[0].note; Governance controls",
+      "n": 39,
+      "where": "controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "The preview SDK DomainService model exposes properties as DomainServiceProperties.",
+      "claim": "The SDK DomainService object exposes its domain configuration through properties.",
       "status": "supported",
       "source": "https://learn.microsoft.com/python/api/azure-mgmt-domainservices/azure.mgmt.domainservices.models.domainservice?view=azure-python-preview",
       "quote": "properties: _models.DomainServiceProperties | None",
@@ -493,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[0].note; Governance controls",
+      "n": 40,
+      "where": "controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "DomainServiceProperties exposes domain_security_settings as DomainSecuritySettings.",
+      "claim": "DomainServiceProperties exposes domain_security_settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/python/api/azure-mgmt-domainservices/azure.mgmt.domainservices.models.domainserviceproperties?view=azure-python-preview",
       "quote": "domain_security_settings: _models.DomainSecuritySettings | None",
@@ -504,21 +465,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[0].note; Governance controls",
+      "n": 41,
+      "where": "controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "The preview SDK property sync_on_prem_sam_account_name accepts Enabled to synchronise sAMAccountName from onPremisesSamAccountName.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/python/api/azure-mgmt-domainservices/azure.mgmt.domainservices.models.domainsecuritysettings?view=azure-python-preview",
-      "quote": "When enabled, the samAccountName attribute in Entra Domain Services is synchronized from the onPremisesSamAccountName attribute in Entra ID. Known values are: \"Enabled\" and \"Disabled\".",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "The preview SDK property sync_on_prem_sam_account_name accepts Disabled.",
+      "claim": "The preview SDK's sync_on_prem_sam_account_name property controls the source and accepts Enabled or Disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/python/api/azure-mgmt-domainservices/azure.mgmt.domainservices.models.domainsecuritysettings?view=azure-python-preview",
       "quote": "A flag to determine whether the SyncOnPremSamAccountName feature is active. When enabled, the samAccountName attribute in Entra Domain Services is synchronized from the onPremisesSamAccountName attribute in Entra ID. Known values are: \"Enabled\" and \"Disabled\".",
@@ -526,140 +476,63 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 42,
       "where": "Governance controls",
       "type": "command",
-      "claim": "The Microsoft.AAD/domainServices@2026-08-31-preview template reference documents properties.domainSecuritySettings.syncOnPremSamAccountName with Enabled and Disabled values.",
+      "claim": "The Microsoft.AAD/domainServices@2026-08-31-preview template documents properties.domainSecuritySettings.syncOnPremSamAccountName.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/templates/microsoft.aad/domainservices",
-      "quote": "resource symbolicname 'Microsoft.AAD/domainServices@2026-08-31-preview' = {\n... properties: {\n... domainSecuritySettings: {\n... syncOnPremSamAccountName: 'string'\n... | syncOnPremSamAccountName | ... | 'Disabled''Enabled' |",
+      "quote": "resource symbolicname 'Microsoft.AAD/domainServices@2026-08-31-preview' = { / properties: { / domainSecuritySettings: { / syncOnPremSamAccountName: 'string'",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 43,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The ARM template property accepts Enabled and Disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/templates/microsoft.aad/domainservices",
+      "quote": "syncOnPremSamAccountName | A flag to determine whether the SyncOnPremSamAccountName feature is active. When enabled, the samAccountName attribute in Entra Domain Services is synchronized from the onPremisesSamAccountName attribute in Entra ID | 'Disabled''Enabled'",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The enhanced name-source setting is configured per managed domain.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
+      "quote": "Select your managed domain. / In the left navigation, select Security settings. / For sAMAccountName synchronization from on-premises, select Enable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "The pages cited describe no per-user selection of which hybrid users switch sAMAccountName source.",
+      "claim": "The documentation describes no per-user or per-group selection of which hybrid users change sAMAccountName source.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"sAMAccountName\" \"Domain Services\" \"per-user\" \"per-group\"; \"syncOnPremSamAccountName\" \"user\" \"group\". Opened feature, template and SDK pages; scoped-sync excerpts concern overall object inclusion, not per-user source selection.",
+      "quote": "Searched: Entra Domain Services enhanced sAMAccountName synchronization disable after enabling per-user per-group new domains default. Read security-account-name, SDK models and ARM reference; scoped-sync results select objects to synchronise, not individual users' name-source behaviour.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The pages cited describe no per-group selection of which hybrid users switch sAMAccountName source.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"sAMAccountName\" \"Domain Services\" \"per-user\" \"per-group\"; \"syncOnPremSamAccountName\" \"user\" \"group\". Opened feature, template and SDK pages; group-based scoped sync selects objects, not different sAMAccountName sources within one domain.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
+      "n": 46,
       "where": "Open questions",
       "type": "absence",
-      "claim": "Learn does not describe whether an existing managed domain can revert the setting after it has been enabled.",
+      "claim": "Learn does not describe rollback after enabling the setting on an existing domain or what happens to previously generated names.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"sAMAccountName\" \"synchronization\" \"disable\" \"Domain Services\"; \"sAMAccountName\" \"existing managed domains\" \"revert\". Opened feature and SDK pages. Disabled is an accepted SDK value, but post-enable reversal on existing domains is not described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Open questions",
-      "type": "absence",
-      "claim": "Learn does not describe what happens to generated names after reversing enablement on an existing domain.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"sAMAccountName\" \"existing managed domains\" \"revert\"; \"sAMAccountName\" \"synchronization\" \"disable\" \"Domain Services\". Opened feature and SDK pages; neither specifies post-reversal name restoration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "front matter: defaultState",
-      "type": "default",
-      "claim": "The feature's unqualified default state is admin-opt-in.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "For new managed domain deployments, enhanced synchronization is enabled by default. ... For new domain deployments, samaccountName will need to be enabled, by default it is disabled.",
-      "severity": "blocker",
-      "fix": "Set defaultState to \"unknown\" because one field cannot assert admin opt-in across existing and new deployments while Microsoft's new-domain statements conflict. Retain the existing-domain opt-in statement and the explicit new-domain default conflict in What's changing and Open questions."
-    },
-    {
-      "n": 52,
-      "where": "Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Learn advises comparing representative hybrid users' Domain Services sAMAccountName values with their source values in Microsoft Entra ID.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "Select representative hybrid users whose onPremisesSamAccountName values are known.\nConfirm that their sAMAccountName values in Microsoft Entra Domain Services match the source values in Microsoft Entra ID.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Learn advises testing authentication for applications and scripts that depend on sAMAccountName after synchronisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "Plan to validate authentication and application access after synchronization completes.\nTest authentication for applications and scripts that depend on sAMAccountName.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "For an unexpected value, Learn advises confirming onPremisesSamAccountName is populated.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "If a user doesn’t receive the expected value, confirm that onPremisesSamAccountName is populated in Microsoft Entra ID and verify that the enhanced synchronization setting is enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "For an unexpected value, Learn advises checking that enhanced synchronisation is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/domain-services/security-account-name",
-      "quote": "If a user doesn’t receive the expected value, confirm that onPremisesSamAccountName is populated in Microsoft Entra ID and verify that the enhanced synchronization setting is enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "No new data source beyond the existing Microsoft Entra ID attribute is described for this change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"sAMAccountName\" \"Domain Services\" \"agent\" \"autonomous\" \"data source\". Opened the feature and SDK model pages; their documented mechanism changes the source attribute to onPremisesSamAccountName in Microsoft Entra ID.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "This change describes no agent or autonomous behaviour beyond attribute synchronisation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"sAMAccountName\" \"Domain Services\" \"agent\" \"autonomous\" \"data source\". Opened the feature and SDK model pages; they describe synchronisation of existing hybrid users, not an agent or autonomous action mechanism.",
+      "quote": "Searched: Entra Domain Services enhanced sAMAccountName synchronization disable after enabling per-user per-group new domains default. Read security-account-name and SDK/ARM settings: Enabled/Disabled are documented, but existing-domain rollback and resulting names are not.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-26T02:59:30.523Z",
+    "at": "2026-12-26T04:12:38.746Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -777,6 +650,12 @@
     {
       "date": "2026-12-18",
       "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-26",
+      "status": "held",
       "version": 3,
       "model": "gpt-6.1-sol"
     }

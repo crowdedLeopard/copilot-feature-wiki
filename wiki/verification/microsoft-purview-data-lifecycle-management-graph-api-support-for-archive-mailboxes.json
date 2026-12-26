@@ -3,7 +3,7 @@
   "roadmapId": 567313,
   "title": "Microsoft Purview: Microsoft Graph APIs for archive mailboxes as EWS retires (Worldwide)",
   "status": "verified-with-gaps",
-  "date": "2026-12-18",
+  "date": "2026-12-26",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,65 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 80,
-    "confirmed": 80,
+    "claims": 99,
+    "confirmed": 99,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 4
   },
-  "summary": "The migration deadline, archive licensing and EWS controls are supported. Minor corrections should flag the preview documentation, acknowledge conflicting import-error examples, cite the government-cloud roadmap item and remove the stale relative date.",
+  "summary": "The briefing passes: its migration deadline, controls and archiving entitlements are supported. Minor corrections should flag preview documentation and conflicting import examples, cite the government-cloud roadmap item, and remove the stale reference to today. Instruction-like text appended to fetched source responses was ignored.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
+      "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap lists this feature under Microsoft Purview.",
+      "claim": "Roadmap item 567313 is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Purview\"]",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: status; What's changing",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap target is October CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"October CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -80,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 3,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The supplied roadmap record lists Worldwide (Standard Multi-Tenant) only.",
+      "claim": "The roadmap record lists Worldwide (Standard Multi-Tenant) only.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -91,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 4,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -102,21 +69,54 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing: first paragraph",
+      "n": 5,
+      "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap describes Microsoft Graph access to the main archive mailbox.",
+      "claim": "The roadmap target is October CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Access to Archive mailboxes (Main + Auxiliary) through Microsoft Graph.",
+      "quote": "\"targetDate\": \"October CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft Purview as the product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Purview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-11-24T00:13:11.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-24T00:13:11\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing: first paragraph",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap also describes Microsoft Graph access to auxiliary archive mailboxes.",
+      "claim": "The feature adds Microsoft Graph access to main and auxiliary archive mailboxes.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Access to Archive mailboxes (Main + Auxiliary) through Microsoft Graph.",
@@ -125,9 +125,9 @@
     },
     {
       "n": 10,
-      "where": "What's changing: first paragraph",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap's goal is one seamless archive view despite data residing across auxiliary mailboxes.",
+      "claim": "The roadmap describes a single seamless archive view across multiple auxiliary mailboxes.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The goal is to give users a single, seamless Archive view, even though Archive data may physically reside across multiple auxiliary mailboxes",
@@ -136,7 +136,7 @@
     },
     {
       "n": 11,
-      "where": "What's changing: first paragraph",
+      "where": "What's changing: Message Center capabilities",
       "type": "record",
       "claim": "MC1469565 says Microsoft Graph now supports importing mailbox data.",
       "status": "supported",
@@ -147,7 +147,7 @@
     },
     {
       "n": 12,
-      "where": "What's changing: first paragraph",
+      "where": "What's changing: Message Center capabilities",
       "type": "record",
       "claim": "MC1469565 says Microsoft Graph now supports exporting mailbox data.",
       "status": "supported",
@@ -158,9 +158,20 @@
     },
     {
       "n": 13,
-      "where": "summary; What's changing: first paragraph",
+      "where": "What's changing: Message Center capabilities",
       "type": "record",
-      "claim": "MC1469565 describes archive folder management including auto-expanding archives.",
+      "claim": "MC1469565 says Microsoft Graph supports archive mailbox folder management.",
+      "status": "supported",
+      "source": "Message Center post MC1469565",
+      "quote": "Microsoft Graph APIs support archive mailbox scenarios through:- Mailbox import and export APIs- MailboxFolder APIs for folder management operations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing: Message Center capabilities",
+      "type": "record",
+      "claim": "MC1469565 includes support for auto-expanding archives.",
       "status": "supported",
       "source": "Message Center post MC1469565",
       "quote": "managing archive mailbox folders, including support for auto-expanding archives.",
@@ -168,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
       "where": "What's changing: archive redirects",
       "type": "behaviour",
       "claim": "A folder can appear in the main archive while its contents reside in an auxiliary archive.",
@@ -179,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "What's changing: archive redirects; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Accessing an auxiliary archive folder can return HTTP 308 Permanent Redirect.",
@@ -190,21 +201,21 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "What's changing: archive redirects; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "An export can return ErrorArchiveFolderMovedPermanently for items in an auxiliary archive.",
+      "claim": "Export results can contain ErrorArchiveFolderMovedPermanently for items in auxiliary archives.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/handle-archive-mailbox-redirects",
-      "quote": "some items in the response might include an ErrorArchiveFolderMovedPermanently error instead of data. This indicates that the item physically resides in an auxiliary archive mailbox.",
+      "quote": "When you export items from a mailbox that has autoexpanded archive folders, some items in the response might include an ErrorArchiveFolderMovedPermanently error instead of data.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "What's changing: archive redirects; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Importing into a folder in an auxiliary archive can return HTTP 409 Conflict identifying the target mailbox.",
+      "claim": "Importing into a folder in an auxiliary archive returns HTTP 409 Conflict identifying the target mailbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/handle-archive-mailbox-redirects",
       "quote": "When you attempt to import an item into a folder that physically resides in an auxiliary (autoexpanded) archive mailbox, you receive an HTTP 409 Conflict response that indicates the correct target mailbox.",
@@ -212,32 +223,43 @@
       "fix": "After the 409 description, add: 'Microsoft Learn gives conflicting import examples: Handle archive mailbox redirects shows HTTP 409 Conflict, while Use mailbox import and export APIs with archive mailboxes (preview) shows HTTP 308 Permanent Redirect with ErrorArchiveFolderMovedPermanently. Both instruct the app to create a new import session for the mailbox identified in the response.' Cite https://learn.microsoft.com/graph/work-with-archive-mailboxes#import-archive-mailbox-items."
     },
     {
-      "n": 18,
+      "n": 19,
       "where": "What's changing: archive redirects; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The app must retry against the mailbox identified by the response, creating a new import session for an import mismatch.",
+      "claim": "The application must retry against the response's destination and create a new import session for an import mailbox mismatch.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/handle-archive-mailbox-redirects",
-      "quote": "create a new import session targeting the mailbox ID indicated in the error message",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing: archive redirects; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Archive request paths require folder IDs rather than well-known folder names.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/handle-archive-mailbox-redirects",
-      "quote": "Well-known folder names aren't supported for archive mailboxes. Reference folders in archive mailboxes by folder ID rather than by well-known folder name.",
+      "quote": "To resolve this issue, create a new import session targeting the mailbox ID indicated in the error message",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
+      "where": "What's changing: archive redirects; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Well-known folder names are not supported for archive mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/handle-archive-mailbox-redirects",
+      "quote": "Well-known folder names aren't supported for archive mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: archive redirects; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Applications should reference archive folders by folder ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/handle-archive-mailbox-redirects",
+      "quote": "Reference folders in archive mailboxes by folder ID rather than by well-known folder name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "What's changing: second roadmap item",
       "type": "record",
-      "claim": "Roadmap item 573701 covers this archive mailbox capability for GCC, GCC High and DoD.",
+      "claim": "Roadmap item 573701 covers the same archive mailbox capability for GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "573701: \"title\": \"Microsoft Purview: Data Lifecycle Management-Graph API Support for Archive Mailboxes\"; \"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
@@ -245,7 +267,7 @@
       "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=573701 to sources with title 'Microsoft 365 Roadmap 573701' and kind 'roadmap'; it supports the government-cloud scope, status and target already stated."
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "What's changing: second roadmap item",
       "type": "record",
       "claim": "The record for roadmap item 573701 shows In development.",
@@ -256,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "What's changing: second roadmap item",
       "type": "record",
-      "claim": "The target in the record for roadmap item 573701 is December CY2026.",
+      "claim": "The record for roadmap item 573701 gives a December CY2026 target.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "573701: \"targetDate\": \"December CY2026\"",
@@ -267,32 +289,32 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing: rollout; Open questions",
-      "type": "record",
-      "claim": "MC1469565 gives a Worldwide GA rollout beginning in late October 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1469565",
-      "quote": "General Availability (Worldwide): Beginning in late October 2026",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing: rollout; Open questions",
-      "type": "record",
-      "claim": "MC1469565 expected the GA rollout to complete by early November 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1469565",
-      "quote": "expected to complete by early November 2026",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 25,
-      "where": "summary; What's changing; Why it matters; Governance guidance: Before rollout",
+      "where": "What's changing: rollout window; Open questions",
       "type": "record",
-      "claim": "Microsoft's act-by date was 1 October 2026 and has passed.",
+      "claim": "MC1469565 says Worldwide General Availability rollout begins in late October 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1469565",
+      "quote": "General Availability (Worldwide): Beginning in late October 2026 and expected to complete by early November 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing: rollout window; Open questions",
+      "type": "record",
+      "claim": "MC1469565 expects the Worldwide rollout to complete by early November 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1469565",
+      "quote": "General Availability (Worldwide): Beginning in late October 2026 and expected to complete by early November 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "summary; What's changing; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "Microsoft's act-by date in MC1469565 is 1 October 2026.",
       "status": "supported",
       "source": "Message Center post MC1469565",
       "quote": "Act by: 2026-10-01",
@@ -300,7 +322,18 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 28,
+      "where": "summary; Why it matters; Governance guidance: Before rollout",
+      "type": "date",
+      "claim": "The act-by date has passed.",
+      "status": "supported",
+      "source": "Message Center post MC1469565",
+      "quote": "Act by: 2026-10-01",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "What's changing: relative act-by date",
       "type": "date",
       "claim": "The act-by date was 54 days before the page's stated reference date of 24 November 2026.",
@@ -308,13 +341,13 @@
       "source": "Message Center post MC1469565",
       "quote": "Act by: 2026-10-01",
       "severity": "minor",
-      "fix": "Remove '(54 days before today, 24 November 2026)'. Retain the absolute act-by date and the statement that it has passed; 'today' is stale for the 18 December 2026 run."
+      "fix": "Remove '(54 days before today, 24 November 2026)'. Retain the absolute act-by date and the statement that it has passed; 'today' is stale for the 26 December 2026 run."
     },
     {
-      "n": 27,
-      "where": "What's changing; Why it matters; Governance guidance; rationale: risk",
+      "n": 30,
+      "where": "What's changing; Why it matters; Governance guidance: Before rollout; rationale: risk",
       "type": "record",
-      "claim": "MC1469565 says EWS in Exchange Online begins global disablement in October 2026.",
+      "claim": "MC1469565 says EWS in Exchange Online begins to be disabled globally in October 2026.",
       "status": "supported",
       "source": "Message Center post MC1469565",
       "quote": "Exchange Web Services (EWS) in Exchange Online will begin to be disabled globally in October 2026",
@@ -322,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing: EWS timeline",
+      "n": 31,
+      "where": "What's changing: EWS retirement",
       "type": "record",
-      "claim": "MC1469565 expects EWS to be fully disabled by April 2027.",
+      "claim": "MC1469565 expects EWS in Exchange Online to be fully disabled by April 2027.",
       "status": "supported",
       "source": "Message Center post MC1469565",
       "quote": "is expected to be fully disabled by April 2027",
@@ -333,32 +366,32 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 32,
       "where": "What's changing: parity gaps; Governance guidance: After rollout; Open questions",
       "type": "date",
-      "claim": "Learn lists Import-Export (Archive) with a Q4 CY2026 estimate.",
+      "claim": "Learn lists Import-Export (Archive) as a parity gap with a Q4 CY2026 target.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online",
-      "quote": "| Import-Export (Archive) | Export and import mailbox items in archive mailboxes in a full-fidelity format. | Q4 CY2026 |",
+      "quote": "Import-Export (Archive) | Export and import mailbox items in archive mailboxes in a full-fidelity format. | Q4 CY2026",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 33,
       "where": "What's changing: parity gaps; Governance guidance: After rollout",
       "type": "date",
-      "claim": "Learn lists In-Place Archive (Generic CRUD) with a Q4 CY2026 estimate.",
+      "claim": "Learn lists In-Place Archive (Generic CRUD) as a parity gap with a Q4 CY2026 target.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online",
-      "quote": "| In-Place Archive (Generic CRUD) | Access and manage mailbox items in an existing In-Place Archive. This capability doesn't create archive mailboxes. | Q4 CY2026 |",
+      "quote": "In-Place Archive (Generic CRUD) | Access and manage mailbox items in an existing In-Place Archive. This capability doesn't create archive mailboxes. | Q4 CY2026",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 34,
       "where": "What's changing: parity gaps",
       "type": "date",
-      "claim": "Learn qualifies its parity-gap dates as targets that might change.",
+      "claim": "Learn says its estimated parity-gap availability dates are targets that might change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online",
       "quote": "Estimated availability dates are targets and might change.",
@@ -366,21 +399,32 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 35,
       "where": "What's changing: parity gaps",
       "type": "behaviour",
       "claim": "The In-Place Archive capability does not create archive mailboxes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online",
-      "quote": "This capability doesn't create archive mailboxes.",
+      "quote": "Access and manage mailbox items in an existing In-Place Archive. This capability doesn't create archive mailboxes.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "summary; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "n": 36,
+      "where": "Why it matters; Scope; rationale: impact",
       "type": "record",
-      "claim": "Applications and scripts retaining EWS archive operations stop working after EWS is disabled and must migrate.",
+      "claim": "The affected organisations use applications, scripts or third-party solutions that rely on EWS for archive mailbox content.",
+      "status": "supported",
+      "source": "Message Center post MC1469565",
+      "quote": "Organizations that use applications, scripts, or third-party solutions that rely on EWS to access archive mailbox content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "summary; Why it matters; Risk assessment: Change & support; rationale: risk",
+      "type": "record",
+      "claim": "Applications and scripts that continue using EWS for archive operations stop functioning after EWS is disabled.",
       "status": "supported",
       "source": "Message Center post MC1469565",
       "quote": "Applications and scripts that continue to use EWS for archive mailbox operations will stop functioning after EWS is disabled.",
@@ -388,65 +432,120 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Why it matters; Scope; rationale: impact",
-      "type": "record",
-      "claim": "Affected integrations include eDiscovery, compliance and records management, data lifecycle management, backup, export and custom archive applications.",
-      "status": "supported",
-      "source": "Message Center post MC1469565",
-      "quote": "eDiscovery solutions- Compliance and records management workflows- Data lifecycle management solutions- Backup and export tools- Custom applications that access archive mailboxes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Why it matters: compliance table",
-      "type": "record",
-      "claim": "MC1469565 warns that Purview-related compliance workflows using EWS archive integrations may be interrupted.",
-      "status": "supported",
-      "source": "Message Center post MC1469565",
-      "quote": "Yes. Organizations using EWS-based integrations for eDiscovery, compliance exports, retention-related processes, or data lifecycle management that access archive mailboxes must migrate to Microsoft Graph APIs before EWS is disabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "Microsoft has not stated a default arrival or enablement state for the Graph archive capability beyond the described EWS disablement.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph archive mailbox APIs tenant enable disable switch default licensing pricing import export; read the roadmap, MC1469565, archive-mailbox guides, redirect guide and import/export overviews; no feature default stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Why it matters; Governance controls; Open questions: tenant enablement",
-      "type": "absence",
-      "claim": "No tenant-level switch specifically enabling or disabling the Graph archive APIs is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph archive mailbox APIs tenant enable disable switch default; \"archive mailboxes\" \"Graph\" \"tenant\" \"switch\". Opened archive-mailbox guides, redirect guidance and import/export overviews; none documents a feature-wide tenant switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 38,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The mailbox export APIs export items in full fidelity.",
+      "where": "Why it matters: affected workflows; Governance guidance",
+      "type": "record",
+      "claim": "MC1469565 names eDiscovery solutions as affected examples.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/mailbox-import-export-concept-overview",
-      "quote": "These items can be exported as an opaque stream in full fidelity (you can't change the export stream).",
+      "source": "Message Center post MC1469565",
+      "quote": "Examples include:- eDiscovery solutions",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
+      "where": "Why it matters: affected workflows; Governance guidance",
+      "type": "record",
+      "claim": "MC1469565 names compliance and records management workflows as affected examples.",
+      "status": "supported",
+      "source": "Message Center post MC1469565",
+      "quote": "Compliance and records management workflows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters: affected workflows",
+      "type": "record",
+      "claim": "MC1469565 names data lifecycle management solutions as affected examples.",
+      "status": "supported",
+      "source": "Message Center post MC1469565",
+      "quote": "Data lifecycle management solutions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters: affected workflows; Governance guidance",
+      "type": "record",
+      "claim": "MC1469565 names backup and export tools as affected examples.",
+      "status": "supported",
+      "source": "Message Center post MC1469565",
+      "quote": "Backup and export tools",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters: affected workflows",
+      "type": "record",
+      "claim": "MC1469565 names custom applications accessing archive mailboxes as affected examples.",
+      "status": "supported",
+      "source": "Message Center post MC1469565",
+      "quote": "Custom applications that access archive mailboxes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Why it matters: compliance table",
+      "type": "record",
+      "claim": "MC1469565 answers Yes to whether the change may interrupt Purview-related retention, eDiscovery, export or data lifecycle management capabilities.",
+      "status": "supported",
+      "source": "Message Center post MC1469565",
+      "quote": "Does this change modify, interrupt, or disable Purview-related capabilities, including retention, eDiscovery, export, or data lifecycle management workflows?Yes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The arrival default for the Graph archive mailbox capability is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Graph archive mailbox APIs tenant enablement switch default enabled licensing price meter mailbox import export'; '\"archive mailbox\" \"Graph\" \"enable\" \"default\"'. Read roadmap, MC1469565, archive guides and their prerequisites; no feature arrival default stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant-level switch specifically enabling or disabling the Graph archive APIs.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Graph archive mailbox APIs tenant enablement switch default enabled licensing price meter mailbox import export'; '\"archive mailbox\" \"Graph\" \"enable\" \"default\"'. Read archive guides, prerequisites, import/export overview, roadmap and MC1469565; no API-specific tenant switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "Microsoft states no separate consequence of inaction beyond EWS disablement itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Graph archive mailbox EWS migration vendor upgrade fees pricing no action required tenant enablement'. Read MC1469565 and EWS deprecation: integrations stop after disablement; no additional consequence for this feature stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Items can be imported into the same mailbox or a different mailbox.",
+      "claim": "Mailbox import and export APIs preserve items in full fidelity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/mailbox-import-export-concept-overview",
+      "quote": "Full-fidelity exports ensure that when you import an item back into a mailbox, Exchange recreates the item without any loss of information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Items can be imported into the same mailbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/mailbox-import-export-concept-overview",
       "quote": "Items can be imported to the same mailbox or a different one.",
@@ -454,29 +553,40 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Data exposure; Governance controls: Graph permissions",
+      "n": 49,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Items can be imported into a different mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/mailbox-import-export-concept-overview",
+      "quote": "Items can be imported to the same mailbox or a different one.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Data exposure; Governance controls",
       "type": "applicability",
       "claim": "exportItems lists MailboxItem.Export.All as an application permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/mailbox-exportitems",
-      "quote": "| Application | MailboxItem.Export.All | MailboxItem.ImportExport.All |",
+      "quote": "Application | MailboxItem.Export.All | MailboxItem.ImportExport.All",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 51,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "exportItems also lists MailboxItem.ImportExport.All as a higher-privileged application permission.",
+      "claim": "exportItems lists MailboxItem.ImportExport.All as a higher-privileged application permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/mailbox-exportitems",
-      "quote": "| Application | MailboxItem.Export.All | MailboxItem.ImportExport.All |",
+      "quote": "Application | MailboxItem.Export.All | MailboxItem.ImportExport.All",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 52,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The mailbox import and export APIs are not designed for mailbox backup and restore.",
@@ -487,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 53,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "User-agent-based EWS allow or block policies also affect REST/Graph connections.",
+      "claim": "User-Agent-based EWS blocking also affects REST connections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/client-developer/exchange-web-services/how-to-control-access-to-ews-in-exchange",
       "quote": "User Agent based blocking also impacts connections using REST/Graph API",
@@ -498,32 +608,32 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Import calls write items into archive folders.",
+      "n": 54,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "User-Agent-based EWS blocking also affects Graph connections.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/handle-archive-mailbox-redirects",
-      "quote": "When you attempt to import an item into a folder that physically resides in an auxiliary (autoexpanded) archive mailbox",
+      "source": "https://learn.microsoft.com/exchange/client-developer/exchange-web-services/how-to-control-access-to-ews-in-exchange",
+      "quote": "User Agent based blocking also impacts connections using REST/Graph API",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 55,
       "where": "Risk assessment: Change & support; Open questions: Graph version",
       "type": "behaviour",
-      "claim": "The archive redirect examples use Microsoft Graph beta endpoints.",
+      "claim": "Learn's archive redirect examples use Microsoft Graph beta endpoints.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/handle-archive-mailbox-redirects",
       "quote": "GET https://graph.microsoft.com/beta/admin/exchange/mailboxes/MBX:e0643f21@a7809c93/folders/NJWt2LeVEAAAIBDAAAAA==",
       "severity": "minor",
-      "fix": "After the beta-examples sentence, add: 'Learn labels its archive-mailbox guides as preview, and states that beta APIs are subject to change and not supported for production applications, despite the Launched roadmap status and GA rollout in MC1469565.' Cite https://learn.microsoft.com/graph/work-with-archive-mailboxes and https://learn.microsoft.com/graph/archive-mailbox-mail-api. Keep the question about GA version support."
+      "fix": "After the beta-examples sentence, add: 'Learn labels its archive-mailbox guides as preview and states that beta APIs are subject to change and not supported for production applications, despite the Launched roadmap status and GA rollout in MC1469565.' Cite https://learn.microsoft.com/graph/work-with-archive-mailboxes and https://learn.microsoft.com/graph/archive-mailbox-mail-api. Retain the question about GA version support."
     },
     {
-      "n": 46,
+      "n": 56,
       "where": "Risk assessment: Change & support; Open questions: Graph version",
       "type": "behaviour",
-      "claim": "The v1.0 import and export overview describes primary and shared mailboxes.",
+      "claim": "The v1.0 import and export reference describes primary mailbox support.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/mailbox-import-export-api-overview",
       "quote": "These APIs support access to data in users' primary mailboxes and shared mailboxes on Exchange Online.",
@@ -531,10 +641,21 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 57,
+      "where": "Risk assessment: Change & support; Open questions: Graph version",
+      "type": "behaviour",
+      "claim": "The v1.0 import and export reference describes shared mailbox support.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/mailbox-import-export-api-overview",
+      "quote": "These APIs support access to data in users' primary mailboxes and shared mailboxes on Exchange Online.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The concept overview explicitly includes archive mailboxes.",
+      "claim": "The concept overview additionally describes archive mailbox support.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/mailbox-import-export-concept-overview",
       "quote": "These APIs support access to data in users' primary, shared, and archive mailboxes on Exchange Online.",
@@ -542,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 59,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Each user accessing Exchange Online Archiving requires an Exchange Online Archiving entitlement.",
+      "claim": "Each user accessing Exchange Online Archiving requires an archiving entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
       "quote": "Each user who accesses the Exchange Online Archiving service must have an Exchange Online Archiving subscription.",
@@ -553,87 +674,87 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 60,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Exchange Online Plan 2 already includes archiving.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
-      "quote": "the following plans already include archiving and don't require Exchange Online Archiving as an add-on:  • Exchange Online Plan 2",
+      "quote": "Note that the following plans already include archiving and don't require Exchange Online Archiving as an add-on:  • Exchange Online Plan 2",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 61,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft 365 E3 already includes archiving.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
-      "quote": "the following plans already include archiving and don't require Exchange Online Archiving as an add-on:  • Exchange Online Plan 2  • Microsoft 365 Business Premium  • Microsoft 365 E3",
+      "quote": "• Exchange Online Plan 2  • Microsoft 365 Business Premium  • Microsoft 365 E3  • Microsoft 365 E5",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 62,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft 365 E5 already includes archiving.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
-      "quote": "the following plans already include archiving and don't require Exchange Online Archiving as an add-on:  • Exchange Online Plan 2  • Microsoft 365 Business Premium  • Microsoft 365 E3  • Microsoft 365 E5",
+      "quote": "• Exchange Online Plan 2  • Microsoft 365 Business Premium  • Microsoft 365 E3  • Microsoft 365 E5",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 63,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Exchange Online Archiving is available as an add-on for Exchange Online Plan 1.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
-      "quote": "Cloud-based archive and in-place hold as an add-on for the following plans",
+      "quote": "Cloud-based archive and in-place hold as an add-on for the following plans^1,2,3^: • Exchange Online Plan 1",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 64,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The mixed licensing model reflects archiving included in some plans and available as an add-on for others.",
+      "claim": "The licensing model is mixed because archiving is included in some plans and an add-on for others.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
-      "quote": "Cloud-based archive and in-place hold as an add-on for the following plans; Note that the following plans already include archiving and don't require Exchange Online Archiving as an add-on",
+      "quote": "Cloud-based archive and in-place hold as an add-on for the following plans^1,2,3^: • Exchange Online Plan 1 ... Note that the following plans already include archiving and don't require Exchange Online Archiving as an add-on:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 65,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
       "claim": "A licence specific to the Graph archive mailbox APIs is not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Graph mailbox import export API licensing price meter archive. Opened the archiving service description, mailbox import/export overviews, archive guides and Graph metering pages; no API-specific licence stated.",
+      "quote": "Searched: '\"archive\" \"mailbox\" \"Graph\" \"license\" \"metered\"'; 'Microsoft Graph archive mailbox APIs tenant enablement switch default enabled licensing price meter mailbox import export'. Read archiving service description, archive prerequisites and Graph metering pages; no API-specific licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 66,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "A price or meter specific to the Graph archive mailbox APIs is not published.",
+      "claim": "A price or meter specific to Graph archive mailbox import and export is not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Graph mailbox import export API licensing price meter archive; \"mailbox\" \"import\" \"export\" \"pricing\". Opened Graph metering overview/list, archive guides and import/export overviews; no archive API price or meter stated.",
+      "quote": "Searched: '\"archive\" \"mailbox\" \"Graph\" \"license\" \"metered\"'. Read metered-api-overview, metered-api-list, archive guides and import/export references; no mailbox import/export price or meter listed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 67,
       "where": "Cost and licensing: Graph metering",
-      "type": "cost",
-      "claim": "Standard Graph APIs within defined usage thresholds are available as part of the user licence without additional costs.",
+      "type": "licensing",
+      "claim": "Standard Microsoft Graph APIs are available as part of the user licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/metered-api-overview",
       "quote": "Access to standard APIs within the defined usage thresholds is available as part of the user license without additional costs.",
@@ -641,10 +762,21 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 68,
+      "where": "Cost and licensing: Graph metering",
+      "type": "cost",
+      "claim": "The standard-API inclusion statement is qualified by defined usage thresholds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/metered-api-overview",
+      "quote": "Access to standard APIs within the defined usage thresholds is available as part of the user license without additional costs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
       "where": "Cost and licensing: Graph metering",
       "type": "behaviour",
-      "claim": "Microsoft describes purpose-built bulk export or import endpoints as part of the high-capacity API category.",
+      "claim": "The high-capacity API category includes purpose-built bulk export or import endpoints.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/metered-api-overview",
       "quote": "This category includes purpose-built, bulk export or import endpoints and Microsoft Graph services.",
@@ -652,10 +784,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 70,
       "where": "Cost and licensing: Graph metering",
       "type": "cost",
-      "claim": "High-capacity Graph APIs might be metered.",
+      "claim": "High-capacity APIs might be metered.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/metered-api-overview",
       "quote": "These APIs might be metered and incur additional costs beyond user subscription licenses.",
@@ -663,21 +795,21 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Cost and licensing: metered list; rationale: cost",
+      "n": 71,
+      "where": "Cost and licensing: Graph metering; rationale: cost",
       "type": "cost",
-      "claim": "The Graph metered API list contains a single API, assignSensitivityLabel.",
+      "claim": "The current Graph metered list names a single API, assignSensitivityLabel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/metered-api-list",
-      "quote": "The following table lists the metered APIs and services.\n| API | Billing and license information |\n| --- | --- |\n| SharePoint and OneDrive for Business assignSensitivityLabel | $0.00185 (USD) per API call",
+      "quote": "The following table lists the metered APIs and services.\n\n| API | Billing and license information |\n| --- | --- |\n| SharePoint and OneDrive for Business assignSensitivityLabel",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Cost and licensing: metered list",
+      "n": 72,
+      "where": "Cost and licensing: Graph metering",
       "type": "cost",
-      "claim": "The published assignSensitivityLabel rate is $0.00185 USD per API call.",
+      "claim": "assignSensitivityLabel costs $0.00185 USD per API call.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/metered-api-list",
       "quote": "$0.00185 (USD) per API call",
@@ -685,21 +817,32 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Cost and licensing: API category",
+      "n": 73,
+      "where": "Cost and licensing: Graph metering",
       "type": "absence",
-      "claim": "The cited pages do not explicitly classify the mailbox import and export APIs into a metering category.",
+      "claim": "The cited metering pages do not classify mailbox import and export APIs into a metering category.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Graph mailbox import export API licensing price meter archive. Read metered-api-overview, metered-api-list, mailbox-import-export-concept-overview and mailbox-import-export-api-overview; none assigns these APIs a named metering category.",
+      "quote": "Searched: '\"archive\" \"mailbox\" \"Graph\" \"license\" \"metered\"'. Read metered-api-overview and metered-api-list in full: category descriptions and assignSensitivityLabel are given, but mailbox import/export is not classified.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 74,
+      "where": "Cost and licensing: indirect costs",
+      "type": "absence",
+      "claim": "Microsoft has not addressed vendor upgrade fees for this archive API migration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Graph archive mailbox EWS migration vendor upgrade fees pricing no action required tenant enablement'. Read MC1469565, EWS migration/deprecation text, archive guides and metering pages; vendor migration coordination is advised but no vendor upgrade fees are stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
       "where": "Cost and licensing; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "MC1469565 names EWS Analyzer as a migration resource.",
+      "claim": "MC1469565 names EWS Analyzer and migration tools.",
       "status": "supported",
       "source": "Message Center post MC1469565",
       "quote": "EWS Analyzer and migration tools: https://aka.ms/ewsTools",
@@ -707,87 +850,32 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Cost and licensing",
-      "type": "record",
-      "claim": "MC1469565 names an AI-assisted migration tutorial.",
-      "status": "supported",
-      "source": "Message Center post MC1469565",
-      "quote": "AI-assisted migration tutorial: https://aka.ms/ewsToolsAITutorial",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Scope: API cloud availability",
-      "type": "availability",
-      "claim": "List folders marks US Government L4, US Government L5 (DOD) and China operated by 21Vianet unavailable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/mailbox-list-folders",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ❌ | ❌ | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Scope: API cloud availability",
-      "type": "availability",
-      "claim": "exportItems marks US Government L4, US Government L5 (DOD) and China operated by 21Vianet unavailable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/mailbox-exportitems",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ❌ | ❌ | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Scope: services",
-      "type": "record",
-      "claim": "MC1469565 names Microsoft Purview, Exchange Online and Microsoft Graph as the platforms and services concerned.",
-      "status": "supported",
-      "source": "Message Center post MC1469565",
-      "quote": "Microsoft Purview- Exchange Online- Microsoft Graph",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Scope: permissions",
-      "type": "applicability",
-      "claim": "The mailbox APIs support application and delegated permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/mailbox-exportitems",
-      "quote": "| Delegated (work or school account) | MailboxItem.Export | MailboxItem.ImportExport |\n| Delegated (personal Microsoft account) | Not supported. | Not supported. |\n| Application | MailboxItem.Export.All | MailboxItem.ImportExport.All |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[0].ui; Governance controls: usage report",
+      "n": 76,
+      "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
       "claim": "The EWS usage report is at Microsoft 365 admin center > Reports > Usage > Reports > Exchange > EWS usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/ews-usage",
-      "quote": "In the navigation menu, select Reports. If you don't see Reports, select Show all, and then select Reports.\nSelect Usage.\nOn the Usage page, under Reports, select Exchange.\nOn the report page, select the EWS usage tab.",
+      "quote": "In the navigation menu, select Reports. If you don't see Reports, select Show all, and then select Reports.\n3. Select Usage.\n4. On the Usage page, under Reports, select Exchange.\n5. On the report page, select the EWS usage tab.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
-      "where": "controls[0].api; controls[0].note",
+      "n": 77,
+      "where": "controls[0].api; Governance controls table",
       "type": "absence",
-      "claim": "No equivalent EWS usage report API is documented in the Graph usage report references.",
+      "claim": "An API or PowerShell equivalent for the EWS usage report is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: EWS usage report API PowerShell Microsoft Graph usage reporting automation; \"EWS\" \"usage\" \"report\" \"API\"; \"EWS usage report\" automation PowerShell. Opened EWS usage, Graph report and beta reportRoot references; reportRoot has no EWS entry.",
+      "quote": "Searched: 'Exchange EWS usage report Microsoft Graph API PowerShell get EWS usage reporting'; 'Microsoft Graph EWS usage report getEwsUsage reports beta Exchange PowerShell automation'. Read EWS report and Graph report resources; results describe other usage reports, not this report's API.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
+      "n": 78,
       "where": "controls[0].note; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The EWS usage report identifies SOAP actions by application ID.",
+      "claim": "The read-only EWS usage report shows SOAP actions per application ID across the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/ews-usage",
       "quote": "The following table provides a breakdown of the EWS usage per SOAP action by each active application in your tenant during the selected period.",
@@ -795,10 +883,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 79,
       "where": "controls[0].note; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "EWS report usage data is collected and aggregated weekly.",
+      "claim": "EWS usage data is collected and aggregated weekly.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/ews-usage",
       "quote": "Usage data is collected and aggregated weekly, not daily.",
@@ -806,7 +894,7 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 80,
       "where": "controls[0].note; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "EWS usage can take up to 10 days to appear in the report.",
@@ -817,32 +905,43 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "controls[1].ui; Governance controls: EWS blocking",
+      "n": 81,
+      "where": "controls[0].note; Governance controls table",
+      "type": "absence",
+      "claim": "Learn's Graph usage-report list has no EWS report.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Graph EWS usage report getEwsUsage reports beta Exchange PowerShell automation'. Read https://learn.microsoft.com/graph/api/resources/report and the reports overview search excerpt; neither list includes an EWS report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The EWS blocking control is at Microsoft 365 admin center > Show all > Settings > Org Settings > Security and Privacy > Baseline Security Mode > Authentication > Disable organization-wide access to Exchange Web Services (EWS).",
+      "claim": "Organisation-wide EWS blocking is at Microsoft 365 admin center > Show all > Settings > Org Settings > Security and Privacy > Baseline Security Mode > Authentication > Disable organization-wide access to Exchange Web Services (EWS).",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/baseline-security-mode/baseline-security-mode-settings",
-      "quote": "select ... Show all, and then select Settings to expand it.\nUnder Settings, select Org Settings.\nselect the Security and Privacy tab.\nselect Baseline Security Mode.\n## Authentication\nDisable organization-wide access to Exchange Web Services (EWS)",
+      "quote": "In the Security and Privacy tab, select Baseline Security Mode.\n\n## Settings\n\n# [Authentication](#tab/authentication) ... Disable organization-wide access to Exchange Web Services (EWS)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
-      "where": "controls[1].api; Governance controls: EWS blocking",
+      "n": 83,
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "Set-OrganizationConfig -EwsEnabled $false blocks the organisation from using EWS.",
+      "claim": "Set-OrganizationConfig -EwsEnabled $false blocks the entire organisation from using EWS.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/client-developer/exchange-web-services/how-to-control-access-to-ews-in-exchange",
-      "quote": "| Block the entire organization from using EWS. | Set-OrganizationConfig -EwsEnabled:$false",
+      "quote": "Block the entire organization from using EWS. | Set-OrganizationConfig -EwsEnabled:$false",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
-      "where": "controls[1].note; Governance controls: roles",
+      "n": 84,
+      "where": "controls[1].note; Governance controls",
       "type": "role",
-      "claim": "Configuring the Microsoft 365 admin center EWS blocking setting requires Exchange Administrator or Global Administrator.",
+      "claim": "Configuring the Microsoft 365 admin center EWS-blocking setting requires Exchange Administrator or Global Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/baseline-security-mode/block-access-exchange-web-services",
       "quote": "You need to be a member of the Exchange Administrator role or Global Administrator to be able to configure this setting.",
@@ -850,21 +949,10 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "Governance controls: conflicting EWS guidance",
-      "type": "behaviour",
-      "claim": "The control-access page says organisation-wide EWS disablement also disables per-user overrides.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/client-developer/exchange-web-services/how-to-control-access-to-ews-in-exchange",
-      "quote": "Disabling EWS in the organization also disables per-user EWS overrides.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "controls[1].note; Governance controls: EwsEnabled timing",
+      "n": 85,
+      "where": "controls[1].note; Governance controls",
       "type": "date",
-      "claim": "Learn says EwsEnabled behaviour changes in October 2026.",
+      "claim": "Learn says the EwsEnabled parameter's operation changes in October 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/client-developer/exchange-web-services/how-to-control-access-to-ews-in-exchange",
       "quote": "The way the EWSEnabled parameter operates will change in October 2026 due to the EWS Deprecation.",
@@ -872,10 +960,21 @@
       "fix": null
     },
     {
-      "n": 78,
-      "where": "Governance controls: conflicting EWS guidance",
+      "n": 86,
+      "where": "Governance controls: per-user overrides",
       "type": "behaviour",
-      "claim": "The Baseline Security Mode EWS page instead says exceptions for users or workloads can still be allowed.",
+      "claim": "The EWS control-access page says organisation-wide disablement also disables per-user EWS overrides.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/client-developer/exchange-web-services/how-to-control-access-to-ews-in-exchange",
+      "quote": "Disabling EWS in the organization also disables per-user EWS overrides.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Governance controls: conflicting exceptions guidance",
+      "type": "behaviour",
+      "claim": "The Baseline Security Mode EWS page instead says exceptions can still be allowed for specific users or workloads using Exchange Online PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/baseline-security-mode/block-access-exchange-web-services",
       "quote": "You can still allow exceptions for specific users or workloads using Exchange Online PowerShell.",
@@ -883,21 +982,131 @@
       "fix": null
     },
     {
-      "n": 79,
+      "n": 88,
+      "where": "Governance controls: readiness testing",
+      "type": "applicability",
+      "claim": "Disabling EWS prevents an unmigrated EWS archive integration from working.",
+      "status": "supported",
+      "source": "Message Center post MC1469565",
+      "quote": "Applications and scripts that continue to use EWS for archive mailbox operations will stop functioning after EWS is disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
       "where": "Governance controls: Graph permissions",
       "type": "applicability",
       "claim": "List folders lists MailboxFolder.Read.All as an application permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/mailbox-list-folders",
-      "quote": "| Application | MailboxFolder.Read.All | MailboxFolder.ReadWrite.All |",
+      "quote": "Application | MailboxFolder.Read.All | MailboxFolder.ReadWrite.All",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
+      "n": 90,
+      "where": "Governance controls: Graph permissions",
+      "type": "applicability",
+      "claim": "Application access to these Graph mailbox operations is governed by the permissions on each API reference page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/mailbox-exportitems",
+      "quote": "Choose the permission or permissions marked as least privileged for this API. Use a higher privileged permission or permissions only if your app requires it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Scope: permission types",
+      "type": "behaviour",
+      "claim": "The mailbox APIs support delegated work-or-school permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/mailbox-exportitems",
+      "quote": "Delegated (work or school account) | MailboxItem.Export | MailboxItem.ImportExport",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "Scope: permission types",
+      "type": "behaviour",
+      "claim": "The mailbox APIs support application permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/mailbox-exportitems",
+      "quote": "Application | MailboxItem.Export.All | MailboxItem.ImportExport.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Scope: export API national clouds",
+      "type": "availability",
+      "claim": "The exportItems reference marks US Government L4, US Government L5 (DOD) and China operated by 21Vianet unavailable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/mailbox-exportitems",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ❌ | ❌ | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Scope: folder API national clouds",
+      "type": "availability",
+      "claim": "The List folders reference marks US Government L4, US Government L5 (DOD) and China operated by 21Vianet unavailable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/mailbox-list-folders",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ❌ | ❌ | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
+      "where": "Scope: services named in Message Center",
+      "type": "record",
+      "claim": "MC1469565 names Microsoft Purview among the platforms and services.",
+      "status": "supported",
+      "source": "Message Center post MC1469565",
+      "quote": "Platforms and services- Microsoft Purview- Exchange Online- Microsoft Graph",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 96,
+      "where": "Scope: services named in Message Center",
+      "type": "record",
+      "claim": "MC1469565 names Exchange Online among the platforms and services.",
+      "status": "supported",
+      "source": "Message Center post MC1469565",
+      "quote": "Platforms and services- Microsoft Purview- Exchange Online- Microsoft Graph",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 97,
+      "where": "Scope: services named in Message Center",
+      "type": "record",
+      "claim": "MC1469565 names Microsoft Graph among the platforms and services.",
+      "status": "supported",
+      "source": "Message Center post MC1469565",
+      "quote": "Platforms and services- Microsoft Purview- Exchange Online- Microsoft Graph",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 98,
+      "where": "Cost and licensing; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "MC1469565 names an AI-assisted EWS migration tutorial.",
+      "status": "supported",
+      "source": "Message Center post MC1469565",
+      "quote": "AI-assisted migration tutorial: https://aka.ms/ewsToolsAITutorial",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 99,
       "where": "Governance guidance: Before rollout",
       "type": "record",
-      "claim": "MC1469565 names the EWS-to-Microsoft Graph API mapping as a migration resource.",
+      "claim": "MC1469565 names EWS-to-Microsoft Graph API mappings.",
       "status": "supported",
       "source": "Message Center post MC1469565",
       "quote": "EWS-to-Microsoft Graph API mappings: https://aka.ms/ews2graphMap",
@@ -906,12 +1115,12 @@
     }
   ],
   "precheck": {
-    "at": "2026-12-18T07:57:39.307Z",
+    "at": "2026-12-26T04:12:40.827Z",
     "summary": {
       "links": 16,
-      "unreachable": 11,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -924,13 +1133,13 @@
       },
       {
         "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/handle-archive-mailbox-redirects",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/mailbox-import-export-concept-overview",
@@ -939,43 +1148,43 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/mailbox-import-export-api-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/mailbox-exportitems",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/mailbox-list-folders",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/metered-api-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/metered-api-list",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/ews-usage",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/baseline-security-mode/baseline-security-mode-settings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/baseline-security-mode/block-access-exchange-web-services",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/exchange/client-developer/exchange-web-services/how-to-control-access-to-ews-in-exchange",
@@ -984,8 +1193,8 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/report",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
@@ -1004,7 +1213,7 @@
         "side": "ui",
         "governs": "Which applications still call EWS (usage report)",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/ews-usage",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Reports",
           "Usage",
@@ -1012,20 +1221,14 @@
           "Exchange",
           "EWS usage"
         ],
-        "missing": [
-          "Reports",
-          "Usage",
-          "Reports",
-          "Exchange",
-          "EWS usage"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether the organisation can use EWS",
         "docs": "https://learn.microsoft.com/microsoft-365/baseline-security-mode/baseline-security-mode-settings",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Show all",
           "Settings",
@@ -1035,15 +1238,7 @@
           "Authentication",
           "Disable organization-wide access to Exchange Web Services"
         ],
-        "missing": [
-          "Show all",
-          "Settings",
-          "Org Settings",
-          "Security and Privacy",
-          "Baseline Security Mode",
-          "Authentication",
-          "Disable organization-wide access to Exchange Web Services"
-        ]
+        "missing": []
       },
       {
         "index": 1,
@@ -1078,6 +1273,12 @@
     },
     {
       "date": "2026-12-04",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-18",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"
