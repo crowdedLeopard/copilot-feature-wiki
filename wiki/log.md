@@ -3306,3 +3306,12 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-26 lint: 1961 briefings ok, 0 errors (0 quarantined), 29 warnings, 2474 notes; 2072 checked, 0 awaiting correction, 15 held
 - 2026-12-26 index: 1941 briefings, 20 archived, 111 concepts indexed
 - 2026-12-26 digest: 2026-w52 written (168 updated briefings)
+- 2026-12-26 message-center: 832 posts read (federated credential (GitHub Actions OIDC)), 577 in scope and published, 0 new, 0 changed, 232 outside the topics, 23 withheld by the tenant screen (12 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 5 guid); 805 in the ledger, 25 with an act-by date ahead (4s)
+- 2026-12-26 ingest: 2421 roadmap items fetched, 1869 in scope, 0 new, 0 changed, 11 queued for compile (copilot-studio 4, power-platform 2, governance 2, m365-copilot 1, modern-work 2; 0 review due; 0 refresh after a Message Center post), 269 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 0 archived, 85 briefed item(s) missing from the feed (1s)
+- 2026-12-26 source watch: 800 of 4640 Microsoft pages cited by 2052 live pages re-read in 179s, 2 read for the first time, 0 changed, 3840 not reached (SOURCE_WATCH_LIMIT)
+- 2026-12-26 compile: 3 briefings written, 0 rejected by schema, 0 not reached, 3 attempted (copilot, claude-opus-5.5, 285 AI credits)
+- 2026-12-26 verify: 27 checked (8 verified, 14 verified with gaps, 5 held, 0 not reached, 5 live page(s) held on re-check (check-expired 5; blockers: absence 3, behaviour 1, command 1)) on copilot gpt-6.1-sol; 17 page(s) held in total
+- 2026-12-26 spend: 1,925 AI credits this run (285 writing, 1,640 checking); 3,729 of 15,000 today over 2 runs; next run starts when this one finishes
+- 2026-12-26 lint: 1962 briefings ok, 0 errors (0 quarantined), 144 warnings, 2670 notes; 2070 checked, 0 awaiting correction, 17 held
+- 2026-12-26 index: 1942 briefings, 20 archived, 108 concepts indexed
+- 2026-12-26 digest: 2026-w52 written (171 updated briefings)

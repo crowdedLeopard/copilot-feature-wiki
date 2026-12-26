@@ -122,16 +122,18 @@ changes:
     note: "Corrected: Scope no longer lists admin consent for WorkIQ.Read or WorkIQ.Act as a prerequisite for the people paths; the spending-policy prerequisite now applies to direct Work IQ API callers; the Copilot Studio write-operations note is marked as prerelease documentation."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 69 statements not yet confirmed"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
-  unconfirmed: 0
+  claims: 69
+  confirmed: 68
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "afb00852432dfa9f355e13da7c1eaded"
@@ -228,4 +230,10 @@ Spending policies govern credits, not data: to stop a group's direct Work IQ API
 risk: Medium. Agents can look up any colleague's full profile by email or object ID; access is limited to what the signed-in user may see, but Microsoft has not documented a UI setting or API operation specifically for blocking these three new people paths.
 cost: Variable. Work IQ API usage, including the remote MCP server, is billed in Copilot Credits through usage-based billing; Microsoft publishes a general Work IQ Tool API rate of 0.1 Copilot Credits per API call, but no billing documentation specific to the people paths.
 impact: Medium. Makers and users of agents and coding assistants connected to Work IQ MCP notice richer people answers; other users see no change.
+-->
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [unsupported, minor] rationale: impact / behaviour: Users outside the audience of Work IQ-connected agents and coding assistants see no change. | Found: Searched: Work IQ enterprise profiles /people paths rollout existing users unaffected other users no change. Read the roadmap, Work IQ overview, MCP overview and Copilot Studio Work IQ page; none states that other users see no change. | Fix: Remove '; other users see no change' from the impact rationale. Keep 'Medium. Makers and users of agents and coding assistants connected to Work IQ MCP notice richer people answers.' as the wiki's impact assessment.
 -->

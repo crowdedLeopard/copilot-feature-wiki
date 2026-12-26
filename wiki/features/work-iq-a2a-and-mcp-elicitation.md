@@ -160,15 +160,17 @@ changes:
     note: "Corrected after verification: added Learn's A2A 1.0 guidance on tasks that pause for sign-in, confirmation or input and resume, narrowed the remaining gaps to MCP, and marked the Copilot Studio page as prerelease."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 102 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
 version: 8
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 102
-  confirmed: 102
+  claims: 106
+  confirmed: 106
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -277,4 +279,10 @@ Spending policies limit who can consume credits and how much; they do not decide
 risk: Medium. A task that can stop and ask for authorisation adds a new prompt path into agent runs, and Microsoft Learn documents no control specific to it; the existing Work IQ MCP tenant policy is documented for MCP tool requests, without specifying coverage of A2A tasks or elicitation.
 cost: Variable. Work IQ API usage consumes Copilot Credits under usage-based billing; no rate or charge specific to elicitation is published.
 impact: Low. The roadmap item is aimed at A2A and MCP callers, so those who notice are developers, agent owners and the users their agents prompt; administrators see nothing unless they govern Work IQ access.
+-->
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].note; Governance controls table / applicability: The row caveats the MCP policy's elicitation coverage even though the policy governs each MCP tool request. | Found: It adds a request-time governance layer that can allow or deny specific MCP tool requests based on tenant policy. ... Applies tenant governance rules to each MCP tool request | Fix: Replace 'MCP only as documented; the page does not say it covers A2A or elicitation.' in controls[0].note and its rendered row with 'Applies to each Work IQ MCP tool request; A2A task coverage is not documented.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
 -->

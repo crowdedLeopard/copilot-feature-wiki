@@ -170,15 +170,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 112 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 110 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 108 statements not yet confirmed"
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 110
-  confirmed: 110
-  unconfirmed: 0
+  claims: 108
+  confirmed: 107
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "a8c0c5af1f8458ddd64be6a9153c82fe"
@@ -258,3 +260,12 @@ Microsoft describes the built-in **Report** button as one of the free tools from
 - Does Teams user reporting need Plan 1 or Plan 2? The Defender and Teams pages differ.
 - Which `Set-ReportSubmissionPolicy` parameter, if any, sets **Monitor reported items in Microsoft Teams** or the AIR result emails?
 - How long does Microsoft keep a submission before deleting it as no longer required?
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Why it matters / behaviour: For integrated non-Microsoft tools using mailbox-only routing, Microsoft still pulls metadata to populate the Submissions page. | Found: Searched: reporting mailbox only metadata non-Microsoft; non-Microsoft pull metadata reporting Defender; reporting mailbox pulls. Read user reported settings, submissions-admin and mdo-sec-ops-guide. They document report visibility and alerts, but not this specific metadata-pulling mechanism. | Fix: Remove 'for integrated non-Microsoft reporting tools, Microsoft still pulls metadata to populate the Submissions page and fire alerts'. The current documentation supports visibility and alerts, but does not state the metadata-pulling mechanism.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[5].ui / admin-path: Automatic AIR feedback is configured at Settings > Email & collaboration > User reported settings > Email notifications > Automatically email users the results of the investigation. | Found: In the Email notifications > Results email section, select Automatically email users the results of the investigation | Fix: Include the section heading: Settings > Email & collaboration > User reported settings > Email notifications > Results email > Automatically email users the results of the investigation. This full route is given at https://learn.microsoft.com/defender-office-365/air-user-automatic-feedback-response. | Source: https://learn.microsoft.com/defender-office-365/air-user-automatic-feedback-response
+- [supported, minor] Why it matters: non-Microsoft reporting alerts / behaviour: Integrated non-Microsoft reporting tools can cause alerts when reports arrive in the reporting mailbox. | Found: When a user reported message arrives in the reporting mailbox, Defender for Office 365 automatically generates the alert named Email reported by user as malware or phish. | Fix: To retain the supported alert fact after removing the unconfirmed mechanism, use 'When a user reported message arrives in the reporting mailbox, Defender for Office 365 automatically generates the Email reported by user as malware or phish alert.' Add https://learn.microsoft.com/defender-office-365/mdo-sec-ops-guide to sources. | Source: https://learn.microsoft.com/defender-office-365/mdo-sec-ops-guide
+-->

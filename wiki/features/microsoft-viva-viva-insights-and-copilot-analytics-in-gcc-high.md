@@ -4,7 +4,7 @@ slug: "microsoft-viva-viva-insights-and-copilot-analytics-in-gcc-high"
 roadmapId: 570428
 topic: "modern-work"
 products: ["Microsoft Viva"]
-summary: "Microsoft plans Viva Insights and Copilot Analytics for GCC High tenants. They report Copilot adoption and collaboration behaviour; Learn lists a G5 plus Copilot licence. No admin action is required yet, but plan the access and privacy settings."
+summary: "Microsoft plans Viva Insights and Copilot Analytics for GCC High tenants. They report Copilot adoption and collaboration behaviour; Learn's extra G5 requirement window has passed. No admin action is required yet, but plan the access and privacy settings."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["GCC High"]
@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "add-on"
-  notes: "Learn's environments page says Copilot Analytics in GCC-H needs a Microsoft 365 G5 licence plus a Microsoft 365 Copilot licence. Microsoft Copilot is an add-on for eligible US Government plans. A GCC High price is not published."
+  notes: "Learn says the additional G5 requirement ends during mid-November through early December 2026, after which GCC-H tenants need only standalone Copilot functionality; that window has passed. Microsoft Copilot is an add-on for eligible US Government plans. A GCC High price is not published."
 audiences: ["m365-admin","compliance","finops","change-adoption"]
 tags: ["viva-insights","analytics","adoption","m365-copilot","privacy","viva-feature-access-management","licensing","gcc-high"]
 sources:
@@ -55,8 +55,11 @@ sources:
   - title: "Microsoft Viva service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description"
     kind: "learn"
+  - title: "Microsoft Copilot"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot#feature-availability"
+    kind: "learn"
 videos: []
-related: ["microsoft-viva-insights-and-copilot-analytics-in-gcc-and-gcc-high","viva-feature-access-management","microsoft-teams-advanced-collaboration-analytics-for-gcc","usage-reports"]
+related: ["microsoft-viva-insights-and-copilot-analytics-in-gcc-and-gcc-high","viva-feature-access-management","usage-reports"]
 controls:
   - governs: "Which users and groups can open the Viva Insights web app, which hosts the Copilot Dashboard"
     scope: "tenant"
@@ -79,7 +82,7 @@ controls:
     note: "AI Administrator or Viva Insights Administrator. Default is 10 and the value must be at least five. Tenants with a Viva Insights licence use the Viva Insights privacy settings instead."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-12-02"
+updated: "2026-12-26"
 roadmapModified: "2026-09-01T22:59:38"
 changes:
   - date: "2026-11-23"
@@ -106,19 +109,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 84 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-26"
+    note: "Corrected after verification: Learn's G5 transition window for GCC-H has passed, so licensing is to be reconfirmed with Microsoft; added the Copilot service description's GCCH availability entry; removed the exclusion checklist step."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+version: 4
 verification:
-  status: "held"
-  date: "2026-12-25"
-  version: 3
+  status: "verified"
+  date: "2026-12-26"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 82
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "314b69d1d17aef1f8b26f95a23c2db4b"
+  contradicted: 0
+  attempts: 0
+  hash: "1ab136a664fa827cde20e00776a44db4"
 ---
 
 ## What's changing
@@ -127,13 +134,13 @@ The roadmap item states that Microsoft Viva Insights and Copilot Analytics are c
 
 Microsoft Learn already has a feature table for GCC High, which it abbreviates GCC-H. It lists the Copilot Dashboard Adoption, Impact and Learning pages as available, with partial support for some adoption metrics; Copilot Chat metrics are listed as supported. It lists the Agent Dashboard, the Consumption Dashboard and metric exports as not supported in GCC-H. The advanced analysis features (Create analysis, Reports page, Data hub) are listed as supported, and Publish reports as partial. The page says it reflects availability known at the time of publication.
 
-Two Microsoft pages disagree. The Learn overview of Copilot in Viva says the Microsoft Copilot Dashboard is currently not available for Microsoft's U.S. Government clouds, while the environments table lists its Adoption and Impact pages as available in GCC-H. This briefing reports both; the roadmap item is still In development, so check your tenant before telling leaders the dashboards are live.
+Microsoft pages disagree. The Learn overview of Copilot in Viva says the Microsoft Copilot Dashboard is currently not available for Microsoft's U.S. Government clouds, while the environments table lists its Adoption and Impact pages as available in GCC-H. The [Microsoft Copilot service description](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot#feature-availability) also lists Copilot Analytics in Viva Insights as not currently available in GCCH. This briefing reports both; the roadmap item is still In development, so check your tenant before telling leaders the dashboards are live.
 
 ## Why it matters
 
 For a GCC High service owner this adds a way to measure Copilot adoption and to analyse collaboration behaviour, which means employee-level activity data starts feeding aggregated reports. Learn says all employees with a Microsoft Copilot licence are automatically assigned a Viva Insights service plan and become part of the measured population, so licensing a user for Copilot also decides who is measured.
 
-Learn says the Viva Insights web app is on by default; it does not specify the arrival mechanics of this GCC High roadmap item. Settle the privacy settings and who may open the web app before the dashboards appear, and confirm the licence position, because Learn gives a G5 requirement that is due to change in mid-November to early December 2026.
+Learn says the Viva Insights web app is on by default; it does not specify the arrival mechanics of this GCC High roadmap item. Settle the privacy settings and who may open the web app before the dashboards appear, and confirm the licence position: Microsoft's published mid-November through early December 2026 transition window has passed; reconfirm your tenant's post-transition licensing with Microsoft.
 
 ## Risk assessment
 
@@ -150,11 +157,11 @@ Learn says the Viva Insights web app is on by default; it does not specify the a
 
 **Change & support**
 - GCC-H support is partial in Learn's table, and the roadmap target month has passed with the item still In development. Expect questions from leaders about missing pages such as the Agent Dashboard.
-- Learn's G5 requirement changes from mid-November to early December 2026, so licence advice given now can date quickly.
+- Microsoft's published mid-November through early December 2026 transition window for the G5 requirement has passed; reconfirm your tenant's post-transition licensing with Microsoft.
 
 ## Cost and licensing
 
-Learn's environments page says that to access Copilot Analytics features in GCC-H, a tenant needs a Microsoft 365 G5 licence in addition to a Microsoft 365 Copilot licence. It adds that after mid-November through early December 2026 the tenant will not need a G5 licence and will need only standalone Copilot functionality. Microsoft's Copilot licence options page says Microsoft Copilot is available as an add-on for eligible commercial, US Government and education subscription plans.
+Learn says the additional G5 requirement ends during mid-November through early December 2026, after which GCC-H tenants need only standalone Copilot functionality. That published window has passed; confirm your tenant's post-transition licensing with Microsoft. Microsoft's Copilot licence options page says Microsoft Copilot is available as an add-on for eligible commercial, US Government and education subscription plans.
 
 The Viva Insights environment requirements page says at least 50 assigned Viva Insights licences are required to access advanced analysis and the Microsoft Copilot Dashboard, and that Microsoft Copilot plans include a Viva Insights service plan for each employee with a Copilot licence. The Copilot Dashboard page, in contrast, says a minimum of 50 assigned Viva Insights licences, or one assigned Copilot licence, is required for data processing to start. The Microsoft Viva service description says the Microsoft Copilot Dashboard and Advanced Copilot Reporting comes with Microsoft 365 Copilot or 10 Insights licences. Check these against your licence counts.
 
@@ -169,10 +176,9 @@ What is available differs by feature: see the GCC-H column of Learn's supported 
 ## Governance guidance
 
 ### Before rollout
-- Check your tenant's licences against Learn's GCC-H requirement (Microsoft 365 G5 plus a Microsoft 365 Copilot licence) and the conflicting published licence thresholds, and ask your Microsoft account team for pricing. Finance owns this.
+- Check your tenant's licences against Learn's GCC-H note, which says the additional G5 requirement ends during mid-November through early December 2026, after which GCC-H tenants need only standalone Copilot functionality. That published window has passed; confirm your tenant's post-transition licensing with Microsoft, check the conflicting published licence thresholds, and ask your Microsoft account team for pricing. Finance owns this.
 - Decide who should open the Viva Insights web app and plan the user and group policy (first controls row).
 - Agree a minimum group size above the default of 10 if your organisation has small teams (second controls row).
-- Confirm with Microsoft how users can be excluded in GCC High.
 
 ### At rollout
 - Confirm in the Microsoft 365 admin center whether the Viva Insights web app is available to your users, and check the supported environments table for the features you intend to promise.
@@ -182,7 +188,7 @@ What is available differs by feature: see the GCC-H column of Learn's supported 
 ### After rollout
 - Review who holds access to the web app.
 - Re-read the supported environments page and Message center after each change, because Microsoft says recently released capabilities might not yet be reflected there.
-- Reconfirm licences once Microsoft's G5 requirement lapses in mid-November to early December 2026.
+- Reconfirm your tenant's post-transition licensing with Microsoft: Microsoft's published mid-November through early December 2026 transition window has passed.
 
 ## Governance controls
 
@@ -206,20 +212,10 @@ The settings page also describes a unified exclusion list managed with VFAM or P
 - Which Copilot Dashboard pages will move from Partial or No to Yes in GCC-H, and when? Watch the supported environments page.
 - Will the Learn pages that say the Copilot Dashboard is unavailable in U.S. Government clouds be updated to match the environments table?
 - Which supported controls replace VFAM access policies in GCC High?
-- What will Copilot Analytics cost a GCC High tenant once the G5 requirement lapses? Contact your account team.
+- What does Copilot Analytics cost our GCC High tenant under post-transition licensing? Contact your account team.
 
 <!-- rationale
 risk: Medium. The dashboards analyse employee collaboration and Copilot usage data, but VFAM access and exclusion-list policies are documented as unavailable in GCC High; Microsoft has not stated how the features arrive in GCC High.
-cost: Medium. Learn says GCC High tenants need a Microsoft 365 G5 licence plus a Microsoft 365 Copilot licence for Copilot Analytics, with the G5 requirement due to end mid-November to early December 2026; no price is published on the pages read.
+cost: Medium. Learn says the additional G5 requirement for Copilot Analytics in GCC-H ends during mid-November through early December 2026, after which GCC-H tenants need only standalone Copilot functionality; that window has passed, and no price is published.
 impact: Medium. Leaders, analysts and admins use the dashboards, while Copilot-licensed employees become part of the measured population; most other users do not see a change.
--->
-
-<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary; licensing.notes; Cost and licensing; Governance guidance: Before rollout; rationale: cost / licensing: Administrators should currently plan for a Microsoft 365 G5 license in addition to Microsoft 365 Copilot to access Copilot Analytics in GCC-H. | Found: After mid-November through early December 2026, your tenant won't need a G5 license and will only need standalone Copilot functionality. | Fix: Replace the current-tense G5 requirement in the summary, licensing notes, Cost and licensing, the Before rollout license check and cost rationale with: 'Learn says the additional G5 requirement ends during mid-November through early December 2026, after which GCC-H tenants need only standalone Copilot functionality. That published window has passed; confirm your tenant's post-transition licensing with Microsoft.' Preserve the add-on model and the separately attributed conflicting license thresholds. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Two Microsoft pages disagree / availability: Microsoft's published dashboard availability statements disagree with the environments table. | Found: | Feature | Commercial/Worldwide | GCC | GCCH | DoD | | Copilot Analytics in Viva Insights | Yes | Yes | Not currently available | Not currently available | | Fix: Add this sentence to the existing documentation-disagreement paragraph: 'The Microsoft Copilot service description also lists Copilot Analytics in Viva Insights as not currently available in GCCH.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot#feature-availability and add that URL to sources. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot#feature-availability
-- [supported, minor] Why it matters; Risk assessment: Change & support; Governance guidance: After rollout; Open questions / date: Learn gives mid-November through early December 2026 as the window for removing the G5 requirement, which the briefing describes as still ahead. | Found: After mid-November through early December 2026, your tenant won't need a G5 license and will only need standalone Copilot functionality. | Fix: Replace 'due to change', 'changes', 'once ... lapses' and equivalent future-tense wording about the G5 transition with: 'Microsoft's published mid-November through early December 2026 transition window has passed; reconfirm your tenant's post-transition licensing with Microsoft.' In Open questions, replace the cost question with 'What does Copilot Analytics cost our GCC High tenant under post-transition licensing? Contact your account team.' | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks readers to check user exclusion, but the controls table has no exclusion-list row. | Found: Confirm with Microsoft how users can be excluded in GCC High. its path is not given there, so it has no row here. | Fix: Remove the Before rollout bullet 'Confirm with Microsoft how users can be excluded in GCC High.' Keep the existing exclusion-list discussion and Open questions; do not add a controls row.
 -->

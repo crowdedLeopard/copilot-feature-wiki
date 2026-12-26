@@ -152,14 +152,16 @@ changes:
     note: "Corrected: purchase rows now give the CSP Partner Center cart checkout call; Places occupancy reports now described as building-level eligibility, not a per-room licence; portal role path completed; CSP Single Space question replaced."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 108 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 114 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 108
-  confirmed: 108
+  claims: 114
+  confirmed: 114
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -244,8 +246,9 @@ BYOD room usage reports require a licensed room account; the bookable desks page
 - Will desk usage reports in the Pro Management portal require a Shared Space licence when they leave preview?
 - What happens to existing desk bookings and collected analytics when a licence is removed from a desk or room?
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: Places occupancy reports / licensing: Once a building qualifies, occupancy reports cover all its rooms, desk pools and desks without a separate space licence on each. | Found: When a building meets these requirements, occupancy reports work for all rooms, desk pools, and desks in that building. Rooms and desks don't need their own space license for occupancy reports. | Fix: After the occupancy-report sentence, add: "The desk purchase guide gives different guidance: it says each desk needs exactly one licence to unlock reservation, auto-release/check-in and analytics." The conflicting passage is under "Step 3. Assigning licenses to desks" at https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
+- [supported, minor] Why it matters / licensing: In a qualifying building, occupancy reports cover rooms, desk pools and desks without a separate space licence on each. | Found: When a building meets these requirements, occupancy reports work for all rooms, desk pools, and desks in that building. Rooms and desks don't need their own space license for occupancy reports. | Fix: After the occupancy-report sentence, add: "The desk purchase guide gives different guidance: it says each desk needs exactly one licence to unlock reservation, auto-release/check-in and analytics." Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks, under "Step 3. Assigning licenses to desks". | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
+- [supported, minor] controls[1].ui / admin-path: The paid purchase route is Microsoft 365 admin center > Billing > Purchase services > Purchase from Microsoft > View products > Collaboration and communication > Microsoft Teams Shared Space > Details. | Found: go to Billing > Purchase services. ... Purchase from Microsoft ... View products. ... Collaboration and communication filter. ... Microsoft Teams Shared Space ... Details. ... Enter the number of licenses you need and the billing frequency. | Fix: Keep the documented path and add to controls[1].note: "After Details, enter the number of licences needed and the billing frequency, then select Buy." Repeat that note in the rendered row. The current path stops on the correct product page before setting the purchase quantity. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license
 -->

@@ -105,15 +105,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -209,8 +211,8 @@ cost: Variable. Work IQ API usage consumes Copilot Credits per Microsoft Learn; 
 impact: Medium. Developers, makers and the users of their agents would notice different skills being applied; the roadmap lists the Developer platform.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: user-availability row / admin-path: User availability is configured at Microsoft 365 admin center > Agents > Tools > Plugins > plugin > Users. | Found: Select Agents > Tools > Plugins. Select the plugin that you want to manage. Open Users, and then choose one of the following availability options: All users; No users; Specific users and groups. | Fix: In controls[1].ui.path and the matching rendered table cell, use 'Agents > Tools > Plugins > plugin > Users > All users / No users / Specific users and groups'. The current route reaches the correct page but stops before its availability options, documented at https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
+- [supported, minor] controls[1].ui; Governance controls: user-availability row / admin-path: User availability is configured at Microsoft 365 admin center > Agents > Tools > Plugins > plugin > Users. | Found: Select Agents > Tools > Plugins. ... Select the plugin that you want to manage. ... Open Users, and then choose one of the following availability options: All users ... No users ... Specific users and groups | Fix: Replace controls[1].ui.path and the matching rendered path with 'Agents > Tools > Plugins > plugin > Users > All users / No users / Specific users and groups', as documented at https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers. The current path stops on the correct page before its availability options. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
 -->

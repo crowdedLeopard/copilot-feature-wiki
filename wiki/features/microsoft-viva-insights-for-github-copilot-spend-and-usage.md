@@ -14,8 +14,8 @@ previewDate: "July CY2026"
 risk: "medium"
 cost: "low"
 impact: "medium"
-defaultState: "on"
-action: "act-now"
+defaultState: "admin-opt-in"
+action: "review"
 licensing:
   model: "included"
   notes: "Viva Insights requires applicable Viva Insights licensing; Microsoft Copilot plans also include manager, leader and advanced analysis for all employees with an assigned Copilot licence. The Copilot Analytics introduction states a Consumption Dashboard prerequisite of at least 50 Microsoft Copilot licenses. No GitHub-page-specific requirement is published. GitHub bills GitHub AI Credits."
@@ -106,7 +106,7 @@ controls:
     note: "Turns off the whole app, including the Copilot Dashboard, Copilot Analytics reports and analyst tools. Select the Viva Insights app and Viva Insights web app feature; choose On or Off, then Everyone or Specific people and groups."
 confidence: "medium"
 created: "2026-11-27"
-updated: "2026-12-25"
+updated: "2026-12-26"
 roadmapModified: "2026-07-23T23:27:16"
 changes:
   - date: "2026-11-27"
@@ -127,19 +127,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
   - date: "2026-12-25"
     note: "Corrected: the web app access row now gives the Add-VivaModuleFeaturePolicy call with -UserIds instead of Not yet documented, notes how to add groups, and the feature access path names the Viva Insights app and web app feature."
-version: 4
+  - date: "2026-12-26"
+    note: "Corrected: default state is now admin opt-in, as Learn says the GitHub page preview is enabled in Privacy settings; action moved to review to match. The roadmap's enabled-by-default statement and the manager default are unchanged."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+version: 5
 verification:
-  status: "held"
-  date: "2026-12-25"
-  version: 4
+  status: "verified-with-gaps"
+  date: "2026-12-26"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "68eccb135bf267895616079a37309c69"
+  contradicted: 0
+  attempts: 0
+  hash: "c8304e25c412e927aa6c81b1b7a0559e"
 ---
 
 ## What's changing
@@ -240,10 +244,8 @@ cost: Low. The dashboard reports GitHub AI Credits that GitHub bills; the Viva I
 impact: Medium. Enabled people managers, Insights Analysts with global partition access and Global Administrators notice the new page; developers are the people measured.
 -->
 
-<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState; What's changing; Why it matters; rationale: risk / consistency: The defaultState value on describes the GitHub change as reaching users without administrator action. | Found: defaultState: "on"; Why it matters: "Learn says the GitHub public preview must be enabled in Privacy settings." Learn: "To enable this preview feature, go to Privacy settings in the Viva Insights web app." | Fix: Set defaultState to 'admin-opt-in' for the GitHub preview documented at https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard. Keep the existing attributed roadmap statement that the dashboard is enabled by default and the existing explanation that manager Consumption insights are on by default; those describe a different layer from GitHub preview enablement.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].note; Governance controls / role: An AI Administrator can manage Viva Insights web-app access. | Found: Manage access to the Viva Insights web app for individual users and groups: Applies to: AI Administrator. Enable or disable the Viva Insights web app: Applies to: AI Administrator. | Fix: Append to the access-role note: 'The dashboard settings guide lists AI Administrator; the feature-access-management table instead lists Global admin for Viva Insights web app.' Cite https://learn.microsoft.com/viva/feature-access-management, whose Viva Insights web app row lists 'Global admin'. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] controls[3].note / role: The web-app access control row names AI Administrator as the role for managing individual and group access. | Found: Manage access to the Viva Insights web app for individual users and groups ... Applies to: AI Administrator | Fix: Replace controls[3].note's 'AI Administrator.' with 'The setup article permits AI Administrator for the UI; https://learn.microsoft.com/viva/feature-access-management lists Global admin for Viva Insights web-app feature-access policies. Confirm the required role before scripting.' | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

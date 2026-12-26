@@ -14,7 +14,7 @@ previewDate: "August CY2026"
 risk: "medium"
 cost: "low"
 impact: "medium"
-defaultState: "on"
+defaultState: "user-opt-in"
 action: "act-now"
 licensing:
   model: "mixed"
@@ -98,7 +98,7 @@ controls:
     note: "Plugin availability and blocking apply across Copilot experiences; no SharePoint-specific setting is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-12-16"
+updated: "2026-12-26"
 roadmapModified: "2026-12-11T00:12:13"
 changes:
   - date: "2026-11-29"
@@ -119,19 +119,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 90 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-26"
+    note: "Corrected the default state to user opt-in: allowed plugins become available in Copilot in SharePoint without separate admin approval, and users turn on installed plugins from the Plugins panel."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
+version: 4
 verification:
-  status: "held"
-  date: "2026-12-25"
-  version: 3
+  status: "verified"
+  date: "2026-12-26"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 89
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "fa4980c38058f0bbaa4116bb86d7d071"
+  contradicted: 0
+  attempts: 0
+  hash: "6be56d21bc75f0154fb5dc7b00c0c399"
 ---
 
 ## What's changing
@@ -146,7 +150,7 @@ The roadmap item is **Launched**, with a preview date of August CY2026 and a gen
 
 On the roadmap's description, plugins a tenant has already allowed for Copilot will also work inside SharePoint, next to the organisation's sites and files. A plugin approved with Copilot Chat or Copilot Cowork in mind reaches a new surface without a separate decision, so the plugin inventory needs reviewing with SharePoint in mind before the December CY2026 target. Microsoft's agent settings page notes that data processed by non-Microsoft services isn't subject to Microsoft agreements, which matters most for third-party plugins that bundle remote MCP servers.
 
-If nobody acts, the roadmap states that any plugin made available to the organisation works in Copilot in SharePoint. The **User access** setting under **Agents > Settings** defaults to **All users**, which Microsoft describes as all users being able to access agents and plugins, subject to existing app policies and user assignments. Microsoft Learn documents no setting that turns plugins on or off for Copilot in SharePoint alone at the time of writing (November 2026), so the decision is made plugin by plugin, for every Copilot experience at once.
+If nobody acts, the roadmap states that any plugin made available to the organisation works in Copilot in SharePoint. Allowed plugins become available in Copilot in SharePoint without a separate administrator approval; users turn on installed plugins from the Plugins panel ([December 15, 2026 release notes](https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026)). The **User access** setting under **Agents > Settings** defaults to **All users**, which Microsoft describes as all users being able to access agents and plugins, subject to existing app policies and user assignments. Microsoft Learn documents no setting that turns plugins on or off for Copilot in SharePoint alone at the time of writing (November 2026), so the decision is made plugin by plugin, for every Copilot experience at once.
 
 ## Risk assessment
 
@@ -230,12 +234,4 @@ If nobody acts, the roadmap states that any plugin made available to the organis
 risk: Medium. Plugins already allowed in the tenant, including third-party ones that bundle MCP servers, are planned to work in Copilot in SharePoint without a new decision; the existing plugin availability and block controls in the Microsoft 365 admin center cover them.
 cost: Low. Copilot in SharePoint already needs a Microsoft 365 Copilot licence. Whether plugin use counts as advanced work billed in Copilot Credits is not yet published, so the known cost is admin review time.
 impact: Medium. Copilot in SharePoint users who have access to plugins see them on SharePoint sites, and administrators who manage plugins need to review which ones reach SharePoint.
--->
-
-<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState / default: Enterprise-store plugins in Copilot in SharePoint have default state on. | Found: If you've already installed a plugin in Copilot or Copilot Cowork, you can turn it on in Copilot in SharePoint from the Plugins panel. | Fix: Change defaultState to "user-opt-in". In Why it matters, clarify: "Allowed plugins become available in Copilot in SharePoint without a separate administrator approval; users turn on installed plugins from the Plugins panel." Keep availability distinct from activation. | Source: https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support; controls[1].governs / behaviour: Blocking a plugin prevents access across the organisation and Copilot experiences. | Found: You can block a plugin or skill package across your entire organization ... Blocking a plugin prevents users from accessing the plugin and any agents that depend on it. | Fix: Add: "In Copilot Cowork, blocking applies to new conversations; conversations already using the plugin continue until they end." Cite https://learn.microsoft.com/plugins/retire-plugin#stop-distribution-and-access, which supplies this qualification to the general blocking guidance. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
 -->

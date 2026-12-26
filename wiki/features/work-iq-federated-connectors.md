@@ -181,15 +181,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 9
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-26"
   version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -275,8 +277,8 @@ cost: Variable. Work IQ API usage consumes Copilot Credits; connector-backed Mic
 impact: Medium. Affects users of Work IQ-enabled agents and admins who approve connectors.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Individual connector controls are under Microsoft 365 admin center > Copilot > Connectors > Your connections > connector > Enable / Disable / Staged rollout. | Found: Staged rollout | Copilot > Connectors > Your connections > Staged rollout | Which users or groups get an individual connector, within the User access population. | Fix: Keep the Enable / Disable route. Complete the staging route as 'Copilot > Connectors > Your connections > connector > Staged rollout > Users / Groups', following https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors#stage-the-rollout: select the connector, select Staged rollout, then choose Users or Groups. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Individual connector controls are at Copilot > Connectors > Your connections > connector > Enable / Disable / Staged rollout. | Found: Enable / Disable | Copilot > Connectors > Your connections | Turns an individual connector on or pauses it without removing configuration. Staged rollout | Copilot > Connectors > Your connections > Staged rollout | Fix: Keep the Enable / Disable route. Complete the staging route as 'Copilot > Connectors > Your connections > connector > Staged rollout > Users / Groups', following https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors#stage-the-rollout: select the connector, select Staged rollout, then choose Users or Groups. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors
 -->

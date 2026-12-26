@@ -150,15 +150,17 @@ changes:
     note: "Corrected after verification: replaced the claim that Learn does not describe progress reporting with Learn's A2A streaming task-status updates and GetTask or SubscribeToTask recovery; noted the Copilot Studio Work IQ page is prerelease."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 100 statements confirmed"
 version: 7
 verification:
   status: "verified"
-  date: "2026-12-17"
+  date: "2026-12-26"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 96
+  claims: 100
+  confirmed: 100
   unconfirmed: 0
   contradicted: 0
   attempts: 0

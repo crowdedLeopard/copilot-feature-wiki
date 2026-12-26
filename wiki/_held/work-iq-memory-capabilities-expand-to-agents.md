@@ -145,18 +145,20 @@ changes:
     note: "Rewritten from MC1539004: preview from mid-December 2026 and GA in January 2027, memory read policy on by default, action now act-now; added Block, spending and retention rows; dropped the Copilot Studio agent Memory toggle."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 7
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-17"
+  status: "held"
+  date: "2026-12-26"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 83
+  claims: 88
+  confirmed: 86
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "95e982aadaf7ec2f2c31cedba559e0fd"
 ---
 
@@ -263,11 +265,15 @@ cost: Variable. Work IQ API use by custom and third-party agents is billed in Co
 impact: Medium. Affects users whose agents have access to the Work IQ MCP server, and the administrators who decide whether those agents may read memory.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Not yet published / absence: A Copilot Credit rate for a call to the memory path is not yet published. | Found: Work IQ API consumption consists of two parts: variable charge for query-style consumption (grounding, retrieval, and reasoning) and a static usage component for actions and tools invoked through Work IQ. ... Static | Work IQ Tool API | 0.1 Copilot Credits per API call | Fix: Replace the Not yet published paragraph with 'Microsoft publishes a general Work IQ Tool API rate of 0.1 Copilot Credits per API call for actions and tools invoked through Work IQ; no memory-path-specific rate is published.' Cite https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability. Keep the narrower memory-specific qualification in the licensing notes and rationale. | Source: https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: targetDate; summary; What's changing / record: General availability is targeted for January CY2027. | Found: "targetDate": "January CY2027", "status": "In development" | Fix: In the summary, replace 'set it before general availability in January 2027 if agents should not have it' with 'set it before the expected January 2027 general availability rollout if agents should not have it'. Keep the existing target wording in What's changing.
-- [supported, minor] Cost and licensing: Licence / licensing: Copilot memory is available to Copilot Chat users with and without a Microsoft Copilot license. | Found: Copilot personalization and memory are in preview and subject to change. Copilot memory is available to Copilot Chat users with and without a Microsoft Copilot license. | Fix: Replace the final sentence of the Licence paragraph with 'Copilot personalization and memory are in preview and subject to change; Copilot memory is available to Copilot Chat users with and without a Microsoft Copilot licence.' This qualifies the underlying memory documentation, separately from the memory path's rollout dates. | Source: https://learn.microsoft.com/copilot/manage/copilot-personalization-memory
-- [supported, minor] controls[3].api / command: Spending policies can be updated with PATCH /beta/copilot/costManagement/spendingPolicies/{id}. | Found: APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported. ... PATCH /copilot/costManagement/spendingPolicies/{id} | Fix: Add 'Microsoft Graph beta; subject to change and not supported for production applications.' to controls[3].note and the matching rendered note. Keep the existing method, versioned path and request-property names. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist recommends an eDiscovery control that has no corresponding controls-table row. | Found: Use eDiscovery for data subject requests that involve saved and chat-history memories. The table covers memory read policy, server Block, Enhanced personalization, spending policies, per-agent/user policy and retention rules, but not eDiscovery. | Fix: Remove 'Use eDiscovery for data subject requests that involve saved and chat-history memories.' from the After rollout checklist. Keep the supported eDiscovery explanation in Governance controls; no additional control row is requested.
+- [supported, minor] front matter: targetDate; summary; What's changing / record: General availability is targeted for January CY2027. | Found: "targetDate": "January CY2027", "status": "In development" | Fix: In the summary, replace 'set it before general availability in January 2027 if agents should not have it' with 'set it before the expected January 2027 general availability rollout if agents should not have it'.
+- [supported, minor] What's changing: rollout paragraph / record: The notice gives Worldwide public preview beginning mid-December 2026 and completing by late December 2026. | Found: Public Preview (Worldwide): Beginning in mid-December 2026 (previously early December) and expected to complete by late December 2026 | Fix: Replace 'public preview (Worldwide) beginning mid-December 2026 and completing by late December 2026' with 'public preview (Worldwide) beginning mid-December 2026 and expected to complete by late December 2026'.
+- [supported, minor] What's changing: rollout paragraph / record: The notice gives Worldwide general availability beginning early January 2027 and completing by late January 2027. | Found: General Availability (Worldwide): Beginning in early January 2027 (previously early December 2026) and expected to complete by late January 2027 (previously late December 2026) | Fix: Replace 'general availability (Worldwide) beginning early January 2027 and completing by late January 2027' with 'general availability (Worldwide) beginning early January 2027 and expected to complete by late January 2027'.
+- [supported, minor] Cost and licensing: Licence / licensing: Copilot memory is available to Copilot Chat users with and without a Microsoft Copilot licence. | Found: Copilot personalization and memory are in preview and subject to change. ... Copilot memory is available to Copilot Chat users with and without a Microsoft Copilot license. | Fix: Replace the final Licence sentence with 'Copilot personalization and memory are in preview and subject to change; Copilot memory is available to Copilot Chat users with and without a Microsoft Copilot licence.' | Source: https://learn.microsoft.com/copilot/manage/copilot-personalization-memory
+- [supported, minor] controls[3].api / command: PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates a spending policy. | Found: APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported. ... PATCH /copilot/costManagement/spendingPolicies/{id} | Fix: Add 'Microsoft Graph beta; subject to change and not supported for production applications.' to controls[3].note and its rendered note. Keep the method, versioned path and request properties. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The eDiscovery control recommended in the checklist has no corresponding controls-table row. | Found: Use eDiscovery for data subject requests that involve saved and chat-history memories. The table covers memory read policy, server Block, Enhanced personalization, spending policies, per-agent/user policy and retention, but not eDiscovery. | Fix: Remove 'Use eDiscovery for data subject requests that involve saved and chat-history memories.' from the After rollout checklist. Keep the supported eDiscovery explanation in Governance controls; do not add a row.
 -->

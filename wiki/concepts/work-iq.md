@@ -206,14 +206,16 @@ changes:
     note: "Corrected the Copilot Studio workload path (Build > Plugins, not Tools), replaced blanket preview labels on Business Applications in Work IQ with the GA and preview split, and qualified the admin-consent role."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 118 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 136 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-26"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 118
-  confirmed: 118
+  claims: 136
+  confirmed: 136
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -311,8 +313,8 @@ Microsoft publishes a Work IQ Tool API rate of 0.1 Copilot Credits per API call;
 - Under which Microsoft Purview audit event names do Work IQ tool invocations appear?
 - Will Work IQ MCP policy gain per-user, per-app or per-agent scope? Microsoft says more granular controls might be added later.
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].governs and note; Governance controls: How they interact / applicability: The Work IQ MCP Block control governs the entire server's availability, separately from Copilot audience settings and App Access. | Found: This control applies to the entire Work IQ MCP server, separate from Copilot audience settings or App Access. | Fix: Qualify controls[2] and the matching prose: 'Blocking Work IQ MCP governs usage through Agent 365 and Microsoft 365 admin center pathways; it does not automatically disable the underlying API or service endpoint outside those pathways.' Add https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers to sources: that page explicitly supplies this narrower scope for WorkIQ MCP, unlike the cited Business Applications page's whole-server wording. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access
+- [supported, minor] controls[2].governs and note; Governance controls: How they interact / applicability: Work IQ MCP Block applies to the entire server, separately from Copilot audience settings and App Access. | Found: This control applies to the entire Work IQ MCP server, separate from Copilot audience settings or App Access. | Fix: Qualify controls[2] and the matching prose: 'Blocking Work IQ MCP governs usage through Agent 365 and Microsoft 365 admin center pathways; it does not automatically disable the underlying API or service endpoint outside those pathways.' Add https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers to sources. That Microsoft page states: 'Blocking an MCP server (including WorkIQ MCP) blocks usage through governed Agent 365 and Microsoft 365 admin center (MAC) pathways.' It also states that blocking does not automatically disable the underlying API or service endpoint outside that governed path. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access
 -->

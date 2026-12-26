@@ -147,17 +147,19 @@ changes:
     note: "Corrected the Copilot org-wide row: the tenant-wide setting can also be scripted with Add-VivaModuleFeaturePolicy -Everyone, as Microsoft documents for Copilot in Viva Goals."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 100 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 104 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "held"
+  date: "2026-12-26"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 100
+  claims: 104
+  confirmed: 103
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "93e32b91c3ec8b815651af6dfe52db69"
 ---
 
@@ -240,3 +242,14 @@ Policy creation requires a supported version of Microsoft 365 or a Viva Suite li
 - What default state applies to each feature? The feature table does not list it.
 - Which operation names do VFAM policy changes record in the Microsoft Purview audit log? The VFAM pages point to the change logs without naming events.
 - Can the admin center set soft disable, and can it create People Skills policies? The two Microsoft pages disagree on People Skills, and soft disable is documented only through PowerShell (`IsUserOptedInByDefault`).
+
+<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[3].ui; Governance controls: gap explanation; Open questions: soft disable / absence: Microsoft has not documented an admin-center control for soft disable and documents it only through PowerShell. | Found: People Skills controls are configurable as features within Feature access management either directly in the Microsoft 365 admin center or in PowerShell. Off, allow users to opt in | When AI inferencing is soft disabled | Fix: Set controls[3].ui to a documented People Skills example: surface 'Microsoft 365 admin center', path 'Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > Skills AI Inferencing > Access setting > Off, allow users to opt in', docs 'https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls'. Add 'UI example is for People Skills; available settings depend on the selected feature' to its note. Remove the assertion that soft disable is documented only through PowerShell from Open questions. The source's Skills AI inferencing access-setting table explicitly defines 'Off, allow users to opt in' as soft disable. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risks and limits: People Skills; Open questions / behaviour: The admin-center page says People Skills policies require PowerShell, while the PowerShell page says either surface works. | Found: Policies for People Skills can only be created via PowerShell at this time. | Fix: Retain the documented disagreement, but add: 'The People Skills control page also documents creation in the admin center, including soft-disable access settings.' Cite https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls; the PowerShell page states 'You can create and manage People Skills feature access policies in the Microsoft 365 admin center or by using PowerShell.' | Source: https://learn.microsoft.com/viva/control-access-admin-center
+- [supported, minor] controls[0].ui / admin-path: The tenant-wide policy can be created at Settings > Viva > Settings > Manage feature access > Create a policy > Access setting > Apply access settings to > Everyone. | Found: Name the policy and select the app and feature for which you'd like to set the policy. Select the Access setting option and choose On or Off to enable or disable the feature. | Fix: Complete the target-selection and access-value steps: 'Settings > Viva > Settings > Manage feature access > Create a policy > app > feature > Access setting > On or Off > Apply access settings to > Everyone'. All printed steps are documented; the omitted app and feature select what the policy applies to. | Source: https://learn.microsoft.com/viva/control-access-admin-center
+- [supported, minor] controls[1].ui / admin-path: The policy audience can be selected at Settings > Viva > Settings > Manage feature access > Create a policy > Apply access settings to > Specific people and groups. | Found: Select Everyone or Specific people and groups under Apply access settings to. If you didn't select Everyone, add the specific people and groups you want to apply the policy to. | Fix: Include the app and feature target selection: 'Settings > Viva > Settings > Manage feature access > Create a policy > app > feature > Apply access settings to > Specific people and groups'. The Access setting field configures a different property on the same form and need not become a navigation step for this audience control. | Source: https://learn.microsoft.com/viva/control-access-admin-center
+- [supported, minor] controls[2].ui / admin-path: The user opt-out setting is reached at Settings > Viva > Settings > Manage feature access > Create a policy > Access setting. | Found: Select the Access setting option and choose On or Off to enable or disable the feature. Some features also allow the option for users to opt out. | Fix: Include the app and feature target selection: 'Settings > Viva > Settings > Manage feature access > Create a policy > app > feature > Access setting'. The path ends on the documented field holding the opt-out option; retain the note that only supported features offer user controls. | Source: https://learn.microsoft.com/viva/control-access-admin-center
+-->
