@@ -100,15 +100,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -206,8 +208,9 @@ cost: Low. The feature is part of OneDrive on the web and no separate licence or
 impact: Medium. Users who search in OneDrive on the web will see library results mixed with files and folders; administrators and site owners notice only if a library they expected to stay hidden appears.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].governs; Why it matters; Governance controls / applicability: Restricted Content Discovery restricts site-content discovery in organization-wide search and Copilot, including the named SharePoint home, Office.com and Bing experiences. | Found: Restricted Content Discovery affects organization-wide search experiences (SharePoint home, Office.com, Bing) and Microsoft Copilot discovery scenarios, including experiences that rely on tenant-wide content discovery. | Fix: After the general scope statement, add: 'Microsoft guidance differs on recently accessed content: the Restricted Content Discovery page includes recently interacted files, while https://learn.microsoft.com/copilot/manage/copilot-search-manage#manage-access-to-files-and-sites describes an exception for content a user owns or has recently interacted with.' Add that URL to sources. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] controls[3].governs; Why it matters; Governance controls / applicability: Restricted Content Discovery limits site-content discovery in organisation-wide search and Microsoft Copilot. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: After the general scope statement in Governance controls, add: 'Microsoft guidance differs on recently accessed content: the Restricted Content Discovery page includes recently interacted files, while the Copilot Search management page describes an exception for content a user owns or has recently interacted with.' Cite and add https://learn.microsoft.com/copilot/manage/copilot-search-manage#manage-access-to-files-and-sites to sources. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] rationale: impact / record: Users searching OneDrive on the web will see library results mixed with files and folders. | Found: When users search in OneDrive, relevant SharePoint document libraries may appear alongside files and folders | Fix: Replace the impact rationale's first sentence with: 'Medium. Users who search in OneDrive on the web may see relevant SharePoint document libraries alongside files and folders, according to the roadmap.'
 -->

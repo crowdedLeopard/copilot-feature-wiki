@@ -103,15 +103,17 @@ changes:
     note: "Corrected: status now Rolling out and release phases as the roadmap record gives them; extended the linked-subscription path; dropped the MAU-counting question the pricing page answers; reworded the stale 'today' date."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
+  claims: 65
+  confirmed: 64
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -214,9 +216,9 @@ cost: Variable. Microsoft Entra External ID bills B2B guests by monthly active u
 impact: Medium. External collaborators and the staff who share with them notice first; Microsoft's FAQ says commercial tenants cannot opt out, scope the change to sites or get exceptions.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: defaultState; What's changing; Why it matters / default: The integration is on without administrator action for commercial tenants. | Found: For commercial tenants, Microsoft Entra B2B integration is already enabled for new external sharing. You don't need to run the command below. | Fix: Keep defaultState as on. Add: 'The recipient-experience page still calls SharePoint OTP the current default experience, whereas the integration page says B2B is already enabled for new external sharing in commercial tenants.' The conflicting text is 'This article describes the current default one-time-passcode experience' at https://learn.microsoft.com/sharepoint/what-s-new-in-sharing-in-targeted-release. | Source: https://learn.microsoft.com/sharepoint/sharepoint-azureb2b-integration
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The checklist directs readers to review domain-sharing restrictions and verify subscription linking, but neither control appears in the controls table. | Found: Checklist: 'Decide whether custom SharePoint domain sharing restrictions should move' and 'confirm the tenant is linked to an Azure subscription'. Table: guest invite settings, guest creation and the legacy integration switch only. | Fix: Remove the Before rollout bullet beginning 'Decide whether custom SharePoint domain sharing restrictions should move' and the After rollout bullet beginning 'Ask your Entra administrator to confirm the tenant is linked'. These checklist controls have no table rows; their documented facts can remain in the prose.
+- [supported, minor] front matter: defaultState; What's changing; Why it matters / default: The integration is on without administrator action for commercial tenants. | Found: For commercial tenants, Microsoft Entra B2B integration is already enabled for new external sharing. You don't need to run the command below. | Fix: Keep defaultState as on. Add: 'The recipient-experience page still describes SharePoint OTP as the current default experience, whereas the integration page says B2B is already enabled for new external sharing in commercial tenants.' The conflicting passage is 'This article describes the current default one-time-passcode experience' at https://learn.microsoft.com/sharepoint/what-s-new-in-sharing-in-targeted-release. | Source: https://learn.microsoft.com/sharepoint/sharepoint-azureb2b-integration
+- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The checklist directs readers to review domain restrictions and confirm subscription linking, but neither control appears in the controls table. | Found: Checklist: 'Decide whether custom SharePoint domain sharing restrictions should move' and 'confirm the tenant is linked to an Azure subscription'. Table: guest invite settings, guest creation and the legacy integration switch. | Fix: Remove the Before rollout bullet beginning 'Decide whether custom SharePoint domain sharing restrictions should move' and the After rollout bullet beginning 'Ask your Entra administrator to confirm the tenant is linked'. These checklist controls have no table rows; retain their documented facts in the prose.
 -->

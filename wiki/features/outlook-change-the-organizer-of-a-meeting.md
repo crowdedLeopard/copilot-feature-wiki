@@ -66,15 +66,17 @@ changes:
     note: "Corrected two held statements: removed the claim that the new organiser gets the meeting's content through the user option, and restated Autonomy & actions from the roadmap. Status now Rolling out, as the record lists."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 65 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 66 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 64
+  claims: 66
+  confirmed: 65
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -178,8 +180,8 @@ cost: Low. The only cost the sources show is admin and helpdesk time; the featur
 impact: Medium. Meeting organisers, assistants and the helpdesk staff who deal with leavers' recurring meetings will notice; attendees see a new organiser on meetings that are transferred.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support / behaviour: For the cmdlet, on-premises hybrid attendees have to respond again. | Found: Searched: '"Invoke-ChangeMeetingOrganizer" "hybrid" "re-RSVP"'; opened https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps. It documents hybrid replacement invitations but explicitly requires re-RSVP only for external attendees. | Fix: Replace the first sentence of the Change & support bullet with: "If the user option follows the cmdlet's documented behaviour, external attendees and on-premises (hybrid) attendees receive a cancellation and a new invitation; external attendees have to respond again." Keep the following caveat that this is unconfirmed for the user option.
+- [unsupported, major] Risk assessment: Change & support / behaviour: For the admin cmdlet, on-premises hybrid attendees have to respond again. | Found: Searched: '"Invoke-ChangeMeetingOrganizer" "hybrid" "re-RSVP"'. Opened https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps; it explicitly requires re-RSVP only for external attendees. | Fix: Replace the first sentence of the Change & support bullet with: "If the user option follows the cmdlet's documented behaviour, external attendees and on-premises (hybrid) attendees receive a cancellation and a new invitation; external attendees have to respond again." Keep the following caveat that this is unconfirmed for the user option.
 -->

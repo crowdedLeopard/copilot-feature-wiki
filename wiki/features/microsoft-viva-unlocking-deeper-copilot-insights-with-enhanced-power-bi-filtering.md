@@ -75,15 +75,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 40
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -175,10 +177,11 @@ cost: Low. The setting sits in Viva Insights advanced analysis, which Microsoft 
 impact: Low. Only Insights administrators who set the filters and the analysts and report viewers who use Viva Insights Power BI reports notice the change.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].scope; Governance controls / Tenant / applicability: The administrator's attribute-filter setting has tenant scope. | Found: What you set as an admin (unless you’re setting up a partition) applies across your organization. | Fix: Add https://learn.microsoft.com/viva/insights/advanced/admin/partitions to sources as support for tenant scope. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/partitions
 - [supported, minor] Why it matters / organisational data quality / behaviour: Missing or sparsely populated organisational attributes reduce the quality of filtered insights. | Found: If a column has too many blank rows, that attribute has low coverage. Attributes with less than 30% coverage are considered low-quality. Similar to missing insights, when data is of low quality, related insights are of low quality, too. | Fix: Add https://learn.microsoft.com/viva/insights/advanced/analyst/data-quality-analyst-experience to sources and cite it for the data-quality sentence in Why it matters. | Source: https://learn.microsoft.com/viva/insights/advanced/analyst/data-quality-analyst-experience
-- [supported, minor] front matter: licensing.notes; Cost and licensing / Licence / licensing: The environment requirements page says at least 50 assigned Viva Insights licences are required for advanced analysis and the Copilot Dashboard. | Found: At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard. | Fix: Keep the attributed 50-licence statement, but add to licensing.notes and the Licence bullet: "Microsoft's service description gives a different threshold: Microsoft Copilot Dashboard and Advanced Copilot Reporting in Viva Insights comes with Microsoft 365 Copilot or 10 Insights licenses." Cite and add https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description#feature-availability to sources. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements
-- [supported, minor] controls[0].scope; Governance controls / Tenant / applicability: The administrator's attribute-filter setting has tenant scope. | Found: What you set as an admin (unless you’re setting up a partition) applies across your organization. | Fix: Add https://learn.microsoft.com/viva/insights/advanced/admin/partitions to sources as support for the tenant scope. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/partitions
+- [supported, minor] front matter: licensing.notes; Cost and licensing / Licence / licensing: The environment requirements page says at least 50 assigned Viva Insights licences are required for advanced analysis and the Copilot Dashboard. | Found: At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard. | Fix: Keep the attributed 50-licence statement. Add to licensing.notes and the Licence bullet: "Microsoft's service description gives a different threshold: Microsoft Copilot Dashboard and Advanced Copilot Reporting in Viva Insights comes with Microsoft 365 Copilot or 10 Insights licenses." Cite and add https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description#feature-availability to sources. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements
+- [supported, minor] Risk assessment / Data exposure / behaviour: Organisational attributes can contain sensitive HR data. | Found: If your organizational data contains values for small organizations or few employees—for example, CXOs or Senior LT—and attributes like salary or gender, you might want to restrict who can access this sensitive information. | Fix: Cite https://learn.microsoft.com/viva/insights/advanced/admin/partitions for the sensitive-HR-data sentence and add it to sources. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/partitions
 -->

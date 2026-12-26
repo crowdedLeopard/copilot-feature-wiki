@@ -100,15 +100,17 @@ changes:
     note: "Corrected the app protection path to include the Basics, Apps and app selection steps; added MC1596385: users add the widget themselves, it follows existing Outlook widget policies, rollout from mid-January 2027, act by 2027-01-13."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -205,8 +207,9 @@ cost: Low. The widget is part of Outlook for iOS, which a qualifying Outlook mob
 impact: Medium. Outlook users on iPhone and iPad notice it if they add the widget; admins and help desks field questions about what shows on locked devices.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Apps > Configuration > Create > Managed apps > Basics > Select public apps > app > Settings > General configuration settings is the Intune route for the Outlook configuration key. | Found: Choose the Apps > Configuration > Create > Managed apps. ... On the Basics page ... Choose either Select public apps or Select custom apps ... Next ... Settings page ... General configuration settings | Fix: Keep the path. Add this note: 'The Intune managed-apps article gives Apps > Configuration > Create > Managed apps; the Outlook configuration article still gives Apps > App configuration policies > Add > Managed apps.' The differing article is https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune#deploying-configuration-scenarios-with-microsoft-intune-for-unenrolled-devices. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-managed-apps
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Apps > Configuration > Create > Managed apps > Basics > Select public apps > app > Settings > General configuration settings is the Intune route for the configuration key. | Found: Choose the Apps > Configuration > Create > Managed apps. ... On the Basics page ... Select public apps ... Next ... Settings page ... General configuration settings | Fix: Keep the path and add to controls[1].note: 'The Intune managed-apps article gives Apps > Configuration > Create > Managed apps; the Outlook configuration article still gives Apps > App configuration policies > Add > Managed apps.' The differing source is https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune#deploying-configuration-scenarios-with-microsoft-intune-for-unenrolled-devices. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-managed-apps
+- [supported, minor] front matter: licensing.notes; Governance controls / licensing: Users benefiting from both Intune controls need Intune licensing. | Found: An Intune license is required for any user or device that benefits directly or indirectly from the Microsoft Intune service, including access through a Microsoft API. | Fix: Add https://learn.microsoft.com/intune/fundamentals/licensing to sources, titled 'Microsoft Intune licensing', and cite it for the sentence 'Both controls need users licensed for Intune.' | Source: https://learn.microsoft.com/intune/fundamentals/licensing
 -->

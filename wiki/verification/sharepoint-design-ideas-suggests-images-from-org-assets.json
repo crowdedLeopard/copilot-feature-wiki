@@ -3,7 +3,7 @@
   "roadmapId": 484053,
   "title": "SharePoint: Design ideas suggests images from organisation asset libraries",
   "status": "verified-with-gaps",
-  "date": "2026-12-17",
+  "date": "2026-12-25",
   "version": 5,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 43,
-    "confirmed": 42,
+    "claims": 49,
+    "confirmed": 48,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing matches the launched roadmap record, and Microsoft's documentation supports the image-library commands, permissions and SharePoint licensing it describes. Two minor corrections concern the library-inventory checklist: cite the command reference and acknowledge that this inventory step has no controls-table row.",
+  "summary": "The briefing matches the launched roadmap record, and Microsoft documents the image-library commands, permissions and SharePoint licensing it describes. Two minor corrections concern the inventory checklist: its command reference should be cited, and the inventory instruction has no corresponding controls-table row.",
   "claims": [
     {
       "n": 1,
       "where": "title; front matter: products",
       "type": "record",
-      "claim": "This roadmap item concerns SharePoint Design ideas suggesting images from organisation assets.",
+      "claim": "This feature concerns SharePoint Design ideas suggesting images from organisation assets.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "SharePoint: Design Ideas Suggests Images from Org Assets",
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "What's changing; Why it matters; summary",
+      "where": "summary; What's changing; Why it matters; Risk assessment",
       "type": "record",
-      "claim": "SharePoint Design ideas can now draw image suggestions from organisation assets.",
+      "claim": "SharePoint Design ideas can now pull images from organisation assets.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "SharePoint Design ideas can now pull from your Org Asset images to use within design ideas.",
@@ -48,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "What's changing; summary; Governance guidance; rationale: impact",
+      "where": "summary; What's changing; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "When organisation asset images are available during image suggestion, the first three ideas use them.",
+      "claim": "When organisation asset images are available during image suggestion, the first three ideas show them.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "If available when performing image suggestion, the first 3 ideas will show suggestions with images from org assets",
@@ -59,7 +59,7 @@
     },
     {
       "n": 4,
-      "where": "What's changing; rationale: impact",
+      "where": "What's changing; Why it matters; rationale: impact",
       "type": "record",
       "claim": "The remaining ideas use stock images.",
       "status": "supported",
@@ -116,7 +116,7 @@
       "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Desktop.",
+      "claim": "The roadmap lists Desktop as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\"]",
@@ -136,20 +136,31 @@
     },
     {
       "n": 11,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not describe this organisation-asset image suggestion change as of December 2026.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-12-17T00:07:57.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint Design ideas organization assets images; \"Design ideas\" \"SharePoint\" \"organization\". Opened organization-assets-library and SharePoint service description; no passage documenting this suggestion change found.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-17T00:07:57\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this organisation-asset image suggestion change as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"Design ideas\" \"organization\" images; \"Design ideas\" SharePoint; SharePoint design ideas pages suggestions. Read organization-assets-library and the SharePoint service description; results did not document this suggestion change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "front matter: defaultState; What's changing; Scope; rationale: risk and impact",
       "type": "default",
-      "claim": "The change is user-opt-in: it reaches authors when they use Design ideas image suggestions.",
+      "claim": "The default state is user-opt-in: authors encounter the change when they use Design ideas image suggestions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "If available when performing image suggestion, the first 3 ideas will show suggestions with images from org assets",
@@ -157,32 +168,43 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "controls[0]; summary; Why it matters; Governance controls",
       "type": "absence",
       "claim": "No tenant or site admin UI switch, Set-SPOTenant parameter or Graph SharePoint setting for Design ideas is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"SharePoint\" \"Design ideas\" \"disable\". Read let-users-create-modern-site-pages and Graph sharepointSettings; searched Set-SPOTenant for DesignIdea, Design ideas, OrgAsset and stock image. No matching switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Scope: Prerequisite; controls[1].governs",
-      "type": "behaviour",
-      "claim": "Organisation asset image libraries are document libraries designated as central sources of images such as photos and logos.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
-      "quote": "you can specify one or more document libraries on a SharePoint site as an \"organization assets library.\" You can create two types of organization assets: Images such as photos and logos",
+      "quote": "Searched: SharePoint \"Design ideas\" disable admin setting; \"Design ideas\" SharePoint Graph settings org assets; SharePoint Design ideas organizational assets admin control disable Set-SPOSite. Read Graph sharepointSettings; searched Set-SPOTenant and Set-SPOSite for Design ideas.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "controls[1].note; controls[2].note; What's changing; Scope; Governance controls",
+      "where": "What's changing; controls[1].governs; Scope: Prerequisite",
+      "type": "behaviour",
+      "claim": "Organisation assets libraries are document libraries designated as central sources of organisational assets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
+      "quote": "you can specify one or more document libraries on a SharePoint site as an \"organization assets library.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Organisation image assets include photos and logos.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
+      "quote": "Images such as photos and logos",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].note; What's changing; Scope; Governance controls; rationale: risk",
       "type": "role",
-      "claim": "Managing the organisation asset libraries requires at least a SharePoint Administrator.",
+      "claim": "Designating an organisation assets library requires at least the SharePoint Administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
       "quote": "Connect to SharePoint as at least a SharePoint Administrator in Microsoft 365.",
@@ -190,10 +212,21 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 18,
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "The documented organisation assets library management procedure uses at least a SharePoint Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
+      "quote": "Connect to SharePoint as at least a SharePoint Administrator in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "What's changing; Scope; Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft documents designation through PowerShell using SharePoint Online Management Shell.",
+      "claim": "Microsoft documents library designation through PowerShell using SharePoint Online Management Shell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
       "quote": "Use Microsoft PowerShell to specify a library as an organization assets library ... Download the latest SharePoint Online Management Shell.",
@@ -201,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "When a web part opens the file picker on a modern page, authors can browse the libraries under Your organization.",
+      "claim": "Authors can browse designated image libraries under Your organization when a web part opens the file picker on a modern page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
       "quote": "When a user adds a web part to any modern page in SharePoint and that web part opens the file picker, the user can select \"Your organization\" in the left pane to browse the libraries you've specified.",
@@ -212,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 21,
       "where": "controls[1].note; Scope",
       "type": "behaviour",
       "claim": "An organisation can specify up to 30 organisation asset libraries.",
@@ -223,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 22,
       "where": "controls[1].note; Scope",
       "type": "behaviour",
       "claim": "All organisation asset libraries must be on the same site.",
@@ -234,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 23,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Microsoft requires Everyone except external users to be added as visitors to the organisation assets site.",
+      "claim": "Microsoft requires adding Everyone except external users as visitors to the organisation assets site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
       "quote": "Adding \"Everyone except external users\" as visitors is required.",
@@ -245,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 24,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Library permissions can be customised, so not every image should be assumed readable organisation-wide.",
+      "claim": "Organisation assets library permissions can be customised.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
       "quote": "If necessary, customize the permissions for the library.",
@@ -256,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 25,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
       "claim": "Permissions can be customised for up to 100 files and folders in the library.",
@@ -267,18 +300,18 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Risk assessment: Data exposure; Open questions",
+      "n": 26,
+      "where": "Risk assessment: Data exposure; Open questions; rationale: risk",
       "type": "absence",
       "claim": "Microsoft has not described how Design ideas places an organisation image on a page.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint Design ideas organization asset image placement copy reference price meter. Read organization-assets-library and the roadmap; neither describes copying versus referencing a suggested organisation image or the resulting reader access.",
+      "quote": "Searched: SharePoint Design ideas image suggestion copied library permissions; SharePoint \"Design ideas\" \"organization\" images. Read organization-assets-library, Add-SPOOrgAssetsLibrary and the roadmap description; none described copying or referencing an image when applying an idea.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
+      "n": 27,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap describes no new sign-in, permission or connection.",
@@ -289,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 28,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap describes suggestions rather than stating that an image is applied without the author choosing an idea.",
+      "claim": "The roadmap describes suggestions and does not say an image is applied without an author choosing an idea.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "If available when performing image suggestion, the first 3 ideas will show suggestions with images from org assets, whereas the rest of the ideas will use stock images.",
@@ -300,87 +333,87 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 29,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Users need a licence that includes SharePoint to access SharePoint.",
+      "claim": "Users accessing SharePoint need a licence that includes SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
       "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included under the existing SharePoint entitlement, with no feature-specific requirement published.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-      "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The service description lists Pages among features available across SharePoint-inclusive and standalone plans unless otherwise noted.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-      "quote": "Unless otherwise noted, the following table lists the major features available across all plans ... that include SharePoint, and all SharePoint standalone plans. ... Page approval and Pages",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope: Clouds; rationale: cost",
-      "type": "licensing",
-      "claim": "The service description lists Organization assets library across those plans, including GCC, GCC-High and DOD unless otherwise noted.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-      "quote": "Unless otherwise noted ... all plans (Small Business, Enterprise, Education, GCC, GCC-High, and DOD Plans) that include SharePoint, and all SharePoint standalone plans. ... Organization assets library",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence specific to Design ideas or this image-suggestion change as of December 2026.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included, based on the existing SharePoint licence requirement for this new SharePoint option.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint\" \"Design ideas\" \"license\". Read SharePoint service description and organization-assets-library; neither names a Design ideas-specific licence. The Office E3/E5 requirement on the latter page concerns PowerPoint on the web templates.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no price specific to Design ideas or this change as of December 2026.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description lists Pages among features available across all SharePoint-including and standalone plans, unless otherwise noted.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint Design ideas organization asset image placement copy reference price meter; \"SharePoint\" \"Design ideas\" \"license\". Read SharePoint service description and organization-assets-library; no Design ideas-specific price found.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "Unless otherwise noted, the following table lists the major features available across all plans (Small Business, Enterprise, Education, GCC, GCC-High, and DOD Plans) that include SharePoint, and all SharePoint standalone plans. ... Pages",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter specific to Design ideas or this change as of December 2026.",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description lists the Organization assets library among features available across all SharePoint-including and standalone plans, unless otherwise noted.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint Design ideas organization asset image placement copy reference price meter. Read SharePoint service description and organization-assets-library; no Design ideas-specific meter found.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "Unless otherwise noted, the following table lists the major features available across all plans (Small Business, Enterprise, Education, GCC, GCC-High, and DOD Plans) that include SharePoint, and all SharePoint standalone plans. ... Organization assets library",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence specific to Design ideas or this change as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Design ideas\" SharePoint price license meter; SharePoint Design ideas organization assets images admin disable Set-SPOTenant Graph licensing. Read the SharePoint service description and organization-assets-library; neither named a licence specific to this suggestion change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no price specific to Design ideas or this change as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Design ideas\" SharePoint price license meter. Read the SharePoint service description and organization-assets-library and the returned pricing excerpts; no price specific to Design ideas or organisation-asset image suggestions was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter specific to Design ideas or this change as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Design ideas\" SharePoint price license meter. Read the SharePoint service description, organization-assets-library and the returned SharePoint Embedded billing-meters excerpt; no meter for this SharePoint page suggestion change was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "Adding an organisation assets library enables a CDN for the organisation; this is library setup, not the roadmap change.",
+      "claim": "Adding an organisation assets library enables a CDN for the organisation as part of the library setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
       "quote": "Adding an organization assets library will enable a content delivery network (CDN) for your organization to provide fast and reliable performance for shared assets.",
@@ -388,98 +421,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[1].api; Governance controls",
-      "type": "command",
-      "claim": "Add-SPOOrgAssetsLibrary -LibraryUrl <URL> -OrgAssetType ImageDocumentLibrary designates a tenant organisation asset image library.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spoorgassetslibrary",
-      "quote": "Add-SPOOrgAssetsLibrary -LibraryUrl <String> ... [-OrgAssetType <OrganizationAssetType>] ... ImageDocumentLibrary is the default OrgAssetType and is best used for images.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[1].ui",
-      "type": "absence",
-      "claim": "An admin UI for designating an organisation asset image library is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"organization assets library\" \"admin center\" remove add. Read organization-assets-library and Add-SPOOrgAssetsLibrary; the designation procedure uses PowerShell and no admin UI route was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[2].api; Governance guidance; Governance controls",
-      "type": "command",
-      "claim": "Remove-SPOOrgAssetsLibrary -LibraryUrl <String> removes a library's organisation asset designation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
-      "quote": "Remove a library: Remove-SPOOrgAssetsLibrary -LibraryUrl <String>",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 37,
-      "where": "controls[2].ui",
-      "type": "absence",
-      "claim": "An admin UI for removing a library's organisation asset designation is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"organization assets library\" \"admin center\" remove add. Read organization-assets-library and Remove-SPOOrgAssetsLibrary; removal is documented in PowerShell, with no admin UI route found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "Get-SPOOrgAssetsLibrary lists designated libraries and identifies which hold images.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spoorgassetslibrary",
-      "quote": "it will display the name and URL of the site where assets are originally stored, as well as the display name, server relative library URL, list ID, OrgAssetType and thumbnail URL for any associated libraries.",
-      "severity": "minor",
-      "fix": "Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spoorgassetslibrary for the checklist instruction to identify image libraries; this reference explicitly documents the OrgAssetType output."
-    },
-    {
-      "n": 39,
-      "where": "Governance controls",
-      "type": "default",
-      "claim": "Omitting OrgAssetType from Add-SPOOrgAssetsLibrary designates an image library by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
-      "quote": "If you don't specify the OrgAssetType, the library will be designated as an image library by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Governance guidance: After rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "A newly designated library can take a couple of hours to a day to be reflected.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spoorgassetslibrary",
-      "quote": "Note that it may take from a couple of hours to a day for changes to be reflected.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Who can upload images is managed through site or group members and owners, rather than library-designation cmdlets.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
-      "quote": "Set the permissions on the site. Add the people you want to be able to upload files as members or owners of the site or Microsoft 365 Group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
       "where": "Scope: Clouds; Open questions",
       "type": "availability",
-      "claim": "The organisation assets library page says it is unavailable in Microsoft 365 US Government plans, unlike the broader service-description table and roadmap.",
+      "claim": "The organisation assets library page says the feature is not available for Microsoft 365 US Government plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
       "quote": "This feature is not available for Office 365 operated by 21Vianet (China) or Microsoft 365 US Government plans.",
@@ -487,19 +432,140 @@
       "fix": null
     },
     {
+      "n": 38,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "Add-SPOOrgAssetsLibrary -LibraryUrl <URL> -OrgAssetType ImageDocumentLibrary designates the target as an organisation image assets library.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spoorgassetslibrary",
+      "quote": "Designates a library to be used as a central location for organization assets across the tenant. ... -LibraryUrl <String> ... [-OrgAssetType <OrganizationAssetType>] ... ImageDocumentLibrary is the default OrgAssetType and is best used for images.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].ui; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI for designating a document library as an organisation image assets library is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"organization assets library\" admin center designate remove library. Read organization-assets-library and Add-SPOOrgAssetsLibrary; Microsoft documents designation with PowerShell, and the search found no designation setting in an admin UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].api; Governance guidance: Before rollout; Governance controls",
+      "type": "command",
+      "claim": "Remove-SPOOrgAssetsLibrary -LibraryUrl <String> removes a library's organisation assets designation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
+      "quote": "Remove a library: Remove-SPOOrgAssetsLibrary -LibraryUrl <String>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].ui; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI for removing an organisation assets library designation is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"organization assets library\" admin center designate remove library. Read organization-assets-library and Remove-SPOOrgAssetsLibrary; removal is documented as a PowerShell operation and no admin UI for removing the designation was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "Add-SPOOrgAssetsLibrary designates an image library by default when OrgAssetType is omitted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spoorgassetslibrary",
+      "quote": "ImageDocumentLibrary is the default OrgAssetType and is best used for images.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 43,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "A newly designated library may take from a couple of hours to a day for changes to be reflected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spoorgassetslibrary",
+      "quote": "Note that it may take from a couple of hours to a day for changes to be reflected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Who can upload images is determined through site membership and ownership permissions, rather than library designation cmdlets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
+      "quote": "Set the permissions on the site. Add the people you want to be able to upload files as members or owners of the site or Microsoft 365 Group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-SPOOrgAssetsLibrary lists designated libraries and provides the asset type needed to identify image libraries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spoorgassetslibrary",
+      "quote": "Once this cmdlet is run, it will display the name and URL of the site where assets are originally stored, as well as the display name, server relative library URL, list ID, OrgAssetType and thumbnail URL for any associated libraries.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spoorgassetslibrary beside the Get-SPOOrgAssetsLibrary instruction; that reference explicitly documents the OrgAssetType output."
+    },
+    {
+      "n": 46,
       "where": "Governance guidance: Before rollout; Governance controls",
       "type": "consistency",
-      "claim": "The checklist's instruction to inventory designated libraries using Get-SPOOrgAssetsLibrary has no corresponding controls-table row.",
+      "claim": "The library-inventory checklist instruction has no corresponding controls-table row.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Run Get-SPOOrgAssetsLibrary to list which libraries are designated as organisation asset libraries and which hold images. ... Controls cover the Design ideas switch, library designation and library removal, but not inventory.",
+      "quote": "Run Get-SPOOrgAssetsLibrary to list which libraries are designated as organisation asset libraries and which hold images. ... The table contains only the Design ideas switch, library designation and library removal.",
       "severity": "minor",
-      "fix": "Remove the checklist bullet 'Run Get-SPOOrgAssetsLibrary to list which libraries are designated as organisation asset libraries and which hold images.' This inventory step has no controls-table row; do not add a row in this correction."
+      "fix": "Remove the checklist bullet 'Run Get-SPOOrgAssetsLibrary to list which libraries are designated as organisation asset libraries and which hold images.' The inventory step has no controls-table row; do not add a row in this correction."
+    },
+    {
+      "n": 47,
+      "where": "What's changing; Scope: Who sees it; rationale: impact",
+      "type": "record",
+      "claim": "The image-suggestion change reaches page authors using Design ideas when organisation asset images are available.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "SharePoint Design ideas can now pull from your Org Asset images to use within design ideas. If available when performing image suggestion, the first 3 ideas will show suggestions with images from org assets",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The library designation command governs the organisation image source rather than switching Design ideas itself.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spoorgassetslibrary",
+      "quote": "The Add-SPOOrgAssetsLibrary cmdlet designates a library to be a central location for organization assets across the tenant. Once this cmdlet is run, assets stored within this library are available to sites across the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Why it matters; Scope: Prerequisite",
+      "type": "record",
+      "claim": "The roadmap conditions the organisation-image suggestions on those images being available and describes no change for tenants without them.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If available when performing image suggestion, the first 3 ideas will show suggestions with images from org assets, whereas the rest of the ideas will use stock images.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-17T02:12:31.875Z",
+    "at": "2026-12-25T23:36:18.931Z",
     "summary": {
       "links": 4,
       "unreachable": 0,
@@ -582,6 +648,12 @@
       "date": "2026-12-16",
       "status": "verified",
       "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
+      "status": "verified-with-gaps",
+      "version": 5,
       "model": "gpt-6.1-sol"
     }
   ]

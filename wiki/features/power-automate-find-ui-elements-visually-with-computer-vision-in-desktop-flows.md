@@ -89,15 +89,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -196,8 +198,8 @@ cost: Low. The only cost the sources show is admin and maker time; computer-visi
 impact: Medium. Makers who build desktop flows notice it; end users are affected only through the automations those makers build.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Power Platform admin center > Security > Data and privacy > Data policy > policy > Edit policy reaches the editor for desktop flow module data policies. | Found: On the navigation pane, select Security, and then on the Security pane, select Data and privacy. On the Data protection and privacy page, select Data policy. Select an existing policy on the command bar and then select Edit policy | Fix: Extend the route for Business classification to 'Security > Data and privacy > Data policy > policy > Edit policy > Prebuilt connectors > UI automation > Move to Business'. Cite https://learn.microsoft.com/power-platform/admin/prevent-data-loss for the classification steps alongside https://learn.microsoft.com/power-automate/prevent-data-loss for desktop module applicability. The existing route correctly stops early at the policy editor. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Power Platform admin center > Security > Data and privacy > Data policy > policy > Edit policy reaches the policy editor used for desktop flow module classification. | Found: On the navigation pane, select Security, and then on the Security pane, select Data and privacy. On the Data protection and privacy page, select Data policy. Select an existing policy on the command bar and then select Edit policy | Fix: Extend the route to 'Security > Data and privacy > Data policy > policy > Edit policy > Prebuilt connectors > UI automation > Move to Business' for Business classification. Add https://learn.microsoft.com/power-platform/admin/prevent-data-loss to sources for the classification steps; retain https://learn.microsoft.com/power-automate/prevent-data-loss for desktop module applicability. The existing route is correct but stops at the editor. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
 -->

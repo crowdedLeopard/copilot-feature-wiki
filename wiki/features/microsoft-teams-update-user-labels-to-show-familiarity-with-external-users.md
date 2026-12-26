@@ -69,7 +69,7 @@ controls:
     note: "Only MTO owners can manage the labels. Options: No label, the multitenant organization name, or Custom per tenant."
 confidence: "medium"
 created: "2026-12-02"
-updated: "2026-12-03"
+updated: "2026-12-25"
 roadmapModified: "2026-02-11T00:15:04"
 changes:
   - date: "2026-12-02"
@@ -84,19 +84,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-25"
+    note: "Corrected after the independent check: removed the statement that the Trust Indicators page links only to the organisation settings; it also links to the Microsoft Entra admin center."
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-25"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "8c532dcdb3b212f54e00077984be6ab0"
+  contradicted: 0
+  attempts: 0
+  hash: "1e60d8ec7d0090857300dcc34b1d52c2"
 ---
 
 ## What's changing
@@ -181,7 +185,7 @@ The lever for that is a real trade-off: putting domains on the organisation's al
 </tbody>
 </table>
 
-No control is documented for the badges themselves; the rows below govern what the badges say. The organisation-level allow list decides who is External-Familiar (for cross-cloud tenants, together with a cross-cloud trust arrangement), and changing the organisation allow list can change external access for users inheriting it. For users inheriting organisation settings, the allow list restricts external access to listed domains. Custom domain policies take precedence over organisation settings, and people from blocked domains can still join meetings anonymously if anonymous access is allowed. The cmdlet reference says AllowFederatedUsers must be set to True for the AllowedDomains list to take effect. Whether domains allowed in a per-user external access policy also make users External-Familiar is not stated on the Trust Indicators page, which links only to the organisation settings. The MTO tenant label is managed by MTO owners in the Microsoft 365 admin center.
+No control is documented for the badges themselves; the rows below govern what the badges say. The organisation-level allow list decides who is External-Familiar (for cross-cloud tenants, together with a cross-cloud trust arrangement), and changing the organisation allow list can change external access for users inheriting it. For users inheriting organisation settings, the allow list restricts external access to listed domains. Custom domain policies take precedence over organisation settings, and people from blocked domains can still join meetings anonymously if anonymous access is allowed. The cmdlet reference says AllowFederatedUsers must be set to True for the AllowedDomains list to take effect. Whether domains allowed in a per-user external access policy also make users External-Familiar is not stated on the Trust Indicators page. The MTO tenant label is managed by MTO owners in the Microsoft 365 admin center.
 
 ## Open questions
 
@@ -196,11 +200,9 @@ cost: Low. The badges come with the Teams client and Microsoft documents no add-
 impact: High. Every user who chats, calls or meets with people outside the organisation sees the badges and the banner above the compose box.
 -->
 
-<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls / behaviour: The Trust Indicators page links only to the organisation settings when discussing trusted organisations. | Found: Learn more about specifying trusted Microsoft 365 organizations in the Microsoft Teams admin center or the Microsoft Entra admin center | Fix: Remove the clause ', which links only to the organisation settings'. Retain: 'Whether domains allowed in a per-user external access policy also make users External-Familiar is not stated on the Trust Indicators page.' | Source: https://learn.microsoft.com/microsoftteams/trust-indicators
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: External-Familiar / behaviour: Someone using an ACS application trusted by the organisation shows as External-Familiar. | Found: Using an ACS application trusted by your organization. | Fix: After this statement add: 'The ACS federation cmdlet reference separately documents configurable Unverified or External labels, with Unverified as the default.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsacsfederationconfiguration, where LabelForAllowedAcsUsers says 'Possible values are: Unverified, External' and 'Default value: Unverified'. | Source: https://learn.microsoft.com/microsoftteams/trust-indicators
-- [supported, minor] controls[1].ui; Governance guidance: Before rollout; Governance controls / admin-path: The trusted-domain UI path is Teams admin center > Users > External access > Teams and Skype for Business users in external organizations > Allow only specific external domains > Add external domains. | Found: In the Teams admin center, go to Users > External access. Next to Teams and Skype for Business users in external organizations, choose Allow only specific external domains. Select Add external domains. | Fix: Retain the cited path and add: 'Microsoft's attack-surface guide instead names the dropdown Choose which external domains your users have access to and the button Allow domains.' Cite https://learn.microsoft.com/defender-office-365/step-by-step-guides/reducing-attack-surface-in-microsoft-teams#limit-domains-for-external-access. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The external allow-list path is Teams admin center > Users > External access > Teams and Skype for Business users in external organizations > Allow only specific external domains > Add external domains. | Found: In the Teams admin center, go to Users > External access. Next to Teams and Skype for Business users in external organizations, choose Allow only specific external domains. Select Add external domains. | Fix: Keep the cited path. Add to controls[1].note: 'Microsoft's Reduce the attack surface for Microsoft Teams guide calls the domain-add button Allow domains instead of Add external domains.' Cite https://learn.microsoft.com/defender-office-365/step-by-step-guides/reducing-attack-surface-in-microsoft-teams#limit-domains-for-external-access, whose steps say to select Allow domains. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
+- [supported, minor] controls[2].governs; What's changing; Scope: Who is labelled; Governance guidance: Before rollout / behaviour: An optional tenant label distinguishes users from sister tenants in an MTO during Teams interactions. | Found: MTO group admins can now configure an optional label for each tenant that will be displayed alongside MTO synced user's display name in Teams. Label changes may take some time to process and will only apply to active tenants. | Fix: Add to controls[2].note: 'The label is displayed alongside MTO synced users' display names; label changes apply only to active tenants.' In Scope, replace 'MTO users only once a tenant label is set' with 'MTO synced users in active tenants once a tenant label is set'. | Source: https://learn.microsoft.com/microsoft-365/enterprise/manage-multitenant-org-settings
 -->

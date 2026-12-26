@@ -104,18 +104,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 84 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-17"
+  status: "held"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 84
+  confirmed: 82
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "314b69d1d17aef1f8b26f95a23c2db4b"
 ---
 
@@ -212,8 +214,12 @@ cost: Medium. Learn says GCC High tenants need a Microsoft 365 G5 licence plus a
 impact: Medium. Leaders, analysts and admins use the dashboards, while Copilot-licensed employees become part of the measured population; most other users do not see a change.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] summary; licensing.notes; Cost and licensing; Governance guidance: Before rollout; rationale: cost / licensing: Administrators should currently plan for a Microsoft 365 G5 license in addition to Microsoft 365 Copilot to access Copilot Analytics in GCC-H. | Found: After mid-November through early December 2026, your tenant won't need a G5 license and will only need standalone Copilot functionality. | Fix: Replace the current-tense G5 requirement in the summary, licensing notes, Cost and licensing, the Before rollout license check and cost rationale with: 'Learn says the additional G5 requirement ends during mid-November through early December 2026, after which GCC-H tenants need only standalone Copilot functionality. That published window has passed; confirm your tenant's post-transition licensing with Microsoft.' Preserve the add-on model and the separately attributed conflicting license thresholds. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; licensing.notes; Why it matters; Cost and licensing; Governance guidance; rationale: cost / licensing: Learn gives a G5-plus-Copilot requirement for GCC-H, with the G5 requirement due to end during mid-November through early December 2026. | Found: To access Copilot Analytics features in GCC-H, your tenant must have a Microsoft 365 G5 license in addition to a Microsoft 365 Copilot license. After mid-November through early December 2026, your tenant won't need a G5 license | Fix: The published transition window has passed as of 17 December 2026. Replace current-tense G5 requirements and future-tense transition wording in the summary, licensing notes, body, checklist and cost rationale with: 'Learn says the G5 requirement ends during mid-November through early December 2026, after which GCC-H tenants need only standalone Copilot functionality; confirm your tenant's post-transition licensing with Microsoft.' Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments
+- [supported, minor] What's changing: Two Microsoft pages disagree / availability: Microsoft's published dashboard availability statements disagree with the environments table. | Found: | Feature | Commercial/Worldwide | GCC | GCCH | DoD | | Copilot Analytics in Viva Insights | Yes | Yes | Not currently available | Not currently available | | Fix: Add this sentence to the existing documentation-disagreement paragraph: 'The Microsoft Copilot service description also lists Copilot Analytics in Viva Insights as not currently available in GCCH.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot#feature-availability and add that URL to sources. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot#feature-availability
+- [supported, minor] Why it matters; Risk assessment: Change & support; Governance guidance: After rollout; Open questions / date: Learn gives mid-November through early December 2026 as the window for removing the G5 requirement, which the briefing describes as still ahead. | Found: After mid-November through early December 2026, your tenant won't need a G5 license and will only need standalone Copilot functionality. | Fix: Replace 'due to change', 'changes', 'once ... lapses' and equivalent future-tense wording about the G5 transition with: 'Microsoft's published mid-November through early December 2026 transition window has passed; reconfirm your tenant's post-transition licensing with Microsoft.' In Open questions, replace the cost question with 'What does Copilot Analytics cost our GCC High tenant under post-transition licensing? Contact your account team.' | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks readers to check user exclusion, but the controls table has no exclusion-list row. | Found: Confirm with Microsoft how users can be excluded in GCC High. its path is not given there, so it has no row here. | Fix: Remove the Before rollout bullet 'Confirm with Microsoft how users can be excluded in GCC High.' Keep the existing exclusion-list discussion and Open questions; do not add a controls row.
 -->

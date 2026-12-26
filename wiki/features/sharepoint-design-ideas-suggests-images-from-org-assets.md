@@ -85,15 +85,17 @@ changes:
     note: "Status moved from In development to Launched with General Availability as the only release phase; wording updated to describe the change as shipped, the stale status question removed and the brand center mention dropped."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 42
+  claims: 49
+  confirmed: 48
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -187,9 +189,9 @@ cost: Low. The SharePoint service description lists Pages and the Organization a
 impact: Low. Only page authors who use Design ideas in a tenant with an organisation image library notice, and only the first three ideas change.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout / command: Get-SPOOrgAssetsLibrary lists designated libraries and identifies which hold images. | Found: it will display the name and URL of the site where assets are originally stored, as well as the display name, server relative library URL, list ID, OrgAssetType and thumbnail URL for any associated libraries. | Fix: Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spoorgassetslibrary for the checklist instruction to identify image libraries; this reference explicitly documents the OrgAssetType output. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spoorgassetslibrary
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's instruction to inventory designated libraries using Get-SPOOrgAssetsLibrary has no corresponding controls-table row. | Found: Run Get-SPOOrgAssetsLibrary to list which libraries are designated as organisation asset libraries and which hold images. ... Controls cover the Design ideas switch, library designation and library removal, but not inventory. | Fix: Remove the checklist bullet 'Run Get-SPOOrgAssetsLibrary to list which libraries are designated as organisation asset libraries and which hold images.' This inventory step has no controls-table row; do not add a row in this correction.
+- [supported, minor] Governance guidance: Before rollout / command: Get-SPOOrgAssetsLibrary lists designated libraries and provides the asset type needed to identify image libraries. | Found: Once this cmdlet is run, it will display the name and URL of the site where assets are originally stored, as well as the display name, server relative library URL, list ID, OrgAssetType and thumbnail URL for any associated libraries. | Fix: Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spoorgassetslibrary beside the Get-SPOOrgAssetsLibrary instruction; that reference explicitly documents the OrgAssetType output. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spoorgassetslibrary
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The library-inventory checklist instruction has no corresponding controls-table row. | Found: Run Get-SPOOrgAssetsLibrary to list which libraries are designated as organisation asset libraries and which hold images. ... The table contains only the Design ideas switch, library designation and library removal. | Fix: Remove the checklist bullet 'Run Get-SPOOrgAssetsLibrary to list which libraries are designated as organisation asset libraries and which hold images.' The inventory step has no controls-table row; do not add a row in this correction.
 -->

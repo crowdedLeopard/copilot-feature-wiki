@@ -88,13 +88,16 @@ controls:
       surface: "Microsoft 365 admin center"
       path: "Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > Add"
       docs: "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard"
-    api: null
-    note: "AI Administrator. Changes take effect in 24 hours."
+    api:
+      kind: "powershell"
+      call: "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId \"Viva Insights web app\" -Name DisableFeatureForUsers -IsFeatureEnabled $false -UserIds <UPNs>"
+      docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy"
+    note: "AI Administrator. Changes take effect in 24 hours. To add groups, select Groups instead of Users, select the groups, then Add. This policy disables web-app access for specified users; use -GroupIds for groups."
   - governs: "Whether the Viva Insights web app is on for the tenant, groups or users"
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Viva > Settings > Manage feature access > Create a policy > Access setting"
+      path: "Settings > Viva > Settings > Manage feature access > Create a policy > Viva Insights > Viva Insights web app > Access setting"
       docs: "https://learn.microsoft.com/viva/control-access-admin-center"
     api:
       kind: "powershell"
@@ -103,7 +106,7 @@ controls:
     note: "Turns off the whole app, including the Copilot Dashboard, Copilot Analytics reports and analyst tools. Select the Viva Insights app and Viva Insights web app feature; choose On or Off, then Everyone or Specific people and groups."
 confidence: "medium"
 created: "2026-11-27"
-updated: "2026-12-17"
+updated: "2026-12-25"
 roadmapModified: "2026-07-23T23:27:16"
 changes:
   - date: "2026-11-27"
@@ -122,19 +125,21 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-25"
+    note: "Corrected: the web app access row now gives the Add-VivaModuleFeaturePolicy call with -UserIds instead of Not yet documented, notes how to add groups, and the feature access path names the Viva Insights app and web app feature."
+version: 4
 verification:
   status: "held"
   date: "2026-12-25"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 76
   confirmed: 75
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "cce6c053d247b2e71d9008df6e611776"
+  attempts: 2
+  hash: "68eccb135bf267895616079a37309c69"
 ---
 
 ## What's changing
@@ -210,8 +215,8 @@ The [GitHub query page](https://learn.microsoft.com/viva/insights/advanced/analy
 <tr><td data-label="Control"><strong>Whether managers can see team-scoped consumption insights, including the GitHub page</strong><br><small>Tenant</small><br><small class="controls__note">Viva Insights Administrator or AI admin. Requires Grant managers scoped access to Copilot insights. Learn says consumption insights are enabled for all managers by default.</small></td><td data-label="Admin UI"><strong>Viva Insights Admin portal</strong><br>Settings › Manager settings › Grant managers scoped access to Consumption insights <a href="https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Minimum team size a manager needs before seeing any insights</strong><br><small>Tenant</small><br><small class="controls__note">Lowest allowed value is five; team size counts the manager and direct and indirect reports.</small></td><td data-label="Admin UI"><strong>Viva Insights Admin portal</strong><br>Settings › Manager settings › Minimum team size <a href="https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether the GitHub page preview is enabled</strong><br><small>Tenant</small><br><small class="controls__note">Learn names only the Privacy settings page, not the option's label. Privacy settings is an Insights Administrator page.</small></td><td data-label="Admin UI"><strong>Viva Insights web app</strong><br>Privacy settings <a href="https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users and groups can open the Viva Insights web app that hosts the Consumption Dashboard</strong><br><small>User</small><br><small class="controls__note">AI Administrator. Changes take effect in 24 hours.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Viva › Viva Insights › Set up and management › Microsoft Copilot Dashboard › Manage access settings for Microsoft Copilot Dashboard › Users › Add <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether the Viva Insights web app is on for the tenant, groups or users</strong><br><small>Tenant</small><br><small class="controls__note">Turns off the whole app, including the Copilot Dashboard, Copilot Analytics reports and analyst tools. Select the Viva Insights app and Viva Insights web app feature; choose On or Off, then Everyone or Specific people and groups.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Manage feature access › Create a policy › Access setting <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId &quot;Viva Insights web app&quot; -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users and groups can open the Viva Insights web app that hosts the Consumption Dashboard</strong><br><small>User</small><br><small class="controls__note">AI Administrator. Changes take effect in 24 hours. To add groups, select Groups instead of Users, select the groups, then Add. This policy disables web-app access for specified users; use -GroupIds for groups.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Viva › Viva Insights › Set up and management › Microsoft Copilot Dashboard › Manage access settings for Microsoft Copilot Dashboard › Users › Add <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId &quot;Viva Insights web app&quot; -Name DisableFeatureForUsers -IsFeatureEnabled $false -UserIds &lt;UPNs&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Viva Insights web app is on for the tenant, groups or users</strong><br><small>Tenant</small><br><small class="controls__note">Turns off the whole app, including the Copilot Dashboard, Copilot Analytics reports and analyst tools. Select the Viva Insights app and Viva Insights web app feature; choose On or Off, then Everyone or Specific people and groups.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Manage feature access › Create a policy › Viva Insights › Viva Insights web app › Access setting <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId &quot;Viva Insights web app&quot; -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -238,8 +243,7 @@ impact: Medium. Enabled people managers, Insights Analysts with global partition
 <!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[3].api / absence: No automation is documented for which users and groups can open the Viva Insights web app. | Found: The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level ... ModuleId : VivaInsights FeatureId : Viva Insights web app Name : DisableFeatureForAll IsFeatureEnabled : false Everyone | Fix: Set controls[3].api to kind powershell, call 'Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId "Viva Insights web app" -Name DisableFeatureForUsers -IsFeatureEnabled $false -UserIds <users>', docs https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy. Add to its note: 'This policy disables web-app access for specified users; use -GroupIds for groups.' The reference documents both parameters. This is an access gate, not a command to add members to the UI access list. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [contradicted, blocker] front matter: defaultState; What's changing; Why it matters; rationale: risk / consistency: The defaultState value on describes the GitHub change as reaching users without administrator action. | Found: defaultState: "on"; Why it matters: "Learn says the GitHub public preview must be enabled in Privacy settings." Learn: "To enable this preview feature, go to Privacy settings in the Viva Insights web app." | Fix: Set defaultState to 'admin-opt-in' for the GitHub preview documented at https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard. Keep the existing attributed roadmap statement that the dashboard is enabled by default and the existing explanation that manager Consumption insights are on by default; those describe a different layer from GitHub preview enablement.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui / admin-path: Individual users are added through Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > Add. | Found: Under Microsoft Copilot Dashboard, select Manage access settings for Microsoft Copilot Dashboard. ... At the top, select Users. Search for the people you'd like to add, and select them from the list. ... select Add. | Fix: Keep the individual-user path. Add to controls[3].note: 'To add groups, select Groups instead of Users, select the groups, then Add.' The row claims both users and groups, whereas its printed route is the individual-user route. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [supported, minor] controls[4].ui / admin-path: Web-app feature-access policies are configured through Microsoft 365 admin center > Settings > Viva > Settings > Manage feature access > Create a policy > Access setting. | Found: Select Viva from the settings menu. ... Settings ... Manage feature access. ... Create a policy. ... select the app and feature ... Access setting ... On or Off ... Everyone or Specific people and groups | Fix: Replace controls[4].ui.path with 'Settings > Viva > Settings > Manage feature access > Create a policy > Viva Insights > Viva Insights web app > Access setting'. The existing note correctly supplies the app and feature selection, but the route should include them. | Source: https://learn.microsoft.com/viva/control-access-admin-center
+- [supported, minor] controls[3].note; Governance controls / role: An AI Administrator can manage Viva Insights web-app access. | Found: Manage access to the Viva Insights web app for individual users and groups: Applies to: AI Administrator. Enable or disable the Viva Insights web app: Applies to: AI Administrator. | Fix: Append to the access-role note: 'The dashboard settings guide lists AI Administrator; the feature-access-management table instead lists Global admin for Viva Insights web app.' Cite https://learn.microsoft.com/viva/feature-access-management, whose Viva Insights web app row lists 'Global admin'. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

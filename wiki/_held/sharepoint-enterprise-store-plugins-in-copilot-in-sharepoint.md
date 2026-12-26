@@ -117,18 +117,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 90 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "held"
+  date: "2026-12-25"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 90
+  confirmed: 89
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "fa4980c38058f0bbaa4116bb86d7d071"
 ---
 
@@ -228,4 +230,12 @@ If nobody acts, the roadmap states that any plugin made available to the organis
 risk: Medium. Plugins already allowed in the tenant, including third-party ones that bundle MCP servers, are planned to work in Copilot in SharePoint without a new decision; the existing plugin availability and block controls in the Microsoft 365 admin center cover them.
 cost: Low. Copilot in SharePoint already needs a Microsoft 365 Copilot licence. Whether plugin use counts as advanced work billed in Copilot Credits is not yet published, so the known cost is admin review time.
 impact: Medium. Copilot in SharePoint users who have access to plugins see them on SharePoint sites, and administrators who manage plugins need to review which ones reach SharePoint.
+-->
+
+<!-- verifier-findings (2026-12-25, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: defaultState / default: Enterprise-store plugins in Copilot in SharePoint have default state on. | Found: If you've already installed a plugin in Copilot or Copilot Cowork, you can turn it on in Copilot in SharePoint from the Plugins panel. | Fix: Change defaultState to "user-opt-in". In Why it matters, clarify: "Allowed plugins become available in Copilot in SharePoint without a separate administrator approval; users turn on installed plugins from the Plugins panel." Keep availability distinct from activation. | Source: https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Change & support; controls[1].governs / behaviour: Blocking a plugin prevents access across the organisation and Copilot experiences. | Found: You can block a plugin or skill package across your entire organization ... Blocking a plugin prevents users from accessing the plugin and any agents that depend on it. | Fix: Add: "In Copilot Cowork, blocking applies to new conversations; conversations already using the plugin continue until they end." Cite https://learn.microsoft.com/plugins/retire-plugin#stop-distribution-and-access, which supplies this qualification to the general blocking guidance. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
 -->

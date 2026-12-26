@@ -82,15 +82,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-25"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 61
+  confirmed: 60
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -192,9 +194,9 @@ cost: Low. The feature page says a Microsoft Copilot licence is required and pub
 impact: Low. The documented change is an administrator designation, with ranking and visual signals in Copilot Search. Microsoft has not stated what happens on arrival.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: The Advanced Management prerequisites grant Copilot-supporting capabilities when at least one user has a Microsoft Copilot licence. | Found: At least one user in your organization is assigned a Microsoft Copilot license. (The user doesn't need to be a SharePoint administrator.) | Fix: Add to licensing.notes and the Licence paragraph: 'The Set-SPOSite -IsAuthoritative reference instead describes "an admin with a Copilot license", whereas the Advanced Management prerequisites say the licensed user does not need to be a SharePoint administrator.' Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps beside this qualification; that reference now says 'When an admin with a Copilot license marks a site as authoritative'. | Source: https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's instruction to review shortlisted sites' sharing has a corresponding governance-controls row. | Found: Review each shortlisted site's content and sharing ... Table: Whether a SharePoint site is marked as authoritative; Which SharePoint sites are authoritative content for Copilot Search, managed centrally. | Fix: In Governance guidance > Before rollout, replace 'Review each shortlisted site's content and sharing, and remove superseded documents before marking it.' with 'Review each shortlisted site's content, and remove superseded documents before marking it.' Do not add a control row.
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: Copilot-supporting SharePoint Advanced Management capabilities are available when at least one organisational user has a Microsoft Copilot licence. | Found: At least one user in your organization is assigned a Microsoft Copilot license. (The user doesn't need to be a SharePoint administrator.) | Fix: Add to licensing.notes and the Licence paragraph: 'The Set-SPOSite -IsAuthoritative reference instead describes "an admin with a Copilot license", whereas the Advanced Management prerequisites say the licensed user does not need to be a SharePoint administrator.' Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps for the differing statement. | Source: https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's instruction to review shortlisted sites' sharing is represented in the governance-controls table. | Found: Review each shortlisted site's content and sharing ... Table: Whether a SharePoint site is marked as authoritative; Which SharePoint sites are authoritative content for Copilot Search, managed centrally. | Fix: In Governance guidance > Before rollout, replace 'Review each shortlisted site's content and sharing, and remove superseded documents before marking it.' with 'Review each shortlisted site's content, and remove superseded documents before marking it.' Do not add a control row.
 -->

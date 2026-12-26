@@ -3,7 +3,7 @@
   "roadmapId": 559995,
   "title": "Viva Insights: admins choose which organisational attributes appear as filters in Copilot Power BI reports",
   "status": "verified-with-gaps",
-  "date": "2026-12-17",
+  "date": "2026-12-25",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,19 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 40,
-    "confirmed": 40,
+    "claims": 43,
+    "confirmed": 43,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 3
+    "minor": 4
   },
-  "summary": "The administrator path, additional-filter opt-in, defaults and roadmap details are supported. Minor corrections should acknowledge conflicting Microsoft licensing thresholds and cite the supporting pages for tenant scope and data quality; the changed source pages do not invalidate the briefing.",
+  "summary": "The briefing passes: the administrator path, default filters, licensing model and roadmap facts are supported. Minor corrections should acknowledge Microsoft's differing licence thresholds and cite the additional sources supporting tenant scope, sensitive attributes and data quality.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope; controls[0].note; Security & identity",
+      "where": "title; summary; What's changing; controls[0].note; Governance controls",
       "type": "role",
       "claim": "Viva Insights Administrators can choose which organisational attributes analysts can use as report filters.",
       "status": "supported",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "What's changing; Scope / Who configures it",
       "type": "record",
-      "claim": "The roadmap also names Global admins as able to enable additional attributes as filters.",
+      "claim": "The roadmap item names Global admins as able to turn on additional attribute filters.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enable Global and Insights admins to turn on additional attributes as filters in Power BI reports",
@@ -50,10 +50,10 @@
       "n": 3,
       "where": "summary; What's changing; Scope / Attributes",
       "type": "record",
-      "claim": "Additional Power BI report filters include reserved attributes.",
+      "claim": "The planned additional filters include reserved attributes.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "turn on additional attributes as filters in Power BI reports, including reserved attributes",
+      "quote": "including reserved attributes and your organization’s custom attributes",
       "severity": null,
       "fix": null
     },
@@ -61,18 +61,18 @@
       "n": 4,
       "where": "summary; What's changing; Scope / Attributes",
       "type": "record",
-      "claim": "Additional Power BI report filters include the organisation's custom attributes.",
+      "claim": "The planned additional filters include the organisation's custom attributes.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "including reserved attributes and your organization’s custom attributes.",
+      "quote": "including reserved attributes and your organization’s custom attributes",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "What's changing; Scope / Who uses it",
+      "where": "What's changing; Scope / Who uses it; rationale: impact",
       "type": "record",
-      "claim": "Users with access to Power BI reports can use the enabled filters to tailor reports.",
+      "claim": "Users with access to the Power BI reports can use newly enabled filters to tailor reports.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users who have access to Power BI reports can then use these newly enabled filters to tailor reports to their business needs.",
@@ -83,29 +83,51 @@
       "n": 6,
       "where": "controls[0].ui; What's changing; Governance guidance / At rollout; Governance controls",
       "type": "admin-path",
-      "claim": "The setting is in the Viva Insights web app at Analysis setup > Attribute filters > Data field quality > Enable filter.",
+      "claim": "The setting is in Viva Insights web app > Analysis setup > Attribute filters > Data field quality > Enable filter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/enable-filters-for-reports",
-      "quote": "In the Viva Insights web app, under Analysis setup on the left, select Attribute filters.\n2. Under Data field quality, select Enable filter for the filtered attributes you'd like analysts to access in their reports.",
+      "quote": "In the Viva Insights web app, under Analysis setup on the left, select Attribute filters. Under Data field quality, select Enable filter for the filtered attributes you'd like analysts to access in their reports.",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "Additional attributes beyond the default filters require administrator enablement, so the change is admin-opt-in.",
+      "where": "controls[0].api; Governance controls; Open questions / API",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no automation equivalent for managing this attribute-filter setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/enable-filters-for-reports",
-      "quote": "Under Data field quality, select Enable filter for the filtered attributes you'd like analysts to access in their reports.\n\n- Organization, CountryOrRegion, and FunctionType are enabled by default for Power BI reports.",
+      "source": null,
+      "quote": "Searched: Viva Insights attribute filters Enable filter PowerShell Microsoft Graph API administration. Opened enable-filters-for-reports, reports-page and partitions; results showed the UI and unrelated behavioral-insights or device-management controls, not attribute-filter automation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "controls[0].note; What's changing; Why it matters; Scope; Governance controls",
+      "where": "controls[0].scope; Governance controls / Tenant",
+      "type": "applicability",
+      "claim": "The administrator's attribute-filter setting has tenant scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/partitions",
+      "quote": "What you set as an admin (unless you’re setting up a partition) applies across your organization.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/viva/insights/advanced/admin/partitions to sources as support for tenant scope."
+    },
+    {
+      "n": 9,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "Organization, CountryOrRegion and FunctionType are enabled by default for Power BI reports.",
+      "claim": "Additional attribute filters are admin-opt-in and appear only after an administrator enables them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/enable-filters-for-reports",
+      "quote": "By enabling these filters, analysts can add more levels of group customization to their queries for more targeted insights. Once enabled, these filters can be found under Filter by in prebuilt reports in the Reports tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[0].note; What's changing; Why it matters; Scope / Attributes",
+      "type": "default",
+      "claim": "Organization is enabled by default as a Power BI report filter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/enable-filters-for-reports",
       "quote": "Organization, CountryOrRegion, and FunctionType are enabled by default for Power BI reports.",
@@ -113,7 +135,29 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
+      "where": "controls[0].note; What's changing; Why it matters; Scope / Attributes",
+      "type": "default",
+      "claim": "CountryOrRegion is enabled by default as a Power BI report filter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/enable-filters-for-reports",
+      "quote": "Organization, CountryOrRegion, and FunctionType are enabled by default for Power BI reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].note; What's changing; Why it matters; Scope / Attributes",
+      "type": "default",
+      "claim": "FunctionType is enabled by default as a Power BI report filter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/enable-filters-for-reports",
+      "quote": "Organization, CountryOrRegion, and FunctionType are enabled by default for Power BI reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "controls[0].note; What's changing; Governance controls",
       "type": "behaviour",
       "claim": "Organization is a mandatory filter in prebuilt Power BI reports and cannot be turned off.",
@@ -124,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 14,
       "where": "What's changing; Governance guidance / At rollout",
       "type": "behaviour",
       "claim": "Enabled filters appear under Filter by in prebuilt reports on the Reports tab.",
@@ -135,43 +179,32 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Scope / Attributes; Governance controls",
+      "n": 15,
+      "where": "What's changing / organisational data; Scope / Attributes",
       "type": "behaviour",
-      "claim": "The attributes available for filtering come from the organisation's Viva Insights organisational data.",
+      "claim": "Report-filter attributes come from the organisation's Viva Insights organisational data.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/prepare-org-data",
-      "quote": "Additionally, you can supply up to 100 optional attributes to group and filter data in interesting and custom ways.",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "Available attributes depend on the report and on the organizational data configured by your organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing / organisational attributes",
+      "n": 16,
+      "where": "What's changing / reserved attributes",
       "type": "behaviour",
-      "claim": "LevelDesignation, FunctionType and Location are reserved organisational-data column names.",
+      "claim": "LevelDesignation, FunctionType and Location are reserved column names used to calculate, filter and group data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/prepare-org-data",
-      "quote": "The following attributes are reserved column headers for attributes that are currently used to calculate, filter, and group data.\n\n- LevelDesignation\n- FunctionType\n- HireDate\n- HourlyRate\n- Layer\n- SupervisorIndicator\n- WeeklyBadgeOnsiteDays\n- Location",
+      "quote": "The following attributes are reserved column headers for attributes that are currently used to calculate, filter, and group data. ... LevelDesignation ... FunctionType ... Location",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing / organisational attributes",
+      "n": 17,
+      "where": "What's changing / custom attributes; Governance guidance / After rollout",
       "type": "behaviour",
-      "claim": "Reserved attributes are used to calculate, filter and group data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/prepare-org-data",
-      "quote": "The following attributes are reserved column headers for attributes that are currently used to calculate, filter, and group data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing / organisational attributes",
-      "type": "behaviour",
-      "claim": "Custom attributes are attributes the organisation defines and uploads for filtering and grouping.",
+      "claim": "Custom attributes are attributes the organisation defines and supplies in its organisational data upload.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/prepare-org-data",
       "quote": "Custom attributes are any other attributes you want to define to use in filtering and grouping data. When you upload these attributes, analysts can use them when building queries.",
@@ -179,8 +212,8 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: status; What's changing",
+      "n": 18,
+      "where": "front matter: status; What's changing / roadmap",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
@@ -190,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: releasePhase; What's changing",
+      "n": 19,
+      "where": "front matter: releasePhase; What's changing / roadmap",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -201,8 +234,8 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: targetDate; What's changing",
+      "n": 20,
+      "where": "front matter: targetDate; What's changing / roadmap",
       "type": "record",
       "claim": "The roadmap target date is June CY2026.",
       "status": "supported",
@@ -212,21 +245,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
+      "n": 21,
       "where": "front matter: clouds; What's changing; Scope / Clouds",
       "type": "record",
-      "claim": "The roadmap cloud is Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -234,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "front matter: platforms; What's changing; Scope / Platform",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -245,10 +267,21 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Change & support; Open questions",
+      "n": 23,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing / documentation disagreement; Open questions / reports",
       "type": "behaviour",
-      "claim": "The Copilot Analytics reports page still says out-of-the-box reports cannot be customised with unique filters or attributes.",
+      "claim": "The Copilot Analytics reports page says its out-of-the-box reports cannot be customised with unique filters or attributes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-analytics-reports",
       "quote": "Unlike custom Power BI queries, these reports can't be customized with unique filters or attributes.",
@@ -256,18 +289,7 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Report filters can narrow Copilot analysis by organisational dimensions such as level, location and function.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
-      "quote": "Department or function\n- Geographic region or location\n- Role, level, layer, or other approved organizational attributes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
+      "n": 25,
       "where": "Why it matters / organisational data quality",
       "type": "behaviour",
       "claim": "Missing or sparsely populated organisational attributes reduce the quality of filtered insights.",
@@ -278,10 +300,10 @@
       "fix": "Add https://learn.microsoft.com/viva/insights/advanced/analyst/data-quality-analyst-experience to sources and cite it for the data-quality sentence in Why it matters."
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "Risk assessment / Data exposure",
       "type": "behaviour",
-      "claim": "Microsoft names ManagerId and PersonId among the attributes available for filtering.",
+      "claim": "Microsoft names ManagerId among the attributes available for filtering.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/enable-filters-for-reports",
       "quote": "These filters are available for several different organizational attributes in Viva Insights, such as FunctionType, Organization, ManagerId, and PersonId.",
@@ -289,7 +311,18 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
+      "where": "Risk assessment / Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft names PersonId among the attributes available for filtering.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/enable-filters-for-reports",
+      "quote": "These filters are available for several different organizational attributes in Viva Insights, such as FunctionType, Organization, ManagerId, and PersonId.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "Risk assessment / Data exposure; Governance controls; rationale: risk",
       "type": "applicability",
       "claim": "Viva Insights minimum group size applies to data visualisations in advanced analysis Power BI templates.",
@@ -300,18 +333,18 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 29,
       "where": "Risk assessment / Data exposure; Governance controls",
       "type": "behaviour",
-      "claim": "The minimum group size configured by an Insights Administrator must be at least five.",
+      "claim": "Minimum group size must be set to at least five.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings",
-      "quote": "Applies to: Insights Administrator\n\nYou'll need to set this number to at least five.",
+      "quote": "You'll need to set this number to at least five.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 30,
       "where": "Risk assessment / Data exposure",
       "type": "behaviour",
       "claim": "Report-filter results can be blank or suppressed when a filter produces a group below the applicable privacy threshold.",
@@ -322,21 +355,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Risk assessment / Data exposure",
-      "type": "behaviour",
-      "claim": "Custom organisational attributes can contain sensitive HR information.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/prepare-org-data",
-      "quote": "Performance-review data for specific work groups.\n- Employee engagement scores captured by HR outside of HR information systems.\n- Sales or other quota-attainment data that provide more views into performance.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
+      "n": 31,
       "where": "Risk assessment / Data exposure; Governance controls",
       "type": "behaviour",
-      "claim": "Available filtering attributes depend on the report and the organisational data configured.",
+      "claim": "Available filter attributes depend on the report and the organisational data configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
       "quote": "Available attributes depend on the report and on the organizational data configured by your organization.",
@@ -344,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 32,
       "where": "Risk assessment / Data exposure",
       "type": "applicability",
-      "claim": "Filters do not grant access beyond a user's role, delegation or analyst partition.",
+      "claim": "Filters do not grant access outside the user's role, delegation or analyst partition.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
       "quote": "Filters narrow data; they don't grant access to people or groups outside your role, delegation, or analyst partition.",
@@ -355,21 +377,32 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Security & identity; Scope / Who configures it",
+      "n": 33,
+      "where": "Risk assessment / Security & identity; Scope / Who configures it",
       "type": "role",
-      "claim": "A Microsoft 365 Global Administrator assigns the Insights Administrator and Insights Analyst roles.",
+      "claim": "A Microsoft 365 Global Administrator assigns the Insights Administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
-      "quote": "The Microsoft 365 Global Administrator role is required to assign users to the Insights Analyst and Insights Administrator roles.",
+      "quote": "Microsoft 365 Global Administrator: Assigns the Insights Analyst and Insights Administrator roles.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "front matter: licensing.model and licensing.notes; Cost and licensing / Licence; rationale: cost",
+      "n": 34,
+      "where": "Scope / Who configures it",
+      "type": "role",
+      "claim": "A Microsoft 365 Global Administrator assigns the Insights Analyst role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
+      "quote": "Microsoft 365 Global Administrator: Assigns the Insights Analyst and Insights Administrator roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The included licensing model rests on Microsoft Copilot plans including manager, leader and advanced analysis for employees assigned a Copilot licence.",
+      "claim": "The filter setting is an included option in Viva Insights advanced analysis under the product's licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
       "quote": "Microsoft Copilot plans also include manager, leader, and advanced analysis for all employees who have an assigned Copilot license.",
@@ -377,7 +410,40 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 36,
+      "where": "Cost and licensing / Licence",
+      "type": "licensing",
+      "claim": "Microsoft Copilot plans include manager insights for employees with an assigned Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "Microsoft Copilot plans also include manager, leader, and advanced analysis for all employees who have an assigned Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing / Licence",
+      "type": "licensing",
+      "claim": "Microsoft Copilot plans include leader insights for employees with an assigned Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "Microsoft Copilot plans also include manager, leader, and advanced analysis for all employees who have an assigned Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing / Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft Copilot plans include advanced analysis for employees with an assigned Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "Microsoft Copilot plans also include manager, leader, and advanced analysis for all employees who have an assigned Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "front matter: licensing.notes; Cost and licensing / Licence",
       "type": "licensing",
       "claim": "The environment requirements page says at least 50 assigned Viva Insights licences are required for advanced analysis and the Copilot Dashboard.",
@@ -385,13 +451,13 @@
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
       "quote": "At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard.",
       "severity": "minor",
-      "fix": "Keep the attributed 50-licence statement, but add to licensing.notes and the Licence bullet: \"Microsoft's service description gives a different threshold: Microsoft Copilot Dashboard and Advanced Copilot Reporting in Viva Insights comes with Microsoft 365 Copilot or 10 Insights licenses.\" Cite and add https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description#feature-availability to sources."
+      "fix": "Keep the attributed 50-licence statement. Add to licensing.notes and the Licence bullet: \"Microsoft's service description gives a different threshold: Microsoft Copilot Dashboard and Advanced Copilot Reporting in Viva Insights comes with Microsoft 365 Copilot or 10 Insights licenses.\" Cite and add https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description#feature-availability to sources."
     },
     {
-      "n": 34,
+      "n": 40,
       "where": "Cost and licensing / Licence",
       "type": "licensing",
-      "claim": "The environment requirements threshold can be met through a combination of Copilot licences with the Viva Insights service plan and Viva Insights licences.",
+      "claim": "The 50-licence threshold can be reached by combining Copilot licences that include the Viva Insights service plan with Viva Insights licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
       "quote": "For example, 30 assigned Microsoft Copilot licenses (which include the Viva Insights service plan) + 20 assigned Viva Insights licenses = 50 assigned Viva Insights licenses.",
@@ -399,74 +465,41 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 41,
       "where": "front matter: licensing.notes",
       "type": "absence",
-      "claim": "Microsoft publishes no licence specific to attribute filters.",
+      "claim": "No licence specific to attribute filters is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Insights Power BI attribute filters licensing pricing separate charge meter. Read Enable filters for out-of-the-box reports, Environment requirements for Viva Insights, and Microsoft Viva service description; no filter-specific licence found.",
+      "quote": "Searched: Viva Insights Power BI attribute filters licensing price meter separate charge. Opened enable-filters-for-reports, environment-requirements and Microsoft Viva service description; these document product licensing, not a filter-specific licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Cost and licensing / Meter; front matter: cost; rationale: cost",
+      "n": 42,
+      "where": "Cost and licensing / Meter",
       "type": "absence",
-      "claim": "Microsoft publishes no meter or separate charge for attribute filters; the change's identified incremental cost is administrative time.",
+      "claim": "Microsoft publishes no meter or separate charge for attribute filters at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Insights Power BI attribute filters licensing pricing separate charge meter. Read the filters page, environment requirements (including Pricing), and Viva service description; no attribute-filter meter or separate charge found.",
+      "quote": "Searched: Viva Insights Power BI attribute filters licensing price meter separate charge. Opened enable-filters-for-reports, environment-requirements and Microsoft Viva service description; no attribute-filter meter or separate charge was stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[0].scope; Governance controls / Tenant",
-      "type": "applicability",
-      "claim": "The administrator's attribute-filter setting has tenant scope.",
+      "n": 43,
+      "where": "Risk assessment / Data exposure",
+      "type": "behaviour",
+      "claim": "Organisational attributes can contain sensitive HR data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/partitions",
-      "quote": "What you set as an admin (unless you’re setting up a partition) applies across your organization.",
+      "quote": "If your organizational data contains values for small organizations or few employees—for example, CXOs or Senior LT—and attributes like salary or gender, you might want to restrict who can access this sensitive information.",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/viva/insights/advanced/admin/partitions to sources as support for the tenant scope."
-    },
-    {
-      "n": 38,
-      "where": "controls[0].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No PowerShell, Microsoft Graph or other API equivalent for enabling individual organisational attribute filters is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Insights attribute filters Enable filter PowerShell Microsoft Graph API configure; \"Viva Insights\" \"attribute filters\" \"API\"; \"Viva Insights\" \"attribute filters\" \"PowerShell\". Read the filters page and search excerpts; no equivalent operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap products are Microsoft Viva and Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Viva\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-06-26T22:01:51.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-06-26T22:01:51\"",
-      "severity": null,
-      "fix": null
+      "fix": "Cite https://learn.microsoft.com/viva/insights/advanced/admin/partitions for the sensitive-HR-data sentence and add it to sources."
     }
   ],
   "precheck": {
-    "at": "2026-12-17T13:39:59.560Z",
+    "at": "2026-12-25T23:36:07.464Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -550,6 +583,12 @@
     },
     {
       "date": "2026-11-28",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

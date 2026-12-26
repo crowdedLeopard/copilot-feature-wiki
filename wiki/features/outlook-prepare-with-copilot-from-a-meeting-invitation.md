@@ -111,15 +111,17 @@ changes:
     note: "Corrected per MC1596388: default state is now on (card appears without admin action), the licensed audience and the mid-January to early February 2027 rollout window are stated, and the Cloud Policy path includes Policy configurations."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2026-12-25"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "verified-with-gaps"
+  date: "2026-12-25"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -212,4 +214,10 @@ Microsoft's notice MC1596388 says the card appears without admin action; Copilot
 risk: Low. The brief draws on emails, documents and chats the user can already access, and Microsoft states Copilot only surfaces data a user has at least view permissions for, so exposure is whatever is already overshared.
 cost: Low. Microsoft's release notes say Copilot meeting preparation in Outlook is only available with a Microsoft 365 Copilot licence; no separate price for the invitation card is published. The known cost is communication time.
 impact: Medium. Users of Outlook for iOS, Android and Mac who open meeting invitations are the ones who notice. Microsoft's notice MC1596388 says the card appears without admin action; Copilot generates the brief only after the user taps it.
+-->
+
+<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].note; Why it matters; Risk assessment; Governance guidance; Governance controls / applicability: Disabling connected experiences that analyze content turns off Copilot in Outlook, Excel, OneNote, PowerPoint and Word on iOS, Android and Mac. | Found: If you turn off connected experiences that analyze your content ... Microsoft Copilot features won't be available ... Excel ... OneNote ... Outlook ... PowerPoint ... Word. ... the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Add 'when running the most current version of these apps' to the Cloud Policy applicability description, as qualified at https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
 -->
