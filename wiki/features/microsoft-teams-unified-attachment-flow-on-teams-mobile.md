@@ -88,16 +88,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 51 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
-  unconfirmed: 0
+  claims: 51
+  confirmed: 50
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "c5009437d12fabe5929c36ddeef948b4"
@@ -195,8 +197,10 @@ cost: Low. Chat is part of the Teams licence the user already holds and no separ
 impact: Medium. Every Teams user on Android who attaches files or photos meets a changed compose menu; desktop, web and, per the roadmap record, iOS users are not listed.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: There is no autonomy change: the user chooses each attachment and sends it. | Found: Searched: Teams Android users attach files media send message content picker; "unified attachment" "Teams". Read roadmap record and Teams admin release notes; they describe attaching files or media from the paperclip icon, not per-attachment selection, sending steps or unchanged autonomy. | Fix: Replace the bullet with 'The roadmap describes users attaching files or media from the paperclip icon in the compose overflow menu.' The rationale's narrower description of a user-driven picker can remain.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Scope: Roles; Governance controls table / admin-path: Microsoft Intune admin center > Apps > Protection > Create policy > Android > Data protection > Receive data from other apps reaches the inbound data control. | Found: ## Data protection ### Data Transfer Receive data from other apps | Specify what apps can transfer data to this app | Fix: Expand controls[2].ui.path and the matching table path to 'Apps > Protection > Create policy > Android > Basics > Apps > Data protection > Data Transfer > Receive data from other apps'. The already-cited https://learn.microsoft.com/intune/app-management/protection/create-policy supplies the wizard route. The omitted Basics fields and app-target selection are permitted omissions, not a wrong route. | Source: https://learn.microsoft.com/intune/app-management/protection/ref-settings-android#data-protection
+- [supported, minor] controls[2].ui; Scope: Roles; Governance controls table / admin-path: Microsoft Intune admin center > Apps > Protection > Create policy > Android > Data protection > Receive data from other apps reaches the inbound data control. | Found: ## Data protection ### Data Transfer Receive data from other apps | Specify what apps can transfer data to this app | Fix: Expand controls[2].ui.path and the matching table path to 'Apps > Protection > Create policy > Android > Basics > Apps > Data protection > Data Transfer > Receive data from other apps'. The already-cited https://learn.microsoft.com/intune/app-management/protection/create-policy documents the wizard route. Basics fields and app-target selection are permitted omissions, and the Android settings reference documents the final control. | Source: https://learn.microsoft.com/intune/app-management/protection/ref-settings-android#data-protection
 -->

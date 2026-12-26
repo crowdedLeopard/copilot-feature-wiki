@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap: Microsoft Teams: Restart your Town hall event"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=523214"
     kind: "roadmap"
+  - title: "Host a town hall in Microsoft Teams"
+    url: "https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams"
+    kind: "docs"
   - title: "Release notes for Microsoft Teams admin features"
     url: "https://learn.microsoft.com/officeupdates/teams-admin"
     kind: "learn"
@@ -61,7 +64,7 @@ controls:
     note: "No setting for restart is documented in the Teams events policy at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-26"
 roadmapModified: "2026-06-29T23:02:39"
 changes:
   - date: "2026-12-10"
@@ -74,48 +77,52 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 6 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-26"
+    note: "Corrected: restart behaviour is now documented. Attendees return to the join screen to rejoin, recordings and attendance reports are split per segment, Q&A and chat carry over, and the roles that can restart are named."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-26"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 40
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
-  contradicted: 6
-  attempts: 1
-  hash: "810daedcb849597179a0d2653063038d"
+  contradicted: 0
+  attempts: 0
+  hash: "08cd9aad4dcc225136757c4fc357c80a"
 ---
 
 ## What's changing
 
 Teams town hall producers can restart a town hall while it is live, to deal with a technical, network or other problem during the event, rather than scheduling a new event. The roadmap item describes it as a way for those managing the event to resolve problems for attendees quickly.
 
-Microsoft Learn does not yet describe how a restart behaves, so what follows about the feature is the roadmap's description. Microsoft has not documented what attendees see during and after a restart, whether the join link stays the same, or what happens to the recording, transcript, chat, Q&A and attendance report. The Teams admin release notes list the feature under February 11, 2026, with the same description as the roadmap.
+Microsoft [documents](https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams) that attendees see a restarting message and return to the join screen, where they can rejoin. Presenters and producers return to the green room and can start the event again. Restart creates separate event recordings before and after each restart, and there is a separate attendance report for each event segment. Q&A and event chat continue seamlessly, with communications preserved before and after restart. Whether the join link stays the same and what happens to the transcript are not yet documented. The Teams admin release notes list the feature under February 11, 2026, with the same description as the roadmap.
 
 The roadmap item is marked Launched, with a target of January CY2026, for General Availability and Targeted Release, on Teams desktop and Mac, in Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.
 
 ## Why it matters
 
-For organisations that run large internal broadcasts, a failed town hall can mean scheduling a new event and sending its link to a large audience again. A restart inside the same event gives producers another recovery route, which is useful, but it is also a mid-event action whose effect on attendees, the recording and the reports Microsoft has not described. Producers should not try it for the first time in front of a full audience.
+For organisations that run large internal broadcasts, a failed town hall can mean scheduling a new event and sending its link to a large audience again. A restart inside the same event gives producers another recovery route, which is useful, but it is also a mid-event action: attendees return to the join screen, where they can rejoin, and the event ends up with separate recordings and attendance reports for each segment. Producers should not try it for the first time in front of a full audience.
 
 Microsoft documents no admin switch for restart, and the roadmap describes it as available to town hall producers. Nothing happens to an event unless a producer chooses to restart it. The decision for the service owner is how producers should use it, not whether to allow it.
 
 ## Risk assessment
 
 **Data exposure**
-- No change described: the roadmap item covers restarting an existing event and names no new data the feature reads or shares. Whether a restart splits or replaces the event recording is not yet documented.
+- No change described: the roadmap item covers restarting an existing event and names no new data the feature reads or shares. Restart creates separate event recordings before and after each restart, and a separate attendance report for each event segment.
 
 **Security & identity**
-- No change described: restart is an action for people already managing the town hall. Who counts as a producer for this purpose is not yet documented.
+- No change described: restart is an action for people already managing the town hall. Organisers, producers and presenters assigned production capabilities can restart a town hall.
 
 **Autonomy & actions**
 - Restart is a manual action a producer takes; the roadmap describes no automatic restart.
 
 **Change & support**
-- Microsoft has not documented what attendees see during a restart or whether they must rejoin, so expect help desk questions after the first restarts.
+- Attendees see a message that the event is restarting and return to the join screen, where they can rejoin, so expect help desk questions after the first restarts.
 - Producers' event runbooks need a rule for when to restart rather than end the event.
 
 ## Cost and licensing
@@ -126,7 +133,7 @@ No meter or add-on for restart is documented at the time of writing (December 20
 
 ## Scope
 
-- **Who uses it:** town hall producers, as the roadmap item puts it. The roles that can restart are not yet documented.
+- **Who uses it:** organisers, producers and presenters assigned production capabilities can restart a town hall.
 - **Events:** town halls, which Microsoft's events pages call events optimised for a large audience.
 - **Platforms:** Desktop and Mac, as the record lists them.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.
@@ -164,29 +171,12 @@ Microsoft Learn documents no setting that turns restart on or off: the Teams eve
 
 ## Open questions
 
-- What do attendees see while a producer restarts a town hall, and do they rejoin automatically? Watch the Teams town hall support articles and Message center.
-- Does a restart keep one recording, transcript and attendance report for the event, or create one per instance?
-- Are chat, Q&A and polls carried across a restart?
-- Which roles (organiser, co-organiser, presenter) can restart a town hall?
+- Does a restart create a separate transcript for each event segment, as it does for recordings and attendance reports?
+- Are polls carried across a restart?
 - Will Microsoft add an events policy setting for restart, and is it treated as a production control for licensing?
 
 <!-- rationale
 risk: Low. Restart is a manual action by a town hall producer on an event that is already running; Microsoft describes no new data access or automation.
 cost: Low. Microsoft documents no meter or add-on for restart; the known cost is briefing producers and the help desk. A licence specific to restart is not yet published.
 impact: Low. Town hall producers notice it, and attendees only when a producer restarts an event they are watching.
--->
-
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Why it matters; Risk assessment: Change & support; Open questions / absence: Microsoft has not documented restart behaviour or what attendees see during and after a restart, including whether they must rejoin. | Found: After a town hall restarts, attendees will see a message indicating the event is restarting and return to the join screen, where they can rejoin. Presenters and producers will join the green room, where they can start the event again. | Fix: Replace the claims that restart behaviour and attendee experience are undocumented with: 'Microsoft documents that attendees see a restarting message and return to the join screen, where they can rejoin. Presenters and producers return to the green room and can start the event again.' Cite https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams and remove the corresponding attendee-rejoin open question. | Source: https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams
-- [contradicted, blocker] What's changing; Why it matters; Risk assessment: Data exposure; Open questions / absence: Microsoft has not documented whether restart splits or replaces the recording. | Found: After a town hall restarts, there will be separate event recordings before and after the restart(s). | Fix: Replace the recording uncertainty throughout the page with: 'Restart creates separate event recordings before and after each restart.' Cite https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams. Remove the recording portion of the corresponding open question. | Source: https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams
-- [contradicted, blocker] What's changing; Open questions / absence: Microsoft has not documented whether event chat carries across a restart. | Found: Q&A and event chat will continue seamlessly; all communications will be preserved before and after the restart. | Fix: Replace the event-chat uncertainty with: 'Event chat continues seamlessly, with communications preserved before and after restart.' Cite https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams. Remove chat from the carry-over open question. | Source: https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams
-- [contradicted, blocker] What's changing; Open questions / absence: Microsoft has not documented whether Q&A carries across a restart. | Found: Q&A and event chat will continue seamlessly; all communications will be preserved before and after the restart. | Fix: Replace the Q&A uncertainty with: 'Q&A continues seamlessly, with communications preserved before and after restart.' Cite https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams. Remove Q&A from the carry-over open question. | Source: https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams
-- [contradicted, blocker] What's changing; Why it matters; Open questions / absence: Microsoft has not documented what happens to attendance reports across a restart. | Found: There will also be separate attendance reports for each event segment. | Fix: Replace the attendance-report uncertainty with: 'There is a separate attendance report for each event segment.' Cite https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams. Remove attendance reports from the corresponding open question. | Source: https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams
-- [contradicted, blocker] Risk assessment: Security & identity; Scope; Open questions / absence: Microsoft has not documented which roles can restart a town hall. | Found: Organizers, producers, and presenters who were assigned production capabilities can restart a town hall. | Fix: Replace the role uncertainty with: 'Organizers, producers, and presenters assigned production capabilities can restart a town hall.' Cite https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams. Remove the open question asking which roles can restart. | Source: https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: defaultState; Why it matters; rationale: impact / default: Restart is user-opt-in: the restart action affects an event when a producer chooses it rather than through an admin enabling restart. | Found: To restart a town hall: 1. Select the dropdown arrow next to Leave in the corner of your Teams window. 2. Select Restart event. | Fix: Add https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams to sources, titled 'Host a town hall in Microsoft Teams'. Keep defaultState user-opt-in; the targeted policy search found no separate admin switch. | Source: https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams
-- [supported, minor] controls[0].api; Governance controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organisers with the policy creating events optimised for large audiences. | Found: To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled | Fix: Keep the command and its docs link unchanged. Append to controls[0].note and the rendered note: 'The Set-CsTeamsEventsPolicy reference labels this policy as preview.' The cited https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy states: 'Note that this policy is currently still in preview.' | Source: https://learn.microsoft.com/microsoftteams/set-up-events
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Production controls are included in the Advanced event features category. | Found: They include the foundational capabilities plus advanced features such as event workflows, customization, production controls, monitoring, insights, and higher engagement event capacity. To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: After the sentence describing the Advanced event features category in Cost and licensing, add: 'To use advanced event features, the Microsoft Teams Events service plan must be enabled.' Keep the qualification that restart's classification is not yet published. Source: https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 -->

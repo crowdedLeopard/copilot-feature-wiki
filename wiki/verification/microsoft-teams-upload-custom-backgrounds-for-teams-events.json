@@ -3,7 +3,7 @@
   "roadmapId": 561493,
   "title": "Microsoft Teams: custom backgrounds for town halls in Manage what attendees see",
   "status": "verified-with-gaps",
-  "date": "2026-12-18",
+  "date": "2026-12-26",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 68,
-    "confirmed": 66,
+    "claims": 69,
+    "confirmed": 67,
     "unconfirmed": 1,
     "contradicted": 1,
     "blocker": 0,
     "major": 1,
-    "minor": 4
+    "minor": 5
   },
-  "summary": "The default-on rollout, town hall policy path and PowerShell command are supported. The statement that nobody reviews uploaded images is unsupported. Licensing caveats should include Microsoft's current guidance on newer Teams Premium licences and the Teams Events service plan.",
+  "summary": "The briefing passes: the rollout facts, default state and town hall policy control are supported. The statement that nobody reviews uploaded images is unconfirmed, and the licensing discussion should carry Learn's current qualifications rather than recommend budgeting for Teams Premium alone.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; Scope; rationale: impact",
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "Organisers and presenters with production tool access can upload backgrounds in Manage what attendees see.",
+      "claim": "Organisers and presenters can upload custom background images in Manage what attendees see for Teams town halls.",
+      "status": "supported",
+      "source": "Message Center post MC1307982",
+      "quote": "Organizers and presenters can upload custom background images directly within the Manage what attendees see experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The upload capability is for organisers and presenters who have access to production tools.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Organizers and presenters who have access to production tools can now upload custom backgrounds in the \"Manage what attendees see\" experience for Teams events.",
@@ -36,24 +47,13 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "What's changing; Why it matters",
+      "n": 3,
+      "where": "What's changing",
       "type": "record",
-      "claim": "Uploaded images replace default backgrounds with branded images such as logos or event artwork.",
+      "claim": "An uploaded image replaces a default background.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "replacing the default backgrounds with their own images, such as company logos, event-specific artwork, or themed visuals",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: impact",
-      "type": "record",
-      "claim": "Background images appear behind presenters for attendees to see.",
-      "status": "supported",
-      "source": "Message Center post MC1307982",
-      "quote": "Background images are rendered behind presenters and shared content during the live event for attendees.",
+      "quote": "This enhancement allows organizations to display their brand identity by replacing the default backgrounds with their own images",
       "severity": null,
       "fix": null
     },
@@ -61,18 +61,29 @@
       "n": 4,
       "where": "What's changing; Why it matters; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "Background images appear behind shared content for attendees to see.",
+      "claim": "Backgrounds can display company logos or event artwork.",
       "status": "supported",
-      "source": "Message Center post MC1307982",
-      "quote": "Background images are rendered behind presenters and shared content during the live event for attendees.",
+      "source": "roadmap record",
+      "quote": "such as company logos, event-specific artwork, or themed visuals.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: impact",
+      "type": "record",
+      "claim": "Uploaded backgrounds appear behind presenters and shared content for attendees.",
+      "status": "supported",
+      "source": "Message Center post MC1307982",
+      "quote": "Uploaded backgrounds appear behind presenters and shared content in supported town hall layouts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: licensing.notes; What's changing; Cost and licensing; Scope; rationale: cost",
       "type": "record",
-      "claim": "The roadmap item names Teams Premium as the organiser licence for this feature.",
+      "claim": "The roadmap item says the feature is available for Teams events organisers with a Teams Premium licence.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature is available for Teams events organizers with a Teams Premium license.",
@@ -80,21 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap covers Teams for Windows desktop.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This feature is available on Teams for Windows desktop and Mac desktop.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 7,
-      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
+      "where": "What's changing; Scope; Governance guidance: At rollout; rationale: impact",
       "type": "record",
-      "claim": "The roadmap covers Teams for Mac desktop.",
+      "claim": "The feature covers Teams for Windows desktop.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature is available on Teams for Windows desktop and Mac desktop.",
@@ -103,6 +103,127 @@
     },
     {
       "n": 8,
+      "where": "What's changing; Scope; Governance guidance: At rollout; rationale: impact",
+      "type": "record",
+      "claim": "The feature covers Teams for Mac desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature is available on Teams for Windows desktop and Mac desktop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Notice MC1307982 was last updated on 17 November 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1307982",
+      "quote": "Updated November 17, 2026: We have updated the timeline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "JPEG background images are supported.",
+      "status": "supported",
+      "source": "Message Center post MC1307982",
+      "quote": "JPEG and PNG image formats are supported, with recommended resolution guidance shown during upload.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "PNG background images are supported.",
+      "status": "supported",
+      "source": "Message Center post MC1307982",
+      "quote": "JPEG and PNG image formats are supported, with recommended resolution guidance shown during upload.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Recommended resolution guidance is shown during upload.",
+      "status": "supported",
+      "source": "Message Center post MC1307982",
+      "quote": "JPEG and PNG image formats are supported, with recommended resolution guidance shown during upload.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Custom backgrounds appear alongside existing default options in the background picker.",
+      "status": "supported",
+      "source": "Message Center post MC1307982",
+      "quote": "Custom backgrounds appear alongside existing default background options in the background picker.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Risk assessment: Change & support",
+      "type": "default",
+      "claim": "The feature is on by default for eligible users without an administrator enabling it.",
+      "status": "supported",
+      "source": "Message Center post MC1307982",
+      "quote": "The feature is enabled by default for eligible users and applies only to town hall events where Manage what attendees see is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The feature applies only to town hall events where Manage what attendees see is enabled.",
+      "status": "supported",
+      "source": "Message Center post MC1307982",
+      "quote": "The feature is enabled by default for eligible users and applies only to town hall events where Manage what attendees see is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The change does not affect standard Teams meetings.",
+      "status": "supported",
+      "source": "Message Center post MC1307982",
+      "quote": "There is no change to standard Teams meetings or webinars.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The change does not affect webinars.",
+      "status": "supported",
+      "source": "Message Center post MC1307982",
+      "quote": "There is no change to standard Teams meetings or webinars.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "Uploaded custom background images are stored as part of the town hall event configuration.",
+      "status": "supported",
+      "source": "Message Center post MC1307982",
+      "quote": "Uploaded custom background images are stored as part of the Teams town hall event configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -113,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 20,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is June CY2026.",
@@ -124,18 +245,7 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
+      "n": 21,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "General Availability is a listed release phase.",
@@ -146,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 22,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "Targeted Release is a listed release phase.",
@@ -157,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 23,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -168,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 24,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists GCC.",
@@ -179,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 25,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists GCC High.",
@@ -190,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 26,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists DoD.",
@@ -201,10 +311,21 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 27,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The recorded roadmap modification timestamp is 2026-06-09T20:46:16.",
+      "claim": "The roadmap modification timestamp is 2026-06-09T20:46:16.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-06-09T20:46:16\"",
@@ -212,117 +333,7 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1307982 was last updated on 17 November 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1307982",
-      "quote": "Updated November 17, 2026: We have updated the timeline.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "JPEG images are supported.",
-      "status": "supported",
-      "source": "Message Center post MC1307982",
-      "quote": "JPEG and PNG image formats are supported, with recommended resolution guidance shown during upload.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "PNG images are supported.",
-      "status": "supported",
-      "source": "Message Center post MC1307982",
-      "quote": "JPEG and PNG image formats are supported, with recommended resolution guidance shown during upload.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Recommended resolution guidance appears during upload.",
-      "status": "supported",
-      "source": "Message Center post MC1307982",
-      "quote": "JPEG and PNG image formats are supported, with recommended resolution guidance shown during upload.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Custom backgrounds appear alongside default options in the background picker.",
-      "status": "supported",
-      "source": "Message Center post MC1307982",
-      "quote": "Custom backgrounds appear alongside existing default background options in the background picker.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "front matter: defaultState; summary; What's changing; Risk assessment: Change & support",
-      "type": "default",
-      "claim": "The upload feature is on by default for eligible users.",
-      "status": "supported",
-      "source": "Message Center post MC1307982",
-      "quote": "The feature is enabled by default for eligible users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "title; What's changing; Scope",
-      "type": "record",
-      "claim": "The feature applies only to town halls with Manage what attendees see enabled.",
-      "status": "supported",
-      "source": "Message Center post MC1307982",
-      "quote": "applies only to town hall events where Manage what attendees see is enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "This update does not change standard Teams meetings.",
-      "status": "supported",
-      "source": "Message Center post MC1307982",
-      "quote": "There is no change to standard Teams meetings or webinars.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "This update does not change webinars.",
-      "status": "supported",
-      "source": "Message Center post MC1307982",
-      "quote": "There is no change to standard Teams meetings or webinars.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "Uploaded images are stored as part of the town hall event configuration.",
-      "status": "supported",
-      "source": "Message Center post MC1307982",
-      "quote": "Uploaded custom background images are stored as part of the Teams town hall event configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
+      "n": 29,
       "where": "What's changing",
       "type": "record",
       "claim": "The notice gives Targeted Release rollout beginning in early June 2026.",
@@ -333,21 +344,21 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 30,
       "where": "What's changing",
       "type": "record",
       "claim": "The notice gives Targeted Release rollout completing in early June 2026.",
       "status": "supported",
       "source": "Message Center post MC1307982",
-      "quote": "is expected to complete by early June 2026 (previously late May)",
+      "quote": "is expected to complete by early June 2026 (previously late May).",
       "severity": "minor",
       "fix": "Replace the Targeted Release sentence with: \"The notice gives Targeted Release rollout beginning in early June 2026 and expected to complete by early June 2026.\""
     },
     {
-      "n": 30,
+      "n": 31,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice gives General Availability Worldwide rollout beginning in early June 2026.",
+      "claim": "The notice gives General Availability (Worldwide) rollout beginning in early June 2026.",
       "status": "supported",
       "source": "Message Center post MC1307982",
       "quote": "General Availability (Worldwide): Rollout begins in early June 2026",
@@ -355,24 +366,13 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 32,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice gives expected General Availability Worldwide completion by late November 2026.",
+      "claim": "The notice gives General Availability (Worldwide) rollout expected to complete by late November 2026.",
       "status": "supported",
       "source": "Message Center post MC1307982",
-      "quote": "is expected to complete by late November 2026 (previously early November)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The previous General Availability completion expectation was early November.",
-      "status": "supported",
-      "source": "Message Center post MC1307982",
-      "quote": "is expected to complete by late November 2026 (previously early November)",
+      "quote": "General Availability (Worldwide): Rollout begins in early June 2026 and is expected to complete by late November 2026 (previously early November).",
       "severity": null,
       "fix": null
     },
@@ -380,7 +380,18 @@
       "n": 33,
       "where": "What's changing",
       "type": "record",
-      "claim": "The supplied notice sets no act-by date.",
+      "claim": "The previous General Availability completion target was early November.",
+      "status": "supported",
+      "source": "Message Center post MC1307982",
+      "quote": "is expected to complete by late November 2026 (previously early November).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1307982",
       "quote": "Act by: none",
@@ -388,10 +399,21 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 35,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no feature-specific page describing this town hall stage-background upload.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"town hall\" \"custom backgrounds\" \"Manage what attendees see\"; Teams town hall Manage what attendees see custom background upload admin policy PowerShell Graph approval JPEG PNG. Read plan-events and custom-meeting-backgrounds; they describe surrounding features, not this upload.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "summary; Why it matters",
       "type": "record",
-      "claim": "Microsoft says no admin action is required before rollout.",
+      "claim": "Microsoft's notice says no admin action is required before rollout.",
       "status": "supported",
       "source": "Message Center post MC1307982",
       "quote": "No admin action is required before rollout.",
@@ -399,10 +421,21 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "summary; licensing.notes; Why it matters; Cost and licensing; Scope; Open questions",
+      "n": 37,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Nobody reviews an uploaded background image before attendees see it.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"town hall\" \"background\" \"approval\"; Teams town hall Manage what attendees see custom background upload admin policy PowerShell Graph approval JPEG PNG. Read MC1307982, plan-events and custom-meeting-backgrounds; none states that nobody reviews stage-background images.",
+      "severity": "major",
+      "fix": "Remove \", and nobody reviews that image before attendees see it\". An absence of a documented mandatory admin review does not establish that no person reviews an image."
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; Scope; Open questions",
       "type": "record",
-      "claim": "The notice introduction names Teams Enterprise as the organiser licence.",
+      "claim": "The introduction of MC1307982 names Teams Enterprise as the feature's licence.",
       "status": "supported",
       "source": "Message Center post MC1307982",
       "quote": "This feature is available for Teams events organizers with a Teams Enterprise license.",
@@ -410,96 +443,63 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "licensing.notes; Cost and licensing; Open questions",
-      "type": "record",
-      "claim": "The notice lists users assigned Teams Premium under who is affected.",
-      "status": "supported",
-      "source": "Message Center post MC1307982",
-      "quote": "Who is affected\n\n- Organizers and presenters of Teams town hall events- Users assigned a Teams Premium license",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Governance guidance: At rollout",
-      "type": "record",
-      "claim": "Microsoft recommends notifying town hall organisers and presenters about the capability.",
-      "status": "supported",
-      "source": "Message Center post MC1307982",
-      "quote": "Consider notifying users who organize or present town halls about this new capability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Cost and licensing: Indirect cost; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "Microsoft suggests preparing branded background images aligned with organisational guidelines.",
-      "status": "supported",
-      "source": "Message Center post MC1307982",
-      "quote": "Prepare branded background images that align with your organization’s visual identity guidelines.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 39,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "No new permission or identity model is described specifically for the upload feature.",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "record",
+      "claim": "The who-is-affected section of MC1307982 names users assigned Teams Premium.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams town hall custom background upload admin policy approval PowerShell Graph Manage what attendees see. Read roadmap, MC1307982, plan-events, custom-meeting-backgrounds and Graph virtualEventTownhall; no upload-specific identity model found.",
+      "source": "Message Center post MC1307982",
+      "quote": "Who is affected\n- Organizers and presenters of Teams town hall events- Users assigned a Teams Premium license",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "Neither the roadmap nor the notice describes an agent, automation or an action taken without a person.",
+      "where": "Risk assessment: Security & identity; controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "Organisers choose specific organisers, co-organisers or presenters who can control production tools.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams town hall custom background upload admin policy approval PowerShell Graph Manage what attendees see. Read the full roadmap description and MC1307982; both describe organisers and presenters uploading images, not autonomous actions.",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "Organizers can choose specific organizers, co-organizers, or presenters who can control production tools can start the event, manage what attendees see, and end the event.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "What's changing",
+      "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft Learn has no page specifically describing the town hall stage-background upload feature.",
+      "claim": "No new permission or identity model is described for this upload feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Manage what attendees see\" \"custom\" \"background\" \"upload\". Read plan-events, events-licensing and custom-meeting-backgrounds. Results describe adjacent video-feed backgrounds and production controls, not this stage-background upload.",
+      "quote": "Searched: \"town hall\" \"custom background\" price meter charge retention permissions; Teams town hall Manage what attendees see custom background upload admin policy PowerShell Graph approval JPEG PNG. Read MC1307982, roadmap record and plan-events; no new upload-specific identity model is described.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Nobody reviews an uploaded image before attendees see it.",
-      "status": "unsupported",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Neither the roadmap record nor the notice describes an agent, automation or action without a person for this feature.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: \"town hall\" \"background\" \"approval\"; Teams town hall custom background upload admin policy approval PowerShell Graph Manage what attendees see. Read MC1307982, plan-events and custom-meeting-backgrounds; none establishes that nobody reviews an image.",
-      "severity": "major",
-      "fix": "Remove \", and nobody reviews that image before attendees see it\". An undocumented mandatory admin review does not establish that no person reviews an image."
+      "quote": "Searched: \"town hall\" \"custom background\" price meter charge retention permissions; read the complete roadmap record and MC1307982. Both describe organisers and presenters uploading images; neither describes an agent or autonomous action.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 43,
-      "where": "front matter: licensing.model and notes; Why it matters; Cost and licensing; Open questions",
-      "type": "licensing",
-      "claim": "The add-on licensing model follows the roadmap's Teams Premium requirement, while the notice also names Teams Enterprise.",
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "absence",
+      "claim": "The town hall events-policy toggle is the only documented admin switch in the area that touches this upload.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "This feature is available for Teams events organizers with a Teams Premium license.",
+      "source": null,
+      "quote": "Searched: \"Manage what attendees see\" custom background upload Microsoft Graph admin switch policy. Read plan-events, set-up-events, custom-meeting-backgrounds and Set-CsTeamsEventsPolicy. No dedicated stage-upload switch found; adjacent event and video-feed controls exist.",
       "severity": "minor",
-      "fix": "Keep the conflicting feature-specific statements, but append to licensing.notes and the licensing paragraph: \"Current Learn guidance says Teams Premium licences purchased after April 2026 do not directly provide advanced event capabilities; users need a licence in the Advanced event features category and the Microsoft Teams Events service plan enabled. Confirm this upload's entitlement before purchasing.\" Use https://learn.microsoft.com/microsoftteams/events-licensing, which is already cited. Replace \"treat Teams Premium as the licence to budget against\" with \"confirm this upload's entitlement before purchasing\"."
+      "fix": "Replace the Change & support sentence with: \"No dedicated admin switch for this upload is documented; the events policy toggle stops town hall creation altogether for users with the policy.\" Remove \"; it is the only documented admin switch in the area\" from Governance guidance: At rollout."
     },
     {
       "n": 44,
-      "where": "Cost and licensing: Licence; rationale: cost",
+      "where": "Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Teams Premium is a Teams add-on licence.",
       "status": "supported",
@@ -510,7 +510,7 @@
     },
     {
       "n": 45,
-      "where": "Cost and licensing: Licence",
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Users need both a Teams licence and a Teams Premium licence to use Teams Premium features.",
       "status": "supported",
@@ -521,20 +521,9 @@
     },
     {
       "n": 46,
-      "where": "Cost and licensing: Licence",
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Some features previously exclusive to Teams Premium became included with Teams Enterprise in April 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "As of April 1, 2026, some features that were previously only available with Teams Premium are now included with Teams Enterprise.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Teams Premium continues to offer branding and personalisation.",
+      "claim": "The April 2026 licensing update says Teams Premium continues to offer branding and personalisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "Teams Premium continues to offer advanced meeting protection, advanced communication (like the Queues app), branding and personalization, and intelligence capabilities.",
@@ -542,65 +531,120 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Cost and licensing: Licence",
+      "n": 47,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Manage what attendees see is listed among advanced event features.",
+      "claim": "Some features previously only available with Teams Premium are now included with Teams Enterprise.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "| Manage what attendees see | Organizers can decide who to spotlight during an event while others are hidden from view. |",
+      "quote": "As of April 1, 2026, some features that were previously only available with Teams Premium are now included with Teams Enterprise.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Learn lists Manage what attendees see among advanced event features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Advanced event features\nOrganizers with a license in the Advanced event features category have all foundational event capabilities plus the following advanced event features.\nManage what attendees see",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Cost and licensing: Licence",
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Access to the full set of Teams events features requires a licence in the Advanced event features category.",
+      "claim": "Users must have a licence from the Advanced event features category to access the full set of Teams events features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "To access the full set of Teams events features, users must have a license from the Advanced event features category.",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "Append to this sentence: \", and the Microsoft Teams Events service plan must be enabled\". The same cited page expressly states that prerequisite."
     },
     {
       "n": 50,
-      "where": "licensing.notes; Cost and licensing: Meter and price; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The cited licensing pages publish no separate price for town hall stage-background uploads.",
+      "claim": "A separate price for this town hall custom-background upload is not published in the cited licensing guidance.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"town hall\" \"custom backgrounds\" \"price\" license upload. Read events-licensing and searched licensing-enhance-teams for background, price and meter; neither publishes a price specific to stage-background uploads.",
+      "quote": "Searched: Teams town hall custom background upload pricing licensing meter Teams Premium Enterprise; \"town hall\" \"custom background\" price meter charge retention permissions. Read events-licensing and licensing-enhance-teams; neither publishes a price for this stage-background upload.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Cost and licensing: Meter and price; rationale: cost",
+      "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The cited licensing pages list no separate charge or meter for town hall stage-background uploads.",
+      "claim": "The events licensing and Teams Premium licensing pages document no separate charge or meter for this upload.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"town hall\" \"custom backgrounds\" \"price\" license upload. Read events-licensing and searched licensing-enhance-teams for background, price and meter; no separate charge or meter for stage-background uploads is listed.",
+      "quote": "Searched: Teams town hall custom background upload pricing licensing meter Teams Premium Enterprise; \"town hall\" \"custom background\" price meter charge retention permissions. Read events-licensing and licensing-enhance-teams; neither lists a separate stage-background meter or charge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "controls[0].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The town hall creation control is at Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience.",
+      "where": "Cost and licensing; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "Microsoft's notice suggests preparing branded background images aligned with organisational visual guidelines.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "go to Meetings > Events policies. ... Select an existing policy or create a new one. ... turn the Events optimized for a large audience toggle On or Off.",
+      "source": "Message Center post MC1307982",
+      "quote": "Prepare branded background images that align with your organization’s visual identity guidelines.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "controls[0].api; Governance controls",
+      "where": "Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Microsoft's notice recommends notifying town hall organisers and presenters about the capability.",
+      "status": "supported",
+      "source": "Message Center post MC1307982",
+      "quote": "Consider notifying users who organize or present town halls about this new capability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: After rollout",
+      "type": "record",
+      "claim": "The notice suggests updating internal documentation or event playbooks for hosting town halls.",
+      "status": "supported",
+      "source": "Message Center post MC1307982",
+      "quote": "Update internal documentation or event playbooks if you provide guidance on hosting town halls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance guidance: At rollout",
+      "type": "record",
+      "claim": "The notice suggests an optional test town hall to familiarise presenters with the upload and attendee experience.",
+      "status": "supported",
+      "source": "Message Center post MC1307982",
+      "quote": "Optionally, run a test town hall event to familiarize presenters with the upload flow and attendee experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The town hall creation control is at Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "go to Meetings > Events policies.\nSelect an existing policy or create a new one.\nFor events optimized for large audiences, such as town halls, turn the Events optimized for a large audience toggle On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents users with that policy from creating events optimised for large audiences.",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents creation of events optimised for large audiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "To prevent organizers with this policy from creating events optimized for large audiences, run the following command:\nSet-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
@@ -608,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].scope; Scope: Prerequisite",
+      "n": 58,
+      "where": "controls[0].scope and note; Scope: Prerequisite",
       "type": "applicability",
-      "claim": "Town hall scheduling permission is governed by the Teams events policy assigned to the user.",
+      "claim": "The events policy applies to users assigned the policy and decides whether they can create town halls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "Controls whether users with this policy can create events optimized for large audiences, such as town halls.",
@@ -619,21 +663,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
-      "type": "applicability",
-      "claim": "Disabling the town hall policy is a broad scheduling restriction, not a switch limited to custom backgrounds.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "Controls whether users with this policy can create events optimized for large audiences, such as town halls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[0].note; Governance controls",
+      "n": 59,
+      "where": "controls[0].note; Governance controls table",
       "type": "behaviour",
-      "claim": "The Teams events policy cmdlet reference marks the policy as preview.",
+      "claim": "Learn marks the Teams events policy cmdlet as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
       "quote": "This cmdlet allows you to configure options for customizing Teams events experiences. Note that this policy is currently still in preview.",
@@ -641,21 +674,21 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[1].ui and controls[1].api; Open questions; rationale: risk",
+      "n": 60,
+      "where": "controls[1].ui and api; Governance controls table; Open questions; rationale: risk",
       "type": "absence",
-      "claim": "No dedicated tenant admin UI or API control for the stage-background upload is documented.",
+      "claim": "No tenant admin UI or API switch specific to this stage-background upload is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams town hall custom background upload admin policy approval PowerShell Graph Manage what attendees see. Read plan-events, custom-meeting-backgrounds, Set-CsTeamsEventsPolicy and Graph beta virtualEventTownhall/virtualEventSettings; no stage-background upload switch found.",
+      "quote": "Searched: \"Manage what attendees see\" custom background upload Microsoft Graph admin switch policy. Read plan-events, Set-CsTeamsEventsPolicy, custom-meeting-backgrounds, Graph virtualEventTownhall and virtualEventSettings beta references; none documents a tenant stage-upload switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
+      "n": 61,
       "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Learn lists admin control for Manage what attendees see as No control.",
+      "type": "applicability",
+      "claim": "Learn's events reference lists admin control for Manage what attendees see as No control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/plan-events",
       "quote": "| Manage what attendees see | No control. | Can decide who to spotlight during an event. Others are hidden from view. |",
@@ -663,32 +696,21 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
-      "type": "role",
-      "claim": "Organisers choose which organisers, co-organisers or presenters can control production tools.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
-      "quote": "Organizers can choose specific organizers, co-organizers, or presenters who can control production tools can start the event, manage what attendees see, and end the event.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
+      "n": 62,
       "where": "Governance controls",
       "type": "absence",
       "claim": "The Set-CsTeamsEventsPolicy reference lists no background parameter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams town hall custom background upload admin policy approval PowerShell Graph Manage what attendees see. Fetched Set-CsTeamsEventsPolicy and searched its full text for background; no match.",
+      "quote": "Searched: \"Manage what attendees see\" custom background upload Microsoft Graph admin switch policy. Read the complete Set-CsTeamsEventsPolicy syntax and parameter reference; no background or stage-upload parameter is listed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
+      "n": 63,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Turning the events policy setting Off after an event is scheduled prevents the user from running or starting it.",
+      "claim": "Changing the events-policy value to Off after a user schedules an event prevents that user from running or starting the event.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "If you change the value to Off after a user schedules an event, they can't run or start the event.",
@@ -696,92 +718,81 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "absence",
-      "claim": "The town hall toggle is the only documented admin switch in the area that touches this upload.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"town hall\" \"custom background\" \"admin\" \"upload\" \"policy\". Read plan-events, set-up-events, Set-CsTeamsEventsPolicy and custom-meeting-backgrounds; no dedicated stage-upload switch found, but adjacent video-feed background and event policies are documented.",
-      "severity": "minor",
-      "fix": "Replace \"The only admin control documented that touches it is the tenant events policy toggle for town halls, which stops town hall creation altogether\" with \"No dedicated admin switch for this upload is documented; the events policy toggle stops town hall creation altogether for users with the policy.\" Remove \"; it is the only documented admin switch in the area\" from Governance guidance."
-    },
-    {
-      "n": 63,
-      "where": "Governance guidance: Before rollout",
-      "type": "absence",
-      "claim": "No mandatory admin review step for stage-background uploads is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"town hall\" \"background\" \"approval\"; Teams town hall custom background upload admin policy approval PowerShell Graph Manage what attendees see. Read MC1307982, plan-events and custom-meeting-backgrounds; no mandatory stage-background admin approval step found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 64,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "Upload access follows per-event production-tool access rather than a documented dedicated upload policy.",
+      "where": "controls[0].note; Governance controls; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "The town hall creation toggle is a blunt fallback rather than a setting separating town halls with custom backgrounds from those without.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams town hall custom background upload admin policy approval PowerShell Graph Manage what attendees see. Read roadmap's production-tool access condition, plan-events' organiser control, Set-CsTeamsEventsPolicy and Graph beta settings; no dedicated upload policy found.",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Controls whether users with this policy can create events optimized for large audiences, such as town halls.",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The medium cost rating reflects the roadmap's stated add-on licence requirement for event organisers.",
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "The organiser chooses production-tool access per event, which determines who can use the upload option.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "This feature is available for Teams events organizers with a Teams Premium license.",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "Who has control of production tools | No control. | Organizers can choose specific organizers, co-organizers, or presenters who can control production tools can start the event, manage what attendees see, and end the event.",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
-      "where": "front matter: action",
-      "type": "consistency",
-      "claim": "The prepare rating fits the page's default-on, rolling-out change with medium cost and an immediate licensing decision.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "action: \"prepare\"; status: \"rolling-out\"; cost: \"medium\"; defaultState: \"on\"; \"The licence is the part to settle first.\"",
-      "severity": "minor",
-      "fix": "Set action to \"act-now\": on the 18 December 2026 run date, the page reports automatic rollout, medium cost and a licensing decision, meeting the standard's act-now definition."
-    },
-    {
-      "n": 67,
-      "where": "front matter: products; title",
-      "type": "record",
-      "claim": "The feature belongs to Microsoft Teams.",
+      "where": "Governance guidance: Before rollout",
+      "type": "absence",
+      "claim": "No mandatory admin review step for this stage-background upload is documented.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [ \"Microsoft Teams\" ]",
+      "source": null,
+      "quote": "Searched: \"town hall\" \"background\" \"approval\"; Teams town hall Manage what attendees see custom background upload admin policy PowerShell Graph approval JPEG PNG. Read MC1307982, plan-events and custom-meeting-backgrounds; no mandatory admin review of stage-background uploads is documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 67,
       "where": "Scope: Clouds; Open questions",
       "type": "record",
-      "claim": "The notice specifies a General Availability rollout window for Worldwide without a separate GCC, GCC High or DoD window.",
+      "claim": "The notice labels the General Availability window Worldwide and gives no separate GCC, GCC High or DoD rollout window.",
       "status": "supported",
       "source": "Message Center post MC1307982",
       "quote": "General Availability (Worldwide): Rollout begins in early June 2026 and is expected to complete by late November 2026 (previously early November).",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 68,
+      "where": "front matter: licensing.model and notes; Why it matters; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The add-on licensing model follows the roadmap's Teams Premium requirement, although the notice also names Teams Enterprise.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature is available for Teams events organizers with a Teams Premium license.",
+      "severity": "minor",
+      "fix": "Keep the conflicting feature-specific statements, but append to licensing.notes and the licensing paragraph: \"Current Learn guidance says Teams Premium licences purchased after April 2026 do not directly provide advanced event capabilities; users need a licence in the Advanced event features category and the Microsoft Teams Events service plan enabled. Confirm this upload's entitlement before purchasing.\" Use the already-cited https://learn.microsoft.com/microsoftteams/events-licensing. Replace \"treat Teams Premium as the licence to budget against\" with \"confirm this upload's entitlement before purchasing\"."
+    },
+    {
+      "n": 69,
+      "where": "front matter: action",
+      "type": "consistency",
+      "claim": "The prepare rating fits a default-on, rolling-out change rated medium cost with a licensing decision to take now.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "action: \"prepare\"; status: \"rolling-out\"; cost: \"medium\"; defaultState: \"on\"; \"The licence is the part to settle first.\"",
+      "severity": "minor",
+      "fix": "Set action to \"act-now\". On the 26 December 2026 run date, the page's automatic rollout, medium cost and licensing decision meet the standard's act-now definition."
     }
   ],
   "precheck": {
-    "at": "2026-12-18T07:57:40.353Z",
+    "at": "2026-12-26T07:11:59.046Z",
     "summary": {
       "links": 7,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -797,28 +808,28 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/plan-events",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/events-licensing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -827,26 +838,22 @@
         "side": "ui",
         "governs": "Whether users can create town halls (events optimised for large audiences)",
         "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Events policies",
           "Events optimized for a large audience"
         ],
-        "missing": [
-          "Meetings",
-          "Events policies",
-          "Events optimized for a large audience"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether users can create town halls (events optimised for large audiences)",
         "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsEventsPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -860,6 +867,12 @@
     },
     {
       "date": "2026-12-07",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-18",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

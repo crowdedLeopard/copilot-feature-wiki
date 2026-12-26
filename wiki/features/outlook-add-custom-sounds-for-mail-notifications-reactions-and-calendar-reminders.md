@@ -77,10 +77,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -173,8 +175,8 @@ cost: Low. New Outlook for Windows needs a plan that includes the desktop Micros
 impact: Low. Only users who choose to add a custom sound hear any difference; administrators and the service desk may field questions about it.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure; summary / behaviour: The user supplies the audio for a custom sound. | Found: Searched: "new Outlook" "custom sound" "file" "stored"; new Outlook custom sounds notifications audio file types storage sync license price. Read Targeted Release notes; adding a custom sound is documented, but supplying or uploading an audio file is not. | Fix: Remove the sentence 'The user supplies the audio for a custom sound.' The documented wording 'add a custom sound' can remain; do not assert that users supply an audio file.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: The user supplies the audio for a custom sound. | Found: Searched: "new Outlook" "custom sound" upload file stored sync; new Outlook custom sounds notifications audio file formats size storage sync devices pricing license meter. Read Targeted Release notes and notification training; adding a custom sound is stated, supplying an audio file is not. | Fix: Remove the sentence 'The user supplies the audio for a custom sound.' Keep the documented wording 'add a custom sound', without asserting that users supply or upload an audio file.
 -->

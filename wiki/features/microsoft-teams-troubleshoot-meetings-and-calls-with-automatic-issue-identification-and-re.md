@@ -92,15 +92,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -203,8 +205,8 @@ cost: Low. Microsoft says the troubleshooting data is available for all Teams us
 impact: Low. Only administrators and support staff who troubleshoot calls in the Teams admin center notice; end users see nothing new.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The role-assignment UI route is Microsoft Entra admin center > Entra ID > Users > user > Assigned roles > Add assignments. | Found: Browse to **Entra ID** > **Users**. ... Select **Assigned roles** from the side menu, then select **Add assignments**. ... Select a role to assign from the dropdown list ... Select an **Assignment type**. | Fix: Extend controls[0].ui.path and the rendered route to 'Entra ID > Users > user > Assigned roles > Add assignments > role > Assignment type', following https://learn.microsoft.com/entra/fundamentals/users-assign-role-azure-portal. The existing route reaches the correct panel but stops before its selections. | Source: https://learn.microsoft.com/entra/fundamentals/users-assign-role-azure-portal
+- [supported, minor] controls[0].ui / admin-path: The role-assignment route is Microsoft Entra admin center > Entra ID > Users > user > Assigned roles > Add assignments. | Found: Browse to Entra ID > Users. ... Select Assigned roles from the side menu, then select Add assignments. ... Select a role to assign from the dropdown list ... Select an Assignment type. | Fix: Extend controls[0].ui.path and the rendered route to 'Entra ID > Users > user > Assigned roles > Add assignments > role > Assignment type' as documented at https://learn.microsoft.com/entra/fundamentals/users-assign-role-azure-portal. The existing route stops on the correct assignment panel. | Source: https://learn.microsoft.com/entra/fundamentals/users-assign-role-azure-portal
 -->

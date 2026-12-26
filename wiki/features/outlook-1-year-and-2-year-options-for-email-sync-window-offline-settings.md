@@ -83,10 +83,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 38 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-18"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -187,4 +189,10 @@ The EAC route and the cmdlet come from two different Learn pages; the EAC page l
 risk: Low. It extends a setting users already choose in Offline settings, so no new data source or permission appears; the exposure is more cached mail on each device if users pick the longer windows.
 cost: Low. The only costs the sources show are admin time and the extra local storage and sync traffic of longer windows; no licence or meter specific to this option is published.
 impact: Low. Only users who open Settings > General > Offline and pick a longer window notice it; nothing in the record says existing values change.
+-->
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters; Risk assessment: Data exposure; Governance guidance: Before rollout / behaviour: The offline settings determine how long email is saved on the device and hence the local-mail premise of the storage and exposure analysis. | Found: Your offline settings determine which items are saved to your device and for how long. ... Depending on how much space is available on your device ... fewer items will be saved, or offline access may be disabled. | Fix: Add https://support.microsoft.com/office/work-offline-in-outlook-2460e4a8-16c7-47fc-b204-b1549275aac9 to sources as 'How to work offline in Outlook for Windows' to support the general offline-storage behaviour. | Source: https://support.microsoft.com/office/work-offline-in-outlook-2460e4a8-16c7-47fc-b204-b1549275aac9
 -->

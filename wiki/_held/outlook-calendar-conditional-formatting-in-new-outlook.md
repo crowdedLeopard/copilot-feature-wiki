@@ -65,18 +65,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-18"
+  status: "held"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 49
+  confirmed: 48
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "c38c33d9f5397acd4887609b5a0bab59"
 ---
 
@@ -162,4 +164,10 @@ Microsoft Learn documents no administrator control for calendar conditional form
 risk: Low. The roadmap describes colour-coding rules that each user applies to events already on their own calendar; it describes no new data access, sharing or actions.
 cost: Low. The feature sits inside new Outlook, which Microsoft's licensing page ties to a plan with the Microsoft 365 desktop apps; no licence or meter specific to this feature is published, so the known cost is help-desk and communication time.
 impact: Low. The roadmap describes a user-applied formatting capability, but does not state its arrival default.
+-->
+
+<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: first paragraph / absence: Microsoft Learn does not describe calendar conditional formatting in new Outlook yet. | Found: At this time, the new Outlook supports conditional formatting for font color in calendar appointments. This means you can change how the text appears (such as making it bold or changing its color) based on certain conditions like keywords in the subject or location. | Fix: Replace the sentence with: 'The roadmap record still lists this item as In development. A Microsoft External Staff moderator's Learn Q&A answer dated 5 September 2025 describes calendar font-colour conditional formatting as supported, but says keyword-based appointment background colouring is not supported; that answer does not establish this roadmap item's rollout.' Cite https://learn.microsoft.com/answers/a/12223327. Keep the following behaviour attributed to the roadmap rather than treating the Q&A answer as a release announcement. | Source: https://learn.microsoft.com/answers/a/12223327
 -->
