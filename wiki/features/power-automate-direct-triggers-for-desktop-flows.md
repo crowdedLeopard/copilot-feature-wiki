@@ -73,7 +73,7 @@ controls:
     note: "This call assigns the specified connectors or desktop flow modules to Blocked; each connector object requires id, type and name. Microsoft has not documented whether desktop flow connector policies govern the new triggering route."
 confidence: "low"
 created: "2026-11-18"
-updated: "2026-12-18"
+updated: "2026-12-26"
 roadmapModified: "2026-11-12T01:35:00"
 changes:
   - date: "2026-11-18"
@@ -108,19 +108,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 82 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 6
+  - date: "2026-12-26"
+    note: "Correction: removed the statement that Microsoft has not documented a limit on trigger frequency; Scheduled triggers use recurrence scheduling with published interval bounds."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+version: 7
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-26"
-  version: 6
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 81
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "8e6f6ab3f69f574a5bb1b74ca60706a7"
+  contradicted: 0
+  attempts: 0
+  hash: "0f4a361509ec4c6d6770813c018330ec"
 ---
 
 ## What's changing
@@ -151,7 +155,7 @@ For Scheduled triggers (preview), users create a scheduled trigger and choose En
 - Learn warns that before using a machine to run desktop flows from the cloud, the machine should be secured and its admins trusted. Confirm whether the same applies to direct triggers.
 
 **Autonomy & actions**
-- The roadmap describes automations that "start in response to supported events". An event could therefore start a flow without a person or a cloud flow initiating it. Scheduled triggers (preview) start a desktop flow on a recurrence the trigger's owner sets. Microsoft has not documented an approval step or a limit on trigger frequency.
+- The roadmap describes automations that "start in response to supported events". An event could therefore start a flow without a person or a cloud flow initiating it. Scheduled triggers (preview) start a desktop flow on a recurrence the trigger's owner sets. Microsoft has not documented an approval step.
 
 **Change & support**
 - Cloud-triggered runs are documented with a limit of 70 desktop flow runs per minute for every connection. Microsoft has not said whether a limit applies to direct triggers.
@@ -221,10 +225,8 @@ cost: Variable. The preview Power Automate flow-run meter charges desktop flows 
 impact: Medium. Makers and RPA developers who build desktop flows are the people affected; the roadmap names no change for other users.
 -->
 
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Autonomy & actions / absence: Microsoft has not documented a limit on trigger frequency. | Found: Here are the minimum and maximum intervals: - Month: 1-16 months - Week: 1-71 weeks - Day: 1-500 days - Hour: 1-12,000 hours - Minute: 1-72,000 minutes - Second: 1-9,999,999 seconds | Fix: Remove 'or a limit on trigger frequency' from the sentence, leaving 'Microsoft has not documented an approval step.' The cited Scheduled triggers page explicitly says 'Scheduled triggers use Azure Logic Apps recurrence scheduling' and links its underlying recurrence documentation; that reference publishes interval bounds. Do not extend the absence to the documented scheduling preview. | Source: https://learn.microsoft.com/azure/connectors/connectors-native-recurrence
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Power Platform admin center > Security > Settings > Data and privacy > Data policy reaches the data-policy page. | Found: Select Security in the navigation pane. In the Security pane, under Settings, select Data and privacy. In the Data protection and privacy screen, select the Data policy section. | Fix: Extend controls[1].ui.path to 'Security > Settings > Data and privacy > Data policy > policy > Edit Policy > Prebuilt connectors > connector > Block' and keep the rendered table consistent. The current route correctly reaches the policy list but stops before the classification control documented at https://learn.microsoft.com/power-platform/admin/prevent-data-loss. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Power Platform admin center > Security > Settings > Data and privacy > Data policy reaches the data policy page. | Found: Select Security in the navigation pane. In the Security pane, under Settings, select Data and privacy. In the Data protection and privacy screen, select the Data policy section. | Fix: Extend the existing-policy route to 'Security > Settings > Data and privacy > Data policy > policy > Edit Policy > Prebuilt connectors > connector > Block'. The cited Manage data policies page documents selecting a policy, Edit Policy, Prebuilt connectors, and the connector Block action. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
 -->

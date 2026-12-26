@@ -1,10 +1,10 @@
 ---
-title: "Power Automate for desktop: AI-assisted authoring that explains errors and edits desktop flows on request"
+title: "Power Automate: AI-assisted authoring that explains errors and edits desktop flows on request"
 slug: "power-automate-get-help-while-you-build-desktop-flows-with-ai-assisted-authoring"
 roadmapId: 581787
 topic: "power-platform"
 products: ["Power Automate"]
-summary: "Microsoft plans an AI assistant in the desktop flow designer that explains errors and rule violations, summarises flows and adds or changes steps for makers to review. Preview is targeted for January CY2027; admins should check the existing Copilot settings."
+summary: "Microsoft plans AI-assisted authoring that explains errors and rule violations, summarises flows and adds or changes steps for makers to review. Preview is targeted for January CY2027; admins should check the existing Copilot settings."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -31,7 +31,7 @@ sources:
   - title: "Governance in Power Automate for desktop"
     url: "https://learn.microsoft.com/power-automate/desktop-flows/governance"
     kind: "learn"
-  - title: "AI-assisted UI automation repair (preview)"
+  - title: "AI-assisted UI automation repair [preview)"
     url: "https://learn.microsoft.com/power-automate/desktop-flows/ai-assisted-ui-automation-repair"
     kind: "learn"
   - title: "Move data across regions for Copilots, AI agents, and generative AI features"
@@ -40,7 +40,7 @@ sources:
   - title: "Tenant settings"
     url: "https://learn.microsoft.com/power-platform/admin/tenant-settings"
     kind: "learn"
-  - title: "List tenant settings (preview)"
+  - title: "List tenant settings [preview)"
     url: "https://learn.microsoft.com/power-platform/admin/list-tenantsettings"
     kind: "learn"
   - title: "Track, manage, and scale Copilot adoption in the Power Platform"
@@ -48,6 +48,12 @@ sources:
     kind: "learn"
   - title: "Power Automate licensing FAQ"
     url: "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs"
+    kind: "learn"
+  - title: "Introduction to desktop flows"
+    url: "https://learn.microsoft.com/power-automate/desktop-flows/introduction"
+    kind: "learn"
+  - title: "Static analysis for desktop flows"
+    url: "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis#rule-management"
     kind: "learn"
   - title: "Whether Copilot in Power Automate is on for an environment (Power Platform admin center)"
     url: "https://learn.microsoft.com/power-automate/desktop-flows/ai-assisted-ui-automation-repair#how-to-turn-on-and-use-the-feature"
@@ -98,7 +104,7 @@ controls:
     note: "The request body sets powerPlatform.powerAutomate.disableCopilotWithBing, defined on the List tenant settings (preview) page. Governs generative answers to product questions."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-26"
 roadmapModified: "2026-11-30T23:56:15"
 changes:
   - date: "2026-12-01"
@@ -115,32 +121,36 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 77 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 80 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-26"
+    note: "Corrected: no longer places the feature in the desktop flow designer or says it builds on existing Copilot, and removed the work or school account restriction from Scope; added desktop-flow and Flow checker references."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 71 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-26"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 77
-  unconfirmed: 3
+  claims: 71
+  confirmed: 70
+  unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "96274b652d68f2a57b23335492325e96"
+  attempts: 0
+  hash: "0d325f9fced50c4385f083a54aa1d4c7"
 ---
 
 ## What's changing
 
-Microsoft plans to add AI-assisted authoring to the desktop flow designer in Power Automate for desktop. The roadmap item states that it "points out issues early and explains errors, design problems, and rule violations in plain language, then guides makers step-by-step to fix them", and that makers can ask questions about their flow, get summaries, and add or change steps by describing them in their own words. According to the roadmap, "every change is reviewed before it is applied".
+Microsoft plans AI-assisted authoring to help makers build desktop flows in Power Automate. The roadmap item states that it "points out issues early and explains errors, design problems, and rule violations in plain language, then guides makers step-by-step to fix them", and that makers can ask questions about their flow, get summaries, and add or change steps by describing them in their own words. According to the roadmap, "every change is reviewed before it is applied".
 
-Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. It builds on Copilot in Power Automate for desktop, which Learn already documents: the [Get started with Copilot in Power Automate for desktop](https://learn.microsoft.com/power-automate/desktop-flows/copilot-in-power-automate-for-desktop) page (marked prerelease) describes creating flows and adding actions from natural language (preview), answering product questions, and a **Summarize actions & subflows** skill. Copilot-generated actions are marked in the designer with a comment at the start and end. Explaining errors and rule violations, and guiding fixes, are not on that page.
+Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. For background, Learn already documents Copilot in Power Automate for desktop: the [Get started with Copilot in Power Automate for desktop](https://learn.microsoft.com/power-automate/desktop-flows/copilot-in-power-automate-for-desktop) page (marked prerelease) describes creating flows and adding actions from natural language (preview), answering product questions, and a **Summarize actions & subflows** skill. Copilot-generated actions are marked in the designer with a comment at the start and end. Explaining errors and rule violations, and guiding fixes, are not on that page.
 
 The roadmap item is **In development**, with preview targeted for **January CY2027** and general availability for **April CY2027**, on the Desktop platform in Worldwide (Standard Multi-Tenant). Microsoft has not stated whether the feature is on for makers when it arrives.
 
 ## Why it matters
 
-This puts an AI assistant that can edit automation inside the tool that builds desktop flows, which act on users' desktops, files and applications. The roadmap promises review before changes apply, so the exposure depends on makers reading what the assistant proposes. Expect more makers to attempt fixes they would previously have raised with a centre of excellence, and plan for flows that were partly written by Copilot.
+This brings an AI assistant that can edit automation into the building of desktop flows, which act on users' desktops, files and applications ([Introduction to desktop flows](https://learn.microsoft.com/power-automate/desktop-flows/introduction)). The roadmap promises review before changes apply, so the exposure depends on makers reading what the assistant proposes. Expect more makers to attempt fixes they would previously have raised with a centre of excellence, and plan for flows that were partly written by Copilot.
 
 Microsoft has not stated what happens on arrival. No source says existing desktop flows change. The decisions an administrator can take today are the ones that already govern Copilot in Power Automate: the **Copilot in Power Automate** setting, cross-region data movement for generative AI, and the Bing-backed help setting.
 
@@ -170,7 +180,7 @@ Microsoft has not stated what happens on arrival. No source says existing deskto
 
 ## Scope
 
-- **Who:** makers building desktop flows in Power Automate for desktop, signed in with a work or school account.
+- **Who:** makers building desktop flows in Power Automate for desktop.
 - **Clouds:** the roadmap lists Worldwide (Standard Multi-Tenant) only.
 - **Platform:** Desktop.
 - **Regions:** the Copilot in Power Automate for desktop page lists many regions (including Europe, United Kingdom and United States) for answering product questions and summarising actions and subflows, and the United States only for creating flows. The same page's FAQ says "Only environments located in the United States have access to Copilot". Which list will apply to AI-assisted authoring is not yet published.
@@ -216,7 +226,7 @@ Microsoft has not stated what happens on arrival. No source says existing deskto
 ## Open questions
 
 - Will AI-assisted authoring follow the **Copilot in Power Automate** setting in Copilot > Settings, or need its own switch? Watch the Copilot in Power Automate for desktop page.
-- Which rules does it explain as "rule violations": the Flow checker rules an administrator configures, or something else?
+- Which rules does it explain as "rule violations": the [Flow checker rules an administrator configures](https://learn.microsoft.com/power-automate/desktop-flows/static-analysis#rule-management), or something else?
 - Will it need Power Automate Premium, or draw on a meter such as Copilot Credits, at general availability?
 - Which regions will it be available in, given the conflicting lists on the current Learn page?
 - Will Copilot-assisted edits to a desktop flow be recorded anywhere an administrator can audit?
@@ -227,14 +237,9 @@ cost: Low. The only cost the sources show is admin and maker time; licensing for
 impact: Medium. Makers who build desktop flows in Power Automate for desktop notice it; flow users and other staff do not see the designer.
 -->
 
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] title; summary; What's changing / behaviour: The planned AI-assisted authoring assistant is located in the desktop flow designer. | Found: Searched: "AI-assisted authoring" "desktop"; "AI-assisted authoring" "Power Automate" data identity regions account Copilot. Read roadmap, Copilot for desktop and introduction; the roadmap names desktop-flow authoring but not this feature's interface. | Fix: Replace the first What's changing sentence with 'Microsoft plans AI-assisted authoring to help makers build desktop flows in Power Automate.' In the summary, replace 'an AI assistant in the desktop flow designer' with 'AI-assisted authoring'.
-- [unsupported, major] What's changing / behaviour: AI-assisted authoring builds on Copilot in Power Automate for desktop. | Found: Searched: "AI-assisted authoring" "desktop"; "AI-assisted authoring" "Power Automate" data identity regions account Copilot. Opened Copilot for desktop and repair; neither these pages nor the roadmap establishes this relationship. | Fix: Replace 'It builds on Copilot in Power Automate for desktop, which Learn already documents:' with 'For background, Learn already documents Copilot in Power Automate for desktop:'.
-- [unsupported, blocker] Scope: Who / availability: AI-assisted authoring is for makers signed in with a work or school account. | Found: Searched: "AI-assisted authoring" "Power Automate" data identity regions account Copilot. Read roadmap, Copilot for desktop and introduction; the account restriction is documented for existing Copilot, not this planned feature. | Fix: Replace the Who bullet with '**Who:** makers building desktop flows in Power Automate for desktop.' Keep the separately sourced account restriction in Risk assessment explicitly about existing Copilot.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment; rationale: risk / behaviour: Desktop flows automate work on desktops, files and applications. | Found: It allows you to automate both legacy applications, such as terminal emulators, modern web and desktop applications, Excel files, and folders. You can interact with the machine by using application UI elements, images, or coordinates. | Fix: Add https://learn.microsoft.com/power-automate/desktop-flows/introduction to sources and cite it for the desktop-flow background in Why it matters. | Source: https://learn.microsoft.com/power-automate/desktop-flows/introduction
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The cited repair page gives Power Platform admin center > Copilot > Settings > Power Automate > Copilot in Power Automate > On. | Found: In Power Platform admin center, go to Copilot > Settings. Under the Power Automate section, select Copilot in Power Automate, and then enable the On check box in the displayed pane. | Fix: Reconcile the repair page's abbreviated route with the already-cited https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings, which requires selecting an environment or group and Edit setting. Use 'Copilot > Settings > Power Automate > Copilot in Power Automate > environment > Edit setting > On' in controls[0].ui, the rendered table and the Before rollout checklist. | Source: https://learn.microsoft.com/power-automate/desktop-flows/ai-assisted-ui-automation-repair#how-to-turn-on-and-use-the-feature
-- [supported, minor] Open questions: rule violations / behaviour: Administrators can configure existing Flow checker rules. | Found: Administrators and users with the appropriate permissions can: - Enable or disable rules. - Configure severity levels (error, warning, info). - Configure custom values for rules that support parameters, such as thresholds and limits (Power Automate portal only). | Fix: Add https://learn.microsoft.com/power-automate/desktop-flows/static-analysis#rule-management to sources and link 'Flow checker rules an administrator configures' to it. | Source: https://learn.microsoft.com/power-automate/desktop-flows/static-analysis#rule-management
+- [supported, minor] controls[0].ui; Governance guidance: Before rollout / admin-path: The Copilot setting is reached in Power Platform admin center through Copilot > Settings > Power Automate > Copilot in Power Automate > On. | Found: In Power Platform admin center, go to Copilot > Settings. Under the Power Automate section, select Copilot in Power Automate, and then enable the On check box in the displayed pane. | Fix: The cited repair page supports the printed route, but https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings also instructs administrators to select an environment or group and Edit setting. Use 'Copilot > Settings > Power Automate > Copilot in Power Automate > environment > Edit setting > On' in controls[0].ui and the checklist, and retain both cited pages. | Source: https://learn.microsoft.com/power-automate/desktop-flows/ai-assisted-ui-automation-repair#how-to-turn-on-and-use-the-feature
+- [unsupported, minor] rationale: impact / behaviour: Flow users and other staff do not see the designer. | Found: Searched: "Power Automate" desktop flow user role designer edit access. Opened Manage desktop flows and desktop Copilot. Permissions distinguish users from co-owners and allow users to copy flows; neither states the blanket claim about designer visibility. | Fix: Remove '; flow users and other staff do not see the designer' from the impact rationale. Retain 'Medium. Makers who build desktop flows in Power Automate for desktop notice it.'
 -->

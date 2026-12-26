@@ -130,15 +130,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 81 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 76 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
+  claims: 68
+  confirmed: 67
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -233,11 +235,12 @@ cost: Variable. Cowork is billed through usage-based billing (Copilot Credits), 
 impact: Low. The roadmap describes a Cowork skill for marketers who build segments of key contacts at target accounts, and adds only the contacts the user confirms.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Any marketer with access to the planned skill could create audience records in a production environment from a conversation. | Found: Searched: '"Cowork" "static segment" production permissions segmentation skill setting'; '"Cowork" "segmentation skill" "enable"'. Read roadmap and Customer Insights Cowork skills; neither establishes production eligibility or creation permissions for every marketer. | Fix: Replace 'Any marketer with access to the skill could create audience records in a production environment from a conversation, and those segments can then feed journeys that send email.' with 'The roadmap says the resulting segment can be used in a journey.'
+- [unsupported, major] Why it matters / behaviour: Any marketer with access to the planned skill could create audience records in a production environment from a conversation. | Found: Searched: 'Cowork static segment production permissions' and 'Cowork segmentation skill default enable license credits static segment production'. Read roadmap, Customer Insights Cowork skills and agent production-readiness excerpts; none establishes this skill's production eligibility. | Fix: Replace 'Any marketer with access to the skill could create audience records in a production environment from a conversation, and those segments can then feed journeys that send email.' with 'The roadmap says the resulting segment can be used in a journey.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Cowork policy selection is at Microsoft 365 admin center > Copilot > Cost Management > Configuration > + Add spending policy > Select agents and services > Cowork. | Found: On the Scope user and group step, choose Specific groups and select the security group. On the Select agents and services step, select Cowork. | Fix: Use 'Copilot > Cost Management > Configuration > + Add spending policy > Scope user and group > Specific groups > group > Select agents and services > Cowork' in controls[0].ui.path and the rendered table. This adds the documented intervening scoping step. | Source: https://learn.microsoft.com/copilot/cowork/cowork-admin-governance
-- [supported, minor] controls[0].note; Governance guidance: Before rollout; Governance controls / applicability: Any spending policy selecting Cowork grants access to users in its scope regardless of its credit limit. | Found: Any user in the scope of a spending policy that selects Cowork can use Cowork, regardless of how small the credit limit is. A policy with a limit of one credit still grants access. | Fix: Qualify 'any policy' as 'any enabled policy' wherever this access rule appears. Add: 'The service-setting reference says a service setting has no effect while its parent policy is disabled or provisioning.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting, already in sources. | Source: https://learn.microsoft.com/copilot/cowork/cowork-access
+- [supported, minor] What's changing / behaviour: Microsoft Learn documents three skills in the plugin today: Customer brief and value metrics, Customer outreach and Email content advisor. | Found: The Customer Insights plugin contributes three skills, each with a deliberate boundary so that a request lands in one workflow rather than being answered twice in different ways. | Fix: Replace the sentence with 'The plugin's skills page documents Customer brief and value metrics, Customer outreach, and Email content advisor.' Avoid an exhaustive current count: https://learn.microsoft.com/dynamics365/customer-insights/journeys/whats-new-marketing also announces Journey Review as generally available in December 2026. | Source: https://learn.microsoft.com/dynamics365/customer-insights/journeys/use-customer-insights-copilot-cowork-skills
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Cowork selection is at Microsoft 365 admin center > Copilot > Cost Management > Configuration > + Add spending policy > Select agents and services > Cowork. | Found: On the Scope user and group step, choose Specific groups and select the security group. On the Select agents and services step, select Cowork. | Fix: Set controls[0].ui.path and its rendered table path to 'Copilot > Cost Management > Configuration > + Add spending policy > Scope user and group > Specific groups > group > Select agents and services > Cowork'. This completes the documented scoping route. | Source: https://learn.microsoft.com/copilot/cowork/cowork-admin-governance
+- [supported, minor] controls[0].note; Governance guidance: Before rollout; Governance controls prose / applicability: Any spending policy selecting Cowork grants access to users in its scope regardless of its credit limit. | Found: Any user in the scope of a spending policy that selects Cowork can use Cowork, regardless of how small the credit limit is. A policy with a limit of one credit still grants access. | Fix: Qualify the access rule as 'Any enabled spending policy that selects Cowork grants access to users in its scope, regardless of its credit limit.' The already-cited service-setting reference says: 'A service setting has no effect while the parent policy is disabled or provisioning.' Preserve that qualification wherever the rule appears. | Source: https://learn.microsoft.com/copilot/cowork/cowork-access
 -->

@@ -135,15 +135,17 @@ changes:
     note: "Correction: the Move data across regions step is now described as part of the common one-time setup, noting the checkbox is not displayed for U.S. or government cloud regions; removed the automation-mode instruction from the checklist."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 104 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
 version: 6
 verification:
-  status: "verified"
-  date: "2026-12-19"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 104
-  confirmed: 104
+  claims: 99
+  confirmed: 99
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -258,4 +260,10 @@ Learn documents no setting that is specific to multi-agent routing, such as the 
 risk: Medium. In Research and engage mode an agent emails leads on its own, and several agents multiply that; Learn documents an admin creating and starting each agent, so nothing runs until someone sets it up.
 cost: Variable. The agent uses Copilot Studio capacity, prepaid or pay-as-you-go; a rate or licence specific to running several agents is not yet published.
 impact: Medium. Sales teams, sellers and supervisors using the agents see leads routed, handed over and reassigned; users outside sales qualification do not.
+-->
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].ui; Governance controls / admin-path: Stop agent is reached in Sales Hub through Change area > App Settings > General settings > Dynamics 365 AI hub > Agent manager > Create and manage agent > agent > Stop agent. | Found: Go to the agent settings page ... On the agent settings page, select Stop agent. | Fix: Add to row 2's note: "The linked Open the Sales Qualification Agent settings page calls the entry 'Create and manage agent'; the common prerequisites page calls it 'Create and manage agents'." The earlier navigation is confirmed at https://learn.microsoft.com/dynamics365/sales/open-sales-qualification-agent-settings; the differing label is at https://learn.microsoft.com/dynamics365/sales/prerequisites-for-all-agents. | Source: https://learn.microsoft.com/dynamics365/sales/manage-sales-qualification-agent
 -->

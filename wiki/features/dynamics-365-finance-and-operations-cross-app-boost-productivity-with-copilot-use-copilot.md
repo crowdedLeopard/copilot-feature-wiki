@@ -137,15 +137,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 116 statements confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 109 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 126 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-19"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 109
-  confirmed: 109
+  claims: 126
+  confirmed: 126
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -246,4 +248,10 @@ Inside the finance and operations environment, the Allowed MCP clients page (Sys
 risk: Medium. The plugin can create, update and delete ERP records for licensed users, bounded by their ERP security roles and by Cowork's approval prompts.
 cost: Variable. Cowork usage is metered in Copilot Credits, on top of a Microsoft 365 Copilot licence and a qualifying Dynamics 365 finance and operations apps licence for each user.
 impact: Medium. Only users who hold both licences and are given Cowork access notice it, mainly finance and supply chain staff; administrators carry the setup.
+-->
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].ui; Governance controls; Open questions / admin-path: The enable page calls the tenant control Dataverse data available in Microsoft Copilot under Copilot > Settings. | Found: Enable **Business Applications data in Work IQ available to Copilot**. ... Ask your Microsoft 365 tenant administrator to enable **Dataverse data available in Microsoft Copilot** under **Copilot** > **Settings** | Fix: Use 'Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot' in controls[2].ui and the rendered table, as documented at https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings. Replace the label comparison sentence with 'The enable page uses Business Applications data in Work IQ available to Copilot in its setup steps, but retains Dataverse data available in Microsoft Copilot in its troubleshooting table.' | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp
 -->

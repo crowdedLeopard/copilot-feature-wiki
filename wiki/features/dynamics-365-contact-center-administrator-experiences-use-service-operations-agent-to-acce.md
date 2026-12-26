@@ -94,15 +94,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 91
+  claims: 98
+  confirmed: 97
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -212,7 +214,7 @@ cost: Variable. The Learn page says a Power Platform pay-as-you-go plan charges 
 impact: Low. Only administrators with the Omnichannel administrator role use it, and it changes setup work rather than anything agents or customers see directly.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Why it matters / behaviour: Conversational setup changes configuration without opening each separate setup page. | Found: Create and update configuration artifacts without navigating multiple pages | Fix: Add https://learn.microsoft.com/dynamics365/contact-center/administer/overview-service-operations-agent to sources with the title 'Overview of Service Operations Agent in Dynamics 365 Contact Center'. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/overview-service-operations-agent

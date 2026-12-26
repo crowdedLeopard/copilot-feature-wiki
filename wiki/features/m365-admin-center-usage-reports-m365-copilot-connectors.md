@@ -79,15 +79,17 @@ changes:
     note: "Corrected: replaced an unsupported claim about indexing with Microsoft's statement that the report respects existing permissions; added the Reports heading to the admin path; reduced the Graph call to its request line; status now Launched."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -189,8 +191,8 @@ cost: Low. Microsoft's notice says a Microsoft 365 Copilot (Premium) licence is 
 impact: Low. Administrators and analytics owners see the new report; Microsoft's notice says there is no impact to user workflows.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary / admin-path: The summary places the report under Reports > Usage > Microsoft Copilot, omitting the intermediate Reports heading. | Found: On the Usage page, under Reports, select Microsoft Copilot, and then select Connectors. | Fix: In the summary, replace 'under Reports > Usage > Microsoft Copilot' with 'under Reports > Usage > Reports > Microsoft Copilot > Connectors' to include the Reports heading and match the full path in the controls table. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage
+- [supported, minor] summary / admin-path: The summary places the new report under Reports > Usage > Microsoft Copilot. | Found: On the Usage page, under Reports, select Microsoft Copilot, and then select Connectors. | Fix: In the summary, replace 'under Reports > Usage > Microsoft Copilot' with 'under Reports > Usage > Reports > Microsoft Copilot > Connectors' to include the heading and match the controls table. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage
 -->

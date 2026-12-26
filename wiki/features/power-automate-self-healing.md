@@ -43,6 +43,9 @@ sources:
   - title: "Copilot in Power Automate"
     url: "https://learn.microsoft.com/power-automate/copilot-overview"
     kind: "learn"
+  - title: "Power Automate desktop flow designer"
+    url: "https://learn.microsoft.com/power-automate/desktop-flows/flow-designer"
+    kind: "learn"
 videos: []
 related: ["power-automate-ai-assisted-ui-automation-repair"]
 controls:
@@ -58,24 +61,24 @@ controls:
       docs: "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-powerplatformgenerativeaisettings?view=pa-ps-latest"
     note: "Learn says the checkbox isn't displayed or needed for US cloud regions."
   - governs: "Whether Copilot in Power Automate is on"
-    scope: "tenant"
+    scope: "other"
     ui:
       surface: "Power Platform admin center"
       path: "Copilot > Settings > Power Automate > Copilot in Power Automate > On"
       docs: "https://learn.microsoft.com/power-automate/desktop-flows/self-healing"
     api: null
-    note: "A general Copilot in Power Automate setting that Learn lists as required for self-healing; it is not specific to self-healing."
+    note: "A general Copilot in Power Automate setting that Learn lists as required for self-healing; it is not specific to self-healing. The self-healing instructions do not state the scope of this prerequisite switch."
   - governs: "Whether self-healing is turned on for an individual action"
     scope: "maker"
     ui:
       surface: "Power Automate for desktop (maker)"
-      path: "action > Error handling > Self-healing (Preview)"
+      path: "My flows > flow > action > Error handling > Self-healing (Preview)"
       docs: "https://learn.microsoft.com/power-automate/desktop-flows/self-healing"
     api: null
     note: "Needs Power Automate for desktop 2.66 or higher and a supported action."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-24"
+updated: "2026-12-26"
 roadmapModified: "2026-11-17T18:36:41"
 changes:
   - date: "2026-11-17"
@@ -104,19 +107,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 65 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-26"
+    note: "Corrected: the Copilot in Power Automate prerequisite row no longer claims tenant scope, and the maker path now starts from My flows in Power Automate for desktop."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-26"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 64
-  unconfirmed: 1
+  claims: 70
+  confirmed: 70
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "92118e4e18fc36f7544ed1b4c5b8901c"
+  attempts: 0
+  hash: "29ebf4d89f0c4885e0daca70d33fd648"
 ---
 
 ## What's changing
@@ -195,8 +202,8 @@ Self-healing applies to supported UI and browser automation actions that interac
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether the environment allows data to move across regions for generative AI features</strong><br><small>Environment</small><br><small class="controls__note">Learn says the checkbox isn't displayed or needed for US cloud regions.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Generative AI features › Edit › Move data across regions <a href="https://learn.microsoft.com/power-automate/desktop-flows/self-healing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PowerPlatformGenerativeAiSettings -EnvironmentName &lt;environment-id&gt; -CrossGeoDataMovement $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-powerplatformgenerativeaisettings?view=pa-ps-latest" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot in Power Automate is on</strong><br><small>Tenant</small><br><small class="controls__note">A general Copilot in Power Automate setting that Learn lists as required for self-healing; it is not specific to self-healing.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Copilot › Settings › Power Automate › Copilot in Power Automate › On <a href="https://learn.microsoft.com/power-automate/desktop-flows/self-healing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether self-healing is turned on for an individual action</strong><br><small>Maker</small><br><small class="controls__note">Needs Power Automate for desktop 2.66 or higher and a supported action.</small></td><td data-label="Admin UI"><strong>Power Automate for desktop (maker)</strong><br>action › Error handling › Self-healing (Preview) <a href="https://learn.microsoft.com/power-automate/desktop-flows/self-healing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot in Power Automate is on</strong><br><small class="controls__note">A general Copilot in Power Automate setting that Learn lists as required for self-healing; it is not specific to self-healing. The self-healing instructions do not state the scope of this prerequisite switch.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Copilot › Settings › Power Automate › Copilot in Power Automate › On <a href="https://learn.microsoft.com/power-automate/desktop-flows/self-healing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether self-healing is turned on for an individual action</strong><br><small>Maker</small><br><small class="controls__note">Needs Power Automate for desktop 2.66 or higher and a supported action.</small></td><td data-label="Admin UI"><strong>Power Automate for desktop (maker)</strong><br>My flows › flow › action › Error handling › Self-healing (Preview) <a href="https://learn.microsoft.com/power-automate/desktop-flows/self-healing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -217,12 +224,4 @@ For logs, Learn documents a registry setting (`DisableRunFilesCleanup` under `HK
 risk: Medium. When self-healing runs, Learn says it captures a screenshot of the missing element, the parent window title and an image of that window for the AI model, and it might occasionally pick the wrong element.
 cost: Low. The preview page says self-healing is available for organization premium accounts at no extra cost, but usage might be subject to service limits or changes; licensing for general availability is not yet published.
 impact: Low. Makers choose it action by action in the designer, so the people who notice are desktop flow makers and the administrators who set the generative AI prerequisites.
--->
-
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[1].scope; Governance controls: table / applicability: The Copilot in Power Automate prerequisite switch governs the entire tenant. | Found: Searched: "Copilot in Power Automate" "tenant" "settings". Read self-healing, copilot/copilot-hub and list-tenantsettings: no scope stated for this switch; the hub describes environment settings; disableCopilot covers cloud flows without identifying this desktop prerequisite. | Fix: Set controls[1].scope to 'other' and replace 'Tenant' in that rendered row with 'Other'. Append 'The self-healing instructions do not state the scope of this prerequisite switch.' to controls[1].note and its rendered note; do not claim that it is tenant-wide.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls: table / admin-path: Makers enable self-healing in Power Automate for desktop through action > Error handling > Self-healing (Preview). | Found: Select a supported UI or browser automation action in the flow designer. ... Open the Error handling settings. ... Turn on Self-healing (Preview). | Fix: Expand controls[2].ui.path and the rendered path to 'My flows > flow > action > Error handling > Self-healing (Preview)'. Add https://learn.microsoft.com/power-automate/desktop-flows/flow-designer to sources; its Open the flow designer section documents opening an existing flow from My flows. Keep the existing self-healing docs link for the final steps. | Source: https://learn.microsoft.com/power-automate/desktop-flows/self-healing
 -->

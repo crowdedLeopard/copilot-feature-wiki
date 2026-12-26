@@ -93,18 +93,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-19"
+  status: "held"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 61
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "29c23471d33a8aca25c55120869013f7"
 ---
 
@@ -198,8 +200,10 @@ cost: Low. The only cost the sources show is admin time and review of migrated g
 impact: Low. Only tenants moving from Google Workspace and their administrators are affected, plus the members of any migrated group; nothing is described as changing for other tenants.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing; Governance guidance: Before rollout / behaviour: Google Identity Sync maps each Google Workspace group to a Microsoft 365 unified group. | Found: Only Google Workspace groups whose email addresses belong to the mapped domains are synchronized. Each source Google Workspace group is mapped to a Microsoft 365 unified group, using the default Microsoft 365 domain for the group email address. | Fix: Replace 'For groups it maps each Google Workspace group to a Microsoft 365 unified group' with 'For groups whose email addresses belong to mapped domains, it maps each source group to a Microsoft 365 unified group' in What's changing. Retain the citation to https://learn.microsoft.com/sharepointmigration/google-identity-sync. | Source: https://learn.microsoft.com/sharepointmigration/google-identity-sync
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / Owners and members / admin-path: Teams & groups > Active teams & groups > group > Membership reaches destination-group owner and member management. | Found: expand Teams & groups ... Active teams & groups. ... Click the name of the group ... On the Membership tab, choose if you want to manage Owners or Members. ... Choose Add to add someone or click X to remove someone. | Fix: Set controls[2].ui.path and the rendered table path to 'Teams & groups > Active teams & groups > group > Membership > Owners or Members > Add or X'. Retain the note that Add adds someone and X removes someone, as documented at https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups. | Source: https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Teams & groups > Active teams & groups > group > Membership reaches owner and member management in the Microsoft 365 admin center. | Found: expand Teams & groups ... Active teams & groups. ... Click the name of the group ... On the Membership tab, choose if you want to manage Owners or Members. Choose Add to add someone or click X to remove someone. | Fix: Set controls[2].ui.path and the rendered table path to 'Teams & groups > Active teams & groups > group > Membership > Owners or Members > Add or X', as documented at https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups. The existing path stops on the correct page but does not reach the operation. | Source: https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups
 -->

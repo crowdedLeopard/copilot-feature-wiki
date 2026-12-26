@@ -107,15 +107,17 @@ changes:
     note: "Corrected the predefined scenario examples and both admin paths (AI-generated personalization; Fixed template > Choose template), removed an unsupported fixed-template credit claim, and added the SalesAgentProfile PATCH call for the compliance setting."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0

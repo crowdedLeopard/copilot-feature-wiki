@@ -94,10 +94,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -215,8 +217,8 @@ cost: Variable. Builder-operated agents can incur Azure hosting and model consum
 impact: Medium. Makers and developers in GCC High tenants and the users they publish agents to notice it; the roadmap lists the Web platform only.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support / behaviour: The known-issues table lists proactive notifications as unsupported for Agents Toolkit/Agents SDK custom engine agents in Microsoft 365 Copilot. | Found: | Proactive notifications | Proactive notifications aren't supported. | | Fix: After the proactive-notifications statement add: 'A separate Learn page documents asynchronous and proactive messaging for custom engine agents built with Microsoft Bot Framework, including messages without user input; it does not confirm GCC High availability: https://learn.microsoft.com/microsoft-365/copilot/extensibility/custom-engine-agent-asynchronous-flow.' Add that URL to sources. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues
+- [supported, minor] Risk assessment: Change & support / behaviour: The known-issues table lists proactive notifications as unsupported for the specified custom engine agents in Microsoft 365 Copilot. | Found: Proactive notifications | Proactive notifications aren't supported. | Fix: After the proactive-notifications statement add: 'A separate Learn page documents asynchronous and proactive messaging for custom engine agents built with Microsoft Bot Framework, including messages without user input; it does not confirm GCC High availability: https://learn.microsoft.com/microsoft-365/copilot/extensibility/custom-engine-agent-asynchronous-flow.' Add that URL to sources. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues
 -->

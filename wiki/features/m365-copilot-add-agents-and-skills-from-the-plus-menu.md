@@ -110,15 +110,17 @@ changes:
     note: "Correction: replaced the skill upload route with Learn's current steps (Plugins > Add > Upload) and removed the claim that the skills and agent-store pages describe different navigation."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 88
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -223,8 +225,10 @@ cost: Variable. The roadmap names no licence or meter, but Microsoft Learn says 
 impact: Medium. It changes the prompt box in Copilot on desktop and web for users who already have agents or skills, so they will notice it.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the User access setting with an applyOnce baseline. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... "mode": "applyOnce" ... The request applies the baseline in a background job using the signed-in administrator's permissions. | Fix: Append to controls[0].note and its rendered table note: 'For applyOnce, set baseline.resources[].properties.valueObject.userAssignmentCategory to everyone or noOne on resourceType microsoft.agent.useraccess.' The correct property is already documented in the prose and at https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[0].api; Governance controls table and prose / command: POST /beta/admin/configurationManagement/configurationMonitors can apply User access with an applyOnce baseline. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... "mode": "applyOnce" ... The request applies the baseline in a background job using the signed-in administrator's permissions. | Fix: Append to controls[0].note and its rendered note: 'For applyOnce, set baseline.resources[].properties.valueObject.userAssignmentCategory to everyone or noOne on resourceType microsoft.agent.useraccess.' This property is documented at https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type and is already correct in the prose. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[0].note; controls[1].note; Governance controls table and prose / availability: Tenant Configuration Management is documented as available only in the global service. | Found: TCM is available only in the global service, not in national clouds. | Fix: Append to the Governance controls paragraph about global-service availability: 'Microsoft's Create configurationMonitor reference instead lists Global service, US Government L4 and US Government L5 (DOD) as supported, so its cloud table conflicts with the TCM preview guidance.' Cite https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. | Source: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources
+- [supported, minor] front matter: cost; rationale: cost; Cost and licensing / cost: The variable cost rating rests on metered use of agents accessing shared tenant data for Basic users. | Found: For Copilot Chat (Basic) and Microsoft 365 (Basic) licenses, agents that access shared tenant data, such as SharePoint or Graph Connector content, are billed based on metered consumption. | Fix: Keep cost variable, but append to its rationale: 'The published Copilot Chat pay-as-you-go meter is the Copilot Studio message meter.' Add the same sentence to Cost and licensing and cite https://learn.microsoft.com/copilot/plan/pay-as-you-go-meters, whose meter table names Copilot Studio and bills messages. | Source: https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat
 -->

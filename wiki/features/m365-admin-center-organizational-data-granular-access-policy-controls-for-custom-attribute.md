@@ -61,15 +61,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 65
+  claims: 60
+  confirmed: 58
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -174,11 +176,11 @@ cost: Low. The only cost the sources show is admin time; the Learn pages publish
 impact: Medium. Admins who manage Organizational Data and the leaders, managers and delegates who query custom attributes in Workforce Insights notice it; most users do not.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: There is no change to what the agent can do. | Found: Searched: "Workforce Insights" "access policies" "no change" actions. Read Set access policies, Configure Workforce Insights Agent, Workforce Insights agent and Manage access to Workforce Insights Agent; none states unchanged agent action capabilities. | Fix: Remove 'No change to what the agent can do:' and retain the statement that the policies decide which attributes and groups Workforce Insights and Copilot organisational queries can return to a signed-in user.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: There is no change to what the agent can do. | Found: Searched: "Workforce Insights" "access policies" "actions" unchanged. Read Set access policies, Configure Workforce Insights Agent and Workforce Insights agent; none states unchanged agent action capabilities. | Fix: Remove 'No change to what the agent can do:' and retain the supported statement about policies deciding which attributes and groups the agent and Copilot organizational queries can return.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: table / admin-path: The printed Microsoft 365 admin center path reaches the access-policy wizard for audience, population and delegation configuration. | Found: Under the Organization-wide access policy section, select Edit access policies. ... To edit one of the configurable access policies, select the access policy from the list, then select Edit access policy. | Fix: Replace controls[0].ui.path and the table path with 'Settings > Setup > Migration and Imports > tools to migrate or import data > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies > Configure access policies > policy > Edit access policy'. The omitted heading and policy-opening steps are minor. Add this qualification: 'The getting-started page also gives the service route as Setup > Migration resources > Migrate to the cloud with confidence > Explore migration & import tools > Microsoft 365 Organizational Data Service' (https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started#step-3-access-microsoft-365-organizational-data-service). | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits this launched new control rated low in risk and cost. | Found: action: "prepare"; risk: "low"; cost: "low"; summary: "Launched; review before you share attributes." The standard assigns review to a new optional control; its exception assigns prepare to a control closing exposure rated high. | Fix: Set action to 'review': this is a launched new control rated low in risk and cost, and the page's summary already asks administrators to review before sharing attributes.
+- [supported, minor] controls[0].ui; Governance controls: table / admin-path: The printed Microsoft 365 admin center path reaches the access-policy wizard for audience, population and delegation management. | Found: Under the Organization-wide access policy section, select Edit access policies. ... To edit one of the configurable access policies, select the access policy from the list, then select Edit access policy. | Fix: Use 'Settings > Setup > Migration and Imports > tools to migrate or import data > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies > Configure access policies > policy > Edit access policy' in controls[0].ui.path and the table. The omitted heading and policy-opening steps are minor. Add: 'The getting-started page gives an alternative service route: Setup > Migration resources > Migrate to the cloud with confidence > Explore migration & import tools > Microsoft 365 Organizational Data Service' (https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started). | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits this launched new control rated low in risk and cost. | Found: action: "prepare"; risk: "low"; cost: "low"; summary: "Launched; review before you share attributes." The standard assigns review to a new control; its exception assigns prepare to a control closing exposure rated high. | Fix: Set action to 'review': this is a launched new control rated low in risk and cost, and the summary already asks administrators to review before sharing attributes.
 -->

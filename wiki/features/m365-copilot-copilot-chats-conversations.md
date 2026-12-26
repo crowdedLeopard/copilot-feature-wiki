@@ -77,15 +77,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
+  claims: 50
+  confirmed: 49
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -179,10 +181,10 @@ cost: None. Microsoft states that Copilot Search is available to users with an e
 impact: Medium. Copilot-licensed users who use Copilot Search see a new Copilot Chats entry and their past chats among results; unlicensed users and admins see no change documented.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: table / admin-path: The printed Purview route reaches Microsoft Copilot experiences through a new Static retention policy. | Found: For the Assign admin units page, keep the default of Full directory. Currently, admin units aren't supported for this policy. ... For the Choose the type of retention policy to create page, select Adaptive or Static | Fix: Expand controls[1].ui.path and the rendered route to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Microsoft Copilot experiences'. Full directory is the default to keep, not a different scope choice, as documented at https://learn.microsoft.com/purview/create-retention-policies. | Source: https://learn.microsoft.com/purview/create-retention-policies
-- [supported, minor] controls[1].api; controls[1].note; Governance guidance: At rollout; Governance controls: table / command: Set-AppRetentionCompliancePolicy -Identity "<policy name>" -Applications "User:M365Copilot" adds Copilot interactions to an existing newer-location policy. | Found: To add Microsoft 365 Copilot interactions to an existing retention policy for newer locations, such as Teams private channel messages and Viva Engage: ... Set-AppRetentionCompliancePolicy -Identity “<policy name>” -Applications "User:M365Copilot" | Fix: Keep the call supported by the cited guidance, but append to controls[1].note and its rendered note: 'The separate cmdlet reference marks Microsoft Copilot experiences as preview and requires all values together: User:M365Copilot,CopilotForSecurity,CopilotinFabricPowerBI,CopilotStudio,CopilotinBusinessApplicationplatformsSales,SQLCopilot. This differs from the creation guidance, which gives User:M365Copilot alone.' Add https://learn.microsoft.com/powershell/module/exchangepowershell/set-appretentioncompliancepolicy to sources. | Source: https://learn.microsoft.com/purview/create-retention-policies
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The governance checklist instructs readers to use eDiscovery but the controls table has no eDiscovery row. | Found: Use eDiscovery, not what users see in search, to confirm whether Copilot interactions are retained or deleted; the table lists only the Copilot Chats availability gap and the Copilot retention policy. | Fix: Remove the 'Use eDiscovery' checklist bullet under After rollout, which has no matching controls-table row. Keep the supported explanation of mailbox storage and eDiscovery in Why it matters; do not add an unverified control row.
+- [supported, minor] controls[1].ui; Governance controls: table / admin-path: The printed Purview route reaches Microsoft Copilot experiences through a new Static retention policy. | Found: For the Assign admin units page, keep the default of Full directory. Currently, admin units aren't supported for this policy. ... For the Choose the type of retention policy to create page, select Adaptive or Static | Fix: Replace controls[1].ui.path and the rendered route with 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Microsoft Copilot experiences'. Full directory is the default to keep, as documented at https://learn.microsoft.com/purview/create-retention-policies. | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [supported, minor] controls[1].api; controls[1].note; Governance guidance: At rollout; Governance controls: table / command: Set-AppRetentionCompliancePolicy -Identity "<policy name>" -Applications "User:M365Copilot" adds Copilot interactions to an existing newer-location policy. | Found: To add Microsoft 365 Copilot interactions to an existing retention policy for newer locations ... Set-AppRetentionCompliancePolicy -Identity “<policy name>” -Applications "User:M365Copilot" | Fix: Keep the call given by the cited creation guidance. Append to controls[1].note and its rendered note: 'The separate cmdlet reference marks Microsoft Copilot experiences as preview and requires all values together: User:M365Copilot,CopilotForSecurity,CopilotinFabricPowerBI,CopilotStudio,CopilotinBusinessApplicationplatformsSales,SQLCopilot. This differs from the creation guidance, which gives User:M365Copilot alone.' Add https://learn.microsoft.com/powershell/module/exchangepowershell/set-appretentioncompliancepolicy to sources. | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The governance checklist instructs readers to use eDiscovery but the controls table has no eDiscovery row. | Found: Use eDiscovery, not what users see in search, to confirm whether Copilot interactions are retained or deleted; the table lists only the Copilot Chats availability gap and the Copilot retention policy. | Fix: Remove the 'Use eDiscovery' checklist bullet under After rollout because it has no matching controls-table row. Keep the supported explanation of mailbox storage and eDiscovery in Why it matters; do not add a control row.
 -->

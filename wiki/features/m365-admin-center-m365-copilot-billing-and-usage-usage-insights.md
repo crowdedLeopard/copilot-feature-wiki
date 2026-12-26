@@ -93,15 +93,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -197,10 +199,12 @@ cost: Low. Microsoft has published no separate charge for the insights view; the
 impact: Low. The roadmap item names AI administrators as the audience, so users do not notice it; admins gain a view of cost and messages by agent.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The Connected control is at Microsoft 365 admin center > Copilot > Cost management > Classic Billing & usage > Pay-as-you-go services > Microsoft Copilot Chat > Connected. | Found: On the Billing & usage page, select the Pay-as-you-go services tab. Select the service that you want to disconnect. In the Manage billing policy connections panel, select the Connected toggle to turn it off. | Fix: Replace controls[0].ui.path and the rendered first-row path with 'Copilot > Cost management > Classic Billing & usage > Pay-as-you-go services > Microsoft Copilot Chat > Manage billing policy connections > Connected'. The omitted panel is a location, not a separate selection. | Source: https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot
+- [supported, minor] controls[0].ui; controls[0].note; Governance controls: first row / admin-path: The Connected toggle for disconnecting Copilot Chat is at Copilot > Cost management > Classic Billing & usage > Pay-as-you-go services > Microsoft Copilot Chat > Connected in the Microsoft 365 admin center. | Found: On the Billing & usage page, select the Pay-as-you-go services tab. Select the service that you want to disconnect. In the Manage billing policy connections panel, select the Connected toggle to turn it off. | Fix: Replace controls[0].ui.path and the rendered first-row path with 'Copilot > Cost management > Classic Billing & usage > Pay-as-you-go services > Microsoft Copilot Chat > Manage billing policy connections > Connected'. The omitted panel is a location, not another required selection. | Source: https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot
 - [supported, minor] What's changing; Governance guidance: At rollout / admin-path: The prose gives Reports > Usage > Microsoft Copilot > Credits as the route to the Credits report. | Found: On the Usage page, under Reports, select Microsoft Copilot, and then select Credits. | Fix: In What's changing and Governance guidance: At rollout, replace 'Reports > Usage > Microsoft Copilot > Credits' with 'Reports > Usage > Reports > Microsoft Copilot > Credits' to include the documented heading. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits
-- [supported, minor] Governance guidance: Before rollout / admin-path: Copilot > Billing & usage > Pay-as-you-go services is a documented route to billing-policy service connections. | Found: go to Copilot > Billing & usage. On the Billing & usage page, select the Pay-as-you-go services tab. Select Microsoft Copilot Chat or SharePoint agents and select the billing policy you created. | Fix: Replace the Before rollout checklist path with 'Copilot > Cost management > Classic Billing & usage > Pay-as-you-go services > Microsoft Copilot Chat'. The setup overview retains the older route, while the already-cited https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot documents the current entry route. | Source: https://learn.microsoft.com/copilot/implement/setup-pay-as-you-go
+- [supported, minor] controls[0].note; Cost and licensing; Governance guidance: After rollout; Governance controls / behaviour: Disconnecting a billing policy removes access to the service's metered agents for users linked to the policy. | Found: Upon disconnection, users linked to that billing policy lose access to the metered agents in the Copilot service. | Fix: Add to the disconnection guidance: 'When pay-as-you-go is turned off, it can take up to two hours for users to stop being able to use the agents; an unused agent stops being available when pay-as-you-go is turned off.' This qualification is stated at https://learn.microsoft.com/copilot/implement/setup-pay-as-you-go#related-management-tasks. | Source: https://learn.microsoft.com/copilot/plan/pay-as-you-go-overview
+- [supported, minor] Governance guidance: Before rollout / admin-path: Copilot > Billing & usage > Pay-as-you-go services is a documented route to billing-policy service connections. | Found: Go to Copilot > Billing & usage. On the Billing & usage page, select the Pay-as-you-go services tab. Select Microsoft Copilot Chat or SharePoint agents and select the billing policy you created. | Fix: Replace the Before rollout checklist path with 'Copilot > Cost management > Classic Billing & usage > Pay-as-you-go services > Microsoft Copilot Chat'. The cited setup overview retains the older entry route, while https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot documents the newer entry route and service selection. | Source: https://learn.microsoft.com/copilot/implement/setup-pay-as-you-go
+- [supported, minor] Cost and licensing; Governance guidance: At rollout; Open questions; rationale: cost / cost: The cited meters page prices the Copilot Studio message meter at $0.01 per message. | Found: Copilot Studio | A billable Copilot Studio message is a request or message sent to the Copilot triggering an action or response. Any agent or custom Copilot usage is billed through Copilot Studio message meter. | $0.01 per message | Fix: Add after the quoted meter price: 'Microsoft's Billing rates and management page instead measures agent usage in Copilot Credits and explains that one interaction can consume multiple feature types; its Copilot Chat sales-performance example uses credits. Do not treat a user prompt as one billable message.' Cite https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management. Keep the $0.01 figure explicitly attributed to the meters page, including in the cost rationale. | Source: https://learn.microsoft.com/copilot/plan/pay-as-you-go-meters
 -->
