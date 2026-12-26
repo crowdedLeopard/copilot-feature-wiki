@@ -79,15 +79,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 47
+  confirmed: 47
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -192,8 +194,8 @@ cost: Low. The only cost the sources show is administrator time to decide on Pub
 impact: Low. Global Administrators who set up Brand Center see the change; brand managers notice it only when they want to add brand fonts and Public CDN has not yet been enabled.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure, first bullet / behaviour: Enabling Public CDN is described as the step that makes brand font files public. | Found: By using this feature and publishing font files, a font catalog is created. The newly created font catalog files are publicly stored, along with the fonts, in the cloud | Fix: Replace the first sentence with: 'Public CDN is required to host brand fonts; publishing the fonts stores them and their font catalog files publicly in the cloud.' This distinguishes the enabling prerequisite from publication without changing the surrounding warning. | Source: https://learn.microsoft.com/sharepoint/brand-font-licensing
+- [supported, minor] Risk assessment: Data exposure, first bullet / behaviour: Enabling Public CDN is described as the step that makes brand font files public. | Found: By using this feature and publishing font files, a font catalog is created. The newly created font catalog files are publicly stored, along with the fonts, in the cloud | Fix: Replace the first sentence with: 'Public CDN is required to host brand fonts; publishing the fonts stores them and their font catalog files publicly in the cloud.' Enabling CDN is the prerequisite, not itself publication. | Source: https://learn.microsoft.com/sharepoint/brand-font-licensing
 -->

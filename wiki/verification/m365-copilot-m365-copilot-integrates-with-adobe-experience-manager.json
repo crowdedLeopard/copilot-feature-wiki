@@ -3,7 +3,7 @@
   "roadmapId": 515164,
   "title": "Microsoft 365 Copilot: Adobe Experience Manager Sites connector for published web content",
   "status": "verified-with-gaps",
-  "date": "2026-12-18",
+  "date": "2026-12-26",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 85,
-    "confirmed": 84,
+    "claims": 97,
+    "confirmed": 95,
     "unconfirmed": 0,
-    "contradicted": 1,
+    "contradicted": 2,
     "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 4
   },
-  "summary": "The deployment paths, licensing statements and all-users content visibility are supported by Microsoft's documentation. The briefing correctly distinguishes the overdue roadmap target from published deployment guidance. A minor checklist inconsistency remains: connection-state and service-health monitoring have no corresponding controls-table entry.",
+  "summary": "The briefing passes: Microsoft documentation supports the deployment controls, all-users content visibility and licensing by surface. Minor corrections should qualify failure notifications and align the rollout checklist with the controls table and complete setup route.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing, first paragraph",
+      "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft plans an AEM Copilot connector for querying and summarising web content.",
+      "claim": "Microsoft plans an AEM Copilot connector through which users can query and summarise web content.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Customers can now connect Microsoft 365 Copilot to Adobe Experience Manager with Copilot connectors to query and summarize web content.",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
-      "claim": "The supplied roadmap status is In development.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\"",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is January CY2026, which has passed by the run date.",
+      "claim": "The roadmap target is January CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2026\"",
@@ -59,42 +59,9 @@
     },
     {
       "n": 4,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The supplied roadmap record gives no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -102,13 +69,46 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing, final paragraph",
-      "type": "availability",
-      "claim": "Learn already publishes Gallery deployment instructions despite the supplied roadmap's In development status.",
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
-      "quote": "Choose the Gallery tab. From the list of available connectors, choose Adobe Experience Manager (AEM) Sites.",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The January CY2026 target has passed by the run date of 26 December 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
       "severity": null,
       "fix": null
     },
@@ -116,7 +116,7 @@
       "n": 9,
       "where": "title; summary; What's changing; Scope",
       "type": "behaviour",
-      "claim": "The Adobe Experience Manager Sites connector indexes published AEM Sites webpages.",
+      "claim": "Microsoft documents the Adobe Experience Manager Sites connector as indexing published AEM Sites webpages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
       "quote": "your organization can index published webpages from Adobe Experience Manager (AEM) Sites",
@@ -127,7 +127,7 @@
       "n": 10,
       "where": "summary; What's changing; rationale: impact",
       "type": "behaviour",
-      "claim": "Indexed AEM Sites pages can be found in any Microsoft Search client.",
+      "claim": "Indexed AEM Sites pages can be discovered and used in Microsoft 365 Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
       "quote": "After configuration and indexing, end users can search for those published webpages in Copilot and any Microsoft Search client",
@@ -138,10 +138,10 @@
       "n": 11,
       "where": "summary; What's changing; rationale: impact",
       "type": "behaviour",
-      "claim": "Copilot can retrieve and summarise the indexed published pages.",
+      "claim": "Indexed AEM Sites pages can be found in any Microsoft Search client.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
-      "quote": "Find authoritative site content from within Microsoft 365 and reference it directly in Copilot responses. ... Summarize the product overview page and extract key specs.",
+      "quote": "end users can search for those published webpages in Copilot and any Microsoft Search client",
       "severity": null,
       "fix": null
     },
@@ -149,7 +149,7 @@
       "n": 12,
       "where": "What's changing; Scope: Agents",
       "type": "behaviour",
-      "claim": "The connector can be a knowledge source for declarative agents built with Copilot Studio.",
+      "claim": "The connector can supply knowledge to declarative agents built with Copilot Studio.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
       "quote": "Developers can use this connector as a knowledge source in declarative agents they build with Copilot Studio",
@@ -160,10 +160,10 @@
       "n": 13,
       "where": "What's changing; Scope: Agents",
       "type": "behaviour",
-      "claim": "The connector can be a knowledge source for declarative agents built with Agent Builder.",
+      "claim": "The connector can supply knowledge to declarative agents built with Agent Builder.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
-      "quote": "declarative agents they build with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
+      "quote": "declarative agents they build with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit",
       "severity": null,
       "fix": null
     },
@@ -171,10 +171,10 @@
       "n": 14,
       "where": "What's changing; Scope: Agents",
       "type": "behaviour",
-      "claim": "The connector can be a knowledge source for declarative agents built with Microsoft 365 Agents Toolkit.",
+      "claim": "The connector can supply knowledge to declarative agents built with the Microsoft 365 Agents Toolkit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
-      "quote": "declarative agents they build with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
+      "quote": "declarative agents they build with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit",
       "severity": null,
       "fix": null
     },
@@ -182,18 +182,18 @@
       "n": 15,
       "where": "What's changing; Cost and licensing",
       "type": "behaviour",
-      "claim": "AEM Sites is a synced connector that indexes external content on a recurring schedule.",
+      "claim": "AEM Sites is a synced connector, indexing external content on a recurring schedule.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
-      "quote": "The connector starts indexing published webpages immediately. ... Incremental crawl: The default value is every 15 minutes.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Synced connectors index content from an external data source into the Microsoft 365 substrate on a recurring schedule.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; controls[0].note",
-      "type": "behaviour",
-      "claim": "Indexing begins immediately when the administrator creates the connection.",
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk and impact",
+      "type": "default",
+      "claim": "The capability is admin-opt-in: indexing starts only after an administrator creates the configured connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
       "quote": "Choose Create to deploy the connection. The connector starts indexing published webpages immediately.",
@@ -202,7 +202,62 @@
     },
     {
       "n": 17,
-      "where": "What's changing, second paragraph",
+      "where": "controls[0].note; summary; What's changing; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Deploying the connector requires the Microsoft 365 AI administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
+      "quote": "You're a Microsoft 365 AI administrator for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Why it matters; Scope",
+      "type": "behaviour",
+      "claim": "Setup requires both the AEM author and publish environment URLs, documented with adobeaemcloud.com hosts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
+      "quote": "Author URL format: https://author-p<PROGRAM_ID>-e<ENVIRONMENT_ID>.<REGION>.adobeaemcloud.com\nPublish URL format: https://publish-p<PROGRAM_ID>-e<ENVIRONMENT_ID>.<REGION>.adobeaemcloud.com",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; What's changing; Risk assessment: Security & identity; Scope",
+      "type": "behaviour",
+      "claim": "The connector authenticates with an AEM Sites technical account with access to published webpages and metadata.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
+      "quote": "You have an Adobe Experience Manager Sites technical account with credentials to access published webpages and metadata.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft describes the technical account as service-based.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
+      "quote": "This secure, service-based account enables the connector to refresh content regularly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; What's changing",
+      "type": "behaviour",
+      "claim": "Indexing begins immediately when the connection is created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
+      "quote": "Choose Create to deploy the connection. The connector starts indexing published webpages immediately.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
       "type": "default",
       "claim": "The default incremental crawl interval is every 15 minutes.",
       "status": "supported",
@@ -212,8 +267,8 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing, second paragraph",
+      "n": 23,
+      "where": "What's changing",
       "type": "default",
       "claim": "The default full crawl interval is every day.",
       "status": "supported",
@@ -223,21 +278,21 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing, second paragraph",
+      "n": 24,
+      "where": "What's changing",
       "type": "default",
       "claim": "All published pages are selected for indexing by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
-      "quote": "Index content | All published pages are selected by default.",
+      "quote": "All published pages are selected by default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing, second paragraph",
+      "n": 25,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Indexed page properties include title, description, tags, link and timestamps.",
+      "claim": "The default indexed properties include title.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
       "quote": "By default, the connector indexes published pages and their associated properties (for example, title, description, navigation title, tags, link, and timestamps).",
@@ -245,10 +300,54 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing, second paragraph",
+      "n": 26,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "HtmlContent indexes the content of static webpages.",
+      "claim": "The default indexed properties include description.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
+      "quote": "By default, the connector indexes published pages and their associated properties (for example, title, description, navigation title, tags, link, and timestamps).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The default indexed properties include tags.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
+      "quote": "By default, the connector indexes published pages and their associated properties (for example, title, description, navigation title, tags, link, and timestamps).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The default indexed properties include link.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
+      "quote": "By default, the connector indexes published pages and their associated properties (for example, title, description, navigation title, tags, link, and timestamps).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The default indexed properties include timestamps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
+      "quote": "By default, the connector indexes published pages and their associated properties (for example, title, description, navigation title, tags, link, and timestamps).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "HtmlContent contains indexed static webpage content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
       "quote": "HtmlContent | Content | The content of static webpages, not available for dynamic webpages.",
@@ -256,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 31,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "HtmlContent is unavailable for dynamic webpages.",
+      "claim": "HtmlContent is not available for dynamic webpages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
       "quote": "HtmlContent | Content | The content of static webpages, not available for dynamic webpages.",
@@ -267,8 +366,8 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing, second paragraph",
+      "n": 32,
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "Comments are not indexed.",
       "status": "supported",
@@ -278,32 +377,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment: Security & identity",
+      "n": 33,
+      "where": "Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "The connector authenticates to Adobe Experience Cloud using a technical account.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
-      "quote": "The connector supports technical account authentication for Adobe Experience Cloud.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing, second paragraph",
-      "type": "behaviour",
-      "claim": "Microsoft describes the Adobe technical account as service-based.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
-      "quote": "This secure, service-based account enables the connector to refresh content regularly.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Why it matters; Risk assessment; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "The connector does not crawl AEM user identities or access permissions.",
+      "claim": "AEM user identities are not crawled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
       "quote": "User identities and access permissions aren't crawled.",
@@ -311,84 +388,62 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "summary; Why it matters; Risk assessment; Scope; rationale: risk and impact",
-      "type": "behaviour",
-      "claim": "Indexed published pages are visible to all Microsoft 365 users in the tenant, subject to staged rollout.",
+      "n": 34,
+      "where": "Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "AEM access permissions are not crawled or carried across as per-user restrictions on the indexed content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
-      "quote": "All published webpages indexed by the AEM Sites connector are visible to all Microsoft 365 users in your tenant from Microsoft Search or Copilot. If you want to validate the connection with a smaller population before you deploy it, roll the connector out to a limited audience.",
+      "quote": "User identities and access permissions aren't crawled. All published webpages that are indexed are visible to all Microsoft 365 users in your tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Why it matters, final paragraph",
+      "n": 35,
+      "where": "summary; Why it matters; Risk assessment; Scope; rationale: risk",
+      "type": "availability",
+      "claim": "All indexed AEM pages are visible to all Microsoft 365 users in the tenant, including when used as agent knowledge, subject to staging and licensed surfaces.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
+      "quote": "All published webpages indexed by the AEM Sites connector are visible to all Microsoft 365 users in your tenant from Microsoft Search or Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Published AEM sites can serve public-facing as well as internal content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
+      "quote": "Many organizations publish customer-facing and internal sites in AEM.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters",
       "type": "behaviour",
       "claim": "Microsoft names marketing, web and support teams among the connector's use cases.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
-      "quote": "Marketing and web teams validate messaging by querying the latest published pages in Copilot. Support and field teams surface how-to pages and announcements from AEM Sites during customer conversations.",
+      "quote": "Marketing and web teams validate messaging by querying the latest published pages in Copilot.\nSupport and field teams surface how-to pages and announcements from AEM Sites during customer conversations.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk and impact",
-      "type": "default",
-      "claim": "The connector requires administrator deployment before it indexes anything, so admin-opt-in is the default state.",
+      "n": 38,
+      "where": "controls[1].governs; Why it matters; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Content ingestion path filters control which AEM pages are indexed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
-      "quote": "Before you deploy the connector, make sure that: You're a Microsoft 365 AI administrator for your organization. ... Choose Create to deploy the connection. The connector starts indexing published webpages immediately.",
+      "quote": "Content ingestion filters allow you to control which assets are indexed by defining inclusion and exclusion rules based on paths and metadata properties.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "summary; controls[0].note; Scope: Role; Governance controls",
-      "type": "role",
-      "claim": "An AI administrator configures and deploys the connector.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].note; Why it matters; Scope: Role",
-      "type": "behaviour",
-      "claim": "Deployment requires the Adobe Experience Cloud author environment URL, documented with an adobeaemcloud.com host.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
-      "quote": "Author URL format: https://author-p<PROGRAM_ID>-e<ENVIRONMENT_ID>.<REGION>.adobeaemcloud.com",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0].note; Why it matters; Scope: Role",
-      "type": "behaviour",
-      "claim": "Deployment also requires the publish environment URL, documented with an adobeaemcloud.com host.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
-      "quote": "Publish URL format: https://publish-p<PROGRAM_ID>-e<ENVIRONMENT_ID>.<REGION>.adobeaemcloud.com",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope",
-      "type": "behaviour",
-      "claim": "The technical account needs credentials that can access published webpages and metadata.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
-      "quote": "You have an Adobe Experience Manager Sites technical account with credentials to access published webpages and metadata.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
+      "n": 39,
       "where": "controls[1].note; Scope: Content",
       "type": "behaviour",
       "claim": "Included content paths support exact paths only.",
@@ -399,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 40,
       "where": "controls[1].note; Scope: Content",
       "type": "behaviour",
-      "claim": "A valid included content path uses /content as its root.",
+      "claim": "Included content paths must start at /content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
       "quote": "A valid content path must contain at least two levels, with /content as the root path.",
@@ -410,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 41,
       "where": "Scope: Content",
       "type": "behaviour",
-      "claim": "A valid included content path must contain at least two levels.",
+      "claim": "Included content paths must contain at least two levels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
       "quote": "A valid content path must contain at least two levels, with /content as the root path.",
@@ -421,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[1].note; Risk assessment: Data exposure; Scope",
+      "n": 42,
+      "where": "controls[1].note; Scope: Content",
       "type": "behaviour",
-      "claim": "Excluded content paths use Java regular expressions.",
+      "claim": "Content paths that should not be fetched takes Java regular expressions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
       "quote": "Content paths that should not be fetched Only support input Java regular expression for paths.",
@@ -432,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 43,
       "where": "controls[1].note; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Excluded paths take precedence over included paths.",
+      "claim": "Excluded paths take priority over included paths.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
       "quote": "Excluded paths take priority over included paths.",
@@ -443,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Data exposure; Governance controls",
+      "n": 44,
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The manage page instructs administrators to delete and recreate a connection with an exclusion filter to remove unwanted indexed items.",
+      "claim": "The manage page directs administrators to delete and recreate a connection with an exclusion filter to remove unwanted indexed items.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "To update this connection, first delete the existing connection and create a new one with a data source exclusion filter that excludes the items you no longer want to index.",
@@ -454,32 +509,32 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 45,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "User identity mapping matches Adobe accounts to Microsoft Entra ID UPNs.",
+      "claim": "User identity mapping matches Adobe Experience Cloud accounts to Microsoft Entra ID identities using matching emails and UPNs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
-      "quote": "If Adobe Experience Cloud users' emails match their Entra ID user principal names (UPNs), this mapping is automatic. If they differ, you can provide a mapping rule",
+      "quote": "If Adobe Experience Cloud users' emails match their Entra ID user principal names (UPNs), this mapping is automatic.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 46,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Identity mapping supplies activity signals rather than restricting access to the indexed content.",
+      "claim": "The documented purpose of identity mapping is activity signal rather than restricting AEM content access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
-      "quote": "All data indexed using the Adobe Experience Manager Sites connector is visible to all Microsoft 365 users in your tenant ... Mapping rules ensure that the system provides appropriate activity signal to Adobe Experience Cloud content in responses.",
+      "quote": "All data indexed using the Adobe Experience Manager Sites connector is visible to all Microsoft 365 users in your tenant.\nMapping rules ensure that the system provides appropriate activity signal to Adobe Experience Cloud content in responses.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 47,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The overview lists creating workflows with the connection and Copilot Studio plugins as a capability.",
+      "claim": "The connector overview lists Copilot Studio workflows as a capability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
       "quote": "Create workflows using this connection and plugins from Copilot Studio.",
@@ -487,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 48,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The overview lists semantic search in Copilot as a capability.",
+      "claim": "The connector overview lists semantic search as a capability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
       "quote": "Improve discovery with semantic search in Copilot.",
@@ -498,21 +553,21 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 49,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "A failed connector connection has the Failed state.",
+      "claim": "A connection that fails is marked Failed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Failed - The connection had a critical failure. This error requires manual intervention.",
-      "severity": null,
-      "fix": null
+      "quote": "Some failures are temporary, and crawl resume automatically, while others are permanent and require administrative intervention to restart. If a permanent failure occurs, the connection is marked as Failed",
+      "severity": "minor",
+      "fix": "Replace the sentence with 'A connection with a permanent crawl failure is marked Failed and raises a service health notification; data indexed until then stays searchable.' This preserves the qualification at https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector."
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "n": 50,
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Permanent crawl failures that mark a connection Failed generate service-health notifications.",
+      "claim": "Failed connections generate service health notifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "If a permanent failure occurs, the connection is marked as Failed, and notifications are sent to the service health dashboard under the Issues section",
@@ -520,406 +575,21 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 51,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Data indexed before a connection failure remains searchable.",
+      "claim": "Data indexed before a connection enters Failed remains searchable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Data that was indexed until the error occurred is searchable.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance",
-      "type": "licensing",
-      "claim": "Any Microsoft 365 plan supports synced-connector results in Microsoft Search.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 (any plan) | ✅ | ❌ | ❌",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 with a Microsoft 365 Copilot add-on supports synced-connector Copilot grounding and agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 E7 supports synced-connector Copilot grounding and agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 E7 | ✅ | ✅ | ✅",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 with a Copilot Studio licence supports synced-connector agents but not Copilot grounding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot pay-as-you-go supports synced-connector agents but not Copilot grounding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌",
+      "quote": "Failed - The connection had a critical failure. This error requires manual intervention.\nData that was indexed until the error occurred is searchable.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Cost and licensing: Licence",
-      "type": "cost",
-      "claim": "For organisations with Microsoft 365 Copilot licences, connector grounding in Copilot is included without extra charges.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Advanced connector features such as semantic search require at least one Microsoft 365 Copilot licence in the tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Advanced features such as semantic search require at least one Microsoft 365 Copilot license in the tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "cost",
-      "claim": "Synced-connector indexing incurs no extra cost for tenants with Microsoft 365 licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "cost",
-      "claim": "Pay-as-you-go agent consumption is measured in Copilot Credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
-      "quote": "Usage-based billing (pay-as-you-go) - Tenants can enable agent access without a full license, with some limitations to agent configuration options. Consumption is measured in Copilot Credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "Usage billing applies to pay-as-you-go agents grounded in tenant data, including connector content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "Tenant graph grounding for Copilot Credits: These events provide higher quality grounding for your agents by using retrieval-augmented generation (RAG) over your tenant-wide Microsoft Graph, including external data synced into Microsoft Graph through connectors.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "The connector prerequisites page directs readers to Billing rates and management for usage billing rates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "For information about usage billing rates, see Billing rates and management.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "The Copilot Search FAQ separately says connectors may incur additional costs depending on indexed data volume and type.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
-      "quote": "Microsoft 365 Copilot connectors are licensed separately and may require Microsoft 365 E5, Microsoft Viva, or additional capacity units depending on the volume and type of data being indexed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "absence",
-      "claim": "Microsoft publishes no price specific to the AEM Sites connector.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Adobe Experience Manager Sites\" \"price\"; \"Adobe Experience Manager Sites\" \"licensing\" \"price\". Opened AEM Sites overview and deployment, connector prerequisites, extensibility prerequisites, and Billing rates and management; no AEM Sites-specific price found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The mixed licensing model reflects Microsoft 365 entitlements, Copilot add-on licensing and pay-as-you-go agent access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "The surfaces available to your users (Microsoft Search, Microsoft 365 Copilot grounding, Copilot Chat agents) and the connector types you can deploy depend on your organization's licensing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The variable cost rating is supported by metered pay-as-you-go agent use in Copilot Credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
-      "quote": "Usage billing applies to agents grounded in tenant data, while agents grounded in public data or instructions are free to use.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Create the connection in Microsoft 365 admin center at Copilot > Connectors > Gallery > Adobe Experience Manager (AEM) Sites > Create.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
-      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Adobe Experience Manager (AEM) Sites. ... Choose Create to deploy the connection.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "controls[0].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No API for deploying the prebuilt AEM Sites connection is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Adobe Experience Manager\" \"API\" \"connector\" deploy filters; AEM Sites connector Microsoft Graph API deploy connection. Read AEM deployment, Graph connectors API overview and beta externalConnection; no gallery deployment API found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[1].ui; Governance guidance: At rollout; Governance controls table",
-      "type": "admin-path",
-      "claim": "Set exclusions at Copilot > Connectors > Gallery > Adobe Experience Manager (AEM) Sites > Custom setup > Customize content settings > Content ingestion filters > Content paths that should not be fetched.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
-      "quote": "on the connector page in the admin center, choose Custom setup. ... Customize content settings ... Content ingestion filters ... Content paths that should not be fetched",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[1].api; Governance controls",
-      "type": "absence",
-      "claim": "No API for the prebuilt connector's AEM content ingestion filters is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com \"Adobe Experience Manager\" \"API\" \"connector\" deploy filters. Read AEM Sites deployment, Graph connectors API overview and beta externalConnection properties; no AEM path-filter configuration operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[2].ui; Governance guidance: At rollout; Governance controls table",
-      "type": "admin-path",
-      "claim": "Enable staging at Copilot > Connectors > Gallery > Adobe Experience Manager (AEM) Sites > Rollout to limited audience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "go to Copilot > Connectors. ... On the Gallery tab, choose the connector that you want to deploy. ... Select the toggle next to Rollout to limited audience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[2].api",
-      "type": "absence",
-      "claim": "No staged-rollout audience configuration API is documented for this connection.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com graph beta \"staged\" \"externalConnection\"; \"staged rollout\" \"connectors\" \"Graph API\". Read staged-rollout, Graph connectors API overview, beta externalConnection and searchSettings references; no staging audience operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[2].note; Scope: Users",
-      "type": "behaviour",
-      "claim": "A staged rollout can include up to 100 users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[2].note; Scope: Users",
-      "type": "behaviour",
-      "claim": "A staged rollout can include up to 15 Microsoft 365 groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[2].note; Scope: Users; Governance controls",
-      "type": "applicability",
-      "claim": "Staged-rollout audience restrictions apply to Search and Copilot experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "Staged rollout settings are applicable to all Search and Copilot experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "controls[2].note",
-      "type": "admin-path",
-      "claim": "Edit a connection's staged rollout from Your Connections, in its Staged Rollout column.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "go to Copilot > Connectors > Your Connections. ... Find the connector that you want to modify. ... In the Staged Rollout column, next to Staged, choose Edit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "End staging through Copilot > Connectors > Your Connections > connection > Staged Rollout > Edit > End Staging.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "go to Copilot > Connectors > Your Connections. ... Find the connector ... In the Staged Rollout column, next to Staged, choose Edit. ... Choose End Staging",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Governance controls, final paragraph",
-      "type": "behaviour",
-      "claim": "Ending staging exposes connection results to all organisation users who have access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "When you remove staged rollout, the connection results start appearing to all users in the organization who have access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "controls[3].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Manage partner-connector visibility at Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. Under Copilot Visibility, select the toggle to turn the connector on or off",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "controls[3].api",
-      "type": "absence",
-      "claim": "No API equivalent of the partner-connector Copilot Visibility toggle is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com graph \"Copilot Visibility\" API; \"Copilot Visibility\" \"API\" \"external\". Read manage-connector, Graph connectors API overview, beta externalConnection and searchSettings; no property documented as this Copilot-specific toggle found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "controls[3].note",
-      "type": "default",
-      "claim": "Partner-connector Copilot visibility is on by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "The default behavior is visible by default",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "controls[3].note; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Turning partner-connector Copilot Visibility off excludes its content from Copilot Search and Copilot Chat results and responses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "controls[3].note; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The documented partner-connector visibility toggle does not affect declarative agents and their data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "with changes syncing automatically with search, without affecting declarative agents and their data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "controls[3].note; Risk assessment; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Applicability of the partner-connector Copilot Visibility toggle to AEM Sites is not established by Microsoft documentation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Adobe Experience Manager Sites Copilot connector price licensing Copilot Visibility partner connector. Read manage-connector's partner-data section and AEM Sites overview/deployment; the former specifies partner connectors and the latter do not document this toggle.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "Governance controls, final paragraph",
-      "type": "behaviour",
-      "claim": "Microsoft Graph's Copilot connectors API overview documents building custom connectors, rather than deploying this gallery connector.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/connectors-api-overview?view=graph-rest-1.0",
-      "quote": "Build a custom Copilot connector ... Create an external connection. ... Create the schema for the external connection. ... Ingest external content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The Your Connections tab shows connection state, and Ready means no crawl is actively running.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "You can view the connection state for your deployed connectors on the Your Connections tab ... Ready - The connection is ready, and there's no active crawl running against it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "Governance controls, first paragraph",
+      "where": "Governance controls",
       "type": "role",
-      "claim": "The four documented controls require an AI administrator.",
+      "claim": "All four listed controls require the AI administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.",
@@ -927,46 +597,508 @@
       "fix": null
     },
     {
-      "n": 83,
-      "where": "Governance controls, first paragraph",
-      "type": "behaviour",
-      "claim": "The listed controls configure individual connections.",
+      "n": 53,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Each listed control acts on one connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Select the connection that you want to modify. ... After you update the visibility settings at the connection level",
+      "quote": "Select the connection that you want to modify.\nAfter you update the visibility settings at the connection level",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The creation route is Microsoft 365 admin center > Copilot > Connectors > Gallery > Adobe Experience Manager (AEM) Sites > Create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
+      "quote": "choose Copilot > Connectors.\nChoose the Gallery tab.\nFrom the list of available connectors, choose Adobe Experience Manager (AEM) Sites.\nChoose Create to deploy the connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API to deploy this AEM Sites gallery connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph externalConnection Adobe Experience Manager Sites gallery connector deployment configuration API. Opened AEM Sites deployment, connectors API overview, externalConnection beta reference and Graph manage-connections; none specifies AEM gallery deployment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "AEM exclusions are set at Copilot > Connectors > Gallery > Adobe Experience Manager (AEM) Sites > Custom setup > Customize content settings > Content ingestion filters > Content paths that should not be fetched.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
+      "quote": "on the connector page in the admin center, choose Custom setup.\nCustomize content settings\nContent ingestion filters\nContent paths that should not be fetched Only support input Java regular expression for paths.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[1].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API to configure AEM Sites ingestion path exclusions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph connectors content ingestion exclusion filters AEM Sites API. Opened AEM Sites deployment, connectors API overview and externalConnection beta reference; no AEM ingestion-filter property or operation was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Staging a new AEM connection uses Copilot > Connectors > Gallery > Adobe Experience Manager (AEM) Sites > Rollout to limited audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "go to Copilot > Connectors.\nOn the Gallery tab, choose the connector that you want to deploy.\nSelect the toggle next to Rollout to limited audience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API equivalent for the connection's staged rollout audience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph connector staged rollout limited audience Copilot Visibility API settings. Opened staged-rollout, connectors API overview, externalConnection beta reference and Graph manage-connections; no staged-audience setting was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The partner connection visibility path is Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Go to Copilot > Connectors > Your Connections.\nSelect the connection that you want to modify.\nUnder Copilot Visibility, select the toggle to turn the connector on or off",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[3].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API equivalent for the partner Copilot Visibility toggle.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Visibility\" Microsoft Graph API connector; Microsoft Graph connector staged rollout limited audience Copilot Visibility API settings. Opened manage-connector, connectors API overview and externalConnection beta; no equivalent Copilot Chat/Search visibility setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[2].note; Scope: Users",
+      "type": "availability",
+      "claim": "Staged rollout supports up to 100 users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can add up to 100 users and 15 Microsoft 365 groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[2].note; Scope: Users",
+      "type": "availability",
+      "claim": "Staged rollout supports up to 15 Microsoft 365 groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can add up to 100 users and 15 Microsoft 365 groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[2].note; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Staged audience restrictions apply to Search and Copilot experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Staged rollout settings are applicable to all Search and Copilot experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[2].note",
+      "type": "admin-path",
+      "claim": "An existing connection's staging is edited from the Staged Rollout column on Your Connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "go to Copilot > Connectors > Your Connections.\nFind the connector that you want to modify.\nIn the Staged Rollout column, next to Staged, choose Edit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Staging ends at Copilot > Connectors > Your Connections > connection > Staged Rollout > Edit > End Staging.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "go to Copilot > Connectors > Your Connections.\nFind the connector that you want to modify.\nIn the Staged Rollout column, next to Staged, choose Edit.\nChoose End Staging",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Scope: Users; Governance controls",
+      "type": "availability",
+      "claim": "While staging is active only its audience sees results; ending staging exposes results to all users with access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "only the users and groups you specified see connector data in results, depending on their permissions.\nWhen you remove staged rollout, the connection results start appearing to all users in the organization who have access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[3].governs and note; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft documents Copilot Visibility for partner connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Manage visibility of partner data sources in Copilot\nAdmins can control the visibility of partner connectors in Copilot and Copilot Search via a simple toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[3].note",
+      "type": "default",
+      "claim": "Partner connector Copilot Visibility is visible by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "The default behavior is visible by default",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[3].note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Turning partner Copilot Visibility off excludes connector content from Copilot Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[3].note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Turning partner Copilot Visibility off excludes connector content from Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[3].note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The partner visibility toggle does not affect declarative agents and their data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "The default behavior is visible by default, with changes syncing automatically with search, without affecting declarative agents and their data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[3].note; Risk assessment; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The documented partner Copilot Visibility toggle is not confirmed to apply to the AEM Sites connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Visibility\" Microsoft Graph API connector. Opened AEM Sites overview/deployment and manage-connector; visibility is described for partner connectors, with no AEM Sites applicability stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, with different entitlements for Search, Copilot grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 (any plan) | ✅ | ❌ | ❌\nMicrosoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅\nMicrosoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "licensing.notes; Cost and licensing; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "Any Microsoft 365 plan permits synced connector results in Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 (any plan) | ✅ | ❌ | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 plus the Microsoft 365 Copilot add-on permits synced connector Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 E7 permits synced connector Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 E7 | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 plus the Microsoft 365 Copilot add-on permits connector-grounded agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Synced connectors - Copilot grounding and agents\nMicrosoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 E7 permits connector-grounded agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Synced connectors - Copilot grounding and agents\nMicrosoft 365 E7 | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 plus a Copilot Studio licence permits connector-grounded agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Copilot Studio licensing option does not grant general Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot pay-as-you-go permits connector-grounded agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The pay-as-you-go option does not grant general Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌",
       "severity": null,
       "fix": null
     },
     {
       "n": 84,
-      "where": "Governance guidance: At rollout and After rollout",
-      "type": "consistency",
-      "claim": "The checklist's connection-state and service-health monitoring steps have matching controls-table entries.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Check that the first full crawl reaches Ready ... Watch the service health Issues section ... The table contains only connection creation, content-path exclusion, staged audience and Copilot Visibility.",
-      "severity": "minor",
-      "fix": "Remove the checklist bullets 'Check that the first full crawl reaches Ready on the Your Connections tab before widening the audience' and 'Watch the service health Issues section for Failed connection notifications'; these monitoring steps have no controls-table rows."
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "cost",
+      "claim": "The prerequisites page says Copilot connector grounding is included without extra charges where the organisation has Microsoft 365 Copilot licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 85,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The connector supports customising full and incremental crawl frequencies.",
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Advanced features such as semantic search require at least one Microsoft 365 Copilot licence in the tenant.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
-      "quote": "Customize crawl frequency for full and incremental crawls.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Advanced features such as semantic search require at least one Microsoft 365 Copilot license in the tenant.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "Synced connector indexing incurs no extra cost for tenants with Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Cost and licensing: Meter; rationale: cost; front matter: cost",
+      "type": "cost",
+      "claim": "Pay-as-you-go agent consumption is measured in Copilot Credits, supporting a variable cost rating.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites#agent-capabilities-and-licensing-models",
+      "quote": "Usage-based billing (pay-as-you-go) - Tenants can enable agent access without a full license, with some limitations to agent configuration options. Consumption is measured in Copilot Credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Usage billing applies to pay-as-you-go agents grounded in tenant data, including connector knowledge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites#agent-capabilities-and-licensing-models",
+      "quote": "Usage billing applies to agents grounded in tenant data, while agents grounded in public data or instructions are free to use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Billing rates and management publishes the Copilot Studio rates for connector-based tenant graph grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+      "quote": "Tenant graph grounding for Copilot Credits: These events provide higher quality grounding for your agents by using retrieval-augmented generation (RAG) over your tenant-wide Microsoft Graph, including external data synced into Microsoft Graph through connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The Copilot Search FAQ says connectors may incur additional costs depending on indexed data volume and type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+      "quote": "Microsoft 365 Copilot connectors are licensed separately and may require Microsoft 365 E5, Microsoft Viva, or additional capacity units depending on the volume and type of data being indexed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "absence",
+      "claim": "Microsoft publishes no price specific to the AEM Sites Copilot connector.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Adobe Experience Manager Sites\" connector price pricing; Microsoft 365 Copilot synced connectors Adobe Experience Manager licensing pricing. Opened AEM overview/deployment, connector prerequisites, extensibility prerequisites, billing rates and Search FAQ; no AEM-specific price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft Graph's Copilot connectors API documents building custom connectors rather than the AEM gallery deployment procedure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/connectors-api-overview?view=graph-rest-1.0",
+      "quote": "Build a custom Copilot connector\nBuilding a custom Copilot connector involves four steps:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "A deployed connection's Ready state is visible on the Your Connections tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "You can view the connection state for your deployed connectors on the Your Connections tab in the admin center.\nReady - The connection is ready, and there's no active crawl running against it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Service health's Issues section shows Failed connection notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If a permanent failure occurs, the connection is marked as Failed, and notifications are sent to the service health dashboard under the Issues section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
+      "where": "Governance guidance: At rollout and After rollout",
+      "type": "consistency",
+      "claim": "The checklist's connection-state and service-health monitoring controls have corresponding rows in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check that the first full crawl reaches Ready ... Watch the service health Issues section ... The table contains connection creation, content-path exclusions, staged audience and Copilot Visibility, but no connection-state or service-health monitoring rows.",
+      "severity": "minor",
+      "fix": "Remove the checklist bullets 'Check that the first full crawl reaches Ready on the Your Connections tab before widening the audience' and 'Watch the service health Issues section for Failed connection notifications'; those monitoring controls have no table rows."
+    },
+    {
+      "n": 96,
+      "where": "Governance guidance: Before rollout",
+      "type": "consistency",
+      "claim": "The checklist's content inclusion-path control has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Agree the include and exclude content paths and record them ... The relevant table row governs AEM content paths excluded from indexing, not inclusion paths.",
+      "severity": "minor",
+      "fix": "Replace the checklist bullet with 'Agree the exclude content paths and record them before anyone opens the Gallery.' This keeps the checklist aligned with the existing exclusion control."
+    },
+    {
+      "n": 97,
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Connection creation and Custom setup are reached under Copilot > Connectors > Gallery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
+      "quote": "Choose the Gallery tab.\nFrom the list of available connectors, choose Adobe Experience Manager (AEM) Sites.\nTo customize settings, on the connector page in the admin center, choose Custom setup.",
+      "severity": "minor",
+      "fix": "Replace the checklist bullet with 'Create the connection as an AI administrator under Copilot > Connectors > Gallery > Adobe Experience Manager (AEM) Sites > Custom setup > Customize content settings > Content ingestion filters > Content paths that should not be fetched.' The current route stops early on the correct gallery page."
     }
   ],
   "precheck": {
-    "at": "2026-12-18T14:23:57.288Z",
+    "at": "2026-12-26T01:46:55.375Z",
     "summary": {
       "links": 10,
-      "unreachable": 0,
+      "unreachable": 8,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 4,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -979,43 +1111,43 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/connectors-api-overview?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites#agent-capabilities-and-licensing-models",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
@@ -1029,7 +1161,7 @@
         "side": "ui",
         "governs": "Whether an AEM Sites connection is created for the organisation",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Connectors",
@@ -1037,14 +1169,20 @@
           "Adobe Experience Manager  Sites",
           "Create"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Adobe Experience Manager  Sites",
+          "Create"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "AEM content paths excluded from indexing",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-sites-deployment",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Connectors",
@@ -1055,14 +1193,23 @@
           "Content ingestion filters",
           "Content paths that should not be fetched"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Adobe Experience Manager  Sites",
+          "Custom setup",
+          "Customize content settings",
+          "Content ingestion filters",
+          "Content paths that should not be fetched"
+        ]
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which users see the connection's results during staged rollout",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Connectors",
@@ -1071,7 +1218,11 @@
           "Rollout to limited audience"
         ],
         "missing": [
-          "Adobe Experience Manager  Sites"
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Adobe Experience Manager  Sites",
+          "Rollout to limited audience"
         ]
       },
       {
@@ -1079,7 +1230,7 @@
         "side": "ui",
         "governs": "Whether a partner connector connection appears in Copilot Search and Copilot Chat",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Connectors",
@@ -1087,7 +1238,13 @@
           "connection",
           "Copilot Visibility"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "connection",
+          "Copilot Visibility"
+        ]
       }
     ],
     "roadmapDrift": []
@@ -1102,6 +1259,12 @@
     {
       "date": "2026-12-02",
       "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-18",
+      "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

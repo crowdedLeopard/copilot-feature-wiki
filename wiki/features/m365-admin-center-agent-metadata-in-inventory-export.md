@@ -73,17 +73,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 76
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "df64bef28b7b029446311e2bfa77f5e8"
 ---
@@ -178,10 +180,9 @@ cost: Low. Learn says viewing the agent inventory needs no specific licence, onl
 impact: Low. Only administrators and auditors who run the export notice the change; makers and end users see nothing.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; What's changing; Scope; Governance guidance; Governance controls / admin-path: Microsoft 365 admin center > Agents > All agents > Registry > Export reaches the inventory export. | Found: In the left navigation pane, select **Agents** > **All Agents** > **Registry**. ... **Export** | Exports agents to a CSV file. | Fix: Keep the documented export route. Add https://learn.microsoft.com/microsoft-agent-365/builder/agent-registry to sources and add: 'Copilot Studio integration guidance instead gives Microsoft 365 admin center > Agent 365 > Agent registry; Microsoft's pages differ on the navigation.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview
-- [supported, minor] Governance controls: absent export switch / absence: Microsoft Learn describes no admin setting that turns the inventory export on or off. | Found: Searched: "agent registry" "export" "disable" and Microsoft 365 agent registry inventory export columns Capabilities Data Sources Actions Created In Created By default select columns export roles license price enable disable. Read registry actions/export; no registry-export switch. | Fix: Remove the sentence 'Microsoft Learn describes no admin setting that turns the export on or off, and no setting that selects its columns, at the time of writing (November 2026).' It introduces absent controls without corresponding null-sided rows; do not add rows.
-- [supported, minor] Governance controls: absent export-column setting / absence: Microsoft Learn describes no admin setting that selects the inventory export's columns. | Found: Searched: site:learn.microsoft.com/microsoft-agent-365 "export" "columns" "select"; "agent registry" "export" "default" "columns". Read registry Customize view and export sections: list-column selection and export scope, but no export-column selection setting. | Fix: Remove the same sentence identified for the absent export switch: 'Microsoft Learn describes no admin setting that turns the export on or off, and no setting that selects its columns, at the time of writing (November 2026).' Do not add a control row.
+- [supported, minor] controls[0].ui; What's changing; Scope; Governance guidance; Governance controls / admin-path: Microsoft 365 admin center > Agents > All agents > Registry > Export reaches the tenant's inventory export. | Found: In the left navigation pane, select **Agents** > **All Agents** > **Registry**. ... **Export** | Exports agents to a CSV file. | Fix: Keep the cited export route. Add https://learn.microsoft.com/microsoft-agent-365/builder/agent-registry to sources and add: 'Copilot Studio integration guidance instead gives Microsoft 365 admin center > Agent 365 > Agent registry; Microsoft's pages differ on the navigation.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview
+- [contradicted, minor] Governance controls: absent export settings / consistency: The prose reports absent export enablement and export-column controls, but the controls table has no corresponding null-sided rows. | Found: Microsoft Learn describes no admin setting that turns the export on or off, and no setting that selects its columns ... Table's only row: Exporting the agent inventory, with its metadata fields. | Fix: Remove: 'Microsoft Learn describes no admin setting that turns the export on or off, and no setting that selects its columns, at the time of writing (November 2026).' The standard requires absent controls stated in prose to have rows; do not add rows as part of this correction.
 -->

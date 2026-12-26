@@ -101,18 +101,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 93 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-18"
+  status: "held"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 76
+  claims: 93
+  confirmed: 91
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "41a37182b58b06eaeaa609d130a8052c"
 ---
 
@@ -206,9 +208,11 @@ cost: Low. Sales agent needs the licences Learn lists, and Sales Opportunity Age
 impact: Medium. Sellers who use Sales agent in Microsoft 365 Copilot notice it; admins are affected only through access settings, licensing and agent capacity.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].note; Governance controls / role: Dynamics 365 environment administration needs the System Administrator or System Customizer role. | Found: If you're using custom security roles, you must assign the Sales Copilot Administrator security role or add the following privileges to custom roles assigned to Dynamics 365 administrators who need to customize the Sales agent. | Fix: Replace 'Dynamics 365 needs System Administrator or System Customizer' in controls[1].note and the rendered note with 'For built-in Dynamics 365 roles, System Administrator or System Customizer includes Sales agent administration privileges'. Replace 'Environment settings in Dynamics 365 need the System Administrator or System Customizer role' with 'For built-in Dynamics 365 roles, System Administrator or System Customizer includes Sales agent administration privileges'. Cite https://learn.microsoft.com/microsoft-sales-copilot/privileges. This removes the implication that custom-role administrators must obtain one of those privileged built-in roles. | Source: https://learn.microsoft.com/microsoft-sales-copilot/privileges
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Data exposure / behaviour: Sales Opportunity Agent draws on meetings. | Found: The sections you see depend on administrator configuration and available data. The agent can use CRM data, email, synchronized meeting activities, and web research. | Fix: In What's changing and Risk assessment, replace 'CRM, emails, meetings and web research' with 'available CRM data, emails, synchronized meeting activities and web research'. Replace 'email- and meeting-derived content' with 'email- and synchronized-meeting-activity-derived content'. The current overview narrows the meeting source without changing the controls this briefing gives. | Source: https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent
-- [contradicted, minor] Governance controls: feature-specific switch absence / consistency: The prose states that a feature-specific switch is undocumented, but the table does not represent that absence as required by the governance-controls standard. | Found: Learn documents no switch specific to opportunity research in chat ... Table: Which users and apps can use Sales agent; Whether Sales Chat is available in a CRM environment. | Fix: Remove 'Learn documents no switch specific to opportunity research in chat, so these existing Sales agent settings are what an admin has today.' Retain the feature-specific switch question in Open questions; do not add a control row.
+- [supported, minor] What's changing; Risk assessment: Data exposure / behaviour: Sales Opportunity Agent draws on meetings and its report can carry meeting-derived content. | Found: The sections you see depend on administrator configuration and available data. The agent can use CRM data, email, synchronized meeting activities, and web research. | Fix: In What's changing and Risk assessment: Data exposure, replace 'CRM, emails, meetings and web research' with 'available CRM data, emails, synchronized meeting activities and web research'. Replace 'email- and meeting-derived content' with 'email- and synchronized-meeting-activity-derived content'. This narrows the source description without changing the access controls. | Source: https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent
+- [contradicted, minor] Governance controls: feature-specific switch absence / consistency: The prose states that a feature-specific switch is undocumented, but the controls table does not represent that absence. | Found: Learn documents no switch specific to opportunity research in chat ... Table: Which users and apps can use Sales agent; Whether Sales Chat is available in a CRM environment. | Fix: Remove 'Learn documents no switch specific to opportunity research in chat, so these existing Sales agent settings are what an admin has today.' Retain the feature-specific switch question in Open questions; do not add a control row.
 -->

@@ -3,37 +3,31 @@
   "kind": "concept",
   "roadmapId": null,
   "title": "Global Secure Access: which traffic does Microsoft Entra route and inspect, and who decides?",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-26",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-26",
-    "reasons": [
-      "1 blocking finding (claim 74)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 103,
-    "confirmed": 101,
-    "unconfirmed": 1,
-    "contradicted": 1,
-    "blocker": 1,
+    "claims": 112,
+    "confirmed": 112,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 7
+    "minor": 0
   },
-  "summary": "Hold: the security-profile API row documents creating the profile container, but its use to group existing policies is not established; the tutorial documents a separate policy-linking operation. The assignment and Custom Bypass/Custom Acquire labels flagged by the automatic checks are supported, while seven minor corrections concern qualifications, paths, citations and checklist coverage.",
+  "summary": "The page passes: Microsoft documentation supports its routing behaviour, licensing requirements, inspection limits and governance controls. Independent searches found no documented Graph operation for its file/text content policies or numerical thresholds for content-filtering rate limits.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What it is",
+      "where": "What it is; summary",
       "type": "behaviour",
       "claim": "Global Secure Access is the collective name for Microsoft Entra Internet Access and Microsoft Entra Private Access.",
       "status": "supported",
@@ -46,7 +40,7 @@
       "n": 2,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "Internet Access and Private Access comprise Microsoft's Security Service Edge solution.",
+      "claim": "Internet Access and Private Access together comprise Microsoft's Security Service Edge solution.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/overview-what-is-global-secure-access",
       "quote": "Microsoft Entra Internet Access and Microsoft Entra Private Access comprise Microsoft's Security Service Edge (SSE) solution.",
@@ -57,7 +51,7 @@
       "n": 3,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "Global Secure Access also names the unified area in the Microsoft Entra admin center.",
+      "claim": "Global Secure Access is also the unified area in the Microsoft Entra admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/overview-what-is-global-secure-access",
       "quote": "Global Secure Access is the unified location in the Microsoft Entra admin center.",
@@ -66,17 +60,39 @@
     },
     {
       "n": 4,
-      "where": "summary; What it is",
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "Global Secure Access routes traffic through Microsoft's network for identity-aware allowing, blocking and inspection.",
+      "claim": "The service routes user traffic through Microsoft's network for identity-aware allowing, blocking or inspection.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/overview-what-is-global-secure-access",
-      "quote": "These features are delivered from Microsoft's Wide Area Network ... Use rich context awareness (user, device, location, risk, and compliance policy) while applying network security policies through integration with Conditional Access.",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "Global Secure Access forwards matching upload traffic to Microsoft Purview for content inspection. Purview evaluates the content against your DLP policy and returns a decision based on your DLP rule action. Global Secure Access then enforces the result.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
+      "where": "summary",
+      "type": "behaviour",
+      "claim": "Administrators decide which user traffic the service routes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-manage-internet-access-profile",
+      "quote": "You can configure which traffic to include or exclude from Global Secure Access based on IP addresses, IP address ranges, IP subnets, and Fully Qualified Domain Names (FQDNs).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "summary",
+      "type": "applicability",
+      "claim": "Administrators use security profiles and Conditional Access to decide which users receive inspection and filtering policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "To configure a content policy in Global Secure Access, complete the following steps:\n1. Create a content policy.\n2. Link the content policy to a security profile.\n3. Configure a Conditional Access policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "What it is: How traffic reaches it",
       "type": "availability",
       "claim": "The Global Secure Access client is available for Windows.",
@@ -87,7 +103,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "What it is: How traffic reaches it",
       "type": "availability",
       "claim": "The Global Secure Access client is available for macOS.",
@@ -98,7 +114,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 9,
       "where": "What it is: How traffic reaches it",
       "type": "availability",
       "claim": "The Global Secure Access client is available for iOS.",
@@ -109,7 +125,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 10,
       "where": "What it is: How traffic reaches it",
       "type": "availability",
       "claim": "The Global Secure Access client is available for Android.",
@@ -120,10 +136,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
       "where": "What it is: How traffic reaches it",
       "type": "behaviour",
-      "claim": "Traffic can reach Global Secure Access from a remote network such as a branch office.",
+      "claim": "Traffic can reach the service from a remote network such as a branch office.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/overview-what-is-global-secure-access",
       "quote": "Acquire network traffic by using the user aware internet traffic forwarding profile, either from the desktop client or from a remote network, such as a branch location.",
@@ -131,10 +147,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "summary; What it is: How traffic reaches it",
+      "n": 12,
+      "where": "What it is: How traffic reaches it",
       "type": "behaviour",
-      "claim": "Traffic forwarding profiles decide which network traffic is forwarded through the service.",
+      "claim": "Traffic forwarding profiles determine which traffic is sent through the service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/concept-traffic-forwarding",
       "quote": "Traffic forwarding enables you to configure the type of network traffic to tunnel through Microsoft Entra Private Access and Microsoft Entra Internet Access.",
@@ -142,18 +158,18 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 13,
       "where": "What it is: How traffic reaches it",
       "type": "behaviour",
-      "claim": "The service evaluates traffic through the Microsoft, Private and Internet access profiles in that order.",
+      "claim": "Traffic is evaluated against the Microsoft access profile, then Private access, then Internet access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/concept-traffic-forwarding",
-      "quote": "the service evaluates the traffic type first through the Microsoft access profile, then through the Private access profile, and finally through the Internet access profile.",
+      "quote": "When traffic comes through Global Secure Access, the service evaluates the traffic type first through the Microsoft access profile, then through the Private access profile, and finally through the Internet access profile.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 14,
       "where": "What it is: How traffic reaches it",
       "type": "behaviour",
       "claim": "Traffic matching none of those profile types is not forwarded to Global Secure Access.",
@@ -164,10 +180,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 15,
       "where": "What it is: How traffic reaches it",
       "type": "behaviour",
-      "claim": "Microsoft Entra authentication traffic has a system-managed traffic profile.",
+      "claim": "A system-managed Microsoft Entra traffic profile handles authentication traffic.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/concept-traffic-forwarding",
       "quote": "The Microsoft Entra traffic profile is a dedicated system profile within Global Secure Access that handles all authentication and identity-related traffic for Microsoft Entra services.",
@@ -175,43 +191,21 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 16,
       "where": "What it is: How traffic reaches it",
       "type": "default",
       "claim": "The Microsoft Entra traffic profile automatically enables whenever any other traffic forwarding profile is active.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/concept-traffic-forwarding",
-      "quote": "Microsoft Entra traffic automatically enables whenever any other traffic forwarding profile is active. You can't enable or disable it independently.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What it is: How policy is applied, web content filtering row",
-      "type": "behaviour",
-      "claim": "Web content filtering policies allow or block web categories.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
-      "quote": "Enter a name, select a web category, a valid URL, or a valid FQDN, and then select Add.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What it is: How policy is applied, web content filtering row",
-      "type": "behaviour",
-      "claim": "Web content filtering policies allow or block URLs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
-      "quote": "The web filtering feature currently supports user- and context-aware Uniform Resource Locator (URL)-based web category filtering, URL filtering, and FQDN filtering.",
+      "quote": "Microsoft Entra traffic automatically enables whenever any other traffic forwarding profile is active.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What it is: How policy is applied, web content filtering row",
+      "where": "What it is: How policy is applied",
       "type": "behaviour",
-      "claim": "Web content filtering policies allow or block FQDNs.",
+      "claim": "Web content filtering policies allow or block web categories.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
       "quote": "The web filtering feature currently supports user- and context-aware Uniform Resource Locator (URL)-based web category filtering, URL filtering, and FQDN filtering.",
@@ -220,20 +214,42 @@
     },
     {
       "n": 18,
-      "where": "What it is: How policy is applied; controls[3].note",
-      "type": "availability",
-      "claim": "URL filtering is in preview.",
+      "where": "What it is: How policy is applied",
+      "type": "behaviour",
+      "claim": "Web content filtering policies allow or block URLs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
-      "quote": "the URL filtering Preview supports a maximum of 1,000 URLs per tenant.",
+      "quote": "Policy = block results in an error for HTTP traffic or a connection reset exception occurs for HTTPS traffic. ... Policy = allow results in traffic forwarding to the destination.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What it is: How policy is applied, content policy row",
+      "where": "What it is: How policy is applied",
       "type": "behaviour",
-      "claim": "Content policies can allow or block file types.",
+      "claim": "Web content filtering policies allow or block FQDNs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/concept-internet-access",
+      "quote": "This feature provides granular access control for web categories and Fully Qualified Domain Names (FQDNs). By explicitly blocking known inappropriate, malicious, or unsafe sites, you protect your users and their devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What it is: How policy is applied; controls[3].note",
+      "type": "availability",
+      "claim": "URL filtering is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
+      "quote": "Note, the URL filtering Preview supports a maximum of 1,000 URLs per tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What it is: How policy is applied",
+      "type": "behaviour",
+      "claim": "Content policies allow or block file types.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "It lets you allow or block upload or download of files based on supported file MIME types.",
@@ -241,41 +257,63 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What it is: How policy is applied, content policy row",
-      "type": "behaviour",
-      "claim": "Content policies can allow or block text types.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "The same can be done for supported text types as well. This does not need Purview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What it is: How policy is applied; Why it matters; Risks and limits",
-      "type": "behaviour",
-      "claim": "Scan with Purview sends file and text content for Purview DLP inspection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "Scan with Purview enables network data security by combining Microsoft Purview's data loss prevention (DLP) with identity-centric Global Secure Access policies. It inspects files and text for sensitive information",
-      "severity": "minor",
-      "fix": "Label the table action 'Scan with Purview (preview)' and qualify the Scan with Purview limits as preview limits. The Microsoft coexistence page explicitly calls the Purview DLP integration preview: https://learn.microsoft.com/entra/global-secure-access/reference-microsoft-defender-cloud-apps-coexistence#comparing-overlapping-capabilities."
-    },
-    {
       "n": 22,
-      "where": "summary; What it is: How policy is applied, security profile row",
+      "where": "What it is: How policy is applied",
       "type": "behaviour",
-      "claim": "Security profiles group filtering and content policies.",
+      "claim": "Content policies allow or block text types.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "Link the content policy to a security profile ... Select + Link a policy > Existing Content policy.",
+      "quote": "It lets you allow or block upload or download of files based on supported file MIME types. The same can be done for supported text types as well.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "summary; What it is: How policy is applied; Why it matters",
+      "where": "What it is: How policy is applied; Why it matters",
+      "type": "behaviour",
+      "claim": "Scan with Purview sends selected file and text content to Microsoft Purview for inspection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "For Scan with Purview, select the file content types and text content types that you want Microsoft Purview to inspect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What it is: How policy is applied; Risks and limits",
+      "type": "availability",
+      "claim": "The Microsoft Purview DLP integration used by Scan with Purview is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/reference-microsoft-defender-cloud-apps-coexistence",
+      "quote": "Integration with Microsoft Purview Data Loss Prevention (preview) extends this further: organizations can configure Microsoft Purview Data Loss Prevention policies that scan file content inline",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What it is: How policy is applied; controls[5]",
+      "type": "behaviour",
+      "claim": "Security profiles group filtering policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
+      "quote": "Security profiles are a grouping of filtering policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What it is: How policy is applied; controls[5]",
+      "type": "behaviour",
+      "claim": "Content policies can be linked to security profiles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "Link the content policy to a security profile",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What it is: How policy is applied; Why it matters; controls[6]",
       "type": "applicability",
       "claim": "Conditional Access delivers security profiles to users through Use Global Secure Access security profile.",
       "status": "supported",
@@ -285,32 +323,21 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What it is: How policy is applied, baseline row; controls[7]",
+      "n": 28,
+      "where": "What it is: How policy is applied; controls[7]",
       "type": "applicability",
-      "claim": "The baseline profile applies policies to all traffic routed through the service.",
+      "claim": "The baseline profile applies its policies to all Internet Access traffic routed through the service.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
-      "quote": "The baseline security profile applies to all traffic routed through Global Secure Access, including both client-based and remote network traffic.",
-      "severity": "minor",
-      "fix": "Narrow the baseline table description and controls[7].governs to 'all Internet Access traffic routed through the service'. The cited guide also uses that scope, and https://learn.microsoft.com/entra/global-secure-access/concept-internet-access explicitly describes the baseline as applying to all Internet Access traffic rather than all profile types."
-    },
-    {
-      "n": 25,
-      "where": "What it is: How policy is applied, baseline row",
-      "type": "behaviour",
-      "claim": "The baseline profile enforces policies at the lowest priority.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
-      "quote": "The baseline profile enforces policies at the lowest priority in the policy stack",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/concept-internet-access",
+      "quote": "It enforces policy at the lowest priority in the policy stack, applying to all Internet Access traffic routed through the service as a 'catch-all' policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 29,
       "where": "What it is: How policy is applied; Why it matters; controls[7].note",
       "type": "applicability",
-      "claim": "The baseline security profile applies without a Conditional Access policy.",
+      "claim": "The baseline security profile applies without a linked Conditional Access policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/concept-internet-access",
       "quote": "The baseline security profile applies to all traffic even without linking it to a Conditional Access policy.",
@@ -318,10 +345,21 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 30,
       "where": "What it is: How policy is applied",
       "type": "behaviour",
-      "claim": "After authentication, Conditional Access adds applicable security profiles to the user's token.",
+      "claim": "The baseline profile is enforced at the lowest priority.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/concept-internet-access",
+      "quote": "It enforces policy at the lowest priority in the policy stack",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What it is: How policy is applied",
+      "type": "behaviour",
+      "claim": "Following authentication, Conditional Access adds applicable security profiles to the user's token.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
       "quote": "After the user and device authenticate, Conditional Access matches on Internet Access Conditional Access rules and adds applicable security profiles to the token.",
@@ -329,7 +367,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 32,
       "where": "What it is: How policy is applied",
       "type": "behaviour",
       "claim": "The service evaluates the security policies in priority order.",
@@ -340,21 +378,32 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 33,
       "where": "Why it matters",
       "type": "applicability",
-      "claim": "Purview network inspection through Global Secure Access depends on Internet Access acquisition and a Scan with Purview content rule.",
+      "claim": "The Internet Access traffic forwarding profile must acquire traffic for this network content inspection setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "Enable the Internet Access traffic forwarding profile ... If you selected the Scan with Purview action in your content policy, you must configure a corresponding data loss prevention (DLP) policy in Microsoft Purview.",
+      "quote": "Enable the Internet Access traffic forwarding profile and ensure correct user assignments.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 34,
       "where": "Why it matters; controls[4].note; Governance controls: Interaction",
       "type": "applicability",
-      "claim": "Scan with Purview requires a matching Purview DLP policy targeting inline web traffic to inspect content or enforce audit or block decisions.",
+      "claim": "Scan with Purview cannot inspect selected content without a matching Purview DLP policy targeting inline web traffic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "If you choose the Scan with Purview action in a content policy rule, you must also configure a corresponding DLP policy in Microsoft Purview that targets inline web traffic.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Without a matching Purview DLP policy, the content policy cannot enforce audit decisions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "Without a matching Purview DLP policy, the content policy can't inspect selected file or text content or enforce audit or block decisions.",
@@ -362,10 +411,21 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 36,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Acquisition rules select traffic for forwarding rather than making allow or block enforcement decisions.",
+      "claim": "Without a matching Purview DLP policy, the content policy cannot enforce block decisions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "Without a matching Purview DLP policy, the content policy can't inspect selected file or text content or enforce audit or block decisions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Acquisition rules determine forwarding rather than allow or block enforcement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-manage-internet-access-profile",
       "quote": "Acquisition rules determine which traffic the Internet Access profile forwards to Global Secure Access. They don't define a cloud firewall Allow or Block decision.",
@@ -373,8 +433,8 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Cost and licensing: first bullet",
+      "n": 38,
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft Entra Internet Access is included in Microsoft Entra Suite.",
       "status": "supported",
@@ -384,8 +444,8 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Cost and licensing: first bullet",
+      "n": 39,
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft Entra Internet Access is also sold standalone.",
       "status": "supported",
@@ -395,8 +455,8 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Cost and licensing: first bullet",
+      "n": 40,
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft Entra Private Access is included in Microsoft Entra Suite.",
       "status": "supported",
@@ -406,8 +466,8 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Cost and licensing: first bullet",
+      "n": 41,
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft Entra Private Access is also sold standalone.",
       "status": "supported",
@@ -417,10 +477,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Cost and licensing: first bullet",
+      "n": 42,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Users of Internet Access or Private Access also require Microsoft Entra ID P1 or P2.",
+      "claim": "Internet Access users also require Microsoft Entra ID P1 or P2.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/overview-what-is-global-secure-access",
       "quote": "To use Microsoft Entra Private Access and Microsoft Entra Internet Access, users need a Microsoft Entra ID P1 or Microsoft Entra ID P2 license.",
@@ -428,10 +488,21 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Cost and licensing: second bullet",
+      "n": 43,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Internet Access for Microsoft services is included in Microsoft Entra ID P1 or P2.",
+      "claim": "Private Access users also require Microsoft Entra ID P1 or P2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/overview-what-is-global-secure-access",
+      "quote": "To use Microsoft Entra Private Access and Microsoft Entra Internet Access, users need a Microsoft Entra ID P1 or Microsoft Entra ID P2 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Internet Access for Microsoft services, using the Microsoft traffic profile, is included in Entra ID P1 or P2.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/overview-what-is-global-secure-access",
       "quote": "Microsoft Entra Internet Access for Microsoft services capabilities are included in a Microsoft Entra ID P1 or Microsoft Entra ID P2 license.",
@@ -439,10 +510,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Cost and licensing: third bullet",
+      "n": 45,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Most Global Secure Access services use a per-user license model unless otherwise stated.",
+      "claim": "Most Global Secure Access services use per-user licensing unless otherwise stated.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/overview-what-is-global-secure-access",
       "quote": "Most Global Secure Access services operate on a per-user license model unless otherwise stated.",
@@ -450,8 +521,8 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Cost and licensing: third bullet",
+      "n": 46,
+      "where": "Cost and licensing",
       "type": "cost",
       "claim": "The overview directs readers to Microsoft Entra Plans & Pricing for licensing costs.",
       "status": "supported",
@@ -461,10 +532,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Cost and licensing: fourth bullet",
+      "n": 47,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Remote network connectivity requires a combined total of at least 50 Entra ID P1 and Entra Internet Access licenses.",
+      "claim": "Remote network connectivity requires a combined total of at least 50 Entra ID P1 and Entra Internet Access licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/overview-what-is-global-secure-access",
       "quote": "You must have a combined total of at least 50 licenses from Microsoft Entra ID P1 and Microsoft Entra Internet Access to enable remote network connectivity.",
@@ -472,10 +543,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Cost and licensing: fifth bullet",
+      "n": 48,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Content policies require an Internet Access license.",
+      "claim": "Content policies require a Microsoft Entra Internet Access licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "A valid Microsoft Entra Internet Access license.",
@@ -483,10 +554,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Cost and licensing: fifth bullet; controls[4].note",
+      "n": 49,
+      "where": "Cost and licensing; controls[4].note",
       "type": "licensing",
-      "claim": "Scan with Purview also requires a Microsoft Purview license.",
+      "claim": "Scan with Purview additionally requires a Microsoft Purview licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "A valid Microsoft Purview license, required for Scan with Purview inspection.",
@@ -494,10 +565,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Cost and licensing: fifth bullet",
+      "n": 50,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Basic content filtering does not require a Purview license.",
+      "claim": "Basic content filtering does not require a Microsoft Purview licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "You can use basic content filtering without a Purview license.",
@@ -505,10 +576,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Cost and licensing: sixth bullet",
+      "n": 51,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Network controls for agents require Microsoft Agent 365 licensing.",
+      "claim": "Network controls for agents require a Microsoft Agent 365 licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/overview-what-is-global-secure-access",
       "quote": "Network controls for agents requires a Microsoft Agent 365 license.",
@@ -516,10 +587,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risks and limits: first bullet",
-      "type": "behaviour",
-      "claim": "The Internet Access profile does not acquire destinations available in the Microsoft traffic profile.",
+      "n": 52,
+      "where": "Risks and limits",
+      "type": "applicability",
+      "claim": "The Internet Access profile excludes destinations available in the Microsoft traffic profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/concept-traffic-forwarding",
       "quote": "Internet access profile does not include internet destinations that are available in the Microsoft traffic profile.",
@@ -527,10 +598,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Risks and limits: first bullet",
+      "n": 53,
+      "where": "Risks and limits",
       "type": "behaviour",
-      "claim": "Microsoft advises enabling the Microsoft traffic profile alongside Internet Access.",
+      "claim": "Microsoft recommends enabling the Microsoft traffic profile alongside Internet Access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-manage-internet-access-profile",
       "quote": "When you enable the Internet Access forwarding profile, you should also enable the Microsoft traffic forwarding profile for optimal routing of Microsoft traffic.",
@@ -538,43 +609,76 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Risks and limits: second bullet",
+      "n": 54,
+      "where": "Risks and limits",
       "type": "behaviour",
-      "claim": "The client does not acquire IPv6 traffic, which goes directly to the network.",
+      "claim": "The client does not acquire IPv6 traffic.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
-      "quote": "IPv6 traffic isn't acquired by the client and is therefore transferred directly to the network.",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/reference-current-known-limitations",
+      "quote": "The Global Secure Access client doesn't support IPv6. The client tunnels only IPv4 traffic and transfers IPv6 traffic directly to the network.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Risks and limits: second bullet",
+      "n": 55,
+      "where": "Risks and limits",
       "type": "behaviour",
-      "claim": "DNS over HTTPS must be disabled for traffic to be tunneled.",
+      "claim": "IPv6 traffic goes directly to the network.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
-      "quote": "You must disable Domain Name System (DNS) over HTTPS (Secure DNS) to tunnel network traffic.",
-      "severity": "minor",
-      "fix": "Replace the DNS clause with 'On Windows, disable secure DNS so the client can acquire traffic; on macOS, the client bypasses secure DNS and Microsoft says it need not be disabled in the browser or macOS.' The platform-specific documentation differs from the general prerequisite: https://learn.microsoft.com/entra/global-secure-access/reference-current-known-limitations#global-secure-access-client-limitations."
+      "source": "https://learn.microsoft.com/entra/global-secure-access/reference-current-known-limitations",
+      "quote": "The client tunnels only IPv4 traffic and transfers IPv6 traffic directly to the network.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 49,
-      "where": "Risks and limits: third bullet",
+      "n": 56,
+      "where": "Risks and limits",
+      "type": "behaviour",
+      "claim": "Secure DNS must be disabled on Windows for the client to acquire network traffic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/reference-current-known-limitations",
+      "quote": "Known limitations for the Global Secure Access client for Windows include: ... To configure the client so it can acquire network traffic, you must disable secure DNS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risks and limits",
+      "type": "behaviour",
+      "claim": "The macOS client bypasses secure DNS for FQDN-based tunnelling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/reference-current-known-limitations",
+      "quote": "The client for macOS bypasses Secure DNS to enforce fully qualified domain name (FQDN)-based tunneling through the traffic forwarding policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risks and limits",
+      "type": "behaviour",
+      "claim": "Microsoft says secure DNS need not be disabled in the browser or macOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/reference-current-known-limitations",
+      "quote": "You don't need to disable Secure DNS in the browser or macOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risks and limits",
       "type": "behaviour",
       "claim": "Without TLS inspection, only SNI-based web content filtering rules apply to HTTPS traffic.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
-      "quote": "Without TLS inspection, the Secure Web Gateway can't observe HTTP method headers, and only SNI-based web content filtering rules apply.",
+      "quote": "HTTP method enforcement requires TLS inspection for HTTPS traffic. Without TLS inspection, the Secure Web Gateway can't observe HTTP method headers, and only SNI-based web content filtering rules apply.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Risks and limits: fourth bullet",
+      "n": 60,
+      "where": "Risks and limits",
       "type": "behaviour",
-      "claim": "A new security profile can take 60 to 90 minutes to take effect.",
+      "claim": "Applying a new security profile can take 60 to 90 minutes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
       "quote": "Applying a new security profile can take up to 60-90 minutes due to security profile enforcement with access tokens.",
@@ -582,10 +686,10 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Risks and limits: fourth bullet",
+      "n": 61,
+      "where": "Risks and limits",
       "type": "behaviour",
-      "claim": "The delay arises because the user must receive a new access token containing the security profile.",
+      "claim": "A new security profile requires the user to receive a new access token before taking effect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
       "quote": "The user must receive a new access token with the new security profile ID as a claim before it takes effect.",
@@ -593,10 +697,10 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Risks and limits: fourth bullet",
+      "n": 62,
+      "where": "Risks and limits",
       "type": "behaviour",
-      "claim": "A new forwarding rule takes 10 to 20 minutes to appear in the client.",
+      "claim": "A new forwarding policy rule takes 10 to 20 minutes to appear in the client.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-manage-internet-access-profile",
       "quote": "A rule added to a policy takes 10-20 minutes to appear in the client on a user's computer.",
@@ -604,10 +708,10 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Risks and limits: fifth bullet",
+      "n": 63,
+      "where": "Risks and limits",
       "type": "behaviour",
-      "claim": "Scan with Purview supports content up to 3 MB.",
+      "claim": "Scan with Purview supports file and text content up to 3 MB.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "The maximum supported content size for Scan with Purview is 3 MB for both file and text content types.",
@@ -615,8 +719,8 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Risks and limits: fifth bullet",
+      "n": 64,
+      "where": "Risks and limits",
       "type": "behaviour",
       "claim": "OCR is not supported for traffic sent to Purview.",
       "status": "supported",
@@ -626,19 +730,19 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Risks and limits: fifth bullet",
+      "n": 65,
+      "where": "Risks and limits",
       "type": "applicability",
-      "claim": "Only traffic mapped to an Entra user identity is sent to Purview for inspection.",
+      "claim": "Scan with Purview sends only traffic that can be mapped to an Entra user identity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "Traffic that cannot be mapped to an Entra user identity is not sent to Purview for inspection.",
+      "quote": "Scan with Purview only applies to traffic associated with an Entra user identity. Traffic that cannot be mapped to an Entra user identity is not sent to Purview for inspection.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Risks and limits: fifth bullet",
+      "n": 66,
+      "where": "Risks and limits",
       "type": "behaviour",
       "claim": "Traffic is allowed when Purview inspection cannot complete.",
       "status": "supported",
@@ -648,10 +752,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Risks and limits: sixth bullet",
+      "n": 67,
+      "where": "Risks and limits",
       "type": "applicability",
-      "claim": "Network content filtering works only with the Internet Access profile.",
+      "claim": "Network content filtering is supported only with the Internet Access profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "Network content filtering is supported with the Internet access profile only",
@@ -659,10 +763,10 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Risks and limits: sixth bullet; Open questions: second bullet",
+      "n": 68,
+      "where": "Risks and limits; Open questions",
       "type": "behaviour",
-      "claim": "Network content filtering requests are usage-rate-limited and traffic is blocked when limits are exceeded.",
+      "claim": "Network content filtering blocks traffic when its usage-based API rate limits are exceeded.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "Requests are subject to API rate limiting based on usage. When limits are exceeded, traffic is automatically blocked (fail-closed).",
@@ -670,9 +774,9 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Risks and limits: seventh bullet",
-      "type": "applicability",
+      "n": 69,
+      "where": "Risks and limits",
+      "type": "availability",
       "claim": "The content-policy guide lists Entra joined or hybrid joined devices as a prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
@@ -681,8 +785,8 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Risks and limits: seventh bullet",
+      "n": 70,
+      "where": "Risks and limits",
       "type": "availability",
       "claim": "The Windows client supports Entra registered devices in preview.",
       "status": "supported",
@@ -692,10 +796,10 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Risks and limits: seventh bullet",
-      "type": "applicability",
-      "claim": "On Entra registered Windows devices, only Private Access traffic is supported.",
+      "n": 71,
+      "where": "Risks and limits",
+      "type": "availability",
+      "claim": "Only Private Access traffic is supported on Entra registered Windows devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-install-windows-client",
       "quote": "On Microsoft Entra registered devices, only Private Access traffic is supported.",
@@ -703,10 +807,10 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Risks and limits: seventh bullet",
-      "type": "applicability",
-      "claim": "The macOS guide requires a device registered through Company Portal.",
+      "n": 72,
+      "where": "Risks and limits",
+      "type": "availability",
+      "claim": "The macOS client requires registration to an Entra tenant through Company Portal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-install-macos-client",
       "quote": "A device registered to a Microsoft Entra tenant through the Company Portal app.",
@@ -714,10 +818,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 73,
       "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "Internet Access profile enablement is at Microsoft Entra admin center > Global Secure Access > Connect > Traffic forwarding > Internet access profile.",
+      "claim": "Enable Internet Access at Microsoft Entra admin center > Global Secure Access > Connect > Traffic forwarding > Internet access profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-manage-internet-access-profile",
       "quote": "Browse to Global Secure Access > Connect > Traffic forwarding. ... Enable the Internet access profile.",
@@ -725,21 +829,21 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "controls[0].api; controls[0].note",
+      "n": 74,
+      "where": "controls[0].api",
       "type": "command",
-      "claim": "PATCH /beta/networkAccess/forwardingProfiles/{forwardingProfileId} enables Internet Access with request-body state set to enabled.",
+      "claim": "PATCH /beta/networkAccess/forwardingProfiles/{forwardingProfileId} enables forwarding with state set to enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/tutorial-entra-internet-access",
-      "quote": "PATCH https://graph.microsoft.com/beta/networkAccess/forwardingProfiles/bbbbbbbb-1111-2222-3333-cccccccccccc\nContent-type: application/json\n\n{\n  \"state\": \"enabled\"\n}",
+      "quote": "Step 1.2: Enable the state of Internet Access forwarding profile\nPATCH https://graph.microsoft.com/beta/networkAccess/forwardingProfiles/bbbbbbbb-1111-2222-3333-cccccccccccc\n{\n  \"state\": \"enabled\"\n}",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 75,
       "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "User/device assignments are at Global Secure Access > Connect > Traffic forwarding > profile > Assignments > User and device assignments > View > No, All, or Selected users and devices.",
+      "claim": "Profile assignments are at Global Secure Access > Connect > Traffic forwarding > profile > Assignments > User and device assignments > View, with the three stated assignment options.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-manage-users-groups-assignment",
       "quote": "Select Assignments. Next to User and device assignments, select View. Select one of the following options: No users and devices; All users and devices; Selected users and devices.",
@@ -747,43 +851,43 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[1].api; controls[1].note",
+      "n": 76,
+      "where": "controls[1].api",
       "type": "command",
-      "claim": "PATCH /beta/networkAccess/forwardingProfiles/{forwardingProfileId} changes profile user, group and device associations through associations.",
+      "claim": "PATCH /beta/networkAccess/forwardingProfiles/{forwardingProfileId} updates user, group and device associations through associations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/networkaccess-forwardingprofile-update?view=graph-rest-beta",
-      "quote": "associations ... Specifies the users, groups, devices, and branch locations that are associated with this traffic forwarding profile.",
+      "quote": "PATCH /networkAccess/forwardingProfiles/{forwardingProfileId}\nassociations: Specifies the users, groups, devices, and branch locations that are associated with this traffic forwarding profile.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
+      "n": 77,
       "where": "controls[2].ui",
       "type": "admin-path",
-      "claim": "Custom Bypass and Custom Acquire rules are at Global Secure Access > Connect > Traffic forwarding > Internet Access policies > View > Custom Bypass or Custom Acquire > Add rule.",
+      "claim": "Custom Bypass and Custom Acquire rules are added at Global Secure Access > Connect > Traffic forwarding > Internet Access policies > View > Custom Bypass or Custom Acquire > Add rule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-manage-internet-access-profile",
-      "quote": "in the Internet Access policies section, select the View link. Expand the Custom Acquire policy. Select Add rule.",
+      "quote": "In the Internet Access traffic forwarding profile area, in the Internet Access policies section, select the View link. Expand the Custom Acquire policy. Select Add rule.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 78,
       "where": "controls[2].api",
       "type": "command",
-      "claim": "POST /beta/networkaccess/forwardingPolicies('{forwardingPolicyId}')/policyRules adds a Custom Bypass rule.",
+      "claim": "POST /beta/networkaccess/forwardingPolicies('{forwardingPolicyId}')/policyRules adds Custom Bypass rules with action, destinations, ruleType, ports and protocol.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/scripts/powershell-bypass-script",
-      "quote": "Invoke-MgGraphRequest -Method POST -Uri \"https://graph.microsoft.com/beta/networkaccess/forwardingPolicies('$($custombypass)')/policyRules\" -Body $body -ContentType \"application/json\"",
+      "quote": "action = \"bypass\"\ndestinations = @()\nruleType = \"fqdn\"\nports = @(\"80\", \"443\")\nprotocol = \"tcp\"\nInvoke-MgGraphRequest -Method POST -Uri \"https://graph.microsoft.com/beta/networkaccess/forwardingPolicies('$($custombypass)')/policyRules\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
+      "n": 79,
       "where": "controls[3].ui",
       "type": "admin-path",
-      "claim": "Web content filtering rules are at Global Secure Access > Secure > web content filtering policy > Create policy > Add rule.",
+      "claim": "Web filtering rules are created at Global Secure Access > Secure > web content filtering policy > Create policy > Add rule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
       "quote": "Browse to Global Secure Access > Secure > web content filtering policy. Select Create policy. Enter a name and description for the policy and select Next. Select Add rule.",
@@ -791,65 +895,65 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "controls[3].api; controls[3].note",
+      "n": 80,
+      "where": "controls[3].api",
       "type": "command",
-      "claim": "POST /beta/networkaccess/filteringPolicies creates a web filtering policy with policyRules defining destinations and action defining allow/block.",
+      "claim": "POST /beta/networkaccess/filteringPolicies creates a web filtering policy with policyRules and action specifying destination rules and allow/block enforcement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/tutorial-entra-internet-access",
-      "quote": "POST https://graph.microsoft.com/beta/networkaccess/filteringPolicies ... \"policyRules\": [ ... \"ruleType\": \"webCategory\", \"destinations\": [ ... ] ... ], \"action\": \"block\"",
+      "quote": "Step 2.1: Create a web content filtering policy\nPOST https://graph.microsoft.com/beta/networkaccess/filteringPolicies\n\"policyRules\": [\n\"@odata.type\": \"#microsoft.graph.networkaccess.webCategoryFilteringRule\"\n...\n\"action\": \"block\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
+      "n": 81,
       "where": "controls[4].ui",
       "type": "admin-path",
-      "claim": "Content-rule actions are at Global Secure Access > Secure > Content policies > + Create Policy > Rules > Add a new rule > Action.",
+      "claim": "Content-rule actions are configured at Global Secure Access > Secure > Content policies > + Create Policy > Rules > Add a new rule > Action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "On the Rules tab: Add a new rule. ... Select the appropriate option for the Action menu: ... Allow or Block. ... Scan with Purview.",
+      "quote": "Browse to Global Secure Access > Secure > Content policies. ... Select + Create Policy. ... On the Rules tab: Add a new rule. ... Select the appropriate option for the Action menu",
       "severity": null,
       "fix": null
     },
     {
-      "n": 72,
-      "where": "controls[4].api; Open questions: first bullet",
+      "n": 82,
+      "where": "controls[4].api; Open questions",
       "type": "absence",
-      "claim": "Microsoft documents no Graph API for Global Secure Access content policies.",
+      "claim": "Microsoft has not documented a Graph API for configuring these file/text content policies.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Global Secure Access content policies API'; 'Global Secure Access content Graph API MIME'; 'contentPolicy networkaccess'. Opened the content-policy guide, Graph network-access API overview and Internet Access Graph tutorial; no content-policy operation found.",
+      "quote": "Searched: networkaccess contentPolicy Microsoft Graph; Global Secure Access content policies API automation. Opened the content-policy how-to, Graph network-access API overview, filteringPolicy reference and Internet Access tutorial; none documents content-policy operations.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
+      "n": 83,
       "where": "controls[5].ui",
       "type": "admin-path",
-      "claim": "The security-profile grouping control is at Global Secure Access > Secure > Security profiles > Create profile.",
+      "claim": "Create and populate a security profile at Global Secure Access > Secure > Security profiles > Create profile > Link a policy > Existing policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
-      "quote": "Browse to Global Secure Access > Secure > Security profiles. Select Create profile. ... Select Link a policy and then select Existing policy.",
-      "severity": "minor",
-      "fix": "Extend the front-matter and rendered path to 'Global Secure Access > Secure > Security profiles > Create profile > Link a policy > Existing policy'. The printed path reaches the correct wizard but stops before the grouping control."
+      "quote": "Browse to Global Secure Access > Secure > Security profiles. Select Create profile. Enter a name and description for the policy and select Next. Select Link a policy and then select Existing policy.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 74,
+      "n": 84,
       "where": "controls[5].api",
       "type": "command",
-      "claim": "POST /beta/networkaccess/filteringProfiles performs the security-profile policy-grouping control.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Graph create filteringProfiles policies collection policyLink POST existing policies'. Read the cited tutorial, filteringProfile resource and Add policy reference. Creation supplies policies: []; linking existing policies is documented separately, not through this create call.",
-      "severity": "blocker",
-      "fix": "Replace controls[5].api.call and its rendered call with 'POST /beta/networkaccess/filteringProfiles/{filteringProfileId}/policies', retaining https://learn.microsoft.com/graph/tutorial-entra-internet-access. Replace the request-body part of the note with 'The policy.id request-body property identifies the existing filtering policy to link.' This is the tutorial's documented operation for linking policies, already mentioned in the row's note."
+      "claim": "POST /beta/networkaccess/filteringProfiles/{filteringProfileId}/policies links an existing filtering policy identified by policy.id.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/tutorial-entra-internet-access",
+      "quote": "Step 2.4: Link the filtering policy to the filtering profile or security profile\nPOST https://graph.microsoft.com/beta/networkaccess/filteringProfiles/dddddddd-3333-4444-5555-eeeeeeeeeeee/policies\n\"policy\": {\n\"id\": \"cccccccc-2222-3333-4444-dddddddddddd\"",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 75,
+      "n": 85,
       "where": "controls[6].ui",
       "type": "admin-path",
-      "claim": "Security-profile delivery is configured at Entra ID > Conditional Access > Policies > New policy > Session > Use Global Secure Access security profile.",
+      "claim": "The Conditional Access session control is at Entra ID > Conditional Access > Policies > New policy > Session > Use Global Secure Access security profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
       "quote": "Browse to Entra ID > Conditional Access > Policies. Select New policy. ... Select Session > Use Global Secure Access security profile and choose a security profile.",
@@ -857,21 +961,21 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "controls[6].api; controls[6].note",
+      "n": 86,
+      "where": "controls[6].api",
       "type": "command",
-      "claim": "POST /beta/identity/conditionalAccess/policies delivers a filtering profile using sessionControls.globalSecureAccessFilteringProfile.",
+      "claim": "POST /beta/identity/conditionalAccess/policies delivers a security profile through sessionControls.globalSecureAccessFilteringProfile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/tutorial-entra-internet-access",
-      "quote": "POST https://graph.microsoft.com/beta/identity/conditionalAccess/policies ... \"sessionControls\": { \"globalSecureAccessFilteringProfile\": { \"profileId\": \"dddddddd-9999-0000-1111-eeeeeeeeeeee\", \"isEnabled\": true } }",
+      "quote": "POST https://graph.microsoft.com/beta/identity/conditionalAccess/policies\n\"sessionControls\": {\n\"globalSecureAccessFilteringProfile\": {\n\"profileId\": \"dddddddd-9999-0000-1111-eeeeeeeeeeee\",\n\"isEnabled\": true",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
+      "n": 87,
       "where": "controls[7].ui",
       "type": "admin-path",
-      "claim": "Baseline policy links are at Global Secure Access > Secure > Security profiles > Baseline profile > Link a policy > Existing policy.",
+      "claim": "Link baseline policies at Global Secure Access > Secure > Security profiles > Baseline profile > Link a policy > Existing policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
       "quote": "Browse to Global Secure Access > Secure > Security profiles > Baseline profile. Select Link a policy and then select Existing policy.",
@@ -879,29 +983,62 @@
       "fix": null
     },
     {
-      "n": 78,
-      "where": "controls[7].api; controls[7].note",
+      "n": 88,
+      "where": "controls[7].api",
       "type": "command",
-      "claim": "POST /beta/networkaccess/filteringProfiles/{baseline-profile-id}/policies links a policy identified by policy.id to the baseline.",
+      "claim": "POST /beta/networkaccess/filteringProfiles/{baseline-profile-id}/policies links a policy identified by policy.id to the baseline profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
-      "quote": "POST https://graph.microsoft.com/beta/networkaccess/filteringProfiles/{baseline-profile-id}/policies ... \"policy\": { \"id\": \"<filtering-policy-id>\", \"@odata.type\": \"#microsoft.graph.networkaccess.filteringPolicy\" }",
+      "quote": "Link the policy to the baseline profile:\nPOST https://graph.microsoft.com/beta/networkaccess/filteringProfiles/{baseline-profile-id}/policies\n\"policy\": {\n\"id\": \"<filtering-policy-id>\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
+      "n": 89,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "Default Bypass policy rules cannot be changed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-manage-internet-access-profile",
+      "quote": "Default Bypass Contains predefined traffic that the Internet traffic profile doesn't acquire. For example, private IP ranges. You can't change rules in this policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "Microsoft Traffic Bypass policy rules cannot be changed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-manage-internet-access-profile",
+      "quote": "Microsoft Traffic Bypass Contains predefined Microsoft endpoints that are explicitly excluded from the Internet traffic profile and are instead acquired using Microsoft traffic profile. You can't change rules in this policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "Default Acquire policy rules cannot be changed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-manage-internet-access-profile",
+      "quote": "Default Acquire Contains predefined traffic that gets acquired by the Internet traffic profile. ... You can't change rules in this policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
       "where": "controls[0].note; Governance controls: Roles",
       "type": "role",
       "claim": "Global Secure Access Administrator can configure traffic forwarding profiles.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-manage-internet-access-profile",
-      "quote": "To enable the Internet Access forwarding profile for your tenant, you must have: A Global Secure Access Administrator role in Microsoft Entra ID.",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/reference-role-based-permissions",
+      "quote": "Global Secure Access Administrator: This role grants permissions to perform specific tasks, such as configuring remote networks, setting up security profiles, managing traffic forwarding profiles, and viewing traffic logs and alerts.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
+      "n": 93,
       "where": "controls[3].note; Governance controls: Roles",
       "type": "role",
       "claim": "Global Secure Access Administrator can configure web filtering policies.",
@@ -912,18 +1049,18 @@
       "fix": null
     },
     {
-      "n": 81,
+      "n": 94,
       "where": "Governance controls: Roles",
       "type": "role",
       "claim": "Global Secure Access Administrator can configure content policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "Sign in to the Microsoft Entra admin center as a Global Secure Access Administrator.",
+      "quote": "Create a content policy: Sign in to the Microsoft Entra admin center as a Global Secure Access Administrator.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 82,
+      "n": 95,
       "where": "controls[5].note; Governance controls: Roles",
       "type": "role",
       "claim": "Global Secure Access Administrator can configure security profiles.",
@@ -934,21 +1071,21 @@
       "fix": null
     },
     {
-      "n": 83,
+      "n": 96,
       "where": "controls[6].note; Governance controls: Roles",
       "type": "role",
       "claim": "At least Conditional Access Administrator can create the Conditional Access policies delivering security profiles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
-      "quote": "Sign in to the Microsoft Entra admin center as at least a Conditional Access Administrator.",
+      "quote": "Create and link Conditional Access policy: Sign in to the Microsoft Entra admin center as at least a Conditional Access Administrator.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 84,
+      "n": 97,
       "where": "controls[1].note; Governance controls: Roles",
       "type": "role",
-      "claim": "The assignment procedure calls for Global Secure Access Administrator and Application Administrator.",
+      "claim": "The portal assignment procedure requires Global Secure Access Administrator and Application Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-manage-users-groups-assignment",
       "quote": "Sign in to the Microsoft Entra admin center as a Global Secure Access Administrator and Application Administrator.",
@@ -956,87 +1093,10 @@
       "fix": null
     },
     {
-      "n": 85,
-      "where": "controls[2].note",
-      "type": "behaviour",
-      "claim": "Default Bypass, Microsoft Traffic Bypass and Default Acquire policy rules cannot be changed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-manage-internet-access-profile",
-      "quote": "Default Bypass ... You can't change rules in this policy. ... Microsoft Traffic Bypass ... You can't change rules in this policy. ... Default Acquire ... You can't change rules in this policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "controls[2].note",
-      "type": "command",
-      "claim": "The documented bypass automation sets action to bypass.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/scripts/powershell-bypass-script",
-      "quote": "action = \"bypass\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "controls[2].note",
-      "type": "command",
-      "claim": "The documented bypass automation specifies endpoints through destinations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/scripts/powershell-bypass-script",
-      "quote": "$samplerule.destinations += $fqdn",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
-      "where": "controls[2].note",
-      "type": "command",
-      "claim": "The bypass match is described by ruleType, ports and protocol.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/scripts/powershell-bypass-script",
-      "quote": "ruleType = \"fqdn\"\n    ports = @(\"80\", \"443\")\n    protocol = \"tcp\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
-      "where": "controls[5].note",
-      "type": "command",
-      "claim": "A filtering profile's policies collection holds policy links.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/networkaccess-filteringprofile?view=graph-rest-beta",
-      "quote": "policies | microsoft.graph.networkaccess.policyLink collection | The collection of policies that are linked to this filtering profile.",
-      "severity": "minor",
-      "fix": "Add these relied-on Microsoft URLs to sources as one citation correction: https://learn.microsoft.com/graph/api/resources/networkaccess-filteringprofile?view=graph-rest-beta; https://learn.microsoft.com/entra/global-secure-access/concept-internet-access; https://learn.microsoft.com/entra/global-secure-access/reference-current-known-limitations; https://learn.microsoft.com/entra/global-secure-access/reference-role-based-permissions; https://learn.microsoft.com/entra/global-secure-access/how-to-view-traffic-logs; https://learn.microsoft.com/entra/global-secure-access/reference-microsoft-defender-cloud-apps-coexistence."
-    },
-    {
-      "n": 90,
-      "where": "controls[5].note",
-      "type": "command",
-      "claim": "The tutorial links an existing filtering policy with POST /beta/networkaccess/filteringProfiles/{filteringProfileId}/policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/tutorial-entra-internet-access",
-      "quote": "Step 2.4: Link the filtering policy to the filtering profile or security profile ... POST https://graph.microsoft.com/beta/networkaccess/filteringProfiles/dddddddd-3333-4444-5555-eeeeeeeeeeee/policies",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 91,
-      "where": "controls[6].note",
-      "type": "admin-path",
-      "claim": "The content-policy guide instead gives Identity > Protection > Conditional Access > + Create new policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "Browse to Identity > Protection > Conditional Access. Select + Create new policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 92,
+      "n": 98,
       "where": "controls[7].note",
       "type": "behaviour",
-      "claim": "The baseline profile has priority 65,000.",
+      "claim": "The baseline security profile has priority 65,000.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
       "quote": "Select Run query and find the baseline profile ID (priority 65,000).",
@@ -1044,10 +1104,21 @@
       "fix": null
     },
     {
-      "n": 93,
+      "n": 99,
+      "where": "controls[6].note",
+      "type": "admin-path",
+      "claim": "The content-policy guide gives the alternative route Identity > Protection > Conditional Access > + Create new policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "Browse to Identity > Protection > Conditional Access. Select + Create new policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 100,
       "where": "Governance controls: Interaction",
       "type": "behaviour",
-      "claim": "When multiple enabled profiles of the same traffic type apply, the client uses only the highest-priority applicable profile.",
+      "claim": "When several enabled profiles of the same traffic type apply to a user and device, the client uses only the highest-priority applicable profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/concept-traffic-forwarding",
       "quote": "When multiple enabled profiles for the same traffic type apply to a user and device, only the applicable profile with the highest priority is used by the client.",
@@ -1055,10 +1126,10 @@
       "fix": null
     },
     {
-      "n": 94,
-      "where": "Governance controls: APIs; control notes",
+      "n": 101,
+      "where": "Governance controls: APIs; controls[].note",
       "type": "availability",
-      "claim": "The network-access Graph operations shown on this page use beta APIs.",
+      "claim": "The network-access Graph calls shown use beta APIs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/tutorial-entra-internet-access",
       "quote": "Some API operations in this tutorial use the beta endpoint.",
@@ -1066,51 +1137,95 @@
       "fix": null
     },
     {
-      "n": 95,
+      "n": 102,
       "where": "Governance controls: APIs",
       "type": "command",
       "claim": "The network-access configuration APIs require NetworkAccess.ReadWrite.All permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/networkaccess-forwardingprofile-update?view=graph-rest-beta",
-      "quote": "Delegated (work or school account) | NetworkAccess.ReadWrite.All ... Application | NetworkAccess.ReadWrite.All",
+      "quote": "Delegated (work or school account): NetworkAccess.ReadWrite.All. Application: NetworkAccess.ReadWrite.All.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 96,
+      "n": 103,
       "where": "Governance controls: Monitoring",
       "type": "availability",
       "claim": "Global Secure Access traffic logs are in preview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/overview-what-is-global-secure-access",
-      "quote": "Traffic logs (Preview)",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-view-traffic-logs",
+      "quote": "How to use the Global Secure Access traffic logs (preview)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 97,
+      "n": 104,
       "where": "Governance controls: Monitoring",
       "type": "admin-path",
-      "claim": "Traffic logs are at Global Secure Access > Monitor > Traffic logs in the Microsoft Entra admin center.",
+      "claim": "Traffic logs are at Microsoft Entra admin center > Global Secure Access > Monitor > Traffic logs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "Select Global Secure Access > Monitor > Traffic logs.",
+      "quote": "To view traffic logs: Sign in to the Microsoft Entra admin center ... Select Global Secure Access > Monitor > Traffic logs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 98,
+      "n": 105,
       "where": "Governance controls: Monitoring",
       "type": "role",
-      "claim": "At least Reports Reader can view Global Secure Access traffic logs.",
+      "claim": "The content-policy guide says to view traffic logs as at least Reports Reader.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "Sign in to the Microsoft Entra admin center as at least a Reports Reader.",
-      "severity": "minor",
-      "fix": "Replace the role clause with 'The content-policy guide says at least Reports Reader; the Global Secure Access role reference instead lists Global Secure Access Log Reader, Global Secure Access Administrator, Security Administrator and Global Administrator for traffic logs.' Cite https://learn.microsoft.com/entra/global-secure-access/reference-role-based-permissions. The traffic-log guide itself also has conflicting prerequisites and procedural role guidance."
+      "quote": "Review Global Secure Access traffic logs: Sign in to the Microsoft Entra admin center as at least a Reports Reader.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 99,
+      "n": 106,
+      "where": "Governance controls: Monitoring",
+      "type": "role",
+      "claim": "The Global Secure Access role reference grants traffic-log viewing to Global Secure Access Log Reader.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/reference-role-based-permissions",
+      "quote": "Users with this role can view detailed Global Secure Access traffic logs, including session, connection, and transaction data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 107,
+      "where": "Governance controls: Monitoring",
+      "type": "role",
+      "claim": "The Global Secure Access role reference grants traffic-log viewing to Global Secure Access Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/reference-role-based-permissions",
+      "quote": "Global Secure Access Administrator: This role grants permissions to perform specific tasks, such as configuring remote networks, setting up security profiles, managing traffic forwarding profiles, and viewing traffic logs and alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 108,
+      "where": "Governance controls: Monitoring",
+      "type": "role",
+      "claim": "The Global Secure Access role reference grants traffic-log viewing to Security Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/reference-role-based-permissions",
+      "quote": "Security Administrator: This role grants permissions to perform specific tasks, such as configuring remote networks, setting up security profiles, managing traffic forwarding profiles, and viewing traffic logs and alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 109,
+      "where": "Governance controls: Monitoring",
+      "type": "role",
+      "claim": "The Global Secure Access role reference grants traffic-log viewing to Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/reference-role-based-permissions",
+      "quote": "| Permissions | Global Admin | Security Admin | Global Secure Access Admin | CA Admin | Apps Admin | Global Reader | Security Reader | Global Secure Access Log Reader |\n| View traffic logs and alerts | ✅ | ✅ | ✅ |  |  |  |  | ✅ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 110,
       "where": "Governance controls: Monitoring",
       "type": "behaviour",
       "claim": "PurviewStatus identifies transactions that skipped Purview inspection.",
@@ -1121,54 +1236,32 @@
       "fix": null
     },
     {
-      "n": 100,
-      "where": "Open questions: second bullet",
+      "n": 111,
+      "where": "Open questions",
       "type": "absence",
-      "claim": "Microsoft publishes no usage-rate-limit thresholds for network content filtering.",
+      "claim": "Microsoft has not published numerical usage-based rate-limit thresholds for network content filtering.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Global Secure Access network content filtering API rate limiting thresholds requests per second'. Read the content-policy Known limitations and current Global Secure Access limitations; only usage-based rate limiting and fail-closed behavior were stated, not thresholds.",
+      "quote": "Searched: Global Secure Access network content filtering rate limit threshold requests per second; Global Secure Access rate threshold content filtering limits. Opened the content-policy how-to and known-limitations page; no content-filtering rate thresholds were documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 101,
-      "where": "Open questions: third bullet",
+      "n": 112,
+      "where": "Open questions",
       "type": "behaviour",
-      "claim": "During preview, a tenant can create up to 10 custom Private Access profiles.",
+      "claim": "During preview, tenants can create up to 10 custom Private Access profiles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/concept-traffic-forwarding",
       "quote": "During preview, you can create up to 10 custom Private Access profiles.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 102,
-      "where": "Open questions: third bullet",
-      "type": "absence",
-      "claim": "The custom Private Access profile limit at general availability is not yet stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Global Secure Access custom Private Access profiles general availability limit 10'. Read traffic-forwarding concepts and search excerpts for Manage Private Access profiles and Create a Private Access profile; each states the limit for preview only.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 103,
-      "where": "What to check: first bullet",
-      "type": "consistency",
-      "claim": "The checklist's request to review all profile enablement, including the Microsoft traffic profile, is covered by the controls table.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Check which traffic forwarding profiles are enabled, and whether the Microsoft traffic profile is enabled alongside Internet access. / Whether the Internet Access traffic forwarding profile forwards traffic",
-      "severity": "minor",
-      "fix": "Replace the first What to check bullet with 'Check whether the Internet Access traffic forwarding profile is enabled.' The table has an Internet Access enablement row, not an enablement row for the Microsoft or other traffic profiles; do not add a row."
     }
   ],
   "precheck": {
-    "at": "2026-12-26T00:36:28.537Z",
+    "at": "2026-12-26T01:46:51.023Z",
     "summary": {
-      "links": 11,
+      "links": 17,
       "unreachable": 0,
       "uiPaths": 8,
       "uiPathsWithMissingWords": 2,
@@ -1229,6 +1322,36 @@
       },
       {
         "url": "https://learn.microsoft.com/entra/global-secure-access/how-to-install-macos-client",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/networkaccess-filteringprofile?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/global-secure-access/concept-internet-access",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/global-secure-access/reference-current-known-limitations",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/global-secure-access/reference-role-based-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/global-secure-access/how-to-view-traffic-logs",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/global-secure-access/reference-microsoft-defender-cloud-apps-coexistence",
         "ok": true,
         "status": 200
       }
@@ -1365,7 +1488,9 @@
           "Global Secure Access",
           "Secure",
           "Security profiles",
-          "Create profile"
+          "Create profile",
+          "Link a policy",
+          "Existing policy"
         ],
         "missing": []
       },
@@ -1406,7 +1531,7 @@
       {
         "index": 7,
         "side": "ui",
-        "governs": "Policies applied to all traffic through the baseline security profile",
+        "governs": "Policies the baseline security profile applies to all Internet Access traffic routed through the service",
         "docs": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
         "reachable": true,
         "segments": [
@@ -1422,7 +1547,7 @@
       {
         "index": 7,
         "side": "api",
-        "governs": "Policies applied to all traffic through the baseline security profile",
+        "governs": "Policies the baseline security profile applies to all Internet Access traffic routed through the service",
         "docs": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
         "reachable": true,
         "token": "/beta/networkaccess/filteringProfiles",
@@ -1447,6 +1572,12 @@
     {
       "date": "2026-12-17",
       "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-26",
+      "status": "held",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

@@ -123,15 +123,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-18"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -237,4 +239,10 @@ The Dynamics 365 toggle is documented for the Recommended Actions agent in Dynam
 risk: Medium. The roadmap item says recommended actions will be on by default, and sellers act on CRM leads and opportunities, but the documented Sales agent access settings and CRM privileges still apply. Recommended actions for Home depend on the source agents' Recommended Actions toggles in the connected Dynamics 365 environment.
 cost: Variable. The underlying Recommended Actions engine charges for each action it evaluates and prioritises, and its overview includes the Sales agent home page. The Dynamics 365 billing guide calls the units Copilot Studio messages; the custom-agent guide calls them Copilot credits.
 impact: Medium. Dynamics 365 Sales sellers see Home with no separate sign-up where recommended actions are already enabled for a supported source agent; enabling Sales agent alone does not enable them, and Salesforce-connected users do not see Home.
+-->
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance guidance; Governance controls / admin-path: Sales agent administrator settings > Tenant > Access settings > Allow access to Sales agent > Microsoft 365 Copilot reaches tenant application access settings, including group restrictions. | Found: Under Tenant, select Access settings. Select Allow access to Sales agent. If you turn on access, expand the application and, under Who can use this feature?, select one of the following options | Fix: Keep the existing path to the application toggle. Add to controls[0].note: 'For security groups, expand Microsoft 365 Copilot, then select Who can use this feature? > Set access restrictions > Allow access or Restrict access.' This is the remaining route documented at https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps. | Source: https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps
 -->

@@ -96,15 +96,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-18"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,4 +201,10 @@ The minimum group size path shown applies to tenants without a Viva Insights lic
 risk: Low. The change re-labels prompt counts inside an existing dashboard whose access, minimum group size and exclusion list administrators already control; the finer breakdown of what people ask is the point to check with privacy stakeholders.
 cost: Low. The Copilot Dashboard comes with Microsoft 365 or Office 365 business and enterprise subscriptions, and no separate licence or meter is published for the new categories; the cost is admin time to brief report readers.
 impact: Low. Only people with access to the Copilot Dashboard (leaders, analysts, AI and Viva Insights administrators) see the new categories.
+-->
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance controls; controls[0].note / role: The AI Administrator can disable tenant-wide automatic leader enablement with Add-VivaModuleFeaturePolicy and AutoCxoIdentification. | Found: Applies to: AI Administrator ... using the Add-VivaModuleFeaturePolicy cmdlet ... FeatureId : AutoCxoIdentification. Feature-access management table: Copilot Dashboard Auto Enablement | Global admin; Viva Insights web app | Global admin. | Fix: Add: 'The dashboard settings page names AI Administrator for web-app and auto-enablement policies, while the feature-access management table names Global admin for both; Microsoft pages disagree about these roles.' Cite https://learn.microsoft.com/viva/feature-access-management. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

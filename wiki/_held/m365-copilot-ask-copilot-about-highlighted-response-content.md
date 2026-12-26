@@ -77,18 +77,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-18"
+  status: "held"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 66
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "a4f077728fc2a622718eeab688aed135"
 ---
 
@@ -178,10 +180,12 @@ cost: Low. The only cost the sources show is admin and communication time; Micro
 impact: Medium. Users of Copilot on the web would see a new way to act on a response; Microsoft has not said which licences or Copilot experiences get it, or whether it arrives switched on.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] licensing.notes; Cost and licensing / licensing: The requirements page says Microsoft Copilot also needs a qualifying prerequisite licence. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace the qualifying-prerequisite assertion in licensing.notes and Cost and licensing with: 'Users need a Microsoft Copilot licence. The current requirements page says Copilot can be purchased without a qualifying Microsoft 365 subscription, with licences needed for the Microsoft 365 apps and services users plan to use; the service description still describes an add-on with specific licensing prerequisites, so confirm purchase eligibility.' Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements and https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; licensing.notes; What's changing; Cost and licensing; rationale: cost / absence: Licensing specific to highlighted-response questions has not been published. | Found: Searched: Copilot "highlighted response" "522616" default license price settings. Read requirements, service description and licensing search results; none identifies licensing for highlighted-response questions. | Fix: In the summary replace 'Microsoft has not stated its default or licensing' with 'Microsoft has not stated its default or feature-specific licensing'. General product licensing is documented in the body.
-- [supported, minor] licensing.notes; Cost and licensing / licensing: The requirements page says Microsoft Copilot also needs a qualifying prerequisite licence. | Found: Users need a Microsoft Copilot license and a qualifying prerequisite license. | Fix: The Learn search excerpt supports the statement, but the fetched requirements page contradicts it. Replace the prerequisite assertion in licensing.notes and Cost and licensing with: 'Users need a Microsoft Copilot licence. The current requirements page says Copilot can be purchased without a qualifying Microsoft 365 subscription, with licences needed for the Microsoft 365 apps and services users plan to use; the service description still describes an add-on with specific licensing prerequisites, so confirm purchase eligibility.' Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements and https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements#licensing-requirements
+- [supported, minor] summary; licensing.notes; What's changing; Cost and licensing; rationale: cost / absence: Licensing specific to highlighted-response questions has not been published. | Found: Searched: Copilot "522616" "highlight" response default license settings; "Copilot" "highlighted response content" price meter default prerequisites. Read requirements, overview and service description; none names feature-specific licensing. | Fix: In the summary replace 'Microsoft has not stated its default or licensing' with 'Microsoft has not stated its default or feature-specific licensing'. Keep the separately documented general product licensing.
+- [supported, minor] licensing.notes; Cost and licensing / licensing: Copilot Chat is available with an eligible Microsoft 365 subscription. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Cite https://learn.microsoft.com/copilot/plan/copilot-overview for the eligible-Microsoft-365-subscription statement in licensing.notes and Cost and licensing, and add that page to sources. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 - [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Microsoft 365 admin center > Settings > Integrated Apps reaches the app-management page for checking whether Copilot is blocked. | Found: Select Settings, then select Integrated Apps. ... Select the Available Apps or Blocked Apps list. Here you can view the status of all apps | Fix: Replace the checklist path with 'Microsoft 365 admin center > Settings > Integrated Apps > Blocked Apps' to check whether Copilot is blocked, as documented at https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-see-the-available-and-blocked-apps-in-your-organization. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
 -->

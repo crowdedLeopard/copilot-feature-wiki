@@ -4,7 +4,7 @@ slug: "work-iq-memory-capabilities-expand-to-agents"
 roadmapId: 578869
 topic: "copilot-studio"
 products: ["Work IQ"]
-summary: "A new Work IQ MCP path lets authorised agents read the signed-in user's Copilot memory profile. Microsoft says the memory read policy is on by default; set it before general availability in January 2027 if agents should not have it."
+summary: "A new Work IQ MCP path lets authorised agents read the signed-in user's Copilot memory profile. Microsoft says the memory read policy is on by default; set it before the expected January 2027 general availability rollout if agents should not have it."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -49,6 +49,9 @@ sources:
   - title: "Understand usage-based billing and cost management for Copilot Credits"
     url: "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits"
     kind: "learn"
+  - title: "Microsoft Work IQ general availability: release details and features (June 16, 2026)"
+    url: "https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability"
+    kind: "blog"
   - title: "Whether the Work IQ MCP server is available to connected AI experiences and coding agents (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access"
     kind: "learn"
@@ -95,7 +98,7 @@ controls:
       kind: "graph"
       call: "PATCH /beta/copilot/costManagement/spendingPolicies/{id}"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update"
-    note: "The request body sets periodLimit and perUserLimit. Covers custom and third-party agent use; not specific to the memory path."
+    note: "The request body sets periodLimit and perUserLimit. Covers custom and third-party agent use; not specific to the memory path. Microsoft Graph beta; subject to change and not supported for production applications."
   - governs: "Which agents or users may read memory through Work IQ MCP (per-agent or per-user policy)"
     scope: "agent"
     ui: null
@@ -108,7 +111,7 @@ controls:
     note: "Purview retention policies and labels don't apply to Copilot memory; Learn states there are no admin controls to enforce retention rules specifically for it."
 confidence: "medium"
 created: "2026-11-14"
-updated: "2026-12-17"
+updated: "2026-12-26"
 roadmapModified: "2026-12-17T00:01:42"
 changes:
   - date: "2026-11-14"
@@ -147,19 +150,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 7
+  - date: "2026-12-26"
+    note: "Correction: replaced the unpublished-rate statement with Microsoft's general Work IQ Tool API rate of 0.1 Copilot Credits per call; noted memory's preview status and that the spending policy Graph call is beta; rollout wording aligned to MC1539004."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
+version: 8
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-26"
-  version: 7
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 86
+  claims: 94
+  confirmed: 94
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "95e982aadaf7ec2f2c31cedba559e0fd"
+  contradicted: 0
+  attempts: 0
+  hash: "4eb22f576f18b9ecba1f94b7bbc6ba6a"
 ---
 
 ## What's changing
@@ -168,7 +175,7 @@ Work IQ MCP (the Model Context Protocol server through which agents reach Micros
 
 The notice says the path supports only the fetch tool, that memory cannot be written or changed through Work IQ MCP, and that only the authenticated user's own profile is returned. At launch the profile includes Custom Instructions, Saved Memories and memories derived from chat history; the roadmap item also lists relevant work account data, which the notice does not. A new memory read policy for Work IQ MCP is enabled by default, like other read policies, and the notice says no admin action is required. If Enhanced personalization is off, Copilot Memory is off and is not available through the path. Each user's settings in Copilot Chat > Settings > Personalization are respected (Customize Copilot, Saved memories, Chat history & work insights), and changes to these and to Enhanced personalization can take up to 48 hours.
 
-The roadmap status is In development, with preview targeted for December CY2026 and general availability for January CY2027. MC1539004 (updated 16 December 2026) gives public preview (Worldwide) beginning mid-December 2026 and completing by late December 2026, and general availability (Worldwide) beginning early January 2027 and completing by late January 2027. It sets no act-by date.
+The roadmap status is In development, with preview targeted for December CY2026 and general availability for January CY2027. MC1539004 (updated 16 December 2026) gives public preview (Worldwide) beginning mid-December 2026 and expected to complete by late December 2026, and general availability (Worldwide) beginning early January 2027 and expected to complete by late January 2027. It sets no act-by date.
 
 ## Why it matters
 
@@ -194,13 +201,13 @@ The decision is therefore whether agents outside Microsoft 365 Copilot should se
 
 ## Cost and licensing
 
-**Licence.** The [Work IQ overview](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/) says Work IQ API access is independent of Microsoft 365 Copilot licensing: for Microsoft 365 Copilot licensed users Work IQ is available in all Microsoft 365 Copilot experiences and agents, and is subject to usage-based billing for custom and third-party agents; users without that licence are billed based on usage. MCP is one of the protocols of the Work IQ API ([Work IQ API overview](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview)). Copilot memory itself is available to Copilot Chat users with and without a Microsoft Copilot licence.
+**Licence.** The [Work IQ overview](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/) says Work IQ API access is independent of Microsoft 365 Copilot licensing: for Microsoft 365 Copilot licensed users Work IQ is available in all Microsoft 365 Copilot experiences and agents, and is subject to usage-based billing for custom and third-party agents; users without that licence are billed based on usage. MCP is one of the protocols of the Work IQ API ([Work IQ API overview](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview)). Copilot personalization and memory are in preview and subject to change; Copilot memory is available to Copilot Chat users with and without a Microsoft Copilot licence.
 
 **Meter.** Work IQ API usage consumes Copilot Credits shared with other eligible services, managed under Copilot > Cost management in the Microsoft 365 admin center, where "Work IQ API for custom apps and agents" is a listed service ([usage-based billing overview](https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits)). See [Copilot Credits](/concepts/copilot-credits/).
 
 **Spending limits.** Spending policies carry a policy limit and a per-user limit (row 4 of the controls table). The **Auto-apply new services** setting is enabled by default, so existing policies can pick up new services automatically. See [Spending policies](/concepts/spending-policies/).
 
-**Not yet published.** A Copilot Credit rate for a call to the memory path.
+**Published rate.** Microsoft publishes a general Work IQ Tool API rate of 0.1 Copilot Credits per API call for actions and tools invoked through Work IQ; no memory-path-specific rate is published ([Work IQ general availability](https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability)).
 
 **Indirect cost.** Privacy review, works council consultation where required, and user communication about what agents can read.
 
@@ -229,7 +236,6 @@ The decision is therefore whether agents outside Microsoft 365 Copilot should se
 ### After rollout
 - Watch Copilot Credit consumption for the Work IQ API service under Copilot > Cost management.
 - Re-review the policy each time Microsoft adds content to the memory profile.
-- Use eDiscovery for data subject requests that involve saved and chat-history memories.
 
 ## Governance controls
 
@@ -241,7 +247,7 @@ The decision is therefore whether agents outside Microsoft 365 Copilot should se
 <tr><td data-label="Control"><strong>Whether agents can read users' memory through Work IQ MCP (memory read policy)</strong><br><small>Tenant</small><br><small class="controls__note">MC1539004 places the memory read policy on this tab (it calls it Policies) and says it is enabled by default. Policy changes can take up to 24 hours to apply.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Registry › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether the Work IQ MCP server is available to connected AI experiences and coding agents</strong><br><small>Tenant</small><br><small class="controls__note">Applies to the entire Work IQ MCP server, not only the memory path. AI Administrator role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Block <a href="https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether Copilot memory is generated (Enhanced personalization), for the tenant or an excluded group</strong><br><small>Tenant</small><br><small class="controls__note">On by default; preview. The request body sets isEnabledInOrganization and, optionally, disabledForGroup. People Administrator is the least privileged delegated role. Turns memory off for all dependent features.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/settings/people/enhancedpersonalization</code> <a href="https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Copilot Credits spent on Work IQ API, including policy and per-user limits</strong><br><small>User</small><br><small class="controls__note">The request body sets periodLimit and perUserLimit. Covers custom and third-party agent use; not specific to the memory path.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management <a href="https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Copilot Credits spent on Work IQ API, including policy and per-user limits</strong><br><small>User</small><br><small class="controls__note">The request body sets periodLimit and perUserLimit. Covers custom and third-party agent use; not specific to the memory path. Microsoft Graph beta; subject to change and not supported for production applications.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management <a href="https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which agents or users may read memory through Work IQ MCP (per-agent or per-user policy)</strong><br><small>Agent</small><br><small class="controls__note">Learn says per-user, per-app and per-agent policy templates aren't part of the initial policy control surface.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Retention rules for Copilot memory</strong><br><small>Tenant</small><br><small class="controls__note">Purview retention policies and labels don't apply to Copilot memory; Learn states there are no admin controls to enforce retention rules specifically for it.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -265,15 +271,8 @@ cost: Variable. Work IQ API use by custom and third-party agents is billed in Co
 impact: Medium. Affects users whose agents have access to the Work IQ MCP server, and the administrators who decide whether those agents may read memory.
 -->
 
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Not yet published / absence: A Copilot Credit rate for a call to the memory path is not yet published. | Found: Work IQ API consumption consists of two parts: variable charge for query-style consumption (grounding, retrieval, and reasoning) and a static usage component for actions and tools invoked through Work IQ. ... Static | Work IQ Tool API | 0.1 Copilot Credits per API call | Fix: Replace the Not yet published paragraph with 'Microsoft publishes a general Work IQ Tool API rate of 0.1 Copilot Credits per API call for actions and tools invoked through Work IQ; no memory-path-specific rate is published.' Cite https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability. Keep the narrower memory-specific qualification in the licensing notes and rationale. | Source: https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: targetDate; summary; What's changing / record: General availability is targeted for January CY2027. | Found: "targetDate": "January CY2027", "status": "In development" | Fix: In the summary, replace 'set it before general availability in January 2027 if agents should not have it' with 'set it before the expected January 2027 general availability rollout if agents should not have it'.
-- [supported, minor] What's changing: rollout paragraph / record: The notice gives Worldwide public preview beginning mid-December 2026 and completing by late December 2026. | Found: Public Preview (Worldwide): Beginning in mid-December 2026 (previously early December) and expected to complete by late December 2026 | Fix: Replace 'public preview (Worldwide) beginning mid-December 2026 and completing by late December 2026' with 'public preview (Worldwide) beginning mid-December 2026 and expected to complete by late December 2026'.
-- [supported, minor] What's changing: rollout paragraph / record: The notice gives Worldwide general availability beginning early January 2027 and completing by late January 2027. | Found: General Availability (Worldwide): Beginning in early January 2027 (previously early December 2026) and expected to complete by late January 2027 (previously late December 2026) | Fix: Replace 'general availability (Worldwide) beginning early January 2027 and completing by late January 2027' with 'general availability (Worldwide) beginning early January 2027 and expected to complete by late January 2027'.
-- [supported, minor] Cost and licensing: Licence / licensing: Copilot memory is available to Copilot Chat users with and without a Microsoft Copilot licence. | Found: Copilot personalization and memory are in preview and subject to change. ... Copilot memory is available to Copilot Chat users with and without a Microsoft Copilot license. | Fix: Replace the final Licence sentence with 'Copilot personalization and memory are in preview and subject to change; Copilot memory is available to Copilot Chat users with and without a Microsoft Copilot licence.' | Source: https://learn.microsoft.com/copilot/manage/copilot-personalization-memory
-- [supported, minor] controls[3].api / command: PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates a spending policy. | Found: APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported. ... PATCH /copilot/costManagement/spendingPolicies/{id} | Fix: Add 'Microsoft Graph beta; subject to change and not supported for production applications.' to controls[3].note and its rendered note. Keep the method, versioned path and request properties. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The eDiscovery control recommended in the checklist has no corresponding controls-table row. | Found: Use eDiscovery for data subject requests that involve saved and chat-history memories. The table covers memory read policy, server Block, Enhanced personalization, spending policies, per-agent/user policy and retention, but not eDiscovery. | Fix: Remove 'Use eDiscovery for data subject requests that involve saved and chat-history memories.' from the After rollout checklist. Keep the supported eDiscovery explanation in Governance controls; do not add a row.
+- [supported, minor] controls[3].ui; Cost and licensing: Meter; Governance guidance: After rollout / admin-path: Copilot > Cost management in the Microsoft 365 admin center is where Work IQ credit consumption and spending controls are managed. | Found: In the Microsoft admin center, Copilot > Cost management, admins can monitor Copilot Credit consumption and manage spending associated with the supported services such as Cowork, running apps hosted on the Copilot Managed Runtime, and Work IQ API. | Fix: For the spending-limits row, extend controls[3].ui.path to 'Copilot > Cost management > Configuration > spending policy > Spending limits' and use https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits#edit-spending-policy as its docs source; add that source. Keep the shorter dashboard path for consumption monitoring. | Source: https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits
 -->

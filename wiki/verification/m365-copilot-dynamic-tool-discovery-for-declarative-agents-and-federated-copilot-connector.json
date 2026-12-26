@@ -3,7 +3,7 @@
   "roadmapId": 561855,
   "title": "Microsoft 365 Copilot: dynamic tool discovery for MCP plugins in declarative agents",
   "status": "verified-with-gaps",
-  "date": "2026-12-18",
+  "date": "2026-12-26",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 73,
-    "confirmed": 72,
+    "claims": 70,
+    "confirmed": 69,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
-    "minor": 4
+    "minor": 5
   },
-  "summary": "The default, licensing table, blocking controls and roadmap facts remain supported, including on the recently changed Microsoft pages. Minor corrections should distinguish a tool-count guideline from a hard limit, narrow the audit-tracing wording, cite the package overview and reconcile the checklist with its controls table.",
+  "summary": "The briefing passes: Microsoft documents the runtime discovery default, the absence of a dedicated switch, and the agent-blocking controls. Minor corrections should clarify the tool-count and audit wording, cite supporting references, and remove checklist steps whose controls are missing from the table.",
   "claims": [
     {
       "n": 1,
-      "where": "title; What's changing; Scope",
-      "type": "applicability",
-      "claim": "This feature covers MCP plugins used as actions in declarative agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
-      "quote": "This article covers MCP plugins used as declarative-agent actions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "summary; What's changing; rationale: risk",
       "type": "behaviour",
-      "claim": "Declarative agents resolve their MCP plugin tools directly from the MCP server at runtime rather than using a publish-time tool list.",
+      "claim": "Declarative agents using MCP plugins resolve tools directly from the MCP server at runtime rather than from a publish-time manifest list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
       "quote": "resolve their available tools at runtime, directly from the MCP server, instead of being limited to the tool list captured in the agent's plugin manifest at publish time.",
@@ -47,10 +36,10 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "summary; What's changing; Why it matters; rationale: impact",
+      "n": 2,
+      "where": "summary; What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Adding, updating or retiring server tools does not require the containing agent to be repackaged, revalidated and republished.",
+      "claim": "Tool changes reach users without repackaging, revalidating and republishing the agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
       "quote": "This feature lets users access the latest capabilities of an MCP server in near real time, without waiting for the agent to be repackaged, revalidated, and republished.",
@@ -58,230 +47,109 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: defaultState; What's changing; Why it matters",
-      "type": "default",
-      "claim": "Dynamic discovery is on by default for MCP plugins used as declarative-agent actions.",
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Developers can add tools on their MCP servers without republishing the agent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/overview-plugins",
-      "quote": "For plugins based on an MCP server, Copilot resolves the plugin's tools dynamically at runtime by default, directly from the MCP server.",
+      "source": "roadmap record",
+      "quote": "Developers can now add, update, or retire tools on their MCP servers without republishing the agent",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Developers can update tools on their MCP servers without republishing the agent.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Developers can now add, update, or retire tools on their MCP servers without republishing the agent",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Dynamic discovery is included as a capability of declarative-agent custom actions rather than licensed as a separate feature.",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Developers can retire tools on their MCP servers without republishing the agent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/prerequisites",
-      "quote": "| Capability | Copilot Chat (no usage-based billing)\\* | Copilot Chat (usage-based billing)\\*\\* | Microsoft 365 Copilot (licensed) |\n| Custom actions | ✅ | ✅ | ✅ |",
+      "source": "roadmap record",
+      "quote": "Developers can now add, update, or retire tools on their MCP servers without republishing the agent",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "The prerequisites table lists declarative-agent custom actions for Copilot Chat without usage-based billing.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The platform fetches the current tool definitions from the MCP server at runtime.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/prerequisites",
-      "quote": "| Capability | Copilot Chat (no usage-based billing)\\* | Copilot Chat (usage-based billing)\\*\\* | Microsoft 365 Copilot (licensed) |\n| Custom actions | ✅ | ✅ | ✅ |",
+      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
+      "quote": "The platform fetches the current tool definitions from the MCP server at runtime",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "The prerequisites table lists declarative-agent custom actions for Copilot Chat with usage-based billing.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The platform compares the tool definitions with the last known set.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/prerequisites",
-      "quote": "| Capability | Copilot Chat (no usage-based billing)\\* | Copilot Chat (usage-based billing)\\*\\* | Microsoft 365 Copilot (licensed) |\n| Custom actions | ✅ | ✅ | ✅ |",
+      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
+      "quote": "diffs them against the last known set",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "The prerequisites table lists declarative-agent custom actions for licensed Microsoft 365 Copilot users.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The platform validates and applies the tool changes.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/prerequisites",
-      "quote": "| Capability | Copilot Chat (no usage-based billing)\\* | Copilot Chat (usage-based billing)\\*\\* | Microsoft 365 Copilot (licensed) |\n| Custom actions | ✅ | ✅ | ✅ |",
+      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
+      "quote": "validates the changes, and applies them so the agent operates on an up-to-date view of the server's capabilities.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence specific to dynamic tool discovery.",
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Every newly discovered or modified tool is screened by responsible AI classifiers.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: dynamic tool discovery MCP pricing license Copilot; opened plugins/plugin-dynamic-tool-discovery, plugins/prerequisites and microsoft-copilot-studio/requirements-messages-management on Learn. They name product entitlements but no discovery-specific licence.",
+      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
+      "quote": "every newly discovered or modified tool is screened by RAI and XPIA classifiers",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft documents no meter specific to dynamic tool discovery.",
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Every newly discovered or modified tool is screened by cross-prompt injection attack classifiers.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: dynamic tool discovery licensing meter; dynamic tool discovery MCP pricing license Copilot. Opened Learn's discovery page, plugin prerequisites and Copilot Studio billing rates. No discovery-specific meter found; underlying agent and service billing is separate.",
+      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
+      "quote": "every newly discovered or modified tool is screened by RAI and XPIA classifiers",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "controls[0].ui; Governance controls; Governance guidance",
-      "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Agents > All agents > agent > Block reaches the agent-blocking control.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Runtime screening occurs before a newly discovered or modified tool is activated for end users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents. ... In the All agents page, select an agent from the list of agents. ... In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
+      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
+      "quote": "before the tool is activated for end users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "controls[0].governs; summary; Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "An administrator can block an agent that uses dynamic discovery to prevent its availability in the tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
-      "quote": "If an admin doesn't want a specific agent that uses dynamic tool discovery to be available in their tenant, they can disable or block that agent through the same agent-management controls they use today for any declarative agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The UI action applies to the selected agent and should not be assumed to block its whole plugin package, skills, shared MCP servers or connections.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "These actions apply to the selected agent. If the agent is included in a plugin, don't assume the action also applies to the whole plugin package, its skills, shared MCP servers, or connections.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "controls[0].note; Governance controls",
-      "type": "availability",
-      "claim": "The displayed Graph block operation is a beta API.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The Graph operation acts on a Copilot package.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[0].api; controls[0].governs; Governance controls",
-      "type": "applicability",
-      "claim": "Package blocking can govern an agent represented by that package.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
-      "quote": "A package represents an agent or a tool, such as a plugin, MCP server, or skill, in the organization catalog. ... Admin blocks a package to prevent its usage across the organization.",
-      "severity": "minor",
-      "fix": "Add 'Package Management API overview' at https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview to sources; it establishes that a package can represent an agent."
-    },
-    {
-      "n": 18,
-      "where": "controls[0].note; Cost and licensing; Governance controls",
-      "type": "licensing",
-      "claim": "Access to the Graph Package Management API requires a Microsoft Agent 365 licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[1].ui; controls[1].api; summary; Why it matters; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "There is no separately documented tenant- or agent-level switch for the dynamic discovery capability itself.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: dynamic tool discovery tenant agent disable switch API. Opened Learn's discovery page, agent settings and Package Management API overview. Discovery page states: 'There's no separate tenant- or agent-level switch for the dynamic tool discovery capability itself.'",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The platform compares the current server tool definitions with the last known set.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
-      "quote": "The platform fetches the current tool definitions from the MCP server at runtime, diffs them against the last known set, validates the changes, and applies them",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The platform validates tool-definition changes before applying them.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
-      "quote": "The platform fetches the current tool definitions from the MCP server at runtime, diffs them against the last known set, validates the changes, and applies them",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Every new or modified tool is screened by responsible AI classifiers before activation for end users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
-      "quote": "every newly discovered or modified tool is screened by RAI and XPIA classifiers before the tool is activated for end users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Every new or modified tool is screened by cross-prompt injection attack classifiers before activation for end users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
-      "quote": "runtime responsible AI (RAI) and cross-prompt injection attack (XPIA) validation on every newly discovered or modified tool before it is activated",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Tool changes that fail runtime validation are blocked.",
+      "claim": "Tool changes that fail validation are blocked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
       "quote": "The process blocks tool changes that fail validation.",
@@ -289,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Governance guidance",
+      "n": 13,
+      "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Developers can choose to pin a fixed tool set in the plugin manifest instead.",
+      "claim": "A developer can pin a fixed set of tools in the plugin manifest instead of using dynamic discovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview-plugins",
       "quote": "When building the agent, a developer can optionally pin a fixed set of tools in the plugin manifest instead.",
@@ -300,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 14,
       "where": "What's changing",
       "type": "default",
-      "claim": "Agents Toolkit configures new MCP plugins for dynamic discovery by default.",
+      "claim": "Microsoft 365 Agents Toolkit configures new MCP plugins for dynamic tool discovery by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
       "quote": "By default, Microsoft 365 Agents Toolkit configures a new MCP plugin for dynamic tool discovery.",
@@ -311,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "REST API plugins always use the tool definitions in their plugin manifest.",
+      "claim": "REST API plugins always use the tools defined in their plugin manifest.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview-plugins",
       "quote": "REST API plugins always use the tools defined in the plugin manifest.",
@@ -322,18 +190,18 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 16,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "\"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 17,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap target is June CY2026, which has passed by the run date.",
@@ -344,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 18,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -355,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 19,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -366,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 20,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Desktop.",
+      "claim": "The roadmap platforms are Desktop, Mobile and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mobile\", \"Web\"]",
@@ -377,29 +245,7 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Mobile.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mobile\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mobile\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
+      "n": 21,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap publishes no preview date.",
@@ -410,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 22,
       "where": "What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap plans federated Copilot connector support after declarative-agent support.",
+      "claim": "Federated Copilot connector support is planned to follow declarative agent support at a later stage.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Support for federated Copilot connectors will be a fast follow to declarative agents at a later stage.",
@@ -421,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 23,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap gives no separate date for the federated connector follow-on.",
+      "claim": "The roadmap gives no separate date for federated Copilot connector support.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Support for federated Copilot connectors will be a fast follow to declarative agents at a later stage.",
@@ -432,10 +278,21 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 24,
       "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "Dynamic discovery through agentConnectors references to remote MCP servers requires app manifest version 1.29 or later.",
+      "claim": "The dynamic discovery Learn article covers MCP plugins used as declarative-agent actions, not the federated connector follow-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
+      "quote": "This article covers MCP plugins used as declarative-agent actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Remote MCP plugins referenced through agentConnectors need app manifest version 1.29 or later for dynamic discovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
       "quote": "For a plugin that references a remote MCP server through agentConnectors in the Microsoft 365 app manifest, dynamic tool discovery requires app manifest version 1.29 or later and a host that permits it.",
@@ -443,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 26,
       "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "Dynamic discovery through agentConnectors also requires a host that permits it.",
+      "type": "behaviour",
+      "claim": "Remote MCP plugins referenced through agentConnectors also require a host that permits dynamic discovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
       "quote": "dynamic tool discovery requires app manifest version 1.29 or later and a host that permits it.",
@@ -454,32 +311,21 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 27,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "With pinned tools, changing the tool surface requires updating the manifest.",
+      "claim": "Changing a pinned tool surface requires updating the plugin manifest.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
-      "quote": "Any change to the tool surface ... requires the agent developer to update the manifest, resubmit the agent, and have it revalidated and republished before users see the change.",
+      "quote": "Any change to the tool surface, such as adding a new tool, removing a deprecated one, renaming a parameter, or refining a description, requires the agent developer to update the manifest",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 28,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "With pinned tools, changing the tool surface requires resubmitting the agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
-      "quote": "requires the agent developer to update the manifest, resubmit the agent, and have it revalidated and republished before users see the change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "With pinned tools, changing the tool surface requires revalidation.",
+      "claim": "Changing a pinned tool surface requires resubmitting the agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
       "quote": "requires the agent developer to update the manifest, resubmit the agent, and have it revalidated and republished before users see the change.",
@@ -487,32 +333,21 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 29,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "With pinned tools, changing the tool surface requires republishing the agent.",
+      "claim": "A pinned tool change requires agent revalidation and republication before users see it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
-      "quote": "requires the agent developer to update the manifest, resubmit the agent, and have it revalidated and republished before users see the change.",
+      "quote": "have it revalidated and republished before users see the change.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 30,
       "where": "Why it matters; rationale: impact",
       "type": "behaviour",
-      "claim": "Dynamic tool changes take effect near real time after server deployment and runtime validation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
-      "quote": "Near real time, gated only on MCP server deployment and runtime validation",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The MCP server publisher owns the tool definitions and controls changes exposed by that server.",
+      "claim": "The MCP server's developer owns the tool definitions and controls server-side tool changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
       "quote": "The MCP server developer still authors and owns the tool definitions.",
@@ -520,7 +355,62 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 31,
+      "where": "Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Dynamic tool changes take effect near real time once exposed by the server and validated at runtime.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
+      "quote": "Reflected automatically once the MCP server exposes the change and runtime validations pass",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Dynamic discovery is on by default for MCP plugins used as declarative-agent actions, although developers can pin tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/overview-plugins",
+      "quote": "For plugins based on an MCP server, Copilot resolves the plugin's tools dynamically at runtime by default, directly from the MCP server.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].ui and controls[1].api; summary; Why it matters; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft documents no separate tenant- or agent-level switch for dynamic tool discovery itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: dynamic tool discovery MCP plugins tenant agent switch disable Microsoft Graph licensing meter. Opened plugin-dynamic-tool-discovery, agent-settings and Package Management API overview; the feature article explicitly states there is no separate tenant- or agent-level switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].governs; summary; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Existing agent blocking controls can prevent a selected agent using dynamic discovery from being available in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
+      "quote": "If an admin doesn't want a specific agent that uses dynamic tool discovery to be available in their tenant, they can disable or block that agent through the same agent-management controls they use today for any declarative agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "summary; controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Administrators can assign an agent using dynamic discovery to specific users or groups to stage availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
+      "quote": "Use the same controls, including assigning an agent to specific users or groups, to stage availability of an agent that uses dynamic tool discovery before broader rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Third-party apps continue to rely on publisher attestation.",
@@ -531,29 +421,29 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 37,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Third-party apps continue to rely on Microsoft 365 certification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
-      "quote": "ISV (3P) apps continue to rely on the existing extensibility governance stack: publisher attestation and M365 certification",
+      "quote": "publisher attestation and M365 certification",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 38,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Third-party apps still undergo store validation at publish time.",
+      "claim": "Third-party apps continue to undergo store validation at publish time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
-      "quote": "the tenant and ISV service contract and terms of use, and store validation performed at publish time.",
+      "quote": "and store validation performed at publish time.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 39,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The plugin's MCP server is hosted outside Microsoft 365.",
@@ -564,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 40,
       "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Non-Microsoft publisher terms govern data processing by non-Microsoft services.",
+      "type": "behaviour",
+      "claim": "The publisher's terms govern data processing by its non-Microsoft service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
       "quote": "Data processed by non-Microsoft services isn't subject to Microsoft agreements. Review the terms provided by non-Microsoft agent and plugin publishers",
@@ -575,9 +465,9 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Risk assessment: Data exposure",
-      "type": "default",
+      "n": 41,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "behaviour",
       "claim": "Copilot asks the user before sending data to a plugin for the first time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview-plugins",
@@ -586,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Risk assessment: Security & identity; Governance guidance",
+      "n": 42,
+      "where": "Risk assessment: Security & identity; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "An MCP server can return a tool list tailored to the signed-in user.",
+      "claim": "An MCP server can tailor its tool list to the signed-in user's SKU, role or entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
       "quote": "User-specific tool surfaces (for example, by SKU, role, or entitlement) ... Supported. The MCP server can return a tool list tailored to the signed-in user.",
@@ -597,32 +487,32 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "behaviour",
-      "claim": "Blocking an agent does not necessarily revoke its connected-service permissions or credentials.",
+      "n": 43,
+      "where": "Risk assessment: Security & identity; controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Blocking applies to the selected agent and does not necessarily affect its whole plugin package, shared MCP servers, connections or connected-service credentials.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Agent approval or blocking doesn't necessarily grant or revoke connected-service permissions or credentials.",
+      "quote": "These actions apply to the selected agent. ... don't assume the action also applies to the whole plugin package, its skills, shared MCP servers, or connections. Agent approval or blocking doesn't necessarily grant or revoke connected-service permissions or credentials.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Risk assessment: Security & identity; Governance guidance",
+      "n": 44,
+      "where": "Risk assessment: Security & identity; Governance guidance: After rollout",
       "type": "admin-path",
-      "claim": "MCP servers are managed under Agents > Tools in the Microsoft 365 admin center.",
+      "claim": "Administrators manage the MCP server itself under Microsoft 365 admin center > Agents > Tools.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "To manage plugins, skills, and MCP servers, use Agents > Tools.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Select Agents > Tools, and then select the Registry tab. ... Select an MCP server from the list to open its overview pane.",
+      "severity": "minor",
+      "fix": "Replace 'Manage the MCP server itself under Agents > Tools.' with 'Review the MCP server in Microsoft 365 admin center > Agents > Tools > Registry > MCP server.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers; this completes the route on the correct management page."
     },
     {
-      "n": 55,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance",
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout; Open questions",
       "type": "default",
-      "claim": "Tools that modify data require confirmation by default after the initial connection.",
+      "claim": "After the initial connection confirmation, tools that modify data require user confirmation by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview-plugins",
       "quote": "After the user confirms the connection, MCP server tools and APIs that only retrieve data don't require confirmation, while tools and APIs that modify data do.",
@@ -630,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance; Open questions",
+      "n": 46,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Plugin developers can override the default confirmation behaviour.",
+      "claim": "Plugin developers can override confirmation prompt defaults.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview-plugins",
       "quote": "Plugin developers can override these defaults.",
@@ -641,7 +531,7 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 47,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Tools resolved at runtime count toward the plugin limit.",
@@ -649,13 +539,13 @@
       "source": "https://learn.microsoft.com/plugins/overview-plugins",
       "quote": "A plugin can include an unlimited number of functions or MCP tools. ... the tools resolved from the MCP server at runtime count toward this total.",
       "severity": "minor",
-      "fix": "Replace 'Tools resolved at runtime count toward the plugin limit.' with \"Tools resolved at runtime count toward the plugin's total number of tools.\" The source describes an unlimited tool count with a response-quality guideline, not a hard tool-count cap."
+      "fix": "Replace 'Tools resolved at runtime count toward the plugin limit.' with 'Tools resolved at runtime count toward the plugin's total number of tools.' The source describes an unlimited count and a response-quality guideline, not a hard tool-count cap."
     },
     {
-      "n": 58,
+      "n": 48,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Response quality might degrade when more than 10 functions or tools are included.",
+      "claim": "Response quality might degrade when a plugin includes more than 10 functions or tools.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview-plugins",
       "quote": "Due to token window limits, the quality of the responses might degrade if more than 10 functions or tools are included.",
@@ -663,19 +553,19 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Risk assessment: Change & support; Governance guidance; rationale: impact",
+      "n": 49,
+      "where": "Risk assessment: Change & support; Governance guidance; rationale: impact; Open questions",
       "type": "behaviour",
-      "claim": "The agent details Data & tools tab shows a banner indicating runtime-changing MCP tools, rather than a catalog-level discovery indicator.",
+      "claim": "An information banner in the agent details view's Data & tools tab identifies an MCP server whose tools can change at runtime.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
-      "quote": "In the Data & tools tab ... an information banner under the Tools section indicates that the agent uses an MCP server whose tools can change at runtime. ... The discovery mechanism is surfaced on the per-agent details page, not in catalog-level listings.",
+      "quote": "In the Data & tools tab of the agent details view, an information banner under the Tools section indicates that the agent uses an MCP server whose tools can change at runtime.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Risk assessment: Change & support; Why it matters; rationale: risk",
+      "n": 50,
+      "where": "Why it matters; Risk assessment: Change & support; rationale: risk",
       "type": "applicability",
       "claim": "Purview audit records interactions with agents using dynamic discovery under the Copilot workload.",
       "status": "supported",
@@ -685,7 +575,7 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 51,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Audit records allow tool use to be traced to the agent.",
@@ -693,68 +583,112 @@
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "AgentName | A friendly readable name of the agent. ... AISystemPlugin | Details of plugins or extensions enabled for the Copilot interaction. - Name is the name of the plugin that Copilot uses in generating the response.",
       "severity": "minor",
-      "fix": "Replace 'so tool use can be traced to the agent' with 'the records identify the agent and can include the plugin used in generating the response'. Add 'Audit logs for Copilot and AI applications' at https://learn.microsoft.com/purview/audit-copilot to sources. Do not imply a complete individual-tool invocation trail."
+      "fix": "Replace 'so tool use can be traced to the agent' with 'the records identify the agent and can include the plugin used in generating the response'. Add https://learn.microsoft.com/purview/audit-copilot to sources. The evidence does not establish a complete individual-tool invocation trail."
     },
     {
-      "n": 62,
-      "where": "Cost and licensing",
+      "n": 52,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "Usage limits apply to the included features in Copilot Chat without usage-based billing.",
+      "claim": "The prerequisites table lists declarative-agent custom actions for Copilot Chat with and without usage-based billing and for licensed Microsoft 365 Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/prerequisites",
-      "quote": "Copilot Chat (no usage-based billing)* ... * Usage limits apply to all included features.",
+      "quote": "| Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) | ... | Custom actions | ✅ | ✅ | ✅ |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The roadmap record lists no US Government cloud.",
+      "n": 53,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Usage limits apply to included features in Copilot Chat without usage-based billing.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "source": "https://learn.microsoft.com/plugins/prerequisites",
+      "quote": "* Usage limits apply to all included features.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Governance guidance: At rollout",
+      "n": 54,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to dynamic tool discovery is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"dynamic tool discovery\" licensing meter; \"dynamic tool discovery\" price Copilot Credits license. Read plugin-dynamic-tool-discovery, overview-plugins, prerequisites and licensing search excerpts; they give product entitlement but no discovery-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to dynamic tool discovery is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"dynamic tool discovery\" licensing meter; \"dynamic tool discovery\" price Copilot Credits license. Read the discovery article, plugin overview, prerequisites and billing search excerpts; no discovery-specific meter was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Dynamic discovery is an included capability within the existing entitlement for declarative-agent custom actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/prerequisites",
+      "quote": "| Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) | ... | Custom actions | ✅ | ✅ | ✅ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].note; Cost and licensing; Governance controls",
+      "type": "licensing",
+      "claim": "Using the Graph package block API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The blocking path is Microsoft 365 admin center > Agents > All agents > agent > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Select Agents > All agents. ... select an agent from the list of agents. ... In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[0].api; controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The beta package blocking operation is POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[0].api; controls[0].governs; Governance controls",
       "type": "applicability",
-      "claim": "Administrators can find the relevant audit records with Workload = Copilot in Purview audit search.",
+      "claim": "Package blocking can govern an agent represented by that package.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
-      "quote": "Admins can locate these records by filtering on Workload = Copilot in Purview audit search",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
+      "quote": "A package represents an agent or a tool, such as a plugin, MCP server, or skill, in the organization catalog. ... Admin blocks a package to prevent its usage across the organization.",
+      "severity": "minor",
+      "fix": "Add 'Agent 365 Package Management API overview' at https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview to sources; it establishes that a package can represent an agent."
     },
     {
-      "n": 65,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "TargetAgentName in CopilotEventData identifies the specific agent in these audit records.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
-      "quote": "can identify the specific agent using the TargetAgentName field in CopilotEventData.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[1].note; summary; Governance controls",
-      "type": "applicability",
-      "claim": "Existing agent assignment controls can scope a dynamically discovering agent to specific users or groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
-      "quote": "Use the same controls, including assigning an agent to specific users or groups, to stage availability of an agent that uses dynamic tool discovery before broader rollout.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
+      "n": 61,
       "where": "Governance controls",
       "type": "command",
-      "claim": "The Graph block operation requires delegated CopilotPackages.ReadWrite.All permission.",
+      "claim": "The package block API uses delegated CopilotPackages.ReadWrite.All permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available. ... Application | Not available. | Not available.",
@@ -762,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 62,
       "where": "Governance controls",
       "type": "admin-path",
-      "claim": "The tenant-wide User access setting is under Microsoft 365 admin center > Agents > Settings.",
+      "claim": "Tenant-wide User access settings are under Microsoft 365 admin center > Agents > Settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
       "quote": "Select Agents > Settings > User access to manage your organization's agents and plugins.",
@@ -773,7 +707,7 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 63,
       "where": "Governance controls",
       "type": "default",
       "claim": "User access defaults to All users.",
@@ -784,21 +718,10 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The general User access and Agent and plugin access settings cover plugins, including MCP servers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "Use User access to control how members of your organization access and install agents and plugins. Plugins include tools, MCP servers, connectors, skills, and other AI artifacts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
+      "n": 64,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Agent and plugin access controls which publisher categories users can view and install from the catalog.",
+      "claim": "Agent and plugin access controls which publisher types users can view and install from the agent catalog.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
       "quote": "The Agent and plugin access setting controls which types of agents and plugins users can view and install from the agent catalog.",
@@ -806,18 +729,62 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 65,
       "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "Agent and plugin access is an option on the Microsoft 365 admin center Agent settings page.",
+      "type": "applicability",
+      "claim": "The general User access and Agent and plugin access settings cover plugins including MCP servers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "The Agent settings page includes the following configuration options: ... Agent and plugin access - Specify which categories of AI agents and plugins are permitted for use within the organization.",
+      "quote": "Use User access to control how members of your organization access and install agents and plugins. Plugins include tools, MCP servers, connectors, skills, and other AI artifacts.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
+      "n": 66,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The roadmap record lists no US Government cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Administrators can find the relevant audit interactions by filtering Purview audit search on Workload = Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
+      "quote": "Admins can locate these records by filtering on Workload = Copilot in Purview audit search",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The TargetAgentName field in CopilotEventData identifies the specific agent in the audit records.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
+      "quote": "can identify the specific agent using the TargetAgentName field in CopilotEventData.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "The discovery mechanism appears on the per-agent details page rather than changing the catalog list view.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
+      "quote": "The agent and connector catalog list view itself is unchanged. The discovery mechanism is surfaced on the per-agent details page, not in catalog-level listings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
       "where": "Governance guidance; Governance controls",
       "type": "consistency",
       "claim": "Every control the governance checklist asks readers to check has a corresponding controls-table row.",
@@ -829,10 +796,10 @@
     }
   ],
   "precheck": {
-    "at": "2026-12-18T18:47:49.805Z",
+    "at": "2026-12-26T01:46:54.973Z",
     "summary": {
       "links": 7,
-      "unreachable": 0,
+      "unreachable": 3,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
@@ -842,13 +809,13 @@
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/plugins/overview-plugins",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
@@ -867,8 +834,8 @@
       },
       {
         "url": "https://learn.microsoft.com/plugins/prerequisites",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=561855",
@@ -911,6 +878,12 @@
     },
     {
       "date": "2026-11-29",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-18",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

@@ -110,10 +110,12 @@ changes:
     note: "Corrected after verification: the admin-centre Copilot access setting now lists its preview Graph API (PATCH policySettings with the microsoft.copilot.allowinadmincenters identifier) in place of the statement that no API was documented."
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"

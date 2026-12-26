@@ -2,33 +2,39 @@
   "slug": "m365-copilot-copilot-extensibility-developers-can-build-custom-engine-agents-with-the-m365",
   "roadmapId": 474445,
   "title": "Microsoft 365 Copilot: build custom engine agents with the Microsoft 365 Agents SDK",
-  "status": "verified-with-gaps",
-  "date": "2026-12-18",
+  "status": "held",
+  "date": "2026-12-26",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-26",
+    "reasons": [
+      "1 blocking finding (claim 66)"
+    ]
+  },
   "counts": {
-    "claims": 67,
-    "confirmed": 66,
+    "claims": 70,
+    "confirmed": 68,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 0,
+    "contradicted": 2,
+    "blocker": 1,
     "major": 0,
     "minor": 3
   },
-  "summary": "The SDK capability, roadmap details, publishing route and block controls are supported. Minor corrections are needed to cite the external-service data handling source, qualify the org-wide preview setting and align the governance checklist with the controls table.",
+  "summary": "Hold: the page leaves end-user licensing for custom engine agents unanswered, although Microsoft's prerequisites table documents their availability with and without a Copilot licence. The roadmap facts, publishing paths and Graph calls are supported; the checklist also names controls missing from its table.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap describes developers building custom engine agents with the Microsoft 365 Agents SDK.",
+      "claim": "Developers can create custom engine agents with the Microsoft 365 Agents SDK.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Developers can use the Microsoft 365 Agents SDK to create custom engine agents.",
@@ -39,7 +45,7 @@
       "n": 2,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap describes these agents as built on the developer's own AI stack.",
+      "claim": "These agents are built on the developer's own AI stack.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "These agents, built on their own AI stack",
@@ -50,7 +56,7 @@
       "n": 3,
       "where": "summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Microsoft 365 Copilot as a deployment destination.",
+      "claim": "Agents can be deployed to Microsoft 365 Copilot.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "can be deployed to various platforms, including Microsoft 365 Copilot",
@@ -61,10 +67,10 @@
       "n": 4,
       "where": "summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Microsoft Teams as a deployment destination.",
+      "claim": "Agents can be deployed to Microsoft Teams.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "including Microsoft 365 Copilot, Microsoft Teams, and other non-Microsoft channels.",
+      "quote": "including Microsoft 365 Copilot, Microsoft Teams",
       "severity": null,
       "fix": null
     },
@@ -72,7 +78,7 @@
       "n": 5,
       "where": "summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap includes other non-Microsoft channels as deployment destinations.",
+      "claim": "Agents can be deployed to other non-Microsoft channels.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "and other non-Microsoft channels.",
@@ -83,7 +89,7 @@
       "n": 6,
       "where": "front matter: status; What's changing; Scope; Governance guidance; Open questions",
       "type": "record",
-      "claim": "The roadmap record still has status In development.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -94,10 +100,10 @@
       "n": 7,
       "where": "front matter: targetDate; What's changing; Scope; Governance guidance; Open questions",
       "type": "record",
-      "claim": "The roadmap target is May CY2025, a month already past on the run date.",
+      "claim": "The roadmap target is May CY2025, which has passed at the run date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"May CY2025\", \"previewDate\": null",
+      "quote": "\"targetDate\": \"May CY2025\"",
       "severity": null,
       "fix": null
     },
@@ -105,7 +111,7 @@
       "n": 8,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -114,6 +120,17 @@
     },
     {
       "n": 9,
+      "where": "front matter: clouds; What's changing; Risk assessment; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Developer.",
@@ -124,18 +141,18 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: clouds; What's changing; Risk assessment; Scope",
+      "n": 11,
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The only cloud listed in this roadmap record is Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap provides no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2025-01-10T23:15:46.",
@@ -146,7 +163,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Learn describes the SDK as a framework for building full-stack, multi-channel agents.",
@@ -157,10 +174,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Agents SDK developers bring and control the agent's orchestration.",
+      "claim": "The developer controls the agent's orchestration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
       "quote": "For pro-code custom engine development, choose a supported SDK and provide your own orchestration and hosting.",
@@ -168,43 +185,54 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Learn names Semantic Kernel and LangChain as orchestration examples for the SDK.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
-      "quote": "It's ideal for use cases that require custom orchestration using frameworks like Semantic Kernel or LangChain",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
       "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Developers can choose their own AI models for Agents SDK agents.",
+      "claim": "The developer chooses the AI models.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
-      "quote": "supports integration with any AI models or services.",
+      "quote": "supports integration with any AI models or services",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "Custom engine agents require app manifest version 1.21 or later.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn names Semantic Kernel as an orchestration example.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
-      "quote": "custom engine agents require app manifest version 1.21 or later.",
+      "quote": "custom orchestration using frameworks like Semantic Kernel or LangChain",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn names LangChain as an orchestration example.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
+      "quote": "custom orchestration using frameworks like Semantic Kernel or LangChain",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Custom engine agents require app manifest version 1.21 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
+      "quote": "custom engine agents require app manifest version 1.21 or later",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "What's changing; Risk assessment: Change & support; Scope",
       "type": "availability",
-      "claim": "Publishing agents via Microsoft 365 Agents Toolkit is not supported in Microsoft 365 Government tenants.",
+      "claim": "Publishing agents via the Microsoft 365 Agents Toolkit is not supported in Microsoft 365 Government tenants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/m365-agents-sdk",
       "quote": "Publishing agents via the Microsoft 365 Agents Toolkit isn't supported in Microsoft 365 Government tenants.",
@@ -212,21 +240,43 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 20,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Custom engine agents give developers control over data integrations and core processing rather than using Copilot's own orchestration.",
+      "claim": "Custom engine agents give developers control over data integrations and core processing logic.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/custom-engine-agent-architecture",
-      "quote": "This approach allows you to use the Microsoft client and catalog infrastructure while retaining control over the agent's core processing logic.",
+      "quote": "use the Microsoft client and catalog infrastructure while retaining control over the agent's core processing logic",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not stated what the SDK capability does on arrival, so its default state is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft 365 Agents SDK\" \"default\" admin enable; read m365-agents-sdk, create-deploy-agents-sdk, overview-custom-engine-agent and agent-settings on Learn. General agent access defaults and deployment choices do not state an SDK arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; rationale: impact",
+      "type": "absence",
+      "claim": "No source states that introducing the SDK changes existing Copilot behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft 365 Agents SDK\" \"default\" admin enable; read the roadmap, m365-agents-sdk, create-deploy-agents-sdk, overview-custom-engine-agent and agent-settings. They describe building and distributing agents, not replacement of existing Copilot behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Pro-code agents, including Agents SDK agents, can access Microsoft 365 data via Microsoft Graph APIs.",
+      "claim": "Pro-code agents built with the Agents SDK can access Microsoft 365 data through Microsoft Graph APIs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
       "quote": "Pro-code agents, including those built with the Agents SDK or Foundry via Agents Toolkit, can access the same data via Microsoft Graph APIs",
@@ -234,10 +284,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 24,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Pro-code agents can use the Retrieval API to ground responses in Microsoft 365 data.",
+      "claim": "These agents can use the Retrieval API for grounding in Microsoft 365 data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
       "quote": "and use the Retrieval API for grounding in Microsoft 365 data.",
@@ -245,18 +295,18 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 25,
       "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The Microsoft 365 admin center agent upload workflow includes reviewing permissions before finishing deployment.",
+      "claim": "The Microsoft 365 admin center agent upload flow includes permissions review before finishing deployment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
-      "quote": "7. Review agent permissions. Then, select Next.\n8. Review and finished. Select Finish deployment.",
+      "quote": "7. Review agent permissions. Then, select Next. 8. Review and finished. Select Finish deployment.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
+      "n": 26,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Custom engine agent prompts and responses in Copilot Chat and Teams are stored under Microsoft 365 product terms.",
@@ -267,10 +317,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 27,
       "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
       "type": "applicability",
-      "claim": "Admins can use Content Search or Microsoft Purview to view and manage the stored prompts and responses.",
+      "claim": "Admins can use Content Search to view and manage those stored prompts and responses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
       "quote": "To view and manage this stored data, admins can use Content Search or Microsoft Purview.",
@@ -278,21 +328,32 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 28,
+      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "Admins can use Microsoft Purview to view and manage those stored prompts and responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
+      "quote": "To view and manage this stored data, admins can use Content Search or Microsoft Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Data sent to an agent's own external services is handled under those services' terms.",
+      "claim": "Data sent to the agent's own non-Microsoft services is handled by those services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
       "quote": "Data processed by non-Microsoft services isn't subject to Microsoft agreements. Review the terms provided by non-Microsoft agent and plugin publishers",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings to sources for the statement about external-service data handling."
+      "fix": "Add https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings to sources for the sentence about the agent's own models or hosting handling data."
     },
     {
-      "n": 25,
+      "n": 30,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "behaviour",
-      "claim": "Any user can submit a custom app for admin approval.",
+      "claim": "Any user can submit a custom app for administrator approval.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-custom-app-policies-and-settings",
       "quote": "Custom app submission by user | Any user using Teams client | Available to entire org after an admin approves",
@@ -300,10 +361,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 31,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "behaviour",
-      "claim": "The custom app submission option cannot be turned off.",
+      "claim": "The user submission option cannot be turned off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-custom-app-policies-and-settings",
       "quote": "Submit option is available to all users and can't be turned off.",
@@ -311,10 +372,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Risk assessment: Security & identity; Governance controls",
+      "n": 32,
+      "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Admins can disapprove a user's custom app submission.",
+      "claim": "An administrator can disapprove a custom app submission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-custom-app-policies-and-settings",
       "quote": "Admins can disapprove any submission.",
@@ -322,10 +383,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 33,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "behaviour",
-      "claim": "An admin-uploaded custom app becomes available in the organisation's catalogue without additional approval.",
+      "claim": "An administrator-uploaded app is available in the organisation's catalogue without further approval.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-custom-app-policies-and-settings",
       "quote": "If an admin uploads a custom app, it's available in the organization's catalog in the store without requiring any approval.",
@@ -333,7 +394,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 34,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Custom engine agents can programmatically trigger workflows.",
@@ -344,153 +405,32 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 35,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Custom engine agents can take actions across enterprise applications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
-      "quote": "and take actions across enterprise applications.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Change & support; Governance guidance: Before rollout; rationale: risk",
-      "type": "behaviour",
-      "claim": "Pro-code developers provide their own agent hosting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
-      "quote": "For pro-code custom engine development, choose a supported SDK and provide your own orchestration and hosting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Autonomy & actions; Why it matters",
-      "type": "applicability",
-      "claim": "The listed publishing and blocking controls govern agent distribution and access rather than configuring the developer's processing logic.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "These actions apply to the selected agent. Agent approval or blocking doesn't necessarily grant or revoke connected-service permissions or credentials.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Microsoft's cost guidance says costs vary by product and distribution route.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations",
-      "quote": "Costs vary by product and distribution route.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The cost guidance lists user and administrator licences for target Microsoft experiences as a cost category.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations",
-      "quote": "User and administrator licenses for the target Microsoft experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "cost",
-      "claim": "The cost guidance lists usage-based consumption as a cost category.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations",
-      "quote": "Usage-based consumption for agents, Copilot connectors, APIs, models, or other metered services.",
+      "quote": "Proactive automation – Programmatically trigger workflows and take actions across enterprise applications.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "cost",
-      "claim": "The cost guidance separately lists hosting and development tools among the cost categories.",
+      "where": "Risk assessment: Autonomy & actions; summary; rationale: risk",
+      "type": "applicability",
+      "claim": "The table's publishing and blocking controls govern availability, not the agent's processing code or connected-service permissions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations",
-      "quote": "Development tools, test environments, and developer subscriptions.\nHosting for APIs, applications, databases, remote MCP servers, and other external services.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Agent approval or blocking doesn't necessarily grant or revoke connected-service permissions or credentials.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Microsoft tells custom engine agent builders to budget for their own orchestration, models and hosting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations",
-      "quote": "If you're building a custom engine app or agent, follow the app development path and budget for your own orchestration, models, and hosting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "The cost page links to Azure AI Foundry, App Service and Azure AI Bot Service pricing as existing resources.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations",
-      "quote": "Existing service pricing resources include Azure AI Foundry pricing, App Service pricing, and Azure AI Bot Service pricing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "A custom engine agent can call the Microsoft 365 Copilot APIs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
-      "quote": "If you're building a custom engine agent that calls the Microsoft 365 Copilot APIs",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The cost page says Microsoft 365 Copilot APIs are available at no additional cost to users with a Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations",
-      "quote": "The Microsoft 365 Copilot APIs are available at no additional cost to users with a Microsoft 365 Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "A licence requirement specific to the Microsoft 365 Agents SDK is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft 365 Agents SDK\" \"license\" \"Copilot\"; \"custom engine agents\" \"license\" \"users\" \"Copilot\". Opened SDK and deployment pages, cost-considerations, plugins/prerequisites and extensibility/faq. General agent access is documented, not a licence specific to the SDK.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "A Copilot Credits rate specific to the Agents SDK is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft 365 Agents SDK\" \"Copilot Credits\" pricing. Read cost-considerations, SDK guidance and Copilot Studio billing-rate search excerpts. Studio rates concern its standard harness; no SDK-specific credit rate was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "A mixed licensing model reflects the separately licensed target experiences and consumption-based services involved in an agent solution.",
+      "claim": "Licensing and billing involve mixed models across target experiences and independently operated services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations",
       "quote": "A plugin can bring together components that use different licensing and billing models. Record costs for the plugin experience and for each independently operated component or service.",
@@ -498,186 +438,142 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The variable cost rating reflects usage-based services and the custom engine agent's externally hosted model and runtime costs.",
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The cost page lists user and administrator licences for target Microsoft experiences as a cost category.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations",
-      "quote": "Include hosting, model usage, storage, networking, credentials, monitoring, and support for any remote MCP servers, APIs, or other services your plugin uses.",
+      "quote": "User and administrator licenses for the target Microsoft experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "cost",
+      "claim": "The cost page lists usage-based consumption as a separate cost category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations",
+      "quote": "Usage-based consumption for agents, Copilot connectors, APIs, models, or other metered services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing; Risk assessment: Change & support",
+      "type": "cost",
+      "claim": "Hosting is a separate cost category and the pro-code developer provides it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations",
+      "quote": "If you're building a custom engine app or agent, follow the app development path and budget for your own orchestration, models, and hosting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The cost page lists development tools as a separate cost category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations",
+      "quote": "Development tools, test environments, and developer subscriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing; front matter: licensing.notes; rationale: cost; Governance guidance",
+      "type": "cost",
+      "claim": "Microsoft advises budgeting for a custom engine agent's own orchestration, models and hosting, with costs varying by product and distribution route.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations",
+      "quote": "Costs vary by product and distribution route. ... If you're building a custom engine app or agent, follow the app development path and budget for your own orchestration, models, and hosting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Microsoft links Azure AI Foundry, App Service and Azure AI Bot Service pricing as existing resources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations",
+      "quote": "Existing service pricing resources include Azure AI Foundry pricing, App Service pricing, and Azure AI Bot Service pricing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot APIs are available at no additional cost to users with a Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations",
+      "quote": "The Microsoft 365 Copilot APIs are available at no additional cost to users with a Microsoft 365 Copilot license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "controls[0].note; Scope; Governance controls",
-      "type": "role",
-      "claim": "Learn lists Global or Teams administrators as uploading custom apps for the organisation through Teams admin center.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A licence specific to the Agents SDK itself is not yet published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-custom-app-policies-and-settings",
-      "quote": "Custom app upload by admin | Global or Teams administrators using Teams admin center or using Teams client | Available to entire org; no approval required",
+      "source": null,
+      "quote": "Searched: \"custom engine agents\" \"license\" Microsoft 365 Copilot Agents SDK end users; read cost-considerations, plugins/prerequisites and SDK pages. Product and agent-access licensing is documented, but no separate SDK-specific licence is named.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Learn lists AI Administrator as the administrator role required to pin agents in Microsoft Copilot.",
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A Copilot Credits rate specific to the Agents SDK is not yet published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
-      "quote": "For administrators - You, as the administrator, must have the following role and access:\n- AI Administrator\n- Access to the Microsoft 365 admin center",
+      "source": null,
+      "quote": "Searched: \"Microsoft 365 Agents SDK\" \"Copilot Credits\" pricing; read cost-considerations and billing-rate search excerpts. Rates found concern Copilot Studio harnesses or other services, not a meter for the SDK itself.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Governance guidance: Before rollout; Governance controls",
-      "type": "applicability",
-      "claim": "Upload custom apps in the Teams app setup policy controls assigned users' ability to upload custom apps for personal or team use.",
+      "where": "Scope",
+      "type": "role",
+      "claim": "Learn lists AI Administrator as the role required for administrators to pin agents in Microsoft Copilot.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-custom-app-policies-and-settings",
-      "quote": "You apply app setup policy to specific users to allow or disallow them from uploading custom app in personal context or in a team. Users can still submit custom apps for your approval.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
+      "quote": "For administrators - You, as the administrator, must have the following role and access: AI Administrator; Access to the Microsoft 365 admin center",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Upload custom apps in an app setup policy controls which assigned users may upload custom apps for personal or team use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-custom-app-policies-and-settings",
+      "quote": "The setting named Upload custom apps in the app setup policy lets assigned users upload custom apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "Governance guidance: Before rollout",
       "type": "applicability",
       "claim": "Learn describes org-wide custom app settings as contributing to control of user uploads.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-custom-app-policies-and-settings",
-      "quote": "To allow all users to upload custom apps, use the custom app setting in Org-wide app settings. Once an app or agent is available in your organization's app catalog, the Let users interact with custom apps in preview setting no longer governs access to it.",
+      "quote": "To allow all users to upload custom apps, use the custom app setting in Org-wide app settings. ... Once an app or agent is available in your organization's app catalog, the Let users interact with custom apps in preview setting no longer governs access to it.",
       "severity": "minor",
-      "fix": "Remove the first Before rollout bullet as part of the checklist-consistency correction. If retained, replace it with: 'Decide who may upload custom apps: review Upload custom apps in the Teams admin center app setup policy. The org-wide Let users interact with custom apps in preview setting governs preview-package access, not packages already in the organisation's catalogue.'"
-    },
-    {
-      "n": 49,
-      "where": "controls[0].ui; Governance controls; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Manage apps > Upload new app is a documented route to upload a custom package to the organisation's catalogue.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-custom-app-policies-and-settings",
-      "quote": "Access Teams admin center and go to Teams apps > Manage apps.\nSelect Upload new app, select Upload, and select the app package that the developer provided to you.",
-      "severity": null,
-      "fix": null
+      "fix": "Remove the first Before rollout bullet as specified by the checklist finding. If retained, replace it with: 'Decide who may upload custom apps: review Upload custom apps in the Teams admin center app setup policy. The org-wide Let users interact with custom apps in preview setting governs preview-package access, not packages already in the organisation's catalogue.'"
     },
     {
       "n": 50,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/v1.0/appCatalogs/teamsApps publishes an app to the organisation's catalogue.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/teamsapp-publish?view=graph-rest-1.0",
-      "quote": "Specifically, this API publishes the app to your organization's catalog (the tenant app catalog)\nPOST https://graph.microsoft.com/v1.0/appCatalogs/teamsApps",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "The publish teamsApp operation supports delegated work or school permissions, not application permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/teamsapp-publish?view=graph-rest-1.0",
-      "quote": "Delegated (work or school account) | AppCatalog.Submit | AppCatalog.ReadWrite.All, Directory.ReadWrite.All\nApplication | Not supported. | Not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "AppCatalog.Submit can submit an app for review but cannot publish it to the catalogue.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/teamsapp-publish?view=graph-rest-1.0",
-      "quote": "The AppCatalog.Submit permission allows you to submit apps for review only, not to publish them to the catalog.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Agents > All agents > agent > Block is the documented route to block a selected agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents.\nIn the All agents page, select an agent from the list of agents.\nIn the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[1].api; Governance controls",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package to prevent its usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[1].note; Governance controls",
-      "type": "licensing",
-      "claim": "The Graph Package Management API block operation requires a Microsoft Agent 365 licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[1].note; Governance controls",
-      "type": "command",
-      "claim": "The block operation is a beta Graph API.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "summary; controls[1].note; Governance controls; Governance guidance: After rollout",
-      "type": "applicability",
-      "claim": "The UI block action restricts access to the selected agent across the organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Block and unblock | Restrict access to an agent across the organization, preventing any user from using it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The documented effects of blocking across host products vary by agent type.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Learn describes app permission policies as restricting which users can use particular custom apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-custom-app-policies-and-settings",
-      "quote": "Restrict app access for a few users | Use app permission policy | You granularly control which users have access to what particular custom app (also applies to third-party apps).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
       "where": "Governance guidance: After rollout",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Agents > All agents > Registry opens the agent inventory.",
+      "claim": "The registry is at Microsoft 365 admin center > Agents > All agents > Registry.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
       "quote": "In the left navigation pane, select Agents > All Agents > Registry.",
@@ -685,21 +581,21 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 51,
       "where": "Governance controls",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center accepts an agent ZIP file through Agents > All agents > Add agent.",
+      "claim": "An administrator starts an agent ZIP upload at Microsoft 365 admin center > Agents > All agents > Add agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
-      "quote": "In Microsoft 365 admin center, select Agents > All agents > Add agent.\nSelect Choose file to find and select the agent ZIP file.",
+      "quote": "In Microsoft 365 admin center, select Agents > All agents > Add agent. ... Select Choose file to find and select the agent ZIP file.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 52,
       "where": "Governance controls; summary",
       "type": "behaviour",
-      "claim": "The agent upload workflow lets an administrator select users or groups who can install the agent.",
+      "claim": "The upload flow lets administrators choose which users or groups can install the agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
       "quote": "Under Publish, select the users or groups who can install the agent.",
@@ -707,10 +603,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 53,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The agent upload workflow separately lets an administrator choose users or groups who get the agent preinstalled.",
+      "claim": "The upload flow optionally lets administrators choose users or groups who receive the agent preinstalled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
       "quote": "Under Deploy (optional), select the users or groups who will have the agent preinstalled.",
@@ -718,10 +614,10 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 54,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The upload workflow supports narrowing a test audience to Just me or a single test group.",
+      "claim": "The upload flow permits a small test audience such as Just me or a single test group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
       "quote": "You can select a small audience for testing purposes. For instance, select Just me, or a single test group to narrow the availability of the agent.",
@@ -729,48 +625,191 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Governance controls; Governance guidance: After rollout",
+      "n": 55,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The registry lists agents available to the organisation, including custom agents approved and published by the organisation.",
+      "claim": "The registry provides an inventory for managing uploaded custom agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
-      "quote": "Published by your org | Custom agents approved and published by your organization for broader use. These agents might be referred to as LOB (Line of Business) agents.",
+      "quote": "The agent Registry within Microsoft 365 admin center provides a method to upload a custom agent, so that you can manage those agents for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].ui; Governance controls: row 1",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams apps > Manage apps > Upload new app starts publication of a custom package to the organisation's catalogue.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-custom-app-policies-and-settings",
+      "quote": "Access Teams admin center and go to Teams apps > Manage apps. ... Select Upload new app, select Upload, and select the app package that the developer provided to you.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].api; Governance controls: row 1",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/v1.0/appCatalogs/teamsApps publishes an app to the organisation's catalogue.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/teamsapp-publish?view=graph-rest-1.0",
+      "quote": "Specifically, this API publishes the app to your organization's catalog (the tenant app catalog) ... POST /appCatalogs/teamsApps",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[0].note; Governance controls: row 1",
+      "type": "command",
+      "claim": "The publishing API supports delegated permissions, not application permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/teamsapp-publish?view=graph-rest-1.0",
+      "quote": "Delegated (work or school account) | AppCatalog.Submit | AppCatalog.ReadWrite.All, Directory.ReadWrite.All ... Application | Not supported. | Not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[0].note; Governance controls: row 1",
+      "type": "command",
+      "claim": "AppCatalog.Submit permits submission for review but not publication to the catalogue.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/teamsapp-publish?view=graph-rest-1.0",
+      "quote": "The AppCatalog.Submit permission allows you to submit apps for review only, not to publish them to the catalog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[1].ui; Governance controls: row 2",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Agents > All agents > agent > Block reaches the agent block control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Select Agents > All agents. ... select an agent from the list of agents. ... immediately under the agent's name, select Block or Unblock.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[1].api; Governance controls: row 2",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package to prevent its usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[1].note; Governance controls",
+      "type": "licensing",
+      "claim": "The Graph package block API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[1].note; Governance controls: row 2",
+      "type": "command",
+      "claim": "The Graph block operation is a beta API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[1].governs; controls[1].note; Governance controls; summary",
+      "type": "applicability",
+      "claim": "The UI blocks the selected agent for the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Block or unblock agents for the entire organization by using the same controls that work for any other app in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The documented effects of blocking across host products vary by agent type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
-      "where": "front matter: defaultState; Why it matters; Open questions; rationale: impact",
-      "type": "default",
-      "claim": "Microsoft has not stated a feature-specific arrival default for the Agents SDK capability or a universal on/off default for a newly published custom engine agent.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"custom engine agents\" \"default\" access published; \"Agents SDK\" \"default\" \"access\" \"admin\". Opened SDK, deployment, agent-settings and registry. All users is a general access default subject to policies/assignments, not an SDK rollout or per-agent publication default.",
-      "severity": null,
-      "fix": null
+      "where": "Open questions: end-user licensing",
+      "type": "absence",
+      "claim": "Which licence, if any, covers end users of an Agents SDK custom engine agent in Copilot remains an unpublished licensing question.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/plugins/prerequisites",
+      "quote": "Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) ... Custom engine agents | ✅ | ✅ | ✅ ... * Usage limits apply to all included features.",
+      "severity": "blocker",
+      "fix": "Remove the second Open questions bullet: https://learn.microsoft.com/plugins/prerequisites lists custom engine agents as available in Copilot Chat without usage-based billing, Copilot Chat with usage-based billing, and licensed Microsoft 365 Copilot, subject to usage limits. Keep the narrower statement that no separate Agents SDK licence is published."
     },
     {
       "n": 67,
       "where": "Governance guidance; Governance controls",
       "type": "consistency",
-      "claim": "Every control the governance checklist asks readers to review or use is represented in the controls table.",
+      "claim": "Every control the governance checklist tells the reader to review or use appears in the controls table.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Checklist: review Upload custom apps and org-wide settings; choose Just me or a test group; review permissions; use Content Search or Microsoft Purview. Table: publishing a package and blocking an agent only.",
+      "quote": "Checklist: review Upload custom apps and org-wide settings; select Just me or a test group and review permissions; use Content Search or Microsoft Purview. Table: publishing a package and blocking an agent only.",
       "severity": "minor",
-      "fix": "Remove the first Before rollout bullet about upload policy and org-wide settings, the second At rollout bullet about the Microsoft 365 upload audience and permissions review, and the second After rollout bullet about Content Search or Microsoft Purview. These checklist controls have no corresponding table rows; do not add rows."
+      "fix": "Remove the first Before rollout bullet about upload policy and org-wide settings, the second At rollout bullet about Microsoft 365 upload audience and permissions review, and the second After rollout bullet about Content Search or Microsoft Purview. Do not add control rows."
+    },
+    {
+      "n": 68,
+      "where": "controls[0].note; Scope; Governance controls: row 1",
+      "type": "role",
+      "claim": "Learn lists Global or Teams administrators as the roles that upload custom apps for the whole organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-custom-app-policies-and-settings",
+      "quote": "Custom app upload by admin | Global or Teams administrators using Teams admin center or using Teams client | Available to entire org; no approval required",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "What's changing: roadmap and Learn status comparison",
+      "type": "behaviour",
+      "claim": "Learn documents building and deploying with the SDK in the present tense despite the roadmap's In development status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/create-deploy-agents-sdk",
+      "quote": "The Microsoft 365 Agents SDK enables you to build custom engine agents by using the AI stack of your choice, then deploy them to Microsoft 365 Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Open questions: newly published agent default",
+      "type": "absence",
+      "claim": "Microsoft has not stated a single on-or-off default for users of every newly published custom engine agent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Agents SDK custom engine agents default enabled newly published agent licensing Copilot Credits SDK license; read agent-registry-overview, agent-settings and Teams custom-app guidance. These describe audience, deployment and policies, not one published-agent default.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-18T18:47:49.428Z",
+    "at": "2026-12-26T01:46:54.288Z",
     "summary": {
       "links": 11,
-      "unreachable": 0,
+      "unreachable": 5,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -786,23 +825,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/custom-engine-agent-architecture",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/create-deploy-agents-sdk",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-custom-app-policies-and-settings",
@@ -821,8 +860,8 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/api/teamsapp-publish?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
@@ -849,9 +888,9 @@
         "side": "api",
         "governs": "Publishing a custom app or agent package to the organisation's catalogue",
         "docs": "https://learn.microsoft.com/graph/api/teamsapp-publish?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/appCatalogs/teamsApps",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
@@ -899,6 +938,12 @@
     },
     {
       "date": "2026-12-14",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-18",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

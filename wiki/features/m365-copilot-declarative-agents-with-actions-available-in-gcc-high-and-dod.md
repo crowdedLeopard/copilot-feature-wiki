@@ -103,17 +103,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 67
+  confirmed: 66
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "78c1d99df9ba766b291b1ba17d982016"
 ---
@@ -206,8 +208,10 @@ cost: Low. Learn's prerequisites table lists custom actions for Copilot Chat use
 impact: Medium. Makers and the users of agents with actions in GCC High and DoD tenants notice it; Learn's pages give different pictures of what each cloud supports, which will generate support questions.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope; Open questions: availability / availability: The overview says GCC High supports pro-code agents built with Microsoft 365 Agents Toolkit. | Found: Government Community Cloud High (GCCH): Pro-code agents built with Microsoft 365 Agents Toolkit are supported. | Fix: Add this sentence to the existing documentation-disagreement paragraph: "The Toolkit capabilities tutorial also says 'Custom actions aren't supported in GCCH environments.'" Add https://learn.microsoft.com/plugins/build-declarative-agents-add-capabilities#add-an-api-plugin-as-a-custom-action-to-the-agent to sources. That tutorial was opened and states this restriction; report it alongside the other conflicting statements without replacing the roadmap status. | Source: https://learn.microsoft.com/plugins/overview-declarative-agent
+- [supported, minor] What's changing; Scope; Open questions / availability: The overview says GCC High supports pro-code agents built with Microsoft 365 Agents Toolkit. | Found: Government Community Cloud High (GCCH): Pro-code agents built with Microsoft 365 Agents Toolkit are supported. | Fix: Add to the existing documentation-disagreement paragraph: "The Toolkit capabilities tutorial also says 'Custom actions aren't supported in GCCH environments.'" Add https://learn.microsoft.com/plugins/build-declarative-agents-add-capabilities to sources. Keep the roadmap status and the other conflicting statements. | Source: https://learn.microsoft.com/plugins/overview-declarative-agent
+- [supported, minor] front matter: licensing.model; Scope / licensing: Custom actions are included for Copilot Chat or licensed Microsoft 365 Copilot users according to the capabilities table. | Found: Custom actions | ✅ | ✅ | ✅. Microsoft 365 subscribers without a Copilot add-on license: ... access is limited or disabled depending on tenant configuration and rollout status. | Fix: Keep the included model and the capabilities-table statement. Add to Cost and licensing: "The same prerequisites page also says subscribers without a Copilot add-on license can have access limited or disabled depending on tenant configuration and rollout status, and do not have access to agent authoring or advanced agent experiences." This reports the page's conflicting qualification without inventing a new licence requirement. | Source: https://learn.microsoft.com/plugins/prerequisites
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist asks readers to review confirmation-prompt overrides, but the controls table has no row for that control. | Found: Ask security to review ... any confirmation-prompt overrides in its OpenAPI document or MCP tool list. Controls table rows: agent availability; user or group access. | Fix: Remove "and any confirmation-prompt overrides in its OpenAPI document or MCP tool list" from the Before rollout checklist bullet. Keep the verified developer-override explanation in Risk assessment; do not add a control row.
 -->

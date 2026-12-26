@@ -94,7 +94,7 @@ controls:
     note: "Only tenant admins can reactivate an archived site. For Set-SPOSiteArchiveState, the reference requires at least a SharePoint Online administrator who is also a site collection administrator."
 confidence: "high"
 created: "2026-12-03"
-updated: "2026-12-17"
+updated: "2026-12-26"
 roadmapModified: "2025-06-23T23:15:26"
 changes:
   - date: "2026-12-03"
@@ -113,19 +113,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 101 statements confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 102 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-26"
+    note: "Corrected: removed the open question on how long newly created sites are skipped, which Microsoft documents as the configured attestation period."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 100 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-26"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 102
-  confirmed: 101
+  claims: 100
+  confirmed: 100
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "5b61eb359082b8f561bc0231dec9d5e4"
+  contradicted: 0
+  attempts: 0
+  hash: "8672864a3d761fbdfc2f291d778fa679"
 ---
 
 ## What's changing
@@ -211,7 +215,6 @@ The documented attestation policy settings sit in one creation wizard in the Sha
 ## Open questions
 
 - What does the attestation request show an owner, and can members, permissions or sharing be changed from it, or only confirmed? Watch the feature page.
-- How long is the grace period that skips newly created sites?
 - Will Microsoft add PowerShell or Microsoft Graph support for creating and reporting on attestation policies?
 - When will the roadmap item, still In development with an August CY2025 target, move to Launched given that Learn already documents the feature?
 - Does a site in read-only mode after a missed attestation stay visible in search and Microsoft Copilot? Watch the site lifecycle management overview.
@@ -220,10 +223,4 @@ The documented attestation policy settings sit in one creation wizard in the Sha
 risk: Low. Nothing changes until a SharePoint administrator creates an Active policy; an enforcing policy can then make unattested sites read-only or archive them.
 cost: Variable. The policy comes with SharePoint Advanced Management (one Microsoft Copilot licence, the Plan 1 add-on or Microsoft 365 E7); the archive action bills Microsoft 365 Archive pay-as-you-go by GB archived.
 impact: Medium. Site owners and site admins of in-scope sites receive monthly attestation emails and, if the policy enforces, lose write access to sites they do not attest.
--->
-
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: grace period / absence: The length of the grace period that skips newly created sites remains undocumented. | Found: The attestation threshold is calculated using the policy run date minus the attestation period (how often you want sites to be attested, configured by SharePoint administrators). If either condition isn't met, the site is excluded from attestation for that run. | Fix: Remove the open question 'How long is the grace period that skips newly created sites?' Microsoft documents the threshold at https://learn.microsoft.com/sharepoint/request-site-attestations#about-the-scope-of-site-attestation-policies: both the creation date and last attestation date must be older than the run date minus the configured attestation period. | Source: https://learn.microsoft.com/sharepoint/request-site-attestations
 -->

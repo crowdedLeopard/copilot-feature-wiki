@@ -150,15 +150,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 99
-  confirmed: 98
+  claims: 100
+  confirmed: 99
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -256,12 +258,11 @@ cost: None. Connector grounding adds no extra Microsoft charge for users who alr
 impact: High. Changes what every Copilot Chat user can do with enabled connectors.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Autonomy & actions / behaviour: Always allow removes repeat confirmation for the user's tool, described in the risk summary as indefinitely. | Found: **Always allow** | Runs the action and doesn't ask again for this tool until the user changes the setting or the publisher changes the tool. | Fix: Replace the risk sentence with: '"Always allow" removes repeated confirmation for that tool until the user changes the setting or the publisher changes the tool.' The reset qualification already appears in What's changing. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview
+- [supported, minor] What's changing; Risk assessment: Autonomy & actions / behaviour: Always allow removes repeated confirmation for the user's tool, described in the risk section as indefinitely. | Found: **Always allow** | Runs the action and doesn't ask again for this tool until the user changes the setting or the publisher changes the tool. | Fix: Replace the risk sentence with: '"Always allow" removes repeated confirmation for that tool until the user changes the setting or the publisher changes the tool.' The reset qualification already appears in What's changing. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview
 - [supported, minor] What's changing; Scope / availability: Copilot in PowerPoint is a supported federated connector experience. | Found: Copilot in Word, Excel, PowerPoint, and Outlook | Fix: Add: 'The federated connectors overview lists PowerPoint as supported, but the submission guide still says PowerPoint is coming soon.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/submit-federated-connector, which says 'with PowerPoint coming soon'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview
 - [supported, minor] Risk assessment: Security & identity / behaviour: Actions run under the user's OAuth connection to the service. | Found: OAuth 2.0 and encrypted communication ensure secure access and authentication. | Fix: Replace the sentence with: 'Actions run with the user's own account and permissions at the third-party service.' The also-cited https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors documents Microsoft Entra SSO and No Auth as well as OAuth 2.0. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview
-- [supported, minor] controls[3].note; Governance guidance; Governance controls; Open questions / applicability: The listed individual-tool control should not be assumed to cover every federated connector. | Found: The Agent 365 Tooling Gateway enforces the policy at runtime for supported tools and experiences that use the gateway. Don't assume the policy applies across all products or connected components. | Fix: Append to controls[3].note and the corresponding governance prose: 'The Agent 365 Tooling Gateway enforces this policy for supported tools and experiences that use the gateway.' Retain the warning not to assume coverage for every federated connector. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
-- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist's tool-inventory and recurring tool-review instructions have corresponding controls-table coverage. | Found: Checklist: 'record which now expose Write/Delete tools' and 'Review connector tool lists monthly'. The table covers connector availability, publisher access, user access, individual-tool blocking and staged membership, not viewing tool lists. | Fix: Remove 'and record which now expose Write/Delete tools, using the connector's Tools section where it is available' from the Before rollout inventory bullet. Remove the After rollout bullet 'Review connector tool lists monthly for newly added write tools.' Do not add a row.
+- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist's tool-inventory and recurring tool-review instructions have corresponding controls-table coverage. | Found: Checklist: 'record which now expose Write/Delete tools' and 'Review connector tool lists monthly'. The table covers availability, publisher access, user access, tool blocking and staged membership, not viewing tool lists. | Fix: Remove 'and record which now expose Write/Delete tools, using the connector's Tools section where it is available' from the Before rollout inventory bullet. Remove the After rollout bullet 'Review connector tool lists monthly for newly added write tools.' Do not add a row.
 -->
