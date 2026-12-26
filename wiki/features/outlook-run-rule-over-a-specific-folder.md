@@ -108,15 +108,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -210,8 +212,9 @@ cost: Low. The feature comes with Outlook's existing licence and no separate lic
 impact: Low. Nothing runs until a user chooses to run a rule over a folder; users who never do so see only a new option in Outlook.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: EAC > Roles > Outlook web app policies is the starting page for checking policies with Inbox Rules turned off. | Found: go to Roles > Outlook web app policies. ... select the policy that you want to view or configure ... Features: Select Manage features. | Fix: Replace the first Before rollout bullet's parenthetical path with 'Exchange admin center > Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules', matching controls[0].ui. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
+- [supported, minor] Scope: Roles / role: Changing or assigning mailbox policies requires the permissions listed under Outlook on the web mailbox policies in Feature permissions in Exchange Online. | Found: Outlook on thew web mailbox policies | Organization Management ... Recipient Management | Fix: Add https://learn.microsoft.com/exchange/permissions-exo/feature-permissions to sources with the title 'Feature permissions in Exchange Online'; retain the existing Roles sentence. | Source: https://learn.microsoft.com/exchange/permissions-exo/feature-permissions
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Exchange admin center > Roles > Outlook web app policies is the starting page for checking which policies have Inbox Rules turned off. | Found: go to Roles > Outlook web app policies. ... select the policy that you want to view or configure ... Features: Select Manage features. | Fix: Replace the first Before rollout bullet's parenthetical path with 'Exchange admin center > Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules', matching controls[0].ui. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
 -->

@@ -79,15 +79,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 43 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 41 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 40
+  claims: 45
+  confirmed: 44
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -180,9 +182,10 @@ cost: Low. Microsoft publishes no separate licence or meter for this option; the
 impact: Low. Only users who turn the check on notice it, as an extra step when they select Send. Helpdesk may field questions from users who relied on the classic Outlook option.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Licence; front matter: licensing.notes; rationale: cost / licensing: Single-account use of new Outlook for Windows with a Microsoft 365 organisational email address needs a plan including desktop Microsoft 365 apps. | Found: To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps. | Fix: Keep the qualified statement in the body. In licensing.notes replace the first clause with 'Single-account use with a Microsoft 365 organisational address needs a plan with the desktop Microsoft 365 apps'. In rationale: cost replace its last sentence with 'For single-account use with a Microsoft 365 organisational address, new Outlook for Windows itself needs a plan that includes the desktop apps.' | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
-- [unsupported, minor] rationale: impact / behaviour: Enabling the planned spelling check adds an extra user step when Send is selected. | Found: Searched: "new Outlook" "check spelling before sending" "send anyway"; "new Outlook" "spelling" "before sending" settings policy. Read roadmap, release notes and spelling reference; none specifies an additional interaction for this planned check. | Fix: Replace 'Only users who turn the check on notice it, as an extra step when they select Send.' with 'The roadmap describes a spelling check that users choose to run before sending.'
+- [supported, minor] Cost and licensing: Licence; front matter: licensing.notes; rationale: cost / licensing: Single-account use of new Outlook for Windows with a Microsoft 365 organisational address needs a plan including desktop Microsoft 365 apps. | Found: To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps. | Fix: Keep the qualified body statement. In licensing.notes replace the first requirement with 'Single-account use with a Microsoft 365 organisational address needs a plan with the desktop Microsoft 365 apps'. Replace the last sentence of rationale: cost with 'For single-account use with a Microsoft 365 organisational address, new Outlook for Windows itself needs a plan that includes the desktop apps.' | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
+- [supported, minor] Scope: Clouds; Open questions / availability: The new Outlook release notes state that Outlook for Windows (new) is currently not available in Azure Government. | Found: Outlook for Windows (new) is currently not available in Azure Government. | Fix: Retain the attributed release-notes statement and add: 'Microsoft's Control installing and using new Outlook guide also describes how to enable new Outlook for Windows Public Preview in DoD and GCC High.' Cite https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install#how-to-enable-new-outlook-for-windows-public-preview-in-dod-and-gcc-high. This is client preview guidance, not confirmation of this spelling option's rollout. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
+- [unsupported, minor] rationale: impact / behaviour: Turning on the planned spelling check adds an extra user step when Send is selected. | Found: Searched: new Outlook spelling before sending send anyway default permissions; new Outlook check spelling before sending emails setting admin policy CheckBeforeSend. Read roadmap, spelling reference and release notes; none describes an additional user interaction for this planned option. | Fix: Replace 'Only users who turn the check on notice it, as an extra step when they select Send.' with 'The roadmap describes a spelling check that users choose to run before sending.'
 -->

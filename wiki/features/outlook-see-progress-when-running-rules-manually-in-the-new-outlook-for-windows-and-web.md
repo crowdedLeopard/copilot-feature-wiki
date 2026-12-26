@@ -75,16 +75,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-18"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
-  unconfirmed: 0
+  claims: 52
+  confirmed: 51
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "5cb90bdd6ed27bdc6d7814c89ef93552"
@@ -167,4 +169,10 @@ The row above is the existing control over inbox rules as a whole. The mailbox-p
 risk: Low. The roadmap describes a visual progress indicator for a rule the user chooses to run, and describes no new data access.
 cost: Low. The known cost is a short helpdesk note; Microsoft publishes no licence or meter specific to the indicator.
 impact: Low. Only users who run a rule by hand notice it, most visibly in large mailboxes where a run takes time.
+-->
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Why it matters; rationale: impact / behaviour: Running a rule manually against a large mailbox can take a while. | Found: Searched: "new Outlook" running rules large mailbox take time. Read the roadmap and new Outlook release notes: they describe progress, not execution duration. A Q&A answer discusses allowing time, but it is not authoritative product documentation for this feature. | Fix: Replace 'Running a rule by hand against a large mailbox can take a while' with 'The roadmap highlights progress feedback especially for large mailboxes'. In the impact rationale, remove 'where a run takes time'.
 -->

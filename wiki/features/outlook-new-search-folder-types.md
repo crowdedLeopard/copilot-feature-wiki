@@ -91,15 +91,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 44
+  confirmed: 44
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,9 +201,10 @@ cost: Low. Search folders come with the Outlook licence users already need, and 
 impact: Medium. Users who rely on search folders in new Outlook for Windows or Outlook on the web find them managed from Settings and gain new types; other users notice little.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Mailbox policy assignment is at Recipients > Mailboxes > mailbox > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy in the Exchange admin center. | Found: In the **Details** flyout that opens, select **Manage email apps settings** under **Email apps & mobile devices** section. | Fix: Set controls[1].ui.path and the rendered table path to 'Recipients > Mailboxes > Manage mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Manage settings for email apps > Outlook web app mailbox policy'. The omitted labels are page and flyout headings, not missing selectable steps. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy
-- [supported, minor] title; summary; front matter: clouds; What's changing; Scope: Clouds / availability: The roadmap lists this change for GCC, GCC High and DoD, presenting new Outlook for Windows and the web together. | Found: "clouds": ["GCC", "GCC High", "DoD"]; "platforms": ["Desktop", "Web"] | Fix: Keep the clouds and platforms from the roadmap record. Replace the summary's opening sentence with 'The roadmap lists new search folder options for GCC, GCC High and DoD; Microsoft's government release notes currently scope new Outlook for Windows to GCC.' Add to Scope: 'Microsoft's government release notes currently scope new Outlook for Windows to GCC and say GCC-High and DoD labels may describe Outlook on the web.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc.
+- [supported, minor] title; summary; front matter: clouds; What's changing; Scope: Clouds / availability: The roadmap lists GCC, GCC High and DoD for the change, with desktop and web presented together. | Found: "clouds": ["GCC", "GCC High", "DoD"]; "platforms": ["Desktop", "Web"] | Fix: Keep the roadmap clouds and platforms. Replace the summary with 'The roadmap lists new search folder options for GCC, GCC High and DoD; Microsoft scopes new Outlook for Windows to GCC. Search folders move into Settings and gain types such as old mail and large mail; brief users.' Add to Scope: 'Microsoft's government release notes scope new Outlook for Windows to GCC and say GCC-High and DoD labels may describe Outlook on the web.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc, which states 'Outlook for Windows (new) is currently scoped to GCC. However, many of the documented items may apply to the Outlook Web application as well, which explains the presence of GCC-High and DoD labels.'
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Mailbox policy assignment is at Recipients > Mailboxes > mailbox > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy in the Exchange admin center. | Found: In the Details flyout that opens, select Manage email apps settings under Email apps & mobile devices section. In the Manage settings for email apps flyout that opens, delete the existing value OwaMailboxPolicy-Default from the Outlook web app mailbox policy box. | Fix: Set controls[1].ui.path and the rendered table path to 'Recipients > Mailboxes > Manage mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Manage settings for email apps > Outlook web app mailbox policy'. The omitted labels are page and flyout headings, not missing selectable steps. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy
+- [supported, minor] Scope: Admin roles / role: Feature permissions in Exchange Online lists the permissions for managing Outlook on the web mailbox policies. | Found: Outlook on thew web mailbox policies | Organization Management <br> Recipient Management | Fix: Add 'Feature permissions in Exchange Online' to sources with URL https://learn.microsoft.com/exchange/permissions-exo/feature-permissions. Keep the existing permissions-pointer sentence. | Source: https://learn.microsoft.com/exchange/permissions-exo/feature-permissions
 -->

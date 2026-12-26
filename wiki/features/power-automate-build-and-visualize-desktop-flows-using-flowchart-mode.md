@@ -79,17 +79,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-18"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 66
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "1eb7efb84e13c3ace16668b2269e1d9d"
 ---
@@ -185,4 +187,10 @@ At the time of writing (November 2026), the Learn page on governance in Power Au
 risk: Low. Flowchart mode is a different view of the same desktop flow: Microsoft's page says both modes represent the same flow, and sequence mode is the default.
 cost: Low. The only cost the sources show is admin and maker time; the flowchart mode page names no licence or meter, and no separate price for it is yet published.
 impact: Low. Makers who build desktop flows in Power Automate for desktop notice it, and only if they pick it; run-time users and admins see no change described.
+-->
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The rollout checklist asks makers to try Run from here, but that control has no row in the controls table. | Found: Ask pilot makers to try Run from here only against test data and a non-production environment. | Table rows: Which mode a maker uses to create or view a desktop flow; Tenant or environment switch that allows or blocks flowchart mode. | Fix: Remove the At rollout bullet 'Ask pilot makers to try Run from here only against test data and a non-production environment.' It names a control with no table row; retain the non-production debugging advice in Risk assessment.
 -->

@@ -2,8 +2,8 @@
   "slug": "outlook-see-progress-when-running-rules-manually-in-the-new-outlook-for-windows-and-web",
   "roadmapId": 500395,
   "title": "Outlook: progress indicator when running inbox rules manually in new Outlook for Windows and Outlook on the web",
-  "status": "verified",
-  "date": "2026-12-18",
+  "status": "verified-with-gaps",
+  "date": "2026-12-26",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 50,
-    "confirmed": 50,
-    "unconfirmed": 0,
+    "claims": 52,
+    "confirmed": 51,
+    "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
-    "major": 0,
+    "major": 1,
     "minor": 0
   },
-  "summary": "The briefing is supported by the roadmap record and current Microsoft documentation. The December 17 release-notes update does not alter the cited rules entry, and the admin path is supported by the two cited mailbox-policy pages together.",
+  "summary": "The briefing passes: the roadmap facts, licensing explanation and existing inbox-rule controls are supported. The only unconfirmed descriptive detail is that manually running a rule against a large mailbox can take a while; the authoritative sources describe progress rather than execution time.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "This roadmap item concerns Outlook.",
+      "claim": "The progress-indicator change concerns new Outlook for Windows.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Outlook\"]",
+      "quote": "Outlook: See progress when running rules manually in the new Outlook for Windows and Web",
       "severity": null,
       "fix": null
     },
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The feature concerns new Outlook for Windows.",
+      "claim": "The progress-indicator change also concerns Outlook on the web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Outlook: See progress when running rules manually in the new Outlook for Windows and Web",
@@ -48,20 +48,9 @@
     },
     {
       "n": 3,
-      "where": "title; summary; What's changing; Scope",
-      "type": "record",
-      "claim": "The feature also concerns Outlook on the web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Outlook: See progress when running rules manually in the new Outlook for Windows and Web",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "summary; What's changing; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "The indicator appears when the user chooses Run Rule Now.",
+      "claim": "Choosing Run Rule Now triggers the described progress display.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When you choose “Run Rule Now” in Outlook, you’ll now see a visual progress indicator",
@@ -69,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "summary; What's changing; Risk assessment; Governance guidance",
       "type": "record",
       "claim": "The progress indicator appears in the message list.",
@@ -80,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "summary; What's changing; Risk assessment; Governance guidance",
       "type": "record",
       "claim": "The progress indicator also appears on the rules page.",
@@ -91,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "What's changing; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "The indicator shows that the chosen rule is actively being applied.",
+      "claim": "The indicator shows that the selected rule is actively being applied.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "showing that the rule is actively being applied",
@@ -102,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing; Why it matters; rationale: impact",
+      "n": 7,
+      "where": "What's changing; rationale: impact",
       "type": "record",
-      "claim": "The roadmap describes confirmation of progress, especially in large mailboxes, as the feature's purpose.",
+      "claim": "The roadmap describes confirming progress, especially for large mailboxes, as the purpose of the indicator.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This helps confirm the action is in progress especially for large mailboxes, so you’re not left wondering if anything is happening.",
@@ -113,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "front matter: status; What's changing; Why it matters",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -124,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -135,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is December CY2025.",
@@ -146,10 +135,21 @@
       "fix": null
     },
     {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Desktop is a listed roadmap platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 12,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Desktop.",
+      "claim": "Web is a listed roadmap platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
@@ -158,28 +158,17 @@
     },
     {
       "n": 13,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
       "where": "front matter: clouds; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "quote": "\"Worldwide (Standard Multi-Tenant)\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "front matter: clouds; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC.",
@@ -190,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "front matter: clouds; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists GCC High.",
@@ -201,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 16,
       "where": "front matter: clouds; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists DoD.",
@@ -212,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 17,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -223,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 18,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-04-10T21:45:06.",
@@ -234,98 +223,21 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "front matter: defaultState; summary; Why it matters",
-      "type": "default",
-      "claim": "The indicator is on when the user runs a rule, without an administrator having to enable the indicator.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When you choose “Run Rule Now” in Outlook, you’ll now see a visual progress indicator in both the message list and the rules page",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: licensing.model; Cost and licensing",
-      "type": "licensing",
-      "claim": "The indicator is an included Outlook option under the product's licensing requirements.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft's licensing page says using the desktop app with a Microsoft 365 organizational address requires a plan that includes the desktop Microsoft 365 apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft's licensing page directs users with Frontline licenses to Outlook's web and mobile versions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "front matter: licensing.notes; rationale: cost",
-      "type": "absence",
-      "claim": "No licensing requirement specific to the progress indicator is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook rules manually progress indicator licensing price meter permission default; \"Outlook\" \"progress indicator\" \"license\". Opened Understand licensing in new Outlook for Windows and Release notes for Outlook for Windows (new); found product-level licensing, not indicator-specific licensing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter specific to this indicator.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"new Outlook\" \"rules\" \"progress\" pricing meter charge. Opened Understand licensing in new Outlook for Windows and Release notes for Outlook for Windows (new); no indicator-specific meter was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate charge for the indicator.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"new Outlook\" \"rules\" \"progress\" pricing meter charge. Opened Understand licensing in new Outlook for Windows and Release notes for Outlook for Windows (new); no separate indicator charge was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
+      "n": 19,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn has no dedicated page for this roadmap feature.",
+      "claim": "Microsoft Learn has no dedicated page describing this roadmap feature beyond the closest matching release-notes entry.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook \"progress indicator\" \"rules\" \"500395\"; \"new Outlook\" \"rules\" \"progress\". Opened Release notes for Outlook for Windows (new); found its January rules entry but no dedicated page identifying this roadmap feature.",
+      "quote": "Searched: Outlook 500395 progress indicator rules documentation default automatic rollout; \"new Outlook\" \"progress indicator\" rules; \"new Outlook\" \"real-time progress\". Opened new Outlook release notes and mailbox-policy pages; no dedicated feature article found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 20,
       "where": "What's changing; Why it matters; Open questions",
       "type": "date",
-      "claim": "The release-notes entry about running rules with real-time progress is dated January 9, 2026.",
+      "claim": "The quoted rule-running release note appears under January 9, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
       "quote": "## January 9, 2026",
@@ -333,53 +245,75 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "The January release notes describe applying rules to Sent Items.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "Apply rules to Sent Items, Archive, or custom folders and watch real-time progress as Outlook organizes everything.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "The January release notes describe applying rules to Archive.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "Apply rules to Sent Items, Archive, or custom folders and watch real-time progress as Outlook organizes everything.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "The January release notes describe applying rules to custom folders.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "Apply rules to Sent Items, Archive, or custom folders and watch real-time progress as Outlook organizes everything.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The January release notes describe watching real-time progress while Outlook applies rules.",
+      "claim": "The release notes describe running Outlook rules in any folder.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "Run your Outlook rules in any folder for faster, smarter cleanup. Apply rules to Sent Items, Archive, or custom folders and watch real-time progress as Outlook organizes everything.",
+      "quote": "Run your Outlook rules in any folder for faster, smarter cleanup.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 22,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The release notes explicitly describe applying rules to Sent Items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Apply rules to Sent Items, Archive, or custom folders and watch real-time progress as Outlook organizes everything.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The release notes explicitly describe applying rules to Archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Apply rules to Sent Items, Archive, or custom folders and watch real-time progress as Outlook organizes everything.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The release notes explicitly describe applying rules to custom folders.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Apply rules to Sent Items, Archive, or custom folders and watch real-time progress as Outlook organizes everything.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The release-notes entry describes real-time progress during rule application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "watch real-time progress as Outlook organizes everything.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "The release notes do not identify that January entry as roadmap item 500395.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 500395 in the fetched Release notes for Outlook for Windows (new); no match. Read the January 9, 2026 entry: it describes rules and real-time progress without an item number or item-specific link.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "What's changing; Why it matters; Scope",
-      "type": "availability",
+      "type": "behaviour",
       "claim": "The release notes say their features roll out to all versions automatically.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
@@ -388,43 +322,109 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What's changing; Open questions",
+      "n": 28,
+      "where": "front matter: defaultState; summary; What's changing",
+      "type": "default",
+      "claim": "The progress display is on when users perform the described action, without a separate administrator enablement step.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When you choose “Run Rule Now” in Outlook, you’ll now see a visual progress indicator in both the message list and the rules page",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The indicator is an Outlook capability under the product's existing licensing model, rather than a separately identified entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "For example, a Business Standard or Business Premium plan provides access to a Microsoft 365 email address and the desktop versions of Outlook and other Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft's licensing page says using Outlook for Windows with a Microsoft 365 organisational address needs a plan including desktop Microsoft 365 apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing page says Frontline-licensed users are required to use web and mobile Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; rationale: cost",
       "type": "absence",
-      "claim": "The release notes do not identify their rules entry as roadmap item 500395.",
+      "claim": "Microsoft publishes no licence specific to this progress indicator.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 500395 in the fetched Release notes for Outlook for Windows (new), with no matches; read the January 9, 2026 entry and surrounding note. The entry does not identify a roadmap item.",
+      "quote": "Searched: \"new Outlook\" rules progress indicator pricing license charge; Outlook \"Run Rule Now\" \"progress\" indicator permissions licensing meter. Opened licensing-options and new Outlook release notes; they give product licensing but no indicator-specific entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter for this progress indicator.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook \"Run Rule Now\" \"progress\" indicator permissions licensing meter; \"new Outlook\" rules progress indicator pricing license charge. Opened licensing-options and new Outlook release notes; neither documents an indicator meter, and search found no relevant meter documentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge for this progress indicator.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" rules progress indicator pricing license charge; Outlook \"Run Rule Now\" \"progress\" indicator permissions licensing meter. Opened licensing-options and new Outlook release notes; no indicator-specific charge is stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Scope; Open questions",
-      "type": "availability",
-      "claim": "The release-notes page states that new Outlook for Windows is currently unavailable in Azure Government.",
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The existing Inbox Rules control is reached in Exchange admin center through Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "Outlook for Windows (new) is currently not available in Azure Government.",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "go to Roles > Outlook web app policies ... select the policy ... Features: Select Manage features ... Information management ... Inbox Rules: If set to Enabled, a user can create and edit custom rules in Outlook on the web and the new Outlook for Windows.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[0].governs; Risk assessment; Governance controls",
-      "type": "applicability",
-      "claim": "The Inbox Rules mailbox-policy setting controls whether users can create custom rules in Outlook on the web and new Outlook for Windows.",
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "Exchange PowerShell supports Set-OwaMailboxPolicy -Identity <policy name> -RulesEnabled $false to disable the policy's rules functionality.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
-      "quote": "Inbox Rules: If set to Enabled, a user can create and edit custom rules in Outlook on the web and the new Outlook for Windows.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The Identity parameter specifies the Outlook on the web mailbox policy that you want to modify. ... $false: Users can't view, create, or modify server-side rules in Outlook on the web.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "controls[0].governs; Risk assessment; Governance controls",
+      "where": "controls[0].governs; Risk assessment; Scope; Governance controls",
       "type": "applicability",
-      "claim": "The Inbox Rules mailbox-policy setting also controls editing custom rules in both clients.",
+      "claim": "The Inbox Rules mailbox-policy setting governs whether users can create custom rules in Outlook on the web and new Outlook for Windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
       "quote": "Inbox Rules: If set to Enabled, a user can create and edit custom rules in Outlook on the web and the new Outlook for Windows.",
@@ -433,9 +433,20 @@
     },
     {
       "n": 38,
-      "where": "controls[0].scope; controls[0].note; Scope",
+      "where": "controls[0].governs; Risk assessment; Governance controls",
       "type": "applicability",
-      "claim": "The existing control applies to users through their Outlook on the web mailbox policies.",
+      "claim": "The Inbox Rules mailbox-policy setting also governs whether users can edit custom rules in those clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+      "quote": "Inbox Rules: If set to Enabled, a user can create and edit custom rules in Outlook on the web and the new Outlook for Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].scope; controls[0].note; Scope; Governance guidance",
+      "type": "applicability",
+      "claim": "Mailbox policies apply the existing control to users of Outlook on the web and new Outlook for Windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
       "quote": "You can create mailbox policies to apply settings to users in Outlook on the web (formerly known as Outlook Web App) and the new Outlook for Windows.",
@@ -443,32 +454,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[0].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The Exchange admin center route is Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
-      "quote": "go to Roles > Outlook web app policies. ... select the policy ... Features: Select Manage features. ... Information management",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 40,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "Set-OwaMailboxPolicy -Identity <policy name> -RulesEnabled $false disables users' rules access through the specified mailbox policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
-      "quote": "The Identity parameter specifies the Outlook on the web mailbox policy that you want to modify. ... $false: Users can't view, create, or modify server-side rules in Outlook on the web.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
       "where": "controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "RulesEnabled is an existing rules-access control, not a control that selects the progress indicator's display.",
+      "claim": "The displayed setting controls rules functionality, not the progress indicator specifically.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
       "quote": "The RulesEnabled parameter specifies whether a user can view, create, or modify server-side rules in Outlook on the web.",
@@ -476,7 +465,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 41,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
       "claim": "Mailbox-policy changes might take up to 60 minutes to take effect.",
@@ -487,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Governance controls; Scope; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "The RulesEnabled reference concerns server-side rules and says false prevents users from viewing them.",
+      "n": 42,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "RulesEnabled controls whether users can view server-side rules in Outlook on the web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
       "quote": "$false: Users can't view, create, or modify server-side rules in Outlook on the web.",
@@ -498,10 +487,32 @@
       "fix": null
     },
     {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The RulesEnabled reference describes creating server-side rules in Outlook on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The RulesEnabled parameter specifies whether a user can view, create, or modify server-side rules in Outlook on the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 44,
       "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The RulesEnabled reference describes modifying server-side rules in Outlook on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The RulesEnabled parameter specifies whether a user can view, create, or modify server-side rules in Outlook on the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
       "type": "default",
-      "claim": "RulesEnabled defaults to true.",
+      "claim": "RulesEnabled defaults to $true.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
       "quote": "$true: Users can view, create, or modify server-side rules in Outlook on the web. This value is the default.",
@@ -509,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 46,
       "where": "Governance controls",
       "type": "role",
-      "claim": "Changing a mailbox policy requires the permissions referenced under Outlook on the web mailbox policies in Feature permissions in Exchange Online.",
+      "claim": "Modifying a mailbox policy requires assigned permissions identified by the Outlook on the web mailbox policies entry in Feature permissions in Exchange Online.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
       "quote": "You need to be assigned permissions before you can perform this procedure or procedures. For information on the permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
@@ -520,24 +531,13 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 47,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The roadmap description presents a visual progress indicator and describes no new data access.",
+      "claim": "The roadmap description does not describe new data access.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "When you choose “Run Rule Now” in Outlook, you’ll now see a visual progress indicator in both the message list and the rules page, showing that the rule is actively being applied.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft describes no new permission requirement for this progress indicator.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"new Outlook\" \"rules\" \"progress\" permissions sign-in account. Read the roadmap description, Release notes for Outlook for Windows (new), and the RulesEnabled reference; no indicator-specific permission change was found.",
+      "quote": "you’ll now see a visual progress indicator in both the message list and the rules page, showing that the rule is actively being applied.",
       "severity": null,
       "fix": null
     },
@@ -545,10 +545,10 @@
       "n": 48,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft describes no new sign-in behavior for this progress indicator.",
+      "claim": "Microsoft describes no new permission for this indicator.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"new Outlook\" \"rules\" \"progress\" permissions sign-in account. Read the roadmap description and Release notes for Outlook for Windows (new); no sign-in change associated with the indicator was found.",
+      "quote": "Searched: \"new Outlook\" rules progress indicator data access permissions sign-in account; Outlook \"Run Rule Now\" \"progress\" indicator permissions licensing meter. Read roadmap, release notes, licensing-options and mailbox-policy references; no new indicator permission described.",
       "severity": null,
       "fix": null
     },
@@ -556,15 +556,26 @@
       "n": 49,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft describes no new account behavior for this progress indicator.",
+      "claim": "Microsoft describes no new sign-in behaviour for this indicator.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"new Outlook\" \"rules\" \"progress\" permissions sign-in account. Read the roadmap description and Release notes for Outlook for Windows (new); no account-behavior change associated with the indicator was found.",
+      "quote": "Searched: \"new Outlook\" rules progress indicator data access permissions sign-in account. Read the roadmap, new Outlook release notes and licensing-options; results concern general account sign-in, not a new sign-in mechanism for this indicator.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft describes no new account behaviour for this indicator.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" rules progress indicator data access permissions sign-in account. Read the roadmap, new Outlook release notes and licensing-options; general account-policy results do not describe new account behaviour for this indicator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "Scope: Out of scope",
       "type": "record",
       "claim": "The roadmap item does not mention classic Outlook for Windows.",
@@ -573,10 +584,21 @@
       "quote": "Outlook: See progress when running rules manually in the new Outlook for Windows and Web",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Running a rule manually against a large mailbox can take a while.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" running rules large mailbox take time. Read the roadmap and new Outlook release notes: they describe progress, not execution duration. A Q&A answer discusses allowing time, but it is not authoritative product documentation for this feature.",
+      "severity": "major",
+      "fix": "Replace 'Running a rule by hand against a large mailbox can take a while' with 'The roadmap highlights progress feedback especially for large mailboxes'. In the impact rationale, remove 'where a run takes time'."
     }
   ],
   "precheck": {
-    "at": "2026-12-18T11:23:25.771Z",
+    "at": "2026-12-26T08:58:55.317Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -670,6 +692,12 @@
     },
     {
       "date": "2026-12-12",
+      "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-18",
       "status": "verified",
       "version": 3,
       "model": "gpt-6.1-sol"

@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
-  notes: "Using new Outlook for Windows with a work account needs a plan that includes the desktop versions of the Microsoft 365 apps; Business Basic gives web and mobile Outlook. Microsoft has published no licence or price specific to calendar conditional formatting."
+  notes: "In a single-account scenario, using new Outlook for Windows with a work account needs a plan that includes the desktop versions of the Microsoft 365 apps; Business Basic gives web and mobile Outlook. Secondary accounts added after a qualifying account can use plans without desktop apps. Microsoft has published no licence or price specific to calendar conditional formatting."
 audiences: ["m365-admin","change-adoption"]
 tags: ["outlook","new-outlook","outlook-calendar","user-experience","personalisation"]
 sources:
@@ -74,19 +74,23 @@ changes:
     note: "Corrected: replaced the statement that Microsoft Learn does not describe the feature with a Learn Q&A answer on calendar font-colour conditional formatting, keeping the planned behaviour attributed to the roadmap."
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 44 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-26"
+    note: "Corrected the licensing statements: the desktop-app licence requirement for new Outlook is now given as a single-account rule, and secondary accounts on plans without desktop apps, such as Business Basic or E1, are noted."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-26"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 43
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "78f10610dc163317d6be5f27ab2fc3dd"
+  contradicted: 0
+  attempts: 0
+  hash: "68c287188d3dd502b2cde760d936068e"
 ---
 
 ## What's changing
@@ -119,7 +123,7 @@ Microsoft Learn documents no setting that turns the feature off or limits it at 
 
 ## Cost and licensing
 
-**Licence.** Microsoft's page "Understand licensing in new Outlook for Windows" says that to use the Outlook for Windows desktop app, classic or new, with a Microsoft 365 organizational email address, you need a plan that includes the desktop versions of the Microsoft 365 apps. The same page says the Business Basic plan provides the web and mobile versions of Outlook. Calendar conditional formatting is an option inside new Outlook, so it comes under the licence the user already needs for that client.
+**Licence.** Microsoft's page "Understand licensing in new Outlook for Windows" says, for single-account scenarios, that to use the Outlook for Windows desktop app, classic or new, with a Microsoft 365 organizational email address, you need a plan that includes the desktop versions of the Microsoft 365 apps. The same page says the Business Basic plan provides the web and mobile versions of Outlook. In multiple-account scenarios, once an account with a qualifying desktop licence is added, secondary accounts can use plans without desktop apps, such as Business Basic or E1. Calendar conditional formatting is an option inside new Outlook, so it comes under the licence the user already needs for that client.
 
 **Meter.** Microsoft has published no licence, price or meter specific to calendar conditional formatting at the time of writing (December 2026).
 
@@ -128,7 +132,7 @@ Microsoft Learn documents no setting that turns the feature off or limits it at 
 ## Scope
 
 - **Users:** users of new Outlook, per the roadmap title. The record lists the Web platform.
-- **Licences:** a plan that includes the desktop Microsoft 365 apps for new Outlook for Windows. Microsoft's licensing page says users with a Microsoft 365 for frontline workers licence are required to use the web and mobile versions of Outlook.
+- **Licences:** a plan that includes the desktop Microsoft 365 apps for new Outlook for Windows in a single-account scenario; once an account with a qualifying licence is added, secondary accounts can use plans without desktop apps, such as Business Basic or E1. Microsoft's licensing page says users with a Microsoft 365 for frontline workers licence are required to use the web and mobile versions of Outlook.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists it.
 - **Release phase:** General Availability, target July CY2026, status In development.
 - **Roles:** Microsoft Learn documents no admin role or setting for this feature at the time of writing (December 2026).
@@ -169,12 +173,6 @@ Microsoft Learn documents no administrator control for calendar conditional form
 
 <!-- rationale
 risk: Low. The roadmap describes colour-coding rules that each user applies to events already on their own calendar; it describes no new data access, sharing or actions.
-cost: Low. The feature sits inside new Outlook, which Microsoft's licensing page ties to a plan with the Microsoft 365 desktop apps; no licence or meter specific to this feature is published, so the known cost is help-desk and communication time.
+cost: Low. The feature sits inside new Outlook, which Microsoft's licensing page ties, for a single account, to a plan with the Microsoft 365 desktop apps; no licence or meter specific to this feature is published, so the known cost is help-desk and communication time.
 impact: Low. The roadmap describes a user-applied formatting capability, but does not state its arrival default.
--->
-
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence; Scope: Licences; rationale: cost / licensing: Using new Outlook for Windows with a work account requires that account to have a plan including the desktop Microsoft 365 apps, without a secondary-account qualification. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: Qualify the desktop licensing statement in licensing.notes, Cost and licensing, Scope and the cost rationale as a single-account requirement. Add to the licensing paragraph: 'In multiple-account scenarios, once an account with a qualifying desktop licence is added, secondary accounts can use plans without desktop apps, such as Business Basic or E1.' Retain the included model and cite https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
 -->

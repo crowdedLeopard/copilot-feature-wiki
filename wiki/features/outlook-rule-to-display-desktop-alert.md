@@ -93,10 +93,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -199,8 +201,8 @@ cost: Low. It comes with the Outlook licence users already hold for new Outlook 
 impact: Low. Only users who build a rule with the new action notice it; existing rules and default notifications are not described as changing.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Clouds / record: Microsoft lists the same feature for Worldwide tenants under item 496141. | Found: "id": 496141; "title": "Outlook: Rule to display desktop alert"; "clouds": ["Worldwide (Standard Multi-Tenant)"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=496141 to sources with kind roadmap and title 'Microsoft 365 Roadmap: Outlook: Rule to display desktop alert'.
+- [supported, minor] What's changing; Scope: Clouds / record: Microsoft lists the same feature for Worldwide tenants under roadmap item 496141. | Found: "id": 496141; "title": "Outlook: Rule to display desktop alert"; "clouds": ["Worldwide (Standard Multi-Tenant)"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=496141 to sources with kind roadmap and title 'Microsoft 365 Roadmap: Outlook: Rule to display desktop alert'.
 -->

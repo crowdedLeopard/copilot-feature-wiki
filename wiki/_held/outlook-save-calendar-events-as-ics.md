@@ -86,18 +86,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-18"
+  status: "held"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 58
-  confirmed: 58
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "fcc76d6ba23b1933cbbc7dcdb901fde5"
 ---
 
@@ -182,4 +184,10 @@ Microsoft Learn documents no admin setting or Exchange Online PowerShell paramet
 risk: Low. A user saves a copy of an event they can already see; new Outlook already lets users export whole mailboxes, calendars included, to .pst files.
 cost: Low. The feature sits inside new Outlook for Windows, which needs a plan with the desktop apps; no separate charge is published, so the only cost is communication and support time.
 impact: Low. Users meet the option only when they choose to save an event; the roadmap describes no change to existing events or calendars.
+-->
+
+<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: OutlookDataFile NoExport; Data exposure / applicability: Setting OutlookDataFile to NoExport stops users exporting from a mailbox to a .pst file, without an account-scope qualification. | Found: The new Outlook for Windows only enforces the OutlookDataFile mailbox policy of the primary account. | Fix: Add to the existing NoExport description: 'New Outlook for Windows enforces the OutlookDataFile mailbox policy only for the primary account.' Cite https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management#disable-outlook-data-file-pst-support-in-the-new-outlook-for-windows. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management
 -->

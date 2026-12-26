@@ -78,15 +78,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -175,8 +177,8 @@ cost: Low. Microsoft publishes no charge or licence specific to the print option
 impact: Low. Only users who print calendar events notice the new options; nothing changes for anyone who does not print.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and licensing.notes; Cost and licensing / Licence / licensing: The licensing model is included, as an option inside the already licensed Outlook calendar product. | Found: To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps. | Fix: Keep licensing.model as included and retain the narrowly attributed Outlook on the web plan-table statement. Add https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options to sources and append to licensing.notes and the Licence paragraph: 'For single-account use of new Outlook for Windows with a Microsoft 365 organizational email address, Microsoft requires a plan that includes the desktop versions of the Microsoft 365 apps.' | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing / Licence / licensing: The licensing model is included, as a new printing option inside the licensed Outlook calendar product. | Found: To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps. | Fix: Keep licensing.model as included and the narrowly attributed Outlook on the web plan-table statement. Add https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options to sources. Append to licensing.notes and the Licence paragraph: 'For single-account use of new Outlook for Windows with a Microsoft 365 organizational email address, Microsoft requires a plan that includes the desktop versions of the Microsoft 365 apps.' | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
 -->
