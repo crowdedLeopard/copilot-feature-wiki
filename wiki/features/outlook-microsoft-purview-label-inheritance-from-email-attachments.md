@@ -96,15 +96,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -203,9 +205,9 @@ cost: Low. The only cost the sources show is admin time to set the label policy.
 impact: Medium. Outlook for Mac users in tenants that publish labels may see an email's label change when they attach labelled files, and recipients see any encryption the label applies.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] What's changing; Risk assessment / Autonomy & actions; Governance guidance / At rollout / behaviour: Inheritance does not replace a manually applied email label, even a lower priority label. | Found: When an email message has been manually labeled, that label won't be replaced by label inheritance from email attachments. | Fix: After the manual-label statement, add: "Microsoft's Australian Government label-policy guidance also says that, when both inheritance options are selected, an email with a manually applied label can receive a recommendation to increase its sensitivity to match its attachments." Cite https://learn.microsoft.com/compliance/anz/pspf-label-publishing#label-inheritance, which states: "In situations where a user has already applied a label, the second option comes into effect and recommend that the email's sensitivity is increased to match." | Source: https://learn.microsoft.com/purview/sensitivity-labels-office-apps
-- [supported, minor] Risk assessment / Security & identity; Governance controls / behaviour: Priority is a label-level order, not a label policy setting, and determines which attachment label wins. | Found: When you create your sensitivity labels in the Microsoft Purview portal, they appear in a list on the Labels page from Information Protection. In this list, the order of the labels is important because it sets their priority. | Fix: Add "Learn about sensitivity labels" at https://learn.microsoft.com/purview/sensitivity-labels#label-priority-order-matters to sources and cite it for the statement that label priority is a label-level setting. | Source: https://learn.microsoft.com/purview/sensitivity-labels
+- [supported, minor] Risk assessment / Security & identity; Governance controls / behaviour: Priority is a label-level order, not a label policy setting, and determines which attachment label wins. | Found: When you create your sensitivity labels in the Microsoft Purview portal, they appear in a list on the Labels page from Information Protection. In this list, the order of the labels is important because it sets their priority. | Fix: Add "Learn about sensitivity labels" at https://learn.microsoft.com/purview/sensitivity-labels#label-priority-order-matters to sources and cite it for the statement that label priority is a label-level setting. | Source: https://learn.microsoft.com/purview/sensitivity-labels#label-priority-order-matters
 -->

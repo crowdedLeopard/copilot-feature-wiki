@@ -85,15 +85,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 69 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 69
+  confirmed: 68
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -191,8 +193,8 @@ cost: Low. The feature is part of new Outlook for Windows, which needs a plan th
 impact: Low. Only users who keep calendars or contacts in .pst files, typically people moving from classic Outlook, will use or notice it.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing runs on its own. | Found: Searched: new Outlook PST import automatically user starts import calendars contacts. Read release-notes-outlook-new, policy-management and control-pst-use; these document user import but do not state a blanket absence of autonomous activity. | Fix: Remove 'Nothing runs on its own.' Retain 'the import is a step the user starts.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing runs on its own. | Found: Searched: new Outlook PST import automatically; new Outlook PST Import Start. Read release-notes-outlook-new, policy-management and control-pst-use. These document import and policies, not a blanket absence of autonomous activity. | Fix: Remove 'Nothing runs on its own.' Retain 'the import is a step the user starts.'
 -->

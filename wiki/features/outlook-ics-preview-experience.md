@@ -92,15 +92,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -198,9 +200,9 @@ cost: Low. Microsoft publishes no separate licence or meter for the preview; new
 impact: Low. Only users who import .ics files meet the preview, and only when they choose to import one.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls / admin-path: The Calendar control is reached through Exchange admin center > Roles > Outlook web app policies > policy > Features > Manage features > Time management > Calendar. | Found: In the EAC, go to Roles > Outlook web app policies. ... In the Details flyout that opens ... Features: Select Manage features. In the Edit features flyout ... Time management | Fix: Use 'Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Time management > Calendar'. The already-cited create-outlook-web-app-mailbox-policy article supplies Calendar under Time management. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
-- [supported, minor] controls[2].ui; Governance controls / admin-path: Mailbox-policy assignment is reached through Exchange admin center > Recipients > Mailboxes > mailbox > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy. | Found: In the Details flyout that opens, select Manage email apps settings under Email apps & mobile devices section. ... In the Manage settings for email apps flyout that opens ... Outlook web app mailbox policy | Fix: Use 'Recipients > Mailboxes > Manage mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Manage settings for email apps > Outlook web app mailbox policy' to include the omitted page and flyout headings. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy
+- [supported, minor] controls[1].ui; Governance controls / admin-path: The Calendar control is reached through Exchange admin center > Roles > Outlook web app policies > policy > Features > Manage features > Time management > Calendar. | Found: go to Roles > Outlook web app policies. ... In the Details flyout ... Features: Select Manage features. In the Edit features flyout ... Time management | Fix: Use 'Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Time management > Calendar'. The already-cited create-outlook-web-app-mailbox-policy article documents Calendar under Time management; retain both citations. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
+- [supported, minor] controls[2].ui; Governance controls / admin-path: Mailbox-policy assignment is reached through Exchange admin center > Recipients > Mailboxes > mailbox > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy. | Found: go to Recipients > Mailboxes. ... On the Manage mailboxes page ... In the Details flyout ... select Manage email apps settings under Email apps & mobile devices ... In the Manage settings for email apps flyout ... Outlook web app mailbox policy | Fix: Use 'Recipients > Mailboxes > Manage mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Manage settings for email apps > Outlook web app mailbox policy', including the documented page and flyout headings. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy
 -->

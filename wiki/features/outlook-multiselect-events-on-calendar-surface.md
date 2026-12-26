@@ -86,15 +86,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 50 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
+  claims: 47
+  confirmed: 46
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -183,9 +185,10 @@ cost: Low. It comes with Outlook under the Microsoft 365 or Office 365 licence a
 impact: Low. Only users who select several events at once in the new Outlook calendar notice it, and no source says the calendar's existing behaviour changes.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: release-notes snapshot / date: The briefing identifies December 4, 2026 as the latest release-notes entry at the time of writing. | Found: ## December 17, 2026 ... ## December 11, 2026 ... ## December 4, 2026 | Fix: Refresh the explicitly historical snapshot in the December 9 briefing, rather than treating it as a rollout-date error. Replace the sentence with: "The release notes for Outlook for Windows (new), checked on December 18, 2026 through their December 17, 2026 entry, do not list this feature." | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
-- [unsupported, minor] rationale: impact / behaviour: Only users who select several events at once in the new Outlook calendar notice the change. | Found: Searched: "Outlook" "multiselect" "calendar"; "new Outlook" "calendar" "multi-select" "cancellation". Read roadmap, release notes and search excerpts; none restricts effects to selecting users or excludes meeting attendees. | Fix: Replace the impact rationale with: "Low. The roadmap describes user-invoked bulk actions in the new Outlook calendar; it does not describe changes to existing calendar behaviour."
+- [supported, minor] What's changing: release-notes snapshot / date: The historical December 9 briefing identifies December 4, 2026 as the latest release-notes entry at its time of writing. | Found: ## December 17, 2026 ... ## December 11, 2026 ... ## December 4, 2026 ... ## November 20, 2026 | Fix: Refresh the historical snapshot, not the roadmap target. Replace the release-notes sentence with: "The release notes for Outlook for Windows (new), checked on December 26, 2026 through their December 17, 2026 entry, do not list this feature." | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
+- [supported, minor] controls[2].note; Governance controls table / default: The mailbox-access default is blank ($null), equivalent to $true. | Found: The default value for the OneWinNativeOutlookEnabled parameter on both cmdlets is blank ($null), which is equivalent to the value $true (users aren't restricted from accessing their work or school mailboxes using Outlook for Windows). | Fix: Append to the row note: "The Set-OwaMailboxPolicy reference describes $true as the default; both descriptions mean mailbox access is allowed." The already cited reference is https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy#-onewinnativeoutlookenabled. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook
+- [unsupported, minor] rationale: impact / behaviour: Only users who select several events at once in the new Outlook calendar notice the change. | Found: Searched: new Outlook multi-select calendar bulk delete cancellations shared delegated. Read roadmap, release notes and shared-calendar excerpts; none limits effects to selecting users or rules out effects noticed by meeting attendees. | Fix: Replace the impact rationale with: "Low. The roadmap describes user-invoked bulk actions in the new Outlook calendar; it does not describe changes to existing calendar behaviour."
 -->

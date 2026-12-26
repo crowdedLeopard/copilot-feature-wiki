@@ -61,15 +61,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 38 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-18"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 40
+  claims: 41
+  confirmed: 41
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -158,4 +160,11 @@ Microsoft Learn documents no administrator control for conditional formatting at
 risk: Low. The new conditions change how messages are highlighted in a user's own message list; the roadmap describes no new data access, sharing or action on messages.
 cost: Low. It comes with the licence new Outlook for Windows already needs; the only cost the sources show is help-desk and guidance time. No feature-specific licence or price is published.
 impact: Low. Only users who choose to build conditional formatting rules with the new conditions notice the change.
+-->
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: defaultState; summary; rationale: impact / default: The capability is user-opt-in: users choose and configure their formatting rules. | Found: Select **+ Add rule**. Enter a name for your rule. Under **Condition**, choose a condition and enter any required details. | Fix: Add 'Use Conditional formatting rules to change incoming messages in Outlook' at https://support.microsoft.com/en-us/office/use-conditional-formatting-rules-to-change-incoming-messages-in-outlook-4efbf993-fb00-4f2c-9a3f-78e64e4455ec to sources; cite it for user-created rules, Settings and display-only behaviour. Keep defaultState as user-opt-in. | Source: https://support.microsoft.com/en-us/office/use-conditional-formatting-rules-to-change-incoming-messages-in-outlook-4efbf993-fb00-4f2c-9a3f-78e64e4455ec
+- [supported, minor] front matter: licensing.model; Cost and licensing: Licence; rationale: cost / licensing: The licensing model is included under the licence already required for the Outlook client. | Found: a Business Standard or Business Premium plan provides access to a Microsoft 365 email address and the desktop versions of Outlook and other Microsoft 365 apps. | Fix: Keep model included. Add to licensing.notes and the Licence paragraph: 'Microsoft's conditional-formatting support article says it is only available to individuals using a work or school account with a qualifying Microsoft 365 subscription.' Cite https://support.microsoft.com/en-us/office/use-conditional-formatting-rules-to-change-incoming-messages-in-outlook-4efbf993-fb00-4f2c-9a3f-78e64e4455ec. Narrow 'no licence specific to these conditions' to 'no separate licence specific to the expanded conditions is published'; do not imply that personal-account client entitlement establishes feature eligibility. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
 -->

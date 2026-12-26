@@ -67,10 +67,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -167,8 +169,9 @@ cost: Low. Microsoft publishes no separate licence or meter for this feature. It
 impact: Low. Only people who move around the calendar with the keyboard in Month view will notice, chiefly users who rely on the keyboard for accessibility.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions: first bullet / admin-path: The user's Outlook on the web keyboard-shortcut setting is under Settings > General > Accessibility. | Found: In Outlook.com and the new Outlook on the web, select Settings > General > Accessibility. Under Keyboard shortcuts, select the option you want, and then select Save. | Fix: In the first Open questions bullet, replace 'Settings > General > Accessibility' with 'Settings > General > Accessibility > Keyboard shortcuts'. The existing path reaches the correct page but omits the section heading. | Source: https://support.microsoft.com/office/keyboard-shortcuts-for-outlook-3cdeb221-7ae5-4c1d-8c1d-9e63216c1efd
+- [supported, minor] controls[0].note; Governance controls: closing paragraph / applicability: The CalendarEnabled parameter is functional only in on-premises Exchange. | Found: ### -CalendarEnabled This parameter is functional only in on-premises Exchange. | Fix: In controls[0].note, the rendered table note and the closing paragraph, replace the CalendarEnabled sentence with: 'The Set-OwaMailboxPolicy reference says CalendarEnabled is functional only in on-premises Exchange, although Microsoft's Exchange Online policy guide shows it enabling calendar access. Neither page describes it as a switch for this keyboard behaviour.' Add https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties to sources; it states 'This example enables calendar access in the default mailbox policy' and shows Set-OwaMailboxPolicy -Identity Default -CalendarEnabled $true. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy
+- [supported, minor] Open questions: first bullet / admin-path: The Outlook on the web keyboard-shortcut setting is under Settings > General > Accessibility. | Found: In Outlook.com and the new Outlook on the web, select Settings > General > Accessibility. Under Keyboard shortcuts, select the option you want, and then select Save. | Fix: In the first Open questions bullet, replace 'Settings > General > Accessibility' with 'Settings > General > Accessibility > Keyboard shortcuts'. The missing section heading does not send users to the wrong page. | Source: https://support.microsoft.com/office/keyboard-shortcuts-for-outlook-3cdeb221-7ae5-4c1d-8c1d-9e63216c1efd
 -->

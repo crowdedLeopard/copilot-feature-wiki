@@ -3,7 +3,7 @@
   "roadmapId": 564913,
   "title": "Outlook: new Outlook for Windows for GCC High and DoD tenants",
   "status": "verified-with-gaps",
-  "date": "2026-12-18",
+  "date": "2026-12-26",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,40 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 80,
-    "confirmed": 79,
+    "claims": 84,
+    "confirmed": 83,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 4
   },
-  "summary": "The briefing passes: its sovereign-cloud setup, mailbox-access commands, default state and licensing are supported. Minor corrections should acknowledge conflicting toggle guidance, cite the deployment and pilot-targeting sources, and remove a feedback checklist item that has no controls-table row.",
+  "summary": "The roadmap details, sovereign-cloud setup, mailbox-access commands and licensing are supported. Minor corrections are needed to acknowledge conflicting toggle guidance, cite deployment and pilot-targeting documentation, and remove a feedback-review checklist item that has no controls-table row.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "This roadmap item makes new Outlook for Windows available for GCC High and DoD.",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "The new Microsoft Outlook for Windows will be available for US Government clouds (GCC-H and DoD sovereign environments).",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: status; What's changing",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap general-availability target is September CY2026.",
@@ -58,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is July CY2026.",
@@ -69,65 +58,98 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: clouds; Scope: Clouds",
+      "n": 4,
+      "where": "front matter: clouds; Scope",
       "type": "record",
-      "claim": "The roadmap lists GCC High and DoD clouds.",
+      "claim": "The roadmap lists GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\n    \"GCC High\",\n    \"DoD\"\n  ]",
+      "quote": "\"clouds\": [\"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "front matter: platforms; Scope: Platform",
+      "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The feature is for Windows desktop.",
+      "claim": "The release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"title\": \"Outlook: New Outlook for Windows for GCC-H and DoD\"; \"platforms\": [\"Desktop\"]",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "front matter: releasePhase",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "claim": "The roadmap says new Outlook for Windows will be available for US Government GCC-H and DoD sovereign environments.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Preview\"\n  ]",
+      "quote": "The new Microsoft Outlook for Windows will be available for US Government clouds (GCC-H and DoD sovereign environments).",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "summary; What's changing; rationale: risk",
-      "type": "default",
-      "claim": "New Outlook remains off by default in these sovereign environments.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-10-05T23:03:05.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
-      "quote": "New Outlook remains off by default, requires administrative action to enable supported sovereign environments, and does not automatically switch users from classic Outlook.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-10-05T23:03:05\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "The sovereign deployment is admin-opt-in because administrative action is required to enable it.",
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "New Outlook is a redesigned Outlook mail client for Windows.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
-      "quote": "New Outlook remains off by default, requires administrative action to enable supported sovereign environments, and does not automatically switch users from classic Outlook.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/start-users-new-outlook",
+      "quote": "The modern redesign of Outlook for Windows offers your business reduced ownership costs, quicker AI access, and streamlined IT management with a consistent user experience.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing; rationale: risk",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft describes progressive migration from classic Outlook to new Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/guide-product-availability",
+      "quote": "outlines the three progressive stages of migration: opt in, opt out, and cutover.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "title; summary; What's changing; Scope",
+      "type": "availability",
+      "claim": "GCC High and DoD organizations can use new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
+      "quote": "Organizations in both GCC-High and DoD can participate in the Public Preview using policies and by enabling specific devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk and impact",
       "type": "default",
-      "claim": "The sovereign preview does not automatically switch users from classic Outlook.",
+      "claim": "Sovereign-cloud new Outlook is admin-opt-in and remains off until administrative configuration enables it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "New Outlook remains off by default, requires administrative action to enable supported sovereign environments, and does not automatically switch users from classic Outlook.",
@@ -135,32 +157,32 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing",
+      "n": 13,
+      "where": "What's changing; rationale: risk",
       "type": "behaviour",
-      "claim": "New Outlook is a Windows redesign intended to replace classic Outlook through progressive migration stages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/guide-product-availability",
-      "quote": "This article provides a detailed timeline and roadmap for migrating to new Outlook for Windows, and outlines the three progressive stages of migration: opt in, opt out, and cutover.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Scope: Prerequisites; Governance controls",
-      "type": "behaviour",
-      "claim": "The client needs cloud configuration before it can discover the sovereign accounts.",
+      "claim": "New Outlook does not automatically switch GCC High and DoD users from classic Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
-      "quote": "These registry keys are required to point the new Outlook client to the correct sovereign cloud environment. If not set, new Outlook will default to the Worldwide end point and will not find your accounts.",
+      "quote": "New Outlook remains off by default, requires administrative action to enable supported sovereign environments, and does not automatically switch users from classic Outlook.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
+      "where": "What's changing; Why it matters; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Cloud selection is required for the client to connect to the correct sovereign environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
+      "quote": "These registry keys are required to point the new Outlook client to the correct sovereign cloud environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "What's changing; Why it matters; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Without cloud configuration, the client uses the Worldwide endpoint and will not find the sovereign accounts.",
+      "claim": "Without cloud selection, new Outlook defaults to the Worldwide endpoint and will not find sovereign accounts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "If not set, new Outlook will default to the Worldwide end point and will not find your accounts.",
@@ -168,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Scope: Clouds",
+      "n": 16,
+      "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "All accounts in one sovereign client must be in the same sovereign cloud.",
+      "claim": "All accounts in one client must belong to the same sovereign cloud.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "All accounts must be in the same sovereign cloud environment but not necessarily from the same tenant.",
@@ -179,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 17,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Accounts from multiple tenants in the same sovereign cloud can be added to one client.",
+      "claim": "Accounts from different tenants in the same sovereign cloud can be added to one client.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "All accounts must be in the same sovereign cloud environment but not necessarily from the same tenant.",
@@ -190,8 +212,8 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Scope: Clouds; Open questions",
+      "n": 18,
+      "where": "What's changing; Scope; Open questions",
       "type": "availability",
       "claim": "Mixing Worldwide, GCC High and DoD accounts in one client is not yet available.",
       "status": "supported",
@@ -201,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 19,
       "where": "What's changing",
       "type": "availability",
-      "claim": "The classic Outlook toggle was not available during the initial sovereign Public Preview.",
+      "claim": "The classic Outlook toggle was unavailable during the initial sovereign Public Preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "The classic Outlook toggle will not be available during the initial Public Preview, so users should not expect to access the Preview by toggling from classic Outlook.",
@@ -212,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 20,
       "where": "What's changing",
       "type": "date",
       "claim": "Learn expected the classic Outlook toggle to roll out in August 2026.",
@@ -223,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
       "where": "Scope: Toggle in classic Outlook; What's changing",
       "type": "availability",
       "claim": "The sovereign toggle guidance specifies Current Channel build 16.0.20225.20000 or later.",
@@ -231,11 +253,11 @@
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "The toggle to switch to new Outlook in classic Outlook will be shown to GCC-H and DoD users if all of the following conditions are satisfied: ... In Current Channel, for builds >= 16.0.20225.20000",
       "severity": "minor",
-      "fix": "After the toggle prerequisites, add: \"Microsoft's troubleshooting guidance differs: it says switching to new Outlook is unavailable on Windows computers that are or were part of a sovereign network.\" Cite https://learn.microsoft.com/troubleshoot/outlook/deployment/resolve-deployment-issues#sovereign-networks, which states: \"For Windows computers that are or were part of a sovereign network, the option of switching to the new Outlook isn't available.\""
+      "fix": "After the toggle prerequisites, add: \"Microsoft's troubleshooting guidance differs: for Windows computers that are or were part of a sovereign network, the option of switching to the new Outlook isn't available.\" Cite https://learn.microsoft.com/troubleshoot/outlook/deployment/resolve-deployment-issues#sovereign-networks and add it to sources."
     },
     {
-      "n": 20,
-      "where": "Scope: Toggle in classic Outlook; What's changing",
+      "n": 22,
+      "where": "Scope: Toggle in classic Outlook",
       "type": "availability",
       "claim": "The sovereign toggle guidance specifies Monthly Enterprise Channel build 16.0.20326.20000 or later.",
       "status": "supported",
@@ -245,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "What's changing; Scope: Toggle in classic Outlook",
-      "type": "availability",
-      "claim": "The sovereign toggle requires the cloud selection policy or registry value to be set.",
+      "type": "applicability",
+      "claim": "Sovereign toggle visibility requires the cloud selection policy or registry value to be set.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "New Outlook cloud selection policy is set, i.e. either the \"Select the cloud environment for the new Outlook application\" CPS/GPO policy or for the NewOutlookForWindowsCloudType registry value",
@@ -256,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "What's changing; Scope: Toggle in classic Outlook",
-      "type": "availability",
-      "claim": "All email accounts in the classic Outlook profile must belong to the selected cloud for the sovereign toggle.",
+      "type": "applicability",
+      "claim": "Toggle visibility requires all email accounts in the classic Outlook profile to belong to the selected cloud.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "All email accounts in the classic Outlook profile belong to the cloud selected with the policy",
@@ -267,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "What's changing; Scope: Toggle in classic Outlook",
-      "type": "availability",
-      "claim": "The signed-in Office user must belong to the selected cloud for the sovereign toggle.",
+      "type": "applicability",
+      "claim": "Toggle visibility requires the signed-in Office user to belong to the selected cloud.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "The signed-in Office user (File -> Office Account) belongs to the cloud selected with the policy",
@@ -278,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Governance guidance: After rollout; Open questions",
+      "n": 26,
+      "where": "What's changing; Open questions",
       "type": "availability",
-      "claim": "The Learn sovereign guidance still describes a Public Preview, unlike the Launched roadmap record.",
+      "claim": "The Learn sovereign-cloud guidance still describes a Public Preview, unlike the launched roadmap record.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "How to enable new Outlook for Windows Public Preview in DoD and GCC High",
@@ -289,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
       "where": "What's changing; Open questions",
       "type": "availability",
-      "claim": "The Government Cloud Channels release notes still say the Windows app is currently scoped to GCC.",
+      "claim": "The Government Cloud Channels release notes say new Outlook is currently scoped to GCC.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
       "quote": "Outlook for Windows (new) is currently scoped to GCC. However, many of the documented items may apply to the Outlook Web application as well, which explains the presence of GCC-High and DoD labels.",
@@ -300,8 +322,8 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Why it matters; Risk assessment: Change & support; Cost and licensing; rationale: cost",
+      "n": 28,
+      "where": "Why it matters; Risk assessment: Change & support; rationale: cost",
       "type": "behaviour",
       "claim": "COM add-ins are not supported in new Outlook.",
       "status": "supported",
@@ -311,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
       "where": "Why it matters; Cost and licensing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Learn recommends performing a COM add-in inventory during migration preparation.",
+      "claim": "Microsoft recommends a COM add-in inventory during preview migration preparation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "Recommended actions include identifying pre-migration work, performing COM add-in inventory, and working with CSAs through the process.",
@@ -322,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 30,
       "where": "Why it matters; Cost and licensing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Learn recommends transitioning from COM add-ins to web add-ins.",
+      "claim": "Microsoft recommends transitioning from COM add-ins to web add-ins.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "COM add-ins are not supported in the new Outlook and organizations should transition to web add-ins.",
@@ -333,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 31,
       "where": "Why it matters; Scope: Platform; rationale: impact",
       "type": "behaviour",
       "claim": "Learn says new Outlook is installed with Windows 11, so the app may already be installed.",
@@ -344,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 32,
       "where": "Why it matters; Scope: Platform",
       "type": "availability",
-      "claim": "The control page specifies preinstallation for Windows 11 builds later than 23H2.",
+      "claim": "The control-install page specifies preinstallation for Windows 11 builds later than 23H2.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "Windows 11 builds later than 23H2 have the new Outlook app preinstalled for all users.",
@@ -355,10 +377,21 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 33,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Having the app installed does not require cloud selection already to have been configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
+      "quote": "New Outlook is installed with Windows 11. ... If not set, new Outlook will default to the Worldwide end point and will not find your accounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "Scope: Platform",
       "type": "behaviour",
-      "claim": "New Outlook can be reinstalled using installer links on the deployment overview page.",
+      "claim": "New Outlook can be reinstalled using the deployment overview's installer links.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/deployment-new-outlook",
       "quote": "The new Outlook for Windows client installer is now available either from the Microsoft Store or the Office Content Delivery Network (CDN).",
@@ -366,10 +399,10 @@
       "fix": "Link \"deployment overview page\" to https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/deployment-new-outlook and add that URL to sources with the title \"Deployment overview for the new Outlook for Windows\"."
     },
     {
-      "n": 32,
+      "n": 35,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Set-OwaMailboxPolicy can restrict the organizational account domains that users add to new Outlook.",
+      "claim": "Set-OwaMailboxPolicy can restrict organizational account domains added to Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
       "quote": "The AllowedOrganizationAccountDomains parameter specifies domains where users can add work or school email accounts in Outlook (formerly known as the new Outlook for Windows).",
@@ -377,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 36,
       "where": "Risk assessment: Data exposure",
       "type": "command",
-      "claim": "Set-OwaMailboxPolicy example 6 allows fabrikam.com and contoso.com and blocks other organizational account domains.",
+      "claim": "Set-OwaMailboxPolicy example 6 permits fabrikam.com and contoso.com and blocks all other domains.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
       "quote": "This example sets the allowed organizational accounts to allow @fabrikam.com and @contoso.com accounts for the default mailbox policy in an Exchange Online Organization, allowing users to add accounts from those domains to Outlook, blocking all other domains.",
@@ -388,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 37,
       "where": "Risk assessment: Data exposure; controls[1].note; controls[2].note",
       "type": "applicability",
-      "claim": "Shared mailbox and public folder access is controlled by OWA mailbox policy settings, not CAS mailbox settings.",
+      "claim": "Shared mailbox and public folder access is controlled by OWA mailbox policies rather than CAS mailbox access settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
       "quote": "Access to shared mailboxes and public folders in Outlook for Windows is controlled by Outlook on the web mailbox policy settings, not CAS mailbox settings.",
@@ -399,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 38,
       "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
       "type": "applicability",
-      "claim": "Both the shared mailbox and the user accessing it need access to new Outlook.",
+      "claim": "Both a shared mailbox and the user accessing it need new Outlook access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "Note that both the shared mailbox and the user accessing the shared mailbox will need to have access to new Outlook.",
@@ -410,32 +443,54 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 39,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "Learn describes Conditional Access for new Outlook, including MFA, locations and organization-managed devices.",
+      "claim": "Microsoft names Conditional Access requiring multifactor authentication for new Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
-      "quote": "Requiring multifactor authentication for users; Blocking or granting access from specific locations; Blocking risky sign-in behaviors; Requiring organization-managed devices to be used",
+      "quote": "Conditional access to the new Outlook App ... Requiring multifactor authentication for users",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 40,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "OWA mailbox policies with ConditionalAccessPolicy can restrict capabilities such as attachments on noncompliant devices.",
+      "claim": "Microsoft names Conditional Access blocking or granting new Outlook access from specific locations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
-      "quote": "A more granular control can be offered by using OWA Mailbox Policies together with the ConditionalAccessPolicy parameter. For example, when users are on noncompliant devices, OWA mailbox policies limit their capabilities. For example, restricting attachments.",
+      "quote": "Conditional access to the new Outlook App ... Blocking or granting access from specific locations",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 41,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "Setting OWAEnabled to $false blocks access to the mailbox in new Outlook as well as Outlook for web.",
+      "claim": "Microsoft names Conditional Access requiring organization-managed devices for new Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
+      "quote": "Conditional access to the new Outlook App ... Requiring organization-managed devices to be used",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "OWA mailbox policies with ConditionalAccessPolicy offer finer restrictions, including attachments on noncompliant devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
+      "quote": "A more granular control can be offered by using OWA Mailbox Policies together with the ConditionalAccessPolicy parameter. ... when users are on noncompliant devices, OWA mailbox policies limit their capabilities. For example, restricting attachments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Setting OWAEnabled to false also blocks mailbox access in new Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/enable-new-outlook-if-outlook-web-is-blocked",
       "quote": "$false: Users can't open their mailboxes in Outlook for web or new Outlook for Windows. Other settings that apply to Outlook for web or new Outlook for Windows in the Set-CasMailbox cmdlet are ignored.",
@@ -443,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 44,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Learn recommends Conditional Access to block Outlook for web while allowing new Outlook.",
+      "claim": "Microsoft recommends Conditional Access instead of OWAEnabled when blocking Outlook on the web while allowing new Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/enable-new-outlook-if-outlook-web-is-blocked",
       "quote": "To prevent users from accessing Outlook for web while allowing access to new Outlook for Windows, admins should use Conditional Access policies.",
@@ -454,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 45,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Learn lists Copilot chat among the sovereign pilot scenarios to test.",
+      "claim": "Learn lists Copilot chat among the sovereign preview pilot scenarios.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "Use the Public Preview to validate workflows that matter to your organization. Focus on: ... Using Copilot chat.",
@@ -465,21 +520,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "New Outlook is included under qualifying desktop-app subscriptions rather than a separate feature add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
+      "n": 46,
       "where": "front matter: licensing.notes; Cost and licensing; Scope: Users",
       "type": "licensing",
-      "claim": "Using Outlook desktop with an organizational account requires a plan that includes Microsoft 365 desktop apps.",
+      "claim": "Using classic or new Outlook with a Microsoft 365 organizational email address requires a plan including desktop Microsoft 365 apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
@@ -487,7 +531,7 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 47,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "The licensing page lists Office 365 under Government among subscriptions including desktop apps.",
@@ -498,10 +542,21 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 48,
       "where": "front matter: licensing.notes; Cost and licensing; Scope: Users",
       "type": "licensing",
-      "claim": "Microsoft 365 frontline-licensed accounts cannot be added to new Outlook.",
+      "claim": "Once a qualifying desktop-app account is added, secondary accounts such as Business Basic or E1 can be added.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users",
+      "type": "licensing",
+      "claim": "Microsoft 365 accounts with frontline licenses cannot be added to new Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook? No.",
@@ -509,7 +564,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 50,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "New Outlook does not support device-based licensing.",
@@ -520,43 +575,54 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 51,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The supported accounts page describes a licensing error for accounts on SKUs without Outlook client licenses.",
+      "claim": "The supported-accounts page says accounts on SKUs without Outlook client licenses are unsupported and receive an error.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types",
-      "quote": "Accounts associated with SKUs that don't carry licenses for Outlook client apps are also not supported. If users attempt to add those accounts, they see an error:",
+      "quote": "Accounts associated with SKUs that don't carry licenses for Outlook client apps are also not supported. If users attempt to add those accounts, they see an error",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users",
+      "n": 52,
+      "where": "front matter: licensing.model; rationale: cost",
       "type": "licensing",
-      "claim": "After adding an account with a qualifying desktop-app license, secondary Business Basic or E1 accounts can be added.",
+      "claim": "New Outlook entitlement is included in the qualifying desktop-app license rather than requiring a separate new Outlook add-on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1.",
+      "quote": "If you add an account with a Business Standard license (or any account that includes a license for desktop apps), that license applies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Cost and licensing: Indirect costs; rationale: cost",
+      "n": 53,
+      "where": "Cost and licensing: Indirect costs",
       "type": "behaviour",
-      "claim": "Learn recommends migration preparation, user training and change management during the preview.",
+      "claim": "Microsoft recommends using the preview period for migration preparation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
-      "quote": "Use the Preview period to begin migration preparation. ... Ensure that you have a plan for user training and change management.",
+      "quote": "Use the Preview period to begin migration preparation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 54,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Microsoft recommends a plan for user training and change management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
+      "quote": "Ensure that you have a plan for user training and change management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "The access procedure requires permissions identified under Outlook on the web mailbox policies in Feature permissions in Exchange Online.",
+      "claim": "The access procedures require permissions identified by the Outlook on the web mailbox policies entry in Feature permissions in Exchange Online.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
       "quote": "You need to be assigned permissions before you can perform this procedure or procedures. To see what permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
@@ -564,10 +630,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[0].ui; Governance controls table",
+      "n": 56,
+      "where": "controls[0].ui; Governance controls: cloud selection row",
       "type": "admin-path",
-      "claim": "Cloud selection is configured in Microsoft 365 Apps admin center through Customization > Policy Management > Create > Policies > Select the cloud environment for the new Outlook application.",
+      "claim": "The cloud-selection route is Microsoft 365 Apps admin center > Customization > Policy Management > Create > Policies > Select the cloud environment for the new Outlook application.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "Under Customization, select Policy Management. ... Select Create. ... \"Select the cloud environment for the new Outlook application\" CPS/GPO policy",
@@ -575,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[0].api; What's changing; Governance controls table",
+      "n": 57,
+      "where": "controls[0].api; What's changing; Governance controls: cloud selection row",
       "type": "command",
-      "claim": "HKCU\\Software\\Microsoft\\office\\16.0\\outlook\\NewOutlookForWindowsCloudType uses DWORD 3 for GCC High and 4 for DoD.",
+      "claim": "HKCU\\Software\\Microsoft\\office\\16.0\\outlook NewOutlookForWindowsCloudType uses DWORD 3 for GCC High or 4 for DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "GCC High [HKEY_CURRENT_USER\\Software\\Microsoft\\office\\16.0\\outlook] \"NewOutlookForWindowsCloudType\"=dword:00000003 ... DoD [HKEY_CURRENT_USER\\Software\\Microsoft\\office\\16.0\\outlook] \"NewOutlookForWindowsCloudType\"=dword:00000004",
@@ -586,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[0].note; Scope: Prerequisites; Governance guidance: At rollout",
+      "n": 58,
+      "where": "controls[0].note; Scope; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "The GCC High Microsoft 365 Apps admin center is at config.office365.us.",
+      "claim": "GCC High administrators use config.office365.us for the Apps admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "Sign in to the Microsoft 365 App Admin Center: GCC High: https://config.office365.us",
@@ -597,54 +663,54 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[0].note; Scope: Prerequisites; Governance guidance: At rollout",
+      "n": 59,
+      "where": "controls[0].note; Scope; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "The DoD Microsoft 365 Apps admin center is at config.apps.mil.",
+      "claim": "DoD administrators use config.apps.mil for the Apps admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
-      "quote": "DoD: https://config.apps.mil",
+      "quote": "Sign in to the Microsoft 365 App Admin Center: ... DoD: https://config.apps.mil",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].note; What's changing; Scope: Prerequisites; Governance guidance: At rollout",
+      "n": 60,
+      "where": "controls[0].note; What's changing; Scope; Governance guidance: At rollout",
       "type": "applicability",
-      "claim": "Group Policy and direct registry configuration are documented alternatives to Cloud Policy for cloud selection.",
+      "claim": "Group Policy is a documented alternative to Cloud Policy for sovereign cloud selection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
-      "quote": "Preferred option: CPS (Cloud Policy Setting); Alternative option: GPO (Group Policy); Alternatively, you can use any other direct method your organization is currently using to set up Windows registry keys",
+      "quote": "Preferred option: CPS (Cloud Policy Setting) ... Alternative option: GPO (Group Policy)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[1].ui; Governance controls",
+      "n": 61,
+      "where": "controls[1].ui; Governance controls: mailbox-policy row",
       "type": "absence",
-      "claim": "Microsoft does not document an Exchange admin center UI for the policy-level OneWinNativeOutlookEnabled setting.",
+      "claim": "Microsoft does not document a UI setting for OneWinNativeOutlookEnabled on OWA mailbox policies.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneWinNativeOutlookEnabled Exchange admin center UI Set-CASMailbox Set-OwaMailboxPolicy; opened Enable or disable user access, View or modify policy properties, and Policy Management in new Outlook. No UI for this parameter was documented.",
+      "quote": "Searched: \"OneWinNativeOutlookEnabled\" \"mailbox policy\" \"admin center\" UI. Opened enable-disable-employee-access-new-outlook, policy-management and configure-outlook-web-app-mailbox-policy-properties; these document PowerShell, not a UI for this parameter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[1].api; Governance controls table",
+      "n": 62,
+      "where": "controls[1].api; Governance controls: mailbox-policy row",
       "type": "command",
-      "claim": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled $false disables new Outlook access for mailboxes using that policy.",
+      "claim": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled $false disables new Outlook access for mailboxes using the policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-      "quote": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled <$true | $false | $null>",
+      "quote": "To enable or disable access to mailboxes in Outlook for Windows in Outlook on the web mailbox policies, use the following syntax: Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled <$true | $false | $null>",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[1].note; Governance controls table",
+      "n": 63,
+      "where": "controls[1].note; Governance controls: mailbox-policy row",
       "type": "applicability",
-      "claim": "The OWA mailbox policy access setting affects both existing and future mailboxes with the policy.",
+      "claim": "The OWA mailbox policy access setting applies to existing and future mailboxes with that policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
       "quote": "The value you specify in the Outlook on the web mailbox policy affects all current and future mailboxes that have the policy applied to them.",
@@ -652,10 +718,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 64,
       "where": "controls[1].note; Governance controls",
       "type": "default",
-      "claim": "The default OneWinNativeOutlookEnabled value is blank, equivalent to $true.",
+      "claim": "OneWinNativeOutlookEnabled defaults to blank, equivalent to true.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
       "quote": "The default value for the OneWinNativeOutlookEnabled parameter on both cmdlets is blank ($null), which is equivalent to the value $true",
@@ -663,21 +729,21 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[2].ui; Governance controls",
+      "n": 65,
+      "where": "controls[2].ui; Governance controls: individual-mailbox row",
       "type": "absence",
-      "claim": "Microsoft does not document an admin UI for the individual-mailbox OneWinNativeOutlookEnabled setting.",
+      "claim": "Microsoft does not document a UI setting for OneWinNativeOutlookEnabled on an individual mailbox.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneWinNativeOutlookEnabled Exchange admin center UI Set-CASMailbox Set-OwaMailboxPolicy; opened Enable or disable user access, View or modify policy properties, and Policy Management in new Outlook. No individual-mailbox UI for this parameter was documented.",
+      "quote": "Searched: \"OneWinNativeOutlookEnabled\" \"Exchange admin center\" enable disable individual mailbox Outlook Windows. Read the access guide and Managing email apps search excerpts; the UI lists OWA and MAPI but not OneWinNativeOutlookEnabled.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[2].api; Governance controls table",
+      "n": 66,
+      "where": "controls[2].api; Governance controls: individual-mailbox row",
       "type": "command",
-      "claim": "Set-CASMailbox -Identity <MailboxIdentity> -OneWinNativeOutlookEnabled $false disables new Outlook access for the specified mailbox.",
+      "claim": "Set-CASMailbox -Identity <MailboxIdentity> -OneWinNativeOutlookEnabled $false disables an individual mailbox's new Outlook access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
       "quote": "This example disables Outlook for Windows for the specified user. Set-CASMailbox -Identity colin@contoso.onmicrosoft.com -OneWinNativeOutlookEnabled $false",
@@ -685,10 +751,10 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[2].note; Governance controls table",
+      "n": 67,
+      "where": "controls[2].note; Governance controls: individual-mailbox row",
       "type": "applicability",
-      "claim": "Set-CASMailbox provides access control for existing mailboxes only.",
+      "claim": "The per-mailbox access method governs existing mailboxes rather than future mailboxes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
       "quote": "Set-CasMailbox: Allows granular control for existing work or school mailboxes (individual mailboxes or multiple mailboxes).",
@@ -696,10 +762,21 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[3].ui; Governance controls table",
+      "n": 68,
+      "where": "Scope: Prerequisites; Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Sovereign setup also requires that Exchange Online mailbox access to new Outlook is not blocked.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
+      "quote": "Ensure that new Outlook can be used by the user. Your organization may have previously blocked access in your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[3].ui; Governance controls: toggle row",
       "type": "admin-path",
-      "claim": "The hide-toggle policy is reached in Microsoft 365 Apps admin center through Customization > Policy Management > Create > Hide the \"Try the new Outlook\" toggle in Outlook.",
+      "claim": "The hide-toggle route is Microsoft 365 Apps admin center > Customization > Policy Management > Create > Hide the \"Try the new Outlook\" toggle in Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "Under Customization, select Policy Management. ... Select Create. ... Search for the Hide the \"Try the new Outlook\" toggle in Outlook policy, and then enable it.",
@@ -707,21 +784,21 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[3].api; controls[3].note; Governance controls table",
+      "n": 70,
+      "where": "controls[3].api; Governance controls: toggle row",
       "type": "command",
-      "claim": "HKCU\\Software\\Microsoft\\Office\\16.0\\Outlook\\Options\\General\\HideNewOutlookToggle uses DWORD 1 to hide and 0 to show the toggle.",
+      "claim": "HKCU\\Software\\Microsoft\\Office\\16.0\\Outlook\\Options\\General HideNewOutlookToggle DWORD 1 hides the classic Outlook toggle.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-      "quote": "Hide the Try the new Outlook toggle in classic Outlook: ... [HKEY_CURRENT_USER\\Software\\Microsoft\\Office\\16.0\\Outlook\\Options\\General] \"HideNewOutlookToggle\"=dword:00000001",
+      "quote": "Hide the Try the new Outlook toggle in classic Outlook: [HKEY_CURRENT_USER\\Software\\Microsoft\\Office\\16.0\\Outlook\\Options\\General] \"HideNewOutlookToggle\"=dword:00000001",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
+      "n": 71,
       "where": "controls[3].note; Governance controls",
       "type": "applicability",
-      "claim": "Hiding the classic Outlook toggle does not block a mailbox from being added to new Outlook.",
+      "claim": "Hiding the toggle does not prevent adding a mailbox to new Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
       "quote": "While this policy hides the toggle within the application, it doesn't block the mailbox from being added to the new Outlook for Windows.",
@@ -729,21 +806,10 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[3].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "The control-install page prints an inconsistent zero-valued registry example for hiding the toggle.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
-      "quote": "Alternatively, you can use the following Windows registry key to hide the Try the new Outlook toggle: ... \"HideNewOutlookToggle\"=dword:00000000",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
+      "n": 72,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "OneWinNativeOutlookEnabled does not control toggle visibility in classic Outlook.",
+      "claim": "The mailbox-access setting does not hide the classic Outlook toggle.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
       "quote": "The OneWinNativeOutlookEnabled parameter on the Set-CASMailbox or Set-OwaMailboxPolicy cmdlets doesn't affect the availability of the Try the new Outlook toggle in classic Outlook.",
@@ -751,10 +817,32 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 73,
+      "where": "controls[3].note; Governance controls: toggle row",
+      "type": "command",
+      "claim": "The Exchange access guide documents DWORD 0 to show the toggle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "Show the Try the new Outlook toggle in classic Outlook: ... \"HideNewOutlookToggle\"=dword:00000000",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "controls[3].note; Governance controls: toggle row",
+      "type": "behaviour",
+      "claim": "The control-install page also prints an inconsistent DWORD 0 hide example.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
+      "quote": "Alternatively, you can use the following Windows registry key to hide the Try the new Outlook toggle: ... \"HideNewOutlookToggle\"=dword:00000000",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Learn calls the Exchange mailbox policy the final block regardless of how users acquire the app.",
+      "claim": "Microsoft calls the Exchange mailbox policy the final block because it prevents work-mailbox use regardless of how the app was acquired.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "This policy serves as the final block, making sure that users can't use their work or school accounts even if they have the app on their device.",
@@ -762,10 +850,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 76,
       "where": "Governance guidance: Before rollout",
       "type": "command",
-      "claim": "Get-OwaMailboxPolicy can be used to inspect OWA mailbox policy settings, including new Outlook access.",
+      "claim": "Get-OwaMailboxPolicy can be used to inspect OWA mailbox policies and their access setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
       "quote": "This example retrieves detailed information for the policy named \"Executives\". Get-OwaMailboxPolicy -Identity Executives",
@@ -773,10 +861,10 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 77,
       "where": "Governance guidance: Before rollout",
       "type": "command",
-      "claim": "Get-CASMailbox can inspect the individual mailbox's OneWinNativeOutlookEnabled setting.",
+      "claim": "Get-CASMailbox can be used to inspect OneWinNativeOutlookEnabled on pilot mailboxes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
       "quote": "Get-CASMailbox -Identity <MailboxIdentity> | Format-List Name,OneWinNativeOutlookEnabled",
@@ -784,21 +872,10 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Learn recommends testing realistic scenarios including sizable mailboxes, shared mailboxes and delegate workflows.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
-      "quote": "We recommend starting with a test tenant that can exercise realistic scenarios, including sizable mailboxes, shared mailboxes, calendar workflows, attachments, Teams-integrated flows, People, Settings, and Copilot chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
+      "n": 78,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Learn recommends running classic Outlook and new Outlook side by side during preview and adoption.",
+      "claim": "Microsoft recommends running classic Outlook and new Outlook side by side during preview and adoption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "During the Preview and throughout your adoption process, we recommend users run classic Outlook and new Outlook side-by-side to maintain productivity.",
@@ -806,54 +883,43 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Learn directs pilot users to submit in-app feedback for product issues.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
-      "quote": "Feature not functioning correctly — Submit in-app feedback when you encounter product issues.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
+      "n": 79,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "In-app product feedback is available to administrators in the Microsoft 365 admin center.",
+      "claim": "Microsoft recommends collecting reasons users return to classic Outlook and checking missing functionality against roadmap and feature-comparison resources.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
-      "quote": "This collects user verbatims that are available in the Microsoft 365 admin center for you and to the Outlook team.",
+      "quote": "when they return to classic Outlook, capture why they needed to do so. ... validate it against roadmap, release notes, and feature comparison resources to see if it is in development or rolling out.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
-      "where": "Governance guidance: After rollout",
+      "n": 80,
+      "where": "Governance guidance: At rollout and After rollout",
       "type": "behaviour",
-      "claim": "Learn recommends capturing why pilot users return to classic Outlook and checking unmet needs against roadmap and feature resources.",
+      "claim": "In-app feedback is available to administrators in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
-      "quote": "Ask pilot users to stay in the new Outlook as much as possible, and when they return to classic Outlook, capture why they needed to do so.",
+      "quote": "Submit in-app feedback when you encounter product issues. This collects user verbatims that are available in the Microsoft 365 admin center for you and to the Outlook team.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
+      "n": 81,
       "where": "Governance controls",
       "type": "command",
-      "claim": "The control page documents removal of the preinstalled app with Remove-AppxProvisionedPackage.",
+      "claim": "Learn documents removing the preinstalled new Outlook package with Remove-AppxProvisionedPackage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
-      "quote": "Remove-AppxProvisionedPackage -AllUsers -Online -PackageName (Get-AppxPackage Microsoft.OutlookForWindows).PackageFullName",
+      "quote": "To remove the app package, run the Remove-AppxProvisionedPackage cmdlet by using the PackageName parameter value, Microsoft.OutlookForWindows.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 76,
+      "n": 82,
       "where": "rationale: impact; Governance guidance: At rollout",
       "type": "applicability",
-      "claim": "Administrators can target cloud policy configuration to a pilot group.",
+      "claim": "Administrators can target Cloud Policy configuration to a pilot group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
@@ -861,52 +927,30 @@
       "fix": "Add https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy to sources with the title \"Overview of Cloud Policy service for Microsoft 365\" to support targeting the configuration to a pilot group."
     },
     {
-      "n": 77,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "New Outlook opens Exchange Online work or school mailboxes in the configured cloud.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types",
-      "quote": "The new Outlook for Windows supports the following account types: Microsoft 365 work and school accounts (Exchange Online)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
+      "n": 83,
       "where": "Governance guidance: After rollout; Governance controls",
       "type": "consistency",
-      "claim": "The checklist instructs administrators to review feedback, but the controls table has no feedback-review row.",
+      "claim": "The feedback-review checklist item names a control that is missing from the controls table.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Review in-app feedback in the Microsoft 365 admin center. ... The controls table covers cloud selection, OWA mailbox policy access, individual mailbox access and toggle visibility, not feedback review.",
+      "quote": "Review in-app feedback in the Microsoft 365 admin center. ... The controls table covers cloud selection, mailbox-policy access, individual mailbox access and toggle visibility, not feedback review.",
       "severity": "minor",
       "fix": "Remove the After rollout checklist item \"Review in-app feedback in the Microsoft 365 admin center\"; it names a control without a corresponding controls row."
     },
     {
-      "n": 79,
+      "n": 84,
       "where": "Open questions: hide-toggle policy",
       "type": "admin-path",
-      "claim": "Learn's hide-toggle policy instructions give the worldwide Microsoft 365 Apps admin center address.",
+      "claim": "Learn gives the worldwide Apps admin center address in its hide-toggle policy instructions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
       "quote": "Sign in to the Microsoft 365 Apps admin center (https://config.office.com).",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 80,
-      "where": "Open questions: mixed-cloud accounts",
-      "type": "behaviour",
-      "claim": "Learn says the roadmap will be updated when an estimated availability date for multi-environment account support exists.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install",
-      "quote": "The roadmap will be updated when we have an estimated availability date.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-18T14:23:51.934Z",
+    "at": "2026-12-26T08:06:21.137Z",
     "summary": {
       "links": 13,
       "unreachable": 0,
@@ -1079,6 +1123,12 @@
     },
     {
       "date": "2026-12-16",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-18",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

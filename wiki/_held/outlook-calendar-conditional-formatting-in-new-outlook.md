@@ -40,6 +40,9 @@ sources:
   - title: "Set-MailboxCalendarConfiguration"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps"
     kind: "learn"
+  - title: "In the new outlook, how can I create conditional formatting so the background color of appointments are different colors, depending on different words?"
+    url: "https://learn.microsoft.com/answers/a/12223327"
+    kind: "learn"
 videos: []
 related: ["outlook-instantly-find-rules-quick-steps-and-more-by-name"]
 controls:
@@ -50,7 +53,7 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (December 2026)."
 confidence: "low"
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-26"
 roadmapModified: "2026-05-20T23:15:13"
 changes:
   - date: "2026-12-09"
@@ -67,24 +70,28 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-26"
+    note: "Corrected: replaced the statement that Microsoft Learn does not describe the feature with a Learn Q&A answer on calendar font-colour conditional formatting, keeping the planned behaviour attributed to the roadmap."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 44 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-26"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 44
+  confirmed: 43
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "c38c33d9f5397acd4887609b5a0bab59"
+  attempts: 2
+  hash: "78f10610dc163317d6be5f27ab2fc3dd"
 ---
 
 ## What's changing
 
-Microsoft plans to let users of new Outlook apply basic conditional formatting rules to their calendar, so that events and appointments are colour-coded according to details such as sender, location and attendees. Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description.
+Microsoft plans to let users of new Outlook apply basic conditional formatting rules to their calendar, so that events and appointments are colour-coded according to details such as sender, location and attendees. The roadmap record still lists this item as In development. A Microsoft External Staff moderator's [Learn Q&A answer](https://learn.microsoft.com/answers/a/12223327) dated 5 September 2025 describes calendar font-colour conditional formatting as supported, but says keyword-based appointment background colouring is not supported; that answer does not establish this roadmap item's rollout.
 
 The roadmap item describes rules that users apply themselves. It does not say which conditions beyond sender, location and attendees are offered, which formatting choices there are, or how rules treat shared and delegate calendars. The release notes for Outlook for Windows (new) record, under April 17, 2026, that "Conditional formatting now includes additional conditions and formatting options in Settings"; that entry does not mention the calendar, and the release notes up to December 4, 2026 list no calendar conditional formatting entry.
 
@@ -169,5 +176,5 @@ impact: Low. The roadmap describes a user-applied formatting capability, but doe
 <!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: first paragraph / absence: Microsoft Learn does not describe calendar conditional formatting in new Outlook yet. | Found: At this time, the new Outlook supports conditional formatting for font color in calendar appointments. This means you can change how the text appears (such as making it bold or changing its color) based on certain conditions like keywords in the subject or location. | Fix: Replace the sentence with: 'The roadmap record still lists this item as In development. A Microsoft External Staff moderator's Learn Q&A answer dated 5 September 2025 describes calendar font-colour conditional formatting as supported, but says keyword-based appointment background colouring is not supported; that answer does not establish this roadmap item's rollout.' Cite https://learn.microsoft.com/answers/a/12223327. Keep the following behaviour attributed to the roadmap rather than treating the Q&A answer as a release announcement. | Source: https://learn.microsoft.com/answers/a/12223327
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence; Scope: Licences; rationale: cost / licensing: Using new Outlook for Windows with a work account requires that account to have a plan including the desktop Microsoft 365 apps, without a secondary-account qualification. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: Qualify the desktop licensing statement in licensing.notes, Cost and licensing, Scope and the cost rationale as a single-account requirement. Add to the licensing paragraph: 'In multiple-account scenarios, once an account with a qualifying desktop licence is added, secondary accounts can use plans without desktop apps, such as Business Basic or E1.' Retain the included model and cite https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
 -->

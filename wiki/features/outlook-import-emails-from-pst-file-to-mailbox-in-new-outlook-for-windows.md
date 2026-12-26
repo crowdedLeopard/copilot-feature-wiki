@@ -106,15 +106,17 @@ changes:
     note: "Corrected the Scope users bullet: new Outlook needs a desktop-app licence on at least one added account, and secondary accounts can have plans without desktop apps such as Business Basic or E1. Dropped 'local' from the risk rationale."
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0

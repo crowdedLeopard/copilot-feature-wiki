@@ -113,15 +113,17 @@ changes:
     note: "Corrected: release notes for new Outlook for Windows list multi-mailbox search from December 17, 2026; summary and the first open question updated to match."
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-18"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -220,4 +222,10 @@ Microsoft Learn documents no admin setting for multi-account search itself at th
 risk: Low. The roadmap item describes combining search results from mailboxes into one list; it names no new permission, data source or sharing.
 cost: Low. Outlook on the web comes with every Exchange Online plan in Microsoft's service description; the only known cost is admin time and user communication. No licence specific to this feature is published.
 impact: Medium. People who work across more than one mailbox, such as shared-mailbox teams and delegates, will notice; single-mailbox users are unlikely to.
+-->
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: The service description says user subscriptions are not required for shared mailboxes. | Found: User subscriptions are not required for conference rooms and shared mailboxes. | Fix: Qualify both occurrences with: 'Shared mailboxes do not require a separate licence for basic delegated access; larger mailboxes, increased archive storage, litigation hold and advanced features have documented licensing exceptions.' Cite https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes, which states the 50 GB unlicensed limit and the additional-licence scenarios. Keep the statement that no licence specific to multi-account search is published. | Source: https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description
 -->
