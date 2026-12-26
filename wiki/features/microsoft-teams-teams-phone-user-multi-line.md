@@ -95,15 +95,17 @@ changes:
     note: "Corrected the Teams PowerShell module version: alternate-line assignment arrived in 7.6.0, but the -TelephoneNumber and -NumberType names shown here need 7.9.0 or later (or 7.8.1-preview)."
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 99 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 95
+  claims: 99
+  confirmed: 99
   unconfirmed: 0
   contradicted: 0
   attempts: 0

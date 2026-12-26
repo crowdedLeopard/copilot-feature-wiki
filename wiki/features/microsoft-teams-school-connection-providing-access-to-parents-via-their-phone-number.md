@@ -85,15 +85,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 66
+  claims: 69
+  confirmed: 67
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -197,9 +199,10 @@ cost: Low. The only cost the sources show is admin time to check parent contact 
 impact: Medium. Parents and guardians of students at schools that use School Connection notice it, along with the school IT staff who keep their contact details.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist instruction to check School Connection enablement is represented in the controls table. | Found: Checklist: 'confirm with the Teams administrator whether it is enabled in the Teams admin center.' Table rows: parent and guardian contacts written to student records; whether educators can update parents' contact information. | Fix: Remove 'and confirm with the Teams administrator whether it is enabled in the Teams admin center' from the first Before rollout bullet. Preserve the existing explanatory prose about School Connection enablement; do not add a controls row.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instruction to review parent-contact approval requests is represented in the controls table. | Found: Checklist: 'Review approval requests for parent contact changes in the Approvals app promptly'. Table rows: parent and guardian contacts written to student records; whether educators can update parents' contact information. | Fix: Remove the After rollout bullet beginning 'Review approval requests for parent contact changes in the Approvals app promptly'. Preserve the existing explanatory prose about Approvals; do not add a controls row.
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing: Licence; rationale: cost / licensing: School Connection-specific licensing is not published and the briefing therefore reports its licensing model as unknown. | Found: Assign licenses to user accounts for access to Microsoft 365 services, including Teams. ... Microsoft Teams is part of the free Microsoft 365 A1 for Students SKU. | Fix: Set licensing.model to included for the school's existing Teams entitlement. Add to licensing.notes and the Licence bullet: 'The school follows existing Teams licensing: Microsoft Teams is part of the free Microsoft 365 A1 for Students SKU. Microsoft has not published a School Connection-specific entitlement or a parent licensing requirement.' Cite https://learn.microsoft.com/microsoftteams/teams-edu-licensing. Preserve the SDS licence requirement and the rationale that no feature-specific licensing is published. | Source: https://learn.microsoft.com/microsoftteams/teams-edu-licensing
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist instruction to check School Connection enablement is represented in the controls table. | Found: Checklist: 'confirm with the Teams administrator whether it is enabled in the Teams admin center.' Table: parent contacts written to student records; whether educators can update parent contact information. | Fix: Remove 'and confirm with the Teams administrator whether it is enabled in the Teams admin center' from the first Before rollout bullet. Preserve the explanatory prose about School Connection enablement; do not add a controls row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instruction to review parent-contact approval requests is represented in the controls table. | Found: Checklist: 'Review approval requests for parent contact changes in the Approvals app promptly'. Table: parent contacts written to student records; whether educators can update parent contact information. | Fix: Remove the After rollout bullet beginning 'Review approval requests for parent contact changes in the Approvals app promptly'. Preserve the explanatory prose about Approvals; do not add a controls row.
 -->

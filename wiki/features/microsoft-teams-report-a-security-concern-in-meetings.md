@@ -140,15 +140,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 108 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 93
-  confirmed: 93
+  claims: 102
+  confirmed: 102
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -270,8 +272,8 @@ cost: Low. Microsoft's pages tie meeting reporting to Defender for Office 365 Pl
 impact: High. Microsoft's notice says the capability is enabled by default, so eligible users on supported clients see Report a concern in meetings without any admin action; reporting needs an online Teams mailbox.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].scope / applicability: The reported-item destination policy is tenant-scoped. | Found: The Identity parameter specifies the report submission policy that you want to modify. The only available policy is named DefaultReportSubmissionPolicy. | Fix: Add https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy to sources; its Identity parameter documents the single DefaultReportSubmissionPolicy for the organization. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy
+- [supported, minor] controls[1].scope / applicability: The reporting destination policy is tenant-scoped. | Found: The Identity parameter specifies the report submission policy that you want to modify. The only available policy is named DefaultReportSubmissionPolicy. | Fix: Add https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy to sources; its Identity description establishes the single organization-wide DefaultReportSubmissionPolicy. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy
 -->

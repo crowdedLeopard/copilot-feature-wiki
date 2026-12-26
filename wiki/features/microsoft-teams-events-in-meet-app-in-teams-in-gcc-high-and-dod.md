@@ -40,6 +40,12 @@ sources:
   - title: "Manage apps in the Microsoft Teams admin center"
     url: "https://learn.microsoft.com/microsoftteams/manage-apps"
     kind: "learn"
+  - title: "Discover events in the Microsoft Teams Events app"
+    url: "https://support.microsoft.com/teams/meetings-events/events-app-discover-events"
+    kind: "docs"
+  - title: "Publicize an event in the Microsoft Team Events app"
+    url: "https://support.microsoft.com/teams/meetings-events/publicize-events-teams-app"
+    kind: "docs"
   - title: "Microsoft 365 Roadmap item 571390"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=571390"
     kind: "roadmap"
@@ -92,7 +98,7 @@ controls:
     note: "Default Everyone."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-18"
+updated: "2026-12-26"
 roadmapModified: "2026-11-12T01:50:56"
 changes:
   - date: "2026-12-04"
@@ -117,19 +123,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-26"
+    note: "Corrected event discovery: Microsoft documents what Discover shows, who sees restricted events, and the organiser's Allow attendees to discover the event toggle; removed the answered open question."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-26"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 55
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "3c3c14f8a213d4ff44bcfbb8e386c7af"
+  contradicted: 0
+  attempts: 0
+  hash: "7b87c1e601be7110a42c81cfd6df3a26"
 ---
 
 ## What's changing
@@ -144,14 +154,15 @@ The roadmap record lists the item as Rolling out, General Availability, with a t
 
 ## Why it matters
 
-Every Teams user gets the renamed app, so the first effect is on support: users looking for Meet will find Events, and organisers will find one creation flow in place of separate webinar and town hall choices. The second effect is on exposure. A view that lists events from across the organisation makes events more visible to colleagues, and Microsoft Learn does not yet say which events appear there or to whom.
+Every Teams user gets the renamed app, so the first effect is on support: users looking for Meet will find Events, and organisers will find one creation flow in place of separate webinar and town hall choices. The second effect is on exposure. A view that lists events from across the organisation makes events more visible to colleagues. Microsoft [documents](https://support.microsoft.com/teams/meetings-events/events-app-discover-events) that Discover shows invited events and new events open for registration; for events restricted to specific people or groups, only invited people see the event in Discover.
 
 If nobody acts, the app arrives for all users, and whatever the events policies already allow carries on. On a policy left at its defaults, both event types can be created and both attendance settings are Everyone, which lets anonymous and external users register and join. Check those settings before users start creating events from the new app.
 
 ## Risk assessment
 
 **Data exposure**
-- The Events app adds a place to discover events across the organisation. Microsoft Learn does not describe which events are listed or whether organisers can keep an event out of discovery, so agree with event owners what may be titled and described in events until Microsoft documents it.
+- The Events app adds a place to discover events across the organisation. Microsoft [documents](https://support.microsoft.com/teams/meetings-events/events-app-discover-events) that Discover shows invited events and new events open for registration, and that the app lets users track registered or invited events and view available past recordings.
+- Organisers control whether an event is surfaced in Discover using Events > Manage > Published > event > Share > **Allow attendees to discover the event**. Microsoft [documents](https://support.microsoft.com/teams/meetings-events/publicize-events-teams-app) discovery for public and in-org events; for events restricted to specific people or groups, only invited people see the event in Discover. Organisers, co-organisers, presenters and invited attendees always see event details regardless of the discovery toggle.
 - With **Who can attend events up to 1k attendees** set to **Everyone** (the default), the cmdlet reference says in-tenant, guest, federated and anonymous users can register and join. Set it to an in-organisation value where public events are not wanted.
 
 **Security & identity**
@@ -193,7 +204,7 @@ If nobody acts, the app arrives for all users, and whatever the events policies 
 - Brief the helpdesk that turning an events toggle Off after an event is scheduled stops the organiser running or starting that event.
 
 ### After rollout
-- Review what appears in the Events app's discovery view for an ordinary user, and raise with event owners any event whose title or description should not be visible across the organisation.
+- Review what appears in the Events app's discovery view for an ordinary user, and raise with event owners any event that should not be surfaced in Discover.
 - Watch Message center and the Plan for Teams events page for GCC High and DoD details on event discovery.
 
 ## Governance controls
@@ -214,7 +225,6 @@ These are the existing Teams events policy settings. Learn states that the exist
 
 ## Open questions
 
-- Which events does the Events app list for discovery, to whom, and can an organiser keep an event out of it? Watch the Plan for Teams events page.
 - Can administrators hide or block the Events app for some users, as they can for other Teams apps under Manage apps?
 - Which GCC High and DoD licences count as foundational or advanced for Teams events, and so set organisers' attendee limits? Watch the Teams events licensing overview.
 - Does the single creation flow described on Learn ship in GCC High and DoD in the same form as in commercial tenants? Watch Message center.
@@ -225,12 +235,9 @@ cost: Low. Microsoft's events licensing overview says eligible Teams licences in
 impact: High. The Events app is preinstalled for all Teams users, so everyone sees the Meet app renamed and the new discovery view.
 -->
 
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Risk assessment: Data exposure; Open questions / absence: Microsoft has not documented which events appear in the Events app discovery view. | Found: Using the Discover tab, browse events you’re invited to, find new ones that are open for registration, and stay connected to events you care about, all from within Teams. | Fix: Replace the statements that event discovery is undocumented with: "Microsoft documents that Discover shows invited events and new events open for registration, and lets users track registered or invited events and view available past recordings." Cite and add https://support.microsoft.com/teams/meetings-events/events-app-discover-events to sources. Remove the corresponding answered part of the first Open questions bullet. | Source: https://support.microsoft.com/teams/meetings-events/events-app-discover-events
-- [contradicted, blocker] Why it matters; Risk assessment: Data exposure; Open questions / absence: Microsoft has not documented to whom events are visible in discovery. | Found: For events accessible to specific people or groups only, only invited people will see the event in their Discover feeds, regardless of whether the Allow attendees to discover the event toggle is turned on. | Fix: Replace the unknown-audience statement with: "Microsoft documents discovery for public and in-org events; for events restricted to specific people or groups, only invited people see the event in Discover. Organisers, co-organisers, presenters and invited attendees always see event details regardless of the discovery toggle." Cite and add https://support.microsoft.com/teams/meetings-events/publicize-events-teams-app to sources. Remove the answered audience question and do not imply every event title is visible across the organisation. | Source: https://support.microsoft.com/teams/meetings-events/publicize-events-teams-app
-- [contradicted, blocker] Risk assessment: Data exposure; Open questions / absence: Microsoft has not documented whether organisers can keep an event out of discovery. | Found: Turn on the Allow attendees to discover the event toggle to surface your event in the Events app Discover feed. | Fix: Replace the undocumented-control statement with: "Organisers control whether an event is surfaced in Discover using Events > Manage > Published > event > Share > Allow attendees to discover the event. Organisers, co-organisers, presenters and invited attendees still see event details regardless of the toggle." Cite and add https://support.microsoft.com/teams/meetings-events/publicize-events-teams-app to sources. Remove the corresponding answered question; no additional controls-table row is required by this correction. | Source: https://support.microsoft.com/teams/meetings-events/publicize-events-teams-app
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; controls[0].note; Governance controls / applicability: Interactive events up to 1,000 attendees use webinar policy settings. | Found: Interactive events up to 1,000 attendees use webinar policy settings, while events optimized for large audiences use town hall policy settings. | Fix: After the policy mapping, add: "The separate Teams service description lists Webinars (Teams events) as unavailable in DoD, while Town halls (Teams events) are available; do not treat the general policy guidance as confirmation of DoD webinar availability." Cite and add https://learn.microsoft.com/office365/servicedescriptions/teams-service-description to sources; its availability table has DOD No for Webinars and Yes for Town halls. | Source: https://learn.microsoft.com/microsoftteams/plan-events
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Not yet published / licensing: The licensing table names commercial plans only, meaning it does not identify GCC High and DoD plans. | Found: Enterprise | Not applicable | Office 365 E1, E3, E5Microsoft 365 E3, E5, E7; EDU | Office 365 A1, A3 for Students, A5 for StudentsMicrosoft 365 A1, A3 for Students, A5 for Students | Fix: Replace 'Its licence table names commercial plans only' and 'The licensing overview's licence table names commercial plans only' with 'The licensing overview's licence table does not identify GCC High or DoD plans'. The table also includes education plans; retain the existing narrow uncertainty about government-plan categories. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
+- [supported, minor] What's changing; Open questions / absence: Learn's events pages do not separately describe the Events app design in GCC High and DoD. | Found: Searched: Teams Events app hide block Manage apps GCC High DoD foundational advanced licenses. Read plan-events and set-up-events; neither separately describes GCC High or DoD app design. Plan-events does include a China-specific large-audience restriction. | Fix: Replace 'Learn's events pages do not separate the clouds' with 'Learn's events pages do not separately describe GCC High and DoD'. Keep the recommendation to confirm the documented design in the tenant.
 -->

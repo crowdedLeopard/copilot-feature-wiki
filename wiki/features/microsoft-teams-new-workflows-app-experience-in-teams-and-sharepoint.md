@@ -129,16 +129,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 63 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-18"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
-  unconfirmed: 0
+  claims: 63
+  confirmed: 62
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "023f40d610e3d3447b1fa44866d94920"
@@ -234,4 +236,10 @@ Microsoft has not stated what happens on arrival. No source says the app's avail
 risk: Medium. Making flow creation easier puts more user-owned flows in the default environment, which every employee can reach; the Teams app controls and Power Platform data policies cover it once they are set.
 cost: Low. Microsoft 365 licences carry the right to create and run cloud flows with standard connectors; Microsoft 365 seeded licences do not include premium connectors, custom connectors or on-premises gateways. The visible cost is admin time and user guidance.
 impact: Medium. Teams users who build or manage workflows see the redesigned app; SharePoint list and library users meet it when it reaches SharePoint.
+-->
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Change & support / behaviour: Users familiar with the current app will encounter a different layout. | Found: Searched: Teams Workflows app redesigned layout Create tab new experience; opened Teams admin release notes and Create flows in Microsoft Teams. The release notes describe a simpler, faster experience, not a changed layout or what existing users encounter. | Fix: Remove the sentence 'Users who know the current Workflows app and its Create tab will meet a different layout.' Keep the following sentence as the wiki's help-desk planning advice.
 -->

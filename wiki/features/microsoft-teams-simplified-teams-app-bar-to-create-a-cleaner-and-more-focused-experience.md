@@ -91,15 +91,17 @@ changes:
     note: "Corrected: removed unsupported statements that the redesign does not change which apps users can run or open; the cost rationale now says no separate licence, add-on or meter is documented; extended the setup policy route to Pinned apps."
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 51 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
+  claims: 51
+  confirmed: 50
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -200,8 +202,8 @@ cost: Low. Part of the Teams desktop client, which the Teams service description
 impact: High. The roadmap describes a redesign of Teams desktop navigation, including a user choice to hide the app bar.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] summary / behaviour: The redesigned app bar has a shorter overflow menu. | Found: Searched: 'Teams simplified app bar View more apps hide app bar May 20 2026' and '"View more apps"'; opened learn.microsoft.com/officeupdates/teams-admin. Its May 20 entry says 'less cluttered', not shorter or fewer entries. | Fix: In the summary, replace 'a shorter overflow menu' with 'a less cluttered overflow menu'.
+- [unsupported, major] summary / behaviour: The redesigned app bar has a shorter overflow menu. | Found: Searched: 'Teams simplified app bar hide administrator pinned apps View more apps list overflow menu' and '"View more apps"'; opened learn.microsoft.com/officeupdates/teams-admin. The May 20 entry says 'less cluttered', not shorter. | Fix: In the summary, replace 'a shorter overflow menu' with 'a less cluttered overflow menu'.
 -->

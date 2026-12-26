@@ -112,15 +112,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 88
+  confirmed: 88
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -219,11 +221,12 @@ cost: Medium. Pro Management portal access needs at least one Pro, Premium or Te
 impact: Medium. People who join meetings from their own PC in BYOD rooms see the room-screen behaviour; room and device admins gain an inventory and reports.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: platforms; What's changing; Scope / record: The roadmap lists Mac. | Found: "platforms": ["Desktop", "Mac"] | Fix: Keep Mac as the record lists it. Add to Scope: 'The roadmap lists Mac, although Microsoft's general DoD deployment guidance says the Mac Teams client for DoD is not yet supported.' Cite https://learn.microsoft.com/microsoftteams/plan-for-government-dod, whose deployment section states: 'The Mac Teams client for DOD environments isn't yet supported.'
-- [supported, minor] Cost and licensing: Licence name and price / licensing: The Shared Space licensing page says Single Space is only available for purchase with an MCA billing account. | Found: the Single Space license is only available for purchase with an MCA billing account. | Fix: Keep the attribution and add: 'Separate Microsoft Places guidance for desks also describes acquiring the no-cost Single Space licences through an Enterprise Agreement; online reservation requires a prior purchase of that SKU or fixed, pre-agreed pricing, otherwise contact the Microsoft representative.' Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks#purchasing-through-volume-licensing-enterprise-agreement. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license
+- [supported, minor] front matter: platforms; What's changing; Scope / record: The roadmap lists Mac. | Found: "platforms": ["Desktop", "Mac"] | Fix: Keep Mac as the roadmap lists it. Add to Scope: 'The roadmap lists Mac, although Microsoft's general DoD deployment guidance says the Mac Teams client for DoD is not yet supported.' Cite https://learn.microsoft.com/microsoftteams/plan-for-government-dod, which states: 'The Mac Teams client for DOD environments isn't yet supported.'
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Usage reports; rationale: cost / licensing: Assigning a Teams Shared Space - Single Space licence to a BYOD room account enables usage analytics. | Found: Associating a Teams Shared Space license or Teams Shared Space – Single Space license to these room accounts enables valuable usage analytics in Teams Rooms Pro Management portal and Places Management Web app. | Fix: Keep the statement supported by the Shared Space licensing page. Add: 'Microsoft's separate desk-licensing guide describes Single Space as assignable only to desks, whereas the Teams Shared Space licensing page explicitly includes BYOD room accounts.' Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks, whose licensing table says 'Assignable only to desks; Teams devices will not accept it.' | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license
+- [supported, minor] Cost and licensing: Licence name and price / licensing: The Shared Space licensing page says Single Space is available for purchase only with an MCA billing account. | Found: the Single Space license is only available for purchase with an MCA billing account. | Fix: Keep the attribution. Add: 'Separate Microsoft Places guidance for desks also describes acquiring the no-cost Single Space licences through an Enterprise Agreement; online reservation requires a prior purchase of that SKU or fixed, pre-agreed pricing, otherwise contact the Microsoft representative.' Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks#purchasing-through-volume-licensing-enterprise-agreement. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license
 - [supported, minor] front matter: licensing.model / licensing: The documented BYOD management and analytics licensing is add-on licensing. | Found: Microsoft Teams Shared Space - Single Space is an add-on license for Teams that can be used for bookable desks, BYOD rooms, and space analytics. | Fix: Keep licensing.model as add-on and add https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing to sources. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing
 - [supported, minor] controls[3].ui; Governance controls table; Risk assessment: Security & identity / admin-path: Settings > Roles > Teams Rooms Pro Manager > Assignments > Add begins a Pro Manager role assignment in the portal. | Found: Navigate to Settings > Roles and then select Teams Rooms Pro Manager. 3. Under Teams Rooms Pro Manager, select the Assignments tab and then select Add. | Fix: Keep the path supported by the access page. Add to controls[3].note: 'The RBAC page calls the button after Assignments "Add assignment".' The differing label is documented at https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac#assign-a-role. | Source: https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service
 -->
