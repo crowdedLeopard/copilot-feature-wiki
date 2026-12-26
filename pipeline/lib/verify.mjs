@@ -74,7 +74,8 @@ export const WRITER_STANDARD_HASH = standardHash(ROOT, WRITER_STANDARD_FILES);
  * (its report's `writerStandard` is not the current one, or predates the field): then it gets one more fresh draft under
  * the new rules, and a person is only needed for pages that failed under the rules as they stand. The prompts thread
  * read the six pages parked on 18 Nov 2026: their blockers were faults in the text, not the check's wording, so a new
- * verifier prompt alone would spend about 500 credits on drafts that fail the same way.
+ * verifier prompt alone would spend about 500 credits on drafts that fail the same way. Briefings and concept pages
+ * alike: requeue-held.mjs queues a briefing's fresh draft, heldConceptTask (lib/concepts.mjs) a concept page's.
  */
 export function parkedNext(report) {
   const attempts = report?.attempts || 0;

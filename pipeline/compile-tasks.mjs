@@ -11,7 +11,8 @@
  * refresh, see pipeline/lib/concepts.mjs). They come out of COMPILE_LIMIT, not on top of it, and a
  * run narrowed with COMPILE_ONLY or COMPILE_TOPIC, or smaller than CONCEPTS.minRunLimit, has none.
  *
- * A queue entry with reason 'fresh-draft' is briefed without its existing page (a parked page written again).
+ * A queue entry with reason 'fresh-draft' is briefed without its existing page (a parked page written again);
+ * a concept task with that reason is briefed the same way (heldConceptTask in pipeline/lib/concepts.mjs).
  * Env: COMPILE_LIMIT (default 12), COMPILE_ONLY (comma-separated roadmap ids), COMPILE_TOPIC (one topic id,
  * to spend a whole run on one topic's backlog), COMPILE_CONCEPTS (concept pages this run; default
  * CONCEPTS.perRun, 0 for none), COMPILE_CONCEPTS_ONLY (comma-separated concept slugs to write, for a test run).
@@ -82,7 +83,9 @@ if (conceptPicks.length) {
   const ctx = { briefings: await liveBriefings(), concepts: await allConceptPages(), glossary, state: await readJson(CONCEPT_STATE, {}) };
   for (const c of conceptPicks) {
     const id = conceptTaskId(c.slug);
-    const existing = c.exists ? await loadExistingConcept(c.slug) : null;
+    // A concept page parked at the correction cap is written again as a fresh draft: the brief carries none of the
+    // held text, and write-concept.mjs keeps the slug and history and removes the held copy, as for a briefing above.
+    const existing = c.exists && c.reason !== 'fresh-draft' ? await loadExistingConcept(c.slug) : null;
     const briefFile = path.join(TASK_DIR, `${id}.md`);
     await fs.writeFile(briefFile, conceptBrief(c, { ...ctx, existing: existing?.raw || null }));
     tasks.push({
