@@ -79,15 +79,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-19"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -175,4 +177,10 @@ The two policies work together: WebAppInstallByUserEnabled stops users installin
 risk: Low. This is a new control: left unconfigured, users can install web apps through the browser, and nothing is restricted until an administrator sets the policy to Disabled.
 cost: Low. The only cost the sources show is admin time to deploy the policy and tell users; licensing specific to this policy is not yet published.
 impact: Low. Administrators only, until the policy is disabled; then users who install web apps from Edge lose that option after a browser restart.
+-->
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Open questions: settings availability / behaviour: The Intune settings catalog has a settings picker where administrators can check the available Edge settings. | Found: In Configuration settings, select Add settings, and search for Edge: Select the Microsoft Edge category. | Fix: Add 'Configure Microsoft Edge policy settings in Microsoft Intune' at https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-edge to sources. In the open question, replace 'Check under Add setting in each' with 'Check Add setting in the Edge management service and Add settings in the Intune settings catalog'. | Source: https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-edge
 -->

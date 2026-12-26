@@ -106,15 +106,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 76
+  claims: 83
+  confirmed: 82
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -213,8 +215,8 @@ cost: Low. Allow for admin time to set the policy and brief users; no licence or
 impact: Low. The page is off by default, so only users an administrator enables, or who switch it on themselves, see the new layout.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every control the governance checklist asks readers to check has a controls-table row. | Found: Checklist: "Check device Group Policy or MDM settings and any configured policy-source precedence override". The table covers CopilotNewTabPageEnabled and ConfigureNTPFeedTabVisibility, not EdgeManagementPolicyOverridesPlatformPolicy. | Fix: Replace the first After rollout bullet with: "Check whether a conflicting device Group Policy or MDM value for CopilotNewTabPageEnabled is preventing the page from appearing."
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every control the governance checklist asks administrators to check appears in the controls table. | Found: Checklist: "Check device Group Policy or MDM settings and any configured policy-source precedence override". The table covers CopilotNewTabPageEnabled and ConfigureNTPFeedTabVisibility, not the EdgeManagementPolicyOverridesPlatformPolicy override. | Fix: Replace the first After rollout bullet with: "Check whether a conflicting device Group Policy or MDM value for CopilotNewTabPageEnabled is preventing the page from appearing."
 -->

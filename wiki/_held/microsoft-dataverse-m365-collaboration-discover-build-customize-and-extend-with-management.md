@@ -134,18 +134,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-19"
+  status: "held"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 71
+  confirmed: 70
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "023faebc55b2c8c5cfe8e4da280baa2b"
 ---
 
@@ -236,9 +238,11 @@ cost: Low. Administration effort; licensing for the management server is not yet
 impact: Medium. Developers and integrators are the main users; agents built on the servers affect end users.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance guidance: At rollout / absence: Applying tool-level access controls to each composed server must wait until Microsoft documents them for the management-server scenario. | Found: Update: PATCH /mcpservers(mcpserverid). BlockedTools: JSON array of tool names that are blocked for this MCP Server ... LogicalName: blockedtools | Fix: Replace the At rollout bullet with 'Review tool restrictions on Dataverse MCP server records: Microsoft documents blockedtools as a JSON array of blocked tool names. This does not establish a control over direct calls to the management endpoint.' Cite https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mcpserver and add it to sources. Do not replace controls[4]'s endpoint-specific nulls with this record operation: the reference does not establish that it disables the management endpoint. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mcpserver
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: premium connectors / licensing: Whether premium connectors require a licence depends on the consuming product and its licence. | Found: Users with the free plan or one of the Microsoft 365 license plans can only access standard connectors, but most of the other license plans and trials provide access to premium connectors. | Fix: Add https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs to sources for this general statement. The cited Copilot Studio billing page separately states: 'The standalone Copilot Studio subscription lets you build agents on any supported channel and connect to any data using premium connectors.' | Source: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: Connector data policy configuration starts at Power Platform admin center > Security > Data and privacy > Data policy > New Policy. | Found: select **Security** ... select **Data and privacy**. ... select **Data policy**. ... select **New Policy** ... In the **Prebuilt connectors** section, select a *Blockable* connector ... Select **Configure connectors** and then **Connector actions**. | Fix: Replace controls[3].ui.path and the corresponding rendered path with 'Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Configure connectors > Connector actions > Allow or Deny', as documented at https://learn.microsoft.com/power-platform/admin/connector-action-control. The current path reaches the correct wizard but stops before its connector controls. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
+- [supported, minor] Cost and licensing / licensing: Whether premium connectors require a licence depends on the consuming product and its licence. | Found: With a Power Automate Premium user license, users gain the full set of capabilities for cloud and desktop automation including premium connectors | Fix: Add https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types to sources for the general premium-connector licensing statement. The cited Copilot Studio billing page already states that its standalone subscription includes premium connectors. | Source: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: Connector data policy configuration starts at Power Platform admin center > Security > Data and privacy > Data policy > New Policy. | Found: select Security ... select Data and privacy ... select Data policy ... select New Policy ... Prebuilt connectors ... Configure connectors ... Connector actions | Fix: Replace controls[3].ui.path and its rendered path with 'Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Configure connectors > Connector actions > Allow or Deny', as documented at https://learn.microsoft.com/power-platform/admin/connector-action-control. The current path stops early in the correct wizard. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
 -->

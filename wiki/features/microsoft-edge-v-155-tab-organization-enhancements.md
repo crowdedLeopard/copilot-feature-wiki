@@ -76,15 +76,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 61
+  claims: 64
+  confirmed: 62
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -178,10 +180,10 @@ cost: Low. The only known cost is admin time to decide on and deploy the policy;
 impact: Medium. Edge users who create tab groups or Workspaces notice new suggested names, groupings and visuals.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: The licensing model is unknown because no feature-specific licensing has been published. | Found: Users must have access to a OneDrive for Business license to create an Edge Workspace. | Fix: Set licensing.model to included and replace licensing.notes with 'Creating enterprise Edge Workspaces requires access to a OneDrive for Business license. Licensing specific to tab organization suggestions is not yet published (December 2026).' Give the same qualification in Cost and licensing and cite https://learn.microsoft.com/deployedge/microsoft-edge-workspaces in sources. Do not apply this prerequisite to ordinary tab groups. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-workspaces
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist instruction to allow the three service endpoints has a corresponding control in the controls table. | Found: Allow the three taggrouptitlegeneration endpoints on proxies if you keep the feature on. The controls table contains only TabServicesEnabled and EdgeWorkspacesEnabled. | Fix: Remove the Before rollout bullet 'Allow the three taggrouptitlegeneration endpoints on proxies if you keep the feature on.' The endpoint information and troubleshooting advice already remain in Risk assessment.
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist instruction about the user toggle has a corresponding control in the controls table. | Found: Tell users where the user toggle sits (Privacy, search, and services > Search and connected experiences) if you leave the policy unconfigured. The controls table contains only TabServicesEnabled and EdgeWorkspacesEnabled. | Fix: Remove the At rollout bullet beginning 'Tell users where the user toggle sits'; the supported user-setting information already appears in What's changing and Governance controls.
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: The licensing model is unknown because no feature-specific licensing has been published. | Found: Users must have access to a OneDrive for Business license to create an Edge Workspace. | Fix: Set licensing.model to 'included'. Replace licensing.notes with 'Creating enterprise Edge Workspaces requires access to a OneDrive for Business license. Licensing specific to tab organization suggestions is not yet published (December 2026).' Give the same qualification in Cost and licensing and cite https://learn.microsoft.com/deployedge/microsoft-edge-workspaces in sources. Do not apply this prerequisite to ordinary tab groups. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-workspaces
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist instruction to allow the service endpoints has a corresponding control row. | Found: Allow the three taggrouptitlegeneration endpoints on proxies if you keep the feature on. The controls table lists only TabServicesEnabled and EdgeWorkspacesEnabled. | Fix: Remove the Before rollout bullet 'Allow the three taggrouptitlegeneration endpoints on proxies if you keep the feature on.' Retain the endpoint information and troubleshooting advice in Risk assessment.
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist instruction about the user toggle has a corresponding control row. | Found: Tell users where the user toggle sits (Privacy, search, and services > Search and connected experiences) if you leave the policy unconfigured. The controls table lists only TabServicesEnabled and EdgeWorkspacesEnabled. | Fix: Remove the At rollout bullet beginning 'Tell users where the user toggle sits'. Retain the user-setting information in What's changing and Governance controls.
 -->

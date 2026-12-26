@@ -59,17 +59,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 32 statements confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 31 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 36 statements not yet confirmed"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-19"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 31
-  confirmed: 31
+  claims: 36
+  confirmed: 35
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "7daeacaf1e032797c464905e0880bbb4"
 ---
@@ -155,4 +157,11 @@ The policy is mandatory only: the reference says it cannot be set as a recommend
 risk: Low. Microsoft describes an informational page about new browser features; it documents no new data access or setting change, and one policy turns it off.
 cost: Low. The only cost the sources show is admin time to decide on the policy and brief the service desk; Microsoft Learn names no licence for the page itself.
 impact: High. Every user with a Microsoft Entra ID profile in Edge on Windows or macOS sees the page after major updates unless the policy is disabled.
+-->
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model / licensing: Licensing is unknown because no licence specific to this announcement page is published. | Found: No extra cost with Microsoft 365 plans* ... * Feature availability and functionality may vary by device type, market, and browser version. | Fix: Set licensing.model to included and replace licensing.notes with: 'Microsoft describes Edge for Business as available at no extra cost with Microsoft 365 plans; feature availability and functionality may vary by device type, market, and browser version. The cited Learn pages name no licence specific to this announcement page.' Add https://www.microsoft.com/edge/business to sources. | Source: https://www.microsoft.com/edge/business
+- [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: The checklist asks administrators to take stock of policies blocking other Edge for Business features, but no controls-table row covers those policies. | Found: Check which Edge for Business features you block by policy, since the page may describe them. / The sole controls row governs whether Edge shows the What's New page. | Fix: Remove the Before rollout bullet 'Check which Edge for Business features you block by policy, since the page may describe them.' Do not add control rows.
 -->

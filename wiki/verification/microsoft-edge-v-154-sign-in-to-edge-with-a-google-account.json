@@ -3,7 +3,7 @@
   "roadmapId": 565860,
   "title": "Microsoft Edge: sign in to Edge with a Google account on Windows and macOS",
   "status": "verified-with-gaps",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,35 +14,35 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 52,
-    "confirmed": 51,
+    "claims": 47,
+    "confirmed": 46,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
     "minor": 1
   },
-  "summary": "The briefing passes: the roadmap facts, default and both policy controls are supported by the current Microsoft documentation. The claim that a Google-signed-in browser identity is outside the tenant remains unsupported, and the Apple announcement question is outdated because the cited release notes already announce it.",
+  "summary": "The documented sign-in policy, both Group Policy paths, registry settings and rollout facts are supported. The claim that a Google-signed-in browser identity is outside the tenant remains unconfirmed, and the Apple announcement question is outdated because Microsoft has already announced it.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: impact",
+      "where": "title; front matter: products",
       "type": "record",
-      "claim": "Users can sign in to Microsoft Edge with a Google account in addition to a Microsoft account.",
+      "claim": "This change concerns Microsoft Edge version 154.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Users can now sign in to Microsoft Edge using a Google account in addition to the Microsoft account",
+      "quote": "Microsoft Edge: v.154 - Sign in to Edge with a Google account",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: impact",
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions; rationale: impact",
       "type": "record",
-      "claim": "Google account sign-in is available from the profile menu.",
+      "claim": "Users can sign in to Microsoft Edge with a Google account in addition to a Microsoft account.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "from the profile menu and Edge sign-in screen.",
+      "quote": "Users can now sign in to Microsoft Edge using a Google account in addition to the Microsoft account from the profile menu and Edge sign-in screen.",
       "severity": null,
       "fix": null
     },
@@ -50,16 +50,27 @@
       "n": 3,
       "where": "What's changing; Risk assessment: Autonomy & actions; rationale: impact",
       "type": "record",
-      "claim": "Google account sign-in is available from the Edge sign-in screen.",
+      "claim": "Google account sign-in is available from the profile menu.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "from the profile menu and Edge sign-in screen.",
+      "quote": "from the profile menu and Edge sign-in screen",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "title; What's changing; Why it matters; rationale: risk",
+      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "record",
+      "claim": "Google account sign-in is available from the Edge sign-in screen.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "from the profile menu and Edge sign-in screen",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "title; What's changing; Why it matters; rationale: risk and impact",
       "type": "record",
       "claim": "The feature is available on Windows devices.",
       "status": "supported",
@@ -69,8 +80,8 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "title; What's changing; Why it matters; rationale: risk",
+      "n": 6,
+      "where": "title; What's changing; Why it matters; rationale: risk and impact",
       "type": "record",
       "claim": "The feature is available on macOS devices.",
       "status": "supported",
@@ -80,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "What's changing; Governance controls; rationale: risk",
       "type": "record",
-      "claim": "Administrators control feature availability with NonMicrosoftAccountSignInEnabled.",
+      "claim": "Administrators control availability using NonMicrosoftAccountSignInEnabled.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admins can control availability to this feature using the NonMicrosoftAccountSignInEnabled policy.",
@@ -91,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -102,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is September CY2026.",
@@ -113,24 +124,13 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
       "severity": null,
       "fix": null
     },
@@ -141,7 +141,7 @@
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
@@ -149,43 +149,43 @@
       "n": 12,
       "where": "front matter: platforms; Scope: Platforms",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap platform field is Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Web\" ]",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: roadmapModified",
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record was modified on 2026-10-15T22:47:30.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-15T22:47:30\"",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "summary; What's changing; Scope: Rollout",
-      "type": "availability",
-      "claim": "The Stable 154.0.4258.37 release notes list Google account sign-in.",
+      "where": "What's changing; Scope: Rollout",
+      "type": "date",
+      "claim": "The feature appears in Stable 154.0.4258.37 release notes dated September 24, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Version 154.0.4258.37: September 24, 2026 (Stable) - Main Release\nSign in to Edge with a Google account",
+      "quote": "Version 154.0.4258.37: September 24, 2026 (Stable) - Main Release ... Sign in to Edge with a Google account.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing",
+      "where": "What's changing; Scope: Rollout",
       "type": "date",
-      "claim": "Stable 154.0.4258.37 is dated September 24, 2026.",
+      "claim": "The feature also appears in Stable 150.0.4078.48 release notes dated July 2, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Version 154.0.4258.37: September 24, 2026 (Stable) - Main Release",
+      "quote": "Version 150.0.4078.48: July 2, 2026 (Stable) ... Sign in to Edge with a Google account.",
       "severity": null,
       "fix": null
     },
@@ -193,51 +193,62 @@
       "n": 16,
       "where": "What's changing; Scope: Rollout",
       "type": "availability",
-      "claim": "Google account sign-in was also listed in Stable 150.0.4078.48.",
+      "claim": "Stable 150 described Google account sign-in as a controlled feature rollout.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Version 150.0.4078.48: July 2, 2026 (Stable)\nSign in to Edge with a Google account",
+      "quote": "Note: This is a controlled feature rollout. If you don't see this feature, check back as we continue our rollout.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "Stable 150.0.4078.48 is dated July 2, 2026.",
+      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The Group Policy path is Computer Configuration > Policies > Administrative Templates > Microsoft Edge > Identity and sign-in > Enable sign-in to Microsoft Edge using non-Microsoft accounts.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Version 150.0.4078.48: July 2, 2026 (Stable)",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
+      "quote": "GP path (Mandatory): Administrative Templates/Microsoft Edge/Identity and sign-in; GP name: Enable sign-in to Microsoft Edge using non-Microsoft accounts",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing; Scope: Rollout",
-      "type": "behaviour",
-      "claim": "The Stable 150 notes describe Google account sign-in as a controlled feature rollout.",
+      "where": "controls[0].api; Governance controls table; Cost and licensing; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "The Windows registry setting is NonMicrosoftAccountSignInEnabled, REG_DWORD, under SOFTWARE\\Policies\\Microsoft\\Edge.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "This is a controlled feature rollout. If you don't see this feature, check back as we continue our rollout.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge; Value name: NonMicrosoftAccountSignInEnabled; Value type: REG_DWORD",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; Governance controls; rationale: risk",
-      "type": "default",
-      "claim": "The default is on in the sense that leaving the policy unconfigured allows non-Microsoft sign-in when available.",
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Group Policy path is Computer Configuration > Policies > Administrative Templates > Microsoft Edge > Restrict which accounts can be used to sign in to Microsoft Edge.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
-      "quote": "If you enable this policy or don't configure it, users can sign in to Microsoft Edge with non-Microsoft accounts when the feature is available.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
+      "quote": "GP path (Mandatory): Administrative Templates/Microsoft Edge; GP name: Restrict which accounts can be used to sign in to Microsoft Edge",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "controls[0].note; What's changing; Governance controls",
-      "type": "behaviour",
-      "claim": "Enabling the policy allows non-Microsoft account sign-in when the feature is available.",
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "The Windows registry setting is RestrictSigninToPattern, REG_SZ, under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge; Value name: RestrictSigninToPattern; Value type: REG_SZ",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: defaultState; summary; Why it matters; Governance controls; rationale: risk",
+      "type": "default",
+      "claim": "Non-Microsoft sign-in entry points are on when available without an administrator configuring this policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
       "quote": "If you enable this policy or don't configure it, users can sign in to Microsoft Edge with non-Microsoft accounts when the feature is available.",
@@ -245,32 +256,32 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Google or Apple sign-in buttons appear in the profile flyout when allowed and available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
-      "quote": "Related sign-in entry points, such as Google or Apple sign-in buttons in the profile flyout and unified sign-in experience, are shown when available.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 22,
-      "where": "What's changing",
+      "where": "What's changing; controls[0].note; Governance controls table",
       "type": "behaviour",
-      "claim": "Google or Apple sign-in buttons appear in the unified sign-in experience when allowed and available.",
+      "claim": "Enabling NonMicrosoftAccountSignInEnabled allows non-Microsoft account sign-in when the feature is available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
-      "quote": "Related sign-in entry points, such as Google or Apple sign-in buttons in the profile flyout and unified sign-in experience, are shown when available.",
+      "quote": "If you enable this policy or don't configure it, users can sign in to Microsoft Edge with non-Microsoft accounts when the feature is available.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "summary; What's changing; Risk assessment: Data exposure; Governance guidance; Governance controls",
+      "where": "What's changing; Risk assessment: Change & support; controls[0].note",
+      "type": "behaviour",
+      "claim": "Google and Apple sign-in buttons are shown in the profile flyout and unified sign-in experience when available and allowed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
+      "quote": "Related sign-in entry points, such as Google or Apple sign-in buttons in the profile flyout and unified sign-in experience, are shown when available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; summary; Risk assessment: Data exposure; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Disabling NonMicrosoftAccountSignInEnabled prevents non-Microsoft account sign-in.",
+      "claim": "Disabling NonMicrosoftAccountSignInEnabled prevents non-Microsoft account sign-in to Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
       "quote": "If you disable this policy, users can't sign in to Microsoft Edge with non-Microsoft accounts.",
@@ -278,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "controls[0].note; What's changing; Risk assessment: Change & support; Governance guidance",
+      "n": 25,
+      "where": "What's changing; Risk assessment: Change & support; controls[0].note; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Disabling the policy hides and disables related sign-in entry points.",
+      "claim": "Disabling the policy hides and disables the non-Microsoft sign-in entry points.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
       "quote": "Related sign-in entry points and code paths are hidden and disabled, regardless of related feature flag settings.",
@@ -289,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 26,
       "where": "What's changing; Scope: Accounts; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Disabling this policy does not prevent Microsoft account sign-in.",
+      "claim": "Users can still sign in with Microsoft accounts when the policy is disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
       "quote": "Users can still sign in with Microsoft accounts.",
@@ -300,21 +311,21 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 27,
       "where": "What's changing; Scope: Accounts; Open questions: Apple announcement",
       "type": "applicability",
-      "claim": "The policy names Apple as well as Google accounts, while this roadmap item names Google.",
+      "claim": "The policy names Apple as well as Google accounts, whereas this roadmap item names Google.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
       "quote": "This policy controls whether users can sign in to Microsoft Edge using non-Microsoft accounts, such as Google or Apple accounts.",
       "severity": "minor",
-      "fix": "Remove the Open questions bullet beginning 'The policy page already names Apple accounts'. The cited archive already announces Apple sign-in in Stable 157.0.4341.42, November 05, 2026, and explicitly names NonMicrosoftAccountSignInEnabled as its control: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel."
+      "fix": "Remove the Open questions bullet beginning 'The policy page already names Apple accounts'. Microsoft already announced Apple sign-in and named NonMicrosoftAccountSignInEnabled as its control in Stable 157.0.4341.42, November 05, 2026, at https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel."
     },
     {
-      "n": 27,
+      "n": 28,
       "where": "controls[0].note; Why it matters; Risk assessment: Security & identity; Scope; Governance controls",
-      "type": "behaviour",
-      "claim": "The policy applies device-wide rather than separately per profile.",
+      "type": "applicability",
+      "claim": "NonMicrosoftAccountSignInEnabled is not per-profile and applies device-wide.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
       "quote": "Per Profile: No",
@@ -322,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 29,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "The policy also applies to a profile signed in with a Microsoft account.",
+      "claim": "NonMicrosoftAccountSignInEnabled also applies to a profile signed in with a Microsoft account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
       "quote": "Applies to a profile that is signed in with a Microsoft account: Yes",
@@ -333,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[0].note; Why it matters; Risk assessment: Change & support; Governance controls",
+      "n": 30,
+      "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
       "type": "behaviour",
-      "claim": "The policy supports dynamic refresh without a browser restart.",
+      "claim": "NonMicrosoftAccountSignInEnabled supports dynamic policy refresh.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
       "quote": "Dynamic Policy Refresh: Yes",
@@ -344,24 +355,13 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Scope: Configuration; Governance controls",
-      "type": "behaviour",
-      "claim": "The policy can be configured as mandatory.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
-      "quote": "Can be mandatory: Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 31,
-      "where": "Scope: Configuration; Governance controls",
+      "where": "Why it matters; Risk assessment: Change & support; Governance controls",
       "type": "behaviour",
-      "claim": "The policy cannot be configured as recommended.",
+      "claim": "This dynamically refreshed policy does not require a browser restart to take effect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
-      "quote": "Can be recommended: No",
+      "quote": "Dynamic Policy Refresh: Yes",
       "severity": null,
       "fix": null
     },
@@ -372,12 +372,34 @@
       "claim": "The macOS preference key is NonMicrosoftAccountSignInEnabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
-      "quote": "Mac information and settings\nPreference Key name: NonMicrosoftAccountSignInEnabled",
+      "quote": "Mac information and settings: Preference Key name: NonMicrosoftAccountSignInEnabled",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
+      "where": "Scope: Configuration; Governance controls",
+      "type": "behaviour",
+      "claim": "NonMicrosoftAccountSignInEnabled supports mandatory enforcement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
+      "quote": "Can be mandatory: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Configuration; Governance controls",
+      "type": "behaviour",
+      "claim": "NonMicrosoftAccountSignInEnabled cannot be set as a recommended policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
+      "quote": "Can be recommended: No; GP path (Recommended): N/A",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Scope: Platforms",
       "type": "availability",
       "claim": "The policy supports Windows version 150 and later.",
@@ -388,7 +410,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 36,
       "where": "Scope: Platforms",
       "type": "availability",
       "claim": "The policy supports macOS version 150 and later.",
@@ -399,7 +421,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 37,
       "where": "Scope: Platforms",
       "type": "availability",
       "claim": "The policy is not supported on Android.",
@@ -410,7 +432,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 38,
       "where": "Scope: Platforms",
       "type": "availability",
       "claim": "The policy is not supported on iOS.",
@@ -421,54 +443,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The Group Policy path is Computer Configuration > Policies > Administrative Templates > Microsoft Edge > Identity and sign-in > Enable sign-in to Microsoft Edge using non-Microsoft accounts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
-      "quote": "GP name: Enable sign-in to Microsoft Edge using non-Microsoft accounts\nGP path (Mandatory): Administrative Templates/Microsoft Edge/Identity and sign-in",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[0].api; Governance controls table; Cost and licensing",
-      "type": "command",
-      "claim": "Windows registry configuration uses NonMicrosoftAccountSignInEnabled of type REG_DWORD under SOFTWARE\\Policies\\Microsoft\\Edge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: NonMicrosoftAccountSignInEnabled\nValue type: REG\\_DWORD",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 39,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The existing account restriction is at Computer Configuration > Policies > Administrative Templates > Microsoft Edge > Restrict which accounts can be used to sign in to Microsoft Edge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
-      "quote": "GP name: Restrict which accounts can be used to sign in to Microsoft Edge\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Windows registry configuration uses RestrictSigninToPattern of type REG_SZ under SOFTWARE\\Policies\\Microsoft\\Edge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: RestrictSigninToPattern\nValue type: REG\\_SZ",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[1].note; Governance controls",
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
       "type": "behaviour",
-      "claim": "RestrictSigninToPattern uses a regular-expression pattern.",
+      "claim": "RestrictSigninToPattern limits account usernames with a regular-expression pattern.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
       "quote": "You can configure this policy to match multiple accounts using a Perl style regular expression for the pattern.",
@@ -476,32 +454,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[1].governs; Risk assessment: Security & identity; Governance controls",
-      "type": "behaviour",
-      "claim": "RestrictSigninToPattern limits which account usernames can sign in to Edge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
-      "quote": "If a user tries to sign in to the browser with an account whose username doesn't match this pattern, they're blocked and will get the appropriate error message.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
-      "type": "behaviour",
-      "claim": "The existing policy determines which accounts can be used during the Sync opt-in flow.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
-      "quote": "Determines which accounts can be used to sign in to the Microsoft Edge account that's chosen during the Sync opt-in flow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
+      "n": 40,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "Already signed-in profiles with non-matching usernames are signed out after the restriction is enabled.",
+      "claim": "Signed-in profiles whose usernames do not match the pattern are signed out after the policy is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
       "quote": "Signed-in profiles with a username that doesn't match this pattern will be signed out after this policy is enabled.",
@@ -509,8 +465,63 @@
       "fix": null
     },
     {
+      "n": 41,
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "RestrictSigninToPattern determines which accounts can be used during the Sync opt-in flow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
+      "quote": "Determines which accounts can be used to sign in to the Microsoft Edge account that's chosen during the Sync opt-in flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Data exposure; Why it matters",
+      "type": "behaviour",
+      "claim": "A user signed in with a Google account has a browser identity outside the tenant.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge Google account sign in synchronization data stored tenant identity. Read NonMicrosoftAccountSignInEnabled, Edge for Business, privacy Sign in and Identity/Sync, and identity support; none states this Google profile's tenant boundary.",
+      "severity": "major",
+      "fix": "Replace 'A user signed in with a Google account has a browser identity outside the tenant' with 'Google account sign-in is a non-Microsoft account sign-in option', supported by https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled. Retain treating it as unmanaged only as the wiki's advice."
+    },
+    {
+      "n": 43,
+      "where": "Why it matters; Risk assessment: Data exposure; Open questions: synchronisation",
+      "type": "absence",
+      "claim": "Microsoft has not documented which browser data a Google-signed-in profile synchronises or where that data is stored.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge Google account sign in synchronization data stored tenant identity. Opened policy, release archive, Edge for Business and privacy; read identity support excerpts. Sync documentation describes Microsoft accounts, not Google-profile sync.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a licensing requirement for Google account sign-in to Edge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge Google account sign in licensing price meter charge browser free; Microsoft Edge for Business browser free no cost license Google sign in. Read roadmap, feature policy, release entries and Edge for Business; no covering licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 45,
-      "where": "Governance guidance: Before rollout; Governance guidance: After rollout",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The roadmap, Edge 154 release notes and feature policy page name no meter or charge for Google account sign-in.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge Google account sign in licensing price meter charge browser free. Read roadmap, NonMicrosoftAccountSignInEnabled and Stable 154/150 archive entries; none names a meter or charge for this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance guidance: Before rollout and After rollout",
       "type": "admin-path",
       "claim": "Administrators can inspect applied Edge policies at edge://policy.",
       "status": "supported",
@@ -520,119 +531,53 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a licensing requirement for Google account sign-in, so the licensing model is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge sign in Google account licensing price NonMicrosoftAccountSignInEnabled; Microsoft Edge browser licensing prerequisites free license use. Read roadmap, Stable 154 notes, NonMicrosoftAccountSignInEnabled and Edge for Business; no feature-specific licence found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "The roadmap, Edge 154 notes and policy page name no meter or charge for this feature.",
+      "where": "Governance guidance: At rollout; Cost and licensing",
+      "type": "command",
+      "claim": "The macOS NonMicrosoftAccountSignInEnabled preference represents the same enabled or disabled policy state as the Windows setting.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge sign in Google account licensing price NonMicrosoftAccountSignInEnabled; Microsoft Edge Google account sign in sync data stored tenant licensing price. Read roadmap, Stable 154 feature notes and the complete policy page; none names a meter or charge for this feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Why it matters; Risk assessment: Data exposure; Open questions: synchronisation",
-      "type": "absence",
-      "claim": "Microsoft does not document which browser data a Google-signed-in Edge profile synchronises.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge Google account sign in sync storage RestrictSigninToPattern. Read NonMicrosoftAccountSignInEnabled, Stable 150/154 feature notes, privacy Sign in and Identity and Sync, and enterprise sync FAQ excerpts; none specifies Google-profile sync data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Why it matters; Risk assessment: Data exposure; Open questions: storage service",
-      "type": "absence",
-      "claim": "Microsoft does not document the storage or synchronisation service for a Google-signed-in Edge profile.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge Google account sign in sync data stored tenant licensing price. Read privacy Sync, enterprise sync FAQ excerpts, NonMicrosoftAccountSignInEnabled and Stable Google sign-in notes; no Google-profile storage service is specified.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Risk assessment: Data exposure; Why it matters",
-      "type": "behaviour",
-      "claim": "A user signed in with a Google account has a browser identity outside the tenant.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge Google account tenant identity outside organization; Microsoft Edge Google account sign in sync data stored tenant licensing price. Read policy, privacy identity and Sync, and Edge for Business; none establishes this Google browser identity's tenant boundary.",
-      "severity": "major",
-      "fix": "Replace 'A user signed in with a Google account has a browser identity outside the tenant' with 'Google account sign-in is a non-Microsoft account sign-in option', as documented at https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled. Keep treating it as unmanaged explicitly as advice, not a documented tenant-boundary mechanism."
-    },
-    {
-      "n": 51,
-      "where": "Open questions: RestrictSigninToPattern",
-      "type": "absence",
-      "claim": "Whether RestrictSigninToPattern specifically applies to Google or Apple account sign-in remains an open question.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"RestrictSigninToPattern\" \"Google\" \"Apple\"; Microsoft Edge Google account sign in sync storage RestrictSigninToPattern. Read both policy pages and identity support excerpts; the restriction describes the Microsoft Edge account and Sync opt-in without naming Google or Apple.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Open questions: coexistence and automatic switching",
-      "type": "absence",
-      "claim": "Coexistence and automatic switching between Google-signed-in profiles and Edge for Business work profiles remain undocumented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Edge for Business\" \"Google\" \"profile\" \"switching\". Read Edge for Business and search excerpts for guided switching and Intune Edge data security; the business page describes an MSA personal profile, not Google-profile coexistence or switching.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
+      "quote": "Data type: Boolean ... Mac information and settings: Preference Key name: NonMicrosoftAccountSignInEnabled; Example value: <true/>",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-19T05:46:43.712Z",
+    "at": "2026-12-26T22:54:30.041Z",
     "summary": {
       "links": 6,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-for-business",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=565860",
@@ -646,7 +591,7 @@
         "side": "ui",
         "governs": "Whether users can sign in to Edge with non-Microsoft accounts such as Google",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Computer Configuration",
           "Policies",
@@ -656,12 +601,7 @@
           "Enable sign-in to Microsoft Edge using non-Microsoft accounts"
         ],
         "missing": [
-          "Computer Configuration",
-          "Policies",
-          "Administrative Templates",
-          "Microsoft Edge",
-          "Identity and sign-in",
-          "Enable sign-in to Microsoft Edge using non-Microsoft accounts"
+          "Computer Configuration"
         ]
       },
       {
@@ -669,16 +609,16 @@
         "side": "api",
         "governs": "Whether users can sign in to Edge with non-Microsoft accounts such as Google",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled",
-        "reachable": false,
+        "reachable": true,
         "token": "Registry value",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which account usernames can sign in to Edge (existing control)",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Computer Configuration",
           "Policies",
@@ -687,11 +627,7 @@
           "Restrict which accounts can be used to sign in to Microsoft Edge"
         ],
         "missing": [
-          "Computer Configuration",
-          "Policies",
-          "Administrative Templates",
-          "Microsoft Edge",
-          "Restrict which accounts can be used to sign in to Microsoft Edge"
+          "Computer Configuration"
         ]
       },
       {
@@ -699,9 +635,9 @@
         "side": "api",
         "governs": "Which account usernames can sign in to Edge (existing control)",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
-        "reachable": false,
+        "reachable": true,
         "token": "Registry value",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -721,6 +657,12 @@
     },
     {
       "date": "2026-12-17",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-19",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

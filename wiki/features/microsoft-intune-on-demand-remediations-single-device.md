@@ -116,15 +116,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 67 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 69 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 77 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-26"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 66
+  claims: 77
+  confirmed: 74
   unconfirmed: 2
   contradicted: 1
   attempts: 0
@@ -223,11 +225,12 @@ cost: Low. On-demand runs are part of Remediations, which require device users t
 impact: Low. Intune administrators and help desk staff use the action; the only users affected are those whose single device an admin targets.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: A script package can read anything its script is written to read on the device. | Found: Searched: 'Intune on-demand remediation script immediately execution permissions read any data runAsAccount system user'; read Remediations, the device action page and deviceHealthScript properties. None states unrestricted access to whatever data a script requests. | Fix: Remove 'A script package can read anything its script is written to read on the device; ' and begin the remaining sentence 'Microsoft's script requirements tell admins not to put passwords or personal data in scripts and not to use scripts to collect personal data.'
-- [unsupported, major] summary; Risk assessment: Autonomy & actions; rationale: risk / behaviour: The script runs immediately, as soon as the device receives the on-demand action. | Found: Searched: 'Intune on-demand remediation script immediately execution permissions read any data runAsAccount system user'; read Remediations, Device action: run remediation and the Graph action reference. They document on-demand triggering, not immediate execution upon receipt. | Fix: Replace 'straight away' with 'on demand' in the summary, delete ', as soon as the device receives it' from the Autonomy & actions bullet, and delete 'immediately' from the risk rationale.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: A script package can read anything its script is written to read on the device. | Found: Searched: 'Intune on-demand remediation immediately execution script permissions access data system user'; read Remediations, Device action: run remediation and deviceHealthScript update properties. They do not state unrestricted read access; runAsAccount permits system or user. | Fix: Delete 'A script package can read anything its script is written to read on the device; ' and start the remaining sentence 'Microsoft's script requirements tell admins not to put passwords or personal data in scripts and not to use scripts to collect personal data.'
+- [unsupported, major] summary; Risk assessment: Autonomy & actions; rationale: risk / behaviour: On-demand scripts execute immediately, as soon as the device receives the action. | Found: Searched: 'Intune on-demand remediation immediately execution script permissions access data system user'; read Remediations, Device action: run remediation and the Graph action reference. They document triggering on demand, not immediate execution upon receipt. | Fix: Replace 'straight away' with 'on demand' in the summary, delete ', as soon as the device receives it' from the Autonomy & actions bullet, and delete 'immediately' from the risk rationale.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The governance table covers the checklist's recommendation to configure log routing to Log Analytics. | Found: Checklist: 'route them to Log Analytics if your security team reviews them there.' Audit row: 'Record of remote actions taken against devices', Tenant administration > Audit logs, GET /v1.0/deviceManagement/auditEvents; no routing control is listed. | Fix: Remove 'and route them to Log Analytics if your security team reviews them there' from the After rollout checklist bullet.
+- [supported, minor] What's changing: first paragraph / behaviour: Each script package is made of a detection script, a remediation script and metadata. | Found: Each script package consists of a detection script, a remediation script, and metadata. / A script package can contain a detection script or both a detection script and a remediation script. | Fix: Qualify the package description: 'Remediations are script packages containing a detection script and metadata, and optionally a remediation script.' The same cited page explicitly permits detection-only packages. | Source: https://learn.microsoft.com/intune/device-management/tools/deploy-remediations
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The governance table covers the checklist's recommendation to configure log routing to Log Analytics. | Found: Checklist: 'route them to Log Analytics if your security team reviews them there.' The audit row gives Tenant administration > Audit logs and GET /v1.0/deviceManagement/auditEvents, not a routing control. | Fix: Delete 'and route them to Log Analytics if your security team reviews them there' from the After rollout checklist bullet.
 -->

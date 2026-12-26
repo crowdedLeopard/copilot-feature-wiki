@@ -99,19 +99,23 @@ changes:
     note: "Corrected the Google Identity Sync group mapping to groups whose email addresses belong to mapped domains, and extended the membership path to Owners or Members > Add or X."
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-26"
+    note: "Corrected the date wording in What's changing: the January and February CY2025 targets are now described as in the past, removing the outdated reference to 22 November 2026 as today's date."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-26"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 56
-  confirmed: 55
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "145caae4c0fac4da540f06c4dab1f3e8"
+  contradicted: 0
+  attempts: 0
+  hash: "90e9394d04d32053fd3f4132cca995db"
 ---
 
 ## What's changing
@@ -120,7 +124,7 @@ Microsoft plans a first-party service in the Microsoft 365 admin center that mig
 
 Microsoft Learn does not describe this service yet, so what follows about its behaviour is the roadmap's description. Microsoft Learn does document an existing tool, Google Identity Sync, which does one-way synchronisation of user and group identities from Google Workspace to Microsoft 365. For groups whose email addresses belong to mapped domains, it maps each source group to a Microsoft 365 unified group and synchronises owners and members; that page documents identity synchronisation, not conversation migration. [Google Identity Sync](https://learn.microsoft.com/sharepointmigration/google-identity-sync)
 
-The roadmap record lists the status as In development, with a preview target of January CY2025 and a general availability target of February CY2025, for Worldwide (Standard Multi-Tenant) on the web. Both targets are earlier than today's date (22 November 2026) while the status is still In development, and the record was last modified on 22 November 2024, so treat the dates as unreliable and watch for an update.
+The roadmap record lists the status as In development, with a preview target of January CY2025 and a general availability target of February CY2025, for Worldwide (Standard Multi-Tenant) on the web. Both targets are in the past while the status is still In development, and the record was last modified on 22 November 2024, so treat the dates as unreliable and watch for an update.
 
 ## Why it matters
 
@@ -202,10 +206,4 @@ The Users can create Microsoft 365 groups setting needs at least the Global Admi
 risk: Medium. The roadmap says the service creates groups, members, conversations and permissions in Microsoft 365 Groups for migrating tenants; existing group controls mostly cover the result, but Microsoft has not described how the service itself is governed.
 cost: Low. The only cost the sources show is admin time and review of migrated groups; a licence or meter for this service is not yet published.
 impact: Low. Only tenants moving from Google Workspace and their administrators are affected, plus the members of any migrated group; nothing is described as changing for other tenants.
--->
-
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; front matter: updated / consistency: The briefing calls 22 November 2026 today's date despite being updated on 26 December 2026. | Found: updated: "2026-12-26"; Both targets are earlier than today's date (22 November 2026) | Fix: Replace 'Both targets are earlier than today's date (22 November 2026)' with 'Both targets are in the past'. The supplied run date is 26 December 2026.
 -->
