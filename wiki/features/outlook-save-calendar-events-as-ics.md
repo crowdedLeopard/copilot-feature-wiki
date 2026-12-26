@@ -65,7 +65,7 @@ controls:
     note: "The attachment and .pst settings on Outlook on the web mailbox policies are described for attachments and .pst files, not for saved events."
 confidence: "medium"
 created: "2026-12-09"
-updated: "2026-12-16"
+updated: "2026-12-26"
 roadmapModified: "2026-04-17T22:15:50"
 changes:
   - date: "2026-12-09"
@@ -88,19 +88,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-26"
+    note: "Corrected: added that new Outlook for Windows enforces the OutlookDataFile (.pst) mailbox policy only for the primary account."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-26"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 58
-  confirmed: 57
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "fcc76d6ba23b1933cbbc7dcdb901fde5"
+  contradicted: 0
+  attempts: 0
+  hash: "afd93fac7571ec6d25957ff0122cbb70"
 ---
 
 ## What's changing
@@ -121,7 +125,7 @@ The roadmap describes this as something users can do, and Microsoft Learn docume
 
 **Data exposure**
 - A saved .ics file holds the event details Outlook writes into it. Microsoft's Open Specifications, which include new Outlook, say Outlook exports the ATTENDEE property for participants and non-participants, document ATTACH export within VEVENT components, and document export of at most one DESCRIPTION property per VEVENT; the feature-specific save workflow is not documented, and which attachments and body details this particular save option includes remains unconfirmed.
-- Users can already export a whole mailbox, calendars included, to .pst in new Outlook; the `OutlookDataFile` mailbox policy setting governs that route, not .ics saving.
+- Users can already export a whole mailbox, calendars included, to .pst in new Outlook; the `OutlookDataFile` mailbox policy setting governs that route, not .ics saving. [New Outlook for Windows enforces the OutlookDataFile mailbox policy only for the primary account](https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management#disable-outlook-data-file-pst-support-in-the-new-outlook-for-windows).
 
 **Security & identity**
 - No change described: the roadmap describes users saving their own calendar events.
@@ -170,7 +174,7 @@ No separate licence, meter or charge for saving events as .ics is published. The
 </tbody>
 </table>
 
-Microsoft Learn documents no admin setting or Exchange Online PowerShell parameter for saving calendar events as .ics at the time of writing (December 2026). The `Set-OwaMailboxPolicy` settings that limit downloads are described in terms of attachments: `AllowedFileTypes` and `BlockedFileTypes` list the attachment file types that can or can't be saved locally, and `ConditionalAccessPolicy` set to `ReadOnly` restricts attachment downloads on non-compliant computers when a Conditional Access policy is also configured in the Microsoft Entra admin center; users can still view attachments in the browser, and the restriction does not apply to in-line images. The reference does not mention calendar events or .ics files for these settings, so whether they apply to a saved event is open. The `OutlookDataFile` setting, with the value `NoExport`, stops users exporting from a mailbox to a .pst file; it does not cover .ics files. See the [Set-OwaMailboxPolicy reference](https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps).
+Microsoft Learn documents no admin setting or Exchange Online PowerShell parameter for saving calendar events as .ics at the time of writing (December 2026). The `Set-OwaMailboxPolicy` settings that limit downloads are described in terms of attachments: `AllowedFileTypes` and `BlockedFileTypes` list the attachment file types that can or can't be saved locally, and `ConditionalAccessPolicy` set to `ReadOnly` restricts attachment downloads on non-compliant computers when a Conditional Access policy is also configured in the Microsoft Entra admin center; users can still view attachments in the browser, and the restriction does not apply to in-line images. The reference does not mention calendar events or .ics files for these settings, so whether they apply to a saved event is open. The `OutlookDataFile` setting, with the value `NoExport`, stops users exporting from a mailbox to a .pst file; it does not cover .ics files. [New Outlook for Windows enforces the OutlookDataFile mailbox policy only for the primary account](https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management#disable-outlook-data-file-pst-support-in-the-new-outlook-for-windows). See the [Set-OwaMailboxPolicy reference](https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps).
 
 ## Open questions
 
@@ -184,10 +188,4 @@ Microsoft Learn documents no admin setting or Exchange Online PowerShell paramet
 risk: Low. A user saves a copy of an event they can already see; new Outlook already lets users export whole mailboxes, calendars included, to .pst files.
 cost: Low. The feature sits inside new Outlook for Windows, which needs a plan with the desktop apps; no separate charge is published, so the only cost is communication and support time.
 impact: Low. Users meet the option only when they choose to save an event; the roadmap describes no change to existing events or calendars.
--->
-
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: OutlookDataFile NoExport; Data exposure / applicability: Setting OutlookDataFile to NoExport stops users exporting from a mailbox to a .pst file, without an account-scope qualification. | Found: The new Outlook for Windows only enforces the OutlookDataFile mailbox policy of the primary account. | Fix: Add to the existing NoExport description: 'New Outlook for Windows enforces the OutlookDataFile mailbox policy only for the primary account.' Cite https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management#disable-outlook-data-file-pst-support-in-the-new-outlook-for-windows. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management
 -->

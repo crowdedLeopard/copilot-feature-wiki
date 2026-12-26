@@ -95,15 +95,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 71
+  claims: 79
+  confirmed: 78
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -212,8 +214,8 @@ cost: Medium. Flow groups require paid Power Automate Process capacity. Existing
 impact: Medium. Makers and flow owners who hold or request Process capacity see a new Flow groups page and licensing option.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance; Governance controls / checklist coverage / consistency: Every control that the governance checklist asks readers to set or check has a corresponding controls-table row. | Found: Identify candidate flows by their daily action count ... add each parent and child flow explicitly ... Keep flows with high volumes ... on dedicated Process licenses ... Review group consumption regularly. Table rows: Flow group creation; Tenant or environment switch to turn flow groups off. | Fix: The checklist's Analytics usage check, regular group-consumption review, member-flow additions and dedicated-license assignments have no corresponding controls-table rows. This is a checklist/table coverage finding, not a request to add rows.
+- [contradicted, minor] Governance guidance; Governance controls: checklist/table coverage / consistency: The governance checklist is not fully represented by the controls table, as required by the standard. | Found: Checklist: "Identify candidate flows by their daily action count"; "add each parent and child flow explicitly"; "Keep flows ... on dedicated Process licenses"; "Review group consumption regularly". Table: Flow group creation; Tenant or environment switch to turn flow groups off. | Fix: Replace the existing coverage sentence with: 'The checklist's Analytics usage check, regular group-consumption review, member-flow additions and dedicated-license assignments have no corresponding controls-table rows.' This records the coverage gap; do not add rows.
 -->

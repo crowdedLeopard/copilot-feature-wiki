@@ -102,18 +102,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 65 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-18"
+  status: "held"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
+  claims: 65
   confirmed: 64
-  unconfirmed: 0
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "92118e4e18fc36f7544ed1b4c5b8901c"
 ---
 
@@ -217,8 +219,10 @@ cost: Low. The preview page says self-healing is available for organization prem
 impact: Low. Makers choose it action by action in the designer, so the people who notice are desktop flow makers and the administrators who set the generative AI prerequisites.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] controls[1].scope; Governance controls: table / applicability: The Copilot in Power Automate prerequisite switch governs the entire tenant. | Found: Searched: "Copilot in Power Automate" "tenant" "settings". Read self-healing, copilot/copilot-hub and list-tenantsettings: no scope stated for this switch; the hub describes environment settings; disableCopilot covers cloud flows without identifying this desktop prerequisite. | Fix: Set controls[1].scope to 'other' and replace 'Tenant' in that rendered row with 'Other'. Append 'The self-healing instructions do not state the scope of this prerequisite switch.' to controls[1].note and its rendered note; do not claim that it is tenant-wide.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls: table / admin-path: Makers enable self-healing in Power Automate for desktop through action > Error handling > Self-healing (Preview). | Found: Select a supported UI or browser automation action in the flow designer. ... Open the Error handling settings. ... Turn on Self-healing (Preview). | Fix: Expand controls[2].ui.path and the rendered path to 'My flows > flow > action > Error handling > Self-healing (Preview)'. Add https://learn.microsoft.com/power-automate/desktop-flows/flow-designer to sources: its Open the flow designer section documents opening an existing flow from My flows. Keep the existing self-healing docs link for the final steps. | Source: https://learn.microsoft.com/power-automate/desktop-flows/self-healing
+- [supported, minor] controls[2].ui; Governance controls: table / admin-path: Makers enable self-healing in Power Automate for desktop through action > Error handling > Self-healing (Preview). | Found: Select a supported UI or browser automation action in the flow designer. ... Open the Error handling settings. ... Turn on Self-healing (Preview). | Fix: Expand controls[2].ui.path and the rendered path to 'My flows > flow > action > Error handling > Self-healing (Preview)'. Add https://learn.microsoft.com/power-automate/desktop-flows/flow-designer to sources; its Open the flow designer section documents opening an existing flow from My flows. Keep the existing self-healing docs link for the final steps. | Source: https://learn.microsoft.com/power-automate/desktop-flows/self-healing
 -->

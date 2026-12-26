@@ -99,14 +99,16 @@ changes:
     note: "Corrected: pack holders now need a base licence from the advanced event features category as well as the Microsoft Teams Events service plan; removed the open question on foundational licences; the registration limit now notes the licensing overview's differing figure."
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 94
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
   contradicted: 0
   attempts: 0

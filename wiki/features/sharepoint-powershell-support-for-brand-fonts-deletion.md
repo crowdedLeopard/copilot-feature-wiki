@@ -96,17 +96,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 55 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 61 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 53
+  claims: 61
+  confirmed: 58
   unconfirmed: 1
-  contradicted: 1
+  contradicted: 2
   attempts: 0
   hash: "1be08a2bf69934bcbba999db8b100dd3"
 ---
@@ -202,10 +204,11 @@ cost: Low. The only cost the sources show is administrator time; no licence or m
 impact: Low. Administrators and brand managers use it; readers of pages that use a deleted font would see the Microsoft-defined fallback font.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Governance guidance: After rollout / behaviour: Viva Connections experiences using a deleted font now show the Microsoft-defined fallback font. | Found: Searched: "Viva Connections" "removed font" "fallback". Read Remove-SPOFontFile, Brand Fonts and Font packages; they document SharePoint page fallback and Viva font usage, but do not state this fallback for Viva Connections experiences. | Fix: Replace the first After rollout bullet with 'Review sites that used the deleted font, whose pages now show the Microsoft-defined fallback font.' The SharePoint page fallback is documented at https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/remove-spofontfile?view=sharepoint-ps.
+- [unsupported, major] Governance guidance: After rollout / behaviour: Viva Connections experiences using a deleted font now show the Microsoft-defined fallback font. | Found: Searched: "Viva Connections" "removed font" "fallback". Read Remove-SPOFontFile, Brand Fonts and Font packages; SharePoint page fallback and Viva font usage are documented, but this Viva Connections fallback is not. | Fix: Replace the first After rollout bullet with 'Review sites that used the deleted font, whose pages now show the Microsoft-defined fallback font.' The SharePoint fallback is documented at https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/remove-spofontfile?view=sharepoint-ps.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist's package inspection and editing controls are represented in the controls table. | Found: Checklist: 'inspect custom font packages with Get-SPOFontPackage'; 'Remove or edit font packages'. Controls table: font-file deletion, font-file Visible and font-package removal only. | Fix: Remove 'and inspect custom font packages with `Get-SPOFontPackage`' from the Before rollout bullet and replace 'Remove or edit font packages' with 'Remove font packages' in the After rollout bullet. These checklist steps have no matching inspection or editing row; do not add rows.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's font-package inspection control is represented in the controls table. | Found: Checklist: 'inspect custom font packages with Get-SPOFontPackage'. Table rows: font-file deletion, font-file Visible and font-package removal; none covers package inspection. | Fix: Replace the second Before rollout bullet with 'Identify font files in the Brand Fonts library that are no longer approved, using the brand center app.' The package inspection step has no matching row; do not add a row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist's font-package editing control is represented in the controls table. | Found: Checklist: 'Remove or edit font packages that still reference the deleted file'. Table rows: font-file deletion, font-file Visible and font-package removal; none covers package editing. | Fix: Replace 'Remove or edit font packages' with 'Remove font packages' in the After rollout bullet. The editing step has no matching row; do not add a row.
 -->

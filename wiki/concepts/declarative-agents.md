@@ -139,14 +139,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 143 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 132 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 127 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 132
-  confirmed: 132
+  claims: 127
+  confirmed: 127
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -236,8 +238,8 @@ Admin actions are recorded in the Purview audit log (for example BlockedAgent an
 - Preview TCM applyOnce documents automation for User access, Agent and plugin access and Sharing; the useraccess schema documents everyone and noOne, not specific users or groups.
 - Does Microsoft publish a Copilot Credits rate specific to declarative agents? This page defers to Microsoft's billing rates page.
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: distribution versus source permissions / applicability: Access to connector content depends on content permissions rather than agent distribution settings. | Found: If the attribute doesn't appear in the search results, it might be because: ... You don't have the required permissions to access the content. | Fix: Add https://learn.microsoft.com/plugins/agent-builder-add-knowledge to sources for the connector-content permissions statement. | Source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
+- [supported, minor] Governance controls: distribution versus source permissions / applicability: Access to connector source content depends on content permissions rather than agent distribution settings. | Found: If the attribute doesn't appear in the search results, it might be because: ... You don't have the required permissions to access the content. | Fix: Add https://learn.microsoft.com/plugins/agent-builder-add-knowledge to sources for the connector-content permissions statement. | Source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
 -->

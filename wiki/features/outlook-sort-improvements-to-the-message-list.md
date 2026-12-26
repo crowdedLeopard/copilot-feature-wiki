@@ -53,7 +53,7 @@ controls:
     note: "Microsoft Learn documents no admin centre setting, mailbox policy parameter or mailbox configuration parameter for message list sorting or columns at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-07"
-updated: "2026-12-07"
+updated: "2026-12-26"
 roadmapModified: "2026-10-29T23:01:00"
 changes:
   - date: "2026-12-07"
@@ -70,19 +70,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 37 statements confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 39 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-26"
+    note: "Corrected the cost rationale: Outlook's licensing page publishes no feature-specific meter or separate charge, rather than stating the only cost."
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 39 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-26"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 39
-  confirmed: 38
-  unconfirmed: 1
+  confirmed: 39
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "a27bd77806f396bbdb2337bc43553a22"
+  attempts: 0
+  hash: "1cc8265dfc4ed116c1aef11933db88db"
 ---
 
 ## What's changing
@@ -162,12 +166,6 @@ Message list sorting is a choice each user makes in their own client. Microsoft 
 
 <!-- rationale
 risk: Low. The change alters how the message list displays mail a user can already open; the roadmap item describes no new data access, sharing or automatic action.
-cost: Low. The change comes with the Outlook licence users already hold; the only cost is a line in user communications and a service desk note.
+cost: Low. Outlook's licensing page publishes no feature-specific meter or separate charge. Plan for a line in user communications and a service desk note.
 impact: Low. Only users who sort a folder by a field other than From, Subject or Date Received, or who choose the new Flag Due Date sort, see a difference.
--->
-
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] rationale: cost / cost: The only cost is a line in user communications and a service desk note. | Found: Searched: Outlook Sort improvements message list fourth column Flag Due Date existing folder sort licensing price meter; Outlook Flag Due Date license. Read the licensing page and release notes; neither states that this feature has no other charge. | Fix: Replace the cost rationale with: 'Low. Outlook's licensing page publishes no feature-specific meter or separate charge. Plan for a line in user communications and a service desk note.' Keep the low cost rating and included licensing model.
 -->

@@ -106,15 +106,17 @@ changes:
     note: "Corrected the pay-as-you-go licensing statements: added the Azure subscription, billing policy and security group requirements from the extensibility prerequisites page, and removed an uncited opening clause in Why it matters."
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 76
+  claims: 78
+  confirmed: 77
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -229,8 +231,8 @@ cost: Variable. Microsoft Learn says agents grounded in SharePoint data need a M
 impact: Medium. Agent builders and site owners notice first, followed by anyone who uses an agent grounded in a list; most users see no change until such an agent is shared with them.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: The checklist asks readers to check list permissions and Restricted SharePoint Search, but neither control has a table row. | Found: Checklist: 'check who can open each'; 'Check that Restricted SharePoint Search is not enabled'. Table: Restricted Content Discovery; agent blocking; list-specific switch. | Fix: The Before rollout permission-review step and the At rollout Restricted SharePoint Search check have no matching controls-table rows. Record this checklist/table mismatch; do not add control rows as part of this correction.
+- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: The permissions and Restricted SharePoint Search checks in the governance checklist have matching controls-table rows. | Found: Checklist: 'check who can open each'; 'Check that Restricted SharePoint Search is not enabled'. Table: Restricted Content Discovery; agent blocking; list-specific switch. | Fix: Remove the At rollout bullet 'Check that Restricted SharePoint Search is not enabled where builders are expected to use SharePoint as a knowledge source.' Narrow the first Before rollout bullet to 'Identify the SharePoint sites and OneDrive lists that hold sensitive rows.' Do not add control rows.
 -->

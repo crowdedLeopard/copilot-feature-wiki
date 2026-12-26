@@ -135,10 +135,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-26"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -222,8 +224,9 @@ cost: Low, provisional. No change to licensing is stated; existing Power Automat
 impact: Medium. The roadmap says it is enabled automatically for admins, makers and marketers, and it affects specific roles: process analysts and process owners.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action; Governance guidance; rationale: impact / consistency: Action none is consistent with the automatically enabled change and the recommended template and ownership decisions. | Found: action: "none"; The roadmap says it is enabled automatically for admins, makers and marketers; Create shared templates for common analyses, and name an owner for each template that teams will share. | Fix: Set action to prepare. The standard reserves none for awareness only with nothing to configure or decide; this automatically enabled change includes recommended template and ownership decisions.
+- [supported, minor] controls[2].ui and api; Governance controls table and prose / absence: No dedicated switch for Process Intelligence Studio or OCPM models is documented. | Found: Searched: OCPM enable disable admin settings Dataverse API; Process Intelligence Studio administrator switch; object-centric production-ready. Read feature, ingestion, tenant-settings, pac admin and settings-features pages; no dedicated switch found, but a general preview control exists. | Fix: Change controls[2].governs to 'Dedicated switch for Process Intelligence Studio or object-centric models'. Replace 'Governance here is capacity and roles rather than a feature flag' with 'No dedicated feature switch is documented. Microsoft separately documents an environment setting, Allow users to access production-ready preview features in Process Mining, which is on by default; the OCPM documentation does not identify whether OCPM is a production-ready preview.' Cite https://learn.microsoft.com/power-platform/admin/settings-features#power-automate-process-mining.
+- [contradicted, minor] front matter: action; Governance guidance; rationale: impact / consistency: The action rating is none even though the roadmap describes automatic enablement and the briefing recommends decisions about shared templates and ownership. | Found: action: "none" The roadmap says it is enabled automatically for admins, makers and marketers. Create shared templates for common analyses, and name an owner for each template that teams will share. | Fix: Set action to 'prepare'. The assessment scale reserves 'none' for awareness only with nothing to configure or decide; this automatically enabled change calls for the template and ownership decisions already recommended in the briefing.
 -->

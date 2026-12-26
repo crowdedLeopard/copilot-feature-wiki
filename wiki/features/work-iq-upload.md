@@ -91,15 +91,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-18"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -197,4 +199,10 @@ Work IQ scopes `WorkIQ.Read` and `WorkIQ.Act` are consented by an administrator,
 risk: Medium. The roadmap says agents will write files and content into Microsoft 365, but Microsoft Learn does not yet describe which destinations are supported or which control covers uploads.
 cost: Variable. Microsoft Learn says Work IQ is available through usage-based billing and consumes Copilot Credits; no upload-specific rate is published.
 impact: Low. The roadmap item is for agents and the people building them; no source says end users see anything change, and the only platform listed is Web.
+-->
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Security & identity / absence: Microsoft has not described upload-specific sensitivity-label assignment or protection of the transferred file. | Found: Searched: "Work IQ" "upload" "sensitivity". Read API overview, SharePoint Tools and MCP tool reference. Upload-specific label assignment is not described; API overview nevertheless says permissions, sensitivity labels and compliance policies are enforced automatically. | Fix: Replace the security bullet with: "Microsoft documents automatic enforcement of Microsoft 365 permissions, sensitivity labels and compliance policies for Work IQ APIs. Upload-specific label assignment is not yet described; confirm it before piloting." Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview.
 -->

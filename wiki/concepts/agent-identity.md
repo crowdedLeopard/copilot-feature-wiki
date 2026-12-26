@@ -203,14 +203,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 123 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 111 statements confirmed"
+  - date: "2026-12-26"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
 verification:
-  status: "verified"
-  date: "2026-12-18"
+  status: "verified-with-gaps"
+  date: "2026-12-26"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 111
-  confirmed: 111
+  claims: 106
+  confirmed: 106
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -303,3 +305,9 @@ The embedded-credentials setting is documented on two Learn pages with different
 - When will Conditional Access on Copilot Studio agent identities be evaluated outside Microsoft Teams?
 - Will the embedded-maker-credentials control leave preview, and will dependency-based enforcement change which agents are blocked?
 - Microsoft documents the Dataverse organization property blockcopilotauthorauthentication for preventing maker-provided authentication. Microsoft documents general on-demand Dataverse user provisioning through Add-AdminPowerAppsSyncUser; a dedicated agent-user provisioning example is not stated on the agent-user page.
+
+<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].ui / admin-path: Connector-tool credentials are configured at Agents > agent > Tools > tool > Overview > Details > Additional details > Credentials to use in Copilot Studio. | Found: This article describes features used in agents or agent flows powered by the standard harness. Go to the connector tool Overview page. Under Details > Additional details > Credentials to use, select Maker-provided credentials. | Fix: Add 'This documented maker-side path applies to agents powered by the standard harness' to controls[2].note and the matching rendered row. | Source: https://learn.microsoft.com/microsoft-copilot-studio/advanced-connectors
+-->
