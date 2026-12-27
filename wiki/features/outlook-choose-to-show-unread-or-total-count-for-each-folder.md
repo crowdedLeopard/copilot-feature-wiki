@@ -71,15 +71,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 39 statements confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 37 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
+  claims: 37
+  confirmed: 36
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -167,8 +169,8 @@ cost: Low. The known cost is helpdesk communication time; Microsoft has not publ
 impact: Low. Only users who right-click a folder and switch its count notice a difference; the roadmap says nothing else changes.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; Risk assessment: Change & support / behaviour: Switching a busy folder from unread count to total count will show a much larger number. | Found: Searched: Outlook new Outlook web per-folder unread total item count right click default sync folder 563807. Read the roadmap and Graph mailFolder properties; they define total and unread counts but do not guarantee a larger difference. | Fix: Replace the larger-number assertion in both sections with: 'A total item count can be mistaken for an unread-mail backlog.' Keep this as the wiki's support-risk analysis, not a guaranteed numerical effect.
+- [unsupported, major] Why it matters; Risk assessment: Change & support / behaviour: Switching a busy folder from unread count to total count will show a much larger number. | Found: Searched: Outlook folder total count unread; new Outlook unread total folder default sync admin policy. Read the roadmap and Graph mailFolder properties. They define total and unread counts but do not guarantee that their difference is large, or even nonzero. | Fix: Replace the larger-number assertion in Why it matters and Risk assessment: Change & support with 'A total item count can be mistaken for an unread-mail backlog.' Keep the possible support consequence as the wiki's analysis, not a guaranteed numerical effect.
 -->

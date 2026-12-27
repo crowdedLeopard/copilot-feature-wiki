@@ -106,15 +106,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 53
+  claims: 53
+  confirmed: 52
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -215,9 +217,9 @@ cost: Low. OneDrive sharing and collaboration features are listed for every plan
 impact: Medium. People who own or can share files, folders and libraries and receive access requests notice the new place to respond; requesters see faster answers. Others are unaffected.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance / admin-path: Owners-only file, folder and site sharing is configured in a site through gear icon > Site permissions > Sharing settings > Change how members can share > Only site owners can share files, folders, and the site. | Found: In the site, select the gear icon, and then select Site permissions. Under Sharing settings, select Change how members can share. Select Only site owners can share files, folders, and the site. | Fix: Keep the documented site path. Add in Governance controls: 'Limit sharing documents this route inside the site; the sensitivity-label guidance instead describes the equivalent option under SharePoint admin center > Site permissions > Site Sharing > Change how members can share > Sharing permissions.' Both sources are already cited. | Source: https://learn.microsoft.com/microsoft-365/solutions/microsoft-365-limit-sharing
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits this medium-risk redesign targeted for January CY2027 on the December 19, 2026 run. | Found: action: "prepare"; risk: "medium"; targetDate: "January CY2027". The page advises deciding site sharing settings and briefing owners before rollout; the standard counts January from January 1, thirteen days after this run. | Fix: Change front matter action from "prepare" to "act-now": the January CY2027 target is within 60 days of December 19, 2026, and this medium-risk redesign requires a sharing decision and communication before it lands.
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance / admin-path: Owners-only sharing is configured inside the site through gear icon > Site permissions > Sharing settings > Change how members can share > Only site owners can share files, folders, and the site. | Found: In the site, select the gear icon, and then select Site permissions. Under Sharing settings, select Change how members can share. Select Only site owners can share files, folders, and the site. | Fix: Keep the site path. Add: 'Limit sharing documents this route inside the site; the sensitivity-label guidance instead describes the equivalent option under SharePoint admin center > Site permissions > Site Sharing > Change how members can share > Sharing permissions.' Both pages are already cited. | Source: https://learn.microsoft.com/microsoft-365/solutions/microsoft-365-limit-sharing
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits this medium-risk redesign on the December 27, 2026 run. | Found: action: "prepare"; risk: "medium"; targetDate: "January CY2027". The standard assigns act-now to an imminent redesign requiring a decision and counts a month-only target from its first day; January 1 is five days after this run. | Fix: Change front matter action from "prepare" to "act-now": the January CY2027 target is within 60 days of December 27, 2026, and the medium-risk redesign requires a site-sharing decision and communication before rollout.
 -->

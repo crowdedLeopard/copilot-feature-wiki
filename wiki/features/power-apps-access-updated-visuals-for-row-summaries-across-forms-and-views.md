@@ -119,15 +119,17 @@ changes:
     note: "Corrected: the Row summaries and AI insight cards settings now give their Power Platform API call (PATCH environment management settings, powerApps_EnableFormInsights); reworded the related-record link limitation."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -230,10 +232,10 @@ cost: Variable. Row summaries rely on AI Builder, which consumes AI Builder cred
 impact: Medium. Users of model-driven apps that already show row summaries will see a different layout, and the roadmap lists the feature scope as Users (always enabled).
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: Learn's configuration page says first-party Case, Lead and Opportunity summaries are currently accessible only from main forms, not views. | Found: These out-of-the-box summaries are currently only accessible from main forms (not views). | Fix: Replace the sentence with: 'The Power Apps configuration page says these out-of-the-box summaries are currently only accessible from main forms, not views; Sales documentation separately describes opportunity summaries in grid views.' Cite https://learn.microsoft.com/dynamics365/sales/copilot-summarize-records, which says 'You can access the opportunity summary from the opportunity record page and the grid view.' | Source: https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary
-- [supported, minor] controls[0].api; Governance controls table / command: PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01 updates environment management settings. | Found: Update fields on the environment management setting. PATCH https://api.powerplatform.com/environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01 | Fix: Keep the call unchanged. Add 'Power Platform API (preview).' to controls[0].note and cite https://learn.microsoft.com/power-platform/admin/programmability-tutorial-environmentmanagement-settings, which labels this settings API preview. The pre-check's missing-call result is not confirmed: the reference prints the matching method, path and version. | Source: https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings
-- [supported, minor] controls[1].api; Governance controls table / command: The legacy shared setting uses PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01. | Found: Update fields on the environment management setting. PATCH https://api.powerplatform.com/environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01 | Fix: Keep the call unchanged. Add 'Power Platform API (preview).' to controls[1].note and cite https://learn.microsoft.com/power-platform/admin/programmability-tutorial-environmentmanagement-settings. The endpoint exists; the automatic pre-check's missing-call finding is not confirmed. | Source: https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings
+- [supported, minor] What's changing: first-party summaries / behaviour: Learn's configuration page says first-party summaries are currently accessible only from main forms, not views. | Found: These out-of-the-box summaries are currently only accessible from main forms (not views). | Fix: Replace 'Today, Learn says these out-of-the-box summaries are only accessible from main forms, not views.' with 'The Power Apps configuration page says these out-of-the-box summaries are currently only accessible from main forms, not views; Sales documentation separately describes opportunity summaries in grid views.' Add https://learn.microsoft.com/dynamics365/sales/copilot-summarize-records to sources; it states 'You can access the opportunity summary from the opportunity record page and the grid view.' | Source: https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary
+- [supported, minor] controls[0].api; Governance controls table / command: PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01 updates environment management settings through the Power Platform API. | Found: Update fields on the environment management setting. PATCH https://api.powerplatform.com/environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01 | Fix: Keep controls[0].api unchanged: the reference contains its method, path and version, so the pre-check is not confirmed. Add 'Power Platform API (preview).' to controls[0].note and cite https://learn.microsoft.com/power-platform/admin/programmability-tutorial-environmentmanagement-settings, which says 'Power Platform API (preview)'. | Source: https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings
+- [supported, minor] controls[1].api; Governance controls table / command: The legacy shared setting uses PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01. | Found: Update fields on the environment management setting. PATCH https://api.powerplatform.com/environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01 | Fix: Keep controls[1].api unchanged: the reference contains its method, path and version, so the pre-check is not confirmed. Add 'Power Platform API (preview).' to controls[1].note and cite https://learn.microsoft.com/power-platform/admin/programmability-tutorial-environmentmanagement-settings, which labels the API preview. | Source: https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings
 -->

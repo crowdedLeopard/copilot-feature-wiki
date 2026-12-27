@@ -142,15 +142,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -256,10 +258,10 @@ cost: Variable. Cowork activity, including skill calls, counts toward usage-base
 impact: Medium. The roadmap lists the feature scope as admins or makers, so makers are the people who will notice it first.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] controls[0].note; Cost and licensing; Governance guidance: Before rollout / behaviour: A low credit limit does not itself block Cowork access for an in-scope user. | Found: Any user in the scope of a spending policy that selects Cowork can use Cowork, regardless of how small the credit limit is. A policy with a limit of one credit still grants access. | Fix: Keep the access statement and add: 'The spending-policy authoring page requires at least 2,000 credits per user per month for new policies, although the Cowork access page still describes a one-credit policy as granting access.' Cite https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-credits#set-limits-and-alerts. | Source: https://learn.microsoft.com/copilot/cowork/cowork-access
-- [supported, minor] controls[0].ui; Governance controls: row 1 / admin-path: The spending-policy wizard path runs through Copilot > Cost Management > Configuration > + Add spending policy > Identity > Specific groups > Select agents and services > Cowork > Set limits and alerts. | Found: Select the Configuration tab and then select + Add spending policy. ... Policy scope ... choose Identity as the scope. ... switch to Specific groups ... Select agents and services ... Set limits and alerts | Fix: Replace the front-matter and rendered paths with 'Copilot > Cost Management > Configuration > + Add spending policy > Policy scope > Identity > Specific groups > Select agents and services > Cowork > Set limits and alerts'. Policy scope is an omitted heading; selection of Cowork is documented on the already cited https://learn.microsoft.com/copilot/cowork/cowork-admin-governance. | Source: https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-credits
-- [supported, minor] Open questions: final bullet; Why it matters / date: The open question refers to the preview starting in November CY2026 without repeating that this is a roadmap target. | Found: "previewDate": "November CY2026", "status": "In development" | Fix: Replace 'when the preview starts in November CY2026' with 'when the preview arrives, which the roadmap targets for November CY2026'. Replace 'before the preview starts' in Why it matters with 'before users begin using the skill'; the November target has already passed as of this check, and the record does not confirm rollout.
+- [supported, minor] controls[0].ui; Governance controls: row 1 / admin-path: The spending-policy route is Microsoft 365 admin center > Copilot > Cost Management > Configuration > + Add spending policy > Identity > Specific groups > Select agents and services > Cowork > Set limits and alerts. | Found: go to Copilot > Cost Management. ... Select the Configuration tab and then select + Add spending policy. ... Policy scope ... choose Identity as the scope. ... switch to Specific groups ... Select agents and services ... Set limits and alerts | Fix: Replace both paths with 'Copilot > Cost Management > Configuration > + Add spending policy > Policy scope > Identity > Specific groups > Select agents and services > Cowork > Set limits and alerts'. Policy scope is an omitted heading. Cowork selection is supported by the already cited https://learn.microsoft.com/copilot/cowork/cowork-admin-governance. | Source: https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-credits
+- [supported, minor] Open questions: final bullet; Why it matters / date: The open question refers to the preview starting in November CY2026, and Why it matters advises action before that preview starts. | Found: "previewDate": "November CY2026", "status": "In development" | Fix: Replace 'when the preview starts in November CY2026' with 'when the preview arrives, which the roadmap targets for November CY2026'. Replace 'before the preview starts' in Why it matters with 'before users begin using the skill'. The November target has passed as of 27 December 2026, and the record does not confirm rollout.
 -->

@@ -60,15 +60,17 @@ changes:
     note: "Corrected three statements the check could not confirm: the summary now says the roadmap describes a display change, the Autonomy line says no action on mail is described, and the Users bullet no longer says everyone on those clients is in scope."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 31 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 37 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 31
-  confirmed: 30
+  claims: 37
+  confirmed: 36
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -157,8 +159,8 @@ cost: Low. Microsoft publishes no separate licence or meter for this feature; th
 impact: Medium. Users of new Outlook for Windows and Outlook on the web with deep folder trees or several shared mailboxes will notice the folder pane opening as they left it.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: People working from several shared mailboxes tend to collapse and expand the same branches many times a day. | Found: Searched: Outlook shared mailboxes frequently expand collapse folder branches service desk assistants. Read returned excerpts on shared mailboxes and folder navigation; individual workflow reports do not establish this general frequency claim. | Fix: Replace 'People who work from several shared mailboxes, such as service desks and assistants, tend to collapse and expand the same branches many times a day' with 'For people who repeatedly collapse and expand shared-mailbox branches, this could reduce repeated navigation'.
+- [unsupported, major] Why it matters / behaviour: People working from several shared mailboxes, such as service desks and assistants, tend to collapse and expand the same branches many times a day. | Found: Searched: Outlook shared mailboxes frequently expand collapse folder branches service desk assistants; read returned shared-mailbox and folder-navigation excerpts. Individual workflow reports do not establish this general frequency claim. | Fix: Replace 'People who work from several shared mailboxes, such as service desks and assistants, tend to collapse and expand the same branches many times a day' with 'For people who repeatedly collapse and expand shared-mailbox branches, this could reduce repeated navigation'.
 -->

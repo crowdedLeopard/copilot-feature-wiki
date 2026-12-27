@@ -82,15 +82,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -186,10 +188,10 @@ cost: Low. Viva Glint already requires a Viva Suite or Viva Glint subscription p
 impact: Medium. Every employee who takes a Glint survey meets the new Next button and changed scrolling, but only while taking a survey; the roadmap describes no change for admins or dashboard users.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: Auto-expand comments input is reached in the Viva Glint admin dashboard through Configuration > Surveys > Survey programs > program > Program Summary > Program Setup > Auto-expand comments input. | Found: The Program Setup page is the first section in Program Summary for a Microsoft Viva Glint survey. ... Auto-expand comments input | Fix: Keep the path and add https://learn.microsoft.com/viva/glint/setup/employee-raw-data-export to sources. It states: 'Select the survey and then Program Setup on the Program Summary page.' The cited Questions setup and live-survey pages already document Configuration > Surveys > Survey programs. | Source: https://learn.microsoft.com/viva/glint/setup/program-set-up
-- [supported, minor] controls[2].ui / admin-path: Optional question is reached in the Viva Glint admin dashboard through Configuration > Surveys > Survey programs > survey > Questions > question > Edit Question > Optional question. | Found: Go to Configuration and choose Survey programs in Surveys. ... Select your blank recurring survey and go to the Questions tab. ... Select Edit Question from the ellipsis dropdown menu. | Fix: Replace controls[2].ui.path and the rendered path with 'Configuration > Surveys > Survey programs > survey > Questions > question > ellipsis > Edit Question > Optional question'. The cited page documents the ellipsis menu; all printed steps are otherwise supported. | Source: https://learn.microsoft.com/viva/glint/setup/questions-setup
-- [supported, minor] Governance controls: closing sentence / behaviour: In the paragraph's question-editing context, live editing is limited to language text, instruction text and comment placeholder text. | Found: You can edit language text, instruction text, and comment placeholder text only. Other fields are disabled and can't be edited until the survey is no longer live. | Fix: Replace 'while a survey is live only language text, instruction text and comment placeholder text can be edited' with 'when editing a question used in a live survey, only language text, instruction text and comment placeholder text can be edited'. The cited page also documents other live survey edits. | Source: https://learn.microsoft.com/viva/glint/setup/change-live-survey
+- [supported, minor] controls[1].ui; Governance controls: rendered path / admin-path: Auto-expand comments input is reached through Configuration > Surveys > Survey programs > program > Program Summary > Program Setup > Auto-expand comments input in the Viva Glint admin dashboard. | Found: The Program Setup page is the first section in Program Summary for a Microsoft Viva Glint survey. ... Auto-expand comments input | Fix: Keep the path and add https://learn.microsoft.com/viva/glint/setup/employee-raw-data-export to sources. It states 'Select the survey and then Program Setup on the Program Summary page' and that Program Summary is accessible from Survey Programs in the admin dashboard. The cited Questions setup page supplies Configuration > Surveys > Survey programs. | Source: https://learn.microsoft.com/viva/glint/setup/program-set-up
+- [supported, minor] controls[2].ui; Governance controls: rendered path / admin-path: Optional question is reached through Configuration > Surveys > Survey programs > survey > Questions > question > Edit Question > Optional question in the Viva Glint admin dashboard. | Found: Go to Configuration and choose Survey programs in Surveys. ... Select your blank recurring survey and go to the Questions tab. ... Select Edit Question from the ellipsis dropdown menu. | Fix: Replace controls[2].ui.path and the rendered path with 'Configuration > Surveys > Survey programs > survey > Questions > question > ellipsis > Edit Question > Optional question'. The cited page documents the ellipsis dropdown; all printed steps are otherwise supported. | Source: https://learn.microsoft.com/viva/glint/setup/questions-setup
+- [supported, minor] Governance controls: closing sentence / behaviour: In the paragraph's question-editing context, live editing is limited to language text, instruction text and comment placeholder text. | Found: You can edit language text, instruction text, and comment placeholder text only. Other fields are disabled and can't be edited until the survey is no longer live. | Fix: Replace 'while a survey is live only language text, instruction text and comment placeholder text can be edited' with 'when editing a question used in a live survey, only language text, instruction text and comment placeholder text can be edited'. The same cited page documents other kinds of live survey edits. | Source: https://learn.microsoft.com/viva/glint/setup/change-live-survey
 -->

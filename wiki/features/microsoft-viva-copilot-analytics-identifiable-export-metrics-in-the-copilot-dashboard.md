@@ -94,17 +94,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
   hash: "319abfc59e1fa2d99404904fa7a5bc81"
 ---
@@ -206,11 +208,10 @@ cost: Low. The only cost the sources show is admin time; the export page lists a
 impact: Low. Only users with global access to the Copilot Dashboard (leaders, delegates, analysts, global administrators) can export, and the roadmap says nothing changes for them until an admin turns it on.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first rendered row / admin-path: The identification policy can be enabled through Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting > On in the Microsoft 365 admin center. | Found: From the Microsoft 365 admin center, select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy. ... Select the Access setting option and choose On or Off to enable or disable the feature. | Fix: Set controls[0].ui.path and the first rendered path to 'Settings > Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting > On'. The printed choices are documented in order, but the initial Settings navigation heading is omitted. | Source: https://learn.microsoft.com/viva/control-access-admin-center
-- [supported, minor] controls[0].api; Governance controls: first rendered row / command: Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId <featureId> -Name <policyName> -IsFeatureEnabled $true -Everyone enables the selected feature through a tenant-wide policy. | Found: The IsFeatureEnabled parameter specifies whether or not the feature is enabled by the policy. Valid values are: ... $true: The feature is enabled by the policy. ... The Everyone switch specifies that the policy applies to all users in the organization. | Fix: Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy?view=exchange-ps to sources for the printed parameters and enabling Boolean value. Keep the command unchanged. | Source: https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy?view=exchange-ps
-- [supported, minor] controls[1].ui; Governance controls: second rendered row / admin-path: The export policy can be disabled through Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting > Off in the Microsoft 365 admin center. | Found: From the Microsoft 365 admin center, select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy. ... Select the Access setting option and choose On or Off to enable or disable the feature. | Fix: Set controls[1].ui.path and the second rendered path to 'Settings > Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting > Off'. The initial Settings navigation heading is omitted. | Source: https://learn.microsoft.com/viva/control-access-admin-center
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every monitoring control the governance checklist asks readers to review is represented in the controls table. | Found: Checklist: 'Review VFAM policy history in the Microsoft Purview change logs for your organisation.' The table contains only identifiable-export access and user-level export access policies. | Fix: Remove the After rollout bullet 'Review VFAM policy history in the Microsoft Purview change logs for your organisation.' It names a monitoring control that has no controls-table row.
+- [supported, minor] controls[0].ui; Governance controls: first rendered row / admin-path: Identification access can be enabled through Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting > On. | Found: From the Microsoft 365 admin center, select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy. ... Select the Access setting option and choose On or Off | Fix: Set controls[0].ui.path and its rendered path to 'Settings > Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting > On'. This supplies the omitted initial Settings heading; keep the remaining choices unchanged. | Source: https://learn.microsoft.com/viva/control-access-admin-center
+- [supported, minor] controls[0].api; Governance controls: first rendered row / command: Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId <featureId> -Name <policyName> -IsFeatureEnabled $true -Everyone enables the selected feature through a tenant-wide policy. | Found: $true: The feature is enabled by the policy. ... The Everyone switch specifies that the policy applies to all users in the organization. | Fix: Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy?view=exchange-ps to sources for the enabling Boolean value and printed parameters. Keep the command unchanged. | Source: https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy?view=exchange-ps
+- [supported, minor] controls[1].ui; Governance controls: second rendered row / admin-path: User-level export can be disabled through Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting > Off. | Found: From the Microsoft 365 admin center, select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy. ... Select the Access setting option and choose On or Off | Fix: Set controls[1].ui.path and its rendered path to 'Settings > Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting > Off'. This supplies the omitted initial Settings heading; keep the remaining choices unchanged. | Source: https://learn.microsoft.com/viva/control-access-admin-center
 -->

@@ -60,10 +60,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 35 statements confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 37 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 37 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -157,8 +159,8 @@ cost: Low. Microsoft publishes no separate licence or meter for this feature; it
 impact: Low. The roadmap describes an optional sorting action for people managing subfolder lists.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Change & support; Governance guidance: At rollout / behaviour: New Outlook users can already set a custom folder order by manually rearranging folders. | Found: You can reorder folders in the folder pane of new Outlook by simply dragging and dropping them. Reordering folders gives you the option to customize your folder arrangement for a more organized and efficient email management experience. | Fix: Add 'Change the order of folders in the Folder Pane in Outlook' to sources at https://support.microsoft.com/en-us/office/change-the-order-of-folders-in-the-folder-pane-in-outlook-f333a1e5-2124-4900-a300-79e9692f085c to support the existing custom-folder-order premise. | Source: https://support.microsoft.com/en-us/office/change-the-order-of-folders-in-the-folder-pane-in-outlook-f333a1e5-2124-4900-a300-79e9692f085c
+- [supported, minor] What's changing; Why it matters; Risk assessment: Change & support; Governance guidance: At rollout / behaviour: Users can already create a custom folder order by manually rearranging folders in new Outlook. | Found: You can reorder folders in the folder pane of new Outlook by simply dragging and dropping them. Reordering folders gives you the option to customize your folder arrangement for a more organized and efficient email management experience. | Fix: Add 'Change the order of folders in the Folder Pane in Outlook' to sources at https://support.microsoft.com/en-us/office/change-the-order-of-folders-in-the-folder-pane-in-outlook-f333a1e5-2124-4900-a300-79e9692f085c to support the existing custom-folder-order premise. | Source: https://support.microsoft.com/en-us/office/change-the-order-of-folders-in-the-folder-pane-in-outlook-f333a1e5-2124-4900-a300-79e9692f085c
 -->

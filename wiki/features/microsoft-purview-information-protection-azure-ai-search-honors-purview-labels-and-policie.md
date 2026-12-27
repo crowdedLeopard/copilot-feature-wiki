@@ -75,7 +75,7 @@ controls:
     scope: "app"
     ui:
       surface: "Microsoft Entra admin center"
-      path: "ID Governance > Privileged Identity Management > App Roles (Preview) > application > Roles > Add assignments > Membership > Select role"
+      path: "ID Governance > Privileged Identity Management > App Roles (Preview) > application > Manage > Roles > Add assignments > Membership > Select role"
       docs: "https://learn.microsoft.com/entra/id-governance/privileged-identity-management/app-roles-assign"
     api:
       kind: "powershell"
@@ -120,19 +120,23 @@ changes:
     note: "Corrected after verification: retitled to say labels are ingested at indexing and enforced at query time, and added the Microsoft Entra admin center path (PIM for app roles, preview) for the managed identity's role grants."
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 85 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-27"
+    note: "Corrected after verification: the Purview-outage sentence now says standard label-enforced requests carrying the user token fail with a 5xx error, and the PIM path now includes the Manage heading."
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-27"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 84
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "87c6238f4683adbb56dd97cb9091a12f"
+  contradicted: 0
+  attempts: 0
+  hash: "f88356bbe8d4fbf508b8f268e6fd4288"
 ---
 
 ## What's changing
@@ -166,7 +170,7 @@ Nothing in the sources says existing indexes change: the feature needs a new ind
 - When Foundry IQ cannot reach Microsoft Purview, a non-elevated call without x-ms-query-source-authorization from an application with at least Search Index Data Reader succeeds with unlabelled-only results. Microsoft documents this degraded path only for non-user-facing workflows, not end-user search.
 
 **Autonomy & actions**
-- The roadmap item targets agentic RAG. Where Foundry IQ cannot evaluate label policies, label-enforced requests fail with a 5xx error rather than returning unfiltered results. An agent that serves end users should pass the user token, because Microsoft documents the unlabelled-only degraded path only for non-user-facing workflows.
+- The roadmap item targets agentic RAG. When Foundry IQ cannot reach Microsoft Purview, standard label-enforced requests with x-ms-query-source-authorization fail with a 5xx error rather than returning partial or unfiltered results. An agent that serves end users should pass the user token, because Microsoft documents the unlabelled-only degraded path only for non-user-facing workflows.
 
 **Change & support**
 - The feature is preview; the Learn pages state preview terms apply. Plan for API changes.
@@ -212,7 +216,7 @@ Which Purview or Microsoft 365 licence a tenant needs for label-aware search is 
 <tbody>
 <tr><td data-label="Control"><strong>Whether an index enforces Purview sensitivity labels</strong><br><small class="controls__note">The request body sets purviewEnabled; it must be true when the index is created and cannot be changed later. Preview API.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>REST API</strong><br><code>PUT {endpoint}/indexes('{indexName}')?api-version=2026-11-01-preview</code> <a href="https://learn.microsoft.com/rest/api/searchservice/indexes/create-or-update?view=rest-searchservice-2026-11-01-preview" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the indexer extracts sensitivity labels from a data source</strong><br><small class="controls__note">The request body adds sensitivityLabel to indexerPermissionOptions. Preview API. The indexer setup article documents the sensitivityLabel value; the 2026-11-01-preview REST reference's IndexerPermissionOption enumeration does not list it.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>REST API</strong><br><code>PUT {endpoint}/datasources('{dataSourceName}')?api-version=2026-11-01-preview</code> <a href="https://learn.microsoft.com/rest/api/searchservice/data-sources/create-or-update?view=rest-searchservice-2026-11-01-preview" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which Purview roles the search service's managed identity holds</strong><br><small>App</small><br><small class="controls__note">PowerShell run by a Global Administrator or Privileged Role Administrator. Grants Content.SuperUser and UnifiedPolicy.Tenant.Read to the system-assigned identity only. PIM for app roles is preview and requires Microsoft 365 E7.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>ID Governance › Privileged Identity Management › App Roles (Preview) › application › Roles › Add assignments › Membership › Select role <a href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/app-roles-assign" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-EntraServicePrincipalAppRoleAssignment -ServicePrincipalId &lt;managed-identity-object-id&gt; -PrincipalId &lt;managed-identity-object-id&gt; -ResourceId &lt;resource-service-principal-id&gt; -Id &lt;app-role-id&gt;</code> <a href="https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which Purview roles the search service's managed identity holds</strong><br><small>App</small><br><small class="controls__note">PowerShell run by a Global Administrator or Privileged Role Administrator. Grants Content.SuperUser and UnifiedPolicy.Tenant.Read to the system-assigned identity only. PIM for app roles is preview and requires Microsoft 365 E7.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>ID Governance › Privileged Identity Management › App Roles (Preview) › application › Manage › Roles › Add assignments › Membership › Select role <a href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/app-roles-assign" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-EntraServicePrincipalAppRoleAssignment -ServicePrincipalId &lt;managed-identity-object-id&gt; -PrincipalId &lt;managed-identity-object-id&gt; -ResourceId &lt;resource-service-principal-id&gt; -Id &lt;app-role-id&gt;</code> <a href="https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Review of elevated-read and label-related activity in the audit log</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Audit Logs or View-Only Audit Logs role. Filter by the Foundry IQ record type to find elevated read entries.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog</code> <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -236,11 +240,9 @@ cost: Variable. The feature runs on a Foundry IQ (Azure AI Search) service bille
 impact: Low. The people who set it up are search administrators and developers; searchers see only results their label rights allow.
 -->
 
-<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Autonomy & actions / behaviour: Whenever Foundry IQ cannot evaluate label policies, label-enforced requests fail with a 5xx error. | Found: When query-time sensitivity label evaluation fails, Foundry IQ returns a specific HTTP error code that identifies the cause. A 400 error indicates a problem with the index configuration or the request headers. | Fix: Replace the sentence with: 'When Foundry IQ cannot reach Microsoft Purview, standard label-enforced requests with x-ms-query-source-authorization fail with a 5xx error rather than returning partial or unfiltered results.' The query article also documents 400 configuration/header errors and 401 authorization errors. | Source: https://learn.microsoft.com/azure/search/search-query-sensitivity-labels
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui / admin-path: The Microsoft Entra admin center path reaches the PIM app-role selection control. | Found: Under Manage, select Roles to see the list of app roles and their active and eligible assignment counts. Select Add assignments. On the Membership tab, review Resource to confirm the application. Under Select role, select the app role you want to assign. | Fix: Replace the path with 'ID Governance > Privileged Identity Management > App Roles (Preview) > application > Manage > Roles > Add assignments > Membership > Select role'. The omitted Manage heading is documented at the cited URL. | Source: https://learn.microsoft.com/entra/id-governance/privileged-identity-management/app-roles-assign
-- [supported, minor] controls[3].ui / admin-path: Microsoft Purview portal > Audit > Search is the documented route to audit search. | Found: Select the Audit solution card. If the Audit solution card isn't displayed, select View all solutions and then select Audit from the Core section. On the Search page, configure the following search criteria as applicable: | Fix: Keep 'Audit > Search', which its cited page supports. Add to the audit row's note: 'The query-time feature article instead calls this route Solutions > Audit > Audit Search.' That differing wording appears at https://learn.microsoft.com/azure/search/search-query-sensitivity-labels#find-elevated-read-audit-logs-in-microsoft-purview. | Source: https://learn.microsoft.com/purview/audit-search
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Microsoft Entra admin center > ID Governance > Privileged Identity Management > App Roles (Preview) > application > Manage > Roles > Add assignments > Membership > Select role reaches app-role selection. | Found: Browse to **ID Governance** > **Privileged Identity Management** > **App Roles (Preview)**. Under **Manage**, select **Roles** Select **Add assignments**. On the **Membership** tab ... Under **Select role**, select the app role you want to assign. | Fix: Keep the documented route to Select role. Add to controls[2].note: 'To complete a managed-identity assignment, select the identity under Select member(s) > No member selected, then on the Setting tab choose Assignment type > Active, configure the duration and select Assign.' Source: https://learn.microsoft.com/entra/id-governance/privileged-identity-management/app-roles-assign. | Source: https://learn.microsoft.com/entra/id-governance/privileged-identity-management/app-roles-assign
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: Microsoft Purview portal > Audit > Search reaches the audit search page. | Found: Select the **Audit** solution card. On the **Search** page, configure the following search criteria as applicable: | Fix: Keep Audit > Search as supported by the cited audit-search article. Add to controls[3].note: 'The Foundry IQ query article instead describes Solutions > Audit > Audit Search.' Source: https://learn.microsoft.com/azure/search/search-query-sensitivity-labels#find-elevated-read-audit-logs-in-microsoft-purview. | Source: https://learn.microsoft.com/purview/audit-search
 -->
