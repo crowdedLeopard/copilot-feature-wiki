@@ -125,15 +125,17 @@ changes:
     note: "Corrected after verification: default set to admin opt-in per the DSPM application card, partner integrations no longer supported noted, SCU wording narrowed to per-run consumption, and four checklist steps without control rows removed."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 109 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 127 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 109
-  confirmed: 108
+  claims: 127
+  confirmed: 126
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -252,8 +254,8 @@ cost: Variable. The Data Security Posture Agent (preview) needs Microsoft 365 E5
 impact: Medium. Security and compliance teams meet a new DSPM experience, and SharePoint site owners can receive item-level notifications; most end users do not notice it.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist tells administrators to accept applicable initial setup tasks, but the controls table has no row for the initial auditing and analytics setup. | Found: accept the setup tasks that apply; table rows: Connecting Fabric workspaces; Item-level scanning; Whether the Data Security Posture Agent is active; Partner solution integration | Fix: Remove 'accept the setup tasks that apply, and' from the first At rollout bullet. The initial auditing and analytics setup mentioned by that instruction has no corresponding control row.
+- [contradicted, minor] Governance guidance: At rollout; consistency / consistency: The checklist asks administrators to accept applicable initial setup tasks, but the table has no row for the initial auditing and analytics setup. | Found: accept the setup tasks that apply; table rows: Connecting Fabric workspaces; Item-level scanning; Whether the Data Security Posture Agent is active; Partner solution integration | Fix: Remove 'accept the setup tasks that apply, and' from the first At rollout bullet. That initial setup instruction has no corresponding control row.
 -->

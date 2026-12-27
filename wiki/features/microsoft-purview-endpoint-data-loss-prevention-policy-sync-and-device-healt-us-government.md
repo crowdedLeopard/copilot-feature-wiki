@@ -78,15 +78,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 69
+  claims: 79
+  confirmed: 78
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -188,10 +190,10 @@ cost: Low. The only cost the sources show is administrator time to review the ou
 impact: Low. The roadmap describes it for administrators who track DLP policy deployment across devices. It does not describe anything that end users see.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope; Governance guidance / record: Roadmap item 562016 has the same feature title. | Found: "id": 562016; "title": "Microsoft Purview: Endpoint Data Loss Prevention - Policy Sync & Device Health AI-Powered Investigation" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=562016 to sources for the Worldwide item's identity, scope and targets.
-- [supported, minor] front matter: licensing.model; licensing.notes / licensing: The licensing model is unknown for the planned capability. | Found: Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance | Endpoint Data Loss Prevention (DLP) | Included | Fix: Set licensing.model to included. Replace licensing.notes with 'Endpoint DLP is included in Microsoft 365 E5/A5/G5, among other listed plans. Licensing specific to this planned AI investigation capability is not yet published.' Add the cited Microsoft Purview service description URL to sources. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-data-loss-prevention-endpoint-data-loss-protection-dlp
-- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist's instruction to assign device-health triage roles has a corresponding controls-table row. | Found: Assign Compliance Administrator or Security Administrator to the people who will triage device health; controls: Tenant switch for the AI-powered policy sync and device health investigation; Per-device configuration status and policy sync status. | Fix: Replace the checklist bullet beginning 'Assign Compliance Administrator or Security Administrator' with 'Plan who will triage device health using the dashboard roles described in Risk assessment.' The role-assignment instruction has no controls-table row; do not add a row as part of this correction.
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing / licensing: The licensing model is unknown for the planned capability. | Found: Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance | Endpoint Data Loss Prevention (DLP) | Included | Fix: Set licensing.model to included. Replace licensing.notes with 'Endpoint DLP is included in Microsoft 365 E5/A5/G5, among other listed plans. Licensing specific to this planned AI investigation capability is not yet published.' Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description to sources and state the same product-level requirement before the feature-specific licensing gap in Cost and licensing. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-data-loss-prevention-endpoint-data-loss-protection-dlp
+- [supported, minor] What's changing; Scope; Governance guidance / record: Microsoft lists the same feature title under roadmap item 562016. | Found: "id": 562016; "title": "Microsoft Purview: Endpoint Data Loss Prevention - Policy Sync & Device Health AI-Powered Investigation" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=562016 to sources, titled 'Microsoft 365 Roadmap 562016', kind roadmap, for the Worldwide item's identity, scope and targets.
+- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist's role-assignment instruction is represented in the controls table, as required by the standard. | Found: Assign Compliance Administrator or Security Administrator to the people who will triage device health; controls: Tenant switch for the AI-powered policy sync and device health investigation; Per-device configuration status and policy sync status. | Fix: Replace the checklist bullet beginning 'Assign Compliance Administrator or Security Administrator' with 'Plan who will triage device health using the dashboard roles described in Risk assessment.' Do not add a controls-table row.
 -->

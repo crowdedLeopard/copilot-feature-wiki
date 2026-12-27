@@ -120,15 +120,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -224,8 +226,9 @@ cost: Low. Review sets are a premium eDiscovery feature tied to E5 subscriptions
 impact: Low. Only eDiscovery managers, administrators and reviewers working in premium cases notice the higher ceiling.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity / role: A Reviewer can tag review set documents in cases where they are a member. | Found: Reviewers can view and tag documents but cannot perform other case management tasks. | Fix: Remove 'and tag' from the Reviewer sentence. The cited Graph page supports tagging, but https://learn.microsoft.com/purview/edisc-permissions says users need Review and Manage review set tags to manage tags and expressly says guest users in the Reviewer role group cannot perform review set tagging. | Source: https://learn.microsoft.com/graph/api/security-ediscoverycase-post-reviewsets?view=graph-rest-1.0
+- [supported, minor] Risk assessment: Security & identity / role: A Reviewer can tag documents in review sets in cases where they are a member. | Found: Reviewer. Provides read-only access to review sets within eDiscovery cases where the user is a member. Reviewers can view and tag documents but cannot perform other case management tasks. | Fix: Remove 'and tag' from the Reviewer sentence. The cited Graph page supports tagging, but https://learn.microsoft.com/purview/edisc-permissions says users need Review and Manage review set tags to manage tags and explicitly says guest users in the Reviewer role group cannot perform review set tagging. | Source: https://learn.microsoft.com/graph/api/security-ediscoverycase-post-reviewsets?view=graph-rest-1.0
+- [supported, minor] Governance guidance: Before rollout / role: The eDiscovery Manager and eDiscovery Administrator permission assignments are described as separate role groups. | Found: To assign users to the eDiscovery Administrator role group, select Choose users or Choose groups. ... The primary eDiscovery-related role group ... is called eDiscovery Manager. This role group contains two subgroups: | Fix: Replace the first Before rollout bullet with 'Check membership of the eDiscovery Manager and eDiscovery Administrator subgroups within the eDiscovery Manager role group, since they decide who can create the extra review sets.' Microsoft uses role-group terminology in some assignment steps, but its role hierarchy at https://learn.microsoft.com/purview/edisc-permissions identifies these as subgroups. | Source: https://learn.microsoft.com/purview/edisc-permissions
 -->

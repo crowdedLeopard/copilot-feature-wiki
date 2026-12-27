@@ -99,15 +99,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-19"
+  status: "verified-with-gaps"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -211,4 +213,10 @@ A search started from a template is billed like any other once its results are a
 risk: Low. Templates pre-fill searches inside Data Security Investigations; who can create searches is still decided by the existing DSI role groups, and searches respect compliance boundaries.
 cost: Variable. Microsoft publishes no separate charge for templates, but results added to an investigation's scope are billed on the DSI pay-as-you-go storage meter (per GB per month) and use DSI compute units.
 impact: Low. Only members of the Data Security Investigations role groups who build searches notice the change.
+-->
+
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing: Meters / cost: The DSI billing page links to Azure's Microsoft Purview pricing page for rates. | Found: | Data Security Investigations Compute | Standard | $-/Compute Unit/hour | ... | Data Security Investigations Storage | Standard | $-/GB/Month | | Fix: Add https://azure.microsoft.com/pricing/details/purview/ to sources with the title 'Microsoft Purview consumption pricing'; the briefing already directs readers to this pricing reference. | Source: https://azure.microsoft.com/pricing/details/purview/
 -->

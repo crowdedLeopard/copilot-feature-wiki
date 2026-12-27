@@ -108,18 +108,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 76 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 80 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 83 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-19"
+  status: "held"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 79
+  claims: 83
+  confirmed: 81
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "8738a30e113dcc6058b73faa191f6ea1"
 ---
 
@@ -224,10 +226,11 @@ cost: Variable. The feature runs on a Foundry IQ (Azure AI Search) service bille
 impact: Low. The people who set it up are search administrators and developers; searchers see only results their label rights allow.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] title / behaviour: Azure AI Search enforces Purview sensitivity labels at indexing time as well as query time. | Found: Searched: "Azure AI Search" "sensitivity labels" "indexing" "enforcement". Read search-indexer-sensitivity-labels, search-query-sensitivity-labels and search-document-level-access-overview excerpts; these describe ingestion at indexing and access enforcement at query time. | Fix: Replace the title with "Azure AI Search: ingest Microsoft Purview sensitivity labels and enforce them at query time".
+- [unsupported, major] title / behaviour: Azure AI Search enforces Purview sensitivity labels at indexing time. | Found: Searched: "Azure AI Search" "sensitivity labels" "indexing" "enforcement". Read search-indexer-sensitivity-labels and search-query-sensitivity-labels: indexing extracts content and metadata; the documented label-policy access filtering occurs at query time. | Fix: Replace the title with "Azure AI Search: ingest Microsoft Purview sensitivity labels and enforce them at query time".
+- [contradicted, blocker] controls[2].ui; Governance controls / absence: Microsoft has not documented an admin UI for assigning the search managed identity's Purview application roles. | Found: Active assignments support users, groups, and workload identities. You can manage any enterprise application with app roles, including Microsoft and third-party applications. Browse to ID Governance > Privileged Identity Management > App Roles (Preview). | Fix: Replace controls[2].ui with surface "Microsoft Entra admin center", path "ID Governance > Privileged Identity Management > App Roles (Preview) > application > Roles > Add assignments > Membership > Select role", and docs https://learn.microsoft.com/entra/id-governance/privileged-identity-management/app-roles-assign. Add to the row's note: "PIM for app roles is preview and requires Microsoft 365 E7. Select the search service's system-assigned managed identity under Select member(s), then choose Active on the Setting tab." Microsoft includes managed identities in workload identities at https://learn.microsoft.com/entra/workload-id/workload-identities-overview. | Source: https://learn.microsoft.com/entra/id-governance/privileged-identity-management/app-roles-assign
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui; Governance controls / admin-path: The cited general audit guide locates audit search at Microsoft Purview portal > Audit > Search. | Found: Select the Audit solution card. If the Audit solution card isn't displayed, select View all solutions and then select Audit from the Core section. 3. On the Search page, configure the following search criteria as applicable: | Fix: Add to the audit row's note: "The general audit guide uses Audit > Search; the feature-specific query guide gives Solutions > Audit > Audit Search (https://learn.microsoft.com/azure/search/search-query-sensitivity-labels#find-elevated-read-audit-logs-in-microsoft-purview)." | Source: https://learn.microsoft.com/purview/audit-search
+- [supported, minor] controls[3].ui; Governance controls / admin-path: The general audit guide locates audit search at Microsoft Purview portal > Audit > Search. | Found: Select the Audit solution card. If the Audit solution card isn't displayed, select View all solutions and then select Audit from the Core section. On the Search page, configure the following search criteria as applicable. | Fix: Add to controls[3].note: "The general audit guide uses Audit > Search; the feature-specific query guide gives Solutions > Audit > Audit Search (https://learn.microsoft.com/azure/search/search-query-sensitivity-labels#find-elevated-read-audit-logs-in-microsoft-purview)." | Source: https://learn.microsoft.com/purview/audit-search
 -->

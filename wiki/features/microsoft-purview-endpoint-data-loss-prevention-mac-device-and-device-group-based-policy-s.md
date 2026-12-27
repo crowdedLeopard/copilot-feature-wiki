@@ -102,17 +102,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 53
+  claims: 57
+  confirmed: 55
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 2
   attempts: 0
   hash: "1a8735765775bc6f1fea58ad94f242a6"
 ---
@@ -207,9 +209,10 @@ cost: Low. Endpoint DLP is included in Microsoft 365 E5/A5/G5 and the Purview an
 impact: Low. The new scoping option is an administrator configuration control. End users notice only if a device-scoped policy is set up and changes which rules apply on their Mac.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / admin-path: Settings > Device onboarding > Devices is the prose route to review per-device configuration status, policy sync status and Valid user. | Found: Microsoft Purview portal > Settings ... > Device onboarding > Devices. ... Select a device to open the details pane for more information on the specific device attributes under Device details. | Fix: Replace the shortened prose path with 'Microsoft Purview portal > Settings > Device onboarding > Devices > device > Device details', matching controls[1].ui. | Source: https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync
-- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls table / consistency: The checklist's simulation-mode and device-group membership controls are represented in the controls table. | Found: Checklist: 'keep the walkthrough's default of running it in simulation mode first'; 'review device-group membership'. Table: 'Which devices and device groups an Endpoint DLP policy applies to'; 'Per-device configuration status, policy sync status and valid user for Endpoint DLP'. | Fix: In At rollout, remove ', and keep the walkthrough's default of running it in simulation mode first'. Remove the After rollout bullet 'After Mac fleet changes, review device-group membership against the policy's selected device scope.' Do not add control rows.
+- [supported, minor] Risk assessment: Data exposure / admin-path: Settings > Device onboarding > Devices is the prose route for reviewing configuration status, policy sync status and Valid user. | Found: Sign in to the [Microsoft Purview portal](https://purview.microsoft.com) > **Settings** ... > **Device onboarding** > **Devices**. ... Select a device to open the details pane for more information on the specific device attributes under **Device details**. | Fix: Replace the shortened prose path with 'Microsoft Purview portal > Settings > Device onboarding > Devices > device > Device details', matching controls[1].ui and https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync. | Source: https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist's instruction to keep the policy in simulation mode has a corresponding controls-table row. | Found: Checklist: 'keep the walkthrough's default of running it in simulation mode first'. Table rows: 'Which devices and device groups an Endpoint DLP policy applies to'; 'Per-device configuration status, policy sync status and valid user for Endpoint DLP'. | Fix: In the first At rollout bullet, remove ', and keep the walkthrough's default of running it in simulation mode first'. Do not add a controls-table row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist's instruction to review device-group membership has a corresponding controls-table row. | Found: Checklist: 'After Mac fleet changes, review device-group membership against the policy's selected device scope.' Table rows govern policy device scope and per-device monitoring, not Entra group membership. | Fix: Remove the After rollout bullet 'After Mac fleet changes, review device-group membership against the policy's selected device scope.' Do not add a controls-table row.
 -->

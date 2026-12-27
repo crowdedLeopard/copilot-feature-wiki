@@ -77,15 +77,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
+  claims: 52
+  confirmed: 51
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -179,9 +181,9 @@ cost: Low. Endpoint DLP is included in Microsoft 365 E5/A5/G5 and the Purview su
 impact: Medium. Users on onboarded devices who fall under rules restricting print, USB or network share copies would notice new warnings or blocks on unsaved work; others see nothing.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview custom-policy route reaches the device activity restrictions. | Found: Select the Custom from the Categories then Custom policy template from Regulations. ... Select Full directory under Admin units. ... Scope the location to Devices only. ... Select Audit or restrict activities on devices. ... Select Apply restrictions to specific activity | Fix: Use 'Data Loss Prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > rule > Actions > Audit or restrict activities on devices > Apply restrictions to specific activity'. The omitted headings and administrative-scope selection are minor omissions; the route may end at the restrictions control. | Source: https://learn.microsoft.com/purview/dlp-create-policy-edlp-scan-fails
-- [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: The checklist instructs readers to check user and device scope without a corresponding scope control in the controls table. | Found: Check that the users and devices you expect are both in each rule's scope ...; controls: Whether a device rule audits, warns or blocks printing and copying to USB or network shares; Separate switch for protection of unsaved content. | Fix: Remove the Before rollout bullet beginning 'Check that the users and devices you expect are both in each rule's scope'. Keep the supported policy-scope requirement in Scope and the existing control note.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview custom-policy route reaches the device activity restrictions. | Found: Select the Custom from the Categories then Custom policy template from Regulations. ... Select Full directory under Admin units. ... Scope the location to Devices only. ... Select Audit or restrict activities on devices. ... Select Apply restrictions to specific activity | Fix: Use 'Data Loss Prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > rule > Actions > Audit or restrict activities on devices > Apply restrictions to specific activity'. The omitted category headings and administrative-scope selection are minor omissions. | Source: https://learn.microsoft.com/purview/dlp-create-policy-edlp-scan-fails
+- [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: The checklist asks readers to check user and device scope without a corresponding scope control row. | Found: Check that the users and devices you expect are both in each rule's scope ...; controls: Whether a device rule audits, warns or blocks printing and copying to USB or network shares; Separate switch for protection of unsaved content. | Fix: Remove the Before rollout bullet beginning 'Check that the users and devices you expect are both in each rule's scope'. Keep the supported policy-scope requirement in Scope and the existing control note.
 -->

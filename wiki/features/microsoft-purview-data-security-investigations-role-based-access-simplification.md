@@ -103,15 +103,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 66 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 66 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 73 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 65
+  claims: 73
+  confirmed: 72
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -209,10 +211,10 @@ cost: Low. Microsoft publishes no licence for the role change; Data Security Inv
 impact: Low. Only administrators and investigators who belong to the affected Purview role groups notice the new access.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The role change adds no automated action. | Found: Searched: Data Security Investigations roles change automated action role based access simplification; "Data Security Investigations" "role-based access simplification" automation. Read DSI overview, permissions and billing; none explicitly states this negative about the role change. | Fix: Replace 'No change: the roles grant access to existing DSI functions and add no automated action.' with 'The roadmap describes this change as adding DSI roles to existing Purview role groups.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The role change adds no automated action. | Found: Searched: Data Security Investigations role based access simplification automated actions role change. Read DSI overview, permissions and billing and search excerpts for workflow and investigation permissions; none states this negative about the role change. | Fix: Replace 'No change: the roles grant access to existing DSI functions and add no automated action.' with 'The roadmap describes this change as adding DSI roles to existing Purview role groups.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The DSI page gives the Purview path Settings > Roles and groups > Role groups > Data Security Investigations Admins > Edit > Choose users. | Found: Select Settings ... select Roles and groups, then select Role groups ... Select the Data Security Investigations Admins role group, then select Edit. ... Select Choose users | Fix: Keep the path. Add to controls[1].note: 'The DSI permissions page requires membership in Data Security Investigations Admins to follow these configuration steps. It calls this navigation Roles and groups; the general Purview permissions page calls it Roles and scopes.' Both pages are already cited. | Source: https://learn.microsoft.com/purview/data-security-investigations-permissions
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The dedicated administrator assignment path is Microsoft Purview portal > Settings > Roles and groups > Role groups > Data Security Investigations Admins > Edit > Choose users. | Found: Select Settings ... select Roles and groups, then select Role groups ... Select the Data Security Investigations Admins role group, then select Edit. ... Select Choose users | Fix: Keep the path. Add to controls[1].note: 'The DSI permissions page requires membership in Data Security Investigations Admins to follow these configuration steps. It calls this navigation Roles and groups; the general Purview permissions page calls it Roles and scopes.' | Source: https://learn.microsoft.com/purview/data-security-investigations-permissions
 -->

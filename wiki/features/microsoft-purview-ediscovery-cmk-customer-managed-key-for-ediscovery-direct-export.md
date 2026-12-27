@@ -79,16 +79,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 57 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 62 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 56
-  unconfirmed: 1
+  claims: 62
+  confirmed: 60
+  unconfirmed: 2
   contradicted: 0
   attempts: 0
   hash: "68cf7ba5c0196259a0a84c1bdfdd4963"
@@ -199,10 +201,12 @@ cost: Low. No Microsoft page read names a separate charge for CMK on direct expo
 impact: Low. Administrators and the investigators who run direct exports are affected, and Microsoft's notice says the eDiscovery user experience does not change.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature adds no agent or automated action. | Found: Searched: '"eDiscovery" "CMK" "agent"'; read edisc-search-export and MC1289726. Neither states that this feature adds no agent or automated action. | Fix: Remove 'No change: the feature adds no agent or automated action.' Retain 'Encryption is applied by the service during the export.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature adds no agent. | Found: Searched: '"eDiscovery" "CMK" "agent" "automated"'; read edisc-search-export and MC1289726. Neither states that the feature adds no agent. | Fix: Remove 'No change: the feature adds no agent or automated action.' Retain 'Encryption is applied by the service during the export.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature adds no automated action, as the autonomy assessment asserts. | Found: Searched: '"eDiscovery" "CMK" "agent" "automated"'; read edisc-search-export and MC1289726. They describe automatic encryption but do not establish the broader absence of additional automated actions asserted here. | Fix: Remove 'No change: the feature adds no agent or automated action.' Retain 'Encryption is applied by the service during the export.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / behaviour: The Customer Key pages say all Customer Key operations run through Exchange Online PowerShell. | Found: Permissions: Exchange admin permissions (all Customer Key operations run through Exchange Online PowerShell) | Fix: Replace the sentence with 'Multi-workload DEP assignment uses Exchange Online PowerShell and requires Exchange admin permissions.' The cited customer-key-manage page also says SharePoint configuration uses SharePoint PowerShell and Key Vault operations use Azure PowerShell. | Source: https://learn.microsoft.com/purview/customer-key-set-up
+- [supported, minor] Cost and licensing / cost: Azure billing applies to the Customer Key subscriptions and their key vaults. | Found: Azure Key Vault standard and premium tiers bill on a transactional basis, with an extra monthly per-key charge for premium hardware-backed keys. | Fix: Add https://learn.microsoft.com/azure/security/fundamentals/key-management to sources for the existing statement that Azure billing applies to the key vaults. | Source: https://learn.microsoft.com/azure/security/fundamentals/key-management
+- [supported, minor] Governance controls / behaviour: The Customer Key pages say all Customer Key operations run through Exchange Online PowerShell. | Found: Permissions: Exchange admin permissions (all Customer Key operations run through Exchange Online PowerShell) | Fix: Replace the sentence with 'Multi-workload DEP assignment uses Exchange Online PowerShell and requires Exchange admin permissions.' The manage page also says 'To configure Customer Key for SharePoint and OneDrive, use SharePoint PowerShell' and documents Azure PowerShell for Key Vault operations. | Source: https://learn.microsoft.com/purview/customer-key-set-up
 -->
