@@ -108,15 +108,17 @@ changes:
     note: "Corrected: the deployment control now covers gallery deployment only, the Graph note names what is undocumented, the deployment path ends at Create, and checklist steps without a control row were removed."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 81
+  confirmed: 81
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -224,8 +226,9 @@ cost: Low. Microsoft says synced connector indexing incurs no extra cost for ten
 impact: Medium. Once a connection is created, people who use Coda see its documents in Copilot and Microsoft Search answers; nobody notices before an administrator deploys it.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; What's changing / behaviour: Microsoft Learn now documents the Coda Enterprise connector as Superhuman Docs Enterprise. | Found: Deploy the Superhuman Docs Enterprise connector | Fix: Add after the naming comparison: 'The Microsoft-built connectors gallery still lists this connector as Coda Enterprise.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft, whose Coda Enterprise row links to the same connector overview. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment
+- [supported, minor] title; What's changing; Open questions / behaviour: Microsoft Learn now documents the Coda Enterprise connector as Superhuman Docs Enterprise. | Found: Deploy the Superhuman Docs Enterprise connector | Fix: Add after the naming comparison: 'The Microsoft-built connectors gallery still lists this connector as Coda Enterprise.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft, whose Coda Enterprise row links to the same overview. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment
+- [supported, minor] controls[1].ui; Governance controls / admin-path: Access permissions is at Microsoft 365 admin center > Copilot > Connectors > Gallery > Superhuman Docs Enterprise > Custom setup > Access permissions. | Found: on the connector page in the admin center, choose Custom setup. Customize user settings. Access permissions. Choose one of the following access permissions: | Fix: Include the documented user-settings heading in both copies of the path: 'Copilot > Connectors > Gallery > Superhuman Docs Enterprise > Custom setup > Customize user settings > Access permissions'. The omitted heading is not a required selection and does not make the existing route wrong. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment
 -->

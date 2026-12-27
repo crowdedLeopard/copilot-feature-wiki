@@ -59,7 +59,7 @@ controls:
     note: "Requires the AI administrator role. Advanced needs the ServiceNow scripted REST API set up first. Editing might trigger a full crawl."
 confidence: "high"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-27"
 roadmapModified: "2026-02-12T00:15:53"
 changes:
   - date: "2026-11-29"
@@ -72,19 +72,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 55 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-27"
+    note: "Corrected the default flow for new ServiceNow Knowledge and Catalog connections to Advanced, and removed two pre-rollout checklist steps that named prerequisites with no control row."
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-27"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 52
+  claims: 61
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "37b0021edf5adca0a9c0a92ff4fb39ed"
+  contradicted: 1
+  attempts: 0
+  hash: "4ab156282a6dcc32cbfd365bdecbf1a4"
 ---
 
 ## What's changing
@@ -93,7 +97,7 @@ Administrators can now edit an existing ServiceNow Knowledge or ServiceNow Catal
 
 The [Manage connector connections](https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector) page lists "Advanced criteria (ServiceNow)" among the settings an admin can edit on a published connection built by Microsoft. The Microsoft 365 Copilot release notes describe the steps: select an existing ServiceNow Knowledge or Catalog connection, choose **Edit**, switch the permission handling option between Simple and Advanced, and save to apply the new permission mode. Microsoft warns that editing a connection might trigger a full crawl.
 
-Simple is the default flow for new connections of both connectors. For ServiceNow Knowledge, both flows evaluate knowledge base (parent) and article (child) user criteria, but Simple does not evaluate advanced script-based criteria; Advanced evaluates them by calling a scripted REST API in ServiceNow. For ServiceNow Catalog, Simple does not consider advanced script-based user criteria when evaluating catalog item permissions.
+The Microsoft 365 admin center selects Advanced by default for new ServiceNow Knowledge and Catalog connections. For ServiceNow Knowledge, both flows evaluate knowledge base (parent) and article (child) user criteria, but Simple does not evaluate advanced script-based criteria; Advanced evaluates them by calling a scripted REST API in ServiceNow. For ServiceNow Catalog, Simple does not consider advanced script-based user criteria when evaluating catalog item permissions.
 
 The roadmap item is **Launched**, with a preview date of November CY2025 and a target of December CY2025, for Worldwide (Standard Multi-Tenant) on the web. The Microsoft 365 Copilot release notes list it under July 01, 2026.
 
@@ -138,8 +142,6 @@ If nobody acts, existing connections keep the flow they have: the mode changes o
 ### Before rollout
 - List each ServiceNow Knowledge and Catalog connection on the Your Connections tab (Copilot > Connectors > Your Connections) and record which flow it was created with.
 - Ask the ServiceNow team which knowledge bases, articles, catalog categories and items use advanced script-based user criteria, and whether any sit on a Can Read path.
-- Have the ServiceNow admin set up the scripted REST API with the `GetAllUserCriteriaV2` resource before any connection moves to Advanced.
-- Confirm the service account can read the `sys_properties` table and, for HR knowledge bases, holds `sn_hr_core.content_reader` or `sn_hr_core.admin`.
 
 ### At rollout
 - Edit one connection at a time and switch its flow, as an AI administrator, outside its first full crawl.
@@ -176,13 +178,9 @@ cost: Low. Synced connector indexing carries no extra cost for tenants with Micr
 impact: Low. AI administrators make the change; end users notice only if a switch changes which ServiceNow articles or catalog items they see in Copilot and Microsoft Search.
 -->
 
-<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing / default: Simple is the default flow for new ServiceNow Knowledge connections. | Found: The Microsoft 365 admin center selects Advanced by default. If you select Simple, the connector doesn't evaluate advanced script-based user criteria. | Fix: Replace 'Simple is the default flow for new connections of both connectors.' with 'The Microsoft 365 admin center selects Advanced by default for new ServiceNow Knowledge and Catalog connections.' The current Knowledge and Catalog deployment pages both state this. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment
-- [contradicted, blocker] What's changing / default: Simple is the default flow for new ServiceNow Catalog connections. | Found: The Microsoft 365 admin center selects Advanced by default. If you select Simple, the connector doesn't evaluate advanced script-based user criteria for catalog item permissions. | Fix: Replace 'Simple is the default flow for new connections of both connectors.' with 'The Microsoft 365 admin center selects Advanced by default for new ServiceNow Knowledge and Catalog connections.' The current Knowledge and Catalog deployment pages both state this. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-catalog-deployment
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls; Governance guidance: Before rollout / admin-path: The control is reached in Microsoft 365 admin center through Copilot > Connectors > Your Connections > connection > Edit. | Found: Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. ... Edit a published connection ... Advanced criteria (ServiceNow) | Fix: Set controls[0].ui.path and the rendered table path to 'Copilot > Connectors > Your Connections > connection > Edit > permission handling option (Simple or Advanced)'. The final option is documented at https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
-- [supported, minor] Governance guidance: After rollout / behaviour: The Knowledge deployment page documents validating a Ready connection with a knowledge article sys_id and verifying user permissions. | Found: When the connection status is Ready, you can validate the connection by providing the sys_id of any knowledge article and verifying its user permissions. | Fix: Append to the validation bullet: 'The linked indexed-content page instead lists the article number and the knowledge-base sys_id for ServiceNow KB, so Microsoft's identifier guidance differs between these pages.' The differing guidance is at https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The prerequisite controls that the governance checklist tells administrators to configure or check are represented in the controls table. | Found: Have the ServiceNow admin set up the scripted REST API with the GetAllUserCriteriaV2 resource ... Confirm the service account can read the sys_properties table ... The table contains only the Simple/Advanced flow control. | Fix: Remove the two Before rollout bullets beginning 'Have the ServiceNow admin set up the scripted REST API' and 'Confirm the service account can read the sys_properties table'. They name prerequisite controls with no corresponding table rows. Retain the prerequisite and risk statements elsewhere; do not add rows.
+- [supported, minor] controls[0].ui; Governance controls / admin-path: Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Edit reaches editing for the ServiceNow permission flow. | Found: Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. ... Edit a published connection ... Advanced criteria (ServiceNow) | Fix: The route reaches the editing operation but stops before choosing the mode. Append ' > Simple or Advanced' to controls[0].ui.path and the rendered path, following the release notes at https://learn.microsoft.com/microsoft-365/copilot/release-notes: choose Edit and switch the permission handling option between Simple and Advanced. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to use indexed-content permission validation, but the controls table has no row for that control. | Found: Validate permissions for known articles with the sys_id check ... Controls table: Which user criteria flow (Simple or Advanced) an existing ServiceNow Knowledge or Catalog connection uses | Fix: Remove the After rollout bullet beginning 'Validate permissions for known articles with the sys_id check'. It names the index-browser permission validation control without a corresponding controls row; do not add a new row in this correction.
 -->

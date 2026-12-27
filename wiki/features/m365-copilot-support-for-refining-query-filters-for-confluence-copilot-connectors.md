@@ -88,17 +88,19 @@ changes:
     note: "Corrected after the independent check: removed unsupported claims about crawl processing, an unchanged identity and permission model, and added actions; stated permission sync per the deployment pages and agent 4.0.7.0; completed both admin paths; dropped checklist items without table rows."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 58
+  claims: 62
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 2
   attempts: 0
   hash: "e2022faa4483fd57de02aa6a7fb0c619"
 ---
@@ -190,8 +192,9 @@ cost: Low. Microsoft Learn says indexing synced connector data costs nothing ext
 impact: Low. Only connector admins see the new options. Users notice only that Copilot and Microsoft Search return fewer, more current Confluence pages once a filter is applied.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The checklist asks readers to inventory connections and check connection state and last sync time, but the controls table contains only indexing-filter rows. | Found: List existing Confluence Cloud and On-premises connections ... Check the connection state and last sync time on Your Connections ... Table rows: Which Confluence Cloud spaces and pages ... Which Confluence On-premises spaces, date ranges and CQL-matched pages | Fix: Remove the Before rollout bullet beginning 'List existing Confluence Cloud and On-premises connections' and the After rollout bullet beginning 'Check the connection state and last sync time'; those checklist controls have no table row.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks admins to inventory existing connections, but the controls table has no row for that step. | Found: List existing Confluence Cloud and On-premises connections ... Your Connections. ... Table controls: Which Confluence Cloud spaces and pages (by CQL) a connection indexes; Which Confluence On-premises spaces, date ranges and CQL-matched pages a connection indexes. | Fix: Remove the Before rollout bullet beginning 'List existing Confluence Cloud and On-premises connections'; that inventory step has no corresponding controls-table row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks admins to check connection state and last sync time, but the controls table has no row for monitoring connections. | Found: Check the connection state and last sync time on Your Connections after the first full crawl. ... Table controls: Which Confluence Cloud spaces and pages (by CQL) a connection indexes; Which Confluence On-premises spaces, date ranges and CQL-matched pages a connection indexes. | Fix: Remove the After rollout bullet beginning 'Check the connection state and last sync time'; that monitoring step has no corresponding controls-table row.
 -->

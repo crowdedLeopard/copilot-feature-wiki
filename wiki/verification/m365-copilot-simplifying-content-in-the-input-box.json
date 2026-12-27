@@ -3,7 +3,7 @@
   "roadmapId": 552592,
   "title": "Microsoft Copilot: work content added from the Plus menu shows as a pill, not as prompt text",
   "status": "verified-with-gaps",
-  "date": "2026-12-20",
+  "date": "2026-12-27",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -12,36 +12,25 @@
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "pass",
   "notes": [
-    "claim 44: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+    "claim 41: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
   ],
   "hold": null,
   "counts": {
-    "claims": 45,
-    "confirmed": 44,
+    "claims": 43,
+    "confirmed": 42,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 3
   },
-  "summary": "The briefing passes: it accurately reports the planned pill display, the roadmap's conflicting launch information and Microsoft's current product licensing requirements. Searches confirmed the gaps in feature-specific controls and rollout information. The impact rationale should remove its unsupported assurance that administrators see nothing new.",
+  "summary": "The briefing accurately reports the planned pill display and the roadmap's conflicting launch status, and its undocumented-control and default-state claims survived targeted searches. The assurance that administrators see nothing new is unsupported; the licensing paragraph also needs to acknowledge conflicting Microsoft documentation and cite the source confirming Copilot Chat eligibility.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; Scope: Product; Cost and licensing",
+      "where": "What's changing; title; summary; Scope; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "The roadmap identifies this change as part of Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"title\": \"Microsoft Copilot (Microsoft 365): Simplifying Content in the Input Box\", \"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "What's changing; title; summary; Scope: Who notices; Governance guidance",
-      "type": "record",
-      "claim": "The described change concerns content inserted using 'Add Work Content' under the Plus menu.",
+      "claim": "The planned change concerns content inserted in a prompt using Add Work Content under the Plus menu.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When users insert content in a prompt using 'Add Work Content' under the Plus menu",
@@ -49,10 +38,10 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "title; summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
+      "n": 2,
+      "where": "What's changing; title; summary; Why it matters; Risk assessment; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "Microsoft plans for that added content to appear only as a pill in the input box.",
+      "claim": "Microsoft plans for the added content to appear only as a pill in the input box.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "the content will only appear as a pill in the Input Box UI",
@@ -60,21 +49,21 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "title; What's changing; Why it matters; Governance guidance; rationale: impact",
+      "n": 3,
+      "where": "What's changing; title; Why it matters; Risk assessment; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "The roadmap says the added content will not be repeated as part of the user's prompt.",
+      "claim": "The added content will not be repeated as part of the user's prompt.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "and will not be repeated as part of the user's prompt.",
+      "quote": "will not be repeated as part of the user's prompt",
       "severity": null,
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft says the change is intended to simplify the input box.",
+      "claim": "Microsoft says the change helps simplify the input box.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This helps to simplify the Input Box",
@@ -82,32 +71,32 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "What's changing",
       "type": "record",
       "claim": "Microsoft says the change reserves the input box for prompt creation.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "and reserve it for prompt creation.",
+      "quote": "reserve it for prompt creation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this specific input-box change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot 552592 simplifying content input box Add Work Content pill default rollout relaunch; \"Copilot\" \"pill\" \"Add Work Content\". Opened: 2025 and current Copilot release notes; searched their text for 552592, Simplifying Content, Add Work Content and pill.",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
       "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this specific pill-only input-box change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot' 'Add Work Content'; 'Copilot' 'input box' 'pill'; 552592. Opened: Microsoft Copilot requirements, Configure Microsoft Copilot settings, 2025 and current Copilot release notes. No passage describes this change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing",
       "type": "date",
-      "claim": "The June 10, 2025 Copilot release notes contain a 'Simplified Input box update'.",
+      "claim": "The June 10, 2025 release notes contain a Simplified Input box update.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
       "quote": "## June 10, 2025\nUpdates released between May 29, 2025, and June 10, 2025.\n- **Simplified Input box update** [Windows, Web]",
@@ -115,40 +104,18 @@
       "fix": null
     },
     {
+      "n": 8,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "That earlier update put access to local files, cloud files and agents under the Plus Menu.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "We've made it easier for users to type prompts with access to CIQ, local files, attach cloud files, and agents by adding it under the Plus Menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 9,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The earlier simplified input-box update put access to local files under the Plus Menu.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
-      "quote": "We've made it easier for users to type prompts with access to CIQ, local files, attach cloud files, and agents by adding it under the Plus Menu.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The earlier simplified input-box update put access to cloud files under the Plus Menu.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
-      "quote": "We've made it easier for users to type prompts with access to CIQ, local files, attach cloud files, and agents by adding it under the Plus Menu.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The earlier simplified input-box update put access to agents under the Plus Menu.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
-      "quote": "We've made it easier for users to type prompts with access to CIQ, local files, attach cloud files, and agents by adding it under the Plus Menu.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Microsoft 365 Copilot is now named Microsoft Copilot.",
@@ -159,7 +126,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 10,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat.",
@@ -170,10 +137,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: status; summary; What's changing; Scope: Rollout",
+      "n": 11,
+      "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap's status is Launched, notwithstanding its withdrawal description.",
+      "claim": "The roadmap record's status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -181,10 +148,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
+      "n": 12,
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The roadmap record lists General Availability as the release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -192,8 +159,8 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: targetDate; What's changing; Scope: Rollout",
+      "n": 13,
+      "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is May CY2026.",
       "status": "supported",
@@ -203,32 +170,43 @@
       "fix": null
     },
     {
+      "n": 14,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: platforms; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "Desktop is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: platforms; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "Web is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 17,
-      "where": "front matter: platforms; What's changing; Scope: Platforms; Governance guidance",
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Desktop is a platform listed for this item.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: platforms; What's changing; Scope: Platforms; Governance guidance",
-      "type": "record",
-      "claim": "Web is a platform listed for this item.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -236,24 +214,46 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; summary; Risk assessment; Scope: Rollout; Governance guidance",
+      "n": 18,
+      "where": "front matter: products; Scope",
       "type": "record",
-      "claim": "The April 22, 2026 description update withdrew the item back to In Development.",
+      "claim": "The record names the product Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Updated April 22, 2026: We are moving this item back to In Development",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope; Risk assessment",
+      "type": "record",
+      "claim": "The description contains an update dated April 22, 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Updated April 22, 2026:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; summary; Scope; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "That update withdraws the item back to In Development, despite the record's Launched status.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"; \"Updated April 22, 2026: We are moving this item back to In Development\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing; summary; Governance guidance; Open questions",
+      "where": "What's changing; summary; Scope",
       "type": "record",
       "claim": "Microsoft says it will relaunch the item after further updates.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "and will be relaunching after further updates.",
+      "quote": "will be relaunching after further updates",
       "severity": null,
       "fix": null
     },
@@ -261,7 +261,7 @@
       "n": 22,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
-      "claim": "The roadmap record was last modified on 9 October 2026.",
+      "claim": "The record was last modified on October 9, 2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-10-09T22:04:35\"",
@@ -272,10 +272,10 @@
       "n": 23,
       "where": "What's changing; Governance guidance; Open questions",
       "type": "record",
-      "claim": "The record gives no relaunch date.",
+      "claim": "The roadmap description gives no relaunch date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Updated April 22, 2026: We are moving this item back to In Development and will be relaunching after further updates.",
+      "quote": "Updated April 22, 2026: We are moving this item back to In Development and will be relaunching after further updates. We apologize for any inconvenience.",
       "severity": null,
       "fix": null
     },
@@ -283,10 +283,10 @@
       "n": 24,
       "where": "Why it matters; Risk assessment: Data exposure; controls[0].note; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes presentation of added content, not a change in content access or what Copilot reads.",
+      "claim": "The roadmap describes a presentation change, not a change to which content users can add or Copilot can read.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "the content will only appear as a pill in the Input Box UI and will not be repeated as part of the user's prompt. This helps to simplify the Input Box and reserve it for prompt creation.",
+      "quote": "When users insert content in a prompt using 'Add Work Content' under the Plus menu, the content will only appear as a pill in the Input Box UI and will not be repeated as part of the user's prompt. This helps to simplify the Input Box and reserve it for prompt creation.",
       "severity": null,
       "fix": null
     },
@@ -294,7 +294,7 @@
       "n": 25,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap names no new permission.",
+      "claim": "The roadmap names no new permission requirement.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When users insert content in a prompt using 'Add Work Content' under the Plus menu, the content will only appear as a pill in the Input Box UI and will not be repeated as part of the user's prompt.",
@@ -305,7 +305,7 @@
       "n": 26,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap describes no new sign-in or identity behaviour.",
+      "claim": "The roadmap names no new sign-in behaviour.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When users insert content in a prompt using 'Add Work Content' under the Plus menu, the content will only appear as a pill in the Input Box UI and will not be repeated as part of the user's prompt.",
@@ -314,6 +314,17 @@
     },
     {
       "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap names no new identity behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When users insert content in a prompt using 'Add Work Content' under the Plus menu, the content will only appear as a pill in the Input Box UI and will not be repeated as part of the user's prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "No autonomous action is described in the roadmap item.",
@@ -324,54 +335,54 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "front matter: defaultState",
-      "type": "default",
-      "claim": "The default state is unknown because the sources do not state what happens on arrival without admin action.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Copilot simplifying content input box default admin enable relaunch rollout. Opened: roadmap record, Configure Microsoft Copilot settings, Microsoft Copilot requirements and current release notes. No feature-specific default is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 29,
-      "where": "controls[0].ui and api; summary; Scope: Admin roles; Governance controls; rationale: risk",
+      "where": "Why it matters; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not documented an admin setting or API governing the pill-only input-box layout.",
+      "claim": "Microsoft has not stated whether this specific change reaches everyone together or how its relaunch is rolled out.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot input box layout administrator setting API policy simplifying content; 'Copilot' 'input box' 'pill'. Opened: Configure Microsoft Copilot settings, Microsoft Copilot requirements and current release notes. No layout control or API was found.",
+      "quote": "Searched: Microsoft Copilot 552592 simplifying content input box Add Work Content pill default rollout relaunch. Opened: roadmap record and current Copilot release notes. The release notes give a general safe-deployment model, but no rollout details for this item.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source says an administrator must enable this input-box change.",
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The default state of this specific input-box change is not stated, so unknown is appropriate.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Copilot simplifying content input box default admin enable relaunch rollout. Opened: roadmap record, Configure Microsoft Copilot settings and current release notes. No requirement to enable this change was found.",
+      "quote": "Searched: Microsoft Copilot 552592 simplifying content input box Add Work Content pill default rollout relaunch. Opened: roadmap record, Copilot requirements, Configure Microsoft Copilot settings, and current release notes. No feature-specific default or automatic-enablement statement found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Why it matters; Open questions",
+      "where": "controls[0].ui and api; summary; Why it matters; Scope; Governance controls; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft has not stated whether this change relaunches for everyone at once or through staged or targeted rollout.",
+      "claim": "Microsoft has not documented an admin UI setting or API governing the Add Work Content pill layout.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Copilot simplifying content input box default admin enable relaunch rollout. Opened: roadmap record and current release notes. The notes describe safe deployment generally, but give no rollout mechanism for this specific item.",
+      "quote": "Searched: Microsoft Copilot input box Add Work Content pill admin setting policy Microsoft Graph API; site:learn.microsoft.com/graph Copilot input box layout pill settings policy. Opened: Configure Microsoft Copilot settings; read returned app-control passages. No matching control found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
+      "where": "Why it matters; Scope: Admin roles",
+      "type": "absence",
+      "claim": "No source states that an administrator must enable this change or names a role for configuring it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot input box Add Work Content pill admin setting policy Microsoft Graph API. Opened: roadmap record, Copilot requirements and Configure Microsoft Copilot settings. General Copilot admin roles are documented, but no enablement task or role for this layout change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "front matter: licensing.model; Cost and licensing",
       "type": "licensing",
-      "claim": "The licensing model is included: this new input-box option takes the licence already required for Microsoft Copilot.",
+      "claim": "The input-box option is included within the licence of Microsoft Copilot rather than separately licensed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot.",
@@ -379,10 +390,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 34,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Users need a Microsoft Copilot licence for Microsoft Copilot.",
+      "claim": "Microsoft Copilot users need a Microsoft Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "Users need a Microsoft Copilot license.",
@@ -390,7 +401,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 35,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Users need licences for the Microsoft 365 apps and services where they plan to use Copilot.",
@@ -401,76 +412,54 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 36,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "A qualifying Microsoft 365 subscription is not required to purchase Microsoft Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription.",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "Keep the requirements-page statement, and add: 'Microsoft's service description still describes Copilot as an add-on with specific licensing prerequisites; confirm current eligibility before purchasing.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. The freshly opened licence-options page also supports purchase without a qualifying subscription: https://learn.microsoft.com/copilot/plan/copilot-license-options."
     },
     {
-      "n": 36,
+      "n": 37,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements#licensing-requirements",
-      "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a licence specific to this input-box change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot' 'simplifying content' 'input box' license pricing meter charge. Opened: Microsoft Copilot requirements and 2025/current release notes; read License options search excerpts. No licence specific to this presentation change was found.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps for this sentence instead of attributing it solely to the requirements page, whose freshly fetched text says that a Copilot licence is not required for eligible users."
     },
     {
       "n": 38,
-      "where": "Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not published a meter specific to this input-box change.",
+      "claim": "Microsoft has published no licence specific to this input-box change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot' 'simplifying content' 'input box' license pricing meter charge. Opened: Microsoft Copilot requirements and current release notes; read Meters for Microsoft Copilot pay-as-you-go services search excerpt. No meter for this layout change was found.",
+      "quote": "Searched: Microsoft Copilot simplifying content input box pill licensing price meter Copilot Chat eligible Microsoft 365 subscription. Opened: roadmap record, Copilot requirements, licence options and service description. No separate input-box licence found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft has not published a charge specific to this input-box change.",
+      "where": "Scope: Product; Open questions",
+      "type": "record",
+      "claim": "The roadmap record does not specify whether this change also reaches Copilot Chat users without a Microsoft Copilot licence.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot' 'simplifying content' 'input box' license pricing meter charge. Opened: Microsoft Copilot requirements and current release notes; read billing and pay-as-you-go search excerpts. No price or charge specific to this layout change was found.",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]; \"When users insert content in a prompt using 'Add Work Content' under the Plus menu, the content will only appear as a pill in the Input Box UI\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Scope: Admin roles",
-      "type": "absence",
-      "claim": "Admin roles are not documented specifically for this input-box change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot input box layout administrator setting API policy simplifying content. Opened: Configure Microsoft Copilot settings and Microsoft Copilot requirements. General administrative roles are documented, but none for configuring this layout change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The Copilot settings article covers user access, data access, Copilot actions and the Copilot app experience.",
+      "claim": "The Microsoft 365 admin-center Copilot settings documentation covers user access, data access, Copilot actions and the Copilot app experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
       "quote": "This article describes settings for user access, data access, Copilot actions, and the Microsoft Copilot app experience.",
@@ -478,52 +467,41 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Scope: Product; Open questions",
-      "type": "record",
-      "claim": "The record does not say whether this change also reaches Copilot Chat users without a Microsoft Copilot licence.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]; When users insert content in a prompt using 'Add Work Content' under the Plus menu",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Open questions",
-      "type": "record",
-      "claim": "The roadmap does not say whether the pill-only display also applies to files referenced in other ways.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When users insert content in a prompt using 'Add Work Content' under the Plus menu, the content will only appear as a pill in the Input Box UI",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
+      "n": 41,
       "where": "rationale: impact",
       "type": "behaviour",
       "claim": "Administrators see nothing new.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Microsoft Copilot simplifying content input box administrator experience changes. Opened: roadmap record, Configure Microsoft Copilot settings and current release notes. No source establishes that administrators see nothing new.",
+      "quote": "Searched: Microsoft Copilot simplifying content input box administrator experience changes permissions identity autonomous actions. Opened: roadmap record, Configure Microsoft Copilot settings and current release notes. No source guarantees that administrators see nothing new.",
       "severity": "minor",
-      "fix": "Remove '; administrators see nothing new' from the impact rationale. The sources support the planned user-facing display change and the absence of a documented layout control, not an assurance about everything administrators see."
+      "fix": "Remove '; administrators see nothing new' from the impact rationale. Keep the supported statement about the planned user-facing pill display."
     },
     {
-      "n": 45,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "n": 42,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no meter specific to this input-box change.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot simplifying content input box pill licensing price meter Copilot Chat eligible Microsoft 365 subscription. Opened: roadmap record, Copilot requirements, licence options and service description. No input-box-specific meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has published no charge specific to this input-box change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot simplifying content input box pill licensing price meter Copilot Chat eligible Microsoft 365 subscription. Opened: roadmap record, Copilot requirements, licence options and service description. No input-box-specific charge found.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-20T02:45:15.036Z",
+    "at": "2026-12-27T11:31:11.624Z",
     "summary": {
       "links": 4,
       "unreachable": 0,
@@ -575,6 +553,12 @@
       "date": "2026-12-20",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
+      "status": "verified-with-gaps",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

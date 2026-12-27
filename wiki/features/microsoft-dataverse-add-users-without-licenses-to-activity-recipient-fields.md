@@ -69,15 +69,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 38
+  claims: 43
+  confirmed: 42
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -164,10 +166,10 @@ cost: Low. The point is to avoid buying licences for recipients; cost is admin e
 impact: Medium. Sales and service users who send email or schedule meetings with colleagues gain broader recipient lookup.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: previewDate; What's changing / record: The roadmap shows a preview from October 2026. | Found: "previewDate": "October CY2026", "status": "In development" | Fix: Replace 'The roadmap shows a preview from October 2026' with 'The roadmap lists October CY2026 as the preview target'.
-- [supported, minor] front matter: licensing.model and licensing.notes; rationale: cost / licensing: Overall licensing for the feature is not yet published, so the licensing model is unknown. | Found: Every user who runs a model-driven app needs a license that provides Power Apps premium use rights. Dynamics 365 licenses include Power Apps use rights within the context of and in the same environment as the licensed Dynamics 365 application. | Fix: Set licensing.model to 'included'. Replace 'Overall licensing for the feature is not yet published' in licensing.notes and the cost rationale with 'App users still need Power Apps premium use rights; Dynamics 365 licences include those rights within the context of and in the same environment as the licensed Dynamics 365 application. No separate feature-specific entitlement beyond the recipient exemption is published.' Cite https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq#licensing-compliance-for-power-apps. This is a product-level licensing understatement, not a contradiction of the recipient exemption. | Source: https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq#licensing-compliance-for-power-apps
-- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: The checklist tells readers to configure table read access through security roles, but the controls table has no row for that control. | Found: Checklist: 'Plan the security role change: update existing roles or create a custom role with read on the Entra ID table' and 'Assign the read role to all users before turning on the feature'. Table: environment switch; tenant-wide default. | Fix: Remove the 'Plan the security role change' and 'Assign the read role to all users before turning on the feature' checklist bullets. Keep the documented read-permission prerequisite in the Governance controls notes; do not add a control row.
+- [supported, minor] front matter: previewDate; What's changing / record: The roadmap shows a preview from October 2026. | Found: "previewDate": "October CY2026", "status": "In development" | Fix: Replace 'The roadmap shows a preview from October 2026' with 'The roadmap lists October CY2026 as the preview target'. Keep the general-availability date described as a target.
+- [supported, minor] front matter: licensing.model and licensing.notes; rationale: cost / licensing: Overall licensing for the feature is not yet published, so the licensing model is unknown. | Found: Every user who runs a model-driven app needs a license that provides Power Apps premium use rights. | Fix: Set licensing.model to 'included'. Replace 'Overall licensing for the feature is not yet published' in licensing.notes and the cost rationale with 'App users still need a licence providing Power Apps premium use rights; Dynamics 365 licences include those rights within the context of and in the same environment as the licensed Dynamics 365 application. No separate feature-specific entitlement is published.' Cite https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq#licensing-compliance-for-power-apps. Keep the recipient exemption unchanged. | Source: https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq#licensing-compliance-for-power-apps
+- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: The checklist instructs readers to configure security-role read access, but that control has no row in the controls table. | Found: Checklist: 'Plan the security role change: update existing roles or create a custom role with read on the Entra ID table' and 'Assign the read role to all users before turning on the feature'. Table: recipient environment switch; tenant-wide default. | Fix: Remove the 'Plan the security role change: update existing roles or create a custom role with read on the Entra ID table' and 'Assign the read role to all users before turning on the feature' checklist bullets. Keep the documented read-permission prerequisite in the Governance controls notes. Do not add a control row.
 -->

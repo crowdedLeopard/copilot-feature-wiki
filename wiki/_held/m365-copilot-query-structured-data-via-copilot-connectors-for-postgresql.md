@@ -96,18 +96,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 77 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-20"
+  status: "held"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 77
+  confirmed: 76
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "4c249def3c0867ce5fd8050aa608088f"
 ---
 
@@ -204,9 +206,11 @@ cost: Low. Microsoft states that connector grounding is included with Microsoft 
 impact: Medium. The records reach the users the connection’s access columns and staged rollout admit, typically the teams who use that database, not the whole organisation by default.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].ui; Governance controls: second row / admin-path: Copilot > Connectors > Gallery > connector > Users > Access permissions is the route to configure record access. | Found: On the connector page in the admin center, select Custom setup. This option includes three tabs: Users ... On the Users tab, under Access Permissions, choose whether indexed data is visible to: Only users with access to the content; Everyone in the organization. | Fix: Replace controls[1].ui.path and its rendered path with 'Copilot > Connectors > Gallery > connector > Custom setup > Users > Access permissions'. Add https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview to sources for the route into Custom setup; retain the PostgreSQL docs link for its Access permissions step. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Cost and licensing: Indirect costs / behaviour: One connector agent handles up to three connections. | Found: When you use the recommended configuration, the connector agent instance can handle up to three connections. Any connections beyond that might degrade the performance of all connections on the agent. | Fix: Replace 'and one agent handles up to three connections' with 'and an agent using the recommended configuration can handle up to three connections; adding more might degrade performance for all connections on that agent'. This is sizing guidance, not an absolute connection limit. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/connector-agent
-- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: Microsoft 365 admin center > Copilot > Connectors > Gallery > connector reaches connection setup. | Found: In the Microsoft 365 admin center, go to Copilot > Connectors. ... On the Gallery tab, choose the connector that you want to deploy. ... Choose Create to create the connection. | Fix: Change controls[0].ui.path and its rendered row to 'Copilot > Connectors > Gallery > connector > Create'. The current path reaches setup but stops before the button that creates the connection; the cited staged-rollout page documents Create. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout
+- [supported, minor] controls[0].ui; Governance controls: first row; Governance guidance: Before rollout / admin-path: Microsoft 365 admin center > Copilot > Connectors > Gallery > connector reaches connection setup. | Found: In the Microsoft 365 admin center, go to Copilot > Connectors. ... On the Gallery tab, choose the connector that you want to deploy. ... Choose Create to create the connection. | Fix: Change controls[0].ui.path and its rendered row to 'Copilot > Connectors > Gallery > connector > Create'. The current path reaches setup but stops before the button that creates the connection. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout
 -->

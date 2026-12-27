@@ -97,15 +97,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,8 +201,9 @@ cost: None. Learn's connector prerequisites page says indexing of synced connect
 impact: Low. Connector owners and AI administrators notice it in sync settings; access changes may reach the index sooner on supported connectors.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Microsoft Learn does not yet describe this as one tenant-wide feature / absence: Learn does not document this as one tenant-wide feature. | Found: Searched: Copilot connectors incremental permission sync 503570 default automatically enable tenant wide supported connectors. December 15 release notes describe incremental permission synchronization generally; deployment and connector pages do not establish a tenant-wide switch or universal suppor | Fix: Replace the first two sentences of the second paragraph with 'Microsoft Learn's December 15, 2026 release notes now describe support for incremental permission synchronization generally. Detailed deployment documentation still varies by connector; no tenant-wide switch is documented.' Add https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026 to sources. Keep the connector-specific qualifications.
+- [supported, minor] What's changing: second paragraph / absence: Learn does not describe a single tenant-wide feature, and its detailed deployment documentation describes behaviour per connector. | Found: Searched: Copilot connectors incremental permission synchronization 503570 tenant default automatically enabled December 2026 release notes. Read deployment/connector pages and December 15 release notes: general support described; no tenant-wide switch or universal scope stated. | Fix: Replace the first two sentences of the second paragraph with 'Microsoft Learn's December 15, 2026 release notes now describe support for incremental permission synchronization generally. Detailed deployment documentation still varies by connector; no tenant-wide switch is documented.' Add https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026 to sources. Retain the connector-specific qualifications.
+- [supported, minor] Governance controls: on-demand crawl paragraph / behaviour: The connection pane supports on-demand full or incremental crawls as an outside-schedule refresh mechanism. | Found: On-demand crawl helps you start a crawl outside of the crawl schedule. You can choose to run a full or incremental crawl | Fix: Replace the first sentence of the paragraph with 'The Manage connector connections page also describes on-demand full or incremental crawls from the connection pane. Use a full crawl to refresh permissions outside the schedule; an incremental crawl refreshes permissions only where that connector supports the relevant change.' Retain the existing Syncing-state qualification. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
 -->

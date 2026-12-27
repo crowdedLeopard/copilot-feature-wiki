@@ -115,16 +115,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
-  unconfirmed: 0
+  claims: 64
+  confirmed: 63
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "890c5649356ae7eb17873fc92b6039c5"
@@ -223,9 +225,11 @@ cost: Low. The dashboard is part of Defender for Office 365 (Plan 1 or Plan 2); 
 impact: Low. Only security administrators and readers with Defender portal permissions see the dashboard; end users notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Why it matters / behaviour: Risky allows links directly to management screens for the allow entries it counts. | Found: Searched: Overview dashboard Tenant allow types links; read the dashboard's Risky allows section and Tenant Allow/Block List overview. The dashboard documents Review rules opening rule management but does not state that the allow-entry cards link to management screens. | Fix: Replace 'and links straight to where they are managed' with 'and its Review rules button opens the Exchange admin center Rules page'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Plan 2 extra; Scope: Prerequisites / licensing: Organisations with Plan 2 can use the dashboard page's advanced hunting query to reproduce the Phish / Malware Efficacy card. | Found: Organizations with Defender for Office 365 Plan 2 can use the following query in advanced hunting to generate the same data on the Phish / Malware Efficacy card. ... The numbers might differ slightly due to the different refresh and expiry rates | Fix: Append to the Plan 2 extra bullet: 'The numbers might differ slightly because advanced hunting and reporting data have different refresh and expiry rates.' | Source: https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard
+- [supported, minor] Cost and licensing: Plan 2 extra; Scope: Prerequisites / licensing: Organisations with Plan 2 can use the dashboard page's advanced hunting query to reproduce the Phish / Malware Efficacy card. | Found: Organizations with Defender for Office 365 Plan 2 can use the following query in advanced hunting to generate the same data on the Phish / Malware Efficacy card. ... The numbers might differ slightly due to the different refresh and expiry rates for advanced hunting vs. reporting data. | Fix: Append to the Plan 2 extra bullet: 'The numbers might differ slightly because advanced hunting and reporting data have different refresh and expiry rates.' | Source: https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard
 - [supported, minor] Governance controls / role: The legacy Email & collaboration Security Reader role group provides read-only security access. | Found: Security Reader | Members have read-only access to many security features of Identity Protection Center, Privileged Identity Management, Monitor Microsoft 365 Service Health, and the Defender and compliance portals. | Fix: Add https://learn.microsoft.com/defender-office-365/scc-permissions to sources, titled 'Roles and role groups in Microsoft Defender for Office 365 and Microsoft Purview', to support the legacy Security Reader group's read-only description. | Source: https://learn.microsoft.com/defender-office-365/scc-permissions
 -->

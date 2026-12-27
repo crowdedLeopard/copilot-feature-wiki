@@ -106,17 +106,19 @@ changes:
     note: "Corrected: cost rating raised to medium, since tenants without E5/G5 may need a Defender for Office 365 Plan 2 add-on subscription for covered users."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 53
+  claims: 52
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 2
   attempts: 0
   hash: "39a5e109d19b0a5301a2e0a602e7a145"
 ---
@@ -210,10 +212,11 @@ cost: Medium. Tenants without E5/G5 may need a Defender for Office 365 Plan 2 ad
 impact: Low. Only the security team notices: new High-severity alerts appear on the Defender portal Alerts page and in any notification emails.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Defender portal path through Safe Links, policy, Protection settings and Edit protection settings reaches the Teams section. | Found: select Edit protection settings at the bottom of the Protection settings section. In the URL & click protection settings flyout that opens, select the check box in the Teams section | Fix: Append '> On: Safe Links checks a list of known, malicious links when users click links in Microsoft Teams. URLs are not rewritten' to controls[0].ui.path. The navigation prefix is supported by the already-cited safe-links-policies-configure page; the cited quick-configure page supplies the edit steps. | Source: https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Safe Links edit path reaches Track user clicks in Click protection settings, where click-through is configured. | Found: Click protection settings ... Track user clicks ... If you select this option, the following options are available: Let users click through to the original URL | Fix: Append '> Let users click through to the original URL' to controls[2].ui.path. The already-cited mdo-support-teams-quick-configure page confirms 'Protection settings > Edit protection settings > URL & click protection settings', so the pre-check's missing phrase is not a contradiction. | Source: https://learn.microsoft.com/defender-office-365/safe-links-policies-configure
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits this launched, on-by-default change with medium cost and configurable controls. | Found: Page: status: "launched"; defaultState: "on"; cost: "medium"; action: "prepare". Standard: act-now applies when the change is launched, reaches users without admin action, has a control or decision, and risk or cost is medium or higher. | Fix: Change front matter action from 'prepare' to 'act-now'; this is a judgement correction and does not hold the page.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Defender portal path reaches the Teams section of the Safe Links protection settings. | Found: select Edit protection settings at the bottom of the Protection settings section. In the URL & click protection settings flyout that opens, select the check box in the Teams section | Fix: Append ' > On: Safe Links checks a list of known, malicious links when users click links in Microsoft Teams. URLs are not rewritten' to controls[0].ui.path and the matching table path. The already-cited https://learn.microsoft.com/defender-office-365/safe-links-policies-configure supports the navigation prefix; the quick-configure page supports the edit steps and Teams setting. | Source: https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Safe Links edit path reaches Track user clicks in Click protection settings, where the click-through option is available. | Found: Click protection settings section: - Track user clicks: ... If you select this option, the following options are available: - Let users click through to the original URL | Fix: Append ' > Let users click through to the original URL' to controls[2].ui.path and the matching table path. The already-cited https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure supplies 'Protection settings > Edit protection settings > URL & click protection settings'; the cited configure page supplies the navigation prefix and final setting. | Source: https://learn.microsoft.com/defender-office-365/safe-links-policies-configure
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits this launched, on-by-default change with medium cost and configurable controls. | Found: Page: status: launched; defaultState: on; cost: medium; action: prepare. Standard: act-now applies to a launched change reaching users without admin action, with a control or decision and risk or cost medium or higher. | Fix: Change front matter action from 'prepare' to 'act-now'. This is a rating judgement correction, not a blocker.
+- [contradicted, minor] Governance guidance: After rollout / consistency: Every control the governance checklist asks readers to review appears in the controls table. | Found: Checklist: Review alert volume on the Alerts page after the first weeks and adjust recipients or the daily limit. Controls table: Safe Links Teams protection; built-in alert policy settings; Safe Links click-through. There is no Alerts-page monitoring row. | Fix: Replace the After rollout bullet 'Review alert volume on the **Alerts** page after the first weeks and adjust recipients or the daily limit.' with 'Review notification recipients and the daily notification limit in the two URL click alert policies after the first weeks.' Do not add a control row.
 -->

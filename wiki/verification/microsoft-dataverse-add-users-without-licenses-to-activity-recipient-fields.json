@@ -3,7 +3,7 @@
   "roadmapId": 574121,
   "title": "Microsoft Dataverse: unlicensed Entra users as activity recipients",
   "status": "verified-with-gaps",
-  "date": "2026-12-20",
+  "date": "2026-12-27",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 39,
-    "confirmed": 38,
+    "claims": 43,
+    "confirmed": 42,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The briefing passes: Microsoft documents the environment switch, recipient licence exemption and disabled user records. Minor corrections are needed to describe the preview date as a target, acknowledge existing app licensing, and remove security-role checklist steps that have no controls-table row.",
+  "summary": "The recipient licensing exemption, disabled user records, administrator prerequisites and environment switch are supported by Microsoft Learn, and the roadmap fields match. Minor corrections should name the existing app-user licensing requirement, describe October as a preview target, and remove checklist instructions for a control missing from the table.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: roadmapId",
-      "type": "record",
-      "claim": "Roadmap item 574121 concerns adding unlicensed users to Microsoft Dataverse activity recipient fields.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 574121, \"title\": \"Microsoft Dataverse: Add users without licenses to activity recipient fields\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "front matter: status",
       "type": "record",
-      "claim": "The roadmap status is in development.",
+      "claim": "The roadmap status is in-development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -47,7 +36,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: products; Scope",
       "type": "record",
       "claim": "The roadmap lists Microsoft 365 app, Dynamics 365 Sales, Dynamics 365 Customer Service and Microsoft Dataverse.",
@@ -58,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The roadmap release phases are General Availability and Preview.",
+      "claim": "The release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -69,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -80,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: platforms",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -91,18 +80,18 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "General availability is targeted for January CY2027.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\", \"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "\"targetDate\": \"January CY2027\", \"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap shows a preview from October 2026.",
@@ -110,10 +99,10 @@
       "source": "roadmap record",
       "quote": "\"previewDate\": \"October CY2026\", \"status\": \"In development\"",
       "severity": "minor",
-      "fix": "Replace 'The roadmap shows a preview from October 2026' with 'The roadmap lists October CY2026 as the preview target'."
+      "fix": "Replace 'The roadmap shows a preview from October 2026' with 'The roadmap lists October CY2026 as the preview target'. Keep the general-availability date described as a target."
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap record was modified at 2026-12-02T23:58:27.",
@@ -124,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "What's changing: first paragraph",
       "type": "behaviour",
-      "claim": "Microsoft Learn currently documents the feature as a preview.",
+      "claim": "Microsoft Learn documents the feature as preview, and this briefing describes that preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
       "quote": "Add users without licenses to activity recipient fields (preview)",
@@ -135,54 +124,76 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: defaultState; What's changing; Why it matters",
+      "n": 10,
+      "where": "front matter: defaultState",
       "type": "default",
-      "claim": "The feature requires administrator enablement; without it, activity users need a Dataverse or Power Apps licence.",
+      "claim": "The feature is admin-opt-in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
-      "quote": "By default, you can only add users with a Dataverse or Power Apps license to activities in Dynamics 365 apps. Turn on the Activities for users without licenses feature in the Power Platform admin center",
+      "quote": "Turn on the Activities for users without licenses feature in the Power Platform admin center to allow any user in your tenant with a Microsoft Entra ID to be added to activity recipient fields",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "After the feature is enabled, any active Microsoft Entra user in the tenant can be an activity recipient.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
+      "quote": "Users without licenses are people in your tenant who have an active Microsoft Entra ID account but don't have a Dataverse or Power Apps license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "summary; What's changing",
-      "type": "behaviour",
-      "claim": "The enabled feature allows active Microsoft Entra users in the tenant to be activity recipients in Dynamics 365 apps.",
+      "where": "What's changing: second paragraph",
+      "type": "licensing",
+      "claim": "By default only users with a Dataverse or Power Apps licence can be added to activities in Dynamics 365 apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
-      "quote": "allow any user in your tenant with a Microsoft Entra ID to be added to activity recipient fields ... Users without licenses are people in your tenant who have an active Microsoft Entra ID account",
+      "quote": "By default, you can only add users with a Dataverse or Power Apps license to activities in Dynamics 365 apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "summary; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Recipients do not require a Dataverse or Power Apps licence.",
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "The feature supports the To field of an email.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
-      "quote": "Turn on this feature in the Power Platform admin center to allow users with a Microsoft Entra ID to be added to activity recipient fields without requiring a Dataverse or Power Apps license.",
+      "quote": "activity recipient fields, such as the To, Cc, or Bcc fields of an email",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing: recipient fields",
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
-      "claim": "Email To, Cc and Bcc fields support these recipients.",
+      "claim": "The feature supports the Cc field of an email.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
-      "quote": "such as the To, Cc, or Bcc fields of an email",
+      "quote": "activity recipient fields, such as the To, Cc, or Bcc fields of an email",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing: recipient fields; rationale: impact",
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
-      "claim": "Appointment attendee fields support these recipients.",
+      "claim": "The feature supports the Bcc field of an email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
+      "quote": "activity recipient fields, such as the To, Cc, or Bcc fields of an email",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "The feature supports appointment attendees.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
       "quote": "Required Attendees, Optional attendees of appointment",
@@ -190,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing: recipient fields",
+      "n": 17,
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
-      "claim": "Phone-call Call From and Call To fields support these recipients.",
+      "claim": "The feature supports Call From on phone calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
       "quote": "Call From, or Call To of phone call.",
@@ -201,21 +212,43 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing: lookup",
+      "n": 18,
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
-      "claim": "After enablement, the user lookup uses the Microsoft Entra ID virtual Dataverse table.",
+      "claim": "The feature supports Call To on phone calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
-      "quote": "After you enable the Activities for users without licenses feature in the Power Platform admin center, the user lookup uses the Microsoft Entra ID table, a virtual Dataverse table",
+      "quote": "Call From, or Call To of phone call.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing: lookup",
+      "n": 19,
+      "where": "What's changing: third paragraph",
       "type": "behaviour",
-      "claim": "The lookup table displays active Microsoft Entra ID users.",
+      "claim": "The user lookup uses the Microsoft Entra ID table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
+      "quote": "After you enable the Activities for users without licenses feature in the Power Platform admin center, the user lookup uses the Microsoft Entra ID table",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: third paragraph",
+      "type": "behaviour",
+      "claim": "The Microsoft Entra ID table is a virtual Dataverse table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
+      "quote": "the Microsoft Entra ID table, a virtual Dataverse table",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: third paragraph",
+      "type": "behaviour",
+      "claim": "The Microsoft Entra ID table displays active Microsoft Entra users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
       "quote": "a virtual Dataverse table that displays the current list of active Microsoft Entra ID users.",
@@ -223,8 +256,8 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
+      "n": 22,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Why it matters",
       "type": "behaviour",
       "claim": "Selecting a Microsoft Entra ID user for an activity creates a corresponding unlicensed-user record in the environment.",
       "status": "supported",
@@ -234,8 +267,8 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "summary; What's changing; Risk assessment; Governance guidance: After rollout; rationale: risk",
+      "n": 23,
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
       "type": "behaviour",
       "claim": "The created unlicensed-user record has disabled status.",
       "status": "supported",
@@ -245,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "licensing.notes; What's changing; Risk assessment: Security & identity",
+      "n": 24,
+      "where": "front matter: licensing.notes; What's changing",
       "type": "behaviour",
-      "claim": "The unlicensed recipient cannot sign in to Dynamics 365 apps.",
+      "claim": "These unlicensed users cannot sign in to Dynamics 365 apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
       "quote": "These users can be included as recipients, but they can't sign in to or run Dynamics 365 apps.",
@@ -256,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "licensing.notes; What's changing; Cost and licensing; rationale: risk",
+      "n": 25,
+      "where": "licensing.notes; What's changing; Risk assessment; Cost and licensing; rationale: risk",
       "type": "behaviour",
-      "claim": "Creating the disabled recipient record does not allow the user to run Dynamics 365 apps.",
+      "claim": "These unlicensed users cannot run Dynamics 365 apps, and their created records grant no app access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
       "quote": "These users can be included as recipients, but they can't sign in to or run Dynamics 365 apps.",
@@ -267,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 26,
       "where": "What's changing; Governance guidance: After rollout; rationale: cost",
       "type": "behaviour",
-      "claim": "Assigning a licence automatically updates the unlicensed user to a licensed user.",
+      "claim": "Assigning a licence later automatically updates the user to a licensed user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
       "quote": "When a user without a license is assigned a license, the user is automatically updated to a licensed user and can use the application based on their assigned security roles and permissions.",
@@ -278,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing: later licence assignment",
+      "n": 27,
+      "where": "What's changing: fourth paragraph",
       "type": "behaviour",
-      "claim": "Earlier activities remain associated with the same user record after licence assignment.",
+      "claim": "Earlier activities remain linked to the same user record after licence assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
       "quote": "Activities previously associated with the user remain associated with the same user record. No migration or conversion of the user or their existing activities is required.",
@@ -289,21 +322,32 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "front matter: licensing.model and licensing.notes; rationale: cost",
+      "n": 28,
+      "where": "Why it matters: first sentence",
       "type": "licensing",
-      "claim": "Overall licensing for the feature is not yet published, so the licensing model is unknown.",
+      "claim": "Without the new feature, teams had to license colleagues or work around the licensed-recipient restriction to log activities with them.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq#licensing-compliance-for-power-apps",
-      "quote": "Every user who runs a model-driven app needs a license that provides Power Apps premium use rights. Dynamics 365 licenses include Power Apps use rights within the context of and in the same environment as the licensed Dynamics 365 application.",
-      "severity": "minor",
-      "fix": "Set licensing.model to 'included'. Replace 'Overall licensing for the feature is not yet published' in licensing.notes and the cost rationale with 'App users still need Power Apps premium use rights; Dynamics 365 licences include those rights within the context of and in the same environment as the licensed Dynamics 365 application. No separate feature-specific entitlement beyond the recipient exemption is published.' Cite https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq#licensing-compliance-for-power-apps. This is a product-level licensing understatement, not a contradiction of the recipient exemption."
+      "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
+      "quote": "By default, you can only add users with a Dataverse or Power Apps license to activities in Dynamics 365 apps.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 26,
-      "where": "Risk assessment: Data exposure; Cost and licensing; Governance guidance; Governance controls notes",
-      "type": "role",
-      "claim": "Before enablement, all users in the tenant must receive read permission on the Microsoft Entra ID table.",
+      "n": 29,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Microsoft Entra ID lookup exposes basic directory details.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/aaduser",
+      "quote": "| Description | **The name displayed in the address book for the user.** |\n| DisplayName | **Display Name** |\n| IsValidForForm | True |\n| IsValidForRead | True |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure; Governance controls notes; rationale: risk",
+      "type": "applicability",
+      "claim": "Before enabling the feature, all users in the tenant must have read permission on the Microsoft Entra ID table.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
       "quote": "Before you turn on the feature in the Power Platform admin center, you need to grant all users in the tenant read permission on the Microsoft Entra ID table.",
@@ -311,32 +355,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Governance guidance: Before rollout; Governance controls notes",
-      "type": "behaviour",
-      "claim": "The read prerequisite can be met by updating existing security roles assigned to users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
-      "quote": "Update each existing security role assigned to users and add read permission for the Microsoft Entra ID table.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Governance guidance: Before rollout and At rollout; Governance controls notes",
-      "type": "behaviour",
-      "claim": "A custom security role granting table read permission can instead be assigned to all users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
-      "quote": "Create a custom security role that grants read permission for the Microsoft Entra ID table, and then assign the role to all users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
+      "n": 31,
       "where": "Scope",
       "type": "role",
-      "claim": "The read-access prerequisite requires Privileged Role Administrator.",
+      "claim": "Privileged Role Administrator is required for the table-read-access step.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
       "quote": "You need to be a Privileged Role Administrator in the Microsoft Entra admin center to grant users read access to the Microsoft Entra ID table.",
@@ -344,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 32,
       "where": "Scope",
       "type": "role",
-      "claim": "Enabling the feature requires Power Platform administrator.",
+      "claim": "Power Platform administrator is required to enable the feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
       "quote": "You need to be a Power Platform administrator to turn on the feature in Power Platform admin center.",
@@ -355,21 +377,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The switch is at Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > Activities for users without licenses > Add anyone with an Entra ID to an activity's recipients fields.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities#turn-on-the-feature-in-power-platform-admin-center",
-      "quote": "Select Manage in the navigation pane. In the Manage pane, select Environments. Then select an environment. Select Settings. Select Product, and then select Features. Go to Activities for users without licenses. Select the Add anyone with an Entra ID to an activity's recipients fields checkbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
+      "n": 33,
       "where": "controls[0].scope; Scope; Governance controls notes",
       "type": "applicability",
-      "claim": "The documented feature switch is configured per environment.",
+      "claim": "The feature switch is per environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
       "quote": "In the Manage pane, select Environments. Then select an environment. Select Settings. Select Product, and then select Features.",
@@ -377,32 +388,98 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[0].api; Governance controls table and notes",
-      "type": "absence",
-      "claim": "No feature-specific API or automation equivalent, or named setting for pac env update-settings, is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse \"Activities for users without licenses\" API organization setting tenant. Opened add-unlicensed-users-activities, CLI env and organization entity reference; searched the reference for unlicensed, recipient, activity user and Entra. No feature setting found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 34,
-      "where": "controls[1].ui and controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "Microsoft has not documented a tenant-wide default control for this feature on either the admin UI or automation surface.",
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Power Platform admin center path is Manage > Environments > environment > Settings > Product > Features > Activities for users without licenses > Add anyone with an Entra ID to an activity's recipients fields.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse Activities users without licenses tenant-wide feature settings. Opened add-unlicensed-users-activities, settings-features and list-tenantsettings. Found the environment checkbox, but no tenant-wide default for unlicensed activity recipients.",
+      "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities#turn-on-the-feature-in-power-platform-admin-center",
+      "quote": "Select Manage in the navigation pane. In the Manage pane, select Environments. Then select an environment. Select Settings. Select Product, and then select Features. Go to Activities for users without licenses. Select the Add anyone with an Entra ID to an activity's recipients fields checkbox.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Governance controls notes: CLI reference",
+      "where": "controls[0].api; Governance controls table and notes",
+      "type": "absence",
+      "claim": "No feature-specific API or automation equivalent, including a named setting for pac env update-settings, is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Activities for users without licenses\" \"API\"; organization unlicensed activities Dataverse setting. Read feature, pac env and Organization references; searched Organization text for unlicensed, without licenses, recipients and Entra. No matching switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].ui and controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No tenant-wide default control for this feature is documented on either the UI or API surface.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Activities for users without licenses\" \"tenant\" \"default\". Read the feature page, Manage feature settings, pac env and Organization table references. Found the environment checkbox and its Off default, but no tenant-wide control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "summary; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Recipients do not need a Dataverse or Power Apps licence under this feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
+      "quote": "Turn on this feature in the Power Platform admin center to allow users with a Microsoft Entra ID to be added to activity recipient fields without requiring a Dataverse or Power Apps license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.model and licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "Overall licensing for the feature is not yet published, so the licensing model is unknown.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq#licensing-compliance-for-power-apps",
+      "quote": "Every user who runs a model-driven app needs a license that provides Power Apps premium use rights.",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included'. Replace 'Overall licensing for the feature is not yet published' in licensing.notes and the cost rationale with 'App users still need a licence providing Power Apps premium use rights; Dynamics 365 licences include those rights within the context of and in the same environment as the licensed Dynamics 365 application. No separate feature-specific entitlement is published.' Cite https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq#licensing-compliance-for-power-apps. Keep the recipient exemption unchanged."
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No charge specific to this feature is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Activities for users without licenses\" \"price\" \"license\". Read the feature page and Power Apps licensing FAQs. Found the recipient exemption and existing app licensing, but no separate feature price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance guidance: Before rollout; Governance controls notes; Cost and licensing",
+      "type": "applicability",
+      "claim": "Existing security roles assigned to users can be updated to provide read permission on the Microsoft Entra ID table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
+      "quote": "Update each existing security role assigned to users and add read permission for the Microsoft Entra ID table.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance guidance: Before rollout and At rollout; Governance controls notes",
+      "type": "applicability",
+      "claim": "A custom security role granting table-read permission can instead be created and assigned to all users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
+      "quote": "Create a custom security role that grants read permission for the Microsoft Entra ID table, and then assign the role to all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls notes",
       "type": "command",
-      "claim": "pac env update-settings is documented for organization settings generally.",
+      "claim": "pac env update-settings is documented for updating organization settings generally.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/env#pac-env-update-settings",
       "quote": "The pac env list-settings command returns all the columns from the first and only row of the organization entity type. Use pac env update-settings to change those settings.",
@@ -410,52 +487,19 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No charge specifically for this feature is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse unlicensed activity recipients feature pricing license meter. Read the feature page, Power Apps licensing FAQ and search excerpts from pay-as-you-go-meters. Found general product and storage billing, but no feature-specific charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Data exposure; Why it matters; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "The Microsoft Entra ID table exposes basic directory details for review and lookup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/aaduser",
-      "quote": "The name displayed in the address book for the user. ... Business phone number for the user",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "front matter: cost; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "The known cost is administrator effort to grant table read permission and enable the setting, consistent with a low cost rating.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities",
-      "quote": "Before you turn on the feature in the Power Platform admin center, you need to grant all users in the tenant read permission on the Microsoft Entra ID table. Select the Add anyone with an Entra ID to an activity's recipients fields checkbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
+      "n": 43,
       "where": "Governance guidance: Before rollout and At rollout; Governance controls table",
       "type": "consistency",
-      "claim": "The checklist tells readers to configure table read access through security roles, but the controls table has no row for that control.",
+      "claim": "The checklist instructs readers to configure security-role read access, but that control has no row in the controls table.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Checklist: 'Plan the security role change: update existing roles or create a custom role with read on the Entra ID table' and 'Assign the read role to all users before turning on the feature'. Table: environment switch; tenant-wide default.",
+      "quote": "Checklist: 'Plan the security role change: update existing roles or create a custom role with read on the Entra ID table' and 'Assign the read role to all users before turning on the feature'. Table: recipient environment switch; tenant-wide default.",
       "severity": "minor",
-      "fix": "Remove the 'Plan the security role change' and 'Assign the read role to all users before turning on the feature' checklist bullets. Keep the documented read-permission prerequisite in the Governance controls notes; do not add a control row."
+      "fix": "Remove the 'Plan the security role change: update existing roles or create a custom role with read on the Entra ID table' and 'Assign the read role to all users before turning on the feature' checklist bullets. Keep the documented read-permission prerequisite in the Governance controls notes. Do not add a control row."
     }
   ],
   "precheck": {
-    "at": "2026-12-20T10:10:29.276Z",
+    "at": "2026-12-27T11:31:18.003Z",
     "summary": {
       "links": 5,
       "unreachable": 0,
@@ -540,6 +584,12 @@
     },
     {
       "date": "2026-12-03",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"

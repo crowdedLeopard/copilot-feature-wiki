@@ -3,7 +3,7 @@
   "roadmapId": 503108,
   "title": "Defender for Office 365: faster AIR platform behind the user submission playbook",
   "status": "verified-with-gaps",
-  "date": "2026-12-20",
+  "date": "2026-12-27",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,43 +22,65 @@
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing's roadmap facts, AIR licensing and existing controls are supported. It correctly distinguishes automatic execution of the existing playbook from the undocumented adoption of the modernised platform. Minor corrections should clarify the alert-policy path's endpoint and acknowledge another Microsoft page's conflicting description of automatic remediation.",
+  "summary": "The briefing passes: the roadmap facts, Plan 2 licensing and documented AIR controls are supported. Two minor corrections remain: clarify where to toggle the alert policy and acknowledge the Defender XDR page that disagrees about automatic email remediation. Previous verifier instructions embedded in the page were treated as history, not followed.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; rationale: impact",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Microsoft modernised the AIR platform to deliver the user submission playbook with quicker verdicts and faster resolutions.",
+      "claim": "Microsoft has modernised the AIR platform behind the user submission playbook.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "We are modernizing the AIR platform for increased scalability and speed of AIR investigations to deliver the user submission playbook faster including quicker verdicts and faster resolutions.",
+      "quote": "Automated Investigation & Response (AIR) Platform Modernization – User Submission Playbook; status: Launched",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes increased scalability and speed, not new data access or new actions.",
+      "claim": "The roadmap gives increased scalability as an aim of the modernisation.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "We are modernizing the AIR platform for increased scalability and speed of AIR investigations to deliver the user submission playbook faster including quicker verdicts and faster resolutions.",
+      "quote": "We are modernizing the AIR platform for increased scalability and speed of AIR investigations",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: status; What's changing",
+      "where": "summary; What's changing; rationale: impact",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The modernisation aims to deliver quicker user submission playbook verdicts.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "to deliver the user submission playbook faster including quicker verdicts",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
+      "where": "What's changing; rationale: risk",
+      "type": "record",
+      "claim": "The modernisation aims to deliver faster resolutions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "including quicker verdicts and faster resolutions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -69,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is October CY2025.",
@@ -80,18 +102,7 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap gives no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
+      "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "Worldwide (Standard Multi-Tenant) is listed in scope.",
@@ -102,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "GCC is listed in scope.",
@@ -113,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "GCC High is listed in scope.",
@@ -124,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "DoD is listed in scope.",
@@ -135,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "front matter: platforms; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -146,162 +157,74 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: defaultState; summary; Why it matters",
-      "type": "absence",
-      "claim": "Microsoft has not stated how tenants adopt the modernised platform, so its default state is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Defender Office 365 AIR platform modernization user submission playbook 503108 default adoption license price performance; AIR platform modernization. Read air-about, air-examples and the roadmap; none describes adoption of the modernised platform.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 13,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included because the user submission playbook belongs to AIR in Defender for Office 365 Plan 2.",
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-examples",
-      "quote": "Automated investigation and response (AIR) in Microsoft Defender for Office 365 Plan 2 (included in Microsoft 365 licenses like E5 or as a standalone subscription)",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "AIR requires Microsoft Defender for Office 365 Plan 2 licences.",
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe the platform modernisation itself at the time of writing in December 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "To use Automated Investigation and Response (AIR), you must have Microsoft Defender for Office 365 Plan 2 licenses (included with eligible subscriptions or available as an add-on).",
+      "source": null,
+      "quote": "Searched: Defender Office 365 AIR modernized platform user submission playbook rollout adoption; AIR platform modernization. Opened air-about, air-examples, air-auto-remediation and air-user-automatic-feedback-response; none describes the modernised platform.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "Microsoft describes Defender for Office 365 Plan 2 as included in Microsoft 365 licences like E5.",
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not stated how tenants adopt the modernised platform, so its default state is unknown.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "Microsoft Defender for Office 365 Plan 2 (included in Microsoft 365 licenses like E5 or as a standalone subscription) includes automated investigation and response (AIR) capabilities",
+      "source": null,
+      "quote": "Searched: Defender Office 365 AIR modernized platform user submission playbook rollout adoption; 503108 AIR modernization user submission playbook adoption default price speed. Read the roadmap record and AIR overview and examples; no modernisation adoption/default statement found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "Defender for Office 365 Plan 2 is also available as a standalone subscription.",
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has published no figures for how much faster verdicts arrive on the modernised platform.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "Microsoft Defender for Office 365 Plan 2 (included in Microsoft 365 licenses like E5 or as a standalone subscription)",
+      "source": null,
+      "quote": "Searched: Defender Office 365 AIR platform modernization investigation faster verdict seconds. Opened air-about and air-examples and read returned AIR investigation excerpts; no quantitative modernisation speed improvement found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate licence for the modernised platform at the time of writing.",
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "A user's phishing report through Outlook's built-in Report button triggers the Email reported by user as malware or phish alert.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Defender Office 365 AIR platform modernization user submission playbook 503108 default adoption license price performance. Read air-about, air-examples and licensing/service-description search excerpts; they name Plan 2, not a separate modernisation licence.",
+      "source": "https://learn.microsoft.com/defender-office-365/air-examples",
+      "quote": "The user reports the message using the built-in Report button in Outlook, which results in an alert that's triggered by the Email reported by user as malware or phish alert policy",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate price or charge for the modernised platform at the time of writing.",
+      "where": "What's changing; controls[0].governs; Governance guidance",
+      "type": "applicability",
+      "claim": "The Email reported by user as malware or phish alert automatically launches the existing investigation playbook.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Defender Office 365 AIR platform modernization user submission playbook 503108 default adoption license price performance. Read air-about, air-examples and service-description excerpts; none publishes a modernisation-specific price or charge.",
+      "source": "https://learn.microsoft.com/defender-office-365/air-examples",
+      "quote": "Email reported by user as malware or phish alert policy, which automatically launches the investigation playbook.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate meter for the modernised platform at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Defender Office 365 AIR platform modernization user submission playbook 503108 default adoption license price performance. Read air-about, air-examples and service-description excerpts; no modernisation-specific meter was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "The AIR overview names a licence but no meter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Defender Office 365 AIR platform modernization user submission playbook 503108 default adoption license price performance. Read the complete air-about page, including Required permissions and licensing for AIR; it names Plan 2 and no meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "Cost none is based on the existing user submission playbook being included in AIR under Plan 2.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-examples",
-      "quote": "Automated investigation and response (AIR) in Microsoft Defender for Office 365 Plan 2 (included in Microsoft 365 licenses like E5 or as a standalone subscription)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn documents the playbook but does not describe the platform modernisation itself at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: AIR platform modernization; Defender Office 365 AIR platform modernization user submission playbook 503108 default adoption license price performance. Read air-about and air-examples; results describe existing AIR, not the modernisation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published figures for the modernisation's improvement in verdict speed.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Defender Office 365 AIR platform modernization user submission playbook 503108 default adoption license price performance; AIR platform modernization. Read air-about, air-examples and roadmap; no quantified modernisation performance was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Why it matters",
-      "type": "record",
-      "claim": "The roadmap describes no setting to adopt or refuse the modernised platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "We are modernizing the AIR platform for increased scalability and speed of AIR investigations to deliver the user submission playbook faster including quicker verdicts and faster resolutions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "A phishing report through Outlook's built-in Report button triggers the Email reported by user as malware or phish alert and automatically launches the investigation playbook.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-examples",
-      "quote": "The user reports the message using the built-in Report button in Outlook, which results in an alert that's triggered by the Email reported by user as malware or phish alert policy, which automatically launches the investigation playbook.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; controls[0].note; Scope",
+      "where": "What's changing; controls[0].note",
       "type": "default",
       "claim": "The Email reported by user as malware or phish alert policy is on by default.",
       "status": "supported",
@@ -311,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The playbook assesses the identified threat type.",
+      "claim": "The playbook assesses the reported message's threat type.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-examples",
       "quote": "Various aspects of the reported email message are assessed. For example: The identified threat type",
@@ -322,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The playbook assesses who sent the reported message.",
+      "claim": "The playbook assesses who sent the message.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-examples",
       "quote": "Who sent the message",
@@ -333,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The playbook assesses the sending infrastructure.",
@@ -344,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The playbook assesses similar messages in the tenant.",
@@ -355,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 24,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The playbook checks association with known campaigns.",
+      "claim": "The playbook assesses whether the message is associated with known campaigns.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-examples",
       "quote": "Whether the message is associated with any known campaigns",
@@ -366,30 +289,30 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "n": 25,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The playbook automatically resolves submissions where no action is needed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-examples",
-      "quote": "The playbook evaluates and automatically resolves submissions where no action is needed (which frequently happens on user reported messages).",
+      "quote": "The playbook evaluates and automatically resolves submissions where no action is needed",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 26,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "For remaining submissions the playbook provides recommended actions for SecOps review, including in the Action center.",
+      "claim": "For remaining submissions the playbook supplies recommended actions for SecOps.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "The SecOps team reviews the investigation results and recommendations in the investigation itself, the incident, or in the Action center, and approves or rejects the remediation actions.",
+      "source": "https://learn.microsoft.com/defender-office-365/air-examples",
+      "quote": "For the remaining submissions, a list of recommended actions to take on the original message and the associated entities (for example, attached files, included URLs, and recipients) is provided",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
+      "n": 27,
+      "where": "What's changing; Risk assessment; rationale: risk",
       "type": "default",
       "claim": "AIR remediation actions require SecOps approval by default.",
       "status": "supported",
@@ -399,21 +322,21 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 28,
       "where": "controls[1].governs; Why it matters; Risk assessment; Governance guidance",
       "type": "applicability",
-      "claim": "Selecting message cluster types opts the organisation into AIR remediation of those malicious clusters without SecOps approval.",
+      "claim": "Selected malicious message cluster types are automatically remediated without SecOps approval.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
       "quote": "After you select the cluster types to automatically remediate, the selected remediation action occurs without the need for SecOps approval.",
       "severity": "minor",
-      "fix": "Add this qualification to the governance notes and cite https://learn.microsoft.com/defender-xdr/m365d-configure-auto-investigation-response: 'The Defender XDR configuration page instead says no remediation actions are taken automatically for email and content; the AIR automated remediation page explicitly documents opting selected malicious cluster types into remediation without SecOps approval.'"
+      "fix": "Add to Governance controls and cite https://learn.microsoft.com/defender-xdr/m365d-configure-auto-investigation-response: 'The Defender XDR configuration page instead says no remediation actions are taken automatically for email and content; the AIR automated remediation page explicitly documents remediation of selected malicious cluster types without SecOps approval.'"
     },
     {
-      "n": 36,
-      "where": "controls[1].note; Why it matters; Risk assessment; Governance guidance",
+      "n": 29,
+      "where": "controls[1].note; Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "Soft delete is the only available automated remediation action for these message clusters.",
+      "claim": "Soft delete is the only available automatic message cluster remediation action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
       "quote": "Currently, Soft delete is the only available action.",
@@ -421,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 30,
       "where": "controls[1].note",
       "type": "behaviour",
-      "claim": "Clusters larger than 10,000 messages remain Pending action instead of being automatically remediated.",
+      "claim": "Clusters larger than 10,000 messages do not automatically remediate and remain Pending action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
       "quote": "Clusters larger than 10,000 messages don't automatically remediate and show as Pending action for review.",
@@ -432,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 31,
       "where": "controls[1].note",
       "type": "behaviour",
-      "claim": "Similar files is another selectable message cluster type.",
+      "claim": "Message clusters offers Similar files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
       "quote": "Similar files: When the automated investigation recognizes a malicious file, it creates a cluster around the malicious file.",
@@ -443,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 32,
       "where": "controls[1].note",
       "type": "behaviour",
-      "claim": "Similar URLs is another selectable message cluster type.",
+      "claim": "Message clusters offers Similar URLs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
       "quote": "Similar URLs: When the automated investigation recognizes a malicious URL, it creates a cluster around the malicious URL.",
@@ -454,7 +377,7 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 33,
       "where": "controls[0].ui; Governance controls: row 1; Governance guidance: Before rollout",
       "type": "admin-path",
       "claim": "Microsoft Defender portal > Email & collaboration > Policies & rules > Alert policy > policy reaches the default alert policy governing the playbook.",
@@ -462,21 +385,21 @@
       "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
       "quote": "under Email & collaboration select Policies & rules > Alert policy. ... You can turn off these policies (or back on again)",
       "severity": "minor",
-      "fix": "Keep the documented navigation but clarify its endpoint in controls[0].note: 'Open the Email reported by user as malware or phish policy and turn it off or back on there.' The path currently ends at the policy, before changing its enabled state; the cited page confirms this is where default policies can be toggled."
+      "fix": "Keep the navigation and add to controls[0].note: 'Open the Email reported by user as malware or phish policy and turn it off or back on there.' The existing path stops on the correct policy before specifying the state control."
     },
     {
-      "n": 41,
+      "n": 34,
       "where": "controls[0].api; Governance controls: row 1",
       "type": "absence",
-      "claim": "No supported automation operation to toggle this default alert policy is documented.",
+      "claim": "No supported automation call is documented for changing this default alert policy's enabled state.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Email reported by user as malware or phish default alert policy enable disable PowerShell API. Read alert-policies and Set-ProtectionAlert; the latter explicitly excludes default policies. No applicable alternative operation appeared.",
+      "quote": "Searched: Defender default alert policy Email reported by user as malware or phish disable PowerShell API. Opened alert-policies and Set-ProtectionAlert; the latter prohibits editing default policies. Results documented portal changes or read-only Get-ProtectionAlert, not a setting call.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 35,
       "where": "controls[0].note; Governance controls",
       "type": "command",
       "claim": "Set-ProtectionAlert cannot edit default alert policies.",
@@ -487,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 36,
       "where": "controls[1].ui; Governance controls: row 2; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Microsoft Defender portal > Settings > Email & collaboration > MDO automation settings > Message clusters > Multiple similar attributes selects that automated remediation cluster type.",
+      "claim": "Microsoft Defender portal > Settings > Email & collaboration > MDO automation settings > Message clusters > Multiple similar attributes configures this cluster type's automatic remediation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
       "quote": "go to Settings > Email & collaboration > MDO automation settings. ... Message clusters section ... Multiple similar attributes ... Selecting this setting opts your organization into automated remediation if these clusters are found to be malicious.",
@@ -498,21 +421,21 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 37,
       "where": "controls[1].api; Governance controls: row 2",
       "type": "absence",
-      "claim": "No API or PowerShell operation is documented to select the MDO automated remediation message cluster types.",
+      "claim": "Microsoft documents no automation call for selecting AIR message cluster types to remediate automatically.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Defender Office 365 MDO automation settings message clusters configure PowerShell API automated remediation; MDO automation settings PowerShell. Read air-auto-remediation and search results; only portal configuration was documented for these options.",
+      "quote": "Searched: Defender Office 365 MDO automation settings message clusters PowerShell API configure automated remediation. Opened air-auto-remediation and m365d-configure-auto-investigation-response; results document portal configuration, not an API or PowerShell setting operation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 38,
       "where": "controls[2].ui; Governance controls: row 3; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "Microsoft Defender portal > Settings > Email & collaboration > User reported settings > Email notifications > Results email > Automatically email users the results of the investigation reaches the result-email control.",
+      "claim": "Microsoft Defender portal > Settings > Email & collaboration > User reported settings > Email notifications > Results email > Automatically email users the results of the investigation reaches the AIR result email control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-user-automatic-feedback-response",
       "quote": "go to Settings > Email & collaboration > User reported settings tab. ... In the Email notifications > Results email section, select Automatically email users the results of the investigation",
@@ -520,21 +443,32 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 39,
       "where": "controls[2].api; Governance controls: row 3",
       "type": "absence",
-      "claim": "No supported automation call is documented for enabling AIR result emails.",
+      "claim": "No public automation operation is documented for the AIR result email control.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Defender AIR automatically email users results investigation PowerShell NotificationsForSubmissionAirInvestigationsEnabled. Read user reported settings and Set-ReportSubmissionPolicy; the notification parameters are reserved for internal Microsoft use.",
+      "quote": "Searched: Defender Office 365 automatic AIR feedback notification PowerShell Set-ReportSubmissionPolicy NotificationsForSubmissionAirInvestigationsEnabled. Opened the feedback page and Set-ReportSubmissionPolicy; its AIR notification parameters are reserved for internal Microsoft use.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[2].note; Governance guidance: At rollout",
+      "n": 40,
+      "where": "controls[2].note; Governance controls",
+      "type": "command",
+      "claim": "The Set-ReportSubmissionPolicy reference marks AIR notification parameters, including NotificationsForSubmissionAirInvestigationsEnabled, as reserved for internal Microsoft use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "-NotificationsForSubmissionAirInvestigationsEnabled ... This parameter is reserved for internal Microsoft use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].note",
       "type": "behaviour",
-      "claim": "Phishing or malware is a selectable automatic result-email verdict category.",
+      "claim": "Phishing or malware is an available automatic result email option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-user-automatic-feedback-response",
       "quote": "Phishing or malware: An email notification is sent to the user who reported the message as phishing when AIR identifies the threat as phishing, high confidence phishing, or malware.",
@@ -542,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[2].note; Governance guidance: At rollout",
+      "n": 42,
+      "where": "controls[2].note",
       "type": "behaviour",
-      "claim": "Spam is a selectable automatic result-email verdict category.",
+      "claim": "Spam is an available automatic result email option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-user-automatic-feedback-response",
       "quote": "Spam: An email notification is sent to the user who reported the message as phishing when AIR identifies the threat as spam.",
@@ -553,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[2].note; Governance guidance: At rollout",
+      "n": 43,
+      "where": "controls[2].note",
       "type": "behaviour",
-      "claim": "No threats found is a selectable automatic result-email verdict category.",
+      "claim": "No threats found is an available automatic result email option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-user-automatic-feedback-response",
       "quote": "No threats found: An email notification is sent to the user who reported the message as phishing when AIR identifies no threat.",
@@ -564,21 +498,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[2].note; Governance controls",
-      "type": "command",
-      "claim": "The Set-ReportSubmissionPolicy AIR notification parameters, including NotificationsForSubmissionAirInvestigationsEnabled, are reserved for internal Microsoft use.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
-      "quote": "NotificationsForSubmissionAirInvestigationsEnabled ... This parameter is reserved for internal Microsoft use.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Why it matters; Risk assessment: Change & support; rationale: impact",
+      "n": 44,
+      "where": "Why it matters; controls[2].governs; Risk assessment; rationale: impact",
       "type": "behaviour",
-      "claim": "When automatic feedback is enabled, the phishing reporter receives an email based on the AIR verdict and selected notification options.",
+      "claim": "When automatic feedback is enabled, result emails to reporters depend on the AIR verdict and selected options.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-user-automatic-feedback-response",
       "quote": "After you enable automated feedback response, the user who reported the message as phishing receives an email notification based on the AIR verdict and the selected Automatically email users the results of the investigation options",
@@ -586,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 45,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "For high confidence phishing or malware, the result email is sent only after remediation closes the investigation as Remediated or Partially remediated.",
+      "claim": "For high confidence phishing or malware, the result email waits until remediation and closure as Remediated or Partially remediated.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-user-automatic-feedback-response",
       "quote": "After the message has been remediated, the investigation is closed as Remediated or Partially remediated. Only when the investigation status is one of those values is the email notification sent to the user who reported the message.",
@@ -597,7 +520,7 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 46,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "No result email is sent when an already-deleted message causes the investigation to close immediately as Remediated.",
@@ -608,117 +531,18 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Investigation details remain available on the Investigations page after automatic closure.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "The automated investigation automatically closes if no recommended actions are identified. The details of the investigation are still available on the Investigations page",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[0].note; Risk assessment: Change & support; Governance guidance",
-      "type": "behaviour",
-      "claim": "Disabling the alert prevents it from triggering AIR.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "AIR isn't triggered when: These alerts are disabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[0].note; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Replacing the alert with a custom alert prevents it from triggering AIR.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "AIR isn't triggered when: ... These alerts were replaced by custom alerts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "role",
-      "claim": "The AIR overview lists Email & collaboration advanced actions (manage) under Unified RBAC for starting an investigation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "Start an automated investigation or Approve or reject recommended actions: Security operations/Security data/Email & collaboration advanced actions (manage).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "role",
-      "claim": "The AIR overview lists Email & collaboration advanced actions (manage) under Unified RBAC for approving recommended actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "Start an automated investigation or Approve or reject recommended actions: Security operations/Security data/Email & collaboration advanced actions (manage).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[3].note; Risk assessment: Security & identity; Governance guidance",
-      "type": "role",
-      "claim": "Legacy AIR starting and approval permissions require membership in Organization Management, Security Administrator, Security Operator, Security Reader or Global Reader.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "Start an automated investigation or Approve or reject recommended actions: Membership in the Organization Management, Security Administrator, Security Operator, Security Reader, or Global Reader role groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[3].governs; Risk assessment: Security & identity; Governance guidance",
-      "type": "role",
-      "claim": "Legacy AIR starting and approval permissions also require Search and Purge through a role group holding that role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "The Search and Purge role, which is assigned only to the Data Investigator or Organization Management role groups by default. Or you can create a new role group with the Search and Purge role assigned, and add the users to the custom role group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "The AIR overview lists Organization Management or Security Administrator role-group membership for setting up AIR features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "Set up AIR features: Membership in the Organization Management or Security Administrator role groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "The AIR overview also lists the Microsoft Entra Global Administrator or Security Administrator roles for setting up AIR.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "Microsoft Entra permissions ... Set up AIR features: Membership in the Global Administrator or Security Administrator roles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
+      "n": 47,
       "where": "controls[3].ui; Governance controls: row 4",
       "type": "admin-path",
-      "claim": "Microsoft Defender portal > Permissions > Email & collaboration roles > Roles > role group > Edit role group > Choose members > Edit > Add reaches membership editing for an existing legacy role group.",
+      "claim": "The legacy role group membership path is Permissions > Email & collaboration roles > Roles > role group > Edit role group > Choose members > Edit > Add in the Microsoft Defender portal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/mdo-portal-permissions",
-      "quote": "go to Permissions > Email & collaboration roles > Roles. ... select the role group ... Edit role group ... Choose members tab ... If there are existing role group members, select Edit ... Add members: Select Add at the top of the flyout.",
+      "quote": "go to Permissions > Email & collaboration roles > Roles. ... select the role group ... Edit role group ... Choose members tab. ... If there are existing role group members, select Edit ... Add members: Select Add",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
+      "n": 48,
       "where": "controls[3].api; Governance controls: row 4",
       "type": "command",
       "claim": "Add-RoleGroupMember -Identity <role group> -Member <security principal> adds a member to a management role group.",
@@ -729,21 +553,54 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[3].note; Governance controls",
+      "n": 49,
+      "where": "controls[3].governs; Risk assessment; Governance guidance",
       "type": "applicability",
-      "claim": "The legacy Email & collaboration role-group UI is not available to new Plan 2 organisations using the new default Unified RBAC model.",
+      "claim": "Membership in a legacy role group holding Search and Purge supplies one requirement for approving AIR actions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/defender-office-365-unified-rbac-permissions",
-      "quote": "Starting July 2026, Unified RBAC is the default permission model for new Microsoft Defender for Office 365 Plan 2 organizations. The legacy Email & collaboration roles page isn't available for those organizations.",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "The Search and Purge role ... Or you can create a new role group with the Search and Purge role assigned, and add the users to the custom role group.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Governance controls",
+      "n": 50,
+      "where": "controls[3].note; Risk assessment; Governance guidance",
+      "type": "role",
+      "claim": "Legacy AIR start and approval permissions additionally require membership in Organization Management, Security Administrator, Security Operator, Security Reader or Global Reader.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "Start an automated investigation or Approve or reject recommended actions: Membership in the Organization Management, Security Administrator, Security Operator, Security Reader, or Global Reader role groups. ... The Search and Purge role",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The AIR overview specifies Email & collaboration advanced actions (manage) under Unified RBAC for starting an investigation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "Start an automated investigation or Approve or reject recommended actions: Security operations/Security data/Email & collaboration advanced actions (manage).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "The AIR overview specifies Email & collaboration advanced actions (manage) under Unified RBAC for approving or rejecting recommended actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "Start an automated investigation or Approve or reject recommended actions: Security operations/Security data/Email & collaboration advanced actions (manage).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls; controls[3].note",
       "type": "date",
-      "claim": "Unified RBAC becomes the default permission model for new Defender for Office 365 Plan 2 organisations starting July 2026.",
+      "claim": "Unified RBAC is the default for new Defender for Office 365 Plan 2 organisations starting July 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/defender-office-365-unified-rbac-permissions",
       "quote": "Starting July 2026, Unified RBAC is the default permission model for new Microsoft Defender for Office 365 Plan 2 organizations.",
@@ -751,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Governance controls",
+      "n": 54,
+      "where": "controls[3].note; Governance controls",
       "type": "availability",
-      "claim": "The legacy Email & collaboration roles page is unavailable to those new organisations.",
+      "claim": "The legacy Email & collaboration roles page is unavailable to those new Plan 2 organisations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/defender-office-365-unified-rbac-permissions",
       "quote": "The legacy Email & collaboration roles page isn't available for those organizations.",
@@ -762,8 +619,8 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Governance controls: differing permissions",
+      "n": 55,
+      "where": "Governance controls",
       "type": "role",
       "claim": "The Unified RBAC reference instead lists Alerts (manage) for starting automated investigations.",
       "status": "supported",
@@ -773,8 +630,8 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Governance controls: differing permissions",
+      "n": 56,
+      "where": "Governance controls",
       "type": "role",
       "claim": "The Unified RBAC reference instead lists Response (manage) for approving automated investigation actions.",
       "status": "supported",
@@ -784,119 +641,42 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 57,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Default alert policies can be turned off or back on.",
+      "claim": "The AIR overview and Unified RBAC reference disagree about the permissions for starting and approving AIR investigations.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "These policies are turned on by default. You can turn off these policies (or back on again)",
+      "source": "https://learn.microsoft.com/defender-office-365/defender-office-365-unified-rbac-permissions",
+      "quote": "Alerts | Manage | ... start automated investigations ... Approve automated investigation actions | Response (manage). The separately read AIR overview instead specifies Email & collaboration advanced actions (manage).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Default alert policies allow configuration of notification recipients.",
+      "n": 58,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Setting up AIR features under legacy Email & collaboration permissions requires Organization Management or Security Administrator role group membership.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "set up a list of recipients to send email notifications to",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "Set up AIR features: Membership in the Organization Management or Security Administrator role groups.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Default alert policies allow a daily notification limit.",
+      "n": 59,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Microsoft Entra Global Administrator or Security Administrator roles can set up AIR features.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "and set a daily notification limit.",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "Microsoft Entra permissions ... Set up AIR features: Membership in the Global Administrator or Security Administrator roles.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Other default alert-policy settings cannot be edited.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "The other settings for these policies can't be edited.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The user-reported malware or phishing alert policy is available with E3/G3.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "Email reported by user as malware or phish ... Required subscription: E3/G3, Microsoft 365 Business Premium, Defender for Office 365 Plan 1 add-on, E5/G5, or Defender for Office 365 Plan 2 add-on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The user-reported malware or phishing alert policy is available with Microsoft 365 Business Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "Email reported by user as malware or phish ... Required subscription: E3/G3, Microsoft 365 Business Premium, Defender for Office 365 Plan 1 add-on, E5/G5, or Defender for Office 365 Plan 2 add-on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The user-reported malware or phishing alert policy is available with the Defender for Office 365 Plan 1 add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "Email reported by user as malware or phish ... Required subscription: E3/G3, Microsoft 365 Business Premium, Defender for Office 365 Plan 1 add-on, E5/G5, or Defender for Office 365 Plan 2 add-on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The alert policy table says the user-reported malware or phishing alert triggers AIR for Defender for Office 365 Plan 2, E5 and G5 customers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "For Defender for Office 365 Plan 2, E5, G5 customers, this alert automatically triggers automated investigation and response in Defender for Office 365 Plan 2.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "Scope: Licences",
-      "type": "behaviour",
-      "claim": "Reports can also originate from the Report Message and Report Phishing add-ins.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "Generates an alert when users in your organization report messages as phishing using the built-in Report button in Outlook or the Report Message or Report Phishing add-ins.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "Scope: Clouds",
-      "type": "availability",
-      "claim": "In US Government organisations, My reporting mailbox only is the only available Send reported items to value.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
-      "quote": "In U.S. Government organizations (Microsoft 365 GCC, GCC High, and DoD), the only available value for Send reported items to is My reporting mailbox only.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
+      "n": 60,
       "where": "Scope: Prerequisites",
-      "type": "behaviour",
+      "type": "applicability",
       "claim": "AIR requires audit logging to be turned on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-about",
@@ -905,7 +685,7 @@
       "fix": null
     },
     {
-      "n": 81,
+      "n": 61,
       "where": "Scope: Prerequisites",
       "type": "default",
       "claim": "Audit logging is on by default.",
@@ -916,9 +696,207 @@
       "fix": null
     },
     {
-      "n": 82,
-      "where": "Governance controls",
+      "n": 62,
+      "where": "licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Using AIR requires Microsoft Defender for Office 365 Plan 2 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "To use Automated Investigation and Response (AIR), you must have Microsoft Defender for Office 365 Plan 2 licenses",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Plan 2 is included in Microsoft 365 licences such as E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "Microsoft Defender for Office 365 Plan 2 (included in Microsoft 365 licenses like E5 or as a standalone subscription) includes automated investigation and response (AIR) capabilities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Plan 2 is available as a standalone subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "Microsoft Defender for Office 365 Plan 2 (included in Microsoft 365 licenses like E5 or as a standalone subscription)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included because AIR comes with Defender for Office 365 Plan 2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "Microsoft Defender for Office 365 Plan 2 ... includes automated investigation and response (AIR) capabilities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licence for the modernised platform is published as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Defender Office 365 AIR platform modernization licensing price meter; AIR modernization licence price. Opened AIR overview, examples and Microsoft Defender for Office 365 service description; they document Plan 2 entitlement and no modernisation-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate price or charge for the modernised platform is published as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Defender Office 365 AIR platform modernization licensing price meter. Opened air-about, air-examples and the Office 365 advanced threat protection service description; no price or charge specific to the modernised AIR platform found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No separate meter for the modernised platform is published as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Defender Office 365 AIR platform modernization licensing price meter. Opened air-about, air-examples and Microsoft Defender for Office 365 service description; found Plan 2 entitlement but no modernisation-specific usage meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The AIR overview names a licence but no meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Defender Office 365 AIR platform modernization licensing price meter. Read air-about in full, including Required permissions and licensing for AIR: Plan 2 licences are named and no usage meter is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Email reported by user as malware or phish alert policy is available with E3/G3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "Email reported by user as malware or phish ... Required subscription: E3/G3, Microsoft 365 Business Premium, Defender for Office 365 Plan 1 add-on, E5/G5, or Defender for Office 365 Plan 2 add-on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The alert policy is available with Microsoft 365 Business Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "Email reported by user as malware or phish ... E3/G3, Microsoft 365 Business Premium, Defender for Office 365 Plan 1 add-on, E5/G5, or Defender for Office 365 Plan 2 add-on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The alert policy is available with the Defender for Office 365 Plan 1 add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "Email reported by user as malware or phish ... E3/G3, Microsoft 365 Business Premium, Defender for Office 365 Plan 1 add-on, E5/G5, or Defender for Office 365 Plan 2 add-on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The alert policy table says it automatically triggers AIR for Defender for Office 365 Plan 2, E5 and G5 customers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "For Defender for Office 365 Plan 2, E5, G5 customers, this alert automatically triggers automated investigation and response in Defender for Office 365 Plan 2.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Scope: Licences",
+      "type": "behaviour",
+      "claim": "Phishing reports from the Report Message and Report Phishing add-ins can generate the playbook's alert.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "Generates an alert when users in your organization report messages as phishing using the built-in Report button in Outlook or the Report Message or Report Phishing add-ins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "My reporting mailbox only is the sole Send reported items to value in US Government organisations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "In U.S. Government organizations (Microsoft 365 GCC, GCC High, and DoD), the only available value for Send reported items to is My reporting mailbox only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Investigation details remain available on the Investigations page after automatic closure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "The automated investigation automatically closes if no recommended actions are identified. The details of the investigation are still available on the Investigations page",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Risk assessment: Change & support; controls[0].note; Scope: Prerequisites",
       "type": "applicability",
+      "claim": "AIR is not triggered by its designed alerts when they are disabled or replaced by custom alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "AIR isn't triggered when: These alerts are disabled. These alerts were replaced by custom alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance controls; Why it matters",
+      "type": "record",
+      "claim": "The roadmap description names no setting to adopt or refuse the modernised platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are modernizing the AIR platform for increased scalability and speed of AIR investigations to deliver the user submission playbook faster including quicker verdicts and faster resolutions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Default alert policies can be toggled and have notification recipients and a daily notification limit configured, but their other settings cannot be edited.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "You can turn off these policies (or back on again), set up a list of recipients to send email notifications to, and set a daily notification limit. The other settings for these policies can't be edited.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Governance controls",
+      "type": "behaviour",
       "claim": "Built-in alert tuning rules suppress alerts without affecting AIR investigations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-about",
@@ -927,19 +905,41 @@
       "fix": null
     },
     {
-      "n": 83,
+      "n": 81,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes speed and scale rather than new data read by the playbook or new destinations for reports.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are modernizing the AIR platform for increased scalability and speed of AIR investigations to deliver the user submission playbook faster including quicker verdicts and faster resolutions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "The listed controls govern existing AIR and the user submission playbook rather than a documented modernisation-specific setting.",
+      "claim": "The listed controls govern existing AIR and user submission functionality rather than a documented modernised-platform-specific setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Defender Office 365 AIR platform modernization user submission playbook 503108 default adoption license price performance; AIR platform modernization. Read the four control references, air-about and air-examples; none identifies a modernisation-specific control.",
+      "quote": "Searched: Defender Office 365 AIR modernized platform user submission playbook rollout adoption. Read alert-policies, air-auto-remediation, air-user-automatic-feedback-response, mdo-portal-permissions and AIR overview; these describe AIR controls, not a modernisation-specific setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The cost rating is none because the user submission playbook belongs to AIR included with Plan 2, with no separately published modernisation charge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "Microsoft Defender for Office 365 Plan 2 (included in Microsoft 365 licenses like E5 or as a standalone subscription) includes automated investigation and response (AIR) capabilities",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-20T08:00:16.557Z",
+    "at": "2026-12-27T11:31:18.562Z",
     "summary": {
       "links": 12,
       "unreachable": 0,
@@ -1102,6 +1102,12 @@
     {
       "date": "2026-12-02",
       "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
+      "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"
     }

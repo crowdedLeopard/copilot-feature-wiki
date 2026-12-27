@@ -81,18 +81,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-20"
+  status: "held"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 73
+  confirmed: 72
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "2a06cb17c1ebc930180c08e4e00ebf04"
 ---
 
@@ -184,8 +186,10 @@ cost: Low. Learn ties agentic grading to Defender for Office 365 Plan 2 and publ
 impact: Low. Security analysts who read results on the Submissions page notice the change; Learn describes the explanations as written for admins.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure / behaviour: Send reported items to > My reporting mailbox only keeps user reports in the tenant unless an administrator submits them. | Found: Reported messages are sent only to the reporting mailbox: Microsoft pulls metadata from messages sent to the Exchange Online reporting mailbox by non-Microsoft tools. Microsoft uses the metadata to populate the submissions page in the Microsoft Defender Portal and fire alerts. | Fix: Replace the final sentence of the Data exposure bullet with 'Send reported items to > My reporting mailbox only prevents messages being sent to Microsoft for analysis unless an admin submits them; with supported non-Microsoft reporting tools, Microsoft still retrieves message metadata to populate the Submissions page and fire alerts.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Why it matters: second paragraph / behaviour: Phishing reports reaching Microsoft from a Plan 2 tenant go through its grading without administrator action. | Found: If machine learning returns a verdict with high confidence, this verdict is shown for the submission result. If not, the message goes to agentic grading for additional analysis/response. | Fix: Replace 'so phishing reports that reach Microsoft from a Plan 2 tenant go through it without any admin action' with 'so phishing reports that reach Microsoft from a Plan 2 tenant enter the documented grading workflow; the agentic layer is used when machine learning does not return a high-confidence verdict'. | Source: https://learn.microsoft.com/defender-office-365/submissions-result-definitions
 -->

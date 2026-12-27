@@ -2,64 +2,81 @@
   "slug": "m365-copilot-semantic-goodbye-word-for-voice-in-m365-copilot",
   "roadmapId": 529864,
   "title": "Microsoft 365 Copilot app on Windows: say \"bye\" or \"goodbye\" to end a voice chat",
-  "status": "verified-with-gaps",
-  "date": "2026-12-20",
+  "status": "held",
+  "date": "2026-12-27",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 36,
-    "confirmed": 36,
-    "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 0,
-    "minor": 4
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-27",
+    "reasons": [
+      "1 blocking finding (claim 31)"
+    ]
   },
-  "summary": "The briefing passes: its roadmap facts match the record, and Microsoft explicitly documents no feature-specific admin toggle for voice. Minor corrections should acknowledge Microsoft's differing instructions for ending sessions and storing audio, and distinguish general Chat licensing from voice eligibility.",
+  "counts": {
+    "claims": 42,
+    "confirmed": 41,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: the licensing model uses general free web Chat and paid work Chat to describe entitlement to voice, although Microsoft's voice FAQ requires a Copilot license. The roadmap facts and absence of a feature-specific admin toggle are supported, but the page should also report Microsoft's differing instructions for ending sessions and its temporary audio storage for feedback.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment; Scope; Governance guidance; rationale: impact",
+      "where": "title; summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
       "type": "record",
       "claim": "Users can close a Microsoft 365 Copilot voice session on Windows by saying bye or goodbye.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Now users can close a voice session on Windows by simply saying bye or goodbye when they want to close voice session.",
       "severity": "minor",
-      "fix": "Retain the roadmap attribution and add: 'The roadmap describes ending a session by saying bye or goodbye; Microsoft's voice FAQ instead says users must select Mute or Dismiss, and Get started with Copilot Voice says to select X to end a session.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64 and https://support.microsoft.com/topic/get-started-with-voice-features-in-microsoft-365-copilot-9262968d-565e-470c-a04b-991eb8e0d1ea. Both instructions were read in this run; report the difference without inventing a reconciliation."
+      "fix": "Keep the roadmap attribution and add: 'The roadmap describes ending a session by saying bye or goodbye; Microsoft's voice FAQ instead instructs users to select Mute or Dismiss, and Get started with Copilot Voice instructs users to select X.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64 and https://support.microsoft.com/topic/get-started-with-voice-features-in-microsoft-365-copilot-9262968d-565e-470c-a04b-991eb8e0d1ea. Do not invent a reconciliation."
     },
     {
       "n": 2,
-      "where": "What's changing; Why it matters",
+      "where": "What's changing: first paragraph",
       "type": "record",
-      "claim": "Paired with the Hey Copilot wake word, the goodbye word provides a complete hands-free voice experience on Windows.",
+      "claim": "The roadmap describes a semantic goodbye word paired with Hey Copilot for a complete hands-free experience.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "This, paired with \"Hey Copilot\" wake word, provides them with complete hands-free experience for voice in Microsoft 365 Copilot on Windows devices.",
+      "quote": "Semantic Goodbye word for voice in Microsoft 365 Copilot; This, paired with \"Hey Copilot\" wake word, provides them with complete hands-free experience for voice in Microsoft 365 Copilot on Windows devices.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "front matter: status; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "front matter: previewDate; What's changing; Scope",
+      "where": "front matter: targetDate; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap target is December CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap preview date is November CY2025.",
       "status": "supported",
@@ -69,19 +86,8 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: targetDate; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap target date is December CY2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"December CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 6,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "General Availability is a listed release phase.",
       "status": "supported",
@@ -92,7 +98,7 @@
     },
     {
       "n": 7,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "Preview is a listed release phase.",
       "status": "supported",
@@ -103,9 +109,9 @@
     },
     {
       "n": 8,
-      "where": "front matter: platforms; What's changing; Scope",
+      "where": "front matter: platforms; What's changing; Scope: Platform",
       "type": "record",
-      "claim": "Desktop is the listed platform.",
+      "claim": "The roadmap lists the Desktop platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [ \"Desktop\" ]",
@@ -114,9 +120,9 @@
     },
     {
       "n": 9,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: clouds; What's changing; Scope: Cloud",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the listed cloud.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
@@ -125,6 +131,17 @@
     },
     {
       "n": 10,
+      "where": "What's changing; Scope: Users and Platform",
+      "type": "record",
+      "claim": "The roadmap description places the goodbye capability on Windows devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "complete hands-free experience for voice in Microsoft 365 Copilot on Windows devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "Scope: Cloud",
       "type": "record",
       "claim": "Other clouds are not listed on the roadmap item.",
@@ -135,32 +152,76 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The goodbye word's default state is unknown: Microsoft has not stated whether it is on for every voice user or requires a setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Copilot voice semantic goodbye bye goodbye default admin disable voice chat Graph licensing; Copilot goodbye voice license default admin API. Read roadmap, Windows management, Copilot settings, voice FAQ and Get started with Copilot Voice; no goodbye default stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 12,
-      "where": "What's changing",
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn does not describe the goodbye word itself at the time of writing.",
+      "claim": "Microsoft has not stated whether the goodbye word is enabled for every voice user or requires a setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: semantic goodbye Copilot; Copilot goodbye semantic recognition price; Copilot goodbye voice license default admin API. Read Windows management, Copilot settings and returned Learn excerpts; none describes this goodbye feature.",
+      "quote": "Searched: Microsoft 365 Copilot voice semantic goodbye bye goodbye default enabled recognition Windows; \"Copilot\" \"semantic goodbye\" \"default\". Read roadmap record, Windows management, voice FAQ, Get started with Copilot Voice and Copilot settings; no goodbye default stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing: Windows voice activation",
+      "where": "What's changing: first paragraph",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe the goodbye word itself at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot\" \"goodbye\"; Microsoft 365 Copilot voice semantic goodbye bye goodbye default enabled recognition Windows. Read Windows management and Copilot settings; returned goodbye material concerns Copilot Studio, not this Windows feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described how the goodbye phrase is distinguished from conversational use or nearby speech.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot semantic goodbye voice data permissions recognition phrase nearby speakers; \"Copilot\" \"goodbye\". Read Windows management, voice FAQ and Get started with Copilot Voice; no goodbye recognition mechanism found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].ui and controls[0].api; Governance controls; summary; Change & support",
+      "type": "absence",
+      "claim": "No feature-specific admin UI or API switch to disable voice chat is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot voice chat disable admin toggle Microsoft Graph PowerShell voice settings role; \"copilotAdminSetting\" \"voice\". Read Windows management, Copilot settings, copilotAdminSetting and voice FAQ; no feature-specific switch or API documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "Users can start voice chat through a short press of the Copilot key or Win+C.",
+      "claim": "Microsoft's Windows page explicitly says there is no feature-specific toggle for admins to disable voice chat today.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "There is no feature-specific toggle for admins to disable voice chat today, though web grounding can be disabled if optional connected experiences are turned off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Scope: Roles",
+      "type": "absence",
+      "claim": "Microsoft documents no admin role for a voice-chat or goodbye-word-specific setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot voice chat disable admin toggle Microsoft Graph PowerShell voice settings role. Read Windows management, voice FAQ, Copilot settings and copilotAdminSetting; no voice-specific admin setting or role documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "Users can start a voice chat with a short press of the Copilot key or Win+C.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
       "quote": "Short press the Copilot key (or Win+C) and select the Start a new voice chat icon on the lightweight prompt box.",
@@ -168,10 +229,10 @@
       "fix": "Replace the activation sentence with: 'Users can start a voice chat by briefly pressing the Copilot key (or Win+C) and selecting Start a new voice chat, by long-pressing the key or shortcut to open the voice controller directly, or by using the Hey Copilot wake word.'"
     },
     {
-      "n": 14,
-      "where": "What's changing: Windows voice activation",
+      "n": 19,
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
-      "claim": "A long press of the Copilot key or Win+C directly opens the voice controller.",
+      "claim": "A long press of the Copilot key or Win+C opens the voice controller directly.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
       "quote": "Long press the Copilot key (or Win+C) to directly open the voice controller, a small window that stays on screen for multitasking with voice in Copilot.",
@@ -179,10 +240,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing: Windows voice activation",
+      "n": 20,
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
-      "claim": "The Hey Copilot wake word can start a voice chat hands-free.",
+      "claim": "Hey Copilot can start a voice chat hands-free.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
       "quote": "Use the \"Hey Copilot\" wake word to start a voice chat completely hands-free.",
@@ -190,10 +251,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing: Windows voice activation",
+      "n": 21,
+      "where": "What's changing: second paragraph",
       "type": "default",
-      "claim": "The Windows page describes Hey Copilot as opt-in.",
+      "claim": "The Windows page describes Hey Copilot as an opt-in feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
       "quote": "This opt-in feature makes it easy to start a conversation with Copilot voice whenever the feature is enabled and your PC is unlocked.",
@@ -201,10 +262,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing: Windows voice activation",
+      "n": 22,
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
-      "claim": "Hey Copilot starts conversations when enabled and the PC is unlocked.",
+      "claim": "Hey Copilot starts a conversation when enabled and the PC is unlocked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
       "quote": "This opt-in feature makes it easy to start a conversation with Copilot voice whenever the feature is enabled and your PC is unlocked.",
@@ -212,8 +273,8 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing: voice responses",
+      "n": 23,
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
       "claim": "Voice chats provide real-time spoken responses.",
       "status": "supported",
@@ -223,73 +284,73 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 24,
       "where": "What's changing; Cost and licensing",
       "type": "behaviour",
       "claim": "The Windows page describes voice responses as grounded in users' work data through Microsoft Graph.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
-      "quote": "With voice in Microsoft Copilot, users can have discussions with Copilot and receive real-time spoken responses, grounded in their work data through Microsoft Graph and the web.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; Cost and licensing",
-      "type": "behaviour",
-      "claim": "The Windows page describes voice responses as grounded in the web.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
-      "quote": "With voice in Microsoft Copilot, users can have discussions with Copilot and receive real-time spoken responses, grounded in their work data through Microsoft Graph and the web.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Voice-chat text transcripts are stored and managed like regular Copilot conversations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
-      "quote": "Text transcripts from voice chats are stored and managed like regular Copilot conversations, so your existing retention, eDiscovery, and audit policies apply to the transcript content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Existing retention policies apply to voice-chat transcript content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
-      "quote": "Text transcripts from voice chats are stored and managed like regular Copilot conversations, so your existing retention, eDiscovery, and audit policies apply to the transcript content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Existing eDiscovery policies apply to voice-chat transcript content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
-      "quote": "Text transcripts from voice chats are stored and managed like regular Copilot conversations, so your existing retention, eDiscovery, and audit policies apply to the transcript content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Existing audit policies apply to voice-chat transcript content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
-      "quote": "Text transcripts from voice chats are stored and managed like regular Copilot conversations, so your existing retention, eDiscovery, and audit policies apply to the transcript content.",
+      "quote": "receive real-time spoken responses, grounded in their work data through Microsoft Graph and the web.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
+      "where": "What's changing; Cost and licensing",
+      "type": "behaviour",
+      "claim": "The Windows page describes web grounding for voice responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "receive real-time spoken responses, grounded in their work data through Microsoft Graph and the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Text transcripts from voice chats are stored and managed like regular Copilot conversations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "Text transcripts from voice chats are stored and managed like regular Copilot conversations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Existing retention policies apply to voice transcript content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "Text transcripts from voice chats are stored and managed like regular Copilot conversations, so your existing retention, eDiscovery, and audit policies apply to the transcript content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Existing eDiscovery policies apply to voice transcript content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "Text transcripts from voice chats are stored and managed like regular Copilot conversations, so your existing retention, eDiscovery, and audit policies apply to the transcript content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Existing audit policies apply to voice transcript content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "Text transcripts from voice chats are stored and managed like regular Copilot conversations, so your existing retention, eDiscovery, and audit policies apply to the transcript content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The Windows page says no user or Copilot audio is stored.",
@@ -297,46 +358,24 @@
       "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
       "quote": "No user or Copilot audio is stored.",
       "severity": "minor",
-      "fix": "Replace the audio clause with: 'The Windows page says no user or Copilot audio is stored, but Get started with Copilot Voice says work or school account audio is temporarily stored for feedback, accessed only if feedback is submitted, and deleted after 48 hours.' Cite https://support.microsoft.com/topic/get-started-with-voice-features-in-microsoft-365-copilot-9262968d-565e-470c-a04b-991eb8e0d1ea. Its Work or school accounts > Copilot Voice section states these facts; the voice FAQ at https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64 also describes temporary feedback storage and deletion after 48 hours."
+      "fix": "Replace the audio clause with: 'The Windows page says no user or Copilot audio is stored, but Get started with Copilot Voice says work or school account audio is temporarily stored for feedback, accessed only if feedback is submitted, and deleted after 48 hours.' Cite https://support.microsoft.com/topic/get-started-with-voice-features-in-microsoft-365-copilot-9262968d-565e-470c-a04b-991eb8e0d1ea. The voice FAQ at https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64 also describes temporary feedback storage and deletion after 48 hours."
     },
     {
-      "n": 26,
-      "where": "controls[0] (ui and api both null); note; summary; Why it matters; Risk assessment; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no feature-specific tenant admin toggle to disable this voice chat.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Copilot voice disable Graph admin settings; Copilot goodbye voice license default admin API. Read Windows management, Copilot settings, copilotAdminSetting and voice FAQ. Windows states: 'There is no feature-specific toggle for admins to disable voice chat today'.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Scope: Roles",
-      "type": "absence",
-      "claim": "No admin role or feature-specific setting is documented for configuring voice chat or the goodbye word.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot voice chat admin role goodbye; Microsoft 365 Copilot voice disable Graph admin settings. Read Windows management, Copilot settings, copilotAdminSetting and voice FAQ; no voice-specific admin setting or configuring role documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Scope",
+      "n": 31,
+      "where": "front matter: licensing.model and notes; Scope: Users",
       "type": "licensing",
-      "claim": "The mixed licensing model describes the Windows page's no-additional-cost web Chat and paid Microsoft 365 Copilot work Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
-      "quote": "The web scope of Microsoft Copilot Chat is available at no additional cost to customers signed in with a Microsoft Entra account. For users with the paid add-on Microsoft 365 Copilot license, they can toggle between web and work within the Microsoft Copilot app.",
-      "severity": "minor",
-      "fix": "Keep the attributed general Chat licensing background, but distinguish it from voice eligibility in licensing.notes, Cost and licensing, and Scope: 'General Chat licensing does not establish voice access for every Entra user. Microsoft's voice FAQ says voice features are not currently available without a Microsoft Copilot license; Get started with Copilot Voice says availability depends on subscription and region. The current licensing page lists Microsoft Copilot with Microsoft 365 E7 or as an add-on.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64, https://support.microsoft.com/topic/get-started-with-voice-features-in-microsoft-365-copilot-9262968d-565e-470c-a04b-991eb8e0d1ea and https://learn.microsoft.com/copilot/plan/copilot-license-options. Describe the goodbye option as included within that licensed voice experience rather than labelling its entitlement from general web/work Chat."
+      "claim": "The goodbye feature has mixed entitlement described by free Entra web Chat and paid Microsoft 365 Copilot work Chat licensing.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64",
+      "quote": "Can users without a Microsoft Copilot license interact with Copilot using voice too? Voice features aren't currently available for users without a Microsoft Copilot license; however, it will be available to those users soon.",
+      "severity": "blocker",
+      "fix": "Set licensing.model to 'included'. Replace licensing.notes with: 'The goodbye option is within the licensed Copilot voice experience. Microsoft's voice FAQ says voice features are not currently available without a Microsoft Copilot license; the licensing page lists Microsoft Copilot with Microsoft 365 E7 or as an add-on. No licence specific to the goodbye word is published.' In Scope replace 'Copilot Chat licensing applies as set out under Cost and licensing' with 'Microsoft's voice FAQ requires a Microsoft Copilot license for voice features.' In Cost and licensing retain the attributed general Chat background, then add: 'General Chat licensing does not establish voice eligibility: Microsoft's voice FAQ says voice features are not currently available without a Microsoft Copilot license, and Get started with Copilot Voice says availability depends on subscription and region.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64, https://learn.microsoft.com/copilot/plan/copilot-license-options and https://support.microsoft.com/topic/get-started-with-voice-features-in-microsoft-365-copilot-9262968d-565e-470c-a04b-991eb8e0d1ea."
     },
     {
-      "n": 29,
+      "n": 32,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The Windows page says web-scoped Copilot Chat is available at no additional cost to customers signed in with a Microsoft Entra account.",
+      "claim": "The Windows page says web-scoped Copilot Chat is available at no additional cost to users signed in with a Microsoft Entra account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
       "quote": "The web scope of Microsoft Copilot Chat is available at no additional cost to customers signed in with a Microsoft Entra account.",
@@ -344,10 +383,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 33,
+      "where": "Cost and licensing: first paragraph",
       "type": "licensing",
-      "claim": "The Windows page says users with the paid Microsoft 365 Copilot add-on can toggle between web and work chat.",
+      "claim": "The Windows page says users with the paid add-on Microsoft 365 Copilot license can toggle between web and work in the Copilot app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
       "quote": "For users with the paid add-on Microsoft 365 Copilot license, they can toggle between web and work within the Microsoft Copilot app.",
@@ -355,74 +394,107 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "A licence specific to the goodbye word is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot goodbye voice license default admin API; Copilot goodbye semantic recognition price. Read Windows management, Copilot license options, voice FAQ and Get started with Copilot Voice; general Copilot/voice requirements appear, but no goodbye-specific licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "A meter specific to the goodbye word is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot goodbye semantic recognition price; Microsoft 365 Copilot voice semantic goodbye bye goodbye default admin disable voice chat Graph licensing. Read Windows management, Copilot license options, voice FAQ and Get started with Copilot Voice; no goodbye-specific meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "A charge specific to the goodbye word is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot goodbye semantic recognition price; Copilot goodbye voice license default admin API. Read Windows management, Copilot license options, voice FAQ and Get started with Copilot Voice; no goodbye-specific charge stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 34,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not described how the goodbye word is recognised or distinguished from ordinary conversation or nearby speakers.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Windows page describes work-scoped Chat as a capability of the paid Microsoft 365 Copilot license.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot goodbye semantic recognition price; semantic goodbye Copilot. Read roadmap, Windows management, voice FAQ and Get started with Copilot Voice; none explains goodbye recognition or discrimination. General speech recognition and background-noise guidance do not answer this.",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "The work toggle option enables access to the work-scoped chat capabilities of the paid Microsoft 365 Copilot license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Governance controls: Copilot settings page",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The cited Copilot settings page lists no setting for voice chat.",
+      "claim": "A license specific to the goodbye word is not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Copilot voice disable Graph admin settings; Copilot voice chat admin role goodbye. Read Configure Microsoft Copilot settings in the Microsoft 365 admin center in full; its voice mention says Screen and camera sharing does not turn off voice, not that a voice toggle exists.",
+      "quote": "Searched: Microsoft 365 Copilot voice goodbye license pricing meter voice subscription; \"Copilot\" \"goodbye\" \"pricing\". Read Copilot license options, Windows management, voice FAQ and Get started with Copilot Voice; general voice eligibility, but no goodbye-specific license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Governance controls: Screen and camera sharing",
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A meter or charge specific to the goodbye word is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot voice goodbye license pricing meter voice subscription; \"Copilot\" \"goodbye\" \"pricing\". Read Copilot license options, Windows management, voice FAQ and Get started with Copilot Voice; no goodbye-specific meter or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls: closing paragraph",
+      "type": "absence",
+      "claim": "The Microsoft 365 admin center Copilot settings article lists no voice-chat-specific setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot voice chat admin disable Graph beta PowerShell tenant setting. Read Configure Microsoft Copilot settings in full: Screen and camera sharing does not turn off voice, and no voice-chat-specific setting is listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls: closing paragraph",
       "type": "behaviour",
       "claim": "Turning off Screen and camera sharing does not turn off voice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-      "quote": "Screen and camera sharing | Manage Vision in Microsoft Copilot. | Copilot > Settings > Copilot actions > Screen and camera sharing. Turning off this setting doesn't turn off voice.",
+      "quote": "Screen and camera sharing ... Turning off this setting doesn't turn off voice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft's pages describe no new data access from the goodbye-word change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot semantic goodbye voice data permissions recognition phrase nearby speakers; \"Copilot\" \"goodbye\". Read roadmap record, Windows management, voice FAQ and Get started with Copilot Voice; no goodbye-specific new data access described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes closing a session, not a new sign-in, identity or permission.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now users can close a voice session on Windows by simply saying bye or goodbye when they want to close voice session. This, paired with \"Hey Copilot\" wake word, provides them with complete hands-free experience for voice in Microsoft 365 Copilot on Windows devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "Microsoft 365 is a product listed on the roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [ \"Microsoft 365\", \"Microsoft Copilot (Microsoft 365)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "Microsoft Copilot (Microsoft 365) is a product listed on the roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [ \"Microsoft 365\", \"Microsoft Copilot (Microsoft 365)\" ]",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-20T22:44:17.738Z",
+    "at": "2026-12-27T11:31:11.137Z",
     "summary": {
       "links": 4,
       "unreachable": 0,
@@ -466,6 +538,12 @@
     },
     {
       "date": "2026-12-05",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

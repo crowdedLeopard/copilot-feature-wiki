@@ -55,6 +55,9 @@ sources:
   - title: "Microsoft Copilot Chat Privacy and Protections"
     url: "https://learn.microsoft.com/copilot/plan/privacy-and-protections"
     kind: "learn"
+  - title: "Get started with Microsoft Copilot Pages"
+    url: "https://support.microsoft.com/topic/get-started-with-microsoft-365-copilot-pages-6674bd51-9ff5-42c4-9256-44d9428a726f"
+    kind: "docs"
   - title: "Whether users can create and view Copilot Pages and Copilot Notebooks, including Pages Copilot Chat creates (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
     kind: "learn"
@@ -79,7 +82,7 @@ controls:
     note: "No setting is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-27"
 roadmapModified: "2026-02-12T00:15:53"
 changes:
   - date: "2026-11-29"
@@ -102,24 +105,28 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-27"
+    note: "Corrected after the independent check: the triggers sentence now gives Microsoft's documented trigger (asking Copilot to \"Create a page\" or \"Generate a page\") and the open question is narrowed; clarified access to existing Pages when creation is disabled."
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 4
 verification:
   status: "held"
   date: "2026-12-27"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 70
+  claims: 74
+  confirmed: 73
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "8c62f963f24845b98db996a9bd8f1978"
+  attempts: 2
+  hash: "c72f10ab6c4fcb67793ecd8cebda0332"
 ---
 
 ## What's changing
 
-Copilot Chat can now create a Copilot Page on its own and open it beside the conversation. The roadmap item states that Copilot Chat "can automatically create and open a Page side-by-side when it detects a relevant scenario, enabling instant editing, steering, and sharing." Microsoft Learn does not describe the automatic behaviour itself, such as which scenarios trigger it or whether the user is asked first, so what follows about it is the roadmap's description.
+Copilot Chat can now create a Copilot Page on its own and open it beside the conversation. The roadmap item states that Copilot Chat "can automatically create and open a Page side-by-side when it detects a relevant scenario, enabling instant editing, steering, and sharing." Microsoft Learn does not describe the automatic behaviour itself, such as whether the user is asked first, so what follows about it is the roadmap's description.
 
 A Copilot Page is a `.page` file that the user can edit, keep refining with Copilot and share. The Copilot Pages storage page says Pages are stored in OneDrive for Business and count against the user's OneDrive storage limit, while Pages created before November 2025 remain in a user-owned SharePoint Embedded container. The admin policy and requirements pages still describe Pages as stored in that SharePoint Embedded container, so Microsoft's pages differ on this; check where your users' Pages land.
 
@@ -141,7 +148,7 @@ Microsoft has not stated the default of automatic Page creation. Copilot Pages c
 - Conditional Access applies only at app level, to the whole Microsoft Copilot app, not to Pages separately (compliance summary). The roadmap item describes no new permission or identity.
 
 **Autonomy & actions**
-- Copilot decides when a scenario is "relevant" and creates the Page. Microsoft has not described the triggers or whether the user confirms first. The control that reaches it is the Cloud Policy creation setting in the controls table, which blocks Page creation altogether.
+- Copilot decides when a scenario is "relevant" and creates the Page. Microsoft documents automatic Page creation when a user explicitly asks "Create a page" or "Generate a page" while drafting something durable, such as a project brief ([Get started with Microsoft Copilot Pages](https://support.microsoft.com/topic/get-started-with-microsoft-365-copilot-pages-6674bd51-9ff5-42c4-9256-44d9428a726f)); it does not state whether a separate confirmation appears before saving. The control that reaches it is the Cloud Policy creation setting in the controls table, which blocks Page creation altogether.
 
 **Change & support**
 - Users may find Pages they do not remember creating. Brief the help desk on where Pages are stored and how they are shared.
@@ -186,7 +193,7 @@ No meter is documented for automatic Page creation at the time of writing (Novem
 </tbody>
 </table>
 
-The Cloud Policy setting blocks creation and integration of Copilot Pages and Copilot Notebooks together; it is not a switch for automatic creation alone. When it is disabled, existing Pages are not deleted and users can still view and edit existing items if they have permission. A change takes up to 90 minutes to apply where policy configurations already existed, or up to 24 hours where none did. Disabling Pages does not stop Loop from creating the shared SharePoint Embedded container; to prevent the container, disable both this policy and Create Loop workspaces in Loop for the same user.
+The Cloud Policy setting blocks creation and integration of Copilot Pages and Copilot Notebooks together; it is not a switch for automatic creation alone. When it is disabled, existing Pages are not deleted. Users can still view and edit existing Pages in the Loop application if they have permission; the [Graph resource documentation](https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type) separately says that when the setting is disabled, Copilot Chat doesn't provide live access to view or edit shared Loop files. A change takes up to 90 minutes to apply where policy configurations already existed, or up to 24 hours where none did. Disabling Pages does not stop Loop from creating the shared SharePoint Embedded container; to prevent the container, disable both this policy and Create Loop workspaces in Loop for the same user.
 
 Office Apps Administrator is the recommended role for Cloud Policy. The Graph call is Tenant Configuration Management (TCM), in preview under /beta. It applies a baseline resource of type microsoft.copilot.copilotpagesnotebooks in applyOnce mode, with properties.value "0" to disable or "1" to enable. TCM supports the setting only in tenant-level Cloud Policy policies and fails if the setting is configured in a group-level policy. The signed-in user needs AI Administrator; the calling app needs delegated ConfigurationMonitoring.ReadWrite.All and the TCM service principal delegated CopilotPolicySettings.ReadWrite.
 
@@ -194,7 +201,7 @@ Sensitivity labels, DLP and retention policies for all SharePoint sites apply to
 
 ## Open questions
 
-- What makes Copilot Chat judge a scenario "relevant", and does the user confirm before a Page is saved? Watch the Copilot Pages pages on Microsoft Learn.
+- Beyond a user explicitly asking Copilot to "Create a page" or "Generate a page" while drafting something durable, which scenarios trigger automatic Page creation, and does a separate confirmation appear before a Page is saved? Watch the Copilot Pages pages on Microsoft Learn and Microsoft Support.
 - Will Microsoft add a setting that turns off automatic Page creation while leaving Pages available? Watch the Copilot Pages admin policies page and Message center.
 - Are automatically created Pages saved even if the user never edits them, and where: OneDrive or SharePoint Embedded? Watch the Copilot Pages storage page.
 - Does the automatic behaviour extend to Copilot Chat outside the web? The August 2026 release notes describe a mobile version; watch the release notes.
@@ -208,7 +215,7 @@ impact: High. It changes Copilot Chat behaviour on the web: users may see a Page
 <!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment / Autonomy & actions; Open questions / absence: Microsoft has not described the triggers for automatic Page creation. | Found: By explicitly asking Copilot to "Create a page..." or "Generate a page...", it can automatically create a page when it detects you're drafting something durable (e.g. a project brief) and keep refining it with you. | Fix: Replace 'Microsoft has not described the triggers or whether the user confirms first' with 'Microsoft documents automatic Page creation when a user explicitly asks "Create a page" or "Generate a page" while drafting something durable, such as a project brief; it does not state whether a separate confirmation appears before saving.' Cite https://support.microsoft.com/topic/get-started-with-microsoft-365-copilot-pages-6674bd51-9ff5-42c4-9256-44d9428a726f. Narrow the corresponding open question to which other scenarios trigger automatic creation and whether a separate confirmation appears. | Source: https://support.microsoft.com/topic/get-started-with-microsoft-365-copilot-pages-6674bd51-9ff5-42c4-9256-44d9428a726f
+- [contradicted, blocker] What's changing: first paragraph / absence: Microsoft Learn does not describe the automatic behaviour itself, such as whether the user is asked first. | Found: **From a prompt:** Ask Chat to "create a page" or "generate a page" when you're drafting something durable. The page opens beside your conversation. Changes are saved automatically. | Fix: Replace the final sentence of the first What's changing paragraph with: 'Microsoft Learn describes creating a Page by asking Chat to "create a page" or "generate a page" while drafting something durable. Microsoft has not stated which other scenarios trigger automatic creation or whether a separate confirmation appears before saving.' The training page is already cited; retain the existing Microsoft Support trigger sentence. | Source: https://learn.microsoft.com/training/modules/work-smarter-with-microsoft-365-copilot-chat/3-create-collaborate-with-copilot-pages
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / behaviour / behaviour: When creation is disabled, users can still view and edit existing items if they have permission. | Found: Users can still view and edit existing items if they have permission. ... Loop application: For viewing and editing Pages | Fix: Replace the access clause with 'Users can still view and edit existing Pages in the Loop application if they have permission; the Graph resource documentation separately says that disabling this policy removes Copilot Chat live access to view or edit shared Loop files.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type alongside the admin policies page. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope; rationale: cost / licensing: The requirements page lists a OneDrive licence as the licence requirement for Copilot Pages. | Found: ### Copilot Pages Users need a OneDrive license and an active OneDrive site. | Fix: Keep the attributed requirements-page statement and add: 'Microsoft Support separately says Copilot Pages is available to work or school users with SharePoint or OneDrive storage, including users without a Microsoft 365 Copilot licence.' Cite https://support.microsoft.com/topic/get-started-with-microsoft-365-copilot-pages-6674bd51-9ff5-42c4-9256-44d9428a726f. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
 -->

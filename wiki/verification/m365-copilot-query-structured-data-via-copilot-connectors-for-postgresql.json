@@ -2,33 +2,39 @@
   "slug": "m365-copilot-query-structured-data-via-copilot-connectors-for-postgresql",
   "roadmapId": 515167,
   "title": "Microsoft 365 Copilot connectors: index PostgreSQL database records for Copilot and Microsoft Search",
-  "status": "verified-with-gaps",
-  "date": "2026-12-20",
+  "status": "held",
+  "date": "2026-12-27",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-27",
+    "reasons": [
+      "1 blocking finding (claim 59)"
+    ]
+  },
   "counts": {
-    "claims": 78,
-    "confirmed": 78,
+    "claims": 77,
+    "confirmed": 76,
     "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
+    "contradicted": 1,
+    "blocker": 1,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: Microsoft documentation supports its licensing, administrator-led setup, data permissions and staged rollout controls. Two minor corrections would clarify that the creation path stops at setup and that three connections per agent is sizing guidance, not an absolute limit.",
+  "summary": "Hold: the access-permissions route omits Custom setup, the documented choice that exposes the Users tab. The connector behaviour, licensing and roadmap facts are supported; the connection-creation route and agent-sizing wording also need small corrections.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "title; What's changing; summary",
       "type": "behaviour",
-      "claim": "The Microsoft-built PostgreSQL connector indexes database records.",
+      "claim": "Microsoft provides a PostgreSQL connector through the Copilot connectors gallery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
       "quote": "The PostgreSQL Microsoft 365 Copilot connector allows your organization to index records from a PostgreSQL database.",
@@ -39,6 +45,17 @@
       "n": 2,
       "where": "summary; What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
+      "claim": "The connector indexes PostgreSQL database records using a SQL query.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
+      "quote": "Index records from your PostgreSQL database by using a SQL query.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
       "claim": "The administrator's SQL query selects the database columns to index.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
@@ -47,10 +64,10 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "What's changing; Cost and licensing",
+      "n": 4,
+      "where": "What's changing; Cost and licensing: Licence",
       "type": "behaviour",
-      "claim": "This is a synced connector that copies selected records into the Microsoft 365 index on a schedule.",
+      "claim": "This is a synced connector that copies records into the Microsoft 365 index on a recurring schedule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
       "quote": "The refresh interval determines how often your data is synced between the data source and the Graph connector index.",
@@ -58,21 +75,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "title; What's changing",
-      "type": "behaviour",
-      "claim": "Users can search indexed PostgreSQL records in Microsoft 365 Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
-      "quote": "After you configure the connector, end users can search for these records from PostgreSQL in Microsoft 365 Copilot and from any Microsoft Search client.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 5,
       "where": "title; What's changing",
       "type": "behaviour",
-      "claim": "Users can search indexed PostgreSQL records in Microsoft Search.",
+      "claim": "Users can search indexed PostgreSQL records in Microsoft 365 Copilot and Microsoft Search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
       "quote": "After you configure the connector, end users can search for these records from PostgreSQL in Microsoft 365 Copilot and from any Microsoft Search client.",
@@ -81,9 +87,9 @@
     },
     {
       "n": 6,
-      "where": "summary; What's changing; Why it matters",
+      "where": "summary; What's changing; Open questions",
       "type": "behaviour",
-      "claim": "Users can ask Copilot questions about the indexed records.",
+      "claim": "Users can ask Copilot questions about indexed PostgreSQL records.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
       "quote": "Enable your end users to ask questions related to indexed records in Copilot.",
@@ -92,9 +98,31 @@
     },
     {
       "n": 7,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The connector is admin-opt-in: nothing is indexed until an administrator creates a connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
+      "quote": "You can click on the \"Create\" button to publish your connection and index data from your database.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Scope: Roles; Governance controls; controls[0].note",
+      "type": "role",
+      "claim": "An AI administrator creates and manages connector connections and accesses the four UI controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "What's changing; controls[0].note; Open questions",
       "type": "availability",
-      "claim": "Microsoft Learn describes the PostgreSQL connector as preview.",
+      "claim": "Microsoft Learn marks the PostgreSQL connector as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
       "quote": "The PostgreSQL connector is in preview.",
@@ -102,10 +130,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing; controls[0].note; Scope: Preview access",
+      "n": 10,
+      "where": "What's changing; Scope: Preview access; controls[0].note",
       "type": "availability",
-      "claim": "Preview access requires Targeted Release for the configuring administrator's account.",
+      "claim": "Preview access requires Targeted Release for the configuring administrator's own account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
       "quote": "If you wish to get access to try it, you need to enable Targeted Release ring for your Admin account.",
@@ -113,32 +141,32 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "The feature is admin-opt-in: indexing does not begin until an AI administrator creates a connection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
-      "quote": "You must be the AI administrator for your organization's Microsoft 365 tenant. ... You can click on the \"Create\" button to publish your connection and index data from your database.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing; Risk assessment: Security & identity; Scope",
-      "type": "behaviour",
-      "claim": "Access to PostgreSQL requires the Microsoft Graph connector agent installed on a server in the organization's network.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connector-agent",
-      "quote": "To use on-premises Microsoft 365 Copilot connectors, you must install the Microsoft Graph connector agent. ... Also, ensure that the data source and the agent computer are on the same network.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 11,
       "where": "What's changing; Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "The PostgreSQL connector requires connector agent version 3.1.5.0 or later.",
+      "claim": "The connector requires the Microsoft Graph connector agent to access the PostgreSQL server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
+      "quote": "To access your PostgreSQL server, you must install and configure the connector agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Security & identity; Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "The connector agent is installed on a computer in the data source's network.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connector-agent",
+      "quote": "Also, ensure that the data source and the agent computer are on the same network.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "The connector agent must be version 3.1.5.0 or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
       "quote": "If you previously installed the GCA, ensure it's updated to version 3.1.5.0 or later.",
@@ -146,8 +174,8 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Risk assessment: Security & identity; Scope; Governance guidance",
+      "n": 14,
+      "where": "What's changing; Risk assessment: Security & identity; Scope: Prerequisites; Governance guidance",
       "type": "behaviour",
       "claim": "The PostgreSQL connection uses a service account with read permissions.",
       "status": "supported",
@@ -157,10 +185,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Risk assessment: Security & identity; Open questions",
+      "n": 15,
+      "where": "What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Password-based authentication is the only PostgreSQL database authentication method documented for this connector.",
+      "claim": "Authentication to the PostgreSQL database is password-based.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
       "quote": "PostgreSQL connector only supports password based authentication to connect to the database.",
@@ -168,10 +196,21 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 16,
+      "where": "What's changing; Open questions: authentication",
+      "type": "behaviour",
+      "claim": "Password-based authentication is the only authentication method documented for this connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
+      "quote": "PostgreSQL connector only supports password based authentication to connect to the database.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "What's changing; Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Supported PostgreSQL versions are 14 or later.",
+      "claim": "The connector supports PostgreSQL 14 or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
       "quote": "The connector supports PostgreSQL version 14 or later.",
@@ -179,10 +218,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 18,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The connector is built to support OLTP workloads only.",
+      "claim": "The connector supports OLTP workloads.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
       "quote": "To support high crawl speed and better performance, the connector is built to support OLTP (Online Transaction Processing) workloads only.",
@@ -190,10 +229,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 19,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Queries must execute within the documented 40-second timeout.",
+      "claim": "The connector has a 40-second SQL-query timeout and does not support workloads that exceed it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
       "quote": "OLAP (Online Analytical Processing) workloads that don't execute the provided SQL query in 40-seconds timeout and aren't supported.",
@@ -201,7 +240,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 20,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Rich content inside database columns, including HTML, JSON, XML and blobs, is not indexed.",
@@ -212,7 +251,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 21,
       "where": "What's changing",
       "type": "default",
       "claim": "An incremental crawl, if configured, defaults to every 15 minutes.",
@@ -223,10 +262,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 22,
       "where": "What's changing",
       "type": "default",
-      "claim": "The full crawl defaults to every day.",
+      "claim": "A full crawl defaults to every day.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
       "quote": "By default, incremental crawl (if configured) is set for every 15 minutes, and full crawl is set for every day.",
@@ -234,7 +273,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 23,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -245,7 +284,18 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 24,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -256,7 +306,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 26,
       "where": "front matter: platforms; What's changing; Scope: Platforms",
       "type": "record",
       "claim": "The roadmap lists Web as the platform.",
@@ -267,7 +317,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 27,
       "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -278,10 +328,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "front matter: targetDate; What's changing; Open questions",
+      "n": 28,
+      "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap target is January CY2026, which has passed by the run date.",
+      "claim": "The January CY2026 roadmap target has passed at the December 2026 run date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2026\"",
@@ -289,21 +339,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
+      "n": 29,
       "where": "Why it matters; Risk assessment: Data exposure; controls[1].note",
       "type": "behaviour",
-      "claim": "Access-control columns are optional in the full crawl query.",
+      "claim": "ACL columns in the full-crawl SQL query are optional.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
       "quote": "Select data columns (Required) and ACL columns (Optional)",
@@ -311,10 +350,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 30,
       "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "AllowedUsers identifies users allowed to access the search results.",
+      "claim": "AllowedUsers specifies users who can access the records in search results.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
       "quote": "AllowedUsers: This column specifies the list of user IDs who can access the search results.",
@@ -322,10 +361,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 31,
       "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "AllowedGroups identifies groups allowed to access the search results.",
+      "claim": "AllowedGroups specifies groups who can access the records in search results.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
       "quote": "AllowedGroups: This column specifies the group of users who can access the search results.",
@@ -333,10 +372,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 32,
       "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "DeniedUsers identifies users denied access to the search results.",
+      "claim": "DeniedUsers specifies users who cannot access the records in search results.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
       "quote": "DeniedUsers: This column specifies the list of users who do not have access to the search results.",
@@ -344,10 +383,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 33,
       "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "DeniedGroups identifies groups denied access to the search results.",
+      "claim": "DeniedGroups specifies groups who cannot access the records in search results.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
       "quote": "DeniedGroups: This column specifies the group of users who do not have access to the search results.",
@@ -355,10 +394,21 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Why it matters; Risk assessment; Scope; Governance guidance; controls[1]; rationale: risk",
+      "n": 34,
+      "where": "Risk assessment: Data exposure; controls[1].note; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Access permissions can use the query's ACLs or override them to make content visible to everyone.",
+      "claim": "Per-record ACL identities must use UPNs, Microsoft Entra IDs or Active Directory security IDs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
+      "quote": "ACLs are only supported by using a User Principal Name (UPN), Microsoft Entra ID, or Active Directory Security.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; Risk assessment: Data exposure; Scope: Users; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "The Access permissions step can use the query's ACLs or override them to make content visible to everyone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
       "quote": "You can choose to use the ACLs specified in the previous step or you can override them to make your content visible to everyone.",
@@ -366,21 +416,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Data exposure; controls[1].note; Governance guidance",
-      "type": "behaviour",
-      "claim": "The supported ACL identity types are UPN, Microsoft Entra object ID and Active Directory security ID.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
-      "quote": "The following ID types are supported for using as ACLs: ... User Principal Name (UPN) ... Microsoft Entra ID ... Active Directory (AD) Security ID",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
+      "n": 36,
       "where": "Risk assessment: Security & identity; Scope: Roles",
       "type": "role",
-      "claim": "Installing the agent requires local administrator permissions on the Windows computer.",
+      "claim": "Installing the connector agent requires local administrator permissions on the Windows computer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connector-agent",
       "quote": "Install the agent on the Windows computer | Local administrator permissions on the computer.",
@@ -388,10 +427,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 37,
       "where": "Risk assessment: Security & identity; Scope: Roles",
       "type": "role",
-      "claim": "Agent registration requires AI Administrator or Search Administrator.",
+      "claim": "Registering the agent requires AI Administrator or Search Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connector-agent",
       "quote": "Sign in to the agent configuration app and register the agent | AI Administrator or Search Administrator in the Microsoft 365 tenant.",
@@ -399,10 +438,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 38,
       "where": "Risk assessment: Security & identity; Scope: Roles",
       "type": "role",
-      "claim": "App registration and configuration require Application Administrator or Cloud Application Administrator.",
+      "claim": "Configuring the agent's app requires Application Administrator or Cloud Application Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connector-agent",
       "quote": "Register and configure the app in Microsoft Entra ID | Application Administrator or Cloud Application Administrator.",
@@ -410,10 +449,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 39,
       "where": "Risk assessment: Security & identity; Scope: Roles",
       "type": "role",
-      "claim": "Tenant-wide consent for the agent app's Microsoft Graph application permissions requires Privileged Role Administrator.",
+      "claim": "Microsoft Graph application-permission consent requires Privileged Role Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connector-agent",
       "quote": "Grant tenant-wide admin consent for the app's Microsoft Graph application permissions | Privileged Role Administrator.",
@@ -421,10 +460,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 40,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Permanent crawl failures produce Service health notifications under Issues.",
+      "claim": "Permanent crawl-failure notifications appear in Service health under Issues.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "If a permanent failure occurs, the connection is marked as Failed, and notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
@@ -432,10 +471,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "front matter: licensing.model and notes",
+      "n": 41,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The licensing model is included because connector grounding is included with Microsoft 365 Copilot licensing.",
+      "claim": "Connector grounding is included in the Microsoft 365 Copilot licence rather than a separately licensed connector add-on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
@@ -443,10 +482,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 42,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Microsoft 365 any plan supports synced connector results in Microsoft Search, but not Copilot grounding or agents by itself.",
+      "claim": "Any Microsoft 365 plan supports synced connector records in Microsoft Search but does not by itself provide Copilot grounding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Microsoft 365 (any plan) | ✅ | ❌ | ❌",
@@ -454,10 +493,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 43,
       "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope: Users",
       "type": "licensing",
-      "claim": "Microsoft 365 plus the Microsoft 365 Copilot add-on supports synced connector grounding and agents.",
+      "claim": "Microsoft 365 plus the Microsoft 365 Copilot add-on supports synced-connector Copilot grounding and agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅",
@@ -465,10 +504,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 44,
       "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope: Users",
       "type": "licensing",
-      "claim": "Microsoft 365 E7 supports synced connector grounding and agents.",
+      "claim": "Microsoft 365 E7 supports synced-connector Copilot grounding and agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Microsoft 365 E7 | ✅ | ✅ | ✅",
@@ -476,10 +515,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 45,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Microsoft 365 plus a Copilot Studio licence supports agents using synced connector data, but not Copilot grounding.",
+      "claim": "A Copilot Studio licence in the Microsoft 365 tenant supports agents using synced connectors but not Copilot grounding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌",
@@ -487,10 +526,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 46,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Microsoft 365 Copilot pay-as-you-go supports agents using synced connector data, but not Copilot grounding.",
+      "claim": "Microsoft 365 Copilot pay-as-you-go supports agents using synced connectors but not Copilot grounding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌",
@@ -498,10 +537,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 47,
       "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
       "type": "cost",
-      "claim": "Connector grounding in Copilot incurs no extra charges for organizations with Microsoft 365 Copilot licences.",
+      "claim": "Connector grounding with Microsoft 365 Copilot licences has no extra charge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
@@ -509,7 +548,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 48,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
       "claim": "Semantic search requires at least one Microsoft 365 Copilot licence in the tenant.",
@@ -520,7 +559,7 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 49,
       "where": "Cost and licensing: Meter",
       "type": "cost",
       "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences.",
@@ -531,10 +570,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 50,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "The prerequisites page points readers to Copilot Studio billing rates for usage billing.",
+      "claim": "The prerequisites page points to Copilot Studio's billing rates page for usage billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "For information about usage billing rates, see Billing rates and management.",
@@ -542,10 +581,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 51,
       "where": "Cost and licensing: Indirect costs",
       "type": "behaviour",
-      "claim": "The recommended connector agent configuration specifies eight cores at 3 GHz.",
+      "claim": "Microsoft recommends 8 cores at 3 GHz for the connector agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connector-agent",
       "quote": "Recommended configuration ... 8 cores, 3 GHz",
@@ -553,10 +592,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 52,
       "where": "Cost and licensing: Indirect costs",
       "type": "behaviour",
-      "claim": "The recommended connector agent configuration specifies 16 GB RAM.",
+      "claim": "Microsoft recommends 16 GB of RAM for the connector agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connector-agent",
       "quote": "Recommended configuration ... 16-GB RAM",
@@ -564,7 +603,7 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 53,
       "where": "Cost and licensing: Indirect costs",
       "type": "behaviour",
       "claim": "One connector agent handles up to three connections.",
@@ -575,7 +614,7 @@
       "fix": "Replace 'and one agent handles up to three connections' with 'and an agent using the recommended configuration can handle up to three connections; adding more might degrade performance for all connections on that agent'. This is sizing guidance, not an absolute connection limit."
     },
     {
-      "n": 51,
+      "n": 54,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
       "claim": "Setup requires the PostgreSQL server address.",
@@ -586,7 +625,7 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 55,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
       "claim": "Setup requires the PostgreSQL server port.",
@@ -597,10 +636,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 56,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Setup requires the database name.",
+      "claim": "Setup requires the PostgreSQL database name.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
       "quote": "To connect to your PostgreSQL data, you need your PostgreSQL server address, port, and database name.",
@@ -608,54 +647,54 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].ui; Governance controls: first row",
+      "n": 57,
+      "where": "controls[0].ui; Governance controls: first row; Governance guidance: Before rollout",
       "type": "admin-path",
       "claim": "Microsoft 365 admin center > Copilot > Connectors > Gallery > connector reaches connection setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
       "quote": "In the Microsoft 365 admin center, go to Copilot > Connectors. ... On the Gallery tab, choose the connector that you want to deploy. ... Choose Create to create the connection.",
       "severity": "minor",
-      "fix": "Change controls[0].ui.path and its rendered row to 'Copilot > Connectors > Gallery > connector > Create'. The current path reaches setup but stops before the button that creates the connection; the cited staged-rollout page documents Create."
-    },
-    {
-      "n": 55,
-      "where": "controls[0].api; Governance controls: first row",
-      "type": "absence",
-      "claim": "Microsoft documents no automation operation that provisions the Microsoft-built PostgreSQL connector connection.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PostgreSQL Microsoft 365 Copilot connector create connection configure SQL ACL access permissions Microsoft Graph API PowerShell. Opened postgresql-connector and graph/connecting-external-content-connectors-api-overview; the latter describes custom connectors.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[1].ui; Governance controls: second row",
-      "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Copilot > Connectors > Gallery > connector > Users > Access permissions reaches the connection's ACL override control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
-      "quote": "Users ... 2. Access permissions ... You can choose to use the ACLs specified in the previous step or you can override them to make your content visible to everyone.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[1].api; Governance controls: second row",
-      "type": "absence",
-      "claim": "Microsoft documents no automation operation that configures this PostgreSQL connector's query ACL mapping or access-permission override.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PostgreSQL Microsoft 365 Copilot connector create connection configure SQL ACL access permissions Microsoft Graph API PowerShell. Opened postgresql-connector, externalConnection beta reference and connectors API overview; custom item ACLs do not configure this setup control.",
-      "severity": null,
-      "fix": null
+      "fix": "Change controls[0].ui.path and its rendered row to 'Copilot > Connectors > Gallery > connector > Create'. The current path reaches setup but stops before the button that creates the connection."
     },
     {
       "n": 58,
+      "where": "controls[0].api; Governance controls: first row",
+      "type": "absence",
+      "claim": "Microsoft has not documented an API that configures and creates this Microsoft-built PostgreSQL connector connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PostgreSQL Microsoft 365 Copilot connector create connection API PowerShell access permissions ACL configuration built-in connector. Opened PostgreSQL connector, externalConnection beta reference, connectors API overview and manage-connections reference; APIs describe custom ingestion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[1].ui; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "Copilot > Connectors > Gallery > connector > Users > Access permissions is the route to configure record access.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
+      "quote": "On the connector page in the admin center, select Custom setup. This option includes three tabs: Users ... On the Users tab, under Access Permissions, choose whether indexed data is visible to: Only users with access to the content; Everyone in the organization.",
+      "severity": "blocker",
+      "fix": "Replace controls[1].ui.path and its rendered path with 'Copilot > Connectors > Gallery > connector > Custom setup > Users > Access permissions'. Add https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview to sources for the route into Custom setup; retain the PostgreSQL docs link for its Access permissions step."
+    },
+    {
+      "n": 60,
+      "where": "controls[1].api; Governance controls: second row",
+      "type": "absence",
+      "claim": "No API is documented for choosing query ACLs versus the everyone override during PostgreSQL connector setup.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PostgreSQL Microsoft 365 Copilot connector create connection API PowerShell access permissions ACL configuration built-in connector. Read PostgreSQL Users/Access permissions, connectors API overview and externalConnection beta reference; no setup-override operation documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
       "where": "controls[2].ui; Governance controls: third row",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Staged Rollout > Edit reaches the staged audience editor.",
+      "claim": "Copilot > Connectors > Your Connections > connection > Staged Rollout > Edit reaches staged-rollout editing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
       "quote": "Go to Copilot > Connectors > Your Connections. ... Find the connector that you want to modify. ... In the Staged Rollout column, next to Staged, choose Edit.",
@@ -663,87 +702,87 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[2].api; Governance controls: third row and notes",
+      "n": 62,
+      "where": "controls[2].api; Governance controls: third row; Governance controls prose",
       "type": "absence",
-      "claim": "Microsoft documents no Microsoft Graph operation for connector staged rollout.",
+      "claim": "Microsoft Learn does not document a Graph setting or API for connector staged rollout.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Graph connector staged rollout limited audience API externalConnection Copilot Visibility PostgreSQL; site:learn.microsoft.com/graph externalConnection staged rollout users groups. Opened staged-rollout and externalConnection beta reference; no staged-audience property.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[2].note; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Staged rollout supports up to 100 users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[2].note; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Staged rollout supports up to 15 Microsoft 365 groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[2].note; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "End Staging makes connection results appear to all users in the organization who have access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "Choose End Staging, and when prompted, choose Remove. ... When you remove staged rollout, the connection results start appearing to all users in the organization who have access.",
+      "quote": "Searched: Microsoft Graph externalConnection staged rollout users groups API settings. Read staged-rollout page, externalConnection beta properties and manage-connections reference. Results include unrelated Entra staged rollout; no connector rollout API documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 63,
-      "where": "controls[3].ui; Governance controls: fourth row",
-      "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Copilot Visibility reaches the documented partner-connector visibility control.",
+      "where": "controls[2].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Staged rollout accepts up to 100 users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Go to Copilot > Connectors > Your Connections. ... Select the connection that you want to modify. ... Under Copilot Visibility, select the toggle to turn the connector on or off, and choose Save.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "controls[3].api; Governance controls: fourth row and notes",
-      "type": "absence",
-      "claim": "Microsoft documents no Microsoft Graph setting for Copilot Visibility.",
+      "where": "controls[2].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Staged rollout accepts up to 15 Microsoft 365 groups.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph connector staged rollout limited audience API externalConnection Copilot Visibility PostgreSQL; site:learn.microsoft.com/graph \"Copilot Visibility\". Opened manage-connector and externalConnection beta reference; no property for the documented visibility toggle.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "controls[3].note; Governance controls: fourth row",
-      "type": "default",
-      "claim": "The documented partner-connector Copilot Visibility control defaults to visible.",
+      "where": "controls[2].note; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "End Staging makes results available to everyone in the organisation who has access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "The default behavior is visible by default, with changes syncing automatically with search, without affecting declarative agents and their data.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Choose End Staging ... When you remove staged rollout, the connection results start appearing to all users in the organization who have access.",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
-      "where": "controls[3].note; Governance controls: notes",
-      "type": "behaviour",
-      "claim": "Copilot Visibility does not affect declarative agents and their data.",
+      "where": "Scope: Users; Governance controls prose; rationale: impact",
+      "type": "applicability",
+      "claim": "Staged rollout narrows connector results to specified users and groups according to permissions across Search and Copilot experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Staged rollout settings are applicable to all Search and Copilot experiences. ... only the users and groups you specified see connector data in results, depending on their permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[3].ui; Governance controls: fourth row",
+      "type": "admin-path",
+      "claim": "For the documented partner-connector control, Copilot > Connectors > Your Connections > connection > Copilot Visibility reaches the visibility toggle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. Under Copilot Visibility, select the toggle to turn the connector on or off, and choose Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[3].api; Governance controls: fourth row; Governance controls prose",
+      "type": "absence",
+      "claim": "Microsoft Learn does not document a Graph setting or API for the Copilot Visibility toggle.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph Copilot Visibility connector API PostgreSQL enabledContentExperiences; \"Copilot Visibility\" \"Graph\" API connector. Read manage-connector, externalConnection beta and manage-connections; enabledContentExperiences lists search, not the Copilot Visibility setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[3].note; Governance controls: fourth row",
+      "type": "default",
+      "claim": "The documented partner connector visibility control defaults to visible.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "The default behavior is visible by default, with changes syncing automatically with search, without affecting declarative agents and their data.",
@@ -751,10 +790,32 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[3].note; Governance controls: notes",
+      "n": 70,
+      "where": "controls[3].governs; Governance controls prose",
       "type": "behaviour",
-      "claim": "Turning Copilot Visibility off does not stop the connection from crawling its data source.",
+      "claim": "Turning partner-connector visibility off excludes its data from Copilot Search and Copilot Chat results and responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[3].note; Governance controls prose",
+      "type": "behaviour",
+      "claim": "The visibility control does not affect declarative agents and their data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "The default behavior is visible by default, with changes syncing automatically with search, without affecting declarative agents and their data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[3].note; Governance controls prose",
+      "type": "behaviour",
+      "claim": "Turning visibility off does not stop connection crawls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "If the connection is off, it can still crawl the data source, but the data isn't used for search results.",
@@ -762,10 +823,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 73,
       "where": "controls[3].note; Governance controls: fourth row",
       "type": "behaviour",
-      "claim": "Copilot Visibility changes can take up to 30 minutes to propagate.",
+      "claim": "Visibility changes can take up to 30 minutes to propagate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "After you update the visibility settings at the connection level, allow up to 30 minutes for the changes to propagate across all Copilot experiences.",
@@ -773,65 +834,21 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "controls[3].governs; Governance controls: notes",
-      "type": "behaviour",
-      "claim": "For partner connectors, turning visibility off excludes their connection data from Copilot Search and Copilot Chat results and responses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Admins can control the visibility of partner connectors in Copilot and Copilot Search via a simple toggle. ... When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[3].note; Governance controls: notes; Governance guidance: After rollout",
+      "n": 74,
+      "where": "controls[3].note; Governance controls prose; Governance guidance: After rollout",
       "type": "absence",
-      "claim": "Microsoft Learn documents Copilot Visibility for partner connectors but does not state that it is available for the Microsoft-built PostgreSQL connector.",
+      "claim": "Microsoft documents Copilot Visibility for partner connectors but does not state that it is available for PostgreSQL.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: PostgreSQL connector Copilot Visibility Microsoft built connectors enable default admin connection. Opened postgresql-connector and manage-connector; the latter explicitly describes visibility of partner data sources and the former does not document this toggle.",
+      "quote": "Searched: Microsoft Graph Copilot Visibility connector API PostgreSQL enabledContentExperiences; \"Copilot Visibility\" \"Graph\" API connector. Read PostgreSQL connector and manage-connector: visibility section explicitly covers partner data sources; no PostgreSQL applicability stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
-      "where": "controls[0].note; Scope: Roles; Governance controls: notes",
-      "type": "role",
-      "claim": "Creating and managing connections and using the four documented UI controls require the AI administrator role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Scope: Users; Governance controls: notes; rationale: impact",
-      "type": "applicability",
-      "claim": "Staged rollout narrows connector results to listed users and groups, subject to their permissions, across Search and Copilot experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "Staged rollout settings are applicable to all Search and Copilot experiences. ... When the rollout finishes, only the users and groups you specified see connector data in results, depending on their permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Governance controls: notes",
+      "n": 75,
+      "where": "Governance controls prose",
       "type": "behaviour",
-      "claim": "The Pause button pauses connection crawls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Paused - The crawls are paused by the admin via the Pause button on the connector page. The next crawl runs when it's manually resumed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Governance controls: notes",
-      "type": "behaviour",
-      "claim": "Pausing a connection leaves its indexed data searchable.",
+      "claim": "Pause stops crawls but leaves indexed data searchable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "Paused - The crawls are paused by the admin via the Pause button on the connector page. ... However, the data from this connection continues to be searchable.",
@@ -839,10 +856,10 @@
       "fix": null
     },
     {
-      "n": 75,
-      "where": "Governance controls: notes",
+      "n": 76,
+      "where": "Governance controls prose",
       "type": "behaviour",
-      "claim": "Deleting a connection is a supported operation for Microsoft-built connectors.",
+      "claim": "Deleting a Microsoft-built connector connection is a supported operation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "Delete a connection | ✔️ | ✔️",
@@ -850,7 +867,7 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 77,
       "where": "controls[0].note; Governance controls: first row",
       "type": "behaviour",
       "claim": "The Copilot connectors REST API is documented for building custom connectors.",
@@ -859,32 +876,10 @@
       "quote": "To build custom connectors, you use the Copilot connectors REST API.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The PostgreSQL page describes this feature as indexing records for search and Copilot answers, using a service account with read permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
-      "quote": "Index records from your PostgreSQL database by using a SQL query. ... Enable your end users to ask questions related to indexed records in Copilot. ... you need a service account with read permissions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Application-specific user identifiers need mapping to a supported ACL identity type before they can restrict indexed records.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector",
-      "quote": "ACLs are only supported by using a User Principal Name (UPN), Microsoft Entra ID, or Active Directory Security.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-20T08:00:14.795Z",
+    "at": "2026-12-27T11:31:10.521Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -1010,6 +1005,12 @@
     },
     {
       "date": "2026-12-02",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

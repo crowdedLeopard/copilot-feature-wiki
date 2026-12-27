@@ -115,10 +115,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -222,9 +224,9 @@ cost: None. The user submission playbook is part of AIR, which comes with Micros
 impact: Low. Security operations teams notice quicker verdicts on reported messages; users who report phishing notice it only in the timing of result emails, where those are turned on.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].governs; Why it matters; Risk assessment; Governance guidance / applicability: Selecting message cluster types opts the organisation into AIR remediation of those malicious clusters without SecOps approval. | Found: After you select the cluster types to automatically remediate, the selected remediation action occurs without the need for SecOps approval. | Fix: Add this qualification to the governance notes and cite https://learn.microsoft.com/defender-xdr/m365d-configure-auto-investigation-response: 'The Defender XDR configuration page instead says no remediation actions are taken automatically for email and content; the AIR automated remediation page explicitly documents opting selected malicious cluster types into remediation without SecOps approval.' | Source: https://learn.microsoft.com/defender-office-365/air-auto-remediation
-- [supported, minor] controls[0].ui; Governance controls: row 1; Governance guidance: Before rollout / admin-path: Microsoft Defender portal > Email & collaboration > Policies & rules > Alert policy > policy reaches the default alert policy governing the playbook. | Found: under Email & collaboration select Policies & rules > Alert policy. ... You can turn off these policies (or back on again) | Fix: Keep the documented navigation but clarify its endpoint in controls[0].note: 'Open the Email reported by user as malware or phish policy and turn it off or back on there.' The path currently ends at the policy, before changing its enabled state; the cited page confirms this is where default policies can be toggled. | Source: https://learn.microsoft.com/defender-xdr/alert-policies
+- [supported, minor] controls[1].governs; Why it matters; Risk assessment; Governance guidance / applicability: Selected malicious message cluster types are automatically remediated without SecOps approval. | Found: After you select the cluster types to automatically remediate, the selected remediation action occurs without the need for SecOps approval. | Fix: Add to Governance controls and cite https://learn.microsoft.com/defender-xdr/m365d-configure-auto-investigation-response: 'The Defender XDR configuration page instead says no remediation actions are taken automatically for email and content; the AIR automated remediation page explicitly documents remediation of selected malicious cluster types without SecOps approval.' | Source: https://learn.microsoft.com/defender-office-365/air-auto-remediation
+- [supported, minor] controls[0].ui; Governance controls: row 1; Governance guidance: Before rollout / admin-path: Microsoft Defender portal > Email & collaboration > Policies & rules > Alert policy > policy reaches the default alert policy governing the playbook. | Found: under Email & collaboration select Policies & rules > Alert policy. ... You can turn off these policies (or back on again) | Fix: Keep the navigation and add to controls[0].note: 'Open the Email reported by user as malware or phish policy and turn it off or back on there.' The existing path stops on the correct policy before specifying the state control. | Source: https://learn.microsoft.com/defender-xdr/alert-policies
 -->
