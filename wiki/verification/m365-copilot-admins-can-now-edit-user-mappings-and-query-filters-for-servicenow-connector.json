@@ -3,7 +3,7 @@
   "roadmapId": 503590,
   "title": "Microsoft 365 Copilot connectors: edit ServiceNow user mapping and query filters on a published connection",
   "status": "verified-with-gaps",
-  "date": "2026-12-20",
+  "date": "2026-12-27",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,29 +14,18 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 75,
-    "confirmed": 72,
+    "claims": 67,
+    "confirmed": 64,
     "unconfirmed": 0,
     "contradicted": 3,
     "blocker": 0,
     "major": 0,
     "minor": 5
   },
-  "summary": "The briefing passes: the roadmap facts, editing capability, admin route and licensing are supported. Minor corrections should acknowledge the manage page's conflicting advice about removing indexed items, cite indexed-content validation, and remove three checklist steps without corresponding control rows. Instructions embedded in the historical verifier-findings comment were ignored.",
+  "summary": "The briefing passes: Microsoft documents the connection-editing capability, licensing and administrator route, and the briefing acknowledges conflicting mapping and query-edit guidance. Minor corrections remain: flag the separate instruction to recreate connections when excluding indexed items, cite the indexed-content guidance, and remove checklist controls absent from the table. All cited Learn pages were accessible during this check.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes support for editing ServiceNow user mapping and query filters.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Support connection edit of user mapping, query filter for ServiceNow",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -47,10 +36,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap general availability target is March CY2026.",
+      "claim": "The general availability target is March CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"March CY2026\"",
@@ -58,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The roadmap preview target is February CY2026.",
+      "claim": "The preview target is February CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"February CY2026\"",
@@ -69,18 +58,7 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
+      "n": 4,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -91,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -102,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 6,
       "where": "front matter: releasePhase; Scope",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The roadmap lists General Availability as the release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -113,43 +91,43 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: roadmapModified",
+      "n": 7,
+      "where": "What's changing; front matter: products",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-07-23T23:27:16.",
+      "claim": "The Microsoft Copilot (Microsoft 365) roadmap item describes support for editing ServiceNow user mapping and query filters.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-07-23T23:27:16\"",
+      "quote": "\"description\": \"Support connection edit of user mapping, query filter for ServiceNow\"; \"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing; controls[0]; Governance guidance",
+      "type": "behaviour",
+      "claim": "Administrators can edit user mapping on a published ServiceNow connection without recreating it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Previously, once the ServiceNow connector was configured, user mappings and query filters could not be changed without recreating the connection. Now, admins can edit these settings directly within the connector configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; controls[0]; Governance guidance",
+      "type": "behaviour",
+      "claim": "Administrators can edit query filters on a published ServiceNow connection without recreating it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Previously, once the ServiceNow connector was configured, user mappings and query filters could not be changed without recreating the connection. Now, admins can edit these settings directly within the connector configuration.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "title; summary; What's changing; controls[0]; Governance guidance",
-      "type": "behaviour",
-      "claim": "Admins can edit ServiceNow user mapping after publication without recreating the connection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Previously, once the ServiceNow connector was configured, user mappings and query filters could not be changed without recreating the connection. Now, admins can edit these settings directly within the connector configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "title; summary; What's changing; controls[0]; Governance guidance",
-      "type": "behaviour",
-      "claim": "Admins can edit ServiceNow query filters after publication without recreating the connection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Previously, once the ServiceNow connector was configured, user mappings and query filters could not be changed without recreating the connection. Now, admins can edit these settings directly within the connector configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Previously, changing ServiceNow user mapping required recreating the connection.",
+      "claim": "Previously, changing ServiceNow user mappings required recreating the connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Previously, once the ServiceNow connector was configured, user mappings and query filters could not be changed without recreating the connection.",
@@ -157,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 11,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
       "claim": "Previously, changing ServiceNow query filters required recreating the connection.",
@@ -168,13 +146,35 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "controls[0].ui; What's changing; Governance guidance; Governance controls",
+      "n": 12,
+      "where": "controls[0].ui; Governance controls; Governance guidance: Before rollout and At rollout",
       "type": "admin-path",
       "claim": "The edit route is Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Edit connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Open the Microsoft 365 admin center and navigate to the Copilot Extensibility connectors. ... Select the ServiceNow connector and choose 'Edit connection.'",
+      "quote": "Open the Microsoft 365 admin center and navigate to the Copilot Extensibility connectors.\nSelect the ServiceNow connector and choose 'Edit connection.'",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Published Microsoft connector connections support name edits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Edit a published connection | ✔️ Name and description",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Published Microsoft connector connections support description edits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Edit a published connection | ✔️ Name and description",
       "severity": null,
       "fix": null
     },
@@ -182,10 +182,10 @@
       "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Published connections from Microsoft support editing the name.",
+      "claim": "The manage page lists connection settings as editable on a published Microsoft connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Edit a published connection | ... Name and description",
+      "quote": "Edit a published connection | ✔️ Name and description ✔️ Connection settings",
       "severity": null,
       "fix": null
     },
@@ -193,10 +193,10 @@
       "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Published connections from Microsoft support editing the description.",
+      "claim": "The manage page lists property labels as editable on a published Microsoft connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Edit a published connection | ... Name and description",
+      "quote": "✔️ Property labels",
       "severity": null,
       "fix": null
     },
@@ -204,10 +204,10 @@
       "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Published connections from Microsoft support editing connection settings.",
+      "claim": "The manage page lists schema as editable on a published Microsoft connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Edit a published connection | ... Connection settings",
+      "quote": "✔️ Schema",
       "severity": null,
       "fix": null
     },
@@ -215,49 +215,27 @@
       "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Published connections from Microsoft support editing property labels.",
+      "claim": "The manage page lists refresh schedule as editable on a published Microsoft connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Edit a published connection | ... Property labels",
+      "quote": "✔️ Refresh schedule",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing",
+      "where": "controls[0]; What's changing",
       "type": "behaviour",
-      "claim": "The manage page lists schema among editable items for published Microsoft connections.",
+      "claim": "The manage page lists ServiceNow advanced criteria as editable on a published connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Edit a published connection | ... Schema",
+      "quote": "✔️ Query string (ServiceNow) ✔️ Advanced criteria (ServiceNow) ✔️ User mapping (ServiceNow)",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Published connections from Microsoft support editing the refresh schedule.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Edit a published connection | ... Refresh schedule",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing; controls[0]; Governance controls",
-      "type": "behaviour",
-      "claim": "The manage page lists ServiceNow advanced criteria as editable on a published connection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Edit a published connection | ... Query string (ServiceNow) ... Advanced criteria (ServiceNow) ... User mapping (ServiceNow)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Cost and licensing; rationale",
+      "where": "summary; What's changing; Why it matters; Risk assessment; Cost and licensing; Governance guidance",
       "type": "behaviour",
       "claim": "Editing a connection might trigger a full crawl, where applicable.",
       "status": "supported",
@@ -267,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 21,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "An edit during the initial full crawl does not trigger another full crawl.",
+      "claim": "Editing during the initial full crawl does not trigger another full crawl.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "However, during the initial full crawl, editing the connection doesn't trigger another full crawl.",
@@ -278,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 22,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Changes made during the first crawl apply during the next scheduled full crawl.",
+      "claim": "Changes made during the initial full crawl apply during the next scheduled full crawl.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "Changes made during the first crawl are applied during the next scheduled full crawl.",
@@ -289,21 +267,32 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 23,
       "where": "What's changing; Scope; Open questions",
       "type": "behaviour",
       "claim": "The manage page's edit-support table says ServiceNow without specifying Knowledge, Catalog or Tickets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Query string (ServiceNow) ... Advanced criteria (ServiceNow) ... User mapping (ServiceNow)",
+      "quote": "✔️ Query string (ServiceNow) ✔️ Advanced criteria (ServiceNow) ✔️ User mapping (ServiceNow)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 24,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "ServiceNow Knowledge query-string customisation is documented under Custom setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "To customize settings, on the connector page in the admin center, choose Custom setup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "What's changing",
       "type": "default",
-      "claim": "The ServiceNow Knowledge query string defaults to active=true^workflow_state=published.",
+      "claim": "The ServiceNow Knowledge query-string default is active=true^workflow_state=published.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
       "quote": "ServiceNow uses the following default filter: `active=true^workflow_state=published`.",
@@ -311,21 +300,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 26,
+      "where": "What's changing; Risk assessment: Security & identity; Governance guidance; Open questions",
       "type": "behaviour",
-      "claim": "ServiceNow Knowledge query-string customization is documented under Custom setup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
-      "quote": "To customize settings, on the connector page in the admin center, choose Custom setup. ... Customize content settings ... Query string",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing; Risk assessment: Security & identity; Open questions",
-      "type": "behaviour",
-      "claim": "The identity-mapping page still says mapping cannot change after publication, conflicting with the manage page.",
+      "claim": "The identity-mapping page still prohibits changing mapping after publication, conflicting with the manage page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/map-non-entra-id",
       "quote": "You can't change your mapping after the connection is published.",
@@ -333,10 +311,21 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 27,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The FAQ says editing a published query string is unsupported and requires a new connection.",
+      "claim": "The connector FAQ says query-string editing after publication is unsupported, conflicting with the release notes and manage page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions",
+      "quote": "Currently, editing the query string after the connection is published isn't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The FAQ says a new connection is needed to change a published query string.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions",
       "quote": "Currently, editing the query string after the connection is published isn't supported. You need to create a new connection.",
@@ -344,46 +333,57 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 29,
       "where": "What's changing; Open questions",
       "type": "date",
-      "claim": "The release notes place this feature under July 29, 2026.",
+      "claim": "The release notes list this item in the July 29, 2026 section.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "July 29, 2026 ... Microsoft 365 Copilot extensibility ... Admins can now edit user mappings and query filters for ServiceNow Connector",
+      "quote": "## July 29, 2026\nUpdates released between July 15, 2026, and July 29, 2026.\n### Microsoft 365 Copilot extensibility\n- **Admins can now edit user mappings and query filters for ServiceNow Connector** [Web]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 30,
       "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Changing a query filter can tighten what a ServiceNow connection indexes without rebuilding it.",
+      "claim": "Editing a query filter in place can tighten what the connection indexes without rebuilding it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Query string (ServiceNow) ... Identify connections that contain items you no longer want to index. To update this connection, first delete the existing connection and create a new one with a data source exclusion filter that excludes the items you no longer want to index.",
+      "quote": "✔️ Query string (ServiceNow)\nIdentify connections that contain items you no longer want to index. To update this connection, first delete the existing connection and create a new one with a data source exclusion filter that excludes the items you no longer want to index.",
       "severity": "minor",
-      "fix": "After the narrowing-filter advice in Why it matters, add: 'The manage page also says that excluding items already indexed requires deleting the existing connection and creating a new one with a data source exclusion filter; this conflicts with its edit-support table.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector."
+      "fix": "After the narrowing-filter advice in Why it matters, add: 'The manage page also instructs administrators to delete and recreate a connection with a data source exclusion filter when excluding items already indexed; this conflicts with its edit-support table.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector."
+    },
+    {
+      "n": 31,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Microsoft has not stated the arrival default of this connection-editing change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"ServiceNow\" \"edit\" \"default\" connector 503590. Read roadmap, release notes, manage connections and Knowledge deployment; defaults found concern connector setup, not the arrival of this editing capability.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 32,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Choosing Everyone for ServiceNow Knowledge access permissions shows indexed data in search results for all users.",
+      "where": "Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "No source states that existing connection behaviour changes on arrival of the editing capability.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
-      "quote": "If you choose Everyone, indexed data appears in the search results for all users.",
+      "source": null,
+      "quote": "Searched: \"ServiceNow\" \"edit\" \"default\" connector 503590. Read roadmap, release notes and manage connections; found administrator-initiated edits, not automatic changes to existing settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Risk assessment: Data exposure",
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Only people with access to this data source is a ServiceNow Knowledge access-permissions option.",
+      "claim": "The query filter determines which ServiceNow articles are indexed, so changing its scope changes the content selected for indexing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
-      "quote": "The ServiceNow Knowledge Copilot connector supports the following user search permissions: ... Everyone ... Only people with access to this data source (default)",
+      "quote": "You can modify this filter to index only specific articles based on your organizational needs.",
       "severity": null,
       "fix": null
     },
@@ -391,18 +391,40 @@
       "n": 34,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The access-permissions choice is separate from identity mapping.",
+      "claim": "Access permissions and identity mapping are separate ServiceNow Knowledge settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
-      "quote": "Customize user settings ... Access permissions ... Map identities ... You can provide a custom mapping formula if your organization uses different identity attributes.",
+      "quote": "### Customize user settings\n#### Access permissions\n#### Map identities",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Choosing Everyone makes indexed ServiceNow Knowledge data appear in search results for all users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "If you choose Everyone, indexed data appears in the search results for all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Only people with access to this data source is another ServiceNow Knowledge access-permissions option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "The ServiceNow Knowledge Copilot connector supports the following user search permissions:\n- Everyone\n- Only people with access to this data source (default)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "Risk assessment: Security & identity; rationale: risk",
       "type": "behaviour",
-      "claim": "User mapping matches non-Entra identities in a data-source ACL to Microsoft Entra identities.",
+      "claim": "User mapping matches non-Entra identities in the source access control list to Microsoft Entra identities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/map-non-entra-id",
       "quote": "This article describes how to map non-Microsoft Entra ID identities to your Microsoft Entra identities. Mapping identities allows people in your access control list (ACL) with non-Microsoft Entra ID identities to view connector responses scoped to them.",
@@ -410,7 +432,18 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "A mapping that fails to resolve a user leaves that user unmatched.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/map-non-entra-id",
+      "quote": "If the mapping you provide doesn't map all users, a failure can occur.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "Risk assessment: Security & identity; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Mapping Preview samples five users from the data source.",
@@ -421,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 40,
       "where": "Risk assessment: Security & identity; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Preview indicates whether the formula resolves to a tenant Entra user using Success or Failed.",
+      "claim": "Mapping Preview indicates whether the formula resolves to an Entra user with a Success or Failed icon.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/map-non-entra-id",
       "quote": "It also indicates whether the output of the formula resolves to a Microsoft Entra user in your tenant via a Success or Failed icon.",
@@ -432,21 +465,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "A mapping can fail to resolve some users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/map-non-entra-id",
-      "quote": "If the mapping you provide doesn't map all users, a failure can occur.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
+      "n": 41,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Only one mapping is supported for all users.",
+      "claim": "The identity-mapping page supports only one mapping for all users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/map-non-entra-id",
       "quote": "Only one mapping is supported for all users.",
@@ -454,7 +476,7 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 42,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Conditional mappings are not supported.",
@@ -465,35 +487,13 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Autonomy & actions; rationale: impact",
-      "type": "behaviour",
-      "claim": "The feature is an administrator connection edit, rather than a new agent or autonomous action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Select the ServiceNow connector and choose 'Edit connection.' ... Update user mappings or query filters as needed and save changes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "front matter: defaultState; summary; Why it matters",
-      "type": "default",
-      "claim": "The arrival default for this connection-editing feature is not stated, so defaultState is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: ServiceNow Copilot connector editing published connection default state. Opened roadmap record, release notes, manage-connector and ServiceNow Knowledge deployment; no arrival default for the editing feature stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 43,
-      "where": "Why it matters; rationale: risk",
-      "type": "absence",
-      "claim": "No checked source says existing connection behaviour changes automatically on arrival of this feature.",
+      "where": "Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "record",
+      "claim": "This roadmap change is an administrator connection-editing capability, not a new agent or autonomous action.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: ServiceNow connector edit user mapping query filter default existing connections enable rollout 503590. Opened roadmap record, release notes, manage-connector and ServiceNow Knowledge deployment; none states an automatic change to existing connection settings.",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Copilot (Microsoft 365): Admins can now edit user mappings and query filters for ServiceNow Connector\"; \"description\": \"Support connection edit of user mapping, query filter for ServiceNow\"",
       "severity": null,
       "fix": null
     },
@@ -501,21 +501,21 @@
       "n": 44,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft publishes no licence specific to editing this connection.",
+      "claim": "Microsoft publishes no separate licence specific to editing a connection.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: ServiceNow connector edit published connection licensing price additional license; Microsoft 365 synced connectors prerequisites licensing indexing cost. Opened release notes, manage-connector, prerequisites and ServiceNow Knowledge deployment; no edit-specific licence stated.",
+      "quote": "Searched: \"ServiceNow\" connector \"editing\" \"license\" price. Read prerequisites, release notes and manage connections; found connector-experience licensing, not an editing-specific licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Cost and licensing",
+      "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft publishes no separate price for editing this connection.",
+      "claim": "Microsoft publishes no separate price for editing a connection.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: ServiceNow connector edit published connection licensing price additional license; Microsoft 365 synced connectors prerequisites licensing indexing cost. Opened release notes, manage-connector, prerequisites and ServiceNow Knowledge deployment; no separate editing price stated.",
+      "quote": "Searched: \"ServiceNow\" connector \"editing\" \"license\" price. Read prerequisites, release notes and manage connections; found no separate editing price.",
       "severity": null,
       "fix": null
     },
@@ -532,174 +532,9 @@
     },
     {
       "n": 47,
-      "where": "Cost and licensing; Scope",
-      "type": "applicability",
+      "where": "Cost and licensing; Scope; Governance guidance: Before rollout",
+      "type": "behaviour",
       "claim": "The prerequisites page names ServiceNow as a prebuilt synced connector.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "for prebuilt synced connectors (such as Google Drive, Confluence, ServiceNow)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "front matter: licensing.model and licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The mixed licensing model reflects different entitlements for Search, Copilot grounding and agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 (any plan) | ✅ | ❌ | ❌ ... Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅ ... Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 any plan supports Microsoft Search with synced connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 (any plan) | ✅ | ❌ | ❌",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 any plan alone does not support the synced-connectors Copilot grounding and agents experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Synced connectors - Copilot grounding and agents ... Microsoft 365 (any plan) | ✅ | ❌ | ❌",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 with the Microsoft 365 Copilot add-on supports Microsoft Search with synced connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 with the Microsoft 365 Copilot add-on supports Copilot grounding and agents with synced connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Synced connectors - Copilot grounding and agents ... Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 E7 supports Microsoft Search with synced connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 E7 | ✅ | ✅ | ✅",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 E7 supports Copilot grounding and agents with synced connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Synced connectors - Copilot grounding and agents ... Microsoft 365 E7 | ✅ | ✅ | ✅",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 with a Copilot Studio licence supports agents with synced connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 with a Copilot Studio licence does not support Copilot grounding with synced connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot pay-as-you-go supports agents with synced connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot pay-as-you-go does not support Copilot grounding with synced connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Connector grounding in Copilot is included when the organisation has Microsoft 365 Copilot licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "No extra connector-grounding charges apply for organisations with Microsoft 365 Copilot licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[0].note; Scope; Governance guidance; Governance controls",
-      "type": "role",
-      "claim": "Accessing and managing Copilot connectors requires the AI administrator role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Scope; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "Prebuilt synced connectors such as ServiceNow additionally require admin access to the external service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "In addition, for prebuilt synced connectors (such as Google Drive, Confluence, ServiceNow), you must have admin access to the external service",
@@ -707,154 +542,231 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "Published partner connections support name edits.",
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 (any plan) supports Microsoft Search but not Copilot grounding and agents for synced connectors.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Edit a published connection ... Connectors by partners ... Name ... Description",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 (any plan) | ✅ | ❌ | ❌ |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "Published partner connections support description edits.",
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 with the Microsoft 365 Copilot add-on supports Microsoft Search, Copilot grounding and agents for synced connectors.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Edit a published connection ... Connectors by partners ... Name ... Description",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅ |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 E7 supports Microsoft Search, Copilot grounding and agents for synced connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 E7 | ✅ | ✅ | ✅ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 with a Copilot Studio licence supports Microsoft Search and agents, but not Copilot grounding, for synced connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot pay-as-you-go supports Microsoft Search and agents, but not Copilot grounding, for synced connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Connector grounding in Copilot is included when the organisation has Microsoft 365 Copilot licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "No extra charges apply to connector grounding in Copilot for organisations with Microsoft 365 Copilot licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects the different entitlements for the synced-connector experiences described in the notes and body.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "The surfaces available to your users (Microsoft Search, Microsoft 365 Copilot grounding, Copilot Chat agents) and the connector types you can deploy depend on your organization's licensing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].note; Scope; Governance controls; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Learn requires an AI administrator to access and manage Copilot connectors in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Scope; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Prebuilt synced connectors such as ServiceNow also require admin access to the external service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "In addition, for prebuilt synced connectors (such as Google Drive, Confluence, ServiceNow), you must have admin access to the external service",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
       "where": "Scope",
       "type": "behaviour",
       "claim": "The manage page lists only name and description edits for published partner connections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Edit a published connection ... Connectors by partners ... Name ... Description",
+      "quote": "| Edit a published connection | ✔️ Name and description ✔️ Connection settings ✔️ Property labels ✔️ Schema ✔️ Refresh schedule ✔️ Query string (ServiceNow) ✔️ Advanced criteria (ServiceNow) ✔️ User mapping (ServiceNow) | ✔️ Name ✔️ Description |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
+      "n": 59,
       "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The Your Connections tab displays connection state.",
+      "type": "admin-path",
+      "claim": "Deployed connector state is visible on the Your Connections tab.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "You can view the connection state for your deployed connectors on the Your Connections tab in the admin center.",
+      "quote": "You can view the connection state for your deployed connectors on the Your Connections tab in the admin center. The state shows in the Connection state column.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
+      "n": 60,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Search and validate indexed content documents verifying an indexed item and a user's access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
-      "quote": "To search for indexed content, enter the unique identifier of the item in the index browser. ... Check user access - Search for a specific user to verify their access to the item.",
-      "severity": "minor",
-      "fix": "If retaining this validation advice, add 'Search and validate indexed content' at https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content to sources."
-    },
-    {
-      "n": 68,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "An API operation for editing the built-in ServiceNow connection's query string or user mapping is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph ServiceNow connector update query string user mapping API beta external connection; ServiceNow user mapping API edit. Opened manage-connector and Graph Update externalConnection v1.0 and beta; neither update reference exposes these settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "Graph Update externalConnection lists configuration as an updatable property, for authorised application IDs rather than ServiceNow query or mapping settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0",
-      "quote": "configuration ... Specifies additional application IDs that are allowed to manage the connection and to index content in the connection.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "Graph Update externalConnection lists description as an updatable property.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0",
-      "quote": "The following properties can be updated. ... description | String | Description of the connection displayed in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "Graph Update externalConnection lists name as an updatable property.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0",
-      "quote": "The following properties can be updated. ... name | String | The display name of the connection to be displayed in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Governance guidance: At rollout",
-      "type": "consistency",
-      "claim": "The checklist asks readers to run mapping Preview, but the controls table has no corresponding preview row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Run the mapping preview where you change the user mapping ... The table has one row because the manage page documents the edit itself as the control.",
-      "severity": "minor",
-      "fix": "Remove the 'Run the mapping preview' bullet from At rollout because it has no corresponding control row. Keep the factual mapping-preview advice in Risk assessment."
-    },
-    {
-      "n": 73,
-      "where": "Governance guidance: After rollout",
-      "type": "consistency",
-      "claim": "The checklist asks readers to check connection state, but the controls table has no monitoring row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Check the connection state on the Your Connections tab returns to Ready after any crawl the edit triggers. ... The table has one row",
-      "severity": "minor",
-      "fix": "Remove the 'Check the connection state' bullet from After rollout because it has no corresponding control row."
-    },
-    {
-      "n": 74,
-      "where": "Governance guidance: After rollout",
-      "type": "consistency",
-      "claim": "The checklist asks readers to validate indexed content and user access, but the controls table has no index-browser row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Validate indexed content by searching for a known record and checking who can see it, using the Search and validate indexed content guidance for connectors. ... The table has one row",
-      "severity": "minor",
-      "fix": "Remove the 'Validate indexed content' bullet from After rollout because it has no corresponding control row."
-    },
-    {
-      "n": 75,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Ready connection state means no active crawl is running.",
+      "claim": "Ready is the connection state indicating readiness with no active crawl.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "Ready - The connection is ready, and there's no active crawl running against it.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Search and validate indexed content documents checking an indexed item and a user's access to it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
+      "quote": "To search for indexed content, enter the unique identifier of the item in the index browser.\nCheck user access - Search for a specific user to verify their access to the item.",
+      "severity": "minor",
+      "fix": "If retaining this validation advice, add 'Search and validate indexed content' at https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content to sources."
+    },
+    {
+      "n": 62,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The cited Graph update reference lists configuration, description and name as the properties that can be updated, not ServiceNow mapping or query string.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0",
+      "quote": "The following properties can be updated.\nconfiguration ... Specifies additional application IDs that are allowed to manage the connection and to index content in the connection.\ndescription ... Description of the connection\nname ... The display name of the connection",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No API or automation operation is documented for editing a published ServiceNow connection's query string, advanced criteria and user mapping.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: ServiceNow Copilot connector edit published user mapping query filter Microsoft Graph API beta PowerShell; \"externalConnection\" \"query\" \"mapping\" update ServiceNow. Read Update externalConnection v1.0 and beta and manage connections; neither API version exposes these settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[0].scope",
+      "type": "applicability",
+      "claim": "The connection-management control is an organisation-level control in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.\nFor each connector type, the Microsoft 365 admin center supports the following operations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance guidance: At rollout",
+      "type": "consistency",
+      "claim": "The checklist asks readers to run mapping Preview, but the controls table has no corresponding preview row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Run the mapping preview where you change the user mapping and check that the five sampled users resolve to Microsoft Entra users.\nThe table has one row because the manage page documents the edit itself as the control.",
+      "severity": "minor",
+      "fix": "Remove the 'Run the mapping preview' bullet from At rollout because the table has no corresponding preview row. Retain the factual preview advice in Risk assessment."
+    },
+    {
+      "n": 66,
+      "where": "Governance guidance: After rollout",
+      "type": "consistency",
+      "claim": "The checklist asks readers to check connection state, but the controls table has no monitoring row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check the connection state on the Your Connections tab returns to Ready after any crawl the edit triggers.\nThe table has one row because the manage page documents the edit itself as the control.",
+      "severity": "minor",
+      "fix": "Remove the 'Check the connection state' bullet from After rollout because the table has no corresponding monitoring row."
+    },
+    {
+      "n": 67,
+      "where": "Governance guidance: After rollout",
+      "type": "consistency",
+      "claim": "The checklist asks readers to validate indexed content and user access, but the controls table has no index-browser row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Validate indexed content by searching for a known record and checking who can see it, using the Search and validate indexed content guidance for connectors.\nThe table has one row because the manage page documents the edit itself as the control.",
+      "severity": "minor",
+      "fix": "Remove the 'Validate indexed content' bullet from After rollout because the table has no corresponding index-browser row."
     }
   ],
   "precheck": {
-    "at": "2026-12-20T10:10:23.865Z",
+    "at": "2026-12-27T07:27:45.618Z",
     "summary": {
       "links": 8,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 1,
       "apiCalls": 0,
@@ -869,38 +781,38 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/map-non-entra-id",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -909,7 +821,7 @@
         "side": "ui",
         "governs": "Edit a published ServiceNow connection's query string, advanced criteria and user mapping",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Connectors",
@@ -918,6 +830,10 @@
           "Edit connection"
         ],
         "missing": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "connection",
           "Edit connection"
         ]
       }
@@ -945,6 +861,12 @@
     },
     {
       "date": "2026-12-03",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

@@ -3,7 +3,7 @@
   "roadmapId": 576754,
   "title": "Dynamics 365 Supply Chain Management: SMAPE accuracy and AI explanations for Demand planning forecasts",
   "status": "verified-with-gaps",
-  "date": "2026-12-20",
+  "date": "2026-12-27",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,43 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 62,
-    "confirmed": 62,
+    "claims": 65,
+    "confirmed": 65,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 4
+    "minor": 5
   },
-  "summary": "The briefing passes: the roadmap facts, Demand planning behaviour, licensing requirement and access-management calls are supported. Minor corrections should clarify that the security-role route manages direct assignments only, complete two abbreviated control paths and cite Microsoft's warning about inaccurate generated responses.",
+  "summary": "The briefing passes: the roadmap facts, Demand planning licence requirement and access-control commands are supported. Minor corrections should clarify that the security-role route manages direct assignments only, complete the supplementary settings paths and cite Microsoft's warning about inaccurate generated responses.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing",
+      "where": "title; front matter: products",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap feature belongs to Dynamics 365 Supply Chain Management and Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Supply Chain Management\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap general availability date is October CY2026.",
+      "claim": "The roadmap general-availability target is October CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"October CY2026\"",
@@ -47,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is July CY2026.",
@@ -58,46 +69,35 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: releasePhase",
       "type": "record",
       "claim": "The roadmap lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "front matter: platforms; What's changing; Scope",
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Web\" ]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "front matter: products",
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap associates the item with Microsoft Copilot (Microsoft 365) and Dynamics 365 Supply Chain Management.",
+      "claim": "The roadmap lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [ \"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Supply Chain Management\" ]",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
@@ -105,29 +105,40 @@
       "n": 8,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "The feature reaches end users automatically, supporting defaultState on once the relevant Demand planning version is installed.",
+      "claim": "The feature is enabled for end users automatically, so its default state is on.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Enabled for end users automatically",
+      "quote": "Enabled for:\n\nEnabled for end users automatically",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "title; summary; What's changing; Scope; Governance guidance; rationale: impact",
+      "where": "What's changing; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "Demand planning version 1.4 introduces a calculation accuracy page for forecast time series.",
+      "claim": "Microsoft Learn lists these capabilities under Demand planning version 1.4.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/whats-new-demand-planning",
-      "quote": "Demand planning version 1.4 introduces the following new features: ... Forecast calculation accuracy analysis – The new calculation accuracy page for forecast time series",
+      "quote": "Demand planning version 1.4 introduces the following new features:",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
+      "where": "summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "Demand planning adds a calculation accuracy page for forecast time series.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/whats-new-demand-planning",
+      "quote": "Forecast calculation accuracy analysis – The new calculation accuracy page for forecast time series improves on the explainability display previously available in the forecast profile job run history.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The calculation accuracy page shows the demand forecasting algorithm used for each planning object.",
+      "claim": "The calculation accuracy page shows which demand forecasting algorithm was used for each planning object.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/whats-new-demand-planning",
       "quote": "For each planning object in the forecast, it shows which demand forecasting algorithm was used and the resulting SMAPE value.",
@@ -135,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "title; summary; What's changing",
       "type": "behaviour",
       "claim": "The calculation accuracy page shows the resulting SMAPE value for each planning object.",
@@ -146,8 +157,8 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing: SMAPE definition",
+      "n": 13,
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "SMAPE means symmetric mean absolute percentage error, an accuracy measure based on percentage errors.",
       "status": "supported",
@@ -157,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The page adds a model distribution visualization.",
@@ -168,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The average SMAPE indicator responds to filters.",
@@ -179,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The new page improves on the explainability display previously available in forecast profile job run history.",
+      "claim": "Learn says the page improves on the explainability display previously available in forecast profile job run history.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/whats-new-demand-planning",
       "quote": "The new calculation accuracy page for forecast time series improves on the explainability display previously available in the forecast profile job run history.",
@@ -190,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Planners can drill into an individual planning object, such as product and store.",
+      "claim": "Planners can drill down into individual planning objects, such as product and store, for a detailed explainability view.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/whats-new-demand-planning",
       "quote": "The calculation accuracy page also lets you drill down into individual planning objects (such as product and store) for an even more detailed explainability view.",
@@ -201,21 +212,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "summary; What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The detailed explainability view shows historical data alongside the calculated forecast.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/whats-new-demand-planning",
-      "quote": "Here, you can see historical data alongside each calculated forecast and get a natural-language explanation of the factors driving it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "summary; What's changing; Why it matters; rationale: impact",
-      "type": "behaviour",
-      "claim": "The detailed view provides a natural-language explanation of factors driving the forecast.",
+      "claim": "The detailed view shows historical data alongside each calculated forecast.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/whats-new-demand-planning",
       "quote": "Here, you can see historical data alongside each calculated forecast and get a natural-language explanation of the factors driving it.",
@@ -224,23 +224,23 @@
     },
     {
       "n": 19,
-      "where": "title; summary; Why it matters; Governance guidance",
-      "type": "record",
-      "claim": "The forecast explanations are AI-generated.",
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The detailed view gives a natural-language explanation of the factors driving the forecast.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Understand forecast drivers through AI-generated explanations.",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/whats-new-demand-planning",
+      "quote": "Here, you can see historical data alongside each calculated forecast and get a natural-language explanation of the factors driving it.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Demand planning version 1.4 also introduces Best fit model - version 4.",
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The forecast explanations are AI-generated.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/whats-new-demand-planning",
-      "quote": "Demand planning version 1.4 introduces the following new features: ... Best fit model - version 4",
+      "source": "roadmap record",
+      "quote": "Understand forecast drivers through AI-generated explanations.",
       "severity": null,
       "fix": null
     },
@@ -259,7 +259,7 @@
       "n": 22,
       "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Version 1.4 adds a view splitting each forecast into baseline, signals impact and manual adjustments.",
+      "claim": "Demand planning splits each forecast into baseline, signals impact and manual adjustments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/whats-new-demand-planning",
       "quote": "Demand planning splits each forecast into baseline, signals impact, and manual adjustments to provide clearer insight into manual changes and the influence of signals.",
@@ -273,101 +273,57 @@
       "claim": "AI-generated explanations can be wrong and should not be treated as authoritative.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/transparency-note-copilot-data-security-privacy",
-      "quote": "As with any generative AI, Copilot responses aren't 100% factual. ... you should still use your judgment and review the output before you send it to others.",
+      "quote": "As with any generative AI, Copilot responses aren't 100% factual. While we continue to improve responses to fact-based inquiries, you should still use your judgment and review the output before you send it to others.",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/power-platform/transparency-note-copilot-data-security-privacy to sources for the warning that generated responses can be wrong."
+      "fix": "Add https://learn.microsoft.com/power-platform/transparency-note-copilot-data-security-privacy to sources for the warning that generated responses can be inaccurate."
     },
     {
       "n": 24,
-      "where": "controls[0].ui and api; summary; Why it matters; Governance controls; rationale: risk",
+      "where": "controls[0]; summary; Why it matters; Governance controls; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft Learn documents no UI switch or API operation specifically controlling the calculation accuracy page's AI forecast explanations.",
+      "claim": "Microsoft Learn documents no UI switch or API specifically controlling AI explanations on the calculation accuracy page.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Demand planning calculation accuracy AI forecast explanations disable setting Dataverse table API forecast data processing region version 1.4 rollout. Opened what's-new-demand-planning, demand-planning-copilot, enable-copilot and users-access.",
+      "quote": "Searched: Demand planning calculation accuracy AI forecast explanations disable setting API Dataverse Copilot version 1.4; Demand planning forecast explainability setting API. Opened what's-new, Analyze demand plans with Copilot, enable-Copilot and privacy FAQ; no specific control documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
+      "where": "Why it matters",
       "type": "absence",
-      "claim": "Microsoft Learn does not describe how these forecast explanations are generated or which forecast data is sent to the AI model.",
+      "claim": "Microsoft Learn does not describe how the calculation accuracy page generates its explanations.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Demand planning calculation accuracy AI forecast explanations disable setting Dataverse table API forecast data processing region version 1.4 rollout. Opened what's-new-demand-planning, demand-planning-copilot and faq-demand-planning-copilot.",
+      "quote": "Searched: Demand planning forecast explanations pricing data region; Demand planning calculation accuracy AI forecast explanations. Opened what's-new, Analyze demand plans with Copilot and its Responsible AI FAQ; the latter describes predefined-question analysis, not this page's generation mechanism.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Risk assessment: Data exposure; Open questions",
+      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn does not state the processing region for this forecast explanation feature.",
+      "claim": "Microsoft Learn does not specify which forecast data is sent to the AI model for this page's explanations.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Demand planning calculation accuracy AI forecast explanations disable setting Dataverse table API forecast data processing region version 1.4 rollout. Opened what's-new, enable-copilot, faq-demand-planning-copilot and the Copilot data security and privacy FAQ.",
+      "quote": "Searched: Demand planning forecast explanations pricing data region; Demand planning forecast explanations calculation accuracy data processing region. Opened what's-new, Analyze demand plans with Copilot, its Responsible AI FAQ and the general privacy FAQ; no specific input payload documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[1].note; Risk assessment: Security & identity",
+      "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn names no security role specific to the calculation accuracy page.",
+      "claim": "Microsoft Learn does not identify the processing region for this page's AI explanations.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Demand planning\" \"calculation accuracy\" \"role\"; \"forecast explanations\" \"Demand planning\" disable security role data. Opened users-access and what's-new-demand-planning; they document app roles and the page, not a page-specific role.",
+      "quote": "Searched: Demand planning forecast explanations pricing data region; Demand planning forecast explanations calculation accuracy data processing region. Opened what's-new, enable-Copilot and the privacy FAQ; general Azure and geography statements do not identify this feature's processing region.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Scope: Who; Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "Demand planning users need to sign in with a Power Platform user account holding roles for the features they need.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
-      "quote": "To be able to access Demand planning, users must sign in a Power Platform user account that has the security roles for the features they need.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Security & identity; Governance guidance; Governance controls",
-      "type": "role",
-      "claim": "Demand Planning Contributor grants access to Demand planning.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
-      "quote": "Demand Planning Contributor ... Grants access to Demand planing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Security & identity; Governance guidance; Governance controls",
-      "type": "role",
-      "claim": "Demand Planning Manager grants access to Demand planning.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
-      "quote": "Demand Planning Manager ... Grants access to Demand planning and all features that are available to the Demand Planning Contributor role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "role",
-      "claim": "System Administrator grants access to Demand planning and its administrative features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
-      "quote": "System Administrator ... Grants access to Demand planning and all features that are available to the Demand Planning Manager, Demand Planning Contributor, and Basic User roles. ... Grants access to admin features within Demand planning.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Data exposure; Governance controls; Governance guidance: After rollout",
+      "where": "Risk assessment: Data exposure; Governance controls",
       "type": "applicability",
       "claim": "Contributors without Demand Planning Manager or System Administrator can view and edit only data granted by row-level access rules.",
       "status": "supported",
@@ -377,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 29,
       "where": "Risk assessment: Data exposure; Governance controls",
       "type": "default",
-      "claim": "Demand planning contributors subject to row-level security cannot see data by default until an access rule grants it.",
+      "claim": "Those Demand Planning Contributors cannot see any data by default until a row-level access rule grants access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
       "quote": "By default, demand planning contributors can't see any data until they're granted access to it by a row-level access rule.",
@@ -388,10 +344,65 @@
       "fix": null
     },
     {
+      "n": 30,
+      "where": "Scope: Who",
+      "type": "role",
+      "claim": "Users need a Power Platform user account with security roles for the Demand planning features they need.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
+      "quote": "To be able to access Demand planning, users must sign in a Power Platform user account that has the security roles for the features they need.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity; controls[1].note",
+      "type": "role",
+      "claim": "Demand Planning Contributor grants access to Demand planning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
+      "quote": "Demand Planning Contributor ... Grants access to Demand planing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Demand Planning Manager grants access to Demand planning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
+      "quote": "Demand Planning Manager ... Grants access to Demand planning and all features that are available to the Demand Planning Contributor role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "System Administrator grants access to Demand planning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
+      "quote": "System Administrator ... Grants access to Demand planning and all features that are available to the Demand Planning Manager, Demand Planning Contributor, and Basic User roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 34,
+      "where": "controls[1].note; Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft Learn names no security role specifically for the calculation accuracy page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Demand planning calculation accuracy security role enable disable. Opened what's-new and Security roles and row-level security in Demand planning; they describe app roles but no calculation-accuracy-specific role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Risk assessment: Change & support; Cost and licensing: Indirect costs",
       "type": "behaviour",
-      "claim": "New installations and updates to version 1.4 might take significantly more processing time because of preparations for Dataverse storage alignment.",
+      "claim": "New installations and updates to version 1.4 might require significantly more processing time than previous versions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/whats-new-demand-planning",
       "quote": "As a result of these preparations, both new installations and updates to version 1.4 might require significantly more processing time than previous versions.",
@@ -399,10 +410,21 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "front matter: licensing.model and notes; controls[2].note; Cost and licensing; Scope; rationale: cost",
+      "n": 36,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The additional installation and update processing is attributed to engineering preparations for Dataverse storage alignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/whats-new-demand-planning",
+      "quote": "Engineering enhancements for upcoming Dataverse storage alignment – This release includes behind-the-scenes enhancements that prepare the app to support Dataverse storage for timeseries data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; controls[2].note; rationale: cost",
       "type": "licensing",
-      "claim": "This option inside Demand planning takes the product's licence requirement: each relevant user needs a Demand planning licence in production, supporting model included.",
+      "claim": "Each relevant user must have a Demand planning licence to use Demand planning in a production environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/demand-planning-licensing",
       "quote": "To use Demand planning in Microsoft Dynamics 365 Supply Chain Management in a production environment, each relevant user must have a license for it.",
@@ -410,68 +432,46 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "absence",
-      "claim": "No licensing requirement specific to forecast explanations is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Demand planning forecast explanations calculation accuracy licensing price meter Copilot credits. Opened demand-planning-licensing, install-demand-planning, what's-new-demand-planning and Supply Chain Management pricing; none names a separate forecast-explanation entitlement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate charge, meter or credit rate for the forecast explanations.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Demand planning forecast explanations calculation accuracy licensing price meter Copilot credits. Opened Demand planning licensing and Supply Chain Management pricing; read Billing rates and management search excerpt. Agent credit billing does not identify this forecast explanation feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 38,
-      "where": "Scope: Version; Open questions",
-      "type": "absence",
-      "claim": "A rollout schedule specific to Demand planning version 1.4 is not published.",
+      "where": "front matter: licensing.model; Cost and licensing",
+      "type": "licensing",
+      "claim": "The calculation accuracy capability is an option inside licensed Demand planning, represented by the included licensing model.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Demand planning\" \"version 1.4\" release availability rollout date. Opened what's-new-demand-planning and manage-apps; read database-migration result. Its October 2026-February 2027 window describes storage migration, not version 1.4 rollout.",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/demand-planning-licensing",
+      "quote": "To use Demand planning in Microsoft Dynamics 365 Supply Chain Management in a production environment, each relevant user must have a license for it.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "Demand planning is installed through Power Platform admin center on the same tenant as Supply Chain Management.",
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Demand planning licensing page points to Supply Chain Management pricing and the Dynamics 365 Licensing Guide for plans and prices.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/install-demand-planning",
-      "quote": "You must install Demand planning on the same tenant as your Supply Chain Management environment to ensure that the built-in import and export profiles can be used to import and export data.",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/demand-planning-licensing",
+      "quote": "For an overview of Supply Chain Management and Demand planning licensing plans and prices, see Supply Chain Management pricing. ... For complete licensing details ... see the Dynamics 365 Licensing Guide.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "Demand planning cannot be installed in the tenant's default environment.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licensing requirement specific to the forecast explanations is published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/install-demand-planning",
-      "quote": "Due to a current technical limitation, you can't install Demand planning on your tenant's default environment.",
+      "source": null,
+      "quote": "Searched: Demand planning forecast explanations calculation accuracy licensing pricing meter credits. Opened Demand planning license requirements, what's-new and Supply Chain Management pricing; found the product licence requirement but no separate explanation entitlement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "Supply Chain Management version 10.0.36 build 10.0.1695.83 or later, or another version/build listed on the installation page, is required.",
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge, meter or credit rate for the forecast explanations.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/install-demand-planning",
-      "quote": "Supply Chain Management version 10.0.36, build 10.0.1695.83 or later ... Supply Chain Management version 10.0.37, build 10.0.1725.60 or later ... Supply Chain Management version 10.0.38 (any build) or later",
+      "source": null,
+      "quote": "Searched: Demand planning forecast explanations calculation accuracy licensing pricing meter credits. Opened licensing, what's-new and Supply Chain Management pricing; pricing specifies credits for prebuilt and Copilot Studio agents, not these explanations.",
       "severity": null,
       "fix": null
     },
@@ -482,7 +482,7 @@
       "claim": "Power Platform admin center > Manage > Environments > environment > Settings > Users + permissions > Users > user > Manage security roles manages user role assignments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-      "quote": "select Manage ... select Environments ... Select Settings ... Select Users + permissions, and then select Users ... select a user, and then select Manage security roles. ... The specified steps help you manage only direct role assignments for the user.",
+      "quote": "In the navigation pane, select Manage. ... select Environments ... Select Settings. ... Select Users + permissions, and then select Users. ... select a user, and then select Manage security roles. ... The specified steps help you manage only direct role assignments for the user.",
       "severity": "minor",
       "fix": "Keep controls[1].ui and add to controls[1].note: 'This route manages only direct user role assignments; roles inherited through group teams are not shown or managed here.'"
     },
@@ -490,7 +490,7 @@
       "n": 43,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref assigns a security role directly to a user.",
+      "claim": "POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref assigns a security role to a user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
       "quote": "Assign a security role to a user ... POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref",
@@ -501,16 +501,16 @@
       "n": 44,
       "where": "controls[1].note; Governance controls table",
       "type": "command",
-      "claim": "The role-assignment request body names the role through @odata.id.",
+      "claim": "The security-role assignment request body names the role using @odata.id.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
-      "quote": "\"@odata.id\":\"[Organization URI]/api/data/v9.0/roles(<role ID>)\"",
+      "quote": "{ \"@odata.id\":\"[Organization URI]/api/data/v9.0/roles(<role ID>)\" }",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "controls[1].note; Scope: Roles that manage access; Governance controls table",
+      "where": "controls[1].note; Scope: Roles that manage access",
       "type": "role",
       "claim": "Assigning security roles requires at least Read and Assign privileges on the Security Role table.",
       "status": "supported",
@@ -534,10 +534,10 @@
       "n": 47,
       "where": "controls[2].ui; Governance controls table; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Billing > Licenses > product > Assign licenses reaches product licence assignment.",
+      "claim": "Microsoft 365 admin center > Billing > Licenses > product > Assign licenses opens product licence assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the Billing > Licenses page. ... Select a product. ... On the product details page, select Assign licenses.",
+      "quote": "In the admin center, go to the Billing > Licenses page. Select a product. On the product details page, select Assign licenses.",
       "severity": null,
       "fix": null
     },
@@ -548,13 +548,13 @@
       "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence to a user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. ... Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "controls[2].note; Scope: Roles that manage access; Governance controls table",
+      "where": "controls[2].note; Scope: Roles that manage access",
       "type": "role",
       "claim": "Assigning licences requires at least License Administrator or User Administrator.",
       "status": "supported",
@@ -565,28 +565,72 @@
     },
     {
       "n": 50,
-      "where": "Governance controls: Copilot for demand planning",
-      "type": "admin-path",
-      "claim": "With the target environment selected, Power Apps maker portal > Solutions > Default Solution > Objects > Settings > Copilot for demand planning > Setting environment value > Add existing value reaches the Yes/No value.",
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Demand planning is installed through the Power Platform admin center.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/demand-planning-copilot",
-      "quote": "Go to Solutions. ... Default Solution ... In the Objects list, select Settings. ... Copilot for demand planning ... in the Setting environment value section, select Add existing value. ... select Yes ... or ... No",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/install-demand-planning",
+      "quote": "Follow these steps to install Demand planning in Power Platform admin center. ... Search for and select the app named Dynamics 365 Demand Planning Application. Select Install on the top toolbar.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "controls[0].note; Governance controls: Copilot for demand planning",
-      "type": "applicability",
-      "claim": "The documented Copilot for demand planning setting turns Analyze demand plans with Copilot on or off.",
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Demand planning must be installed on the same tenant as the Supply Chain Management environment.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/demand-planning-copilot",
-      "quote": "Turn the Analyze demand plans with Copilot feature on or off ... In the dropdown list, select Yes to enable the feature for the current environment, or select No to disable it.",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/install-demand-planning",
+      "quote": "You must install Demand planning on the same tenant as your Supply Chain Management environment to ensure that the built-in import and export profiles can be used to import and export data.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Demand planning cannot be installed on the tenant's default environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/install-demand-planning",
+      "quote": "Due to a current technical limitation, you can't install Demand planning on your tenant's default environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Demand planning requires Supply Chain Management version 10.0.36 build 10.0.1695.83 or later, or another qualifying build listed on the installation page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/install-demand-planning",
+      "quote": "Supply Chain Management version 10.0.36, build 10.0.1695.83 or later; Supply Chain Management version 10.0.37, build 10.0.1725.60 or later; Supply Chain Management version 10.0.38 (any build) or later",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Version; Open questions",
+      "type": "absence",
+      "claim": "A rollout schedule specifically for Demand planning version 1.4 is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Demand planning 1.4 release date; Demand planning forecast explanations version 1.4 rollout schedule. Opened what's-new and Manage Dynamics 365 apps; the database-migration search result gives a storage migration window, not a version 1.4 rollout schedule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls: Copilot for demand planning path",
+      "type": "admin-path",
+      "claim": "Power Apps maker portal > Solutions > Default Solution > Objects > Settings > Copilot for demand planning > Setting environment value > Add existing value reaches the Yes or No setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/demand-planning-copilot",
+      "quote": "In the Edit Copilot for demand planning dialog box, in the Setting environment value section, select Add existing value. In the dropdown list, select Yes to enable the feature for the current environment, or select No to disable it.",
+      "severity": "minor",
+      "fix": "Replace the supplementary path with 'Power Apps maker portal, with the target environment selected: Solutions > Default Solution > Objects > Settings > Copilot for demand planning > Edit Copilot for demand planning > Setting environment value > Add existing value > Yes or No'. The omitted Edit dialog is a heading, not a branching choice."
+    },
+    {
+      "n": 56,
       "where": "Governance controls: Copilot for demand planning",
       "type": "default",
       "claim": "Analyze demand plans with Copilot is on by default.",
@@ -597,167 +641,156 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 57,
       "where": "Governance controls: Copilot for demand planning",
       "type": "role",
-      "claim": "A system administrator of the environment must change the Copilot for demand planning setting.",
+      "claim": "An environment system administrator must turn Analyze demand plans with Copilot on or off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/demand-planning-copilot",
-      "quote": "A system administrator of the environment must complete this procedure.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Governance controls: Publish bots with AI features",
-      "type": "admin-path",
-      "claim": "The Publish bots with AI features setting is reached from Settings in Power Platform admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot",
-      "quote": "On the navigation pane, select Settings. ... select the row where the Name field is set to Publish bots with AI features. ... In the Publish Copilots with AI features dialog box, set the option to Enabled or Disabled",
-      "severity": "minor",
-      "fix": "Replace the abbreviated parenthetical with 'Power Platform admin center > Settings > Publish bots with AI features > Publish Copilots with AI features > Enabled or Disabled'."
-    },
-    {
-      "n": 55,
-      "where": "Governance controls: Publish bots with AI features",
-      "type": "default",
-      "claim": "The tenant-level setting permitting deployment of Copilot bots in Dataverse environments is enabled by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot",
-      "quote": "By default, the tenant-level setting that enables the deployment of Copilot bots in Dataverse environments is enabled. However, a tenant admin can disable this setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Governance controls: Publish bots with AI features",
-      "type": "applicability",
-      "claim": "Learn says disabling Publish bots with AI features prevents use of Copilot features in finance and operations apps, rather than being a feature-specific switch.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot",
-      "quote": "If the setting is disabled, you can't use Copilot features in finance and operations apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Governance controls; Open questions: Copilot for demand planning",
-      "type": "absence",
-      "claim": "Microsoft Learn does not say that Copilot for demand planning also controls the calculation accuracy page's explanations.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Demand planning calculation accuracy AI forecast explanations disable setting Dataverse table API forecast data processing region version 1.4 rollout. Opened demand-planning-copilot and what's-new-demand-planning.",
+      "quote": "Follow these steps to turn the feature on or off for your system. A system administrator of the environment must complete this procedure.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "Governance controls: broader settings applicability",
+      "where": "controls[0].note; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Learn does not establish whether Publish bots with AI features controls these explanations in the separate Demand planning app.",
+      "claim": "The Copilot for demand planning setting is documented for Analyze demand plans with Copilot, without confirmation that it controls the new calculation accuracy explanations.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Demand planning calculation accuracy AI forecast explanations disable setting Dataverse table API forecast data processing region version 1.4 rollout. Opened enable-copilot and what's-new-demand-planning.",
+      "quote": "Searched: Demand planning calculation accuracy AI forecast explanations disable setting API Dataverse Copilot version 1.4. Opened Analyze demand plans with Copilot and what's-new; the setting procedure explicitly names Analyze demand plans, not calculation accuracy explanations.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Governance controls: Configuration > Row level access",
+      "where": "Governance controls: Publish bots with AI features",
       "type": "admin-path",
-      "claim": "Demand planning > Configuration > Row level access opens the row-level access rules.",
+      "claim": "The Publish bots with AI features setting is reached from Settings in the Power Platform admin center.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
-      "quote": "On the navigation pane, select Configuration > Row level access. ... To edit an existing row-level access rule, select the rule in the list, and then select Edit ... On the Conditions tab ... On the Users tab",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot",
+      "quote": "On the navigation pane, select Settings. In the list, select the row where the Name field is set to Publish bots with AI features. In the Publish Copilots with AI features dialog box, set the option to Enabled or Disabled, as you prefer.",
       "severity": "minor",
-      "fix": "Clarify that 'Configuration > Row level access' opens the rules list. Replace the statement about managing rules with: 'A system admin account opens the rules list at Configuration > Row level access and edits an existing rule through Configuration > Row level access > rule > Edit > Conditions or Configuration > Row level access > rule > Edit > Users.'"
+      "fix": "Replace the abbreviated parenthetical with 'Power Platform admin center > Settings > Publish bots with AI features > Publish Copilots with AI features > Enabled or Disabled'."
     },
     {
       "n": 60,
-      "where": "Governance controls: row-level access",
-      "type": "role",
-      "claim": "A system admin account sets up row-level security in Demand planning.",
+      "where": "Governance controls: Publish bots with AI features",
+      "type": "default",
+      "claim": "The tenant-level setting allowing deployment of Copilot bots in Dataverse environments is enabled by default.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
-      "quote": "To set up row-level security, follow these steps: ... Sign in to Demand planning using a system admin account.",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot",
+      "quote": "By default, the tenant-level setting that enables the deployment of Copilot bots in Dataverse environments is enabled.",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The Demand planning licensing page points to Supply Chain Management pricing and the Dynamics 365 Licensing Guide for plans, prices and licensing details.",
+      "where": "Governance controls: Publish bots with AI features",
+      "type": "applicability",
+      "claim": "Learn says disabling this tenant setting prevents use of Copilot features in finance and operations apps.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/demand-planning-licensing",
-      "quote": "For an overview of Supply Chain Management and Demand planning licensing plans and prices, see Supply Chain Management pricing. ... For complete licensing details for all Dynamics 365 products, including Supply Chain Management and Demand planning, see the Dynamics 365 Licensing Guide.",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot",
+      "quote": "However, a tenant admin can disable this setting. If the setting is disabled, you can't use Copilot features in finance and operations apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 62,
-      "where": "Risk assessment: Autonomy & actions",
+      "where": "Governance controls: Two broader settings",
       "type": "absence",
-      "claim": "The roadmap and Learn describe this page as displaying accuracy and explanations, not as changing forecasts.",
+      "claim": "The tenant setting's documentation does not confirm that it controls explanations in the separate Demand planning calculation accuracy page.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Demand planning\" \"calculation accuracy\" \"table\" \"API\". Read the roadmap description and opened what's-new-demand-planning; the calculation accuracy and detailed explainability entries describe viewing values and explanations, not forecast modification.",
+      "quote": "Searched: Demand planning calculation accuracy AI forecast explanations disable setting API Dataverse Copilot version 1.4. Opened enable-Copilot, what's-new and Analyze demand plans with Copilot; the finance-and-operations reach does not explicitly place this separate app's new page in scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls: Configuration > Row level access",
+      "type": "admin-path",
+      "claim": "Demand planning > Configuration > Row level access is where row-level access rules are managed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
+      "quote": "On the navigation pane, select Configuration > Row level access. ... To edit an existing row-level access rule, select the rule in the list, and then select Edit from the grid toolbar. ... On the Conditions tab ... On the Users tab",
+      "severity": "minor",
+      "fix": "Replace the management sentence with: 'A system admin account opens the rules list at Configuration > Row level access and edits an existing rule through Configuration > Row level access > rule > Edit > Conditions or Configuration > Row level access > rule > Edit > Users.'"
+    },
+    {
+      "n": 64,
+      "where": "Governance controls: row-level access",
+      "type": "role",
+      "claim": "A system admin account sets up row-level security within Demand planning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
+      "quote": "To set up row-level security, follow these steps: Sign in to Demand planning using a system admin account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The roadmap and Learn describe the calculation accuracy page as displaying values and explanations, not as changing forecasts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Demand planning calculation accuracy AI forecast explanations; Demand planning forecast explainability setting API. Read roadmap description and what's-new version 1.4; the page displays accuracy and explanations, while forecast model selection is described separately.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-20T22:44:08.536Z",
+    "at": "2026-12-27T07:27:43.260Z",
     "summary": {
       "links": 13,
-      "unreachable": 0,
+      "unreachable": 12,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/whats-new-demand-planning",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/demand-planning-licensing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/install-demand-planning",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/demand-planning-copilot",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/manage-apps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office/vba/api/excel.worksheetfunction.forecast_ets_stat#remarks",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=576754",
@@ -766,23 +799,23 @@
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -791,7 +824,7 @@
         "side": "ui",
         "governs": "Which users hold the Demand planning security roles that open the app",
         "docs": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Environments",
@@ -800,39 +833,51 @@
           "Users",
           "Manage security roles"
         ],
-        "missing": []
+        "missing": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Users + permissions",
+          "Users",
+          "Manage security roles"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which users hold the Demand planning security roles that open the app",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
-        "reachable": true,
+        "reachable": false,
         "token": "POST [Organization",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which users hold a Demand planning licence",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Billing",
           "Licenses",
           "product",
           "Assign licenses"
         ],
-        "missing": []
+        "missing": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which users hold a Demand planning licence",
         "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-MgUserLicense",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -852,6 +897,12 @@
     },
     {
       "date": "2026-12-05",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

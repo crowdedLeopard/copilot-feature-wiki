@@ -62,15 +62,17 @@ changes:
     note: "Corrected: removed unsupported statements about the previous organiser; online meeting wording now follows the cmdlet reference; licensing set to included under the Exchange Online subscription requirement; linked the cmdlet permissions guidance."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -112,14 +112,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 89
+  claims: 98
+  confirmed: 98
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -197,10 +199,11 @@ Editing Purview role groups needs the Role management role. For delegated access
 - Will Microsoft offer a tenant setting to restrict or disable self-help diagnostics independently of admin roles?
 - When will Solutions-page diagnostics reach GCC, GCC High and DoD tenants?
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api / command: POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... "roleDefinitionId": "c2cf284d-6c41-4e6b-afac-4b80928c9034", "principalId": "f8ca5a85-489a-49a0-b555-0a6d81e56f0d", "directoryScopeId": "/" | Fix: Append to controls[1].note and its rendered table note: 'The request body sets roleDefinitionId for the role, principalId for the assignee, and directoryScopeId for the assignment scope.' Keep the call unchanged. | Source: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0
-- [supported, minor] What it is: Other uses of the word / behaviour: Endpoint DLP has device-health status views distinct from administrator-run self-help tests. | Found: The device health reporting dashboard in Microsoft Purview gives compliance and security administrators a centralized view of device readiness for Endpoint Data Loss Prevention (Endpoint DLP). | Fix: Add the Microsoft sources supporting both status-view examples: https://learn.microsoft.com/purview/device-onboarding-health-reports-dashboard and https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses. | Source: https://learn.microsoft.com/purview/device-onboarding-health-reports-dashboard
-- [supported, minor] Cost and licensing / absence: Microsoft has not published a licence requirement specifically for running self-help diagnostics. | Found: Searched: Microsoft 365 Purview self-help diagnostics license licensing price charge running diagnostic; Microsoft Purview service description self-help diagnostics licensing. Read Purview, Exchange and DLP test pages; no diagnostic-run licence requirement found. | Fix: Replace the first sentence with: 'At the time of writing (December 2026), Microsoft has not published a licence requirement or charge specifically for running self-help diagnostics: Not yet published.'
+- [supported, minor] controls[1].api / command: POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... "roleDefinitionId": "c2cf284d-6c41-4e6b-afac-4b80928c9034", "principalId": "f8ca5a85-489a-49a0-b555-0a6d81e56f0d", "directoryScopeId": "/" | Fix: Append to controls[1].note and its rendered note: 'The request body sets roleDefinitionId for the role, principalId for the assignee, and directoryScopeId for the assignment scope.' Keep the call unchanged. | Source: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0
+- [supported, minor] What it is: Where they run, Purview Help row / admin-path: The Purview Help-pane route begins Help > Ask a question, followed by the issue description, option selection and Run Tests. | Found: Open the Help and support pane: Select the Help icon ... Open the Help pane: In the Help and support pane, select Ask a question. | Fix: Replace the Purview Help row's route with 'Help > Help and support > Ask a question, then describe the issue, select a listed option, enter any requested information and select Run Tests.' The omitted Help and support pane is a heading, not an additional choice. | Source: https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics
+- [supported, minor] What it is: Other uses of the word / behaviour: Endpoint DLP has device-health status views distinct from administrator-run self-help tests. | Found: The device health reporting dashboard in Microsoft Purview gives compliance and security administrators a centralized view of device readiness for Endpoint Data Loss Prevention (Endpoint DLP). | Fix: Add the Microsoft sources supporting the two status-view examples to sources: https://learn.microsoft.com/purview/device-onboarding-health-reports-dashboard and https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses. This is the combined finding for relied-on but uncited pages. | Source: https://learn.microsoft.com/purview/device-onboarding-health-reports-dashboard
+- [supported, minor] Cost and licensing / absence: Microsoft has not published a licence requirement specifically for running self-help diagnostics. | Found: Searched: self-help diagnostics Microsoft 365 Purview licence licensing price charge running diagnostics; "self-help diagnostics" "license" "charge" service description. Read Purview, Exchange and DLP test pages; no diagnostic-run licence requirement found. | Fix: Replace the first sentence with: 'At the time of writing (December 2026), Microsoft has not published a licence requirement or charge specifically for running self-help diagnostics: Not yet published.' This dates the absence and uses the standard's licensing phrase.
 -->

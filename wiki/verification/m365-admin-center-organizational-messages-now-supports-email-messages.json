@@ -3,7 +3,7 @@
   "roadmapId": 503562,
   "title": "Microsoft 365 admin center: Organizational messages can be delivered by email",
   "status": "verified",
-  "date": "2026-12-20",
+  "date": "2026-12-27",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,109 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 54,
-    "confirmed": 54,
+    "claims": 55,
+    "confirmed": 55,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The roadmap facts, authoring permissions and governance controls are supported. The briefing reports the conflicting template counts in Microsoft's guide and release notes, and appropriately leaves email-specific licensing, sender and targeting details open.",
+  "summary": "The briefing passes: the roadmap facts, authoring controls and email restrictions are supported by Microsoft documentation. It correctly reports the conflicting template counts and leaves email-specific licensing, targeting and sender details open. The cited pages are accessible; the pre-check's HTTP 429 responses did not establish broken links.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "Organizational messages in the Microsoft 365 admin center now support email delivery.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "Organizational Messages now includes Email as a delivery channel, expanding beyond existing surfaces such as the Windows Taskbar, Windows Notifications, Windows Spotlight, and Teams Popovers.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap target is May CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"May CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap preview date is November CY2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"November CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phases are General Availability and Preview.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) only.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; Scope",
-      "type": "record",
-      "claim": "The roadmap lists the Web platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The product is Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft 365 admin center\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "title; summary; What's changing; Why it matters",
+      "where": "summary; What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Organizational messages in the Microsoft 365 admin center can now be delivered by email.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-      "quote": "**Email Messages**: Admins can now deliver premade templatized messages by email, joining existing surfaces like Windows Spotlight, Task Bar, Notification Center, and Teams Popovers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing; summary",
-      "type": "behaviour",
-      "claim": "Email joins Windows Spotlight, the taskbar, Notification Center and Microsoft Teams as delivery locations.",
+      "claim": "Email joins Windows Spotlight, Windows Taskbar, Notification Center and Teams as organizational message locations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
       "quote": "Supported locations include Windows Spotlight, the taskbar, Notification Center, Microsoft Teams and email.",
@@ -124,10 +47,21 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 3,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The Location step of the Create a message wizard selects the message's delivery location, including email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
+      "quote": "Location: When you create an organizational message, you can choose where your message is displayed to users. Supported locations include Windows Spotlight, the taskbar, Notification Center, Microsoft Teams and email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "summary; What's changing; Risk assessment; Open questions; rationale: risk",
       "type": "behaviour",
-      "claim": "The organizational messages guide limits email to eight pre-made templates.",
+      "claim": "The organizational messages guide limits email to eight provided pre-made templates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
       "quote": "Email functionality is currently limited to the eight provided pre-made templates.",
@@ -135,8 +69,8 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Risk assessment; Open questions; rationale: risk",
+      "n": 5,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions; rationale: risk",
       "type": "behaviour",
       "claim": "The email templates are not customizable.",
       "status": "supported",
@@ -146,87 +80,76 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 6,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The guide lists two welcome templates named Welcome to Copilot and Welcome to Copilot Chat.",
+      "claim": "The guide lists two welcome templates, Welcome to Copilot and Welcome to Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-      "quote": "Two welcome messages for **Welcome to Copilot** and **Welcome to Copilot Chat**.",
+      "quote": "Two welcome messages for Welcome to Copilot and Welcome to Copilot Chat.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 7,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Six templates are from the Great Microsoft Copilot Journey and support Copilot onboarding and adoption.",
+      "claim": "Six email templates come from the Great Microsoft Copilot Journey and cover onboarding and adoption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-      "quote": "Six templates from the **Great Microsoft Copilot Journey** that highlight features and best practices to help drive Copilot onboarding and adoption.",
+      "quote": "Six templates from the Great Microsoft Copilot Journey that highlight features and best practices to help drive Copilot onboarding and adoption.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
+      "n": 8,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The June 2, 2026 Copilot release notes describe nine initial email templates, unlike the guide's eight.",
+      "claim": "The June 2, 2026 Copilot release notes describe nine initial email templates rather than the guide's eight.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "source": "https://learn.microsoft.com/copilot/improve/release-notes#june-2,-2026",
       "quote": "The initial release includes 9 premade email templates available in 15 languages to help accelerate Microsoft 365 Copilot onboarding, awareness, and adoption:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 9,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The release notes include a third welcome template, Welcome to Copilot Trial.",
+      "claim": "The release notes include a third welcome email template, Welcome to Copilot Trial.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "source": "https://learn.microsoft.com/copilot/improve/release-notes#june-2,-2026",
       "quote": "3 welcome email templates: Welcome to M365 Copilot, Welcome to Copilot Chat, and Welcome to Copilot Trial with onboarding guidance and helpful resources.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "n": 10,
+      "where": "What's changing; Why it matters; Risk assessment: Security & identity; Governance guidance",
       "type": "behaviour",
-      "claim": "Pre-made messages do not need approval before delivery.",
+      "claim": "Pre-made messages require no approval, so pre-made-only email messages do not undergo custom-message approval.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-      "quote": "Selecting a pre-made message doesn't require any approval before the message can be delivered to end users.",
+      "quote": "Selecting a pre-made message doesn't require any approval before the message can be delivered to end users. However, approvers must approve custom messages before the system delivers them to users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "Scope; controls[0].note; Governance controls",
+      "n": 11,
+      "where": "controls[0].note; Scope: Who can author; Governance guidance: Before rollout",
       "type": "role",
-      "claim": "The Organizational Messages Approver role reviews and approves custom messages.",
+      "claim": "The Organizational Messages Approver role is for reviewing and approving custom messages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-      "quote": "admin role in the Microsoft 365 admin center to anyone in your organization who is a designated responsible party for approving customized messages.",
+      "quote": "Assign the Organizational Messages Approver admin role in the Microsoft 365 admin center to anyone in your organization who is a designated responsible party for approving customized messages.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Risk assessment: Security & identity; controls[0].note",
+      "n": 12,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Email does not use the custom-message Approver workflow because it is limited to pre-made messages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-      "quote": "Email functionality is currently limited to the eight provided pre-made templates. ... Selecting a pre-made message doesn't require any approval before the message can be delivered to end users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Email open tracking is being removed worldwide for Organizational Messages emails.",
+      "claim": "Email open tracking is being removed worldwide for organizational messages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
       "quote": "Email open tracking is being removed for Organizational Messages emails worldwide.",
@@ -234,8 +157,8 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Risk assessment; Governance guidance",
+      "n": 13,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "New email open count metrics will no longer be available.",
       "status": "supported",
@@ -245,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Previously collected email open count data remains accessible.",
@@ -256,19 +179,85 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The June 2, 2026 release notes list email among updates released between May 19, 2026 and June 2, 2026.",
+      "n": 15,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "## June 2, 2026\n\nUpdates released between May 19, 2026, June 2, 2026\n\n### Microsoft 365 admin center",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Scope; Open questions",
+      "n": 16,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: clouds; What's changing; Scope: Clouds and platforms",
+      "type": "record",
+      "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: platforms; Scope: Clouds and platforms",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The Copilot release notes list email delivery among updates released between May 19, 2026 and June 2, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/improve/release-notes#june-2,-2026",
+      "quote": "June 2, 2026\nUpdates released between May 19, 2026, June 2, 2026\nMicrosoft 365 admin center\nOrganizational Messages now supports Email messages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Scope: Clouds and platforms; Open questions",
       "type": "availability",
       "claim": "The FAQ says government environments such as GCC and GCC-H are not supported at this time.",
       "status": "supported",
@@ -278,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Why it matters; Risk assessment; Scope; Governance controls",
+      "n": 23,
+      "where": "Why it matters; Risk assessment: Change & support; Scope: Prerequisites; Governance controls",
       "type": "applicability",
-      "claim": "The documented Windows tenant policies and Intune configuration are not required to send organizational messages by email.",
+      "claim": "The documented Windows tenant policies and Intune settings are not required for sending organizational messages by email.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
       "quote": "Set tenant policies only if you need to deliver messages to Windows surfaces such as Windows Spotlight, Windows Notification Center, and Windows Taskbar. You don't need to set tenant policies for sending messages to Teams Teaching notifications or to Email.",
@@ -289,24 +278,35 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "summary; Why it matters; Risk assessment; Scope; controls[1].note; rationale: risk",
+      "n": 24,
+      "where": "summary; controls[1].note; Why it matters; Risk assessment; Scope; rationale: risk",
       "type": "role",
-      "claim": "Creating organizational messages requires the Organizational Messages Writer Microsoft Entra role.",
+      "claim": "Authors need the Organizational Messages Writer Microsoft Entra role to create organizational messages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-      "quote": "If you have the [Organizational Messages Writer](/en-us/azure/active-directory/roles/permissions-reference#organizational-messages-writer) Microsoft Entra role, you can create a new organizational message.",
+      "quote": "Assign the Organizational Messages Writer role in the Microsoft 365 admin center to anyone in your organization who wants to create messages. To access the organizational messages experiences, you need the Organizational Messages Writer Microsoft Entra role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk and impact",
+      "type": "default",
+      "claim": "Email organizational messages are admin-opt-in: an authorized author creates and schedules the message before delivery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
+      "quote": "If you have the Organizational Messages Writer Microsoft Entra role, you can create a new organizational message.\nFinish: Review the message before scheduling or sending for approval by your organization's approvers.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "front matter: defaultState; summary; Why it matters; rationales: risk, impact",
-      "type": "default",
-      "claim": "The feature is admin-opt-in: an authorized author creates and schedules a message before recipients receive it.",
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not stated that this email channel sends messages without an author creating and scheduling one.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-      "quote": "**Schedule**: Configure the start date, end date, and frequency when the message is sent to users. ... **Finish**: Review the message before scheduling or sending for approval by your organization's approvers.",
+      "source": null,
+      "quote": "Searched: \"organizational messages\" \"email\" \"license\"; email sender opt out recipients targeting groups licensing price. Read the organizational messages guide and FAQ; automatic Copilot licence-assignment welcome mail is a separate feature, not this channel.",
       "severity": null,
       "fix": null
     },
@@ -314,10 +314,10 @@
       "n": 27,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The Schedule step configures the message's start date, end date and frequency.",
+      "claim": "The author configures a message's start date at the Schedule step.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-      "quote": "**Schedule**: Configure the start date, end date, and frequency when the message is sent to users.",
+      "quote": "Schedule: Configure the start date, end date, and frequency when the message is sent to users.",
       "severity": null,
       "fix": null
     },
@@ -325,128 +325,95 @@
       "n": 28,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Urgent delivery is not available for email; its only locations are Windows 11 Taskbar and Notifications area.",
+      "claim": "The author configures a message's end date at the Schedule step.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-      "quote": "The only locations available are Windows 11 Taskbar and Notifications area.",
+      "quote": "Schedule: Configure the start date, end date, and frequency when the message is sent to users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance",
+      "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "An administrator can cancel a message before or during delivery.",
+      "claim": "The author configures a message's frequency at the Schedule step.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq",
-      "quote": "**Canceled** - An admin stopped and canceled the message. The cancellation could be either prior or during the delivery of the message.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
+      "quote": "Schedule: Configure the start date, end date, and frequency when the message is sent to users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "controls[0].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Writer assignment is in Microsoft 365 admin center > Show all > Users > Active users > user > Roles > Manage roles > Admin center access > Show all by category > Other > Organizational Messages Writer.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Urgent delivery is restricted to the Windows 11 Taskbar and Notifications area, excluding email.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq",
-      "quote": "In the **Manage admin roles** pane, select **Admin center access**, and then select **Show all by category**. ... In the **Other** section, select the checkbox next to **Organizational Messages Writer** and/or **Organizational Messages Approver**",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
+      "quote": "The message creation experience for an urgent message is similar to the flow for creating other messages with these exceptions:\nThe only locations available are Windows 11 Taskbar and Notifications area.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "controls[0].api; controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns an Entra role, with roleDefinitionId selecting Writer or Approver.",
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "An admin can cancel a message before or during delivery.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments\n{\n    \"@odata.type\": \"#microsoft.graph.unifiedRoleAssignment\",\n    \"principalId\": \"<Object ID of user or group>\",\n    \"roleDefinitionId\": \"<ID of role definition>\",\n    \"directoryScopeId\": \"/\"\n}",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq",
+      "quote": "Canceled - An admin stopped and canceled the message. The cancellation could be either prior or during the delivery of the message.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "controls[1].ui; What's changing; Governance guidance; Governance controls",
-      "type": "admin-path",
-      "claim": "Email is selected in Microsoft 365 admin center > Show all > Reports > Organizational messages > Top actions > Create a message > Objective > Location.",
+      "where": "Scope: Prerequisites; Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "The guide identifies its Windows versions, joined-device, firewall and tenant-policy prerequisites as Windows-channel requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-      "quote": "Under the **Top actions** section of the **Organizational messages** page, select **Create a message**. ... **Objective**: Select the nature or purpose of your new message. ... Supported locations include Windows Spotlight, the taskbar, Notification Center, Microsoft Teams and email.",
+      "quote": "Tenant policies - (For Windows)\nDevices - (For Windows) Only Microsoft Entra ID–joined devices and Microsoft Entra hybrid joined devices are supported.\nFirewall - (For Windows)\nany message configured to be delivered to a Windows channel",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "controls[2].ui; Governance guidance; Governance controls",
-      "type": "admin-path",
-      "claim": "Group recipients are set in Microsoft 365 admin center > Show all > Reports > Organizational messages > Top actions > Create a message > Objective > Location > Template > Customize > Recipients.",
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout; Open questions",
+      "type": "absence",
+      "claim": "Learn does not describe the sender address of organizational message emails.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-      "quote": "**Template**: Choose the format of the message. ... **Customize**: Add customization to the message including full text and custom URLs. ... **Recipients**: Set the groups within your organization that should receive the message.",
+      "source": null,
+      "quote": "Searched: \"organizational messages\" \"email\" \"sender\" \"opt\"; \"organizational messages\" email sender address unsubscribe. Read the organizational messages guide and FAQ and search excerpts; no sender address for this channel was stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "controls[3].ui; Risk assessment; Governance guidance; Governance controls",
-      "type": "admin-path",
-      "claim": "Message management is in Microsoft 365 admin center > Show all > Reports > Organizational messages > Manage messages.",
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout; Open questions",
+      "type": "absence",
+      "claim": "Learn does not describe a recipient opt-out for organizational message emails.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-      "quote": "From the left navigation bar, select **... Show all**, and then select **Reports** to expand it. ... Under **Reports**, select ... **Organizational messages** ... In the **Organizational messages** page, you can access the three experiences: ... **Manage messages**.",
+      "source": null,
+      "quote": "Searched: \"organizational messages\" \"email\" \"sender\" \"opt\"; \"organizational messages\" email sender address unsubscribe. Read guide, FAQ and Graph message-unsubscribe excerpts; the latter requires sender-supplied headers not documented for this channel.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "controls[1].api; Governance controls",
-      "type": "absence",
-      "claim": "No Microsoft API or cmdlet is documented for creating or scheduling organizational messages with email as the delivery location.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Fully customized message creation is an advanced organizational messages feature.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com \"organizational messages\" email delivery create schedule API Graph PowerShell; \"organizational messages\" \"API\". Opened: organizational messages guide and FAQ; Graph role-assignment guide. No matching message-authoring operation found.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
+      "quote": "The currently available advanced features for organizational messages are:\nFully customized message creation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[2].api; Governance controls",
-      "type": "absence",
-      "claim": "No Microsoft API or cmdlet is documented for setting organizational-message recipient groups.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com \"organizational messages\" recipients groups targeting API PowerShell; \"organizational messages\" \"API\". Opened: organizational messages guide and FAQ. Teams targeted-chat-message results concern a different feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[3].api; Governance controls",
-      "type": "absence",
-      "claim": "No Microsoft API or cmdlet is documented for cancelling or deleting scheduled or active organizational messages.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com \"organizational messages\" cancel delete API PowerShell; \"organizational messages\" \"API\". Opened: organizational messages guide and FAQ. Mailbox and Teams eDiscovery deletion results do not manage organizational-message campaigns.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Fully customized message creation is an advanced feature.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-      "quote": "The currently available advanced features for organizational messages are:\n\n- Fully customized message creation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Advanced targeting by Company, Department, Location and Usage is an advanced feature.",
+      "claim": "Advanced targeting by Department, Location, Company and Usage is an advanced organizational messages feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
       "quote": "Advanced targeting by group level aggregates, including Department, Location, Company, and Usage.",
@@ -454,21 +421,32 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
       "type": "licensing",
       "claim": "Advanced features require at least one tenant licence from Microsoft 365 E3/E5/E7, Office 365 E3/E5/E7 or Windows Enterprise E3/E5/E7.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-      "quote": "Admins and users can access these advanced features for organizational messages when the tenant has at least one of the following licenses:\n\n- Microsoft 365 E3, E5, or E7 license\n- Office 365 E3, Office 365 E5, or Office 365 E7 license\n- Windows Enterprise E3, E5, or E7 license",
+      "quote": "Admins and users can access these advanced features for organizational messages when the tenant has at least one of the following licenses:\nMicrosoft 365 E3, E5, or E7 license\nOffice 365 E3, Office 365 E5, or Office 365 E7 license\nWindows Enterprise E3, E5, or E7 license",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 38,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "licensing",
+      "claim": "Email-specific entitlement is not published, so the briefing's licensing model is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"organizational messages\" \"email\" \"license\"; email sender opt out recipients targeting groups licensing price. Read guide requirements, advanced-feature licences and FAQ licence section; none states which licence covers pre-made email delivery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The FAQ says authoring experiences are disabled if licence requirements are not met.",
+      "claim": "The FAQ says authoring experiences are automatically disabled if licence requirements are not met.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq",
       "quote": "The authoring experiences are automatically disabled if license requirements aren't met.",
@@ -476,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 40,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Pre-made messages might remain available without those advanced-feature licences.",
+      "claim": "The FAQ says pre-made messages might remain available without the listed custom-message licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq",
       "quote": "Pre-made messages might still be available without these licenses.",
@@ -487,43 +465,21 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "front matter: licensing.model, licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "n": 41,
+      "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Email-specific entitlement is not published clearly enough to assign a licensing model other than unknown.",
+      "claim": "The organizational messages documentation publishes no email-specific price or meter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"organizational messages\" \"email\" \"license\"; site:learn.microsoft.com \"organizational messages\" email pricing licensing Microsoft 365 admin center requirements. Opened: organizational messages guide, FAQ and Copilot release notes. No email-specific entitlement found.",
+      "quote": "Searched: \"organizational messages\" \"email\" \"price\" \"meter\"; email sender opt out recipients targeting groups licensing price. Read guide and FAQ; returned Copilot-agent and Azure Communication Services meters do not state they cover organizational messages.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Cost and licensing; front matter: cost; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft documents no email-specific price or meter; the low cost assessment is based on known administrative effort.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com \"organizational messages\" email pricing licensing Microsoft 365 admin center requirements. Opened: organizational messages guide, FAQ and Copilot release notes. No email price or usage meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Recipients do not need a Microsoft Entra role to receive organizational messages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-      "quote": "However, end users aren't required to have any Microsoft Entra roles to receive organizational messages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Scope",
+      "n": 42,
+      "where": "Scope: Who can author",
       "type": "availability",
-      "claim": "Recipients must have access to the Microsoft products for which messages are configured.",
+      "claim": "Recipients must have access to the Microsoft products for which the message is configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
       "quote": "Recipients must have access to the Microsoft products the messages are configured for delivery.",
@@ -531,19 +487,19 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Scope: Prerequisites; Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "The guide marks its Windows-version, device-join and firewall prerequisites as requirements for Windows channels.",
+      "n": 43,
+      "where": "Scope: Who can author",
+      "type": "role",
+      "claim": "End users need no Microsoft Entra role to receive organizational messages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-      "quote": "any message configured to be delivered to a Windows channel ... requires that recipients use Windows 11 ... **Devices** - (For Windows) Only Microsoft Entra ID–joined devices and Microsoft Entra hybrid joined devices are supported. ... **Firewall** - (For Windows)",
+      "quote": "However, end users aren't required to have any Microsoft Entra roles to receive organizational messages.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[2].note; Scope: Targeting; Governance controls",
+      "n": 44,
+      "where": "controls[2].note; Scope: Targeting",
       "type": "behaviour",
       "claim": "Available targeting options depend on the selected message location.",
       "status": "supported",
@@ -553,81 +509,136 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 45,
       "where": "controls[2].note; Scope: Targeting; Open questions",
       "type": "absence",
-      "claim": "The documentation does not specify the complete set of recipient-targeting options available for email.",
+      "claim": "Learn does not explicitly specify which recipient targeting options apply to email.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"organizational messages\" \"email\" \"targeting\". Opened: organizational messages guide, FAQ and Copilot release notes. The guide gives Windows and Teams examples and lists Usage surfaces, but no email-specific targeting matrix.",
+      "quote": "Searched: \"organizational messages\" \"email\" \"targeting\"; email sender opt out recipients targeting groups licensing price. Read guide Recipients and advanced targeting sections and release-note excerpts; location-specific examples name Windows and Teams, not email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "Writer assignment is at Microsoft 365 admin center > Show all > Users > Active users > user > Roles > Manage roles > Admin center access > Show all by category > Other > Organizational Messages Writer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq",
+      "quote": "select ... Show all, and then select Users\nselect Active users\nselect the user\nselect Manage roles under Roles\nselect Admin center access, and then select Show all by category\nIn the Other section, select the checkbox next to Organizational Messages Writer",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].api and note; Governance controls: first row and following paragraph",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns an Entra role, selected by the request body's roleDefinitionId.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Use the Create unifiedRoleAssignment API to assign the role.\nPOST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments\n\"roleDefinitionId\": \"<ID of role definition>\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].ui; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "Email selection is reached through Show all > Reports > Organizational messages > Top actions > Create a message > Objective > Location in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
+      "quote": "select ... Show all, and then select Reports\nUnder Reports, select Organizational messages\nUnder the Top actions section ... select Create a message\nObjective: Select the nature or purpose\nLocation: ... Supported locations include ... email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].ui; Governance controls: third row; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Recipient selection is reached through Show all > Reports > Organizational messages > Top actions > Create a message > Objective > Location > Template > Customize > Recipients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
+      "quote": "Objective: Select the nature or purpose\nLocation: ... choose where your message is displayed\nTemplate: Choose the format of the message.\nCustomize: Add customization\nRecipients: Set the groups within your organization that should receive the message.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "Risk assessment: Change & support; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "Learn does not identify the sender address used for organizational-message emails.",
+      "where": "controls[3].ui and note; Governance controls: fourth row; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Show all > Reports > Organizational messages > Manage messages reaches message management, including cancel, delete, approve and copy.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com \"organizational messages\" \"email\" \"sender\" \"opt out\". Opened: organizational messages guide, FAQ and Copilot release notes. Results about Azure Communication Services do not describe this feature's sender.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
+      "quote": "select ... Show all, and then select Reports\nUnder Reports, select Organizational messages\nIn the Organizational messages page ... Manage messages.\nFrom Manage messages, your team can perform the following actions ... Cancel, delete, approve, and copy messages.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Risk assessment: Change & support; Governance guidance; Open questions",
+      "where": "controls[1].api; Governance controls: second row and final paragraph",
       "type": "absence",
-      "claim": "Learn does not describe recipient opt-out for organizational-message emails.",
+      "claim": "Microsoft Learn documents no API or cmdlet for creating an organizational message and selecting its email location.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: site:learn.microsoft.com \"organizational messages\" \"email\" \"sender\" \"opt out\". Opened: organizational messages guide, FAQ and Copilot release notes. No opt-out mechanism for this feature was found.",
+      "quote": "Searched: \"organizational messages\" \"Graph\" \"API\"; \"organizational messages\" \"PowerShell\" \"create\" \"cancel\"; site:learn.microsoft.com/graph \"organizational messages\" create schedule cancel beta email recipients. Read guide; results give no organizational-message creation API.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Message statuses include Active, Completed, Failed and Canceled.",
+      "where": "controls[2].api; Governance controls: third row and final paragraph",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API or cmdlet for setting organizational message recipients or scheduling their delivery.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq",
-      "quote": "**Failed** - The organizational messages service wasn't able to properly register the message. ... **Canceled** - An admin stopped and canceled the message. ... **Active** - Message is currently being delivered to your users.",
+      "source": null,
+      "quote": "Searched: organizational messages Microsoft Graph API beta create schedule cancel email recipients PowerShell; site:learn.microsoft.com/graph \"organizational messages\" create schedule cancel beta email recipients. Read guide; no matching recipient or scheduling operation was documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "controls[3].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Manage messages offers cancel, delete, approve and copy actions.",
+      "where": "controls[3].api; Governance controls: fourth row and final paragraph",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API or cmdlet for cancelling or deleting organizational messages.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-      "quote": "From **Manage messages**, your team can perform the following actions on messages: ... Cancel, delete, approve, and copy messages.",
+      "source": null,
+      "quote": "Searched: \"organizational messages\" \"PowerShell\" \"create\" \"cancel\"; site:learn.microsoft.com/graph \"organizational messages\" create schedule cancel beta email recipients. Read guide and FAQ; returned cancellation guidance is UI-only, not an organizational-message API.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "Governance controls",
+      "where": "Governance controls: paragraph about Windows policies",
       "type": "applicability",
-      "claim": "The FAQ describes Allow Microsoft messages to display in terms of Windows surfaces, not as an email control.",
+      "claim": "The FAQ describes Allow Microsoft messages to display as a setting governing Microsoft messages on Windows surfaces, not an email control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq",
-      "quote": "In the **Settings** pane, deselect the option **Allow Microsoft messages to display**. ... These steps ensure the Organizational messages platform sends only your organization's messages to Windows surfaces.",
+      "quote": "In the Settings pane, deselect the option Allow Microsoft messages to display.\nThese steps ensure the Organizational messages platform sends only your organization's messages to Windows surfaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Organizational message statuses include Active, Completed, Failed and Canceled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq",
+      "quote": "Completed - The message successfully was delivered as defined by start and end dates.\nFailed - The organizational messages service wasn't able to properly register the message.\nCanceled - An admin stopped and canceled the message.\nActive - Message is currently being delivered to your users.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-20T13:41:17.046Z",
+    "at": "2026-12-27T07:27:43.821Z",
     "summary": {
       "links": 6,
-      "unreachable": 0,
+      "unreachable": 5,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 4,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -638,28 +649,28 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -668,7 +679,7 @@
         "side": "ui",
         "governs": "Who can write and schedule organizational messages, including email",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Show all",
           "Users",
@@ -680,23 +691,33 @@
           "Other",
           "Organizational Messages Writer"
         ],
-        "missing": []
+        "missing": [
+          "Show all",
+          "Users",
+          "Active users",
+          "Roles",
+          "Manage roles",
+          "Admin center access",
+          "Show all by category",
+          "Other",
+          "Organizational Messages Writer"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Who can write and schedule organizational messages, including email",
         "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/roleManagement/directory",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether a message is delivered by email, chosen when it is created",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Show all",
           "Reports",
@@ -706,14 +727,22 @@
           "Objective",
           "Location"
         ],
-        "missing": []
+        "missing": [
+          "Show all",
+          "Reports",
+          "Organizational messages",
+          "Top actions",
+          "Create a message",
+          "Objective",
+          "Location"
+        ]
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which groups receive a message",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Show all",
           "Reports",
@@ -726,21 +755,37 @@
           "Customize",
           "Recipients"
         ],
-        "missing": []
+        "missing": [
+          "Show all",
+          "Reports",
+          "Organizational messages",
+          "Top actions",
+          "Create a message",
+          "Objective",
+          "Location",
+          "Template",
+          "Customize",
+          "Recipients"
+        ]
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Stopping or removing a scheduled or active message",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Show all",
           "Reports",
           "Organizational messages",
           "Manage messages"
         ],
-        "missing": []
+        "missing": [
+          "Show all",
+          "Reports",
+          "Organizational messages",
+          "Manage messages"
+        ]
       }
     ],
     "roadmapDrift": []
@@ -772,6 +817,12 @@
     },
     {
       "date": "2026-12-04",
+      "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
       "status": "verified",
       "version": 3,
       "model": "gpt-6.1-sol"

@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Sharing in SharePoint and OneDrive: who can a file, folder or site be shared with?",
   "status": "verified-with-gaps",
-  "date": "2026-12-19",
+  "date": "2026-12-27",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,21 +15,54 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 77,
-    "confirmed": 77,
+    "claims": 80,
+    "confirmed": 80,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 7
   },
-  "summary": "The sharing controls, defaults and limits are supported by Microsoft documentation. Minor corrections should complete several navigation paths, clarify the domain-restriction example and qualify the default-link guidance. All cited pages opened successfully; the updated Managed Environments article still supports the page's description.",
+  "summary": "The sharing controls and their principal behaviour are supported by Microsoft documentation. Minor corrections would complete some navigation paths, clarify the domain-list command, and qualify the default-link guidance; none holds the page.",
   "claims": [
     {
       "n": 1,
+      "where": "summary; What it is: Two levels of setting",
+      "type": "behaviour",
+      "claim": "Organisation-level and site-level sharing settings determine who users can share SharePoint and OneDrive content with.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/external-sharing-overview",
+      "quote": "SharePoint has external sharing settings at both the organization level and the site level (previously called the \"site collection\" level). To allow external sharing on any site, you must allow it at the organization level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What it is: Links",
+      "type": "behaviour",
+      "claim": "File and folder links selects the initial link type from Specific people, Only people in your organization, or Anyone with the link.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+      "quote": "File and folder links | Specifies options to show by default when a user creates a sharing link.",
+      "severity": "minor",
+      "fix": "After the sentence listing default link types, add: 'The default sharing link setting applies only to libraries using the new experience; it does not affect Outlook Web App, Outlook 2016 or Office clients before Office 2016.' This qualification is documented at https://learn.microsoft.com/sharepoint/change-default-sharing-link."
+    },
+    {
+      "n": 3,
+      "where": "summary; What it is: Links",
+      "type": "behaviour",
+      "claim": "Administrators can require Anyone links to expire after a maximum number of days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+      "quote": "Link expiration - You can require all Anyone links to expire, and specify the maximum number of days allowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Organisation-level sharing is configured in SharePoint admin center > Policies > Sharing > External sharing.",
+      "claim": "Organisation-level sharing is under SharePoint admin center > Policies > Sharing > External sharing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "In the SharePoint admin center, expand Policies, and then select Sharing. Under External sharing, set your sharing level for SharePoint and OneDrive.",
@@ -37,7 +70,7 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 5,
       "where": "controls[0].api; Governance controls table",
       "type": "command",
       "claim": "Set-SPOTenant -SharingCapability <SharingCapabilities> sets the organisation's sharing capability.",
@@ -48,7 +81,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 6,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
       "claim": "A site's external sharing setting is reached through Active sites > site > Settings > More sharing settings.",
@@ -56,24 +89,24 @@
       "source": "https://learn.microsoft.com/sharepoint/change-external-sharing-site",
       "quote": "On the Settings tab, select More sharing settings. Select an external sharing option (see the table in the next section).",
       "severity": "minor",
-      "fix": "Extend the path in front matter and the rendered table to 'Active sites > site > Settings > More sharing settings > external sharing option'. The existing path stops in the correct pane."
+      "fix": "Extend the path in front matter and the rendered table to 'Active sites > site > Settings > More sharing settings > external sharing option'. It currently stops in the correct pane."
     },
     {
-      "n": 4,
+      "n": 7,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "Set-SPOSite -Identity <site-url> -SharingCapability <SharingCapabilities> sets one site's sharing capability.",
+      "claim": "Set-SPOSite -Identity <site-url> -SharingCapability <SharingCapabilities> changes one site's sharing level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
-      "quote": "-Identity: Specifies the URL of the site collection to update. -SharingCapability: Determines what level of sharing is available for the site. Type: Microsoft.Online.SharePoint.TenantManagement.SharingCapabilities",
+      "quote": "-Identity: Specifies the URL of the site collection to update. -SharingCapability: Determines what level of sharing is available for the site.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 5,
+      "n": 8,
       "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The default link type is configured in SharePoint admin center > Policies > Sharing > File and folder links.",
+      "claim": "The default link type is configured at Policies > Sharing > File and folder links in the SharePoint admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "In the SharePoint admin center, expand Policies, and then select Sharing. File and folder links | Specifies options to show by default when a user creates a sharing link.",
@@ -81,10 +114,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 9,
       "where": "controls[2].api; Governance controls table",
       "type": "command",
-      "claim": "Set-SPOTenant -DefaultSharingLinkType <SharingLinkType> selects the default sharing link type.",
+      "claim": "Set-SPOTenant -DefaultSharingLinkType <SharingLinkType> sets the default sharing link type.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
       "quote": "Lets administrators choose the default link type in the sharing dialog box in OneDrive for Business and SharePoint Online. Type: Microsoft.Online.SharePoint.TenantManagement.SharingLinkType",
@@ -92,10 +125,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 10,
       "where": "controls[3].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Anyone link expiration is under Policies > Sharing > Advanced settings for Anyone links > Link expiration.",
+      "claim": "Anyone link expiry is under Policies > Sharing > Advanced settings for Anyone links > Link expiration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "Advanced settings for \"Anyone\" links. Link expiration - You can require all Anyone links to expire, and specify the maximum number of days allowed.",
@@ -103,21 +136,21 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 11,
       "where": "controls[3].api; Governance controls table",
       "type": "command",
-      "claim": "Set-SPOTenant -RequireAnonymousLinksExpireInDays <Int32> sets an upper bound on anonymous link expiration.",
+      "claim": "Set-SPOTenant -RequireAnonymousLinksExpireInDays <Int32> sets the maximum anonymous link expiration period.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "-RequireAnonymousLinksExpireInDays: Specifies the upper bound for user-created anonymous link expiration periods. Type: System.Int32",
+      "quote": "Specifies the upper bound for user-created anonymous link expiration periods. All links created after setting this policy will expire by the end of a period spanning the set number of days. Type: System.Int32",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
+      "n": 12,
       "where": "controls[4].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Tenant domain restrictions are under Policies > Sharing > More external sharing settings > Limit external sharing by domain.",
+      "claim": "Tenant domain restrictions are at Policies > Sharing > More external sharing settings > Limit external sharing by domain.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "Under External sharing, set your sharing level for SharePoint and OneDrive. Expand More external sharing settings and then select the options you want to use. Limit external sharing by domain",
@@ -125,7 +158,7 @@
       "fix": "Restore the omitted heading in front matter and the rendered table: 'Policies > Sharing > External sharing > More external sharing settings > Limit external sharing by domain'."
     },
     {
-      "n": 10,
+      "n": 13,
       "where": "controls[4].api; Governance controls table",
       "type": "command",
       "claim": "Set-SPOTenant uses SharingDomainRestrictionMode with SharingAllowedDomainList, substituting SharingBlockedDomainList for BlockList as the note says.",
@@ -136,21 +169,21 @@
       "fix": "Make the call unambiguous in front matter and the rendered table: 'Set-SPOTenant -SharingDomainRestrictionMode AllowList -SharingAllowedDomainList <domains>'. Retain the note 'Use -SharingBlockedDomainList with BlockList'."
     },
     {
-      "n": 11,
+      "n": 14,
       "where": "controls[5].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Security-group restrictions are under Policies > Sharing > More external sharing settings > Allow only users in specific security groups to share externally.",
+      "claim": "Security-group sharing restrictions are under Policies > Sharing > More external sharing settings > Allow only users in specific security groups to share externally.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-      "quote": "Expand More external sharing settings and then select the options you want to use. Allow only users in specific security groups to share externally",
+      "quote": "Expand More external sharing settings and then select the options you want to use. Allow only users in specific security groups to share externally | See Manage security groups.",
       "severity": "minor",
       "fix": "Restore the omitted heading in front matter and the rendered table: 'Policies > Sharing > External sharing > More external sharing settings > Allow only users in specific security groups to share externally'."
     },
     {
-      "n": 12,
+      "n": 15,
       "where": "controls[5].api; Governance controls table",
       "type": "command",
-      "claim": "Set-SPOTenant -WhoCanShareAnonymousAllowList <Guid[]> -WhoCanShareAuthenticatedGuestAllowList <Guid[]> configures security groups permitted to share externally.",
+      "claim": "Set-SPOTenant -WhoCanShareAnonymousAllowList <Guid[]> -WhoCanShareAuthenticatedGuestAllowList <Guid[]> configures security groups allowed to share externally.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
       "quote": "Sets the list of security groups who are allowed to share with anonymous (non-authenticated) users as well as authenticated guest users. Sets the list of security groups who are only allowed to share with authenticated guest users.",
@@ -158,10 +191,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 16,
       "where": "controls[0].note; What it is: Two levels of setting; Governance controls",
       "type": "role",
-      "claim": "A SharePoint Administrator can change the organisation-level sharing settings.",
+      "claim": "A SharePoint Administrator can configure organisation-level SharePoint and OneDrive sharing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "As a SharePoint Administrator in Microsoft 365, you can change the organization-level sharing settings for SharePoint and OneDrive.",
@@ -169,10 +202,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 17,
       "where": "controls[0].note; What it is: Two levels of setting; Governance controls",
       "type": "behaviour",
-      "claim": "The OneDrive sharing level can be the same as or stricter than SharePoint's, but not more permissive.",
+      "claim": "The OneDrive sharing level may be more restrictive than SharePoint's but not more permissive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "The OneDrive setting can be more restrictive than the SharePoint setting, but not more permissive.",
@@ -180,10 +213,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 18,
       "where": "controls[1].note; What it is: Two levels of setting; Governance controls",
       "type": "behaviour",
-      "claim": "Each site's sharing setting must be the same as the organisation's or more restrictive.",
+      "claim": "A site's sharing setting must be the same as the organisation's or more restrictive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "Each site has its own sharing setting that you can set independently, though it must be at the same or more restrictive setting as the organization.",
@@ -191,7 +224,18 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 19,
+      "where": "What it is: Two levels of setting; Governance controls",
+      "type": "role",
+      "claim": "Changing a site's sharing setting requires at least the SharePoint Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/change-external-sharing-site",
+      "quote": "You must be at least a SharePoint Administrator in Microsoft 365 to change the sharing settings for a site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "controls[1].note; What it is: Two levels of setting; Governance controls",
       "type": "role",
       "claim": "Site owners cannot change a site's external sharing setting.",
@@ -202,7 +246,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 21,
       "where": "controls[2].note; Governance controls table",
       "type": "admin-path",
       "claim": "Sites can override the organisation's default link type under More sharing settings.",
@@ -210,13 +254,13 @@
       "source": "https://learn.microsoft.com/sharepoint/change-external-sharing-site",
       "quote": "If you want to change the default sharing link type or permissions for this site, clear the Same as organization-level setting check boxes and set the values that you want to use for this site.",
       "severity": "minor",
-      "fix": "Replace the note in front matter and the table with 'Sites can override the organisation default under More sharing settings. Microsoft also documents Active sites > site > Sharing > Default sharing link type > Same as organization-level setting; clear that checkbox to choose a site default. Teams private or shared channel sites require Set-SPOSite.' The alternative route and exception are at https://learn.microsoft.com/sharepoint/change-default-sharing-link."
+      "fix": "Replace the note in front matter and the table with: 'Sites can override the organisation default under More sharing settings. Microsoft also documents Active sites > site > Sharing > Default sharing link type > Same as organization-level setting; clear that checkbox to choose a site default. Teams private or shared channel sites require Set-SPOSite.' The alternative route and exception are at https://learn.microsoft.com/sharepoint/change-default-sharing-link."
     },
     {
-      "n": 18,
+      "n": 22,
       "where": "controls[3].note; Governance controls table",
-      "type": "applicability",
-      "claim": "The Anyone-link expiration control is available when external sharing is set to Anyone.",
+      "type": "availability",
+      "claim": "Anyone link expiration is available when external sharing is set to Anyone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "If you select this setting, you can restrict the Anyone links so that they must expire within a specific number of days, or so that they can give only View permission.",
@@ -224,10 +268,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 23,
       "where": "controls[4].note; Risks and limits: Domain lists have a ceiling",
       "type": "behaviour",
-      "claim": "The organisation-level allow or block list accepts at most 5,000 domains.",
+      "claim": "An organisation-level domain allow or block list accepts at most 5,000 domains.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "To use this setting, list the domains (maximum of 5,000) in the box, using the format domain.com.",
@@ -235,32 +279,43 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 24,
       "where": "controls[4].note; Governance controls table",
       "type": "command",
-      "claim": "SharingBlockedDomainList is used with the BlockList restriction mode.",
+      "claim": "SharingBlockedDomainList is the domain-list parameter for BlockList mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "BlockList - Users will be able to share with all external collaborators apart from the ones on the BlockedDomainList.",
+      "quote": "BlockList - Users will be able to share with all external collaborators apart from the ones on the BlockedDomainList. -SharingBlockedDomainList: Specifies a list of email domains that are blocked or prohibited for sharing with the external collaborators.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 25,
       "where": "controls[5].note; Governance controls table",
       "type": "command",
-      "claim": "Both security-group allow-list parameters take security group object IDs as System.Guid[] values.",
+      "claim": "WhoCanShareAnonymousAllowList takes security-group object IDs as System.Guid[].",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "Each security group is denoted by its GUID object ID. This allow list only accepts security groups, and not Microsoft 365 Groups. Type: System.Guid[]",
+      "quote": "Each security group is denoted by its GUID object ID in the Entra directory. Type: System.Guid[]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
-      "where": "title; What it is",
+      "n": 26,
+      "where": "controls[5].note; Governance controls table",
+      "type": "command",
+      "claim": "WhoCanShareAuthenticatedGuestAllowList takes security-group object IDs as System.Guid[].",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Sets the list of security groups who are only allowed to share with authenticated guest users. Each security group is denoted by its GUID object ID. Type: System.Guid[]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What it is: opening paragraph",
       "type": "behaviour",
-      "claim": "Sharing gives another person access to a SharePoint or OneDrive file, folder or site, including through invitations.",
+      "claim": "Sharing can give another person access to a SharePoint or OneDrive file, folder or site through an invitation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/external-sharing-overview",
       "quote": "When users share with people outside the organization, an invitation is sent to the person in email, which contains a link to the shared item.",
@@ -268,21 +323,21 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What it is",
+      "n": 28,
+      "where": "What it is: opening paragraph",
       "type": "behaviour",
-      "claim": "Users can share files and folders by sending a sharing link.",
+      "claim": "Sharing can give people access to a SharePoint or OneDrive file or folder by sending a link.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/collaboration-options",
-      "quote": "When users share a file or folder, they can choose from several types of sharing links that offer different levels of permissions.",
+      "source": "https://learn.microsoft.com/sharepoint/change-default-sharing-link",
+      "quote": "In Microsoft SharePoint, users can share files and folders by sending a link. They should select a link type based on the people to whom they want to give permission.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
+      "n": 29,
       "where": "What it is: Two levels of setting, Anyone row",
       "type": "behaviour",
-      "claim": "Anyone allows file and folder links that do not require authentication.",
+      "claim": "Anyone allows file and folder sharing with links that do not require authentication.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "Allow users to share files and folders by using links that anyone who has the link can access the files or folders without authenticating.",
@@ -290,10 +345,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 30,
       "where": "What it is: Two levels of setting, Anyone row",
       "type": "behaviour",
-      "claim": "Anyone also permits sharing sites with guests who authenticate.",
+      "claim": "Anyone also allows sites to be shared with guests who authenticate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "This setting also allows users to share sites with new and existing guests who authenticate.",
@@ -301,10 +356,21 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 31,
       "where": "What it is: Two levels of setting, New and existing guests row",
       "type": "behaviour",
-      "claim": "New and existing guests permits external invitations and requires sign-in or a verification code.",
+      "claim": "New and existing guests permits invitations to people outside the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+      "quote": "Users can share with guests already in your organization's directory, and they can send invitations to people who are added to the directory if they sign in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What it is: Two levels of setting, New and existing guests row",
+      "type": "behaviour",
+      "claim": "Recipients under New and existing guests must sign in or provide a verification code.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "Require people who receive invitations to sign in with their work or school account (if their organization uses Microsoft 365) or a Microsoft account, or to provide a code to verify their identity.",
@@ -312,7 +378,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 33,
       "where": "What it is: Two levels of setting, Existing guests row",
       "type": "behaviour",
       "claim": "Existing guests permits sharing only with guests already in the directory.",
@@ -323,7 +389,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 34,
       "where": "What it is: Two levels of setting, Only people in your organization row",
       "type": "behaviour",
       "claim": "Only people in your organization turns off external sharing.",
@@ -334,32 +400,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "summary; What it is: Links",
-      "type": "behaviour",
-      "claim": "File and folder links chooses the initial link type from Specific people, Only people in your organization or Anyone with the link.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-      "quote": "File and folder links | Specifies options to show by default when a user creates a sharing link. Specific people. Only people in your organization. Anyone with the link.",
-      "severity": "minor",
-      "fix": "After the sentence listing default link types, add 'Microsoft qualifies the default sharing link setting as applying only to libraries using the new experience; it does not affect Outlook Web App, Outlook 2016 or Office clients before Office 2016.' This qualification is at https://learn.microsoft.com/sharepoint/change-default-sharing-link."
-    },
-    {
-      "n": 30,
-      "where": "summary; What it is: Links",
-      "type": "behaviour",
-      "claim": "Administrators can require Anyone links to expire after a maximum number of days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-      "quote": "You can require all Anyone links to expire, and specify the maximum number of days allowed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
+      "n": 35,
       "where": "What it is: Links",
       "type": "behaviour",
-      "claim": "Anyone links can be limited to view permission.",
+      "claim": "Anyone links can be restricted to view permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "Link permissions - You can restrict Anyone links so that they can only provide view permission for files or folders.",
@@ -367,8 +411,8 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What it is: Links; Why it matters; What to check",
+      "n": 36,
+      "where": "What it is: Links; Why it matters",
       "type": "default",
       "claim": "OneDrive's default site sharing setting is Anyone.",
       "status": "supported",
@@ -378,7 +422,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 37,
       "where": "What it is: Links",
       "type": "default",
       "claim": "Classic sites default to Only people in your organization.",
@@ -389,7 +433,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 38,
       "where": "What it is: Links",
       "type": "default",
       "claim": "Non-root communication sites default to Only people in your organization.",
@@ -400,7 +444,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 39,
       "where": "What it is: Links",
       "type": "default",
       "claim": "The root communication site defaults to Anyone.",
@@ -411,10 +455,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 40,
       "where": "What it is: Links",
       "type": "default",
-      "claim": "Group-connected sites including Teams default to New and existing guests when the Microsoft 365 Groups guest-addition setting is on.",
+      "claim": "Group-connected sites, including Teams sites, default to New and existing guests when the relevant Microsoft 365 Groups setting is on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/change-external-sharing-site",
       "quote": "Group-connected sites (including Teams) | New and existing guests if the Microsoft 365 Groups setting Let group owners add people outside the organization to groups is On; otherwise Existing guests only",
@@ -422,43 +466,43 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 41,
       "where": "What it is: Links",
       "type": "default",
-      "claim": "Group-connected sites otherwise default to Existing guests.",
+      "claim": "Group-connected sites default to Existing guests when that Microsoft 365 Groups setting is not on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/change-external-sharing-site",
-      "quote": "otherwise Existing guests only",
+      "quote": "New and existing guests if the Microsoft 365 Groups setting Let group owners add people outside the organization to groups is On; otherwise Existing guests only",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 42,
       "where": "What it is: Links; Governance controls",
       "type": "applicability",
       "claim": "Microsoft Entra external collaboration settings determine who can invite guests for site sharing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-      "quote": "Microsoft Entra external collaboration settings determine who can invite guests in your organization for site sharing (always)",
+      "quote": "Microsoft Entra external collaboration settings determine who can invite guests in your organization for site sharing (always) and file and folder sharing (if Azure B2B collaboration is enabled).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risks and limits: Domain lists have a ceiling; Governance controls",
+      "n": 43,
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "Entra allowed or blocked domains always affect site sharing.",
+      "claim": "Microsoft Entra external collaboration settings determine who can invite guests for file and folder sharing when Microsoft Entra B2B integration is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-      "quote": "Allowed or blocked domains in Microsoft Entra ID also affect SharePoint and OneDrive site sharing (always) and file and folder sharing (if Azure B2B collaboration is enabled).",
+      "quote": "Microsoft Entra external collaboration settings determine who can invite guests in your organization for site sharing (always) and file and folder sharing (if Azure B2B collaboration is enabled).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 44,
       "where": "What it is: Links",
       "type": "applicability",
-      "claim": "Managed Environments sharing limits cover Power Platform apps.",
+      "claim": "Managed Environments provides limits on app sharing in Power Platform.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
       "quote": "In managed environments, admins can limit how broadly users can share canvas apps, flows, and agents.",
@@ -466,29 +510,29 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 45,
       "where": "What it is: Links",
       "type": "applicability",
-      "claim": "Managed Environments sharing limits cover Power Platform flows.",
+      "claim": "Managed Environments provides limits on flow sharing in Power Platform.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "Solution-aware cloud flow sharing rules. Let people share solution-aware cloud flows",
+      "quote": "In managed environments, admins can limit how broadly users can share canvas apps, flows, and agents.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 46,
       "where": "What it is: Links",
       "type": "applicability",
-      "claim": "Managed Environments sharing limits cover agents.",
+      "claim": "Managed Environments provides limits on agent sharing in Power Platform.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "Agent sharing rules. Let people grant Editor permissions when agents are shared. Let people grant Viewer permissions when agents are shared",
+      "quote": "In managed environments, admins can limit how broadly users can share canvas apps, flows, and agents.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 47,
       "where": "Why it matters",
       "type": "default",
       "claim": "External sharing is enabled by default in Microsoft 365, including SharePoint and OneDrive.",
@@ -499,10 +543,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 48,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Anyone links can be forwarded freely.",
+      "claim": "Anyone links can be freely forwarded.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/change-external-sharing-site",
       "quote": "Anyone links to files and folders can be freely forwarded.",
@@ -510,10 +554,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 49,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft says administrators cannot track who has access to items through Anyone links.",
+      "claim": "Microsoft says administrators cannot track who has access to items shared through Anyone links.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "Forwarded links work internally or externally, but you can't track who has access to shared items or who has accessed shared items.",
@@ -521,10 +565,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 50,
       "where": "Why it matters",
       "type": "applicability",
-      "claim": "SharePoint and OneDrive permissions constrain what Copilot can surface.",
+      "claim": "SharePoint and OneDrive access permissions affect what Copilot can surface.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
       "quote": "Copilot respects existing SharePoint and OneDrive permissions. If content is already overshared, Copilot can surface it to anyone who has access.",
@@ -532,10 +576,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 51,
       "where": "Why it matters",
       "type": "applicability",
-      "claim": "Search respects the user's existing access permissions.",
+      "claim": "Access permissions affect what Copilot Search can return.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
       "quote": "Copilot only returns information that the user already has access to-respecting existing permissions and security boundaries.",
@@ -543,21 +587,21 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Why it matters",
+      "n": 52,
+      "where": "Why it matters: Outlook example",
       "type": "applicability",
-      "claim": "Tenant and site sharing restrictions still limit the SharePoint or OneDrive content behind links used in Outlook for Android.",
+      "claim": "Tenant and site external sharing settings still limit SharePoint and OneDrive content shared through links, including links sent in Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/external-sharing-overview",
-      "quote": "To allow external sharing on any site, you must allow it at the organization level. If a site's external sharing option and the organization-level sharing option don't match, the most restrictive value always applies.",
+      "quote": "If a site's external sharing option and the organization-level sharing option don't match, the most restrictive value always applies. OneDrive sharing settings can be the same as or more restrictive than the SharePoint settings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 53,
       "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The described sharing settings are part of SharePoint and OneDrive.",
+      "type": "behaviour",
+      "claim": "The sharing settings are part of SharePoint and OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "As a SharePoint Administrator in Microsoft 365, you can change the organization-level sharing settings for SharePoint and OneDrive.",
@@ -565,43 +609,32 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 54,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "No separate licence for these sharing settings is documented.",
+      "claim": "Microsoft documents no separate licence for these sharing settings.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint OneDrive sharing settings separate license pricing meter external sharing; SharePoint sharing license additional. Read sharing-settings, external-sharing-overview and SharePoint service-description pages; no separate licence for these settings found.",
+      "quote": "Searched: SharePoint OneDrive sharing settings separate license meter price trial tenant external sharing exact restrictions limits; SharePoint sharing settings license meter. Read Manage sharing settings and SharePoint service description, including Available plans and Rights of guests.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 55,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "No separate meter for these sharing settings is documented.",
+      "claim": "Microsoft documents no separate meter for these sharing settings.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint OneDrive sharing settings separate license pricing meter external sharing. Read sharing-settings, external-sharing-overview and SharePoint service-description pages; no meter for configuring these settings found.",
+      "quote": "Searched: SharePoint OneDrive sharing settings separate license meter price trial tenant external sharing exact restrictions limits; SharePoint sharing settings license meter. Read Manage sharing settings, external-sharing-overview and SharePoint service description.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 56,
       "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Guests can work in a shared site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/external-sharing-overview",
-      "quote": "They can perform tasks on a site based on the permission level that you give them.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The SharePoint service description says guests do not have the same capabilities as a licensed user.",
+      "type": "behaviour",
+      "claim": "Guests can perform work in a shared site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
       "quote": "While you can invite guests to perform a full range of actions on a site, they won't have the same capabilities as a licensed user within your organization.",
@@ -609,10 +642,21 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 57,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Guests do not have the same capabilities as a licensed user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "While you can invite guests to perform a full range of actions on a site, they won't have the same capabilities as a licensed user within your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
       "where": "Cost and licensing; Open questions",
       "type": "behaviour",
-      "claim": "Trial tenants have a narrower scope of external sharing than licensed tenants.",
+      "claim": "Trial tenants have a more restricted scope of external sharing than licensed tenants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/external-sharing-overview",
       "quote": "Trial tenants can use SharePoint's robust collaboration features, but the scope of external sharing is restricted compared to licensed tenants.",
@@ -620,21 +664,21 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 59,
       "where": "Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "Microsoft does not publish the exact trial-tenant external-sharing limits.",
+      "claim": "Microsoft does not publish the exact external sharing limits for trial tenants.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint trial tenant external sharing restricted exact limits. Read external-sharing-overview and returned sharing-settings, collaboration-options and domain-restriction excerpts; none specified trial-only numerical limits.",
+      "quote": "Searched: SharePoint trial tenants sharing limits; SharePoint OneDrive sharing settings separate license meter price trial tenant external sharing exact restrictions limits. Read external-sharing-overview, SharePoint service description and the SharePoint limits search excerpts.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 60,
       "where": "Risks and limits: Turning sharing back on restores old access",
       "type": "behaviour",
-      "claim": "Guests regain access when organisation-level external sharing is turned off and later back on.",
+      "claim": "Guests regain access if organisation-level external sharing is turned off and later turned back on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "If you turn off external sharing for your organization and later turn it back on, guests regain access.",
@@ -642,10 +686,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 61,
       "where": "Risks and limits: Turning sharing back on restores old access",
       "type": "behaviour",
-      "claim": "Turning external sharing off on affected sites first avoids restoring their guest access when organisation sharing returns.",
+      "claim": "Turning external sharing off on affected sites first avoids restoring guest access when organisation-level sharing is re-enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "If you know that external sharing was previously turned on and in use for specific sites and you don't want guests to regain access, first turn off external sharing for those specific sites.",
@@ -653,10 +697,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 62,
       "where": "Risks and limits: Restricting takes up to about an hour",
       "type": "behaviour",
-      "claim": "Guests typically lose access within one hour after external sharing is restricted or disabled.",
+      "claim": "Guests typically lose access within one hour after external sharing is restricted or turned off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "If you restrict or turn off external sharing, guests typically lose access within one hour of the change.",
@@ -664,10 +708,10 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Risks and limits: Shortening Anyone link expiry changes existing links",
+      "n": 63,
+      "where": "Risks and limits: Shortening Anyone link expiry",
       "type": "behaviour",
-      "claim": "Existing Anyone links take a new expiration limit when it is shorter than their current expiration.",
+      "claim": "Existing Anyone links take a new expiration setting when it is shorter than their current expiration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "If you change the expiration time, existing links keep their current expiration time if the new setting is longer, or update to the new setting if the new setting is shorter.",
@@ -675,21 +719,21 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Risks and limits: Shortening Anyone link expiry changes existing links",
+      "n": 64,
+      "where": "Risks and limits: Shortening Anyone link expiry",
       "type": "behaviour",
-      "claim": "Lengthening the Anyone-link expiration limit does not extend existing links.",
+      "claim": "Lengthening the Anyone link expiration setting does not extend existing links' expiration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-      "quote": "existing links keep their current expiration time if the new setting is longer",
+      "quote": "If you change the expiration time, existing links keep their current expiration time if the new setting is longer, or update to the new setting if the new setting is shorter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
+      "n": 65,
       "where": "Risks and limits: File requests depend on Anyone links",
       "type": "applicability",
-      "claim": "File requests require OneDrive sharing to be set to Anyone.",
+      "claim": "File requests require OneDrive to be set to Anyone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "File requests requires that OneDrive be set to Anyone and edit permissions for Anyone links be enabled.",
@@ -697,9 +741,9 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 66,
       "where": "Risks and limits: File requests depend on Anyone links",
-      "type": "behaviour",
+      "type": "applicability",
       "claim": "File requests require folder link permissions of View, edit, and upload or View and Upload.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
@@ -708,7 +752,7 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 67,
       "where": "Risks and limits: File requests depend on Anyone links",
       "type": "behaviour",
       "claim": "OneDrive sharing levels other than Anyone disable file requests.",
@@ -719,21 +763,54 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 68,
+      "where": "Risks and limits: Domain lists have a ceiling",
+      "type": "applicability",
+      "claim": "Microsoft Entra allowed or blocked domains always affect SharePoint and OneDrive site sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+      "quote": "Allowed or blocked domains in Microsoft Entra ID also affect SharePoint and OneDrive site sharing (always) and file and folder sharing (if Azure B2B collaboration is enabled).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Risks and limits: Domain lists have a ceiling",
+      "type": "applicability",
+      "claim": "Microsoft Entra domain restrictions affect file and folder sharing when Microsoft Entra B2B integration is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+      "quote": "Allowed or blocked domains in Microsoft Entra ID also affect SharePoint and OneDrive site sharing (always) and file and folder sharing (if Azure B2B collaboration is enabled).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
       "where": "Risks and limits: Organisation-level changes break site links",
       "type": "behaviour",
-      "claim": "Turning off organisation-level external sharing stops a site's shared links until external sharing is restored.",
+      "claim": "Turning off organisation-level external sharing stops shared links on a site that allowed external sharing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/change-external-sharing-site",
-      "quote": "external sharing becomes unavailable at the site level and any shared links stop working. If you turn it back on for the organization, the site sharing setting returns to what it was before and the shared links resume working.",
+      "quote": "If you enable external sharing for a site and later turn it off for your organization, external sharing becomes unavailable at the site level and any shared links stop working.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 71,
+      "where": "Risks and limits: Organisation-level changes break site links",
+      "type": "behaviour",
+      "claim": "Those shared links resume working when organisation-level external sharing is turned back on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/change-external-sharing-site",
+      "quote": "If you turn it back on for the organization, the site sharing setting returns to what it was before and the shared links resume working.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
       "where": "Risks and limits: Guests can reshare only with full control",
       "type": "default",
-      "claim": "By default, guests need full control permission to share items externally.",
+      "claim": "By default guests must have full control permission to share items externally.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "Allow guests to share items they don't own | By default, guests must have full control permission to share items externally.",
@@ -741,10 +818,10 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 73,
       "where": "Risks and limits: Guests can reshare only with full control",
       "type": "behaviour",
-      "claim": "Allow guests to share items they don't own changes the default restriction on guest resharing.",
+      "claim": "Allow guests to share items they don't own changes the default restriction on guests resharing externally.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "Allow guests to share items they don't own | By default, guests must have full control permission to share items externally.",
@@ -752,7 +829,7 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 74,
       "where": "Governance controls",
       "type": "role",
       "claim": "Set-SPOTenant requires a SharePoint Online administrator.",
@@ -763,10 +840,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 75,
       "where": "Governance controls",
-      "type": "applicability",
-      "claim": "External sharing restrictions do not stop internal oversharing through organisation-wide links.",
+      "type": "behaviour",
+      "claim": "External sharing restrictions do not prevent internal oversharing through Only people in your organization links.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "Only people in your organization | If links are forwarded, they work for anyone in the organization. This option is best if your organization shares broadly internally and rarely shares externally.",
@@ -774,32 +851,10 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 76,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "AnonymousLinkCreated is recorded as a sharing audit event.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-sharing",
-      "quote": "AnonymousLinkCreated: An anonymous link (also called an \"Anyone\" link) is created for a resource.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "SharingSet is a recorded sharing audit event.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-sharing",
-      "quote": "Logs a SharingSet event. This event has a friendly name of \"Shared file, folder, or site\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "Sharing events can be found in Microsoft Purview Audit under Sharing and access request activities.",
+      "claim": "Sharing events can be searched under Sharing and access request activities in Microsoft Purview Audit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-sharing",
       "quote": "Sign in to the Microsoft Purview portal. Select the Audit solution card. On the Search page and under Activities - friendly names, select Sharing and access request activities to search for sharing-related events.",
@@ -807,128 +862,106 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Open questions: new sharing surfaces",
-      "type": "absence",
-      "claim": "Microsoft does not state whether links created from Copilot Notebooks always follow a site's default link type.",
+      "n": 77,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "AnonymousLinkCreated is a sharing audit event.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Notebooks default sharing link. Read https://learn.microsoft.com/microsoft-365/loop/cpcn-permission and change-default-sharing-link; notebook sharing is described, but inheritance of a site's default link type is not stated.",
+      "source": "https://learn.microsoft.com/purview/audit-log-sharing",
+      "quote": "AnonymousLinkCreated: An anonymous link (also called an \"Anyone\" link) is created for a resource.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Open questions: new sharing surfaces",
-      "type": "absence",
-      "claim": "Microsoft does not state whether links created from Outlook for Android always follow a site's default link type.",
+      "n": 78,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "SharingSet is a sharing audit event under Sharing and access request activities.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook for Android default sharing; Outlook Android sharing links default link type SharePoint. Read change-default-sharing-link and shareable-links-functionality search excerpts; no Android-specific guarantee of site-default inheritance found.",
+      "source": "https://learn.microsoft.com/purview/audit-log-sharing",
+      "quote": "Logs a SharingSet event. This event has a friendly name of \"Shared file, folder, or site\" and appears under Sharing and access request activities in the activities picker of the audit log search tool.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
+      "n": 79,
+      "where": "Open questions: new sharing surfaces",
+      "type": "absence",
+      "claim": "Microsoft does not state for each new sharing surface whether links always use the site's default link type.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Notebooks Outlook Android sharing links SharePoint site default sharing link type; Outlook for Android sharing default link. Opened change-default-sharing-link, cpcn-permission and Shareable links in Outlook; none guarantees the default for each named surface.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
       "where": "sources",
       "type": "behaviour",
-      "claim": "Additional Microsoft documentation supplies qualifications and context for the page's default-link guidance.",
+      "claim": "Additional Microsoft documentation supplies the link-sharing definition, default-link qualifications and context for the open question.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/change-default-sharing-link",
       "quote": "The default sharing link setting applies only to libraries that use the new experience.This setting doesn't affect Outlook Web App, Outlook 2016, or Office clients prior to Office 2016.",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/sharepoint/change-default-sharing-link to sources for the alternative site route, channel-site exception and client qualifications, and https://learn.microsoft.com/microsoft-365/loop/cpcn-permission for the notebook-sharing documentation examined for the open question."
-    },
-    {
-      "n": 75,
-      "where": "What it is: Two levels of setting; Governance controls",
-      "type": "role",
-      "claim": "Changing a site's sharing settings requires at least the SharePoint Administrator role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/change-external-sharing-site",
-      "quote": "You must be at least a SharePoint Administrator in Microsoft 365 to change the sharing settings for a site.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "Risks and limits: Domain lists have a ceiling",
-      "type": "applicability",
-      "claim": "Entra allowed or blocked domains affect file and folder sharing when Entra B2B integration is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-      "quote": "Allowed or blocked domains in Microsoft Entra ID also affect SharePoint and OneDrive site sharing (always) and file and folder sharing (if Azure B2B collaboration is enabled).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Entra external collaboration settings determine who can invite guests for file and folder sharing when Entra B2B integration is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-      "quote": "Microsoft Entra external collaboration settings determine who can invite guests in your organization for site sharing (always) and file and folder sharing (if Azure B2B collaboration is enabled).",
-      "severity": null,
-      "fix": null
+      "fix": "Add https://learn.microsoft.com/sharepoint/change-default-sharing-link to sources for the link-sharing definition, alternative site route, channel-site exception and client qualifications. Add https://learn.microsoft.com/microsoft-365/loop/cpcn-permission and https://learn.microsoft.com/microsoft-365-apps/outlook/email-management/shareable-links-functionality for the documentation examined for the new-surfaces open question."
     }
   ],
   "precheck": {
-    "at": "2026-12-19T05:46:37.624Z",
+    "at": "2026-12-27T07:27:42.091Z",
     "summary": {
       "links": 12,
-      "unreachable": 11,
+      "unreachable": 0,
       "uiPaths": 6,
-      "uiPathsWithMissingWords": 6,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 6,
-      "apiCallsNotOnPage": 6,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/change-external-sharing-site",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/manage-security-groups",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/collaboration-options",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/external-sharing-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-sharing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
@@ -937,13 +970,13 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -952,85 +985,73 @@
         "side": "ui",
         "governs": "Organisation-level external sharing level for SharePoint and OneDrive",
         "docs": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Policies",
           "Sharing",
           "External sharing"
         ],
-        "missing": [
-          "Policies",
-          "Sharing",
-          "External sharing"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Organisation-level external sharing level for SharePoint and OneDrive",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-SPOTenant",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "External sharing level for one site",
         "docs": "https://learn.microsoft.com/sharepoint/change-external-sharing-site",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Active sites",
           "Settings",
           "More sharing settings"
         ],
-        "missing": [
-          "Active sites",
-          "Settings",
-          "More sharing settings"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "External sharing level for one site",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-SPOSite",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Link type selected by default when a user creates a sharing link",
         "docs": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Policies",
           "Sharing",
           "File and folder links"
         ],
-        "missing": [
-          "Policies",
-          "Sharing",
-          "File and folder links"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Link type selected by default when a user creates a sharing link",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-SPOTenant",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Maximum number of days before Anyone links expire",
         "docs": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Policies",
           "Sharing",
@@ -1038,10 +1059,7 @@
           "Link expiration"
         ],
         "missing": [
-          "Policies",
-          "Sharing",
-          "Advanced settings for Anyone links",
-          "Link expiration"
+          "Advanced settings for Anyone links"
         ]
       },
       {
@@ -1049,65 +1067,55 @@
         "side": "api",
         "governs": "Maximum number of days before Anyone links expire",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-SPOTenant",
-        "found": false
+        "found": true
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Domains users may or may not share with externally",
         "docs": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Policies",
           "Sharing",
           "More external sharing settings",
           "Limit external sharing by domain"
         ],
-        "missing": [
-          "Policies",
-          "Sharing",
-          "More external sharing settings",
-          "Limit external sharing by domain"
-        ]
+        "missing": []
       },
       {
         "index": 4,
         "side": "api",
         "governs": "Domains users may or may not share with externally",
         "docs": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-SPOTenant",
-        "found": false
+        "found": true
       },
       {
         "index": 5,
         "side": "ui",
         "governs": "Which users can share externally, by security group",
         "docs": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Policies",
           "Sharing",
           "More external sharing settings",
           "Allow only users in specific security groups to share externally"
         ],
-        "missing": [
-          "Policies",
-          "Sharing",
-          "More external sharing settings",
-          "Allow only users in specific security groups to share externally"
-        ]
+        "missing": []
       },
       {
         "index": 5,
         "side": "api",
         "governs": "Which users can share externally, by security group",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-SPOTenant",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1127,6 +1135,12 @@
     },
     {
       "date": "2026-12-15",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-19",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

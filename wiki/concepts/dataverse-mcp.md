@@ -125,14 +125,16 @@ changes:
     note: "Corrected the custom-client admin path to Advanced Settings > Allowed MCP Clients > New > Is Enabled, and noted that the client setup guide labels the environment switch '(GA version)'."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 92 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 91
+  claims: 92
+  confirmed: 92
   unconfirmed: 0
   contradicted: 0
   attempts: 0

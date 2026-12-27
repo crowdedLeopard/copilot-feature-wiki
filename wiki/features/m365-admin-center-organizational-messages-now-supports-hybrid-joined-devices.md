@@ -99,15 +99,17 @@ changes:
     note: "Corrected the licences for advanced and custom messages to include E7 alongside E3 and E5, reworded the admin-time cost sentence, and added the Manage admin roles pane to the role-assignment path."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -206,8 +208,8 @@ cost: Low. The Learn page names no meter or charge for organizational messages; 
 impact: Low. Admins notice first, because they author and target messages; end users see something only when a message is scheduled for them on a Windows device.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: row 1 / admin-path: The printed Intune path reaches Enable delivery of organizational messages (User) in the settings catalog. | Found: Under Platform, select Windows 10 and later. Under Profile type, select Settings catalog. Select Create. In the Configuration settings page, select + Add settings. Under Browse by category, select Experience from the list of categories. | Fix: Use 'Devices > Manage devices > Configuration > Policies > Create > New Policy > Create a profile > Platform > Windows 10 and later > Profile type > Settings catalog > Create > Configuration settings > Add settings > Settings picker > Browse by category > Experience > Settings name > Enable delivery of organizational messages (User)' in controls[0].ui.path and the rendered table. The omitted items are documented pane or section headings, not missing choices; keep the existing note directing the reader to set Allow in Configuration settings. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365
+- [supported, minor] controls[0].ui; Governance controls: row 1 / admin-path: The printed Intune settings-catalog path reaches Enable delivery of organizational messages (User). | Found: Under Platform, select Windows 10 and later. Under Profile type, select Settings catalog. Select Create. In the Configuration settings page, select + Add settings. Under Browse by category, select Experience from the list of categories. | Fix: Set controls[0].ui.path and the rendered row to 'Devices > Manage devices > Configuration > Policies > Create > New Policy > Create a profile > Platform > Windows 10 and later > Profile type > Settings catalog > Create > Configuration settings > Add settings > Settings picker > Browse by category > Experience > Settings name > Enable delivery of organizational messages (User)'. These additional items are documented pane or section headings, not missing choices. Keep the existing note directing the reader to set Allow in Configuration settings. Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365
 -->

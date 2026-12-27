@@ -158,14 +158,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 130 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 122 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 130 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 122
-  confirmed: 122
+  claims: 130
+  confirmed: 130
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -252,9 +254,10 @@ Administrator-installed plugins can't be removed by target users, who can only t
 - The Cowork page words availability as available to all users, specific users or groups, or Block, while the Agent 365 page words it as All users, No users or Specific users and groups. Which labels does the current portal show?
 - When will the Package Management block and update calls leave beta and gain application permissions?
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table; What to check / admin-path: Tenant user access is managed in Microsoft 365 admin center > Agents > Settings > User access. | Found: Select **Agents** > **Settings** > **User access** to manage your organization's agents and plugins. Select who can access agents and plugins within your organization. | Fix: Extend controls[1].ui.path and the corresponding rendered table path to 'Agents > Settings > User access > access option'. Retain the note naming All users, No users and Specific users or groups. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings
-- [supported, minor] Governance controls: restricted-plugin discovery / behaviour: The Agent 365 management page says restricted plugins remain discoverable. | Found: If a plugin is restricted by organization-level availability settings or by its user availability configuration, users can still discover the plugin in the Copilot channel. | Fix: After this sentence add: 'The Agent settings page instead says disabling a non-Microsoft publisher category hides those plugins from the Agent store; the plugin management page's FAQ also says clearing certified external publishers prevents discovery.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#agent-and-plugin-access and https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers#frequently-asked-questions. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
+- [supported, minor] controls[1].ui / admin-path: Tenant user access is managed in Microsoft 365 admin center > Agents > Settings > User access. | Found: Select Agents > Settings > User access to manage your organization's agents and plugins. Select who can access agents and plugins within your organization. | Fix: Extend controls[1].ui.path and the rendered table path to 'Agents > Settings > User access > access option'. Retain the note listing All users, No users and Specific users or groups. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings
+- [supported, minor] Governance controls: layered availability / behaviour: An allowed publisher category does not replace the plugin's individual user scope. | Found: An allowed publisher category doesn't replace the individual plugin's user scope. | Fix: Add https://learn.microsoft.com/plugins/deploy-plugin to sources; it explicitly supports the statement that publisher-category allowance does not replace individual user scope. | Source: https://learn.microsoft.com/plugins/deploy-plugin#choose-the-distribution-method
+- [supported, minor] Governance controls: restricted-plugin discovery / behaviour: The Agent 365 management page says restricted plugins remain discoverable. | Found: If a plugin is restricted by organization-level availability settings or by its user availability configuration, users can still discover the plugin in the Copilot channel. | Fix: After this statement add: 'The Agent settings page instead says disabling a non-Microsoft publisher category hides those plugins from the Agent store; the plugin management page's FAQ also says clearing certified external publishers prevents discovery.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#agent-and-plugin-access and https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers#frequently-asked-questions. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
 -->

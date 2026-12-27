@@ -113,14 +113,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 129 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 151 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 157 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 151
-  confirmed: 151
+  claims: 157
+  confirmed: 157
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -206,9 +208,10 @@ The keys live in Azure, so the organisation also pays for Azure Key Vault or Man
 - How long does a multi-workload DEP take to finish encrypting existing Exchange data after assignment? Not yet documented.
 - Which eDiscovery data, such as review sets and exports, falls under a Customer Key DEP today, and which DEP type governs it?
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: DEP table, Multiple workloads / applicability: A multi-workload DEP covers Windows 365 Enterprise Cloud PCs. | Found: **Windows 365 Cloud PCs** (Enterprise), including Frontline Dedicated and Shared modes | Fix: Add: 'Microsoft's service-encryption page describes Windows 365 Customer Key support as generally available, while its Encryption in the Microsoft cloud overview still labels it public preview.' Link the two descriptions at https://learn.microsoft.com/purview/microsoft-365-service-encryption and https://learn.microsoft.com/purview/office-365-encryption-in-the-microsoft-cloud-overview. | Source: https://learn.microsoft.com/purview/customer-key-overview
-- [supported, minor] Cost and licensing: Azure costs / cost: The organisation pays Azure charges for the Key Vault or Managed HSM resources holding its keys. | Found: Azure Key Vault Managed HSM, Azure Cloud HSM, and Azure Payment HSM don't charge on a transactional basis. Instead, they're always-on devices that bill at a fixed hourly rate. | Fix: Add https://learn.microsoft.com/azure/security/fundamentals/key-management to sources for Managed HSM charges. The changed page still supports the claim; it distinguishes fixed hourly Managed HSM billing from transactional Key Vault billing. | Source: https://learn.microsoft.com/azure/security/fundamentals/key-management
+- [supported, minor] What it is: DEP table, Multiple workloads; controls[1].governs / applicability: The multi-workload DEP covers Windows 365 Enterprise Cloud PCs. | Found: Windows 365 Cloud PCs (Enterprise), including Frontline Dedicated and Shared modes | Fix: Add: 'Microsoft's service-encryption page describes Windows 365 Customer Key support as generally available, while its Encryption in the Microsoft cloud overview still labels it public preview.' Cite https://learn.microsoft.com/purview/microsoft-365-service-encryption and https://learn.microsoft.com/purview/office-365-encryption-in-the-microsoft-cloud-overview. | Source: https://learn.microsoft.com/purview/customer-key-overview
+- [supported, minor] Cost and licensing: Azure / cost: Managed HSM resources used for Customer Key incur Azure costs. | Found: Azure Key Vault Managed HSM, Azure Cloud HSM, and Azure Payment HSM don't charge on a transactional basis. Instead, they're always-on devices that bill at a fixed hourly rate. | Fix: Add https://learn.microsoft.com/azure/security/fundamentals/key-management to sources for the Managed HSM cost statement. | Source: https://learn.microsoft.com/azure/security/fundamentals/key-management
+- [supported, minor] Risks and limits: Old key versions / behaviour: Microsoft says not to delete or disable any key version currently or formerly associated with an Exchange, multi-workload or SharePoint DEP. | Found: Do not delete or disable any keys, including older versions, that are or were associated with Exchange, Multi-workload, or SharePoint encryption policies. | Fix: Add: 'The same rolling guide gives different advice in its key-replacement section: wait 24 hours before disabling old keys, then an additional 24-48 hours before purging.' Cite https://learn.microsoft.com/purview/customer-key-availability-key-roll#method-2-replace-keys-with-newly-generated-keys. | Source: https://learn.microsoft.com/purview/customer-key-availability-key-roll
 -->

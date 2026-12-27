@@ -95,14 +95,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 104
-  confirmed: 104
+  claims: 100
+  confirmed: 100
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -183,8 +185,8 @@ Assignment filters narrow an assignment by device properties; Microsoft's filter
 - When will the configurationPolicies endpoints used for catalog policies be published in Microsoft Graph v1.0?
 - How does Intune choose the value a device keeps when two catalog policies conflict on a setting?
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: configured feature's own plan / licensing: A feature configured by a catalog setting may need a higher plan of its own. | Found: Personal Data Encryption license entitlements are granted by the following licenses: ... Windows Enterprise E3 ... Windows Enterprise E5 ... Windows Education A3 ... Windows Education A5 | Fix: Add https://learn.microsoft.com/windows/security/operating-system-security/data-protection/personal-data-encryption/ and https://learn.microsoft.com/windows/security/operating-system-security/data-protection/personal-data-encryption/configure to sources. Together they establish the feature-specific Windows licensing requirement and its settings catalog configuration; the cited Intune licensing page alone does not. No new example or control row is needed. | Source: https://learn.microsoft.com/windows/security/operating-system-security/data-protection/personal-data-encryption/
+- [supported, minor] Cost and licensing: configured feature's own plan / licensing: A feature configured by a catalog setting may require a higher plan of its own. | Found: Personal Data Encryption license entitlements are granted by the following licenses: Windows Enterprise E3 | Windows Enterprise E5 | Windows Education A3 | Windows Education A5 | Fix: Add https://learn.microsoft.com/windows/security/operating-system-security/data-protection/personal-data-encryption/ and https://learn.microsoft.com/windows/security/operating-system-security/data-protection/personal-data-encryption/configure to sources: together they support feature-specific licensing and catalog configuration. Also add https://learn.microsoft.com/intune/device-configuration/assign-device-profile for assignment to user or device groups. Keep the existing claims unchanged; no example or new control row is needed. | Source: https://learn.microsoft.com/windows/security/operating-system-security/data-protection/personal-data-encryption/
 -->
