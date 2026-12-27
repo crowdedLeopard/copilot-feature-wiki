@@ -79,15 +79,17 @@ changes:
     note: "Corrected after verification: the maker path now starts with choosing the environment, as the app editing steps on Learn give it; status updated to Launched to match the roadmap record."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0

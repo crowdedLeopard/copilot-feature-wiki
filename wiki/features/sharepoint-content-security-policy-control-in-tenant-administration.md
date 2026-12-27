@@ -109,15 +109,17 @@ changes:
     note: "Set the default state to Not stated, removed the unsupported Add-ins exemption and csp=enforce/csp=report URL switches, replaced the testing guidance, narrowed the Get-SPOTenant read-back to the resync and attributed the 2026 enforcement dates to the Set-SPOTenant reference."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 82
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -216,8 +218,8 @@ cost: Low. The setting sits in the SharePoint admin center and SharePoint Online
 impact: Medium. Owners and developers of custom SharePoint Framework solutions and Script Editor web parts notice, as do users of the modern pages those solutions run on.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: first sentence / command: Enforcement and resync have documented SharePoint Online Management Shell operations, attributed together here to the CSP page. | Found: ### -ContentSecurityPolicyEnforcement Controls whether content security policy is enabled. ### -ResyncContentSecurityPolicyConfigurationEntries When set to `True`, forces a sync of **Content Security Policy** sources | Fix: Replace the opening clause with: 'Enforcement is documented in the Set-SPOTenant reference, and the CSP page documents the resync through SharePoint Online Management Shell'. Keep the existing trusted-list clause. The CSP article read in this run documents resync but not the enforcement command; https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant documents enforcement. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant
+- [supported, minor] Governance controls: opening sentence / command: Enforcement and resync have SharePoint Online Management Shell controls, attributed together here to the CSP article. | Found: ### -ContentSecurityPolicyEnforcement Controls whether content security policy is enabled. ### -ResyncContentSecurityPolicyConfigurationEntries When set to `True`, forces a sync of **Content Security Policy** sources | Fix: Replace the opening sentence with: 'Enforcement is documented in the Set-SPOTenant reference, and the CSP page documents the resync through SharePoint Online Management Shell; the trusted list is managed in the admin centre or with the Get-SPOContentSecurityPolicy, Add-SPOContentSecurityPolicy and Remove-SPOContentSecurityPolicy cmdlets.' The enforcement reference is https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant
 -->

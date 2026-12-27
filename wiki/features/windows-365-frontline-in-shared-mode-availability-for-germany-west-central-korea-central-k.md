@@ -104,17 +104,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
   hash: "6a237d0532eb0d1c97c7ef2eb4b21b3b"
 ---
@@ -208,9 +210,9 @@ cost: Low. Shared mode runs on the Windows 365 Flex licences a tenant already bu
 impact: Low. Endpoint administrators notice it, and frontline users notice it only when they are moved to a shared Cloud PC provisioned in Germany West Central or Korea Central.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Intune admin center creation route reaches the Shared-mode Region setting. | Found: Choose a **License type**: - **Enterprise**: Provision Cloud PCs for Windows 365 Enterprise. - **Windows 365 Flex**: Provision Cloud PCs for [Windows 365 Flex](introduction-windows-365-flex). | Fix: Include the intermediate field headings in controls[0].ui.path and the rendered row: 'Devices > Provision Cloud PCs > Provisioning policies > Create policy > General > Experience type > Access a full Cloud PC desktop > License type > Windows 365 Flex > Windows 365 Flex type > Shared > Join type > Microsoft Entra Join > Network > Microsoft hosted network > Geography > Region'. The choices already printed are correct; https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy supplies the omitted headings. | Source: https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist asks administrators to check user licence assignments, but that control has no table row. | Found: Check that every member of the target Entra group holds Windows Enterprise, Microsoft Intune and Microsoft Entra ID P1 licences. / Table rows: Azure region in which a policy's Shared-mode Cloud PCs are provisioned; Which Entra groups a provisioning policy is assigned to. | Fix: Remove the Before rollout bullet 'Check that every member of the target Entra group holds Windows Enterprise, Microsoft Intune and Microsoft Entra ID P1 licences.' Its licence requirements are already stated in Cost and licensing; no new control row is requested.
+- [supported, minor] controls[0].ui; Governance controls table; What's changing / admin-path: The printed Intune policy-creation route reaches the Shared-mode Geography and Region settings. | Found: Microsoft hosted network: Select a Geography where you want your Cloud PCs provisioned. Then, for Region, you can select: A specific region: This option makes sure that your Cloud PCs are only provisioned in the region that you choose. | Fix: Include the omitted field headings in controls[0].ui.path and its rendered row: 'Devices > Provision Cloud PCs > Provisioning policies > Create policy > General > Experience type > Access a full Cloud PC desktop > License type > Windows 365 Flex > Windows 365 Flex type > Shared > Join type > Microsoft Entra Join > Network > Microsoft hosted network > Geography > Region'. The cited creation guide documents these headings; the existing choices are correct. | Source: https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The assignment route reaches Select groups after the General choices explicitly cross-referenced in the row note. | Found: On the Image page, for Image type, select one of the following options: Gallery image: Choose Select > select an image from the gallery > Select. On the Assignments page, choose Select groups > choose the groups you want this policy assigned to > Select. | Fix: Make controls[1].ui.path and its rendered row self-contained instead of relying on the note for General choices: 'Devices > Provision Cloud PCs > Provisioning policies > Create policy > General > Experience type > Access a full Cloud PC desktop > License type > Windows 365 Flex > Windows 365 Flex type > Shared > Join type > Microsoft Entra Join > Network > Microsoft hosted network > Geography > Region > Image > Image type > Gallery image > Select > image > Select > Configuration > Windows settings > Language & Region > Scope tags > Assignments > Select groups'. The cited guide supplies the General choices and image-selection steps. | Source: https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy
 -->

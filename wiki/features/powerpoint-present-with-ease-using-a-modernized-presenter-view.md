@@ -57,15 +57,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 52
+  confirmed: 51
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -159,9 +161,10 @@ cost: Low. No separate licence or meter is published for this feature; the cost 
 impact: Medium. People who present with Presenter View in PowerPoint for Mac will see presenter tools, slide navigation and the timer in a new place, and Microsoft has not stated whether they can keep the old layout.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / behaviour: Delaying an Office for Mac app update also delays the other changes bundled in it. | Found: Individual security updates or other updates can't be downloaded and installed. Instead, Microsoft provides a new app bundle of an app, such as Word, that includes all the updates. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/mac/deploy-updates-for-office-for-mac to sources with the title 'Deploy updates for Office for Mac' to support the update-bundling sentence. | Source: https://learn.microsoft.com/microsoft-365-apps/mac/deploy-updates-for-office-for-mac
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist asks readers to take stock of Office update delivery without a corresponding controls-table row. | Found: Confirm how your Macs receive Office updates (Microsoft AutoUpdate or your own deployment tools). The table's only row is Switch for the modernised Presenter View in PowerPoint for Mac. | Fix: Remove the Before rollout bullet beginning 'Confirm how your Macs receive Office updates': update delivery has no controls-table row. Do not add a row as part of this correction.
+- [supported, minor] What's changing; Scope: Platform / record: Microsoft also lists a modernized Presenter View under roadmap item 577178. | Found: "id": 577178; "title": "PowerPoint: Present with ease using a modernized Presenter View" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=577178 to sources with the title 'Microsoft 365 Roadmap item 577178' to support the statements about the separate Desktop listing.
+- [supported, minor] Governance controls: final sentence / behaviour: Delaying an Office for Mac app update also delays the other changes bundled in that update. | Found: Individual security updates or other updates can't be downloaded and installed. Instead, Microsoft provides a new app bundle of an app, such as Word, that includes all the updates. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/mac/deploy-updates-for-office-for-mac to sources with the title 'Deploy updates for Office for Mac' to support the update-bundling sentence. | Source: https://learn.microsoft.com/microsoft-365-apps/mac/deploy-updates-for-office-for-mac
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist asks readers to take stock of Office update delivery without a corresponding controls-table row. | Found: Confirm how your Macs receive Office updates (Microsoft AutoUpdate or your own deployment tools). The table's only row is Switch for the modernised Presenter View in PowerPoint for Mac. | Fix: Remove the Before rollout bullet beginning 'Confirm how your Macs receive Office updates': update delivery has no controls-table row. Do not add a row as part of this correction.
 -->

@@ -89,15 +89,17 @@ changes:
     note: "Corrected: targeting a post is now said not to change its access permissions; removed the claims that audience membership is managed outside SharePoint and that a targeted group is reached in full; dropped checklist steps that had no control row."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -195,9 +197,9 @@ cost: Low. News, organisation news and audience targeting are listed as SharePoi
 impact: Medium. Corporate communicators on organisation news sites decide who is notified, and the people in the groups they pick may receive notifications for sites they have never followed.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support / admin-path: Users can toggle SharePoint notification types under Teams Settings > Notifications and activity > SharePoint. | Found: On Teams desktop and web, specific notification types can be selectively enabled or disabled under Settings > Notifications and activity > SharePoint. These settings are respected on Teams mobile as well. | Fix: Replace the sentence with: 'On Teams desktop and web, the SharePoint app documentation gives Settings > Notifications and activity > SharePoint; Microsoft's troubleshooting page instead gives Settings > Notifications and activity > Apps > Viva Connections. Both say these settings are respected on mobile.' Cite https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications alongside the existing source. | Source: https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-news-notifications
-- [supported, minor] Scope: Who uses it / role: People with permission to create pages on a site can author news posts there. | Found: If you're a site member with edit permissions, you can add pages. ... News: Converts this page to a News post on your site. | Fix: Cite https://support.microsoft.com/office/create-and-use-modern-pages-on-a-sharepoint-site-b3d46deb-27a6-4b1e-87b8-df851e503dec for this sentence. The cited Distribute corporate news URL now returns Microsoft Viva overview rather than the author-permissions guidance. | Source: https://support.microsoft.com/office/create-and-use-modern-pages-on-a-sharepoint-site-b3d46deb-27a6-4b1e-87b8-df851e503dec
+- [supported, minor] Risk assessment: Change & support / admin-path: Users can toggle SharePoint notification types in Teams under Settings > Notifications and activity > SharePoint. | Found: On Teams desktop and web, specific notification types can be selectively enabled or disabled under Settings > Notifications and activity > SharePoint. These settings are respected on Teams mobile as well. | Fix: Replace the sentence with: 'On Teams desktop and web, the SharePoint app documentation gives Settings > Notifications and activity > SharePoint; Microsoft's troubleshooting page instead gives Settings > Notifications and activity > Apps > Viva Connections. Both say these settings are respected on mobile.' Add https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications to sources. | Source: https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-news-notifications
+- [supported, minor] Scope: Who uses it / role: People with permission to create pages on a site can author news posts there. | Found: If you're a site member with edit permissions, you can add pages. If you can't add a page, your administrator might have turned off this ability. ... News: Converts this page to a News post on your site. | Fix: Add https://support.microsoft.com/office/create-and-use-modern-pages-on-a-sharepoint-site-b3d46deb-27a6-4b1e-87b8-df851e503dec to sources for this sentence. The cited Distribute corporate news URL redirects to Microsoft Viva overview and does not support author permissions. | Source: https://support.microsoft.com/office/create-and-use-modern-pages-on-a-sharepoint-site-b3d46deb-27a6-4b1e-87b8-df851e503dec
 -->

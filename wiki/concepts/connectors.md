@@ -147,14 +147,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 92
+  claims: 98
+  confirmed: 98
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -244,10 +246,10 @@ To see what exists, `Get-AdminPowerAppConnection` returns connections from all e
 - When will individual triggers be configurable in the Power Platform admin center? Microsoft says support is planned; today it is PowerShell only.
 - Which maker portals already enforce advanced connector policies at design time, and when does ACP reach general availability for each?
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risks and limits: HTTP classification; What to check: HTTP / behaviour: HTTP connector grouping can prevent child flows running in an environment or tenant. | Found: the grouping that admins choose for HTTP connectors in a data policy might affect the ability to run child flows in that environment or tenant. | Fix: Keep the warning and add: 'Microsoft documentation differs: the Power Automate DLP enforcement change list describes a change to stop blocking child flows merely because HTTP is blocked, alongside full child-flow enforcement listed for March 2023.' Cite https://learn.microsoft.com/power-automate/prevent-data-loss#dlp-enforcement-change-list. | Source: https://learn.microsoft.com/power-platform/admin/dlp-connector-classification
-- [supported, minor] controls[2].note; Open questions: triggers / availability: Individual triggers can currently be configured only through PowerShell, with admin-center support planned. | Found: Support for allowing and blocking individual triggers is currently available only via PowerShell. Support is planned for the Power Platform admin center in the future. | Fix: Qualify the note and open question: 'The connector action control article says individual triggers are PowerShell-only, with admin-center support planned. However, the Power Automate DLP enforcement change list says triggers and internal actions are listed in the admin center, with full enforcement dated February 10, 2025.' Cite https://learn.microsoft.com/power-automate/prevent-data-loss#dlp-enforcement-change-list; do not infer a configuration path. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
-- [supported, minor] Governance controls: ACP modes / applicability: Action control and endpoint filtering remain classic data policy features. | Found: data policies can achieve action control and endpoint filtering until such time as those features are native to ACP. | Fix: Replace the sentence with: 'Endpoint filtering remains a classic data policy feature. The ACP article's mixed-mode section also refers to action control as a classic feature, but its supported-connector table documents full connector- and action-level control for certified connectors in ACP.' Keep the existing advanced connector policies source. | Source: https://learn.microsoft.com/power-platform/admin/advanced-connector-policies
+- [supported, minor] Risks and limits: HTTP classification; What to check: HTTP / behaviour: The HTTP connector's data group can prevent child flows running in the environment or tenant. | Found: The grouping that admins choose for HTTP connectors in a data policy might affect the ability to run child flows in that environment or tenant. | Fix: Keep the warning and add: 'Microsoft documentation differs: the Power Automate DLP enforcement change list describes a change to no longer block child flows when HTTP is blocked, alongside full child-flow enforcement listed for March 2023.' Cite https://learn.microsoft.com/power-automate/prevent-data-loss#dlp-enforcement-change-list. | Source: https://learn.microsoft.com/power-platform/admin/dlp-connector-classification
+- [supported, minor] controls[2].note; Open questions: triggers / availability: Individual triggers are currently configurable only through PowerShell, with admin-center support planned. | Found: Support for allowing and blocking individual triggers is currently available only via PowerShell. Support is planned for the Power Platform admin center in the future. | Fix: Replace the note's trigger sentence and qualify the open question with: 'The connector action control article says individual triggers are PowerShell-only, with admin-center support planned. However, the Power Automate DLP enforcement change list says triggers and internal actions are listed in the admin center, with full enforcement dated February 10, 2025.' Cite https://learn.microsoft.com/power-automate/prevent-data-loss#dlp-enforcement-change-list; do not infer a configuration path. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
+- [supported, minor] Governance controls: classic features / applicability: Action control remains a classic data policy feature. | Found: This approach allows you to complement configurations so that data policies can achieve action control and endpoint filtering until such time as those features are native to ACP. | Fix: Replace the sentence with: 'Endpoint filtering remains a classic data policy feature. The ACP article's mixed-mode section also refers to action control as a classic feature, but its supported-connector table documents full connector- and action-level control for certified connectors in ACP.' Keep the existing advanced connector policies source. | Source: https://learn.microsoft.com/power-platform/admin/advanced-connector-policies
 -->

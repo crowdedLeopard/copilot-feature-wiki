@@ -95,15 +95,17 @@ changes:
     note: "Corrected the data policy row: the PowerShell call is now Add-ConnectorsToPolicy, which classifies connectors in a policy, and the row note states the policy's scope over Power Apps apps."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 81
+  confirmed: 81
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -206,8 +208,8 @@ cost: Variable. The general Power Apps per-app pay-as-you-go meter can apply whe
 impact: Low. Makers who start an app from a SharePoint or Lists list will notice the new screens; other users see a change only when a maker publishes an app built from the template.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Power Platform admin center > Security > Settings > Data and privacy > Data policy reaches the data policy list for governing connector combinations. | Found: Select Security in the navigation pane. ... under Settings, select Data and privacy. ... select the Data policy section. ... From the list of data policies, select a policy, and then select Edit Policy. | Fix: The path stops on the correct policy-list page. Extend controls[0].ui.path and the matching table text to 'Security > Settings > Data and privacy > Data policy > policy > Edit Policy > Pre-built connectors > connector > Move to Business', following https://learn.microsoft.com/power-platform/admin/prevent-data-loss. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Power Platform admin center > Security > Settings > Data and privacy > Data policy reaches the data policy list. | Found: Select Security in the navigation pane. ... under Settings, select Data and privacy. ... select the Data policy section. ... From the list of data policies, select a policy, and then select Edit Policy. | Fix: Extend controls[0].ui.path and the matching table path to 'Security > Settings > Data and privacy > Data policy > policy > Edit Policy > Pre-built connectors > connector > Move to Business', following https://learn.microsoft.com/power-platform/admin/prevent-data-loss. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
 -->

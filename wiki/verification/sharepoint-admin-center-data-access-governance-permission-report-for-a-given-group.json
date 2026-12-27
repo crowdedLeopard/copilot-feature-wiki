@@ -3,7 +3,7 @@
   "roadmapId": 561039,
   "title": "SharePoint admin center: Data access governance report of sites a group can access",
   "status": "verified-with-gaps",
-  "date": "2026-12-19",
+  "date": "2026-12-27",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -12,26 +12,26 @@
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
   "notes": [
-    "claim 68: severity blocker on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page",
+    "claim 70: severity blocker on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page",
     "the verifier wrote \"hold\" but listed no blocker and fewer than three majors; the claims decide, so the page is not held"
   ],
   "hold": null,
   "counts": {
-    "claims": 68,
-    "confirmed": 65,
+    "claims": 71,
+    "confirmed": 68,
     "unconfirmed": 3,
     "contradicted": 0,
     "blocker": 0,
     "major": 2,
     "minor": 1
   },
-  "summary": "Held because the impact rationale guarantees no change for site owners and group members without a source stating that arrival behaviour. The documented paths, commands and licensing are supported, but two statements about the report's relationship to remediation also go beyond Microsoft's text.",
+  "summary": "Hold: the assurance that site owners and group members see no change is not stated in the sources and goes beyond the acknowledged unknown arrival default. The report paths, commands, licensing, limits and rollout dates are supported, but categorical claims excluding remediation also need narrowing.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Why it matters",
+      "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft is adding a SharePoint admin center Data access governance report showing the sites a given group can access.",
+      "claim": "Microsoft is adding a SharePoint admin center Data access governance report showing every site a group can access and the extent of that access.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "With this new report, SharePoint admins can now see every site a group can access and the extent of that access.",
@@ -42,18 +42,7 @@
       "n": 2,
       "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "The planned report shows the extent of the group's access.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "SharePoint admins can now see every site a group can access and the extent of that access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing; Why it matters",
-      "type": "record",
-      "claim": "Broad-membership groups, including vendor groups, can expose sensitive content to unintended recipients.",
+      "claim": "Broad-membership groups and special vendor groups can expose sensitive content to unintended recipients.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "A single group with broad membership or a special group for vendors etc. - can expose sensitive content to unintended recipients.",
@@ -61,84 +50,7 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: licensing.notes; What's changing; Cost and licensing",
-      "type": "licensing",
-      "claim": "The Site permissions for users or groups report is a SharePoint Advanced Management snapshot report.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
-      "quote": "The Site permissions for users or groups report is one of the Data access governance snapshot reports available with SharePoint Advanced Management.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; controls[2].note",
-      "type": "behaviour",
-      "claim": "A report contains either users or groups, not both.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
-      "quote": "Each report contains either users or groups, not both.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "summary; What's changing; Why it matters; Governance guidance",
-      "type": "behaviour",
-      "claim": "Microsoft 365 groups are supported group-report inputs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
-      "quote": "You can select users, Microsoft 365 groups, or Microsoft Entra security groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "summary; What's changing; Why it matters; Governance guidance",
-      "type": "behaviour",
-      "claim": "Microsoft Entra security groups are supported group-report inputs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
-      "quote": "You can select users, Microsoft 365 groups, or Microsoft Entra security groups. Groups must be identifiable in Microsoft Entra ID.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "SharePoint groups are not supported report inputs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
-      "quote": "SharePoint groups and distribution lists aren't supported as report inputs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Distribution lists are not supported report inputs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
-      "quote": "SharePoint groups and distribution lists aren't supported as report inputs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "summary; What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Group reports exclude access inherited through nested-group membership.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
-      "quote": "Group reports don't expand nested-group permissions. If a security group is a member of another group, access granted to the parent group isn't included in the nested group's report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
+      "n": 3,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -149,21 +61,32 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 4,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is November CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"November CY2026\", \"previewDate\": null",
+      "quote": "\"targetDate\": \"November CY2026\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -171,7 +94,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -182,10 +105,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -193,7 +116,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 9,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1540348 was published on 2026-11-05.",
@@ -204,43 +127,32 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Scope; Governance guidance; Open questions",
+      "n": 10,
+      "where": "What's changing; Scope; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The notice says rollout will begin in late November 2026.",
+      "claim": "MC1540348 says rollout will begin in late November 2026.",
       "status": "supported",
       "source": "Message Center post MC1540348",
-      "quote": "General Availability (Worldwide, GCC, GCC High, DoD): Rollout will begin in late November 2026 and is expected to complete by early December 2026.",
+      "quote": "General Availability (Worldwide, GCC, GCC High, DoD): Rollout will begin in late November 2026",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Scope; Governance guidance",
+      "n": 11,
+      "where": "What's changing; Scope; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The notice gives early December 2026 as the expected rollout completion window.",
+      "claim": "MC1540348 expects rollout to complete by early December 2026.",
       "status": "supported",
       "source": "Message Center post MC1540348",
-      "quote": "Rollout will begin in late November 2026 and is expected to complete by early December 2026.",
+      "quote": "is expected to complete by early December 2026.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "The supplied notice sets no act-by date.",
-      "status": "supported",
-      "source": "Message Center post MC1540348",
-      "quote": "Act by: none",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
+      "n": 12,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice's end date is 2027-01-08.",
+      "claim": "Microsoft's end date for MC1540348 is 2027-01-08.",
       "status": "supported",
       "source": "Message Center post MC1540348",
       "quote": "Microsoft's end date 2027-01-08",
@@ -248,32 +160,32 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 13,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "MC1540348 sets no act-by date.",
+      "status": "supported",
+      "source": "Message Center post MC1540348",
+      "quote": "Act by: none",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "Scope; rationale: impact",
       "type": "record",
-      "claim": "The notice identifies SharePoint administrators managing and reviewing site permissions as affected.",
+      "claim": "Microsoft's notice identifies SharePoint administrators managing and reviewing site permissions as affected.",
       "status": "supported",
       "source": "Message Center post MC1540348",
-      "quote": "Who is affected - SharePoint administrators responsible for managing and reviewing site permissions.",
+      "quote": "SharePoint administrators responsible for managing and reviewing site permissions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Why it matters; Governance guidance: After rollout",
-      "type": "record",
-      "claim": "The notice names reviewing group permissions before assigning Copilot licences as a use of the report.",
-      "status": "supported",
-      "source": "Message Center post MC1540348",
-      "quote": "Administrators can use the report to investigate potential exposure of sensitive content and to review group permissions before assigning Copilot licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
+      "n": 15,
       "where": "Why it matters",
       "type": "record",
-      "claim": "The notice says administrators can investigate potential sensitive-content exposure with the report.",
+      "claim": "Microsoft says administrators can use the report to investigate potential sensitive-content exposure.",
       "status": "supported",
       "source": "Message Center post MC1540348",
       "quote": "Administrators can use the report to investigate potential exposure of sensitive content",
@@ -281,10 +193,21 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 16,
+      "where": "Why it matters; Governance guidance: After rollout",
+      "type": "record",
+      "claim": "Microsoft names reviewing group permissions before assigning Copilot licenses as a use of the report.",
+      "status": "supported",
+      "source": "Message Center post MC1540348",
+      "quote": "Administrators can use the report to investigate potential exposure of sensitive content and to review group permissions before assigning Copilot licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Microsoft recommends notifying SharePoint administrators about the new report.",
+      "claim": "Microsoft recommends notifying SharePoint administrators about the new reporting capability.",
       "status": "supported",
       "source": "Message Center post MC1540348",
       "quote": "Notify your SharePoint administrators about the new reporting capability in the SharePoint admin center.",
@@ -292,10 +215,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 18,
       "where": "Governance guidance: At rollout",
       "type": "record",
-      "claim": "Microsoft recommends updating internal documentation and workflows for this change.",
+      "claim": "Microsoft recommends updating internal documentation and workflows for the change.",
       "status": "supported",
       "source": "Message Center post MC1540348",
       "quote": "Update your internal documentation and workflows to reflect this change.",
@@ -303,219 +226,120 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "front matter: defaultState; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not stated the report's arrival default.",
+      "n": 19,
+      "where": "summary; What's changing; Why it matters; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft 365 groups are supported inputs to the group report.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"data-access-governance-site-permissions-users-report\" \"default\"; SharePoint \"Site permissions for users or groups\" \"default\" automatically enable permissions changes. Read the report page, DAG overview, PowerShell guide, roadmap and MC1540348.",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
+      "quote": "You can select users, Microsoft 365 groups, or Microsoft Entra security groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "summary; What's changing; Why it matters; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft Entra security groups identifiable in Microsoft Entra ID are supported inputs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
+      "quote": "You can select users, Microsoft 365 groups, or Microsoft Entra security groups. Groups must be identifiable in Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Group reports exclude access inherited through nested-group membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
+      "quote": "Group reports don't expand nested-group permissions. If a security group is a member of another group, access granted to the parent group isn't included in the nested group's report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "SharePoint groups are not supported report inputs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
+      "quote": "SharePoint groups and distribution lists aren't supported as report inputs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Distribution lists are not supported report inputs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
+      "quote": "SharePoint groups and distribution lists aren't supported as report inputs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; controls[2].note",
+      "type": "behaviour",
+      "claim": "The snapshot report has separate user and group selections, and each report contains one recipient type rather than both.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
+      "quote": "Each report contains either users or groups, not both.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Learn describes the report as listing all sites the specified user or group can access and the extent of that access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+      "quote": "Site permissions for users or groups report: Lists all sites a specified user or group can access and the extent of that access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The group report is a SharePoint Advanced Management snapshot report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
+      "quote": "The Site permissions for users or groups report is one of the Data access governance snapshot reports available with SharePoint Advanced Management.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Why it matters",
+      "where": "front matter: defaultState; rationale: risk",
       "type": "absence",
-      "claim": "No source states that existing site permissions change when this report arrives.",
+      "claim": "Microsoft has not stated the report's arrival default.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint \"Site permissions for users or groups\" \"default\" automatically enable permissions changes; \"group permission state report\" \"permissions\" \"changes\". Read the report page, DAG overview, PowerShell guide, roadmap and MC1540348.",
+      "quote": "Searched: '\"data access governance\" \"group report\" \"automatically\" \"default\"'; read roadmap, MC1540348, data-access-governance-reports, data-access-governance-site-permissions-users-report and powershell-for-data-access-governance. No arrival default stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "Microsoft describes an administrator-run report without describing automatic changes to group permissions.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, with Copilot, an add-on and Microsoft 365 E7 entitlement routes.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"group permission state report\" \"permissions\" \"changes\"; \"Site permissions for users or groups\" \"site owners\" \"remediation\". Read the report's run procedure, DAG overview, PowerShell guide and MC1540348.",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+      "quote": "At least one user in your organization is assigned a Microsoft Copilot license. ... your organization purchases the SharePoint Advanced Management Plan 1 add-on. ... Your organization has Microsoft 365 E7",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "summary; Governance guidance",
-      "type": "behaviour",
-      "claim": "Running the report is an optional administrative operation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
-      "quote": "Select groups when you want to review which sites and items are accessible to a Microsoft 365 group or Microsoft Entra security group. Use the results to identify access that needs review.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The group report supports downloading a CSV for a selected group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
-      "quote": "To download a CSV file for a specific user or group, select that recipient and use the download link above the site list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The group report supports downloading a ZIP containing CSV files for all included groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
-      "quote": "Select Download report for all groups in a group report, or Download detailed report in a user report, to get a ZIP file containing CSV files for all recipients included in the report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Data access governance reports might not work when the organisation selects nonpseudonymized report data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
-      "quote": "Reports might not work if you select nonpseudonymized report data for your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Data exposure; Governance controls",
-      "type": "role",
-      "claim": "Changing the concealed report-names setting requires a Global Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
-      "quote": "To change this setting, you must be a Global Administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Governance controls: Reports setting",
-      "type": "admin-path",
-      "claim": "The DAG overview directs administrators to the Microsoft 365 admin center Reports setting and to clear Display concealed user, group, and site names in all reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
-      "quote": "Go to the Reports setting in the Microsoft 365 admin center and clear Display concealed user, group, and site names in all reports.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The report finds exposure but does not fix it.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"site permissions for users or groups\" remediation \"Restricted access control\" permissions; \"group permission state report\" \"permissions\" \"changes\". Read the report page, DAG overview and PowerShell guide; no explicit no-remediation guarantee.",
-      "severity": "major",
-      "fix": "Replace 'The report finds exposure; it does not fix it.' with 'The report lists sites accessible to the selected group and the extent of that access.' This is stated at https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report."
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft names Restricted access control as a follow-up action for DAG findings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
-      "quote": "Use Restricted access control (RAC) to limit access to a specific group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft names reviewing the Change history report as a follow-up action for DAG findings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
-      "quote": "Review the 'Change history' report to identify recent permission changes that might have led to oversharing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft names Site access review as a follow-up action for DAG findings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
-      "quote": "Use the Site access review feature to request that site owners review and update permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Security & identity; Governance controls: remedial options",
-      "type": "behaviour",
-      "claim": "Restricted access control, Change history and Site access review are not part of, or controls over, this report.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"site permissions for users or groups\" remediation \"Restricted access control\" permissions; \"Site permissions for users or groups\" \"site owners\" \"remediation\". Read the report page, DAG overview and PowerShell guide; no explicit exclusion.",
-      "severity": "major",
-      "fix": "Delete ', and none is part of this report' from Risk assessment and '; none is a control over this report' from Governance controls. Retain the preceding, supported lists of Microsoft's remedial options."
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Security & identity; Scope; controls[1].note",
-      "type": "role",
-      "claim": "The DAG overview directs administrators to sign in with SharePoint administrator credentials.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
-      "quote": "Sign in to the SharePoint admin center with the SharePoint administrator credentials for your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "User and group reports capture data from up to 48 hours before generation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
-      "quote": "Reports capture data from up to 48 hours before generation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Administrators can have a maximum of five site permissions for users or groups reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
-      "quote": "You can have up to five reports.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The user and group reports can be run again every 30 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
-      "quote": "You can run reports again every 30 days.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "front matter: licensing.model; licensing.notes",
-      "type": "licensing",
-      "claim": "Entitlement has mixed routes through qualifying subscriptions or the SharePoint Advanced Management Plan 1 add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
-      "quote": "At least one user in your organization is assigned a Microsoft Copilot license. ... Your subscription includes SharePoint K, P1, or P2, and your organization purchases the SharePoint Advanced Management Plan 1 add-on. ... Your organization has Microsoft 365 E7",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
       "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
       "type": "licensing",
-      "claim": "One entitlement route is at least one assigned Microsoft Copilot licence in the organisation.",
+      "claim": "At least one assigned Microsoft Copilot license in the organization provides a SharePoint Advanced Management entitlement route.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
       "quote": "At least one user in your organization is assigned a Microsoft Copilot license. (The user doesn't need to be a SharePoint administrator.)",
@@ -523,10 +347,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 30,
       "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
       "type": "licensing",
-      "claim": "Another entitlement route is SharePoint K, P1 or P2 combined with the SharePoint Advanced Management Plan 1 add-on.",
+      "claim": "SharePoint K, P1 or P2 combined with the SharePoint Advanced Management Plan 1 add-on is an entitlement route.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
       "quote": "Your subscription includes SharePoint K, P1, or P2, and your organization purchases the SharePoint Advanced Management Plan 1 add-on.",
@@ -534,7 +358,7 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 31,
       "where": "front matter: licensing.notes; Cost and licensing; Governance guidance",
       "type": "licensing",
       "claim": "Microsoft 365 E7 is another SharePoint Advanced Management entitlement route.",
@@ -545,18 +369,40 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Cost and licensing; Governance guidance: Before rollout",
+      "n": 32,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "A listed base subscription is required: Office 365 E3, E5 or A5; Microsoft 365 E1, E3, E5 or A5; or Microsoft 365 GCC, GCC-High or DoD.",
+      "claim": "Office 365 E3, E5 or A5 is among the required base-subscription alternatives.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
-      "quote": "Your organization must have one of the following base licenses: Office 365 E3, E5, or A5; Microsoft 365 E1, E3, E5, or A5; Microsoft 365 GCC, GCC-High, or DoD",
+      "quote": "Your organization must have one of the following base licenses: ... Office 365 E3, E5, or A5",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 33,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 E1, E3, E5 or A5 is among the required base-subscription alternatives.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+      "quote": "Microsoft 365 E1, E3, E5, or A5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 GCC, GCC-High or DoD is among the required base-subscription alternatives.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+      "quote": "Microsoft 365 GCC, GCC-High, or DoD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "IT administrators with Microsoft 365 E5 licensing can access Data access governance reporting.",
@@ -567,10 +413,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 36,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The overview says that Microsoft 365 E5-only reporting access does not confer access to other SharePoint Advanced Management features.",
+      "claim": "The E5-only reporting entitlement does not allow viewing or using the other SharePoint Advanced Management features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
       "quote": "IT administrators with Microsoft 365 E5 licensing can access Data access governance reporting, but can't view or use the other SharePoint Advanced Management features.",
@@ -578,21 +424,10 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance",
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance: Before rollout",
       "type": "licensing",
-      "claim": "The Microsoft 365 E5-only reporting entitlement excludes snapshot reports, and therefore excludes this snapshot report.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
-      "quote": "The reports don't provide snapshot reports or remedial actions. ... Site permissions for users or groups report: Lists all sites a specified user or group can access and the extent of that access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The Microsoft 365 E5-only reporting entitlement does not provide remedial actions.",
+      "claim": "Microsoft 365 E5 alone does not provide snapshot reports and therefore does not include this group snapshot report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
       "quote": "The reports don't provide snapshot reports or remedial actions.",
@@ -600,32 +435,43 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Scope",
-      "type": "availability",
-      "claim": "DAG reports are currently unavailable for Microsoft 365 operated by 21Vianet, even with the required licences.",
+      "n": 38,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The E5-only Data access governance reporting entitlement does not provide remedial actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
-      "quote": "The reports are currently unavailable for Microsoft 365 operated by 21Vianet, even if you have the required licenses.",
+      "quote": "The reports don't provide snapshot reports or remedial actions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].ui; Governance controls table",
+      "n": 39,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "A medium cost rating reflects a documented add-on route for tenants without qualifying entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+      "quote": "Your subscription includes SharePoint K, P1, or P2, and your organization purchases the SharePoint Advanced Management Plan 1 add-on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].ui; Governance controls",
       "type": "admin-path",
-      "claim": "The group-report route is SharePoint admin center > Reports > Data access governance > Site permissions for users or groups > View reports > Create report > Create report for > Groups.",
+      "claim": "The group report is reached through SharePoint admin center > Reports > Data access governance > Site permissions for users or groups > View reports > Create report > Create report for > Groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
-      "quote": "From the Data access governance landing page, select View reports under Site permissions for users or groups. ... Select Create report to generate your report. ... Under Create report for, select Users or Groups, then select Next.",
+      "quote": "From the Data access governance landing page, select View reports under Site permissions for users or groups. ... Select Create report to generate your report. ... Under Create report for, select Users or Groups",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[0].api; Governance controls table",
+      "n": 41,
+      "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "The guide documents Start-SPODataAccessGovernanceInsight -ReportEntity PermissionsReport -ReportType Snapshot -Workload SharePoint -Name <name> -TargetGroups <groups> for the group report.",
+      "claim": "Start-SPODataAccessGovernanceInsight -ReportEntity PermissionsReport -ReportType Snapshot -Workload SharePoint -Name <name> -TargetGroups <groups> generates the group report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/powershell-for-data-access-governance",
       "quote": "Start-SPODataAccessGovernanceInsight `\n    -ReportEntity PermissionsReport `\n    -ReportType Snapshot `\n    -Workload SharePoint `\n    -Name \"GroupPermissionsReport\" `\n    -TargetGroups $groups",
@@ -633,10 +479,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 42,
       "where": "controls[0].note; Governance controls",
       "type": "command",
-      "claim": "The TargetGroups argument takes group objects returned by Get-MgGroup.",
+      "claim": "TargetGroups takes the group objects returned by Get-MgGroup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/powershell-for-data-access-governance",
       "quote": "Retrieve the groups with Get-MgGroup, then pass the returned group objects directly to the TargetGroups parameter.",
@@ -644,21 +490,21 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 43,
       "where": "controls[0].note; Governance controls; Open questions",
       "type": "absence",
-      "claim": "The Start-SPODataAccessGovernanceInsight reference currently omits TargetGroups.",
+      "claim": "The Start-SPODataAccessGovernanceInsight reference omits TargetGroups although the guide documents it.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: TargetGroups in the complete fetched syntax and parameter sections of https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps; absent. The separately opened PowerShell guide includes it.",
+      "quote": "Searched: 'Start-SPODataAccessGovernanceInsight TargetGroups cmdlet reference parameters'; read the complete Start-SPODataAccessGovernanceInsight reference and powershell-for-data-access-governance. TargetGroups appears in the guide but not the reference syntax or parameters.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "controls[1].ui; Governance controls table; Governance guidance",
+      "n": 44,
+      "where": "controls[1].ui; Governance controls; Scope",
       "type": "admin-path",
-      "claim": "DAG reports are reached through SharePoint admin center > Reports > Data access governance.",
+      "claim": "Data access governance reports are reached through SharePoint admin center > Reports > Data access governance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
       "quote": "Sign in to the SharePoint admin center ... In the left pane, expand Reports and then select Data access governance.",
@@ -666,54 +512,65 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[1].api; Governance controls table",
+      "n": 45,
+      "where": "controls[1].api; Governance controls",
       "type": "command",
-      "claim": "Get-SPODataAccessGovernanceInsight -ReportEntity <entity> lists DAG reports for the specified entity.",
+      "claim": "Get-SPODataAccessGovernanceInsight -ReportEntity <entity> lists Data access governance reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spodataaccessgovernanceinsight?view=sharepoint-ps",
-      "quote": "Lists various 'Data Access Governance' (DAG) reports in SharePoint admin center. ... Get-SPODataAccessGovernanceInsight\n    -ReportEntity <ReportEntityEnum>",
+      "quote": "Lists various 'Data Access Governance' (DAG) reports in SharePoint admin center.\nGet-SPODataAccessGovernanceInsight\n    -ReportEntity <ReportEntityEnum>",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 46,
+      "where": "controls[1].note; Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "The overview directs administrators to use SharePoint administrator credentials to access Data access governance reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+      "quote": "Sign in to the SharePoint admin center with the SharePoint administrator credentials for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "controls[1].note; Governance controls",
       "type": "command",
-      "claim": "The guide documents Get-SPODataAccessGovernanceInsight -ReportEntity PermissionsReport for reviewing user and group permission reports.",
+      "claim": "The guide documents Get-SPODataAccessGovernanceInsight -ReportEntity PermissionsReport to review user and group permission reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/powershell-for-data-access-governance",
-      "quote": "Use the following command to check user and group permission reports:\n\nGet-SPODataAccessGovernanceInsight -ReportEntity PermissionsReport",
+      "quote": "Use the following command to check user and group permission reports:\nGet-SPODataAccessGovernanceInsight -ReportEntity PermissionsReport",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[2].ui; Governance controls table; Governance guidance",
+      "n": 48,
+      "where": "controls[2].ui; Governance controls; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "The user-report route is SharePoint admin center > Reports > Data access governance > Site permissions for users or groups > View reports > Create report > Create report for > Users.",
+      "claim": "The user report is reached through SharePoint admin center > Reports > Data access governance > Site permissions for users or groups > View reports > Create report > Create report for > Users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
-      "quote": "From the Data access governance landing page, select View reports under Site permissions for users or groups. ... Select Create report to generate your report. ... Under Create report for, select Users or Groups, then select Next.",
+      "quote": "From the Data access governance landing page, select View reports under Site permissions for users or groups. ... Select Create report to generate your report. ... Under Create report for, select Users or Groups",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[2].api; Governance controls table",
+      "n": 49,
+      "where": "controls[2].api; Governance controls",
       "type": "command",
-      "claim": "The reference documents Start-SPODataAccessGovernanceInsight -ReportEntity PermissionsReport -ReportType Snapshot -Workload SharePoint -Name <name> -UserPrincipalNames <UPNs> for user reports.",
+      "claim": "Start-SPODataAccessGovernanceInsight -ReportEntity PermissionsReport -ReportType Snapshot -Workload SharePoint -Name <name> -UserPrincipalNames <UPNs> generates the user permissions report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps",
-      "quote": "UserPermissionsParameterSet ... -ReportEntity <ReportEntityEnum> ... -Workload <WorkloadEnum> ... -ReportType <ReportTypeEnum> ... -Name <String> ... -UserPrincipalNames <System.Collections.Generic.List`1[System.String]>",
+      "quote": "Start-SPODataAccessGovernanceInsight\n    -ReportEntity <ReportEntityEnum>\n    -Workload <WorkloadEnum>\n    -ReportType <ReportTypeEnum>\n    -Name <String>\n    -UserPrincipalNames <System.Collections.Generic.List`1[System.String]>",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[2].governs; Governance controls table",
+      "n": 50,
+      "where": "controls[2].governs; Governance controls",
       "type": "behaviour",
-      "claim": "User reports cover access directly granted to users and indirect access through group membership.",
+      "claim": "The user report covers direct access and indirect access through group membership.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
       "quote": "For users, the report includes counts of items shared directly with the user and items accessible indirectly through group membership.",
@@ -721,32 +578,10 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 51,
       "where": "controls[2].note; Governance controls",
       "type": "command",
-      "claim": "The PowerShell guide spells the user-input parameter UserEmailList.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/powershell-for-data-access-governance",
-      "quote": "Start-SPODataAccessGovernanceInsight -ReportEntity PermissionsReport -ReportType Snapshot -Workload SharePoint -Name \"UserSharePointReport\" -UserEmailList \"a@contoso.com\",\"b@contoso.com\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[2].note; Governance controls",
-      "type": "command",
-      "claim": "The cmdlet reference instead spells the user-input parameter UserPrincipalNames.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps",
-      "quote": "-UserPrincipalNames ... Specifies the user principal names of the users for whom permissions report should be generated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "The guide says UserEmailList requires user principal names.",
+      "claim": "The PowerShell guide spells the user parameter UserEmailList and says it requires user principal names.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/powershell-for-data-access-governance",
       "quote": "While the parameter is named UserEmailList, the report requires user principal names.",
@@ -754,37 +589,235 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 52,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The site permissions for your organization report must be generated at least once before creating the users or groups report.",
+      "claim": "The site permissions for the organization report must have been generated at least once before creating a users or groups report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
-      "quote": "Review these important details before creating your first report: Make sure that the site permissions for your organization report is generated at least once.",
+      "quote": "Make sure that the site permissions for your organization report is generated at least once.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "User and group reports capture data from up to 48 hours before generation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
+      "quote": "Reports capture data from up to 48 hours before generation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The site permissions for users or groups report has a maximum of five reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
+      "quote": "You can have up to five reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "User and group reports can be run again every 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
+      "quote": "You can run reports again every 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The group report supports downloading a CSV for a selected group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
+      "quote": "To download a CSV file for a specific user or group, select that recipient and use the download link above the site list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The group report supports a ZIP containing CSV files for all included groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
+      "quote": "Select Download report for all groups in a group report, or Download detailed report in a user report, to get a ZIP file containing CSV files for all recipients included in the report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Learn lists a known issue in which Data access governance reports might not work with nonpseudonymized report data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+      "quote": "Reports might not work if you select nonpseudonymized report data for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "role",
+      "claim": "Changing the concealed-names reporting setting requires a Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+      "quote": "To change this setting, you must be a Global Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "Learn directs a Global Administrator to the Reports setting in the Microsoft 365 admin center and to clear Display concealed user, group, and site names in all reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+      "quote": "Go to the Reports setting in the Microsoft 365 admin center and clear Display concealed user, group, and site names in all reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Learn names Restricted access control as a follow-up remediation option for Data access governance findings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+      "quote": "After discovering potential oversharing through Data access governance reports, take several actions to address these risks. ... Use Restricted access control (RAC) to limit access to a specific group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Learn names the Change history report as a follow-up option for investigating Data access governance findings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+      "quote": "Review the 'Change history' report to identify recent permission changes that might have led to oversharing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Learn names Site access review as a follow-up option for Data access governance findings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+      "quote": "Use the Site access review feature to request that site owners review and update permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "behaviour",
+      "claim": "Restricted access control, Change history and Site access review are not part of this report or controls over it.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"site permissions for users or groups\" \"permissions change\" \"remediation\"'; read data-access-governance-reports and data-access-governance-site-permissions-users-report. They name follow-up options but do not state this categorical exclusion.",
+      "severity": "major",
+      "fix": "Remove ', and none is part of this report' in Risk assessment and '; none is a control over this report' in Governance controls. Keep the documented list of follow-up options."
+    },
+    {
+      "n": 65,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The report does not fix exposure.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"site permissions for users or groups\" \"permissions change\" \"remediation\"'; read data-access-governance-reports, data-access-governance-site-permissions-users-report and powershell-for-data-access-governance. No passage explicitly states that the report cannot remediate.",
+      "severity": "major",
+      "fix": "Replace 'The report finds exposure; it does not fix it.' with 'The report helps identify access that needs review.' This is stated at https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report."
+    },
+    {
+      "n": 66,
+      "where": "Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "No source states that existing site permissions change on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"site permissions for users or groups\" \"permissions change\" \"remediation\"'; read roadmap, MC1540348, data-access-governance-reports, data-access-governance-site-permissions-users-report and powershell-for-data-access-governance. No arrival permission change stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft does not describe automatic group-permission changes for this report.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"data access governance\" \"group report\" \"automatically\" \"default\"'; read MC1540348, data-access-governance-reports, data-access-governance-site-permissions-users-report and powershell-for-data-access-governance. No automatic group-permission changes described.",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
+      "where": "summary; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The report is run by an administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
+      "quote": "Select Create report to generate your report. ... Select Create and run to trigger the creation of report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "Data access governance reports are unavailable for Microsoft 365 operated by 21Vianet even with the required licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+      "quote": "The reports are currently unavailable for Microsoft 365 operated by 21Vianet, even if you have the required licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
       "where": "rationale: impact",
       "type": "default",
-      "claim": "Site owners and group members see no change from the feature's arrival.",
+      "claim": "Site owners and group members see no change when the feature arrives.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: SharePoint \"Site permissions for users or groups\" \"default\" automatically enable permissions changes; \"Site permissions for users or groups\" \"site owners\" \"remediation\". Read MC1540348, roadmap, report page and DAG overview; no no-change guarantee.",
+      "quote": "Searched: 'SharePoint site permissions users groups report automatically changes existing site permissions site owners group members'; also searched report default and remediation; read MC1540348 and the report overview and feature page. No unchanged-user-behaviour assurance stated.",
       "severity": "minor",
-      "fix": "Replace the impact rationale with: \"Low. Microsoft's notice names SharePoint administrators as the people affected; no source says existing site permissions change on arrival.\" This removes the unsupported arrival guarantee while retaining the supported assessment."
+      "fix": "Replace the impact rationale with 'Low. Microsoft's notice names SharePoint administrators as the people affected; Microsoft has not stated what changes, if any, site owners or group members see on arrival.' Keep defaultState as unknown."
+    },
+    {
+      "n": 71,
+      "where": "summary",
+      "type": "record",
+      "claim": "The supplied notice treats running the report as optional rather than requiring administrators to run it.",
+      "status": "supported",
+      "source": "Message Center post MC1540348",
+      "quote": "Administrators can use the report to investigate potential exposure of sensitive content and to review group permissions before assigning Copilot licenses.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-19T06:53:35.130Z",
+    "at": "2026-12-27T05:48:45.591Z",
     "summary": {
       "links": 8,
-      "unreachable": 6,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -800,33 +833,33 @@
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/powershell-for-data-access-governance",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spodataaccessgovernanceinsight?view=sharepoint-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -835,7 +868,7 @@
         "side": "ui",
         "governs": "Running the permission report for a given group",
         "docs": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Reports",
           "Data access governance",
@@ -845,55 +878,44 @@
           "Create report for",
           "Groups"
         ],
-        "missing": [
-          "Reports",
-          "Data access governance",
-          "Site permissions for users or groups",
-          "View reports",
-          "Create report",
-          "Create report for",
-          "Groups"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Running the permission report for a given group",
         "docs": "https://learn.microsoft.com/sharepoint/powershell-for-data-access-governance",
-        "reachable": false,
+        "reachable": true,
         "token": "Start-SPODataAccessGovernanceInsight",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Access to Data access governance reports in the SharePoint admin center",
         "docs": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Reports",
           "Data access governance"
         ],
-        "missing": [
-          "Reports",
-          "Data access governance"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Access to Data access governance reports in the SharePoint admin center",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spodataaccessgovernanceinsight?view=sharepoint-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "Get-SPODataAccessGovernanceInsight",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Today's alternative: sites accessible to named users, directly or through groups",
         "docs": "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-users-report",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Reports",
           "Data access governance",
@@ -903,24 +925,16 @@
           "Create report for",
           "Users"
         ],
-        "missing": [
-          "Reports",
-          "Data access governance",
-          "Site permissions for users or groups",
-          "View reports",
-          "Create report",
-          "Create report for",
-          "Users"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Today's alternative: sites accessible to named users, directly or through groups",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "Start-SPODataAccessGovernanceInsight",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -970,6 +984,12 @@
     },
     {
       "date": "2026-11-27",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-19",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"

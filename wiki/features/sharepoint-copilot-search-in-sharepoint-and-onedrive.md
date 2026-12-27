@@ -82,15 +82,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 67
+  confirmed: 66
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -193,8 +195,12 @@ cost: Low. Learn says Copilot Search in the Microsoft Copilot app has no additio
 impact: High. Microsoft's notice says users who search in SharePoint Online and OneDrive on the web will see a changed search interface, so most staff who use search in those products will notice it.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Search is the way most people find files in SharePoint and OneDrive. | Found: Searched: SharePoint OneDrive search most people find files primary way users find content. Read excerpts from overview-microsoft-search, overview-of-search, make-sure-content-can-be-found and intro-to-file-collaboration; none establishes how most people find files. | Fix: Replace 'Search is the way most people find files in SharePoint and OneDrive' with 'Microsoft's notice says the change affects users who search for content in SharePoint Online and OneDrive on the web'.
+- [unsupported, major] Why it matters / behaviour: Search is the way most people find files in SharePoint and OneDrive. | Found: Searched: SharePoint OneDrive search most people find files primary way users find content. Read excerpts from overview-microsoft-search, overview-of-search and make-sure-content-can-be-found; none states how most people find files. | Fix: Replace 'Search is the way most people find files in SharePoint and OneDrive' with 'Microsoft's notice says the change affects users who search for content in SharePoint Online and OneDrive on the web'.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Scope / record: Frontier Preview completion is expected by mid-January 2027, repeated as an unqualified end date in Scope. | Found: Frontier Preview (Worldwide): Rollout began in mid-October 2026 and is expected to complete by mid-January 2027. | Fix: In Scope, replace 'Frontier Preview (Worldwide) from mid-October 2026 to mid-January 2027' with 'Frontier Preview (Worldwide) began in mid-October 2026 and is expected to complete by mid-January 2027'.
+- [supported, minor] What's changing; Scope; Governance guidance: After rollout / record: General Availability completion is expected by mid-April 2027, repeated elsewhere as an unqualified rollout end. | Found: General Availability (Worldwide): Rollout begins in mid-January 2027 and is expected to complete by mid-April 2027. | Fix: In Scope, replace 'General Availability (Worldwide) from mid-January 2027 to mid-April 2027' with 'General Availability (Worldwide) begins in mid-January 2027 and is expected to complete by mid-April 2027'. Replace the After rollout bullet with 'Repeat the custom search tests after rollout completes; MC1540513 expects completion by mid-April 2027'.
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Licensing is unknown for the SharePoint and OneDrive surface, rather than distinguishing published product requirements from unpublished AI-capability terms. | Found: To access SharePoint, users in your organization need to be assigned a license that includes SharePoint. ... OneDrive is included in SharePoint and can also be purchased as a standalone plan. | Fix: Set licensing.model to 'included' for the underlying search interface. Add to the notes and licensing paragraph: 'Users need a licence that includes SharePoint to access SharePoint; OneDrive is included in SharePoint and is also available as a standalone plan. Microsoft has not yet published the licence terms for the AI capabilities in this updated SharePoint and OneDrive search experience.' Cite https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description. Keep the Microsoft Copilot app licensing statements explicitly scoped to that app. | Source: https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description
 -->
