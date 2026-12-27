@@ -73,10 +73,10 @@ controls:
       path: "Copilot > Connectors > Connectors > Gallery > ServiceNow Knowledge > Choose flow based on user criteria"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment"
     api: null
-    note: "At the Choose flow based on user criteria step, pick Simple (default) or Advanced; Advanced needs the Scripted REST API set up in ServiceNow."
+    note: "At the Choose flow based on user criteria step, pick Simple or Advanced; Advanced needs the Scripted REST API set up in ServiceNow."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-24"
+updated: "2026-12-27"
 roadmapModified: "2026-07-13T23:07:14"
 changes:
   - date: "2026-11-23"
@@ -93,19 +93,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-27"
+    note: "Corrected after the independent check: the ServiceNow flow note no longer calls Simple the default; removed two checklist steps and a note that had no matching control rows."
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-27"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 70
+  claims: 78
+  confirmed: 77
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "37fbce6fcc7a672be993035587cd12f9"
+  contradicted: 1
+  attempts: 0
+  hash: "16d011ef34098bbf2a804fc075b657b3"
 ---
 
 ## What's changing
@@ -164,8 +168,6 @@ To configure and deploy Copilot connectors you must be an AI administrator in th
 
 - List every ServiceNow and Confluence connection under Copilot > Connectors > Your Connections and read its Permissions value; a connection set to Visible to everyone ignores source ACLs.
 - Ask the ServiceNow admin whether any User Criteria uses advanced scripts, and choose the Advanced flow for connections that do.
-- Confirm with the ServiceNow admin that the connector's service account can read sys_properties, and holds an HR Service Delivery role if those knowledge bases are indexed.
-- Check that Confluence user emails match Microsoft Entra ID user principal names, or that a mapping rule exists.
 
 ### At rollout
 
@@ -187,15 +189,13 @@ To configure and deploy Copilot connectors you must be an AI administrator in th
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether a connection honours source ACLs or is visible to everyone</strong><br><small class="controls__note">Needs the AI administrator role. Learn says access permissions cannot be updated after the connection is created.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connection › Permissions <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether the ServiceNow Knowledge connector evaluates advanced script-based user criteria</strong><br><small class="controls__note">At the Choose flow based on user criteria step, pick Simple (default) or Advanced; Advanced needs the Scripted REST API set up in ServiceNow.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Connectors › Gallery › ServiceNow Knowledge › Choose flow based on user criteria <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether the ServiceNow Knowledge connector evaluates advanced script-based user criteria</strong><br><small class="controls__note">At the Choose flow based on user criteria step, pick Simple or Advanced; Advanced needs the Scripted REST API set up in ServiceNow.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Connectors › Gallery › ServiceNow Knowledge › Choose flow based on user criteria <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 Both rows are set in the Microsoft 365 admin center, which Learn says needs the AI administrator role. The access permissions setting cannot be changed on an existing connection, according to Learn, so a wrong choice means deleting and recreating the connection through Custom setup.
 
 The Simple or Advanced flow applies to ServiceNow Knowledge. A July 1, 2026 release note says admins can now edit existing ServiceNow Knowledge and Catalog connections to switch between them. Settings inside ServiceNow (user criteria, sys_properties access, roles) and inside Confluence (space permissions, page restrictions) are made in those products, not in the Microsoft 365 admin center.
-
-The checklist steps on ServiceNow service-account table access, HR Service Delivery roles and Confluence identity mapping have no rows in this table.
 
 ## Open questions
 
@@ -210,10 +210,8 @@ cost: Low. Learn states indexing of synced connector data incurs no extra cost f
 impact: Medium. Only people whose tenant has a ServiceNow or Confluence connector notice it, but for them search and Copilot answers can show or hide items.
 -->
 
-<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].note; Governance controls: second row / default: Simple is the default ServiceNow Knowledge permission flow. | Found: The Microsoft 365 admin center selects Advanced by default. If you select Simple, the connector doesn't evaluate advanced script-based user criteria. | Fix: Remove '(default)' after 'Simple' in controls[1].note and the rendered second-row note. The current fetched deployment page selects Advanced by default; indexed Learn excerpts still call Simple the default, so avoid asserting a default from those stale excerpts. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist asks readers to check ServiceNow table access and HR roles and Confluence identity mapping without corresponding controls-table rows. | Found: Confirm ... the connector's service account can read sys_properties ... Check that Confluence user emails match ... The checklist steps on ServiceNow service-account table access, HR Service Delivery roles and Confluence identity mapping have no rows in this table. | Fix: Remove the Before rollout bullet beginning 'Confirm with the ServiceNow admin' and the bullet beginning 'Check that Confluence user emails match'. Remove the sentence 'The checklist steps on ServiceNow service-account table access, HR Service Delivery roles and Confluence identity mapping have no rows in this table.' Retain the factual risk discussion; do not add rows.
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist's instruction to review source parent and child permissions has a corresponding governance-control row. | Found: Checklist: "review parent and child permissions in the source". The table contains only the connection's source-ACL/everyone setting and the ServiceNow Simple/Advanced flow setting, not source parent/child permission controls. | Fix: Replace the final At rollout bullet with: "Verify access control behaviour in Microsoft Copilot, as Microsoft's release note recommends." This removes the unmatched source-permissions checklist instruction without adding control rows.
 -->

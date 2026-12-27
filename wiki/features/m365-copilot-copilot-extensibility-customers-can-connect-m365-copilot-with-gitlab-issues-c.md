@@ -114,15 +114,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 126 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 130 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 126
-  confirmed: 126
+  claims: 130
+  confirmed: 130
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -223,10 +225,10 @@ cost: Low. Microsoft's prerequisites page says indexing synced connector data co
 impact: Medium. Only tenants that create a GitLab Issues connection see a change; there, people with access to the issues find them in Copilot and Microsoft Search, and the AI administrator owns the connection.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table; What's changing / admin-path: The Cloud creation path is Microsoft 365 admin center > Copilot > Connectors > Gallery > GitLab Issues Cloud > Create. | Found: choose Copilot > Connectors. ... Choose the Gallery tab. ... choose GitLab Issues Cloud. ... Roll out ... Choose Create to deploy the connection. | Fix: Set controls[0].ui.path and the matching table path to 'Copilot > Connectors > Gallery > GitLab Issues Cloud > Roll out > Create'. The omitted Roll out heading is documented at https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment
-- [supported, minor] controls[1].ui; Governance controls table; What's changing / admin-path: The Server creation path is Microsoft 365 admin center > Copilot > Connectors > Gallery > GitLab Issues Server > Create. | Found: choose Copilot > Connectors. ... Choose the Gallery tab. ... choose GitLab Issues Server. ... Choose Graph Connector Agent ... Select the Microsoft Graph connector agent ... Roll out ... Choose Create | Fix: Set controls[1].ui.path and the matching table path to 'Copilot > Connectors > Gallery > GitLab Issues Server > Choose Graph Connector Agent > agent > Roll out > Create', as documented at https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment. This adds the agent-selection step and headings, not a different wizard branch. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment
-- [supported, minor] Open questions: Cloud authentication role; Governance guidance: Before rollout; Why it matters / role: The Cloud deployment page asks for authentication-account access to issues and associated projects or repositories without specifying a GitLab administrative role. | Found: Make sure that the authentication account has access to the issues (and their associated projects or repositories) that you want to index. | Fix: Append to the Cloud authentication-role open question: 'The general connector prerequisites require admin access to the external service for prebuilt synced connectors, while the GitLab Issues Cloud deployment page names access to issues and their associated projects or repositories without a specific GitLab role.' The additional requirement is at https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites; both sources are already cited. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment
+- [supported, minor] controls[0].ui; Governance controls table; What's changing / admin-path: Cloud creation is reached through Microsoft 365 admin center > Copilot > Connectors > Gallery > GitLab Issues Cloud > Create. | Found: choose Copilot > Connectors. Choose the Gallery tab. ... choose GitLab Issues Cloud. ... Roll out ... Choose Create to deploy the connection. | Fix: Set controls[0].ui.path and the matching table path to 'Copilot > Connectors > Gallery > GitLab Issues Cloud > Roll out > Create', including the documented Roll out heading at https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment
+- [supported, minor] controls[1].ui; Governance controls table; What's changing / admin-path: Server creation is reached through Microsoft 365 admin center > Copilot > Connectors > Gallery > GitLab Issues Server > Create. | Found: choose Copilot > Connectors. Choose the Gallery tab. ... choose GitLab Issues Server. ... Choose Graph Connector Agent: Select the Microsoft Graph connector agent ... Roll out ... Choose Create | Fix: Set controls[1].ui.path and the matching table path to 'Copilot > Connectors > Gallery > GitLab Issues Server > Choose Graph Connector Agent > agent > Roll out > Create'. The selected agent is the target resource, not a different wizard branch; the route is documented at https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment
+- [supported, minor] Open questions: Cloud authentication role; Why it matters; Governance guidance: Before rollout / role: The Cloud deployment page requires access to issues and their projects without naming a specific GitLab administrative role. | Found: Make sure that the authentication account has access to the issues (and their associated projects or repositories) that you want to index. | Fix: Append to the Cloud authentication-role open question: 'The general connector prerequisites require admin access to the external service for prebuilt synced connectors, while the GitLab Issues Cloud deployment page names access to issues and their associated projects or repositories without a specific GitLab role.' Both sources are already cited; the general requirement is at https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment
 -->

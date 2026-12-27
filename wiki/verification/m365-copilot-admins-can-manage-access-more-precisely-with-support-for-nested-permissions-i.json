@@ -2,53 +2,47 @@
   "slug": "m365-copilot-admins-can-manage-access-more-precisely-with-support-for-nested-permissions-i",
   "roadmapId": 503587,
   "title": "Microsoft 365 Copilot connectors: parent-level permissions for ServiceNow and Confluence",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-27",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-27",
-    "reasons": [
-      "1 blocking finding (claim 37)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 72,
-    "confirmed": 70,
+    "claims": 78,
+    "confirmed": 77,
     "unconfirmed": 0,
-    "contradicted": 2,
-    "blocker": 1,
+    "contradicted": 1,
+    "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "Hold: the control note calls Simple the default ServiceNow permission flow, but the current deployment page says the admin center selects Advanced by default. The roadmap facts and both admin paths are supported; the checklist also names controls missing from the table.",
+  "summary": "The briefing passes: the roadmap facts, connector controls and licensing statements are supported, and Microsoft's conflicting Confluence guidance is clearly reported. One minor correction remains: the checklist asks readers to review source-system parent and child permissions without a corresponding controls-table row.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "claim": "The roadmap describes hierarchical ACL support for ServiceNow, Confluence and Jira connectors.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "Support for hierarchical ACLs for SNOW, Confluence, Jira connectors.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing; summary",
+      "where": "summary; What's changing; Risk assessment; Open questions",
       "type": "record",
-      "claim": "The roadmap title and description name hierarchical or nested permission support for ServiceNow, Confluence and Jira connectors.",
+      "claim": "The roadmap title names Jira, Confluence and ServiceNow.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Support for hierarchical ACLs for SNOW, Confluence, Jira connectors.",
+      "quote": "Microsoft Copilot (Microsoft 365): Admins can manage access more precisely with support for nested permissions in Jira, Confluence, and ServiceNow",
       "severity": null,
       "fix": null
     },
@@ -59,7 +53,7 @@
       "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
@@ -122,7 +116,7 @@
       "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-07-13T23:07:14.",
+      "claim": "The roadmap record was modified at 2026-07-13T23:07:14.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-07-13T23:07:14\"",
@@ -131,29 +125,18 @@
     },
     {
       "n": 10,
-      "where": "What's changing; summary",
+      "where": "summary; What's changing; Risk assessment; Open questions",
       "type": "date",
-      "claim": "The nested-permissions release note is dated July 15, 2026.",
+      "claim": "The July 15, 2026 release-note entry for this feature names Confluence and ServiceNow, not Jira.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "July 15, 2026 ... Admins can manage access more precisely with support for nested permissions in Confluence and ServiceNow ... Roadmap ID: 503587",
+      "quote": "July 15, 2026\nAdmins can manage access more precisely with support for nested permissions in Confluence and ServiceNow\nSupport for hierarchical ACLs for SNOW and Confluence connectors.\nRoadmap ID: 503587",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "summary; What's changing; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The July 15 release-note entry names Confluence and ServiceNow, not Jira.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Support for hierarchical ACLs for SNOW and Confluence connectors.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "summary; What's changing; rationale: risk",
+      "where": "title; summary; What's changing; rationale: risk",
       "type": "behaviour",
       "claim": "The release note says Confluence and ServiceNow connectors now evaluate parent-level permissions when determining access to child items.",
       "status": "supported",
@@ -163,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The release note says previously only child item permissions were considered.",
+      "claim": "The release note says previously only child-item permissions were considered.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Previously, only child item permissions were considered, which could lead to inconsistent access control.",
@@ -174,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Microsoft describes the earlier behaviour as capable of inconsistent access control.",
@@ -185,10 +168,21 @@
       "fix": null
     },
     {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "ServiceNow Knowledge permissions can be set at the knowledge-base parent level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
+      "quote": "ServiceNow Knowledge supports setting permissions at both the knowledge base (parent) level and the individual article (child) level.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "ServiceNow Knowledge supports permissions at the knowledge base parent level.",
+      "claim": "ServiceNow Knowledge permissions can be set at the individual article child level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
       "quote": "ServiceNow Knowledge supports setting permissions at both the knowledge base (parent) level and the individual article (child) level.",
@@ -199,21 +193,21 @@
       "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "ServiceNow Knowledge supports permissions at the individual article child level.",
+      "claim": "The ServiceNow Knowledge connector supports evaluating knowledge-base and article permissions together.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
-      "quote": "ServiceNow Knowledge supports setting permissions at both the knowledge base (parent) level and the individual article (child) level.",
+      "quote": "The system evaluates these permissions together to determine whether a user has access to an article. This model is referred to as hierarchical permissions.\nThe ServiceNow Knowledge connector supports hierarchical permissions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "ServiceNow evaluates knowledge base and article permissions together to determine article access.",
+      "where": "What's changing; Governance controls",
+      "type": "date",
+      "claim": "The July 1, 2026 release notes include the ServiceNow connection-editing feature under roadmap ID 505438.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
-      "quote": "The system evaluates these permissions together to determine whether a user has access to an article. This model is referred to as hierarchical permissions.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "July 01, 2026\nEdit capability for selecting permission reading option for existing ServiceNow Knowledge & Catalog Connections [Web]\nRoadmap ID: 505438",
       "severity": null,
       "fix": null
     },
@@ -221,29 +215,7 @@
       "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The ServiceNow Knowledge connector supports hierarchical permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
-      "quote": "The ServiceNow Knowledge connector supports hierarchical permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Governance controls",
-      "type": "date",
-      "claim": "The ServiceNow connection-editing release note for roadmap item 505438 is dated July 1, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "July 01, 2026 ... Edit capability for selecting permission reading option for existing ServiceNow Knowledge & Catalog Connections ... Roadmap ID: 505438",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft says admins previously had to create new ServiceNow Knowledge and Catalog connections to adopt hierarchical permissions.",
+      "claim": "Admins previously had to create new ServiceNow Knowledge and Catalog connections to adopt hierarchical permissions because editing was not supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Previously, admins had to create new connections to adopt hierarchical permissions for ServiceNow Knowledge and Catalog Copilot Connectors because editing was not supported.",
@@ -251,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 19,
       "where": "What's changing; Governance controls",
       "type": "behaviour",
       "claim": "Admins can now edit existing ServiceNow Knowledge and Catalog connections to switch between Simple and Advanced permission handling.",
@@ -262,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support; Open questions",
+      "n": 20,
+      "where": "What's changing; Why it matters; Risk assessment; Open questions",
       "type": "behaviour",
-      "claim": "The Confluence setup page says permissions are managed only at space and page level and parent page permissions are not considered, contrary to the release note.",
+      "claim": "The Confluence Cloud setup page says parent-page permissions are not considered, contrary to the release note's parent-level evaluation statement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-admin-setup",
       "quote": "Permissions are managed only at the space and page level. Parent page permissions aren't considered.",
@@ -273,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Confluence synced nested groups can manage ACLs provided the nested group's members are part of a Confluence user group.",
@@ -284,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Jira Cloud deployment page describes project permission schemes.",
+      "claim": "The Jira Cloud deployment documentation describes project permission schemes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/jira-cloud-deployment",
       "quote": "In Atlassian Jira, security permissions are defined using project permission schemes containing site-level groups and project roles.",
@@ -295,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The Jira Cloud connector documentation describes issue-level security.",
@@ -306,21 +278,21 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "n": 24,
+      "where": "What's changing; Risk assessment",
       "type": "absence",
-      "claim": "The cited Jira Cloud connector pages do not document hierarchical or nested permission support.",
+      "claim": "The cited Jira Cloud overview and deployment pages do not document hierarchical or nested permission support.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Jira Cloud connector hierarchical nested permissions. Read jira-cloud-overview and jira-cloud-deployment in full; they describe project permission schemes and issue-level security, not hierarchical or nested ACL support.",
+      "quote": "Searched: Jira Cloud Copilot connector hierarchical nested permissions. Read Jira Cloud connector overview and Deploy the Jira Cloud connector in full; they describe project and issue security, not nested ACL support. Data Center results concern a different connector.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: impact",
+      "n": 25,
+      "where": "Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "The ServiceNow Knowledge connector indexes ServiceNow knowledge articles for Copilot and search.",
+      "claim": "The ServiceNow Knowledge connector indexes source articles into Microsoft 365 Copilot and search experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
       "quote": "The ServiceNow Knowledge Microsoft 365 Copilot connector enables organizations to index ServiceNow knowledge-base articles into Microsoft 365 Copilot and search experiences.",
@@ -328,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: impact",
+      "n": 26,
+      "where": "Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "The Confluence Cloud connector indexes Confluence content for Copilot and search.",
+      "claim": "The Confluence Cloud connector indexes Confluence content for Microsoft Search and Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-overview",
       "quote": "When you configure the Confluence Cloud connector for your organization and index data from the Confluence site, users can search for Confluence content in Microsoft Search, Microsoft 365 Copilot, and Copilot Search.",
@@ -339,21 +311,21 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 27,
       "where": "front matter: defaultState; Why it matters; Open questions",
       "type": "default",
-      "claim": "Microsoft does not explicitly state whether existing Confluence and ServiceNow connections adopt parent-level evaluation without admin action.",
+      "claim": "Microsoft does not explicitly state whether existing connections automatically adopt parent-level permission evaluation, so the feature's arrival default is unknown.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: ServiceNow Confluence hierarchical permissions existing connections automatically admin action default nested ACL 503587. Read July 15 and July 1 release entries and connector setup/deployment pages; none explicitly states automatic adoption for existing connections.",
+      "quote": "Searched: Copilot connectors hierarchical parent permissions existing connections automatically default ServiceNow Confluence Jira. Read release notes and ServiceNow/Confluence deployment and setup pages; new-connection flow defaults are stated, but automatic adoption by existing connections is not.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Data exposure; rationale: risk",
+      "n": 28,
+      "where": "Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "ServiceNow Simple flow does not evaluate advanced script-based user criteria.",
+      "claim": "ServiceNow Knowledge Simple flow does not evaluate advanced script-based user criteria.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
       "quote": "If you select Simple, the connector doesn't evaluate advanced script-based user criteria.",
@@ -361,153 +333,142 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Data exposure",
+      "n": 29,
+      "where": "Risk assessment",
       "type": "behaviour",
-      "claim": "On a Can Read path, Simple flow skips advanced script-based user criteria.",
+      "claim": "Simple flow skips an advanced script-based criterion on the Can Read path.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
-      "quote": "If an advanced script-based user criterion exists on the Can Read (allow) path of a knowledge base or article, the Simple flow can't evaluate the script to determine which users are allowed, so it skips that user criterion",
+      "quote": "If an advanced script-based user criterion exists on the Can Read (allow) path of a knowledge base or article, the Simple flow can't evaluate the script to determine which users are allowed, so it skips that user criterion, which might result in oversharing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Skipping an advanced Can Read criterion in Simple flow can cause oversharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "so it skips that user criterion, which might result in oversharing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Simple flow treats an advanced Cannot Read criterion as deny all and blocks the affected knowledge base or article for all users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "the connector conservatively treats the criterion as deny all, so the affected knowledge base or article content is blocked for all users in Copilot and search results.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Risk assessment: Data exposure",
+      "where": "Risk assessment; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Microsoft warns that skipping Can Read script-based criteria might cause oversharing.",
+      "claim": "Advanced flow is Microsoft's documented alternative for evaluating advanced script-based user criteria.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
-      "quote": "it skips that user criterion, which might result in oversharing.",
+      "quote": "To evaluate advanced script-based user criteria correctly, use the Advanced flow and Set up REST API.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Simple flow treats advanced script-based criteria on a Cannot Read path as deny all.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
-      "quote": "To avoid oversharing restricted content, the connector conservatively treats the criterion as deny all",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Such a Cannot Read criterion blocks the affected knowledge base or article content for all users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
-      "quote": "the affected knowledge base or article content is blocked for all users in Copilot and search results.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "Advanced flow is the documented option for evaluating advanced script-based user criteria in ServiceNow Knowledge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
-      "quote": "To evaluate advanced script-based user criteria correctly, use the Advanced flow",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
       "claim": "Advanced flow requires the Scripted REST API to be set up in ServiceNow.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
-      "quote": "This flow evaluates script-based user criteria by calling the Scripted REST API in ServiceNow ... For the Advanced option to work properly, you need to Set up REST API.",
+      "quote": "This flow evaluates script-based user criteria by calling the Scripted REST API in ServiceNow, which ensures accurate permissions handling when content is ingested into Microsoft Graph. For the Advanced option to work properly, you need to Set up REST API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "If the service account cannot read the sys_properties settings, the ServiceNow connector defaults to the most restrictive settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
+      "quote": "If the service account can't read these properties, the connector silently defaults to the most restrictive settings (true for both), which blocks articles without explicit user criteria from appearing in search results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "Articles without explicit user criteria can disappear from results when the ServiceNow service account cannot read sys_properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
+      "quote": "If the service account can't read these properties, the connector silently defaults to the most restrictive settings (true for both), which blocks articles without explicit user criteria from appearing in search results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment",
+      "type": "role",
+      "claim": "For HR Service Delivery knowledge bases, the service account needs sn_hr_core.content_reader or sn_hr_core.admin to read HR-scoped user criteria.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "verify that the service account has the sn_hr_core.content_reader or sn_hr_core.admin role. Without one of these roles, the service account can't read HR-scoped user criteria.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "controls[1].note; Governance controls: second row",
-      "type": "default",
-      "claim": "Simple is the default ServiceNow Knowledge permission flow.",
-      "status": "contradicted",
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "Without the HR-scoped role, the connector can index HR-restricted articles as accessible to all users.",
+      "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
-      "quote": "The Microsoft 365 admin center selects Advanced by default. If you select Simple, the connector doesn't evaluate advanced script-based user criteria.",
-      "severity": "blocker",
-      "fix": "Remove '(default)' after 'Simple' in controls[1].note and the rendered second-row note. The current fetched deployment page selects Advanced by default; indexed Learn excerpts still call Simple the default, so avoid asserting a default from those stale excerpts."
+      "quote": "Because the connector receives empty results rather than an error, it might interpret HR-restricted articles as having no access restrictions and index them as accessible to all users.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 38,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "If the ServiceNow service account cannot read sys_properties, the connector defaults to the most restrictive settings.",
+      "where": "Risk assessment; Governance guidance: Before rollout; controls[0]",
+      "type": "applicability",
+      "claim": "Visible to everyone grants connection-content access to all users rather than enforcing source ACLs.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
-      "quote": "If the service account can't read these properties, the connector silently defaults to the most restrictive settings (true for both)",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "Only people with access to this data source: The connector respects source system access control lists (ACLs).\nVisible to everyone: The connector grants access to all users in the organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Those restrictive settings block articles without explicit user criteria from results.",
+      "where": "controls[0].governs; Why it matters",
+      "type": "applicability",
+      "claim": "The connection access-permissions setting determines whether source-system ACLs are respected.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
-      "quote": "which blocks articles without explicit user criteria from appearing in search results.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "Only people with access to this data source: The connector respects source system access control lists (ACLs).",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "For knowledge bases in the HR Core scope, Microsoft instructs assigning sn_hr_core.content_reader or sn_hr_core.admin to the ServiceNow service account.",
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The Confluence overview says email-to-UPN mismatches require manual identity mapping.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
-      "quote": "If your ServiceNow instance uses the HR Service Delivery module with knowledge bases in the Human Resources: Core (sn_hr_core) application scope, assign one of the following roles ... sn_hr_core.content_reader ... sn_hr_core.admin",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-overview",
+      "quote": "If your Confluence users' email IDs do not exactly match their Entra ID user principal names (UPNs), an admin must configure a manual identity mapping so the system knows which Microsoft 365 user corresponds to each Confluence account.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Without either HR role, HR-scoped user criteria can be filtered out and HR articles treated as accessible to all users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
-      "quote": "Without one of these roles ... HR-scoped user criteria rows are silently filtered out. The connector receives empty results rather than an error, and might treat HR knowledge articles as accessible to all users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Visible to everyone makes indexed connector content available to all users in the organization instead of enforcing source ACLs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-overview",
-      "quote": "You can choose not to enforce per-user permissions (setting the connector to index content as Visible to everyone). In that case, all indexed Confluence data is searchable by any user in the tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "The Confluence overview requires manual identity mapping when Confluence emails do not exactly match Entra ID UPNs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-overview",
-      "quote": "If your Confluence users' email IDs do not exactly match their Entra ID user principal names (UPNs), an admin must configure a manual identity mapping",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The overview says missing identity mapping can hide content from intended users.",
+      "claim": "The Confluence overview says missing identity mapping can hide content from intended users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-overview",
       "quote": "Without this mapping, some content might not appear for intended users because the service can't verify that they have access.",
@@ -515,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 42,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The Confluence setup page describes default matching against either Entra ID UPN or email address, differing from the overview's UPN-only wording.",
+      "claim": "The Confluence setup page instead describes default identity matching against the Entra ID UPN or email address.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-admin-setup",
       "quote": "The default method for mapping your data source identities to Microsoft Entra ID is to determine whether the email address of each Confluence user matches the user principal name (UPN) or email address in Microsoft Entra ID.",
@@ -526,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Risk assessment: Security & identity; Governance guidance: After rollout",
+      "n": 43,
+      "where": "Risk assessment; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "ServiceNow standard incremental crawls do not update article permissions when knowledge base parent permissions change.",
+      "claim": "ServiceNow incremental content crawls do not update article permissions when knowledge-base parent permissions change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
       "quote": "Doesn't update user-to-criteria mappings (identity sync) or permissions for articles where knowledge base (parent) level permissions changed.",
@@ -537,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Risk assessment: Security & identity; Governance guidance: After rollout",
+      "n": 44,
+      "where": "Risk assessment; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Confluence permission changes are picked up only during full crawls, not incremental syncs.",
+      "claim": "Confluence permission changes are picked up only in full crawls, not incremental crawls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-overview",
       "quote": "Permission changes are picked up only during a full crawl (once every 24 hours by default), not during the 15-minute incremental syncs.",
@@ -548,21 +509,21 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
+      "n": 45,
+      "where": "Risk assessment",
+      "type": "default",
       "claim": "The default Confluence full-crawl interval is 24 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-overview",
-      "quote": "a full crawl (once every 24 hours by default)",
+      "quote": "Permission changes are picked up only during a full crawl (once every 24 hours by default), not during the 15-minute incremental syncs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "licensing.notes; Cost and licensing",
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The connector prerequisites page requires the tenant to have Microsoft 365 licenses.",
+      "claim": "The connector prerequisites page requires Microsoft 365 licenses in the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Your tenant must have Microsoft 365 licenses.",
@@ -570,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 47,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Available connector surfaces depend on the organization's licensing.",
+      "claim": "Available connector surfaces depend on the organisation's licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "The surfaces available to your users (Microsoft Search, Microsoft 365 Copilot grounding, Copilot Chat agents) and the connector types you can deploy depend on your organization's licensing.",
@@ -581,8 +542,8 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
       "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
       "status": "supported",
@@ -592,57 +553,90 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 49,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 alone supports synced connectors in Microsoft Search but not Copilot grounding.",
+      "claim": "Microsoft 365 alone supports synced connectors in Microsoft Search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| Microsoft 365 (any plan) | ✅ | ❌ | ❌ |",
+      "quote": "License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors\nMicrosoft 365 (any plan) | ✅ | ❌ | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 alone does not support synced-connector Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors\nMicrosoft 365 (any plan) | ✅ | ❌ | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 plus the Microsoft 365 Copilot add-on supports synced-connector Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors\nMicrosoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 E7 supports synced-connector Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors\nMicrosoft 365 E7 | ✅ | ✅ | ✅",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 plus the Microsoft 365 Copilot add-on supports synced connector Copilot grounding.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a separate licence specific to hierarchical permissions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "source": null,
+      "quote": "Searched: Copilot connectors hierarchical permissions licensing price meter nested ServiceNow Confluence Jira. Read connector Prerequisites, release notes and ServiceNow/Confluence setup and deployment pages; no separate hierarchical-permissions licence is named.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 E7 supports synced connector Copilot grounding.",
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not documented a separate hierarchical-permissions meter.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| Microsoft 365 E7 | ✅ | ✅ | ✅ |",
+      "source": null,
+      "quote": "Searched: Copilot connectors hierarchical permissions licensing price meter nested ServiceNow Confluence Jira. Read connector Prerequisites and feature release/setup/deployment pages; indexing has no extra cost and no separate hierarchical-permissions meter is named.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The mixed licensing model reflects Microsoft 365 licensing for Search and the Copilot add-on or E7 entitlement for Copilot grounding.",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a separate price for hierarchical permissions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 (any plan) ... Microsoft 365 + Microsoft 365 Copilot add-on ... Microsoft 365 E7",
+      "source": null,
+      "quote": "Searched: Copilot connectors hierarchical permissions licensing price meter nested ServiceNow Confluence Jira. Read connector Prerequisites and feature release/setup/deployment pages; no separate hierarchical-permissions price is published.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No separate license, meter or price specific to hierarchical connector permissions is documented.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects Microsoft 365 entitlement combined with the Copilot add-on or the Microsoft 365 E7 alternative for grounding.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Copilot connectors hierarchical permissions licence price meter. Read connector prerequisites, ServiceNow and Confluence setup/deployment documentation and July release entries; found product entitlements but no separate hierarchical-permissions charge.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 Copilot is an add-on to Microsoft 365. If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.\nMicrosoft 365 E7 | ✅ | ✅ | ✅",
       "severity": null,
       "fix": null
     },
@@ -650,7 +644,7 @@
       "n": 57,
       "where": "Scope",
       "type": "availability",
-      "claim": "ServiceNow Knowledge hierarchical permissions are unavailable in government or sovereign clouds or dedicated forests in multitenant environments.",
+      "claim": "ServiceNow Knowledge hierarchical permissions are not available in government clouds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
       "quote": "This feature isn't available in government or sovereign clouds or dedicated forests in multitenant environments.",
@@ -659,9 +653,31 @@
     },
     {
       "n": 58,
-      "where": "Scope; controls[0].note; Governance controls",
+      "where": "Scope",
+      "type": "availability",
+      "claim": "ServiceNow Knowledge hierarchical permissions are not available in sovereign clouds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
+      "quote": "This feature isn't available in government or sovereign clouds or dedicated forests in multitenant environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "ServiceNow Knowledge hierarchical permissions are not available in dedicated forests in multitenant environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
+      "quote": "This feature isn't available in government or sovereign clouds or dedicated forests in multitenant environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[0].note; Scope; Governance controls",
       "type": "role",
-      "claim": "The connector prerequisites page requires an AI administrator in the Microsoft 365 admin center to configure and deploy Copilot connectors.",
+      "claim": "Configuring and deploying Copilot connectors in the Microsoft 365 admin center requires the AI administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
@@ -669,29 +685,29 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 61,
       "where": "Scope",
       "type": "role",
-      "claim": "Prebuilt synced connectors such as Confluence and ServiceNow require admin access to the external service.",
+      "claim": "Prebuilt synced connectors such as Confluence and ServiceNow also require admin access to the external service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "for prebuilt synced connectors (such as Google Drive, Confluence, ServiceNow), you must have admin access to the external service",
+      "quote": "In addition, for prebuilt synced connectors (such as Google Drive, Confluence, ServiceNow), you must have admin access to the external service (Google Workspace Super Admin, Confluence Admin).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 62,
       "where": "Scope",
       "type": "availability",
       "claim": "The Confluence Cloud connector supports Confluence Cloud only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-overview",
-      "quote": "Supports Confluence Cloud only - This connector works with Atlassian Confluence Cloud.",
+      "quote": "Supports Confluence Cloud only - This connector works with Atlassian Confluence Cloud. It doesn't support Confluence Server or Data Center deployments - those require a separate on-premises connector.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
+      "n": 63,
       "where": "Scope",
       "type": "availability",
       "claim": "Confluence Server and Data Center require a separate on-premises connector.",
@@ -702,54 +718,54 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 64,
       "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Permissions reaches the connection's access-permissions information.",
+      "claim": "Connection permissions can be reviewed at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
-      "quote": "go to Copilot > Connectors > Your Connections. ... Select the connector you want to review to open the details pane. ... Under Permissions, you can view the permissions set for the connector.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No documented automation operation sets the prebuilt connector's source-ACL-versus-everyone access mode.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph beta externalConnection ServiceNow Knowledge Simple Advanced permission flow access permissions everyone PowerShell. Read manage-access-permissions and externalConnection update v1.0/beta; update exposes configuration, description and name, not this mode.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Copilot > Connectors > Connectors > Gallery > ServiceNow Knowledge > Choose flow based on user criteria reaches the Simple/Advanced choice.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
-      "quote": "choose Copilot > Connectors. ... Go to the Connectors tab ... choose Gallery. ... choose ServiceNow Knowledge. ... Choose flow based on user criteria ... Simple and Advanced.",
+      "quote": "go to Copilot > Connectors > Your Connections.\nSelect the connector you want to review to open the details pane.\nUnder Permissions, you can view the permissions set for the connector.",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "controls[1].api; Governance controls",
+      "where": "controls[0].api",
       "type": "absence",
-      "claim": "No documented Graph or PowerShell operation selects the ServiceNow Knowledge Simple or Advanced permission flow.",
+      "claim": "No documented API or automation sets the prebuilt connection's source-ACL-versus-everyone permission mode.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Graph beta externalConnection ServiceNow Knowledge Simple Advanced permission flow access permissions everyone PowerShell. Read ServiceNow deployment, externalConnection update v1.0/beta and Graph search results; found no operation selecting that flow.",
+      "quote": "Searched: Copilot connectors connection Visible to everyone source ACL permissions Microsoft Graph beta PowerShell API; externalConnection access permissions everyone source ACL setting beta. Read Manage access permissions and Update externalConnection; item ACL APIs do not set this connection mode.",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The ServiceNow flow setting is at Microsoft 365 admin center > Copilot > Connectors > Connectors > Gallery > ServiceNow Knowledge > Choose flow based on user criteria.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "choose Copilot > Connectors.\nGo to the Connectors tab, and in the left pane, choose Gallery.\nFrom the list of available connectors, choose ServiceNow Knowledge.\nChoose flow based on user criteria",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[1].api; Open questions",
+      "type": "absence",
+      "claim": "No documented Graph or PowerShell operation selects the ServiceNow Knowledge connection's Simple or Advanced flow.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot connectors ServiceNow Simple Advanced user criteria flow Microsoft Graph beta API PowerShell configuration; externalConnection beta connector ServiceNow permission flow Simple Advanced. Read deployment, setup and Update externalConnection; no flow-setting operation is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
       "where": "controls[0].note; Governance guidance: After rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Learn says access permissions cannot currently be updated after creating the connection.",
+      "claim": "The connector access-permissions setting cannot be updated after connection creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
       "quote": "Updating access permissions after you create the connection isn't currently supported.",
@@ -757,79 +773,123 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 69,
       "where": "Governance guidance: After rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft instructs deleting and recreating a connection through Custom setup if its configured access permissions do not match the intended visibility model.",
+      "claim": "Microsoft directs admins to delete an incorrectly configured connection and recreate it using Custom setup with explicit access permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
-      "quote": "choose Delete to delete the existing connection. ... Recreate the connection using the Custom setup flow and explicitly configure access permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Microsoft's release note asks administrators to review source permissions, configure parent and child permissions and verify access behaviour in Microsoft Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Review your Confluence or ServiceNow catalog permissions. ... Configure parent and child item permissions to reflect your organizational hierarchy. ... Verify access control behavior in Microsoft Copilot to confirm hierarchical permissions are enforced.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "ServiceNow service-account table access and HR roles are configured in ServiceNow rather than the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
-      "quote": "The ServiceNow admin completes steps 2 through 4 as applicable. ... Step 2: Grant table access ... If you have knowledge bases in the Human Resources: Core (sn_hr_core) application scope, also check which HR Service Delivery role to assign to the connector user.",
+      "quote": "In the connector pane, choose Delete to delete the existing connection.\nRecreate the connection using the Custom setup flow and explicitly configure access permissions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 70,
-      "where": "Governance controls",
+      "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Confluence space and page access is configured in Confluence rather than the Microsoft 365 admin center.",
+      "claim": "Microsoft's release note advises reviewing Confluence or ServiceNow source permissions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-admin-setup",
-      "quote": "By syncing LDAP groups into Confluence, administrators can assign those groups to spaces and pages to control view and edit access",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Review your Confluence or ServiceNow catalog permissions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 71,
-      "where": "controls[0].governs; rationale: risk",
-      "type": "applicability",
-      "claim": "The connection access setting determines whether source ACLs govern visibility or content is visible to everyone.",
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft's release note addresses parent and child permissions in the source systems.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
-      "quote": "Only people with access to this data source: The connector respects source system access control lists (ACLs). ... Visible to everyone: The connector grants access to all users in the organization.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Configure parent and child item permissions to reflect your organizational hierarchy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 72,
-      "where": "Governance guidance: Before rollout; Governance controls",
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft's release note advises verifying access-control behaviour in Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Verify access control behavior in Microsoft Copilot to confirm hierarchical permissions are enforced.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "ServiceNow user criteria are source-product settings rather than Microsoft 365 admin center settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
+      "quote": "Determine whether knowledge articles in your ServiceNow environment have the following settings:\nAdvanced scripts enabled in User Criteria\nHierarchical permissions configured",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Read access to ServiceNow sys_properties is configured in ServiceNow rather than in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
+      "quote": "To set up hierarchical permissions, provide read access to the sys_properties table to the service account used for connector setup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "ServiceNow service-account roles are assigned in ServiceNow rather than in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
+      "quote": "You can create and assign a role for the service account you use to connect with Microsoft Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Confluence space and page access is configured in Confluence rather than in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-admin-setup",
+      "quote": "By syncing LDAP groups into Confluence, administrators can assign those groups to spaces and pages to control view and edit access to align with enterprise-wide identity governance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The ServiceNow Knowledge connector offers Simple and Advanced user-criteria flows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "The ServiceNow Knowledge connector supports two flows for user criteria permissions: Simple and Advanced.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance guidance: At rollout",
       "type": "consistency",
-      "claim": "The governance checklist asks readers to check ServiceNow table access and HR roles and Confluence identity mapping without corresponding controls-table rows.",
+      "claim": "The checklist's instruction to review source parent and child permissions has a corresponding governance-control row.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Confirm ... the connector's service account can read sys_properties ... Check that Confluence user emails match ... The checklist steps on ServiceNow service-account table access, HR Service Delivery roles and Confluence identity mapping have no rows in this table.",
+      "quote": "Checklist: \"review parent and child permissions in the source\". The table contains only the connection's source-ACL/everyone setting and the ServiceNow Simple/Advanced flow setting, not source parent/child permission controls.",
       "severity": "minor",
-      "fix": "Remove the Before rollout bullet beginning 'Confirm with the ServiceNow admin' and the bullet beginning 'Check that Confluence user emails match'. Remove the sentence 'The checklist steps on ServiceNow service-account table access, HR Service Delivery roles and Confluence identity mapping have no rows in this table.' Retain the factual risk discussion; do not add rows."
+      "fix": "Replace the final At rollout bullet with: \"Verify access control behaviour in Microsoft Copilot, as Microsoft's release note recommends.\" This removes the unmatched source-permissions checklist instruction without adding control rows."
     }
   ],
   "precheck": {
-    "at": "2026-12-27T07:27:45.491Z",
+    "at": "2026-12-27T09:42:25.502Z",
     "summary": {
       "links": 11,
-      "unreachable": 10,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -842,53 +902,53 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-admin-setup",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/jira-cloud-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/jira-cloud-deployment",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -897,7 +957,7 @@
         "side": "ui",
         "governs": "Whether a connection honours source ACLs or is visible to everyone",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Copilot",
           "Connectors",
@@ -905,20 +965,14 @@
           "connection",
           "Permissions"
         ],
-        "missing": [
-          "Copilot",
-          "Connectors",
-          "Your Connections",
-          "connection",
-          "Permissions"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether the ServiceNow Knowledge connector evaluates advanced script-based user criteria",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Copilot",
           "Connectors",
@@ -927,14 +981,7 @@
           "ServiceNow Knowledge",
           "Choose flow based on user criteria"
         ],
-        "missing": [
-          "Copilot",
-          "Connectors",
-          "Connectors",
-          "Gallery",
-          "ServiceNow Knowledge",
-          "Choose flow based on user criteria"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -967,6 +1014,12 @@
     {
       "date": "2026-12-20",
       "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-27",
+      "status": "held",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

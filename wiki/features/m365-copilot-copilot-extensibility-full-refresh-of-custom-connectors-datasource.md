@@ -104,15 +104,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 62
+  claims: 65
+  confirmed: 64
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -208,7 +210,7 @@ cost: Low. Microsoft's connector prerequisites page says indexing of synced conn
 impact: Low. Connector developers and AI administrators notice it; users only see search and Copilot results that drop items already deleted in the source system.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist's ingestedItemsCount comparison and index-browser validation have no corresponding controls-table rows. | Found: Checklist: compare its ingestedItemsCount before and after; Spot-check items deleted at source with the index browser. Table: Full refresh; Removing from the index an item deleted in the source; Additional applications allowed to manage a connection and index content into it. | Fix: The two At rollout checks, comparing ingestedItemsCount and validating items with the index browser, have no corresponding controls-table row. No additional row is requested by this correction.

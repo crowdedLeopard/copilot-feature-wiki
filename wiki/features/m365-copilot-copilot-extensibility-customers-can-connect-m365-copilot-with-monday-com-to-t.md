@@ -109,15 +109,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 86
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -222,8 +224,8 @@ cost: Low. Microsoft states synced connector indexing has no extra cost with Mic
 impact: Low. Only administrators are involved until a connection is created; afterwards, users with access to the monday.com items see them in Copilot and search results.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; Governance guidance; controls[5].note / behaviour: The monday.com connector is built by Microsoft. | Found: | monday.com | Microsoft | Allows organizations to integrate with monday.com for project and workflow management. | [monday.com connector](monday-overview) | | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft to sources, titled 'Microsoft-built connectors gallery', to substantiate the publisher. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft
+- [supported, minor] summary; controls[5].note; Governance guidance / behaviour: The monday.com connector is built by Microsoft. | Found: | monday.com | Microsoft | Allows organizations to integrate with monday.com for project and workflow management. | [monday.com connector](monday-overview) | | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft to sources with the title 'Microsoft-built connectors gallery'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft
 -->

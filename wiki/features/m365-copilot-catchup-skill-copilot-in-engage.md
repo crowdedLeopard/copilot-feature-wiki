@@ -74,15 +74,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -175,8 +177,9 @@ cost: Medium. Copilot in Viva Engage requires a Microsoft Copilot licence assign
 impact: Medium. The planned card concerns people using Viva Engage on the web; Microsoft has not documented its arrival behaviour.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: cost; rationale: cost / cost: A medium cost rating is consistent with the required per-user Copilot entitlement and the availability of Copilot as an add-on licence. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-licensing to sources and cite it in Cost and licensing for the add-on licensing basis of the medium cost rating. | Source: https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-licensing
+- [supported, minor] front matter: cost; rationale: cost / cost: A medium cost rating is consistent with the required per-user Copilot entitlement and Copilot's availability as an add-on licence. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-licensing to sources and cite it in Cost and licensing with: 'Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.' | Source: https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-licensing
+- [supported, minor] Governance guidance: Before rollout / admin-path: Microsoft 365 admin center > Users > Active users is the starting page for checking a user's Copilot licence, but the printed checklist path stops before their licences. | Found: In the admin center, go to the Users > Active users page. ... Select the row of the user ... In the right pane, select Licenses and Apps. ... Expand the Licenses section | Fix: Replace the checklist's parenthesised path with 'Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses', matching controls[0].ui. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
 -->

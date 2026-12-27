@@ -93,15 +93,17 @@ changes:
     note: "Corrected: row 2 now gives the Microsoft 365 admin center path for editing a connection's name and description; Why it matters no longer says API-built connectors share an identical default name and icon."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-20"
+  status: "verified-with-gaps"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -197,4 +199,11 @@ Microsoft Learn documents no setting for the planned icon and name customisation
 risk: Low. The roadmap describes a change to the icon and name a data source shows, not to what data it holds or who can see it.
 cost: Low. No licence or charge specific to this feature is published; the known cost is time spent agreeing and applying data source names.
 impact: Low. Users of Copilot Search and chat notice only when a data source's name or icon is changed; connector owners and AI administrators do the work.
+-->
+
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing: second paragraph / licensing: The prerequisites table supports synced connectors in Microsoft Search with any Microsoft 365 plan. | Found: | Microsoft 365 (any plan) | ✅ | ❌ | ❌ | | Fix: Keep the prerequisites statement and append: 'The Copilot Search FAQ separately says connectors are licensed separately and may require Microsoft 365 E5, Microsoft Viva or additional capacity units depending on the volume and type of indexed data; these Microsoft pages differ.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-faq. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites
+- [supported, minor] controls[1].ui; Governance guidance: Before rollout / admin-path: Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection opens the connection pane. | Found: Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. | Fix: Keep the documented pane path and append to its note: 'The Graph connection-management guide instead calls the admin section Copilot > Agents and connectors.' Cite https://learn.microsoft.com/graph/connecting-external-content-manage-connections, which gives that alternate label. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
 -->

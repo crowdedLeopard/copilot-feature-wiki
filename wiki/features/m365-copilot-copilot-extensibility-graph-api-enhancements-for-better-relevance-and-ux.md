@@ -117,15 +117,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-20"
+  status: "verified-with-gaps"
+  date: "2026-12-27"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -214,4 +216,10 @@ The Copilot Visibility toggle is described on Learn for partner data sources; tu
 risk: Low. The options describe how content in existing custom connections is labelled and shown, not new data sources or actions; connector access permissions remain the exposure to check.
 cost: Low. Only developer and admin time is known; Microsoft publishes no charge or meter specific to these options, and connector licensing follows the Copilot connectors prerequisites page.
 impact: Low. Developers and AI administrators of custom connectors notice first; users may see different icons, titles and relevance in Copilot results once builders apply the options.
+-->
+
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].note; Scope; Governance controls / role: The connector management Learn page says an AI administrator is required to access and manage Microsoft 365 Copilot connectors. | Found: To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization. | Fix: Keep the AI administrator requirement attributed to the connector management page. Add: 'The Graph connection-management guide separately says a search admin can view and manage all tenant connections via Copilot > Agents and connectors in the Microsoft 365 admin center.' Cite https://learn.microsoft.com/graph/connecting-external-content-manage-connections, which states that role and route. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
 -->

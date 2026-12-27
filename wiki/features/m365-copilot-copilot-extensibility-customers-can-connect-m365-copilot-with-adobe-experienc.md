@@ -93,15 +93,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -206,9 +208,10 @@ cost: Low. Microsoft states that indexing synced connector data costs nothing ex
 impact: Low. Only AI administrators see a change until someone deploys the connection. After deployment, marketing, sales and other users find AEM assets in Copilot and Microsoft Search.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls; What's changing / admin-path: The creation route is Microsoft 365 admin center > Copilot > Connectors > Gallery > Adobe Experience Manager Assets. | Found: choose Copilot > Connectors. Choose the Gallery tab. From the list of available connectors, choose Adobe Experience Manager Assets. Choose Create to deploy the connection. | Fix: Extend controls[0].ui.path and its rendered table path to 'Copilot > Connectors > Gallery > Adobe Experience Manager Assets > Create'. The current path reaches the correct setup page but stops before the documented creation control; the required URLs and authentication are fields described in the prose. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment
-- [supported, minor] summary; Why it matters; Risk assessment: Data exposure; Scope; rationale: risk / default: Indexed published assets are visible to every Microsoft 365 user in the tenant through Copilot and Microsoft Search by default. | Found: By default, all published assets indexed with the connector are visible to all Microsoft 365 users in your tenant, from Microsoft Search or Copilot. Admins can optionally stage rollout to validate with a limited audience | Fix: Replace the summary's last clause with 'once deployed, every Microsoft 365 user can see every indexed asset by default, unless staged rollout limits the audience.' The body already documents this exception; adding it to the summary prevents the default being read as unconditional. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-overview
+- [supported, minor] controls[0].ui; What's changing; Governance controls / admin-path: The creation route is Microsoft 365 admin center > Copilot > Connectors > Gallery > Adobe Experience Manager Assets. | Found: choose Copilot > Connectors. Choose the Gallery tab. From the list of available connectors, choose Adobe Experience Manager Assets. Choose Create to deploy the connection. | Fix: Extend controls[0].ui.path and its rendered table path to 'Copilot > Connectors > Gallery > Adobe Experience Manager Assets > Create'. The current route reaches the correct setup page but stops before the creation control. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment
+- [supported, minor] Governance controls / role: All connector settings require the AI administrator role. | Found: To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization. | Fix: Replace 'All connector settings require the AI administrator role' with 'The connector management guide requires the AI administrator role; the Microsoft Graph connection guide also says a search admin can view and manage all tenant connections via Copilot > Agents and connectors.' Cite https://learn.microsoft.com/graph/connecting-external-content-manage-connections, which states that alternative role and route. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
+- [supported, minor] summary; Why it matters; Risk assessment: Data exposure; Scope; rationale: risk / default: Every indexed asset is visible to every Microsoft 365 user in the tenant through Copilot and Microsoft Search by default. | Found: By default, all published assets indexed with the connector are visible to all Microsoft 365 users in your tenant, from Microsoft Search or Copilot. Admins can optionally stage rollout to validate with a limited audience before broad deployment | Fix: Replace the summary's final clause with 'once deployed, every Microsoft 365 user can see every indexed asset by default, unless staged rollout limits the audience.' The body already describes staged rollout; the summary should not present the default as unconditional. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-overview
 -->

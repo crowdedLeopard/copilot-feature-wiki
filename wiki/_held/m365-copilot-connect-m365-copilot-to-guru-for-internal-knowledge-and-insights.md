@@ -104,18 +104,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 89 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-20"
+  status: "held"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
+  claims: 89
   confirmed: 88
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "49f4f9515d495e34ecd0ab96d9b8da52"
 ---
 
@@ -215,9 +217,11 @@ cost: Low. Microsoft's connector prerequisites page says indexing synced connect
 impact: Medium. Once an administrator creates the connection, Guru users in the tenant start seeing Guru Cards in Copilot answers and search results; nobody notices before then.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The cost is low, meaning indirect cost only, because the direct cost is admin time despite the stated Copilot add-on or E7 requirement. | Found: Microsoft 365 Copilot is an add-on to Microsoft 365. If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply. | Fix: Set cost to 'medium'. Replace the cost rationale with 'Medium. Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences, but Copilot grounding requires the Microsoft 365 Copilot add-on or Microsoft 365 E7. Budget for the add-on where users do not already have the required entitlement, as well as administrator time.' Keep the existing licensing descriptions and the conditional no-extra-charge statement. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope; controls[0].note; Governance controls / role: An AI administrator configures, deploys and manages the Guru connector in the Microsoft 365 admin center. | Found: You must be the AI administrator for your organization's Microsoft 365 tenant. | Fix: Keep the Guru-specific AI administrator requirement. Append to the Graph background sentence: 'The Graph connection-management page instead refers to a search admin managing tenant connections via Copilot > Agents and connectors.' The already-cited https://learn.microsoft.com/graph/connecting-external-content-manage-connections says: 'A search admin can view and manage all the connections in the tenant via the Copilot > Agents and connectors section of the Microsoft 365 admin center.' | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment
-- [supported, minor] Governance controls; Governance guidance: After rollout / admin-path: Existing staged rollout can be edited or ended from Copilot > Connectors > Your Connections under the Staged Rollout column. | Found: go to Copilot > Connectors > Your Connections. Find the connector that you want to modify. In the Staged Rollout column, next to Staged, choose Edit. Choose End Staging, and when prompted, choose Remove. | Fix: Replace the After rollout bullet with 'Widen staging from Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Staged Rollout > Edit; end it there with End Staging. Ending staging shows results to all users who have access.' Replace the existing-connection route sentence in Governance controls with 'Staged rollout can be edited later from Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Staged Rollout > Edit.' These steps are given at https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout
+- [supported, minor] What's changing; Scope; controls[0].note; Governance controls / role: An AI administrator configures, deploys and manages the Guru connector in the Microsoft 365 admin center. | Found: You must be the AI administrator for your organization's Microsoft 365 tenant. | Fix: Keep the Guru-specific AI administrator requirement. Append to the Graph background sentence: 'The Graph connection-management page instead refers to a search admin managing tenant connections via Copilot > Agents and connectors.' The already-cited https://learn.microsoft.com/graph/connecting-external-content-manage-connections states that differing role and route. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment
+- [supported, minor] Governance controls; Governance guidance: After rollout / admin-path: Existing staged rollout can be widened or ended under the Staged Rollout column at Copilot > Connectors > Your Connections. | Found: go to Copilot > Connectors > Your Connections. ... In the Staged Rollout column, next to Staged, choose Edit. ... Choose End Staging | Fix: Replace the After rollout bullet with 'Widen staging from Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Staged Rollout > Edit; end it there with End Staging. Ending staging shows results to all users who have access.' Replace the existing-connection route sentence in Governance controls with 'Staged rollout can be edited later from Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Staged Rollout > Edit.' | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout
 -->
