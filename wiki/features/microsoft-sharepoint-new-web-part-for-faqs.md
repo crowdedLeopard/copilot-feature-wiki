@@ -67,15 +67,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 78
+  confirmed: 77
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -177,10 +179,10 @@ cost: Low. The only cost the sources show is admin and communication time. Licen
 impact: Medium. The roadmap item is aimed at content owners who curate FAQs on SharePoint pages, a specific role rather than most users.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: FAQ text saved to a published SharePoint page is available to the page's audience rather than remaining a private Copilot draft. | Found: Publish the latest version of a sitePage resource, which makes the version of the page available to all users. | Fix: Add https://learn.microsoft.com/graph/api/sitepage-publish?view=graph-rest-1.0 to sources for the published-page visibility statement. Keep the statement scoped to content on a published page. | Source: https://learn.microsoft.com/graph/api/sitepage-publish?view=graph-rest-1.0
-- [supported, minor] front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost / licensing: Licensing is labelled unknown because Microsoft has not published an entitlement specific to the original AI FAQ web part. | Found: To access SharePoint, users in your organization need to be assigned a license that includes SharePoint. | Fix: Set licensing.model to included for the SharePoint base entitlement. Replace the first licensing.notes sentence and first Cost and licensing paragraph with: 'SharePoint access requires a licence that includes SharePoint. Microsoft has not published a licence requirement specific to the original AI FAQ web part.' Cite https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description. Do not claim the base licence includes AI authoring; preserve the separate Copilot in SharePoint requirement. | Source: https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist instructs readers to run the Restricted Content Discovery report, but the controls table has no reporting row. | Found: Checklist: 'Run Start-SPORestrictedContentDiscoverabilityReport to list sites with Restricted Content Discovery on'. Table: 'Whether AI entry points ... appear on a SharePoint site'; 'Tenant-wide switch for the FAQ web part or its AI features'. | Fix: Remove the Before rollout bullet beginning 'Run Start-SPORestrictedContentDiscoverabilityReport': it names a reporting control absent from the controls table. Do not add a control row as part of this correction.
+- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: FAQ text on a published SharePoint page is available to that page's audience. | Found: Publish the latest version of a sitePage resource, which makes the version of the page available to all users. | Fix: Add https://learn.microsoft.com/graph/api/sitepage-publish?view=graph-rest-1.0 to sources for the published-page visibility statement. Keep the statement scoped to content on a published page. | Source: https://learn.microsoft.com/graph/api/sitepage-publish?view=graph-rest-1.0
+- [supported, minor] front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost / licensing: The licensing model is labelled unknown because no entitlement specific to the original AI FAQ web part is published. | Found: To access SharePoint, users in your organization need to be assigned a license that includes SharePoint. | Fix: Set licensing.model to included for the SharePoint base entitlement. Replace the first licensing.notes sentence and first Cost and licensing paragraph with: 'SharePoint access requires a licence that includes SharePoint. Microsoft has not published a licence requirement specific to the original AI FAQ web part.' Cite https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description. Do not claim the base licence includes AI authoring; preserve the separate Copilot in SharePoint requirement. | Source: https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist names a Restricted Content Discovery reporting control that has no controls-table row. | Found: Checklist: 'Run Start-SPORestrictedContentDiscoverabilityReport to list sites with Restricted Content Discovery on'. Table rows: 'Whether AI entry points ... appear on a SharePoint site'; 'Tenant-wide switch for the FAQ web part or its AI features'. | Fix: Remove the Before rollout bullet beginning 'Run Start-SPORestrictedContentDiscoverabilityReport': it names a reporting control absent from the controls table. Do not add a control row as part of this correction.
 -->

@@ -132,15 +132,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 133 statements confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 141 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 133 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 141
-  confirmed: 141
+  claims: 133
+  confirmed: 133
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -253,9 +255,11 @@ cost: Variable. The Posture Agent consumes Security Compute Units (SCUs) each ru
 impact: Low. The new experience is used by security and compliance admins; site owners can receive oversharing notices and users can lose access through removed sharing links.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: status; What's changing / record: Roadmap item 532728 is Launched. | Found: "status": "Launched" | Fix: Keep the roadmap status, but add: 'The roadmap marks the experience Launched, while the Microsoft Purview overview still describes DSPM as preview.' Cite https://learn.microsoft.com/purview/purview, whose Data security section says 'Now in preview, Microsoft Data Security Posture Management (DSPM)'.
-- [supported, minor] summary; What's changing; Scope: Data sources; controls[4]; Cost and licensing / applicability: Partner integration supplies non-Microsoft signals through Microsoft Sentinel data lake. | Found: Set up Microsoft Sentinel data lake to integrate partner solutions and centralize security posture monitoring across all data sources. | Fix: Add this qualification to the partner paragraph and controls[4].note: 'The setup page still describes these integrations, but the DSPM overview says Salesforce via Varonis, Databricks via BigID, Snowflake via Cyera and Google Cloud Platform via OneTrust are no longer supported.' The overview is https://learn.microsoft.com/purview/data-security-posture-management-learn-about. Treat the four partners as the initial list, not an assurance of current availability. | Source: https://learn.microsoft.com/purview/data-security-posture-management-setup
+- [supported, minor] front matter: status; What's changing / record: The roadmap marks this experience Launched. | Found: "status": "Launched" | Fix: Keep the roadmap status, but add: 'The roadmap marks the experience Launched, while the Microsoft Purview overview still describes DSPM as preview.' Cite https://learn.microsoft.com/purview/purview, which says 'Now in preview, Microsoft Data Security Posture Management (DSPM)'.
+- [supported, minor] summary; What's changing; Scope: Data sources; controls[4].note; Cost and licensing / applicability: Partner integration brings non-Microsoft signals into DSPM through Microsoft Sentinel data lake. | Found: Set up Microsoft Sentinel data lake to integrate partner solutions and centralize security posture monitoring across all data sources. | Fix: Add to the partner paragraph and controls[4].note: 'The setup page still describes these integrations, but the DSPM overview says Salesforce via Varonis, Databricks via BigID, Snowflake via Cyera and Google Cloud Platform via OneTrust are no longer supported.' Cite https://learn.microsoft.com/purview/data-security-posture-management-learn-about. Treat the four partners as the initial list, not an assurance of current availability. | Source: https://learn.microsoft.com/purview/data-security-posture-management-setup
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Meters / licensing: The Posture Agent get-started page requires both per-seat licensing and pay-as-you-go billing. | Found: This agent requires both the standard per seat licensing model and the pay-as-you-go billing model. | Fix: Keep the attribution to the agent page and add: 'The Security Copilot inclusion page says eligible, notified Microsoft 365 E5 and E7 tenants receive capacity automatically without Azure setup or manual SCU provisioning.' Cite https://learn.microsoft.com/copilot/security/security-copilot-inclusion; do not imply all eligible included-capacity tenants must separately configure paid capacity. | Source: https://learn.microsoft.com/purview/copilot-in-purview-posture-agent-get-started
+- [supported, minor] Cost and licensing: Meters; Why it matters; rationale: cost / cost: Proactive AI insights on the exfiltration objective consume Data Security Investigations compute units every 24-hour refresh. | Found: Proactive AI insights from DSPM also consume compute units. Each 24-hour refresh cycle uses compute units to generate AI insights across five fixed risk categories. | Fix: Label this bullet 'Proactive AI insights (preview)' and add: 'The auto-created investigation also incurs ongoing Data Security Investigations storage charges while the toggle is enabled.' The billing page supports the storage statement; cite https://learn.microsoft.com/purview/data-security-investigations-investigation for its explicit preview designation. | Source: https://learn.microsoft.com/purview/data-security-investigations-billing
 -->

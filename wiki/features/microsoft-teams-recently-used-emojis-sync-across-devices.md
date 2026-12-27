@@ -55,15 +55,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
+  claims: 59
+  confirmed: 58
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -165,9 +167,9 @@ cost: Low. The only cost the sources show is admin time for helpdesk notes; neit
 impact: Medium. Every Teams user on a supported client sees the change, but it is limited to the recently used emoji and reaction list.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; Open questions / licensing: Licensing is reported as unknown because no feature-specific licence requirement is published. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to 'included'. Replace licensing.notes with 'Teams users need a Teams license. Microsoft has not published a licence requirement specific to recently used emoji sync.' In Cost and licensing replace 'so no entitlement is stated' with 'Teams users need a Teams license; no feature-specific requirement is published.' Cite https://learn.microsoft.com/microsoftteams/user-access in sources and Cost and licensing. | Source: https://learn.microsoft.com/microsoftteams/user-access
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: Impact is medium although the briefing describes a default change affecting every Teams user on a supported client. | Found: impact: "medium"; defaultState: "on"; impact: Medium. Every Teams user on a supported client sees the change, but it is limited to the recently used emoji and reaction list. | Fix: Set impact to 'high'. Replace its rationale with 'High. Every Teams user on a supported client sees a change to the default recently used emoji and reaction list.' The assessment scale defines high impact as most users or a change to default behaviour.
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing; Open questions / licensing: Licensing is unknown because no licence requirement specific to recently used emoji sync is published. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to 'included'. Replace licensing.notes with 'Teams users need a Teams license. Microsoft has not published a licence requirement specific to recently used emoji sync.' In Cost and licensing replace 'so no entitlement is stated' with 'Teams users need a Teams license; no feature-specific requirement is published.' Narrow the licensing open question to 'Does Microsoft require any licence beyond the Teams license for recently used emoji sync? Neither the roadmap nor the notice states a feature-specific requirement.' Cite https://learn.microsoft.com/microsoftteams/user-access in sources and Cost and licensing. | Source: https://learn.microsoft.com/microsoftteams/user-access
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: Impact is medium although the page describes a default change affecting every supported Teams user. | Found: impact: "medium"; defaultState: "on"; impact: Medium. Every Teams user on a supported client sees the change, but it is limited to the recently used emoji and reaction list. | Fix: Set impact to 'high'. Replace its rationale with 'High. Every Teams user on a supported client sees a change to the default recently used emoji and reaction list.' The assessment scale defines high impact as most users or a change to default behaviour.
 -->

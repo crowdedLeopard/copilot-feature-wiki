@@ -3,7 +3,7 @@
   "roadmapId": 565132,
   "title": "Microsoft Teams: granular channel notification controls",
   "status": "verified-with-gaps",
-  "date": "2026-12-19",
+  "date": "2026-12-27",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,16 +22,16 @@
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing matches the roadmap and supplied Microsoft notice, and both documented mobile-control paths are supported. Two minor corrections remain: acknowledge the general Teams licence requirement and move the Graph request-body property into the control note.",
+  "summary": "The briefing accurately reports the channel presets, unchanged existing notification behaviour, and Microsoft's rollout notice. Two minor corrections remain: name the general Teams licence requirement rather than leaving entitlement entirely unknown, and move the Graph request-body property into the control note.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Roadmap item 565132 concerns granular channel notification controls in Microsoft Teams.",
+      "claim": "Microsoft Teams introduces granular notification controls for individual channels.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 565132, \"title\": \"Microsoft Teams: Granular channel notification controls\"",
+      "quote": "Microsoft Teams introduces flexible presets for channel notifications",
       "severity": null,
       "fix": null
     },
@@ -39,32 +39,32 @@
       "n": 2,
       "where": "summary; What's changing; Governance guidance",
       "type": "record",
-      "claim": "The three presets are All new messages, Mentions and replies, and Mute.",
+      "claim": "All new messages is one of the three per-channel notification presets.",
       "status": "supported",
       "source": "Message Center post MC1388719",
-      "quote": "Users will now be able to control their channel notification settings using three presets: All new messages, Mentions and replies, and Mute.",
+      "quote": "three presets: All new messages, Mentions and replies, and Mute.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Governance guidance",
+      "where": "summary; What's changing; Why it matters; Risk assessment",
       "type": "record",
-      "claim": "Users choose and customize the notification presets per channel.",
+      "claim": "Mentions and replies is one of the three per-channel notification presets.",
       "status": "supported",
       "source": "Message Center post MC1388719",
-      "quote": "Users can further customize the selected preset to manage notifications for unfollowed threads, tag mentions, channel mentions, and team mentions within each channel",
+      "quote": "three presets: All new messages, Mentions and replies, and Mute.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What's changing",
+      "where": "summary; What's changing; Why it matters; Risk assessment",
       "type": "record",
-      "claim": "Users can customize notifications for unfollowed threads.",
+      "claim": "Mute is one of the three per-channel notification presets.",
       "status": "supported",
       "source": "Message Center post MC1388719",
-      "quote": "Users can further customize the selected preset to manage notifications for unfollowed threads",
+      "quote": "three presets: All new messages, Mentions and replies, and Mute.",
       "severity": null,
       "fix": null
     },
@@ -72,10 +72,10 @@
       "n": 5,
       "where": "What's changing",
       "type": "record",
-      "claim": "Users can customize notifications for tag mentions.",
+      "claim": "Users can customise the selected preset for unfollowed threads.",
       "status": "supported",
       "source": "Message Center post MC1388719",
-      "quote": "Users can further customize the selected preset to manage notifications for unfollowed threads, tag mentions, channel mentions, and team mentions within each channel",
+      "quote": "Users can further customize the selected preset to manage notifications for unfollowed threads",
       "severity": null,
       "fix": null
     },
@@ -83,10 +83,10 @@
       "n": 6,
       "where": "What's changing",
       "type": "record",
-      "claim": "Users can customize notifications for channel mentions.",
+      "claim": "Users can customise the selected preset for tag mentions.",
       "status": "supported",
       "source": "Message Center post MC1388719",
-      "quote": "Users can further customize the selected preset to manage notifications for unfollowed threads, tag mentions, channel mentions, and team mentions within each channel",
+      "quote": "manage notifications for unfollowed threads, tag mentions, channel mentions, and team mentions within each channel",
       "severity": null,
       "fix": null
     },
@@ -94,15 +94,26 @@
       "n": 7,
       "where": "What's changing",
       "type": "record",
-      "claim": "Users can customize notifications for team mentions.",
+      "claim": "Users can customise the selected preset for channel mentions.",
       "status": "supported",
       "source": "Message Center post MC1388719",
-      "quote": "Users can further customize the selected preset to manage notifications for unfollowed threads, tag mentions, channel mentions, and team mentions within each channel",
+      "quote": "manage notifications for unfollowed threads, tag mentions, channel mentions, and team mentions within each channel",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Users can customise the selected preset for team mentions.",
+      "status": "supported",
+      "source": "Message Center post MC1388719",
+      "quote": "manage notifications for unfollowed threads, tag mentions, channel mentions, and team mentions within each channel",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "What's changing",
       "type": "record",
       "claim": "Users can control banner notifications for the channel.",
@@ -113,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes the intended benefit as matching notifications to work style and reducing distraction.",
+      "claim": "The roadmap describes the flexibility as matching work style and reducing distractions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This added flexibility enables you to set notifications to match to your work style and reduce unnecessary distractions.",
@@ -124,24 +135,13 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing: Microsoft Learn does not describe this feature yet",
+      "n": 11,
+      "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe these three channel notification presets.",
+      "claim": "Microsoft Learn does not yet describe this specific three-preset feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams granular channel notification presets All new messages Mentions replies Mute tenant policy licensing. Opened Teams settings and policies reference and Manage channel policies in Microsoft Teams; neither describes these presets.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Why it matters; Governance guidance; rationales",
-      "type": "record",
-      "claim": "Existing notification behaviour remains unchanged unless users modify their settings.",
-      "status": "supported",
-      "source": "Message Center post MC1388719",
-      "quote": "Existing notification behavior remains unchanged unless users modify their settings.",
+      "quote": "Searched: Teams granular channel notification presets All new messages Mentions replies Mute notification settings admin policy license channel types; opened Teams settings reference and Intune Teams mobile page. Results covered general controls or community Q&A, not feature documentation.",
       "severity": null,
       "fix": null
     },
@@ -149,7 +149,7 @@
       "n": 12,
       "where": "front matter: defaultState; summary; What's changing; Scope",
       "type": "default",
-      "claim": "The feature is enabled by default for all users, supporting defaultState on.",
+      "claim": "The feature is enabled by default for all users, corresponding to defaultState on.",
       "status": "supported",
       "source": "Message Center post MC1388719",
       "quote": "The feature is enabled by default for all users.",
@@ -158,9 +158,20 @@
     },
     {
       "n": 13,
-      "where": "What's changing; Scope; controls[0].note; Governance controls",
+      "where": "What's changing; Why it matters; Governance guidance; rationale: risk and impact",
       "type": "record",
-      "claim": "Microsoft says no changes are required to existing admin settings or policies.",
+      "claim": "Existing notification behaviour stays unchanged unless users modify their settings.",
+      "status": "supported",
+      "source": "Message Center post MC1388719",
+      "quote": "Existing notification behavior remains unchanged unless users modify their settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; controls[0].note; Scope; Governance controls",
+      "type": "record",
+      "claim": "Microsoft's notice requires no changes to existing admin settings or policies.",
       "status": "supported",
       "source": "Message Center post MC1388719",
       "quote": "No changes are required to existing admin settings or policies.",
@@ -168,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice lists Teams on desktop, web and mobile.",
+      "claim": "The notice lists Teams desktop, web and mobile as affected surfaces.",
       "status": "supported",
       "source": "Message Center post MC1388719",
       "quote": "Microsoft Teams across desktop, web, and mobile",
@@ -179,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice lists Windows, Mac, iOS and Android.",
+      "claim": "The notice names Windows, Mac, iOS and Android.",
       "status": "supported",
       "source": "Message Center post MC1388719",
       "quote": "Windows, Mac, iOS, Android",
@@ -190,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -201,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap target date is October CY2026.",
@@ -212,40 +223,7 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap release phases are General Availability and Targeted Release.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 19,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: platforms; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Android, Desktop, iOS and Web platforms.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -256,21 +234,87 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "front matter: roadmapModified",
+      "n": 20,
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-06T22:56:31.",
+      "claim": "General Availability is a listed release phase.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-06T22:56:31\"",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "Targeted Release is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is listed in the roadmap clouds.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "GCC is listed in the roadmap clouds.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "GCC High is listed in the roadmap clouds.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "DoD is listed in the roadmap clouds.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform list is Android, Desktop, iOS and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Android\", \"Desktop\", \"iOS\", \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "What's changing; Governance guidance: After rollout",
       "type": "record",
-      "claim": "The notice was updated on 19 October 2026 with a revised timeline.",
+      "claim": "MC1388719 was updated on 19 October 2026 with a revised timeline.",
       "status": "supported",
       "source": "Message Center post MC1388719",
       "quote": "Updated October 19, 2026: We have updated the timeline. Thank you for your patience.",
@@ -278,30 +322,30 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing: targeted release schedule",
+      "n": 28,
+      "where": "What's changing",
       "type": "record",
       "claim": "The notice schedules targeted release to begin in early October 2026.",
       "status": "supported",
       "source": "Message Center post MC1388719",
-      "quote": "Targeted release: Rollout will begin in early October 2026 (previously late September)",
+      "quote": "Targeted release: Rollout will begin in early October 2026",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing: targeted release schedule",
+      "n": 29,
+      "where": "What's changing",
       "type": "record",
       "claim": "The notice expects targeted release to complete in early October 2026.",
       "status": "supported",
       "source": "Message Center post MC1388719",
-      "quote": "is expected to complete in early October 2026 (previously mid-August)",
+      "quote": "and is expected to complete in early October 2026 (previously mid-August).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Governance guidance; Open questions",
+      "n": 30,
+      "where": "What's changing; Risk assessment; Governance guidance; Open questions",
       "type": "record",
       "claim": "The notice schedules Worldwide rollout to begin in early November 2026.",
       "status": "supported",
@@ -311,18 +355,18 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing: Worldwide schedule",
+      "n": 31,
+      "where": "What's changing",
       "type": "record",
       "claim": "The notice expects Worldwide rollout to complete in mid-November 2026.",
       "status": "supported",
       "source": "Message Center post MC1388719",
-      "quote": "is expected to complete in mid-November 2026 (previously mid-October)",
+      "quote": "and is expected to complete in mid-November 2026 (previously mid-October).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 32,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "record",
       "claim": "The notice schedules GCC and GCC High rollout to begin in mid-November 2026.",
@@ -333,18 +377,18 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing: GCC and GCC High schedule",
+      "n": 33,
+      "where": "What's changing",
       "type": "record",
       "claim": "The notice expects GCC and GCC High rollout to complete in late November 2026.",
       "status": "supported",
       "source": "Message Center post MC1388719",
-      "quote": "is expected to complete in late November 2026 (previously late October)",
+      "quote": "and is expected to complete in late November 2026 (previously late October).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 34,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "record",
       "claim": "The notice schedules DoD rollout to begin in late November 2026.",
@@ -355,19 +399,19 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 35,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
       "claim": "The notice expects DoD rollout to complete by mid-December 2026.",
       "status": "supported",
       "source": "Message Center post MC1388719",
-      "quote": "is expected to complete by mid-December 2026 (previously mid-November)",
+      "quote": "and is expected to complete by mid-December 2026 (previously mid-November).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What's changing: no act-by date",
+      "n": 36,
+      "where": "What's changing",
       "type": "record",
       "claim": "The supplied notice sets no act-by date.",
       "status": "supported",
@@ -377,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "summary; What's changing",
+      "n": 37,
+      "where": "summary; Why it matters",
       "type": "record",
-      "claim": "Microsoft says no administrator action is required.",
+      "claim": "Microsoft's notice says no action is required.",
       "status": "supported",
       "source": "Message Center post MC1388719",
       "quote": "[Action required] No action is required.",
@@ -388,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 38,
       "where": "summary; Why it matters; Cost and licensing; Governance guidance",
       "type": "record",
-      "claim": "The notice recommends informing helpdesk teams.",
+      "claim": "The notice recommends informing helpdesk teams about the notification change.",
       "status": "supported",
       "source": "Message Center post MC1388719",
       "quote": "Inform helpdesk teams about this change, as users may have questions about updated notification behavior.",
@@ -399,7 +443,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 39,
       "where": "Why it matters; Cost and licensing; Governance guidance",
       "type": "record",
       "claim": "The notice recommends updating internal documentation or training that references Teams notifications.",
@@ -410,18 +454,7 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Why it matters: whole of the preparation",
-      "type": "record",
-      "claim": "Helpdesk communication and documentation or training updates are the preparation described in the notice.",
-      "status": "supported",
-      "source": "Message Center post MC1388719",
-      "quote": "No action is required. Recommendations: - Inform helpdesk teams about this change, as users may have questions about updated notification behavior.- Update internal documentation or training materials if you reference Teams notifications.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
+      "n": 40,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
       "claim": "The notice identifies no compliance considerations.",
@@ -432,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 41,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The supplied descriptions concern user notification choices and describe no new data access.",
+      "claim": "The supplied feature descriptions do not describe new data access.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "You can further customize alerts for unfollowed threads, tags, and channel or team mentions, as well as control banner notifications for the channel.",
@@ -443,101 +476,68 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 42,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The supplied notice describes no new permissions, roles or sign-in behaviour.",
+      "claim": "The notice mentions no new permissions, roles or sign-in behaviour.",
       "status": "supported",
       "source": "Message Center post MC1388719",
-      "quote": "Existing notification behavior remains unchanged unless users modify their settings.- The feature is enabled by default for all users.- No changes are required to existing admin settings or policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap and notice describe user settings rather than an automated action.",
-      "status": "supported",
-      "source": "Message Center post MC1388719",
-      "quote": "Users will now be able to control their channel notification settings using three presets",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[0]; Why it matters; Risk assessment; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No tenant-level UI switch or policy API for these channel notification presets is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"channel notification\" \"Set-CsTeams\" presets; channel notification presets tenant admin policy Mute. Opened Teams settings and policies reference, Manage channel policies, and Set-CsTeamsNotificationAndFeedsPolicy; none documents preset controls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[1].governs; Risk assessment: Data exposure; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "Intune app protection policies govern how Teams notifications on iOS and Android are displayed or suppressed, including lock-screen content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
-      "quote": "They appear on home screen or lock screen based on the settings. Use the following options to configure your notifications on the portal through an app protection policy.",
+      "quote": "Users will see new preset channel notification options; No changes are required to existing admin settings or policies.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "controls[1].ui; Governance controls: rendered admin UI",
-      "type": "admin-path",
-      "claim": "In Microsoft Intune admin center, Apps > Protection > Create Policy > platform > Basics > Apps > Select public apps > Microsoft Teams > Data Protection > Org data notifications reaches the control.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The descriptions concern user settings and describe no automated action.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
-      "quote": "On the Apps page, click Select public apps, then find and select the Microsoft Teams apps. Click Next. ... On the Data Protection page, find the Org data notifications setting",
+      "source": "Message Center post MC1388719",
+      "quote": "Users can further customize the selected preset to manage notifications",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "controls[1].api; Governance controls: rendered API call",
-      "type": "command",
-      "claim": "The beta PATCH operation updates iosManagedAppProtection with notificationRestriction set to blockOrganizationalData.",
+      "where": "controls[0]; Why it matters; Risk assessment; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No tenant-level UI switch or automation policy specifically for these channel presets is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-beta",
-      "quote": "PATCH https://graph.microsoft.com/beta/deviceAppManagement/iosManagedAppProtections/{iosManagedAppProtectionId}\n\"notificationRestriction\": \"blockOrganizationalData\"",
-      "severity": "minor",
-      "fix": "Set controls[1].api.call and the rendered call to 'PATCH https://graph.microsoft.com/beta/deviceAppManagement/iosManagedAppProtections/{iosManagedAppProtectionId}'. Add to the row note: 'The request body sets notificationRestriction to blockOrganizationalData.'"
+      "source": null,
+      "quote": "Searched: Teams channel notification presets admin switch policy PowerShell Graph notification settings standard private shared channels. Opened Teams settings-policies-reference, Set-CsTeamsNotificationAndFeedsPolicy, and configure-teams-mobile; none documented a tenant preset switch.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 45,
-      "where": "controls[1].note; Governance controls",
-      "type": "availability",
-      "claim": "The Graph call shown uses the beta API.",
+      "where": "controls[1].ui; Governance controls: rendered Admin UI",
+      "type": "admin-path",
+      "claim": "The Intune path is Apps > Protection > Create Policy > platform > Basics > Apps > Select public apps > Microsoft Teams > Data Protection > Org data notifications.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-beta",
-      "quote": "Microsoft supports Intune /beta APIs, but they are subject to more frequent change. Microsoft recommends using version v1.0 when possible.",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
+      "quote": "Apps > Protection. Click Create Policy and select your desired platform ... On the Basics page ... On the Apps page, click Select public apps ... select the Microsoft Teams apps ... On the Data Protection page, find the Org data notifications setting",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The Graph policy object shown is the iOS/iPadOS policy rather than an Android policy.",
+      "where": "controls[1].api; Governance controls: rendered API",
+      "type": "command",
+      "claim": "The beta PATCH operation updates iosManagedAppProtection using notificationRestriction set to blockOrganizationalData.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-beta",
-      "quote": "Update the properties of a iosManagedAppProtection object.",
-      "severity": null,
-      "fix": null
+      "quote": "PATCH /deviceAppManagement/iosManagedAppProtections/{iosManagedAppProtectionId}; notificationRestriction ... Specify app notification restriction ... Possible values are: allow, blockOrganizationalData, block.",
+      "severity": "minor",
+      "fix": "Set controls[1].api.call and the rendered call to 'PATCH https://graph.microsoft.com/beta/deviceAppManagement/iosManagedAppProtections/{iosManagedAppProtectionId}'. Add to the row note: 'The request body sets notificationRestriction to blockOrganizationalData.'"
     },
     {
       "n": 47,
-      "where": "Governance controls: final paragraph",
-      "type": "command",
-      "claim": "The Graph call requires the Intune permission named in its reference.",
+      "where": "controls[1].governs and note; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Intune app protection is a general control over display and suppression of Teams notifications on iOS and Android, including lock-screen content.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-beta",
-      "quote": "One of the following permissions is required to call this API. ... Delegated (work or school account) | DeviceManagementApps.ReadWrite.All ... Application | DeviceManagementApps.ReadWrite.All",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
+      "quote": "They appear on home screen or lock screen based on the settings. Use the following options to configure your notifications on the portal through an app protection policy. ... Blocked | Suppresses notification and doesn't notify user.",
       "severity": null,
       "fix": null
     },
@@ -545,109 +545,109 @@
       "n": 48,
       "where": "controls[1].note; Risk assessment; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not documented how Intune notification restrictions interact specifically with the new channel presets or banner options.",
+      "claim": "Microsoft has not documented how the general Intune notification control interacts specifically with the new channel presets and banner options.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams granular channel notification settings standard private shared channels admin role Intune banner notifications. Opened configure-teams-mobile and beta iosManagedAppProtection update; neither describes preset or banner-option interactions.",
+      "quote": "Searched: Teams channel notification Org data notifications presets banner; Teams channel notification presets licensing price meter admin role Intune banner notifications. Opened configure-teams-mobile and the beta iosManagedAppProtection update reference; neither describes preset interaction.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Governance controls: Teams settings reference",
-      "type": "behaviour",
-      "claim": "The Teams settings reference lists one setting under Notifications and feeds, concerning suggested feeds.",
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "The shown Graph operation is beta and updates the iOS/iPadOS app protection policy object.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
-      "quote": "Notifications and feeds ... Suggested feeds can appear in a user's activity feed | On | When On, suggested feeds can appear in a user's activity feed.",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-beta",
+      "quote": "Microsoft supports Intune /beta APIs, but they are subject to more frequent change. ... Update the properties of a iosManagedAppProtection object.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "Governance controls: notifications and feeds policy cmdlet",
+      "where": "Governance controls",
       "type": "command",
-      "claim": "Set-CsTeamsNotificationAndFeedsPolicy exposes suggested-feeds and trending-feeds settings, not channel-preset parameters.",
+      "claim": "Calling the Graph operation requires the permission named in its reference.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsnotificationandfeedspolicy?view=teams-ps",
-      "quote": "Set-CsTeamsNotificationAndFeedsPolicy [-Description <String>] [[-Identity] <String>] [-SuggestedFeedsEnabledType <String>] [-TrendingFeedsEnabledType <String>] [-MsftInternalProcessingMode <String>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-beta",
+      "quote": "One of the following permissions is required to call this API. ... Delegated (work or school account) | DeviceManagementApps.ReadWrite.All ... Application | DeviceManagementApps.ReadWrite.All",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "front matter: licensing; Cost and licensing; Open questions; rationale: cost",
+      "where": "front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost",
       "type": "licensing",
-      "claim": "The briefing reports licensing model unknown because no feature-specific licence requirement has been published.",
+      "claim": "Licensing is unknown because no licence requirement specific to these presets is published.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-access",
       "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
       "severity": "minor",
-      "fix": "Set licensing.model to 'included'. Set licensing.notes to 'Except for joining Teams meetings anonymously, each user in the organization must have a Teams license before using Teams. No licence requirement specific to these channel notification presets is published.' Cite https://learn.microsoft.com/microsoftteams/user-access in sources and use those two sentences in Cost and licensing. Narrow the licensing open question and cost rationale to feature-specific licensing or meters, rather than describing entitlement as entirely unpublished."
+      "fix": "Set licensing.model to 'included'. Set licensing.notes and the licensing paragraph to 'Except for joining Teams meetings anonymously, each user in the organisation must have a Teams license before using Teams. No licence requirement specific to these channel notification presets is published.' Cite https://learn.microsoft.com/microsoftteams/user-access. In the licensing open question and cost rationale, replace unqualified unpublished licensing with 'licensing specific to these presets'."
     },
     {
       "n": 52,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "record",
-      "claim": "The roadmap record and supplied notice name no licence requirement for the presets.",
+      "claim": "Neither the roadmap record nor MC1388719 names a licence or meter for this feature.",
       "status": "supported",
       "source": "Message Center post MC1388719",
-      "quote": "The feature is enabled by default for all users.- No changes are required to existing admin settings or policies.",
+      "quote": "[Action required] No action is required. Recommendations: Inform helpdesk teams ... Update internal documentation or training materials if you reference Teams notifications.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap record and supplied notice name no meter for the presets.",
+      "where": "Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no price or meter specific to these channel notification presets.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Microsoft Teams introduces flexible presets for channel notifications, allowing you to choose between All new messages, @mentions and replies, or Mute.",
+      "source": null,
+      "quote": "Searched: Teams license each user organization must have Teams license user access channel notifications; Teams channel notification presets licensing price meter admin role Intune banner notifications. Opened Manage Teams licenses, configure-teams-mobile, and beta Graph reference; no preset meter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "Cost and licensing",
+      "where": "Scope",
       "type": "absence",
-      "claim": "Microsoft has not published a separate price for these notification presets.",
+      "claim": "No admin role for configuring the channel notification presets has been stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"granular channel\" notification license price meter. Opened Manage Teams licenses and Teams settings and policies reference; neither names a price for these presets.",
+      "quote": "Searched: Teams channel notification presets licensing price meter admin role Intune banner notifications; Teams channel notification presets admin switch policy PowerShell Graph notification settings standard private shared channels. Opened Teams settings reference and notification policy cmdlet.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Cost and licensing; Open questions; rationale: cost",
+      "where": "Scope; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not published a feature-specific meter for these notification presets.",
+      "claim": "Applicability of the new presets to every standard, private and shared channel type is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"granular channel\" notification license price meter. Opened Manage Teams licenses and Teams settings and policies reference; no preset-specific meter found.",
+      "quote": "Searched: Teams granular notification standard private shared; Teams channel notification presets admin switch policy PowerShell Graph notification settings standard private shared channels. Read standard-channels and teams-channels-overview excerpts; neither states coverage of these presets.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Scope: admin role",
-      "type": "absence",
-      "claim": "Microsoft has not stated an admin role that configures these channel presets.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Teams settings reference lists one setting under notifications and feeds, concerning suggested feeds.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams granular channel notification settings standard private shared channels admin role Intune banner notifications. Opened Teams settings reference, Manage channel policies, and Set-CsTeamsNotificationAndFeedsPolicy; no preset admin role found.",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "Suggested feeds can appear in a user's activity feed | On | When On, suggested feeds can appear in a user's activity feed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "Scope; Open questions: channel types",
-      "type": "absence",
-      "claim": "Whether these presets apply equally to standard, private and shared channels is not stated.",
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The notification-and-feeds policy cmdlet's feature-setting parameters concern suggested and trending feeds, not channel presets.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams granular channel notification settings standard private shared channels admin role Intune banner notifications. Opened Manage channel policies and Teams settings reference; neither specifies preset availability by channel type.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsnotificationandfeedspolicy?view=teams-ps",
+      "quote": "Set-CsTeamsNotificationAndFeedsPolicy [-Description <String>] [[-Identity] <String>] [-SuggestedFeedsEnabledType <String>] [-TrendingFeedsEnabledType <String>] [-MsftInternalProcessingMode <String>] [-WhatIf] [-Confirm]",
       "severity": null,
       "fix": null
     },
@@ -655,23 +655,23 @@
       "n": 58,
       "where": "Cost and licensing; front matter: cost; rationale: cost",
       "type": "cost",
-      "claim": "The costs identified by the supplied sources are helpdesk preparation and internal documentation or training work.",
+      "claim": "The costs described by the supplied feature sources are indirect helpdesk and communications work.",
       "status": "supported",
       "source": "Message Center post MC1388719",
-      "quote": "Inform helpdesk teams about this change, as users may have questions about updated notification behavior.- Update internal documentation or training materials if you reference Teams notifications.",
+      "quote": "Inform helpdesk teams about this change ... Update internal documentation or training materials if you reference Teams notifications.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-19T09:12:34.247Z",
+    "at": "2026-12-27T03:53:48.880Z",
     "summary": {
       "links": 6,
-      "unreachable": 4,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -687,23 +687,23 @@
       },
       {
         "url": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-beta",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsnotificationandfeedspolicy?view=teams-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -712,7 +712,7 @@
         "side": "ui",
         "governs": "How Teams notifications are displayed or suppressed on iOS and Android",
         "docs": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Apps",
           "Protection",
@@ -725,27 +725,16 @@
           "Data Protection",
           "Org data notifications"
         ],
-        "missing": [
-          "Apps",
-          "Protection",
-          "Create Policy",
-          "platform",
-          "Basics",
-          "Apps",
-          "Select public apps",
-          "Microsoft Teams",
-          "Data Protection",
-          "Org data notifications"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "How Teams notifications are displayed or suppressed on iOS and Android",
         "docs": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-beta",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/deviceAppManagement/iosManagedAppProtections",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -771,6 +760,12 @@
     },
     {
       "date": "2026-12-04",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-19",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

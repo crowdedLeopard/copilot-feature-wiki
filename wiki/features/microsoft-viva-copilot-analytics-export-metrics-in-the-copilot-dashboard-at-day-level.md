@@ -101,10 +101,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -213,9 +215,10 @@ cost: Low. The only costs the sources show are admin time and a tenant prerequis
 impact: Medium. Leaders, delegates and analysts with company-level dashboard access see a new Export by day option; group managers with team-level views do not get it.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Open questions: third question / record: MC1222978 schedules Worldwide general availability for end-January 2027, phrased as certain arrival in the open question. | Found: General availability (Worldwide): End-January 2027 (previously mid-December 2026) – End-January 2027 (previously late December 2026) | Fix: In the third Open questions bullet, replace 'When general availability arrives at end-January 2027 in the A365 business analytics app' with 'If general availability arrives at the end-January 2027 target in the A365 business analytics app'.
-- [supported, minor] controls[0].note; Risk assessment: Change & support / applicability: Learn describes User-level export and insights as the renamed export setting. | Found: The Export setting that previously controlled access to the export feature is now called **User-level export and insights** | Fix: Append to the Governance controls notes: 'For Agent 365 Business Analytics (Frontier), the access documentation instead maps the earlier Copilot Metrics Export VFAM control to User-level export and insights in permission sets.' Cite https://learn.microsoft.com/microsoft-agent-365/business-analytics/manage/access#understand-controls-that-moved-to-permission-sets, whose table says 'Earlier VFAM control | Permission set setting that replaces it' and 'Copilot Metrics Export (Copilot Dashboard Export) | User-level export and insights'. Keep the existing export-page statement attributed to that page. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics
+- [supported, minor] What's changing: rollout paragraph; Open questions: third question / record: MC1222978 schedules Worldwide general availability for end-January 2027, described as certain arrival in the open question. | Found: General availability (Worldwide): End-January 2027 (previously mid-December 2026) – End-January 2027 (previously late December 2026) | Fix: In the third Open questions bullet, replace 'When general availability arrives at end-January 2027 in the A365 business analytics app' with 'If general availability arrives at the end-January 2027 target in the A365 business analytics app'.
+- [supported, minor] controls[0].note; Risk assessment: Change & support / applicability: Learn calls the former Export setting User-level export and insights. | Found: The Export setting that previously controlled access to the export feature is now called User-level export and insights | Fix: Append to the Governance controls prose: 'For Agent 365 Business Analytics (Frontier), the access documentation maps the earlier Copilot Metrics Export (Copilot Dashboard Export) VFAM control to User-level export and insights in permission sets.' Cite https://learn.microsoft.com/microsoft-agent-365/business-analytics/manage/access#understand-controls-that-moved-to-permission-sets. Keep the export-page statement attributed to that page. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics
+- [supported, minor] Governance controls: analyst paragraph / applicability: The export Learn page says User-level export and insights is always on for analysts and cannot be changed. | Found: Since analysts already have access to user-level data through advanced analysis experiences, the above-mentioned setting is always on for the analyst role and can't be changed. | Fix: Attribute the analyst statement explicitly to the export Learn page and append: 'The Agent 365 Business Analytics (Frontier) access page instead lets admins turn User-level export and insights on or off in the Analyst permission set; Advanced Analysis cannot be turned off there.' Cite https://learn.microsoft.com/microsoft-agent-365/business-analytics/manage/access#analyst-access, whose steps say 'Turn User-level export and insights, Identifiability or the Report settings on or off' and 'Advanced Analysis can't be turned off in the Analyst permission set'. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics
 -->

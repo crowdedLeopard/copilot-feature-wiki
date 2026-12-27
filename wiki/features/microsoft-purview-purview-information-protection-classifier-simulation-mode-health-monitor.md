@@ -93,15 +93,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 88
+  claims: 99
+  confirmed: 98
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -203,9 +205,9 @@ cost: Low. The roadmap item and Message center post MC1185445 name no licence, m
 impact: Medium. The notice says admins managing Purview Information Protection and custom sensitive information types are affected; end users are not named, though classifier outcomes feed policies that reach them.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: Licensing is unknown because no licence specific to Classifier Simulation Mode is published. | Found: The per-user licensing model is the familiar Microsoft 365 E3/E5/A5/F5/G5 model. It remains unchanged. This licensing model enables you to apply Microsoft Purview controls and protections to Microsoft 365 and Windows/macOS endpoint-based assets. | Fix: Set licensing.model to included and replace its notes with: 'Microsoft Purview uses the Microsoft 365 E3/E5/A5/F5/G5 per-user licensing model for Microsoft 365 and Windows/macOS endpoint-based assets; the applicable workload determines the required plan. A licence specific to Classifier Simulation Mode is not yet published.' Cite https://learn.microsoft.com/purview/purview-billing-models and the Microsoft Purview service description. In Cost and licensing and the cost rationale, replace the broad licensing-unknown statement with 'Feature-specific licensing is not yet published.' | Source: https://learn.microsoft.com/purview/purview-billing-models
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The controls table covers the simulation and health-insights controls that the checklist tells admins to use. | Found: Checklist: "Check ... the new simulation option and classifier health insights"; "Simulate each new or changed custom SIT". Controls notes: "They are not controls over simulation"; the other row governs tenant availability. | Fix: The At rollout steps to check the simulation option and classifier health insights and to simulate classifiers have no corresponding controls-table row. Identify this as a checklist/table coverage gap; the tenant-availability row does not represent these operations. Do not add a control row or infer a path or API.
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: The licensing model is unknown because no licence specific to Classifier Simulation Mode has been published. | Found: The per-user licensing model is the familiar Microsoft 365 E3/E5/A5/F5/G5 model. It remains unchanged. This licensing model enables you to apply Microsoft Purview controls and protections to Microsoft 365 and Windows/macOS endpoint-based assets. | Fix: Set licensing.model to included. Replace licensing.notes with: 'Microsoft Purview uses the Microsoft 365 E3/E5/A5/F5/G5 per-user licensing model for Microsoft 365 and Windows/macOS endpoint-based assets; the applicable workload determines the required plan. Feature-specific licensing for Classifier Simulation Mode is not yet published.' Cite https://learn.microsoft.com/purview/purview-billing-models and https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description. In Cost and licensing and the cost rationale, replace the broad licensing-unknown wording with 'Feature-specific licensing is not yet published.' The sources establish product-level licensing, not a plan or meter specific to this mode. | Source: https://learn.microsoft.com/purview/purview-billing-models
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist's simulation and health-insight operations have corresponding rows in the controls table. | Found: Checklist: "Check ... the new simulation option and classifier health insights"; "Simulate each new or changed custom SIT". Controls: tenant availability and existing SIT creation/editing; notes: "They are not controls over simulation". | Fix: The At rollout steps to check the new simulation option and classifier health insights and to simulate new or changed SITs have no corresponding controls-table row. Identify this as a checklist/table coverage gap; the tenant-availability row does not represent these operations. Do not add a row or infer a path or API.
 -->

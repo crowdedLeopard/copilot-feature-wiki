@@ -82,15 +82,17 @@ changes:
     note: "Corrected licensing: added that the Microsoft Teams Events service plan must be enabled for advanced event features, set the licensing model to included, and reworded the impact rationale to what MC1443520 states."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 70 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 58
+  claims: 70
+  confirmed: 69
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -186,8 +188,8 @@ cost: Low. The cost the sources show is admin and organiser time for communicati
 impact: Medium. Organisers of meetings with presenters and webinars will see a new option in meeting options; Microsoft also identifies designated production staff as affected.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: The option only changes which people in an event already hold production controls. | Found: Searched: Teams production tools control default; "Who has control of production tools". Read MC1443520, the roadmap, the Support page and Plan for Teams events. They describe designating access, not whether selected people already held those permissions. | Fix: Replace the first clause of the risk rationale with: 'Low. The option lets organisers designate who can access production controls'. Retain the statement that Microsoft's notice says the option is enabled by default and that the dropdown's initial selection is not stated.
+- [unsupported, minor] rationale: risk / behaviour: The option only changes which people in an event already hold production controls. | Found: Searched: Teams production tools default control organizers coorganizers. Read the roadmap, MC1443520, Control town hall production tools and Plan for Teams events; they describe assigning access but do not establish previously held permissions. | Fix: Replace the risk rationale's first sentence with: 'Low. The option lets organisers designate who can access production controls, and Microsoft's notice says it is enabled by default; what the default setting of the dropdown is has not been stated.'
 -->

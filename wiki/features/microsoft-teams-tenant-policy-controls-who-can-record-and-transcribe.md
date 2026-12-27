@@ -148,15 +148,17 @@ changes:
     note: "Correction: Learn now documents the policy's PowerShell parameters, so the first control row gains its Set-CsTeamsMeetingPolicy call; the 'not documented' statements were replaced with that documentation."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 7
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -267,8 +269,8 @@ cost: Low. Admin time and organiser communication are the only costs the sources
 impact: Medium. Organisers and presenters notice if an admin enforces it: presenters who can record today could lose that ability, and organisers could lose the per-meeting choice.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].ui / admin-path: The label path reaches the Settings for Teams meetings and chats wizard page through the listed Purview navigation and protection choices. | Found: On the Settings for Teams meetings and chats page, choose the following values: ... Select Control who can record and transcribe and choose Organizers and co-organizers from the dropdown list. | Fix: Complete controls[4].ui.path and its rendered counterpart as 'Solutions > Information protection > Labels > Create a label > Define the scope for this label > Choose protection settings for types of items you selected > Protect Teams meetings and chats > Settings for Teams meetings and chats > Control who can record and transcribe'. The existing note already names the last control; the cited page documents it at https://learn.microsoft.com/microsoftteams/configure-meetings-sensitive-protection. | Source: https://learn.microsoft.com/microsoftteams/configure-meetings-sensitive-protection
+- [supported, minor] controls[4].ui; Governance controls table / admin-path: The sensitivity-label path reaches Settings for Teams meetings and chats through the listed Purview navigation, label scope and protection choices. | Found: On the **Settings for Teams meetings and chats** page, choose the following values: ... Select **Control who can record and transcribe** and choose **Organizers and co-organizers** from the dropdown list. | Fix: Replace controls[4].ui.path and its rendered counterpart with 'Solutions > Information protection > Labels > Create a label > Define the scope for this label > Choose protection settings for types of items you selected > Protect Teams meetings and chats > Settings for Teams meetings and chats > Control who can record and transcribe'. The cited page documents the final control at https://learn.microsoft.com/microsoftteams/configure-meetings-sensitive-protection. | Source: https://learn.microsoft.com/microsoftteams/configure-meetings-sensitive-protection
 -->

@@ -90,15 +90,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -205,8 +207,9 @@ cost: Low. Teams use needs a Teams licence; no licensing requirement or price sp
 impact: Low. The roadmap says users create the profile after they opt in, so those who notice are opt-in users, room admins and privacy teams; Microsoft has not said who is prompted or when.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table; Before rollout / admin-path: Teams Pro Management Portal > Rooms > Settings > Recognition > Configure with device settings reaches room face-recognition configuration. | Found: Select Rooms. ... Select Settings followed by the Recognition tab ... Enable Configure with device settings ... Modify to the desired configuration | Fix: Set controls[2].ui.path and the matching table path to 'Rooms > Settings > Recognition > Configure with device settings > Face Recognition'. The documented Face Recognition setting is on that configuration page; the current path stops before it. | Source: https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition
+- [supported, minor] controls[2].ui; Governance controls table; Before rollout / admin-path: Teams Pro Management Portal > Rooms > Settings > Recognition > Configure with device settings reaches room recognition configuration. | Found: Select Rooms. Select Settings followed by the Recognition tab. Enable Configure with device settings. Modify to the desired configuration. Face Recognition | Off | Fix: Set controls[2].ui.path and the matching rendered table path to 'Rooms > Settings > Recognition > Configure with device settings > Face Recognition'. The current path reaches the right configuration page but stops before the Face Recognition control documented at https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition. | Source: https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition
+- [supported, minor] What's changing / absence: Microsoft Learn has no page for this feature yet. | Found: Searched: "Teams" "express face enrollment" admin setting default eligible meetings. Read Overview and configuration of voice and face enrollment: it describes express face profiles generally but does not explicitly identify the planned roadmap capability or its dedicated setting. | Fix: Replace 'Microsoft Learn has no page for this feature yet, so what follows about its behaviour is the roadmap's description. Learn's page on voice and face enrollment is background.' with 'Microsoft Learn describes express enrollment generally, but does not explicitly identify this planned roadmap capability or its dedicated setting. The feature-specific behaviour below therefore follows the roadmap description.' Keep the existing general enrollment page citation.
 -->

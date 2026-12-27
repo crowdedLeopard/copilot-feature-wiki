@@ -113,10 +113,12 @@ changes:
     note: "Correction: default state changed to on, because Learn says tenants that never modified their app settings are unified automatically; added the Set-CsTeamsSettingsCustomApp reference as a source."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

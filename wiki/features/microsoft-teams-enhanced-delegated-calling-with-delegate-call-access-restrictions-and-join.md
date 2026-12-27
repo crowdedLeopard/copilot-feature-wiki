@@ -88,15 +88,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -208,10 +210,10 @@ cost: Low. The only cost the sources show is admin and support time for communic
 impact: Medium. Only users with call delegation configured notice it: executives, assistants, managers and support staff. Everyone else on their calls may hear the new tone.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: clouds; What's changing; Scope / record: The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD. | Found: "clouds": [ "Worldwide (Standard Multi-Tenant)", "GCC", "GCC High", "DoD" ] | Fix: Keep the roadmap list. Add to Scope: 'The Teams Calling features page separately lists call settings for secondary ringer, voicemail, and enhanced delegation as not yet available in GCC High and DoD, whereas this roadmap item and MC1429012 list those clouds.' Cite https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system#availability-in-gcc-high-and-dod-clouds, which states 'The following capabilities aren't yet available in GCC High and DoD Clouds' and lists 'Call settings for secondary ringer, voicemail, and enhanced delegation'.
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown because no licence specific to these controls is published. | Found: Call delegation and is included with Teams Phone. | Fix: Set licensing.model to 'included'. Keep the existing Teams Phone requirement in licensing.notes and the narrower statement that Microsoft has not published licensing specific to the lock and warning-tone controls. The standard treats an unpublished feature-specific requirement beside a published product requirement as an understatement, not an unknown entitlement. | Source: https://learn.microsoft.com/microsoftteams/user-call-settings
-- [supported, minor] controls[1].ui; Governance guidance; Governance controls: second row / admin-path: Teams admin center > Users > Manage users > user > Voice reaches the user's delegation configuration page. | Found: go to Users > Manage users and select a licensed user. ... On the user details page, go to the Voice tab. ... select Call delegation under Also allow. Then add the appropriate delegates by selecting Add people | Fix: The current path stops on the correct page. For the documented delegate-management route, use 'Users > Manage users > user > Voice > Call answering rules > Ring the user's devices > Also allow > Call delegation > Add people', as described at https://learn.microsoft.com/microsoftteams/user-call-settings#use-the-teams-admin-center. Keep the note that the PowerShell side sets individual delegate permissions. | Source: https://learn.microsoft.com/microsoftteams/user-call-settings
+- [supported, minor] front matter: clouds; What's changing; Scope / record: The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD. | Found: "clouds": ["Worldwide (Standard Multi-Tenant)", "GCC", "GCC High", "DoD"] | Fix: Keep the roadmap list. Add to Scope: 'The Teams Calling features page separately lists call settings for secondary ringer, voicemail, and enhanced delegation as not yet available in GCC High and DoD, whereas this roadmap item and MC1429012 list those clouds.' Cite https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system#availability-in-gcc-high-and-dod-clouds; its text says 'The following capabilities aren't yet available in GCC High and DoD Clouds' and lists 'Call settings for secondary ringer, voicemail, and enhanced delegation'.
+- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown because no requirement specific to these new controls is published. | Found: Call delegation and is included with Teams Phone. | Fix: Set licensing.model to 'included'. Keep the existing Teams Phone requirement and the narrower statement that Microsoft has not published licensing specific to the lock and warning-tone controls. The published product-level entitlement makes 'unknown' an understatement under the standard. | Source: https://learn.microsoft.com/microsoftteams/user-call-settings
+- [supported, minor] controls[1].ui; Governance guidance; Governance controls: second row / admin-path: Teams admin center > Users > Manage users > user > Voice reaches the user's delegation configuration page. | Found: go to Users > Manage users and select a licensed user. ... On the user details page, go to the Voice tab. ... select Call delegation under Also allow. Then add the appropriate delegates by selecting Add people | Fix: For controls[1].ui and its rendered table path, replace the path with 'Users > Manage users > user > Voice > Call answering rules > Ring the user's devices > Also allow > Call delegation > Add people', as documented at https://learn.microsoft.com/microsoftteams/user-call-settings#use-the-teams-admin-center. The existing path stops early on the correct page; keep the PowerShell-specific permissions qualification. | Source: https://learn.microsoft.com/microsoftteams/user-call-settings
 -->

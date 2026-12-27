@@ -101,18 +101,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 92 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-19"
+  status: "held"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 81
+  claims: 92
+  confirmed: 90
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "2ef22853fdb3ac48527bc31cdddbb6e3"
 ---
 
@@ -210,11 +212,11 @@ cost: Variable. Today's on-demand classification is metered under pay-as-you-go 
 impact: Low. The people who set it up are compliance administrators; users notice only if policies act on reclassified files, and Microsoft has not described a user-facing change.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance guidance: After rollout / applicability: Administrators can review Content Explorer after on-demand runs to see what changed, without excluding endpoint runs. | Found: Endpoint on-demand classification scan results don't flow into Content Explorer. Review results from the Items for review tab on the scan. | Fix: Replace the checklist bullet with: 'Review the Items for review tab after runs; for SharePoint and OneDrive scans, also review Content Explorer, which updates within seven days.' Cite https://learn.microsoft.com/purview/endpoints-monitor-troubleshoot for the endpoint distinction and retain https://learn.microsoft.com/purview/on-demand-classification for the SharePoint and OneDrive timing. | Source: https://learn.microsoft.com/purview/endpoints-monitor-troubleshoot
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions; rationale: risk / applicability: Scanned files are evaluated against DLP, Information Protection, Data Lifecycle Management and Insider Risk Management policies. | Found: Files are evaluated against DLP, Microsoft Information Protection (MIP), data lifecycle management (DLM), and insider risk management (IRM) policies simultaneously. | Fix: Add https://learn.microsoft.com/purview/on-demand-classification-endpoints to sources and cite it for endpoint policy evaluation. The existing on-demand-classification source supports the policy-evaluation statement for SharePoint and OneDrive. | Source: https://learn.microsoft.com/purview/on-demand-classification-endpoints
-- [supported, minor] Risk assessment: Change & support / behaviour: Choosing specific classifiers updates results only for those classifiers. | Found: Applies to SharePoint and OneDrive ... If you select specific classifiers during a scan, only those classifiers have their classification results updated for the scanned files. | Fix: Replace the first sentence of Change & support with: "For SharePoint and OneDrive, choosing specific classifiers updates results only for those classifiers, so other classifiers' policies may not trigger." | Source: https://learn.microsoft.com/purview/on-demand-classification
-- [supported, minor] Governance guidance: After rollout / behaviour: Content Explorer can be reviewed after scans to see classification changes. | Found: Applies to SharePoint and OneDrive ... Content Explorer updates within seven days of scanning to reflect newly classified content. | Fix: Replace the reporting bullet with: "Review the Items for review tab after runs; for SharePoint and OneDrive scans, also review Content Explorer." Add and cite https://learn.microsoft.com/purview/endpoints-monitor-troubleshoot, which states that endpoint scan results do not flow into Content Explorer. | Source: https://learn.microsoft.com/purview/on-demand-classification
-- [contradicted, minor] Governance guidance: Before rollout, At rollout; Governance controls / consistency: The checklist asks for policy-mode and role-membership reviews that have no corresponding controls-table row. | Found: List the active DLP, auto-labeling, retention and Insider Risk Management policies ... Keep policies you are still testing in simulation ... Record which role group members can create scans. The table covers scan creation, recurrence, billing pause and cancellation. | Fix: Remove the checklist bullets beginning "List the active DLP", "Keep policies you are still testing in simulation", and "Record which role group members". Retain the supported policy and role facts in the explanatory prose; do not add controls rows.
+- [supported, minor] Risk assessment: Autonomy & actions; rationale: risk / applicability: Scanned files are evaluated against DLP, Information Protection, Data Lifecycle Management and Insider Risk Management policies. | Found: Files are evaluated against DLP, Microsoft Information Protection (MIP), data lifecycle management (DLM), and insider risk management (IRM) policies simultaneously. | Fix: Add https://learn.microsoft.com/purview/on-demand-classification-endpoints to sources and cite it for endpoint policy evaluation. Retain the existing on-demand-classification citation for SharePoint and OneDrive. | Source: https://learn.microsoft.com/purview/on-demand-classification-endpoints
+- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls / consistency: The checklist asks administrators to inventory active policies and keep test policies in simulation, but the controls table has no policy-management row. | Found: List the active DLP, auto-labeling, retention and Insider Risk Management policies that would act on files after reclassification, and decide who signs off on label changes. / Keep policies you are still testing in simulation | Fix: The Before rollout policy-inventory step and At rollout simulation-policy step have no corresponding controls row. Remove those two checklist bullets; retain the documented policy-action explanation in Why it matters and Risk assessment.
 -->
