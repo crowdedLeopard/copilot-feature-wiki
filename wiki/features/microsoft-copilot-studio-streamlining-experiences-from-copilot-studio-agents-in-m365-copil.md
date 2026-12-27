@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "unknown"
 action: "prepare"
 licensing:
-  model: "unknown"
-  notes: "Not yet published for this change. Microsoft Learn states separate billing rules for Copilot Studio agents used in Copilot Chat by Microsoft 365 Copilot licence holders; see Cost and licensing."
+  model: "mixed"
+  notes: "Existing Copilot Studio licensing combines licensed access and Copilot Credits. Qualifying authenticated Microsoft 365 Copilot licence-holder usage of standard-harness agents is included; the inclusion excludes Microsoft Copilot harness agents. No licensing change specific to this response redesign is published. See Cost and licensing."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["copilot-studio","m365-copilot","copilot-chat","agents","user-experience","speech"]
 sources:
@@ -28,8 +28,14 @@ sources:
   - title: "Licensing for agents powered by the standard harness"
     url: "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"
     kind: "learn"
+  - title: "Billing rates and management"
+    url: "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management"
+    kind: "learn"
   - title: "Connect and configure an agent for Teams and Microsoft Copilot"
     url: "https://learn.microsoft.com/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams"
+    kind: "learn"
+  - title: "Custom engine agent user experience features"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/ux-custom-engine-agent"
     kind: "learn"
   - title: "Governance and lifecycle actions for agents available in Microsoft 365 admin center"
     url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions"
@@ -38,7 +44,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
     kind: "learn"
 videos: []
-related: ["copilot-credits","m365-copilot-agent-lifecycle-management-rules","m365-copilot-session-and-response-sharing-in-m365-copilot"]
+related: ["copilot-credits"]
 controls:
   - governs: "Tenant switch for the new agent response experience"
     scope: "tenant"
@@ -58,7 +64,7 @@ controls:
     note: "General control: blocks the whole agent, not this change. Graph call is beta and needs a Microsoft Agent 365 licence."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-17"
+updated: "2026-12-27"
 roadmapModified: "2026-09-01T22:59:38"
 changes:
   - date: "2026-11-17"
@@ -77,19 +83,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-27"
+    note: "Correction: the Microsoft 365 Copilot no-charge rule now applies to standard-harness agents, subject to fair usage limits, and excludes Microsoft Copilot harness agents; licensing model set to mixed."
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-26"
-  version: 2
+  status: "verified"
+  date: "2026-12-27"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 56
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "0fb5509d27b5fd92387d17719468f716"
+  contradicted: 0
+  attempts: 0
+  hash: "8a922e74d5e269157f4ceedbc4c83600"
 ---
 
 ## What's changing
@@ -130,7 +140,7 @@ Microsoft has not stated what happens on arrival or whether anyone has to act, s
 
 Licensing for this change is not yet published, and the roadmap record names no licence or meter. Microsoft Learn's licensing page for Copilot Studio agents describes the existing rules that apply to agents used in Copilot Chat.
 
-That page states that a Microsoft 365 Copilot licence lets you use Copilot Studio to build agents for the Microsoft Copilot harness, and that for licence holders, using agents in Copilot Chat, Microsoft Teams or SharePoint for classic answers, generative answers or Microsoft Graph tenant grounding isn't charged when the agent runs with the user's authenticated identity. It adds that this usage can appear as non-billed credits in consumption reports and isn't billed to a pay-as-you-go meter.
+That page states that a Microsoft 365 Copilot licence lets you use Copilot Studio to build agents for the Microsoft Copilot harness. For agents powered by the standard harness, a Microsoft 365 Copilot licence holder's use in Copilot Chat, Microsoft Teams or SharePoint for classic answers, generative answers or Microsoft Graph tenant grounding isn't charged when the agent runs with that user's authenticated identity, subject to fair usage limits. The no-charge inclusion does not apply to agents powered by the Microsoft Copilot harness ([Billing rates and management](https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management)). It adds that this usage can appear as non-billed credits in consumption reports and isn't billed to a pay-as-you-go meter.
 
 The same page says Copilot Credits measure the time and effort an agent needs to retrieve information, respond to prompts and use actions, and that the credits counted per response or action depend on task complexity. Whether the presentation changes alter any credit rate is not yet published. For the shared meter, see [Copilot Credits](/concepts/copilot-credits/). Indirect costs are admin and support time for communication and testing.
 
@@ -185,13 +195,4 @@ The Graph block call is in beta, which Microsoft says is subject to change, and 
 risk: Medium. The roadmap says agent replies will show tool execution traces and a compressed chain of thought; Microsoft has not published what those display or whether an admin can limit them.
 cost: Low. The only cost the sources show is admin and communication time; licensing for this change is not yet published, and existing Copilot Studio billing rules are described under Cost and licensing.
 impact: Medium. People who use Copilot Studio agents inside Microsoft 365 Copilot would notice new formatting, streaming and citations, and makers and support teams would see changed behaviour.
--->
-
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: second paragraph / licensing: For Microsoft 365 Copilot licence holders, classic answers, generative answers and Microsoft Graph tenant grounding by agents in Copilot Chat, Teams or SharePoint are not charged when the agent runs with the user's authenticated identity. | Found: The "No charge" inclusion doesn't apply to agents powered by the Microsoft Copilot harness. Usage is limited to fair usage limits. | Fix: Replace the second sentence of this paragraph with: "For agents powered by the standard harness, a Microsoft 365 Copilot licence holder's use in Copilot Chat, Microsoft Teams or SharePoint for classic answers, generative answers or Microsoft Graph tenant grounding isn't charged when the agent runs with that user's authenticated identity, subject to fair usage limits. The no-charge inclusion does not apply to agents powered by the Microsoft Copilot harness." Cite https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management alongside the existing licensing source. | Source: https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Licensing is labelled unknown because no licence specific to this response redesign is published. | Found: Copilot Credits are the common currency across Copilot Studio capabilities. You can get them through pay-as-you-go meters, prepurchase plans, and Copilot Credit prepaid pack subscriptions. | Fix: Set licensing.model to "mixed". Replace licensing.notes with: "Existing Copilot Studio licensing combines licensed access and Copilot Credits. Qualifying authenticated Microsoft 365 Copilot licence-holder usage of standard-harness agents is included; the inclusion excludes Microsoft Copilot harness agents. No licensing change specific to this response redesign is published. See Cost and licensing and https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing." | Source: https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing
-- [supported, minor] Risk assessment: Data exposure / behaviour: Citations point users to the information sources behind an answer. | Found: Citations are references to the sources of information used by the agent to generate its responses. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/extensibility/ux-custom-engine-agent to sources for the sentence explaining what citations reference. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/ux-custom-engine-agent
 -->

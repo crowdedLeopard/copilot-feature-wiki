@@ -84,15 +84,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 54 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 52
+  claims: 60
+  confirmed: 58
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -189,11 +191,11 @@ cost: Low. No licence or meter is published for the new test; Learn requires an 
 impact: Low. Administrators and analysts who can open the Classifiers page are the people who would use it; the roadmap describes no change for end users.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure, first bullet / behaviour: Testing with the new feature means uploading a file to the portal. | Found: Searched: Microsoft Purview Classification page file testing all classifiers upload file default roles enable disable tenant Test-DataClassification; "Purview" "all classifiers" "test". Read classifiers overview and SIT test; upload is documented only for existing tests. | Fix: Replace 'Testing means uploading a file to the portal.' with 'The existing per-type test uploads a file to the portal.' This is documented at https://learn.microsoft.com/purview/sit-test-a-sit.
+- [unsupported, major] Risk assessment: Data exposure, first bullet / behaviour: Testing with the new classifier-wide feature means uploading a file to the portal. | Found: Searched: "Purview" "all classifiers" "test"; Microsoft Purview Classification page test files all classifiers file testing enable disable tenant default permissions upload. Read classifiers overview and SIT test; uploading is documented only for existing tests. | Fix: Replace 'Testing means uploading a file to the portal.' with 'The existing per-type test uploads a file to the portal.' This is documented at https://learn.microsoft.com/purview/sit-test-a-sit.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing, paragraph 3; Scope: Cloud / record: Roadmap item 566323 tracks the same feature for GCC, GCC High and DoD. | Found: "id": 566323; "title": "Microsoft Purview: Data Loss Prevention - File Testing Against Sensitive Information Classifiers"; "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=566323 to sources as a roadmap reference for the government-cloud item, its status and its target.
-- [contradicted, minor] Governance guidance: Before rollout, first bullet / consistency: The checklist directs readers to review Entra roles using a table row that manages only Purview role-group membership. | Found: Checklist: 'Check who holds the Entra roles and Purview role groups ... using the role-group row'. Row: 'Who can reach the Classifiers page (Purview role-group membership)' with Add-RoleGroupMember. | Fix: Replace the first Before rollout bullet with 'Check who holds the Purview role groups that open the Classifiers page, using the role-group row in the controls table, and remove access testers do not need.'
+- [supported, minor] What's changing, paragraph 3; Scope: Cloud / record: Microsoft tracks the same feature for GCC, GCC High and DoD under roadmap item 566323. | Found: "id": 566323; "title": "Microsoft Purview: Data Loss Prevention - File Testing Against Sensitive Information Classifiers"; "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=566323 to sources as a roadmap reference supporting the government-cloud item, its status and its target.
+- [contradicted, minor] Governance guidance: Before rollout, first bullet / consistency: The checklist directs readers to review Entra roles using a controls-table row that manages only Purview role-group membership. | Found: Checklist: 'Check who holds the Entra roles and Purview role groups ... using the role-group row'. Row: 'Who can reach the Classifiers page (Purview role-group membership)' with Add-RoleGroupMember. | Fix: Replace the first Before rollout bullet with 'Check who holds the Purview role groups that open the Classifiers page, using the role-group row in the controls table, and remove access testers do not need.'
 -->

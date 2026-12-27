@@ -37,7 +37,7 @@ sources:
   - title: "Advanced connector policies"
     url: "https://learn.microsoft.com/power-platform/admin/advanced-connector-policies"
     kind: "learn"
-  - title: "Connector data policies that cover MCP connectors (Power Platform admin center)"
+  - title: "Connector action control"
     url: "https://learn.microsoft.com/power-platform/admin/connector-action-control"
     kind: "learn"
   - title: "Connector data policies that cover MCP connectors (PowerShell)"
@@ -57,6 +57,12 @@ sources:
     kind: "learn"
   - title: "Service protection API limits"
     url: "https://learn.microsoft.com/power-apps/developer/data-platform/api-limits"
+    kind: "learn"
+  - title: "MCPServer table/entity reference (Microsoft Dataverse)"
+    url: "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mcpserver"
+    kind: "learn"
+  - title: "Types of Power Automate licenses"
+    url: "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types"
     kind: "learn"
   - title: "Microsoft 365 Roadmap item 576752"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=576752"
@@ -95,7 +101,7 @@ controls:
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Security > Data and privacy > Data policy > New Policy"
+      path: "Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > More actions > Configure connectors > Connector actions > Allow or Deny"
       docs: "https://learn.microsoft.com/power-platform/admin/connector-action-control"
     api:
       kind: "powershell"
@@ -109,7 +115,7 @@ controls:
     note: "The roadmap, not the Learn reference, says DLP policies and server- and tool-level access controls apply; the reference lists tools but does not describe that governance model."
 confidence: "medium"
 created: "2026-11-15"
-updated: "2026-11-17"
+updated: "2026-12-27"
 roadmapModified: "2026-10-16T19:08:36"
 changes:
   - date: "2026-11-15"
@@ -136,19 +142,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-27"
+    note: "Correction: replaced the At rollout step that said tool-level controls were undocumented with the documented blockedtools column on Dataverse MCP server records; completed the connector action control path."
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 5
 verification:
   status: "held"
-  date: "2026-12-26"
-  version: 4
+  date: "2026-12-27"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 70
+  claims: 64
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "023faebc55b2c8c5cfe8e4da280baa2b"
+  contradicted: 2
+  attempts: 2
+  hash: "2bc15089e0ad8568af02263d982b7809"
 ---
 
 ## What's changing
@@ -198,7 +208,7 @@ Dataverse environments in the Worldwide cloud, per the roadmap. Used by develope
 
 ### At rollout
 - Pilot in a non-production environment.
-- Apply tool-level access controls to each server once Microsoft documents them for the management server.
+- Review tool restrictions on Dataverse MCP server records: Microsoft documents [blockedtools](https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mcpserver) as a JSON array of blocked tool names. This does not establish a control over direct calls to the management endpoint.
 
 ### After rollout
 - Inventory MCP servers regularly.
@@ -214,7 +224,7 @@ Dataverse environments in the Worldwide cloud, per the roadmap. Used by develope
 <tr><td data-label="Control"><strong>Dataverse MCP server availability (Dataverse data endpoint only)</strong><br><small>Environment</small><br><small class="controls__note">Covers the Dataverse /api/mcp entrypoint. Microsoft has not confirmed that this switch governs the management MCP endpoint.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Features › Dataverse Model Context Protocol › Allow MCP clients to interact with Dataverse MCP server <a href="https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Allowed MCP clients for the Dataverse data endpoint</strong><br><small>Environment</small><br><small class="controls__note">CLI is preview and needs Dataverse admin permissions on the target environment. Dataverse data endpoint only, not the management MCP endpoint.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Features › Dataverse Model Context Protocol › Advanced Settings › client › Is Enabled <a href="https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>dataverse mcp allow &lt;appId&gt;</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/cli/reference" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which MCP servers and tools users reach in Microsoft 365 Copilot</strong><br><small>Tenant</small><br><small class="controls__note">Blocks a whole registered server. Single tools: MCP server &gt; Tools &gt; tool toggle, on supported server types via the Agent 365 Tooling Gateway only; not shown to govern direct management-endpoint calls.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Registry › MCP server › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Connector data policies for MCP tools consumed by Copilot Studio agents</strong><br><small>Environment</small><br><small class="controls__note">Module: Microsoft.PowerApps.Administration.PowerShell. This does not establish that classic data policies govern direct calls to the management MCP endpoint.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Data and privacy › Data policy › New Policy <a href="https://learn.microsoft.com/power-platform/admin/connector-action-control" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpPolicy -NewPolicy &lt;policyDefinition&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy?view=pa-ps-latest" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Connector data policies for MCP tools consumed by Copilot Studio agents</strong><br><small>Environment</small><br><small class="controls__note">Module: Microsoft.PowerApps.Administration.PowerShell. This does not establish that classic data policies govern direct calls to the management MCP endpoint.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Data and privacy › Data policy › New Policy › Prebuilt connectors › connector › More actions › Configure connectors › Connector actions › Allow or Deny <a href="https://learn.microsoft.com/power-platform/admin/connector-action-control" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpPolicy -NewPolicy &lt;policyDefinition&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy?view=pa-ps-latest" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Controls specific to the management MCP server</strong><br><small>Environment</small><br><small class="controls__note">The roadmap, not the Learn reference, says DLP policies and server- and tool-level access controls apply; the reference lists tools but does not describe that governance model.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -238,11 +248,10 @@ cost: Low. Administration effort; licensing for the management server is not yet
 impact: Medium. Developers and integrators are the main users; agents built on the servers affect end users.
 -->
 
-<!-- verifier-findings (2026-12-26, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: At rollout / absence: Applying tool-level access controls to each composed server must wait until Microsoft documents them for the management-server scenario. | Found: Update: PATCH /mcpservers(mcpserverid). BlockedTools: JSON array of tool names that are blocked for this MCP Server ... LogicalName: blockedtools | Fix: Replace the At rollout bullet with 'Review tool restrictions on Dataverse MCP server records: Microsoft documents blockedtools as a JSON array of blocked tool names. This does not establish a control over direct calls to the management endpoint.' Cite https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mcpserver and add it to sources. Do not replace controls[4]'s endpoint-specific nulls with this record operation: the reference does not establish that it disables the management endpoint. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mcpserver
+- [contradicted, blocker] controls[3].api; Governance controls table / command: New-DlpPolicy -NewPolicy <policyDefinition> is the automation equivalent of the connector action restrictions configured by this row's admin path. | Found: The New-DlpPolicy cmdlet creates a new DLP policy for the logged in admin's tenant. ... Creates a new policy with the $NewPolicy object. | Fix: Replace controls[3].api.call with 'New-PowerAppDlpPolicyConnectorConfigurations -TenantId <tenantId> -PolicyName <policyGuid> -NewDlpPolicyConnectorConfigurations <connectorConfigurations>' and its docs with 'https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-powerappdlppolicyconnectorconfigurations?view=pa-ps-latest'. The Connector action control page documents this operation for creating connector action rules; New-DlpPolicy only creates the policy that holds them. | Source: https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy?view=pa-ps-latest
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing / licensing: Whether premium connectors require a licence depends on the consuming product and its licence. | Found: With a Power Automate Premium user license, users gain the full set of capabilities for cloud and desktop automation including premium connectors | Fix: Add https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types to sources for the general premium-connector licensing statement. The cited Copilot Studio billing page already states that its standalone subscription includes premium connectors. | Source: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: Connector data policy configuration starts at Power Platform admin center > Security > Data and privacy > Data policy > New Policy. | Found: select Security ... select Data and privacy ... select Data policy ... select New Policy ... Prebuilt connectors ... Configure connectors ... Connector actions | Fix: Replace controls[3].ui.path and its rendered path with 'Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Configure connectors > Connector actions > Allow or Deny', as documented at https://learn.microsoft.com/power-platform/admin/connector-action-control. The current path stops early in the correct wizard. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks readers to review blockedtools restrictions on Dataverse MCPServer records, but the controls table has no matching row. | Found: Review tool restrictions on Dataverse MCP server records: Microsoft documents blockedtools as a JSON array of blocked tool names. ... Controls specific to the management MCP server | Fix: Remove the At rollout bullet beginning 'Review tool restrictions on Dataverse MCP server records': that checklist control has no matching controls-table row.
 -->

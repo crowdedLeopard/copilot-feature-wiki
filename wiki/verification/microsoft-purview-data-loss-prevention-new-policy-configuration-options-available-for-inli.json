@@ -3,7 +3,7 @@
   "roadmapId": 557976,
   "title": "Microsoft Purview DLP: label-scoped collection policies, URL text conditions and block emails for network and Edge for Business",
   "status": "verified-with-gaps",
-  "date": "2026-12-19",
+  "date": "2026-12-27",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,62 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 78,
-    "confirmed": 77,
+    "claims": 72,
+    "confirmed": 71,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 4
   },
-  "summary": "The briefing passes: the roadmap facts, control operations and licensing combinations are supported. Minor corrections should complete the policy-creation route, acknowledge the sensitivity-label preview announcement and conflicting request-billing guidance, and remove the checklist action that has no controls-table row.",
+  "summary": "The briefing passes: the policy options, licensing combinations and automation are supported, with no blocking findings. Minor corrections should acknowledge the sensitivity-label preview announcement and conflicting request-counting guidance, complete the policy wizard route, and remove the checklist instruction for an action setting absent from the controls table.",
   "claims": [
     {
       "n": 1,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phases are General Availability and Preview.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: clouds; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) only.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: platforms; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is April CY2026.",
@@ -80,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 3,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is March CY2026.",
@@ -91,13 +58,46 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: roadmapModified",
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-04-28T22:45:03.",
+      "claim": "The roadmap lists General Availability as a release phase.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-04-28T22:45:03\"",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap also lists Preview as a release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed on the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
@@ -105,62 +105,29 @@
       "n": 8,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The change adds sensitivity-label scoping to collection policies for unmanaged cloud apps across inline network traffic and Edge for Business.",
+      "claim": "This Microsoft Purview change adds label scoping, URL text conditions and exceptions, and configurable blocked-activity emails for network and Edge for Business policies.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Admins can now scope Purview collection policies for unmanaged cloud apps based on the presence of sensitivity labels, enabling more precise discovery of sensitive activity across inline network traffic and the Edge for Business browser.",
+      "quote": "Admins can now scope Purview collection policies for unmanaged cloud apps based on the presence of sensitivity labels",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "The change adds URL contains text as a DLP condition and exception across the network and Edge for Business.",
+      "where": "What's changing: collection policy definition",
+      "type": "behaviour",
+      "claim": "Collection policies discover and record sensitive activity rather than block it.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Purview DLP policies also support \"URL contains text\" as a condition and exception, providing finer control over unmanaged cloud app usage across the network and Edge for Business",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "through collection policies for data discovery, data loss prevention policies for protection, or both",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "The change includes configurable emails alerting end users when activities are blocked.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "along with configurable email notifications to alert end users when activities are blocked.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing: introductory paragraph",
+      "where": "What's changing: Sensitivity labels; Risk assessment; controls[1].note",
       "type": "behaviour",
-      "claim": "ChatGPT and Dropbox are examples of unmanaged cloud apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/collection-policies-create-deploy-policy",
-      "quote": "with unmanaged cloud apps, such as ChatGPT, Dropbox, Slack, or Gmail.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing: Sensitivity labels in collection policies",
-      "type": "behaviour",
-      "claim": "Collection policies discover and record activity rather than block it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Collection Policies are designed to streamline discovery of relevant information rather than to apply enforcement on that information.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Risk assessment; controls[1].note",
-      "type": "behaviour",
-      "claim": "Sensitivity labels under Content contains focus collection-policy detection on items with selected labels.",
+      "claim": "Sensitivity labels under Content contains scope collection-policy detection to items with selected labels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/collection-policies-create-deploy-policy",
       "quote": "You can also add Sensitivity labels as a condition under Content contains to scope detection to items with specific sensitivity labels applied.",
@@ -168,10 +135,10 @@
       "fix": "Add 'Microsoft's April 2026 release notes announced sensitivity-label scoping for collection policies in preview; the current collection-policy guide does not mark this condition as preview.' Cite https://learn.microsoft.com/purview/whats-new#april-2026. Do not assert that it has subsequently reached general availability."
     },
     {
-      "n": 14,
-      "where": "What's changing; controls[1].note",
+      "n": 11,
+      "where": "What's changing: Sensitivity labels; controls[1].note",
       "type": "applicability",
-      "claim": "Sensitivity-label conditions in collection policies are supported only for browser and network cloud apps detection.",
+      "claim": "Sensitivity labels in collection policies are supported only with browser and network cloud apps detection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/collection-policies-create-deploy-policy",
       "quote": "Sensitivity labels are only supported with browser and network cloud apps detection.",
@@ -179,21 +146,21 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; controls[0].note; Open questions",
-      "type": "availability",
-      "claim": "The DLP policy reference still marks URL contains text as preview.",
+      "n": 12,
+      "where": "What's changing: URL contains text; controls[0].note",
+      "type": "behaviour",
+      "claim": "Microsoft Learn marks URL contains text as preview despite the roadmap's Launched status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
-      "quote": "URL contains text (preview)",
+      "quote": "(Preview) The URL contains text condition detects when the URL of the unmanaged cloud app contains specified text strings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 13,
       "where": "What's changing: URL contains text",
       "type": "behaviour",
-      "claim": "URL contains text matches specified text strings in an unmanaged cloud app's URL.",
+      "claim": "URL contains text matches specified text in the unmanaged cloud app's URL.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
       "quote": "The URL contains text condition detects when the URL of the unmanaged cloud app contains specified text strings.",
@@ -201,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Why it matters; controls[0].note",
+      "n": 14,
+      "where": "What's changing: URL contains text; Why it matters; controls[0]",
       "type": "applicability",
-      "claim": "The URL text condition can scope a DLP rule to specific URLs.",
+      "claim": "The URL condition can scope DLP rules to specific unmanaged cloud app URLs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
       "quote": "You can use it as a condition to scope DLP rules to specific URLs",
@@ -212,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Why it matters; Risk assessment; controls[0].note",
+      "n": 15,
+      "where": "What's changing: URL contains text; Why it matters; Risk assessment; controls[0]",
       "type": "applicability",
-      "claim": "Used as an exception, URL contains text excludes matching URLs from policy enforcement.",
+      "claim": "Using URL contains text as an exception excludes matching URLs from policy enforcement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
       "quote": "or as an exception to exclude specific URLs from policy enforcement.",
@@ -223,18 +190,18 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Why it matters",
+      "n": 16,
+      "where": "What's changing: URL contains text; Why it matters",
       "type": "behaviour",
       "claim": "Microsoft's example blocks sensitive uploads to GitHub URLs lacking the organisation's name while allowing its repositories.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
-      "quote": "For example, you can create a rule that blocks uploading sensitive data to any GitHub URL that doesn't contain your organization's name while allowing uploads to your organization's GitHub repositories.",
+      "quote": "you can create a rule that blocks uploading sensitive data to any GitHub URL that doesn't contain your organization's name while allowing uploads to your organization's GitHub repositories.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 17,
       "where": "What's changing: URL contains text",
       "type": "applicability",
       "claim": "URL contains text supports browser and network detection.",
@@ -245,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 18,
       "where": "What's changing: URL contains text",
-      "type": "applicability",
-      "claim": "URL contains text does not require devices to be onboarded to Endpoint DLP.",
+      "type": "behaviour",
+      "claim": "The URL condition does not require devices to be onboarded to Endpoint DLP.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
       "quote": "doesn't require devices to be onboarded to endpoint DLP.",
@@ -256,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Governance controls; Open questions",
-      "type": "availability",
-      "claim": "The DLP policy reference marks browser and network email notifications as preview.",
+      "n": 19,
+      "where": "What's changing: Email notifications; Open questions",
+      "type": "behaviour",
+      "claim": "Blocked-activity email notifications for browser and network DLP are documented as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
       "quote": "Email notifications for browser and network (preview)",
@@ -267,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Governance controls",
+      "n": 20,
+      "where": "What's changing: Email notifications; summary",
       "type": "behaviour",
-      "claim": "An unmanaged cloud app DLP rule can email the person whose browser or network activity was blocked.",
+      "claim": "An unmanaged cloud app DLP rule can email the person whose activity was blocked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
       "quote": "When a DLP rule is configured for unmanaged cloud apps (browser and network), you can enable email notifications to notify end users via email when their activity is blocked.",
@@ -278,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 21,
+      "where": "What's changing: Email notifications; Risk assessment",
       "type": "behaviour",
-      "claim": "Blocked-activity emails can include additional recipients such as admins or compliance officers.",
+      "claim": "Blocked-activity emails can also be sent to additional recipients such as admins or compliance officers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
       "quote": "Additional recipients, such as admins or compliance officers.",
@@ -289,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 22,
       "where": "What's changing: Email notifications",
       "type": "behaviour",
       "claim": "The first policy match sends an email within seconds.",
@@ -300,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Risk assessment; Governance guidance",
+      "n": 23,
+      "where": "What's changing: Email notifications; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "Additional matches within a rolling 10-minute window are batched into one email.",
+      "claim": "Further policy matches in a rolling 10-minute window are batched into one email.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
       "quote": "Any additional policy matches within a rolling 10-minute window are batched into a single email notification that lists all blocked activities.",
@@ -311,13 +278,46 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 24,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Microsoft names Android Global Secure Access as an integration without pop-up notifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
       "quote": "Email notifications are particularly useful for integrations that don't support pop-up notifications, such as the Android Global Secure Access integration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "summary; What's changing; rationale: risk and impact",
+      "type": "behaviour",
+      "claim": "The options are configured by an administrator in policies or rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "You can use it as a condition to scope DLP rules to specific URLs, or as an exception to exclude specific URLs from policy enforcement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not stated what these new options do to existing policies on arrival, so their default state is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview URL contains text default; Purview roadmap 557976 URL contains text sensitivity labels default existing policies pricing. Read the roadmap, policy reference, collection guide and April release notes; no arrival default for these options stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Unmanaged app policies can capture both consumer and enterprise interactions when those versions share a URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "Policies that target unmanaged apps can capture interactions from both the consumer and enterprise versions of an app when the app's URL is shared across instances",
       "severity": null,
       "fix": null
     },
@@ -334,17 +334,6 @@
     },
     {
       "n": 29,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Unmanaged-app policies can capture consumer and enterprise interactions when those app versions share a URL.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Policies that target unmanaged apps can capture interactions from both the consumer and enterprise versions of an app when the app's URL is shared across instances (for example, ChatGPT consumer and ChatGPT enterprise).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
       "where": "Risk assessment: Security & identity; Scope",
       "type": "applicability",
       "claim": "Purview browser and network data security policies do not apply to B2B guest users.",
@@ -355,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 30,
       "where": "Risk assessment: Security & identity; Scope",
       "type": "applicability",
-      "claim": "Unmanaged-app DLP in Edge for Business applies on Intune-managed Windows 10 and Windows 11 desktop devices.",
+      "claim": "Edge for Business DLP for unmanaged apps applies on Intune-managed Windows 10 and Windows 11 devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
       "quote": "DLP policies that target unmanaged apps in the browser apply to Microsoft Edge for Business on Windows 10 and Windows 11 desktop devices managed by Microsoft Intune.",
@@ -366,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 31,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
       "claim": "Inline protection for unmanaged apps in Edge for Business does not support tenants using Intune multi-admin approval.",
@@ -377,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 32,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Adding other conditions need not require the sensitivity-label condition unless the collection policy's conditions are ANDed.",
+      "claim": "Adding other conditions need not require the label condition unless the conditions are combined to require it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/collection-policies-solution-overview",
       "quote": "A policy is considered matched when one or more of the conditions are met (unless you AND the conditions) and the activity is matched on the data source.",
@@ -388,32 +377,32 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 33,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
       "claim": "The service description includes browser inline DLP with Microsoft 365 E5/A5, Purview Suite/EDU/FLW, Defender + Purview Suite FLW, E5/A5/F5 Information Protection and Governance, and Office 365 E5/A5.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5, Microsoft Purview Suite/EDU/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5 Information Protection and Governance | Office 365 E5/A5 ... Included | Included",
+      "quote": "Microsoft 365 E5/A5, Microsoft Purview Suite/EDU/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5 Information Protection and Governance | Office 365 E5/A5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The same service-description plan columns list inline network DLP as included.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Purview Data Loss Prevention (DLP) inline protection for data sharing across the network. | Included | Included |",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
       "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The service description marks network inline DLP as included for the same listed plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Purview Data Loss Prevention (DLP) inline protection for data sharing across the network. | Included | Included",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Cost and licensing: Licence",
       "type": "cost",
-      "claim": "The service description also calls network inline DLP pay-as-you-go capabilities.",
+      "claim": "The service description also calls network inline protection pay-as-you-go capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "These features are pay-as-you-go capabilities.",
@@ -421,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 36,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Microsoft 365 E7 per-seat licences are one licensing option for network data security with Microsoft Entra Global Secure Access.",
+      "claim": "Microsoft 365 E7 per-seat licensing is one qualifying combination for network data security with Global Secure Access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
       "quote": "Network data security with Microsoft Entra Global Secure Access requires one of the following license combinations: Microsoft 365 E7 per-seat licenses",
@@ -432,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 37,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Purview E5 or equivalent per-seat licences plus Entra Internet Access or equivalent are the other Global Secure Access licensing option.",
+      "claim": "Purview E5 or equivalent per-seat licensing plus Entra Internet Access is the other Global Secure Access combination.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
       "quote": "Purview E5 (or equivalent) per-seat licenses and Entra Internet Access (or equivalent) licenses",
@@ -443,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 38,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Azure Firewall network data security requires Purview E5 or equivalent per-seat licences on mapped accounts used with Azure Firewall.",
+      "claim": "Azure Firewall network data security in preview requires Purview E5 or equivalent per-seat licenses on mapped accounts used with Azure Firewall.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
       "quote": "Purview E5 (or equivalent) per-seat licenses applied to mapped accounts used with Azure Firewall",
@@ -454,43 +443,21 @@
       "fix": null
     },
     {
+      "n": 39,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Azure Firewall preview additionally requires Premium and an AI Security add-on enabled on all associated firewalls in an available preview region.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "Azure Firewall Premium with an AI Security add-on license and the add-on enabled on all firewalls associated with the policy, in a region where the preview is available",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 40,
-      "where": "Cost and licensing: Licence",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The Azure Firewall integration requires Azure Firewall Premium with an AI Security add-on licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Azure Firewall Premium with an AI Security add-on license",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Cost and licensing: Licence",
-      "type": "applicability",
-      "claim": "The AI Security add-on must be enabled on all firewalls associated with the policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "the add-on enabled on all firewalls associated with the policy",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing: Licence; Scope",
-      "type": "availability",
-      "claim": "The Azure Firewall integration is preview and requires a region where that preview is available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Network data security with Azure Firewall (preview) requires: ... in a region where the preview is available",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "front matter: licensing.model and notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Non-Microsoft SASE and secure browser integrations require Purview E5 or equivalent per-seat licences plus Purview pay-as-you-go, supporting the mixed licensing model.",
+      "claim": "Non-Microsoft SASE and secure browser integrations require Purview E5 or equivalent per-seat licensing plus Microsoft Purview pay-as-you-go.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
       "quote": "Network data security with non-Microsoft SASE and secure browser solutions requires: Purview E5 (or equivalent) per-seat licenses and the Microsoft Purview pay-as-you-go billing model.",
@@ -498,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Cost and licensing: Meter; Why it matters; rationale: cost",
+      "n": 41,
+      "where": "Why it matters; Cost and licensing: Meter; rationale: cost",
       "type": "cost",
-      "claim": "Network data security uses per-request pay-as-you-go billing with non-Microsoft SASE and secure browser integrations, supporting cost variable.",
+      "claim": "Network data security with non-Microsoft SASE and secure browsers uses requests as its pay-as-you-go billing unit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
       "quote": "Network data security uses the request as unit of measure for pay-as-you-go billing purposes when using non-Microsoft SASE and secure browser integrations.",
@@ -509,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 42,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "The network data security guide defines a request as each network call from a device or browser to a website or API.",
+      "claim": "The network guide defines a request as each network call from a device or browser to a website or API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
       "quote": "A request is each network call made from a device or browser to a website or API.",
@@ -520,18 +487,18 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 43,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "The guide's network-request definition does not count responses.",
+      "claim": "Responses are excluded from the network guide's request definition.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
       "quote": "This definition doesn't include the responses to the requests.",
       "severity": "minor",
-      "fix": "Replace the first Meter sentence with 'With non-Microsoft SASE and secure browser integrations, the network data security guide bills each network call from a device or browser to a website or API and excludes responses; the Azure Purview pricing FAQ instead counts a generative-AI prompt and response as two requests.' Cite https://azure.microsoft.com/pricing/details/purview/#faq alongside the existing network data security guide."
+      "fix": "Replace the first Meter sentence with 'With non-Microsoft SASE and secure browser integrations, the network data security guide bills each network call from a device or browser to a website or API and excludes responses; the Azure Purview pricing FAQ instead counts a generative-AI prompt and response as two requests.' Cite https://azure.microsoft.com/pricing/details/purview/#faq alongside the network data security guide."
     },
     {
-      "n": 47,
+      "n": 44,
       "where": "Cost and licensing: Meter; rationale: cost",
       "type": "licensing",
       "claim": "Collection policies use pay-as-you-go billing, per-user licensing or both.",
@@ -542,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 45,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "Purview provides a Usage center in its portal to understand and manage collection-policy usage.",
+      "claim": "The Microsoft Purview portal Usage center provides collection-policy usage information.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/collection-policies-create-deploy-policy",
       "quote": "To help you understand and manage your usage, Microsoft Purview provides a Usage center in the Microsoft Purview portal.",
@@ -553,54 +520,32 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 46,
       "where": "Cost and licensing: Not yet published; rationale: cost",
       "type": "absence",
       "claim": "Microsoft publishes no separate price or meter for these three new configuration options.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview URL contains text pricing meter. Read Purview billing models, network data security licensing/billing, collection-policy licensing and Azure Purview pricing; they name policy/workload meters, not separate meters or prices for these options.",
+      "quote": "Searched: Purview sensitivity labels collection policies price; Purview email notifications for browser and network price; roadmap 557976 pricing. Read Purview consumption pricing, billing models, service description and feature guides; no option-specific price or meter stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 47,
       "where": "Cost and licensing: Not yet published",
       "type": "licensing",
-      "claim": "These options use the licensing and billing of their containing policies.",
+      "claim": "The options remain subject to the licensing and billing of their underlying policies.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Network data security with non-Microsoft SASE and secure browser solutions requires: Purview E5 (or equivalent) per-seat licenses and the Microsoft Purview pay-as-you-go billing model.",
+      "source": "https://learn.microsoft.com/purview/collection-policies-create-deploy-policy",
+      "quote": "Collection policies require Purview E5 (or equivalent) per-seat licenses. Without the required licenses, the collection policies feature isn't available in the Purview portal.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "front matter: defaultState; What's changing; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "Microsoft has not stated what happens to existing policies when these options arrive, so the arrival default is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview unmanaged cloud apps URL contains text notifications default existing policies; URL contains text default; Purview collection policies default sensitivity labels. Read the roadmap, policy reference, collection guides and April release notes; no arrival default is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "behaviour",
-      "claim": "Administrators configure these options within DLP rules or collection policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
-      "quote": "You can use it as a condition to scope DLP rules to specific URLs, or as an exception to exclude specific URLs from policy enforcement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
+      "n": 48,
       "where": "Scope: Who configures it; Governance controls: Roles",
       "type": "role",
-      "claim": "The collection-policy guide lists DLP Compliance Management as an applicable role.",
+      "claim": "The collection guide lists DLP Compliance Management as an applicable role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/collection-policies-create-deploy-policy",
       "quote": "Here's a list of applicable roles. DLP Compliance Management",
@@ -608,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 49,
       "where": "Scope: Who configures it; Governance controls: Roles",
       "type": "role",
-      "claim": "The collection-policy guide lists Organization Management as an applicable role group.",
+      "claim": "Organization Management is an applicable role group in the collection guide.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/collection-policies-create-deploy-policy",
       "quote": "Here's a list of applicable role groups. Organization Management",
@@ -619,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 50,
       "where": "Scope: Who configures it; Governance controls: Roles",
       "type": "role",
-      "claim": "The collection-policy guide lists Compliance Administrator as an applicable role group.",
+      "claim": "Compliance Administrator is an applicable role group in the collection guide.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/collection-policies-create-deploy-policy",
       "quote": "Compliance Administrator",
@@ -630,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 51,
       "where": "Scope: Who configures it; Governance controls: Roles",
       "type": "role",
-      "claim": "The collection-policy guide lists Insider Risk Management Admin as an applicable role group.",
+      "claim": "Insider Risk Management Admin is an applicable role group in the collection guide.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/collection-policies-create-deploy-policy",
       "quote": "Insider Risk Management Admin",
@@ -641,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 52,
       "where": "Scope: Who configures it; Governance controls: Roles",
       "type": "role",
-      "claim": "The collection-policy guide lists Information Protection Admins as an applicable role group.",
+      "claim": "Information Protection Admins is an applicable role group in the collection guide.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/collection-policies-create-deploy-policy",
       "quote": "Information Protection Admins",
@@ -652,7 +597,7 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 53,
       "where": "Scope: Who configures it",
       "type": "role",
       "claim": "Data Security Viewers has read-only support.",
@@ -663,32 +608,21 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 54,
       "where": "Scope: Where it applies; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "Microsoft Entra Global Secure Access is a supported network data security integration.",
+      "claim": "Network integrations include Microsoft Entra Global Secure Access, Azure Firewall in preview, and non-Microsoft SASE and secure browsers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Microsoft Entra Global Secure Access: To learn how to configure content policies that integrate with Purview, see Create a content policy to filter network content.",
+      "quote": "Microsoft Entra Global Secure Access; Azure Firewall (preview); Non-Microsoft SASE and secure browser solutions (general availability or preview, depending on the integration)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Scope: Where it applies; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "Azure Firewall is a supported preview network data security integration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Azure Firewall (preview): To learn more about the Azure Firewall integration, see Configure network DLP with Azure Firewall and Microsoft Purview (preview).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Scope: Where it applies; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "Supported non-Microsoft SASE and secure browser integrations are found in the Purview DLP Security Store.",
+      "n": 55,
+      "where": "Scope: Where it applies",
+      "type": "availability",
+      "claim": "The Purview DLP Security Store lists supported non-Microsoft SASE and secure browser integrations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
       "quote": "Non-Microsoft SASE and secure browser solutions (general availability or preview, depending on the integration): Find these solutions in the Security Store in Microsoft Purview Data Loss Prevention.",
@@ -696,54 +630,65 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 56,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Audit only and Block are network data security policy actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "Actions - Network data security supports Audit only and Block actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The printed Purview policy-creation route reaches the rule editor and its URL contains text condition.",
+      "claim": "The printed Microsoft Purview policy-creation path reaches the rule editor and URL contains text condition.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-policy-ai-network-data-security",
       "quote": "On the Define policy settings page, ensure Create or customize advanced DLP rules is selected and select Next. On the Customize advanced DLP rules page, select + Create rule.",
       "severity": "minor",
-      "fix": "Complete the route as 'Data loss prevention > Policies > + Create policy > Inline web traffic > Custom > Custom policy > Choose where to enforce the policy > Network and non-Microsoft secure browsers > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > + Create rule > Conditions > + Add condition > URL contains text'. The cited network policy guide supplies the wizard route, and https://learn.microsoft.com/purview/dlp-policy-reference supplies the final condition. The omitted wizard heading and enforcement-scope step do not send the reader to a different rule editor."
+      "fix": "Complete the route as 'Data loss prevention > Policies > + Create policy > Inline web traffic > Custom > Custom policy > Choose where to enforce the policy > Network and non-Microsoft secure browsers > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > + Create rule > Conditions > + Add condition > URL contains text'. The network policy guide supplies the wizard route and https://learn.microsoft.com/purview/dlp-policy-reference supplies the final condition. The omitted enforcement-scope step and wizard heading do not send readers to a different rule editor."
     },
     {
-      "n": 63,
-      "where": "controls[0].api; Governance controls table; Open questions",
+      "n": 58,
+      "where": "controls[0].api; Governance controls: PowerShell; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not documented a PowerShell or API operation setting the URL contains text condition.",
+      "claim": "No automation parameter or AdvancedRule syntax is documented for the URL text condition.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview URL contains text PowerShell AdvancedRule New-DlpComplianceRule; URL contains text PowerShell Purview. Read New-DlpComplianceRule syntax and AdvancedRule documentation and the DLP policy reference; no URL-text parameter or AdvancedRule property is documented.",
+      "quote": "Searched: Purview URL contains text New-DlpComplianceRule PowerShell AdvancedRule. Read and searched New-DlpComplianceRule for URL, UrlContains and URL contains text, including AdvancedRule; no parameter or syntax for this condition was documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
-      "where": "controls[1].ui; Governance controls table; Governance guidance",
+      "n": 59,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "Purview's Data loss prevention > Classifiers > Collection policies > + Create policy > + Add condition > Content contains > Sensitivity labels reaches label-scoped collection-policy detection.",
+      "claim": "Microsoft Purview portal > Data loss prevention > Classifiers > Collection policies > + Create policy > + Add condition > Content contains > Sensitivity labels reaches label-scoped collection-policy configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/collection-policies-create-deploy-policy",
-      "quote": "Open the Data loss prevention solution and navigate to Classifiers > Collection policies. Select + Create policy. Select + Add condition and choose Content contains. You can also add Sensitivity labels as a condition under Content contains",
+      "quote": "Open the Data loss prevention solution and navigate to Classifiers > Collection policies. Select + Create policy. Select + Add condition and choose Content contains.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[1].api; Governance controls table; Open questions",
+      "n": 60,
+      "where": "controls[1].api; controls[1].note; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not documented an automation operation setting a collection policy's sensitivity-label condition.",
+      "claim": "No ScenarioConfig key or other automation for sensitivity-label collection-policy conditions is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview collection policies sensitivity labels ScenarioConfig New-FeatureConfiguration; New-FeatureConfiguration Sensitivity labels. Read New-FeatureConfiguration and collection policy reference; no label-condition ScenarioConfig key or equivalent operation is documented.",
+      "quote": "Searched: Purview collection policies sensitivity labels ScenarioConfig New-FeatureConfiguration PowerShell. Read New-FeatureConfiguration, its ScenarioConfig section and all examples, and collection guides; no sensitivity-label condition key or equivalent call stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[1].note",
+      "n": 61,
+      "where": "controls[1].note; Governance controls table",
       "type": "command",
-      "claim": "New-FeatureConfiguration creates collection policies and is available in Public Preview in Security & Compliance PowerShell.",
+      "claim": "New-FeatureConfiguration creates collection policies and is available in Public Preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-featureconfiguration",
       "quote": "This cmdlet is currently available in Public Preview, isn't available in all organizations, and is subject to change. Use the New-FeatureConfiguration cmdlet to create Microsoft Purview feature configurations within your organization, including: Collection policies.",
@@ -751,40 +696,29 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[1].note; Open questions",
-      "type": "absence",
-      "claim": "The New-FeatureConfiguration reference does not document a ScenarioConfig key for sensitivity-label conditions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview collection policies sensitivity labels ScenarioConfig New-FeatureConfiguration. Read the complete New-FeatureConfiguration reference, including all three examples and ScenarioConfig; it documents classifiers and file extensions but no sensitivity-label condition key.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
+      "n": 62,
       "where": "controls[2].ui; Governance controls table; Governance guidance: After rollout",
       "type": "admin-path",
-      "claim": "Purview's Data loss prevention > Explorers > Activity explorer > + Add filter > Enforcement plane > Network shows network data security matches.",
+      "claim": "Microsoft Purview portal > Data loss prevention > Explorers > Activity explorer > + Add filter > Enforcement plane > Network reaches network activity filtering.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/collection-policies-create-deploy-policy",
-      "quote": "Open the Data loss prevention solution and navigate to Explorers > Activity explorer. Select + Add filter and choose Enforcement plane. Click the Enforcement plane filter and select Network. Select Apply.",
+      "quote": "Open the Data loss prevention solution and navigate to Explorers > Activity explorer. Select + Add filter and choose Enforcement plane. Click the Enforcement plane filter and select Network.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
+      "n": 63,
       "where": "controls[2].api; Governance controls table; Governance guidance: After rollout",
       "type": "command",
-      "claim": "Export-ActivityExplorerData with DateTime StartTime and EndTime, OutputFormat Json and Filter1 @(\"Activity\",\"UploadText\") exports matching activity records.",
+      "claim": "Export-ActivityExplorerData -StartTime <DateTime> -EndTime <DateTime> -OutputFormat Json -Filter1 @(\"Activity\",\"UploadText\") exports UploadText activity in JSON.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/export-activityexplorerdata",
-      "quote": "Export-ActivityExplorerData -EndTime <DateTime> -OutputFormat <String> -StartTime <DateTime> [-Filter1 <String[]>]; Valid activity filters include the following values: ... UploadText; The OutputFormat parameter specifies the output format. Valid values are: Csv, Json",
+      "quote": "Export-ActivityExplorerData -EndTime <DateTime> -OutputFormat <String> -StartTime <DateTime> [-Filter1 <String[]>]. Valid activity filters include: UploadText. Valid values: Csv, Json.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
+      "n": 64,
       "where": "controls[2].note; Governance controls table; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Activity explorer reports on up to 30 days of data.",
@@ -795,32 +729,54 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 65,
+      "where": "controls[2].note; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "The Network enforcement-plane filter shows activities generated by network data security policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "you can filter events with enforcement plane set to network. This filter shows you activities that network data security policies generate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[2].governs; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Activity explorer can also be used to review unmanaged-app browser policy activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
+      "quote": "You can view activities and audit log entries in activity explorer, audit logs, and Defender XDR investigations. In activity explorer, filter by enforcement plane set to browser.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
       "where": "Governance controls: Email notifications; Open questions",
       "type": "absence",
-      "claim": "Learn does not give a click-by-click path to enable blocked-activity emails for unmanaged cloud apps.",
+      "claim": "Microsoft Learn gives no click path specifically for enabling blocked-activity emails for unmanaged cloud apps.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview email notifications unmanaged cloud apps configure; Purview email notifications for browser and network enable. Read DLP policy reference and Send email notifications and show policy tips; browser/network support is described without a location-specific click path.",
+      "quote": "Searched: Purview email notifications browser and network configure enable rule. Read policy reference, notifications guide and network policy creation guide; browser/network preview documents recipients and batching, not an enabling click path for this setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Governance controls: New-DlpComplianceRule; Open questions",
-      "type": "absence",
-      "claim": "The New-DlpComplianceRule reference lists no parameter for the URL text condition.",
+      "n": 68,
+      "where": "Governance controls: Email notifications",
+      "type": "behaviour",
+      "claim": "The policy reference's general section says emails are only supported for Microsoft 365 services while its preview section supports unmanaged cloud apps.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview URL contains text PowerShell AdvancedRule New-DlpComplianceRule. Searched the full New-DlpComplianceRule reference for URL and AdvancedRule; the URL parameter concerns policy-tip links, and AdvancedRule does not document a URL-text condition.",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "Email notifications are only supported for the Microsoft 365 services. Unmanaged cloud apps | - (Preview) Supported for email notifications. See Email notifications for browser and network (preview).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
+      "n": 69,
       "where": "Governance controls: Edge for Business enforcement",
       "type": "behaviour",
-      "claim": "Activating unmanaged-app DLP in Edge for Business triggers creation of required Edge and Intune configuration policies.",
+      "claim": "Activating unmanaged-app DLP in Edge for Business depends on Edge and Intune configuration policies automatically created for the Purview policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
       "quote": "When you activate a Microsoft Purview DLP policy for unmanaged cloud apps, Purview automatically creates the required Edge and Intune policies, aligned with your policy's scope and audit or block settings.",
@@ -828,63 +784,41 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "Network data security supports Audit only and Block actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Actions - Network data security supports Audit only and Block actions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
+      "n": 70,
       "where": "Governance guidance: At rollout; Governance controls table",
       "type": "consistency",
       "claim": "The checklist instructs readers to configure Audit only and Block, but the controls table has no row for that action setting.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Checklist: 'with the Audit only action before switching it to Block'. Table: 'Which unmanaged cloud app URLs a DLP rule targets or excludes'; 'Which sensitivity labels a collection policy for unmanaged cloud apps detects'; 'Review of network and browser policy matches'.",
+      "quote": "Checklist: 'with the Audit only action before switching it to Block'. Table rows govern URL targeting, sensitivity-label collection and review of policy matches, not policy actions.",
       "severity": "minor",
       "fix": "Replace the first At rollout bullet with 'Add the URL contains text condition to a test rule and check matches in Activity explorer.' Do not add a new controls row as part of this correction."
     },
     {
-      "n": 76,
-      "where": "What's changing: introductory paragraph",
-      "type": "behaviour",
-      "claim": "Unmanaged cloud apps are apps the organisation does not manage.",
+      "n": 71,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Mixed licensing describes the combination of per-seat entitlements and pay-as-you-go network integrations.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
-      "quote": "Unmanaged cloud apps ... Your organization doesn't manage these apps.",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "Purview E5 (or equivalent) per-seat licenses and the Microsoft Purview pay-as-you-go billing model.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
-      "where": "Governance controls: Email notifications",
-      "type": "behaviour",
-      "claim": "The policy reference's general notification section still says email notifications are supported only for Microsoft 365 services, alongside its unmanaged-app preview support.",
+      "n": 72,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "Variable cost is appropriate because non-Microsoft SASE and secure browser network protection has a request-based pay-as-you-go meter.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
-      "quote": "Email notifications are only supported for the Microsoft 365 services. ... Unmanaged cloud apps | - (Preview) Supported for email notifications. See Email notifications for browser and network (preview).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "Open questions: customised email text",
-      "type": "behaviour",
-      "claim": "Custom email notification templates are documented for Microsoft 365 locations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
-      "quote": "You can create a custom email notification template for end user email notifications for each rule. Then send it instead of sending the default email notification. This option is available for policies scoped to the Exchange, SharePoint, and OneDrive locations.",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "Network data security uses the request as unit of measure for pay-as-you-go billing purposes when using non-Microsoft SASE and secure browser integrations.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-19T19:42:46.942Z",
+    "at": "2026-12-27T01:44:47.164Z",
     "summary": {
       "links": 12,
       "unreachable": 0,
@@ -1039,6 +973,12 @@
     },
     {
       "date": "2026-11-28",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-19",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

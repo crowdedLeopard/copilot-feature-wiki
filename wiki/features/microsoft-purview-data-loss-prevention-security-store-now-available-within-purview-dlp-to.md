@@ -108,15 +108,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -217,9 +219,10 @@ cost: Variable. Partner solutions are billed to an Azure subscription at the par
 impact: Low. The store is aimed at Purview DLP administrators; network discovery and protection require a configured integration and collection or DLP policy.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Why it matters; Scope: Who can buy; Governance controls / role: The Security Store purchase guide requires Azure Subscription Owner or Contributor on the billed subscription. | Found: Either the Azure Subscription Contributor or Azure Subscription Owner role in the subscription where you want to bill the SaaS solution. | Fix: Qualify the repeated role statement: 'The Security Store purchase guide lists Azure Subscription Owner or Contributor. Microsoft's Marketplace private-offer pre-check lists Account administrator for Microsoft Online Services Program accounts.' Cite https://learn.microsoft.com/marketplace/private-offers-pre-check for the differing guidance. | Source: https://learn.microsoft.com/security/store/customers/how-to-purchase-a-saas-solution-and-deploy-a-linked-solution
-- [supported, minor] controls[3].note; Risk assessment: Change & support / behaviour: Once communication is established, network request data can take up to 30 minutes to appear in the audit log and activity explorer. | Found: Once the two services fully communicate with each other, it can take up to 30 minutes for data about a request from a client to a website or cloud app to appear in the audit log and activity explorer. | Fix: Add: 'This is the network data security page's guidance, not a guaranteed maximum: Microsoft's audit search page says Microsoft does not commit to a specific audit-record availability time.' The differing guidance is at https://learn.microsoft.com/purview/audit-search. | Source: https://learn.microsoft.com/purview/dlp-network-data-security-learn
+- [supported, minor] controls[0].note; Why it matters; Scope: Who can buy; Governance controls / role: The Security Store purchase guide requires Azure Subscription Owner or Contributor on the subscription being billed. | Found: Either the Azure Subscription Contributor or Azure Subscription Owner role in the subscription where you want to bill the SaaS solution. | Fix: Qualify the repeated role statement: 'The Security Store purchase guide lists Azure Subscription Owner or Contributor. Marketplace's private-offer pre-check lists Account administrator for MOSP accounts and separate billing-role authority for eligible single-click purchases.' Cite https://learn.microsoft.com/marketplace/private-offers-pre-check. | Source: https://learn.microsoft.com/security/store/customers/how-to-purchase-a-saas-solution-and-deploy-a-linked-solution
+- [supported, minor] Risk assessment: Security & identity / behaviour: Security Store's private-offer guide ends the purchase with activation and setup on the vendor's website. | Found: Step 5: Activate the offer ... Select Configure account now. This takes you to the vendor's website. ... Your purchase isn't complete until activation. | Fix: Replace the sentence with: 'Security Store's private-offer guide describes vendor-site activation and setup; Marketplace's pre-check distinguishes manually activated SaaS from automatically activated products, for which the website visit is for account configuration and access.' Cite https://learn.microsoft.com/marketplace/private-offers-pre-check alongside the Security Store guide. | Source: https://learn.microsoft.com/security/store/customers/how-to-purchase-saas-solutions-private-offers
+- [supported, minor] Scope: Who is protected / applicability: Network collection policy coverage is scoped to the selected users. | Found: Configure collection policy for network data security ... Select Edit scope on the Unmanaged cloud apps row. Select the Include only specific option ... Search for the US Sales group, select it, and select Add. | Fix: Cite https://learn.microsoft.com/purview/collection-policies-create-deploy-policy for the collection-policy scope statement and add that URL to sources. | Source: https://learn.microsoft.com/purview/collection-policies-create-deploy-policy
 -->

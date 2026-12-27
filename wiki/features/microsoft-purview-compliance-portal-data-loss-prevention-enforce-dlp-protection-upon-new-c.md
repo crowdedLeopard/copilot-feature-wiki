@@ -80,15 +80,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 43
+  claims: 41
+  confirmed: 41
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -182,8 +184,8 @@ cost: Low. Endpoint DLP is included in Microsoft 365 E5/A5/G5 and the other plan
 impact: Medium. Users of onboarded devices in the scope of device rules that restrict printing, USB or network-share copies may meet warnings or blocks on documents they have not yet saved.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Purview portal path reaches Apply restrictions to specific activity in a device rule. | Found: Select Full directory under Admin units. ... Scope the location to Devices only. ... Select Audit or restrict activities on devices. ... Select Apply restrictions to specific activity ... Select Copy to a removable USB device, and Block with override | Fix: Replace controls[0].ui.path and its rendered copy with 'Data Loss Prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > rule > Actions > Audit or restrict activities on devices > Apply restrictions to specific activity > Copy to a removable USB device > Block with override'. This is the USB activity restriction route at https://learn.microsoft.com/purview/dlp-create-policy-edlp-scan-fails; the existing path stops before selecting an activity and omits the scope selection and headings. | Source: https://learn.microsoft.com/purview/dlp-create-policy-edlp-scan-fails
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Purview portal route reaches Apply restrictions to specific activity in a device rule. | Found: Open Data Loss Prevention > Policies. ... Select Full directory under Admin units. ... Scope the location to Devices only. ... Select Apply restrictions to specific activity ... Select Copy to a removable USB device, and Block with override | Fix: Replace controls[0].ui.path and its rendered copy with 'Data Loss Prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > rule > Actions > Audit or restrict activities on devices > Apply restrictions to specific activity > Copy to a removable USB device > Block with override'. This is the USB restriction route at https://learn.microsoft.com/purview/dlp-create-policy-edlp-scan-fails. The current route omits headings and the scope selection and stops before the final activity restriction. | Source: https://learn.microsoft.com/purview/dlp-create-policy-edlp-scan-fails
 -->

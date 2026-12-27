@@ -149,15 +149,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 87
+  claims: 91
+  confirmed: 90
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -264,9 +266,9 @@ cost: Variable. Priva Privacy Risk Management is an add-on licence, and the Azur
 impact: Low. Privacy and compliance administrators who build policies notice it, along with the owners of Azure and AWS data assets that the roadmap says Priva notifies when a policy finds matches.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table; Governance guidance / admin-path: Policy activation uses Microsoft Priva portal > Privacy Risk Management > Policies > policy > Policy status > Turn on policy. | Found: From your Policies page, find the policy and select its name to open its details page. In the Policy status card, select Turn on policy. ... Overview tab ... Policy status | Fix: Use 'Privacy Risk Management > Policies > policy > Overview > Policy status > Turn on policy' in controls[2].ui.path and the rendered table. The cited page places the Policy status card on the Overview tab: https://learn.microsoft.com/privacy/priva/risk-management-policies. | Source: https://learn.microsoft.com/privacy/priva/risk-management-policies
-- [contradicted, minor] Governance guidance; Governance controls table / consistency: Every control the governance checklist asks readers to check has a corresponding controls-table row. | Found: Checklist: check who holds Data Source Admin; review the IAM role; review Overexposed personal data; track capacity against scan schedule. Table: Priva administrator membership, policy sources, activation, source registration and auditing. | Fix: Identify the Before rollout checks of Data Source Admin membership and the AWS IAM role, and the After rollout checks of Reports and Data Map capacity/scan scheduling, as checklist controls without corresponding table rows. Source registration does not cover role assignment or scan configuration; do not add rows as part of this correction.
+- [supported, minor] controls[2].ui; Governance controls table; Governance guidance: After rollout / admin-path: Policy activation uses Microsoft Priva portal > Privacy Risk Management > Policies > policy > Policy status > Turn on policy. | Found: From your Policies page, find the policy and select its name to open its details page. In the Policy status card, select Turn on policy. ... Overview tab ... Policy status | Fix: Use 'Privacy Risk Management > Policies > policy > Overview > Policy status > Turn on policy' in controls[2].ui.path and the rendered table. The cited page places the card on the Overview tab: https://learn.microsoft.com/privacy/priva/risk-management-policies. | Source: https://learn.microsoft.com/privacy/priva/risk-management-policies
+- [contradicted, minor] Governance guidance; Governance controls table / consistency: The governance checklist's controls are all represented in the controls table. | Found: Checklist: check who holds Data Source Admin; review the IAM role; review Overexposed personal data; track capacity against scan schedule. Table: Priva administrator membership, policy sources, activation, source registration and auditing. | Fix: The Before rollout checks of Data Source Admin membership and the AWS IAM role, and the After rollout checks of Reports and Data Map capacity/scan scheduling, have no matching table rows. Identify these gaps; do not add control rows in this correction.
 -->

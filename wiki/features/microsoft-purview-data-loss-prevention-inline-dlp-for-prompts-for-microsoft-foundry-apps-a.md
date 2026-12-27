@@ -110,15 +110,17 @@ changes:
     note: "Corrected after verification: removed the unsupported sentence calling the API route separate from the planned inline enforcement, and the At rollout step now reviews, rather than enables, Purview Data Security in Foundry."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 78 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 73 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 77
+  claims: 73
+  confirmed: 72
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -217,10 +219,10 @@ cost: Variable. Microsoft's Foundry page requires Purview pay-as-you-go billing,
 impact: Low. Purview admins and Foundry app builders set this up; end users notice only if a policy blocks a prompt.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: A blocked prompt in an app that calls the model in a workflow can surface as a failed step for the app owner. | Found: Searched: Foundry blocked prompt workflow audit DLP. Opened ai-azure-foundry and use-the-api; neither states workflow-step failure behaviour. Search results about Prompt Shields and desktop-flow DLP describe different controls. | Fix: Replace the sentence with: 'Test how each app handles a blocked prompt before enforcing the policy.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: A blocked prompt in an app that calls the model in a workflow can surface as a failed step for the app's owner. | Found: Searched: "Foundry" "DLP" "blocked" "workflow". Read use-the-api and ai-azure-foundry; neither specifies workflow-step failure. Results on desktop-flow DLP and hosted-agent content safety concern other controls. | Fix: Replace the sentence with: 'Test how each app handles a blocked prompt before enforcing the policy.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Governance controls table / role: Searching audit records requires the Audit Logs or View-Only Audit Logs role. | Found: You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log. ... To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center. | Fix: Replace the role sentence in controls[2].note with: 'Needs the Audit Logs or View-Only Audit Logs role in the Microsoft Purview portal for UI searches, and in the Exchange admin center for audit cmdlets.' Keep the Exchange Online PowerShell sentence. | Source: https://learn.microsoft.com/purview/audit-search
+- [supported, minor] controls[2].note; Governance controls table / role: Searching audit records requires the Audit Logs or View-Only Audit Logs role. | Found: You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log. ... To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center. | Fix: Replace the role sentence in controls[2].note and the rendered table with: 'Needs the Audit Logs or View-Only Audit Logs role in the Microsoft Purview portal for UI searches, and in the Exchange admin center for audit cmdlets.' Keep the Exchange Online PowerShell sentence. | Source: https://learn.microsoft.com/purview/audit-search
 -->

@@ -102,15 +102,17 @@ changes:
     note: "Corrected: removed unsupported statements that the change reaches no new data and opens content under the same profile, and narrowed the impact rationale on users without installed PWAs; added the PWA overview and usage pages as sources."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -207,8 +209,8 @@ cost: Low. The only cost the sources show is helpdesk and communication time; Mi
 impact: Medium. Users who have installed web apps from Edge may see links open in an app window instead of a tab; the sources do not describe an effect on users without installed PWAs.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui; What's changing; Governance guidance: At rollout / admin-path: The user setting is at edge://apps > PWA > Details > Link handling. | Found: Find the PWA you want to disable automatic link handling for and click **Details**. 3. On the PWA details page, under the **Link handling** section, click the toggle button. | Fix: Keep the cited path, which Handle links to a PWA supports. Add this note: 'The separately cited Use Progressive Web Apps page gives an additional step: at edge://apps, click Open on an app, then Details.' Source: https://learn.microsoft.com/microsoft-edge/progressive-web-apps/ux. | Source: https://learn.microsoft.com/microsoft-edge/progressive-web-apps/how-to/handle-urls
+- [supported, minor] controls[3].ui; What's changing; Risk assessment; Governance guidance: At rollout; Governance controls / admin-path: The per-app user setting is in Microsoft Edge at edge://apps > PWA > Details > Link handling. | Found: In Microsoft Edge, navigate to edge://apps. ... Find the PWA you want to disable automatic link handling for and click Details. ... On the PWA details page, under the Link handling section, click the toggle button. | Fix: Keep the cited path and add: 'The separately cited Use Progressive Web Apps page gives an additional step: at edge://apps, click Open on an app, then Details.' Source: https://learn.microsoft.com/microsoft-edge/progressive-web-apps/ux. | Source: https://learn.microsoft.com/microsoft-edge/progressive-web-apps/how-to/handle-urls
 -->

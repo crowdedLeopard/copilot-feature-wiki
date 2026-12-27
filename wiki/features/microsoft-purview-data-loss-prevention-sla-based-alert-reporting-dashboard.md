@@ -99,15 +99,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -206,9 +208,10 @@ cost: Low. The only cost the sources show is admin and analyst time to set SLA t
 impact: Low. Admins and DLP alert analysts are the people who would see it; end users are not mentioned in the roadmap item and nothing in it changes how DLP policies act on them.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls / admin-path: Rule severity is reached through Microsoft Purview portal > Data loss prevention > Policies > policy > Edit policy > Customize advanced DLP rules > rule > Incident reports. | Found: Choose Edit policy. ... Go to the Customize advanced DLP rules page and edit the Low volume of content detected scenarios U.S. PII Data Enhanced. ... Scroll down to the Incident reports section | Fix: Extend both copies of the path to 'Data loss prevention > Policies > policy > Edit policy > Customize advanced DLP rules > rule > Incident reports > Use this severity level in admin alerts and reports'. Set ui.docs to https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external, which documents the final setting, and retain the existing endpoint procedure in sources for the route into the rule. | Source: https://learn.microsoft.com/purview/endpoint-dlp-create-policy-detect-pii-data-exposure
-- [supported, minor] controls[1].ui; Governance controls / admin-path: Purview role-group membership management is reached through Settings > Roles and scopes > Role groups. | Found: Go to Settings > Roles and scopes to view and manage compliance and governance roles in your organization. 2. Select Role groups. | Fix: Extend both copies of the path to 'Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users', as documented at https://learn.microsoft.com/purview/purview-permissions. The existing path stops at the correct list before the membership control. | Source: https://learn.microsoft.com/purview/purview-permissions
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing / licensing: The licensing model is unknown because no licence specific to this dashboard has been published. | Found: Which licenses provide the rights for a user to benefit from the service? - Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2 | Fix: Set licensing.model to included and add this sentence to licensing.notes and Cost and licensing: 'General DLP rights for Exchange Online, SharePoint Online and OneDrive for Business are provided by Microsoft 365 E3, among the plans listed in the Purview service description; entitlement specific to the SLA dashboard is not yet published.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description. Retain the existing alert-configuration qualifications. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [supported, minor] controls[0].ui; Governance controls / admin UI / admin-path: Rule severity is reached through Microsoft Purview portal > Data loss prevention > Policies > policy > Edit policy > Customize advanced DLP rules > rule > Incident reports. | Found: Choose Edit policy. Go to the Customize advanced DLP rules page and edit the Low volume of content detected scenarios U.S. PII Data Enhanced. Scroll down to the Incident reports section | Fix: Extend both copies of the path to 'Data loss prevention > Policies > policy > Edit policy > Customize advanced DLP rules > rule > Incident reports > Use this severity level in admin alerts and reports'. Set controls[0].ui.docs and the corresponding table link to https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external, which states 'Under Incident reports: Set Use this severity level in admin alerts and reports to Low'. Retain the existing endpoint procedure in sources for the route into the rule. | Source: https://learn.microsoft.com/purview/endpoint-dlp-create-policy-detect-pii-data-exposure
+- [supported, minor] controls[1].ui; Governance controls / admin UI / admin-path: Purview role-group membership management is reached through Settings > Roles and scopes > Role groups. | Found: Go to Settings > Roles and scopes to view and manage compliance and governance roles in your organization. Select Role groups. | Fix: Extend both copies of the membership path to 'Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users', retaining https://learn.microsoft.com/purview/purview-permissions as the documentation link. The existing path stops at the correct role-group list. | Source: https://learn.microsoft.com/purview/purview-permissions
 -->

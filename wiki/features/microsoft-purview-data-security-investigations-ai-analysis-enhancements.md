@@ -105,15 +105,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-19"
+  status: "verified-with-gaps"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 91
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -214,4 +216,10 @@ If nobody acts, preparation happens automatically and each categorisation run us
 risk: Low. AI analysis still runs only on data an investigator has added to an investigation scope; what changes is when preparation happens and how much categorisation work each run does.
 cost: Variable. Data Security Investigations bills pay-as-you-go through Data Security Investigations Compute Units and a storage meter; Advanced categorisation takes additional compute units and automatic preparation runs on every Add to scope.
 impact: Low. Only members of the Data Security Investigations role groups and the role groups that include its roles notice: the Prepare for AI step is gone and categorisation asks for Standard or Advanced.
+-->
+
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Data exposure / behaviour: All scoped items are prepared for AI analysis unless explicitly excluded. | Found: All data items in the investigation scope are prepared for AI analysis unless you explicitly exclude them. ... The system doesn't revectorize previously vectorized items. The system doesn't vectorize items that don't contain text. | Fix: After the sentence about preparation of all scoped items, add: 'The system does not revectorise previously vectorised items or vectorise items that do not contain text.' This preserves the qualifications in https://learn.microsoft.com/purview/data-security-investigations-scope#automatic-vectorization. | Source: https://learn.microsoft.com/purview/data-security-investigations-scope
 -->

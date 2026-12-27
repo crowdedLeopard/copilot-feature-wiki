@@ -80,15 +80,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-19"
+  status: "verified-with-gaps"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 90
+  claims: 95
+  confirmed: 95
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -188,4 +190,10 @@ The scan itself does not enforce anything; the policies that match the results d
 risk: Medium. Learn says a scan's updated results can trigger active policies, including policies that apply or remove sensitivity labels, so one scan can change many existing files.
 cost: Variable. Learn lists on-demand classification as a pay-as-you-go capability billed per asset classified per scan, through an Azure subscription; the rate for the US Government clouds is not yet published.
 impact: Medium. Admins run the scan, but file owners notice if matching DLP, labelling, retention or insider risk policies then act on their files.
+-->
+
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Scope / applicability: Administrative units limit SharePoint on-demand classification administrators to scans for sites within their assigned units. | Found: Administrators can create and manage scans only for sites within their assigned AUs, and access to scan configuration and results is limited to AU-scoped admins. | Fix: Keep the scan page's statement, then add: 'For overlapping capabilities, an assigned Microsoft Entra role takes precedence over a scoped Microsoft Purview role group assignment and can grant unscoped access.' Cite https://learn.microsoft.com/purview/purview-permissions#role-precedence-and-scope-behavior, which says an Entra Compliance Administrator role overrides a scoped Purview assignment. | Source: https://learn.microsoft.com/purview/on-demand-classification
 -->

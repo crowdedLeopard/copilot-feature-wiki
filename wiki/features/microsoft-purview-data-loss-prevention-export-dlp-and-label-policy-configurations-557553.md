@@ -76,15 +76,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 55 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 50 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-27"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
+  claims: 58
+  confirmed: 57
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -185,9 +187,10 @@ cost: Low. The only cost the sources show is admin time to export, store and rev
 impact: Low. Only administrators who open the DLP or label publishing policies pages see the option. Users and their content are not affected.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope; front matter: changes / record: The same export feature for GCC, GCC High and DoD is covered by roadmap item 566321. | Found: "id": 566321; "title": "Microsoft Purview: Data Loss Prevention - Export DLP and Label Policy Configurations"; "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=566321 to sources with kind roadmap and title 'Microsoft 365 Roadmap item 566321' to support the government-cloud comparison and its August target.
-- [unsupported, minor] rationale: impact / role: Only administrators who open the DLP or label publishing policies pages see the option. | Found: Searched: Microsoft Purview DLP label policies "Export to zip" "reader" "administrator". Opened purview-policy-export, purview-permissions and dlp-create-deploy-policy; no administrator-only visibility restriction is stated. | Fix: Replace the impact rationale with: 'Low. The export option sits on the DLP and label publishing policies pages. Its output is read-only and cannot be imported to restore or create policies.'
+- [supported, minor] What's changing; Scope; front matter: changes / record: Roadmap item 566321 covers the same export feature for GCC, GCC High and DoD. | Found: "id": 566321; "title": "Microsoft Purview: Data Loss Prevention - Export DLP and Label Policy Configurations"; "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=566321 to sources with kind roadmap and title 'Microsoft 365 Roadmap item 566321'. It supports the government-cloud comparison.
+- [supported, minor] What's changing / record: Roadmap item 566321 has a target date of August CY2026. | Found: "id": 566321; "targetDate": "August CY2026" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=566321 to sources with kind roadmap and title 'Microsoft 365 Roadmap item 566321'. The same source addition covers the government-cloud target date.
+- [unsupported, minor] rationale: impact / role: Only administrators who open the DLP or label publishing policies pages see the option. | Found: Searched: Microsoft Purview "Export to zip" roles permissions reader administrator enable disable. Opened purview-policy-export, purview-permissions and dlp-create-deploy-policy; no administrator-only visibility restriction is stated for this export. | Fix: Replace the impact rationale with: 'Low. The export option sits on the DLP and label publishing policies pages. Its output is read-only and cannot be imported to restore or create policies.'
 -->
