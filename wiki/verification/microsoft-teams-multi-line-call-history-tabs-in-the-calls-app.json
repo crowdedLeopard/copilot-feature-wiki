@@ -3,7 +3,7 @@
   "roadmapId": 570962,
   "title": "Microsoft Teams: call history, voicemail and recordings in separate tabs per phone line",
   "status": "verified-with-gaps",
-  "date": "2026-12-20",
+  "date": "2026-12-27",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,139 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 70,
-    "confirmed": 70,
+    "claims": 63,
+    "confirmed": 63,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 3
   },
-  "summary": "The briefing passes: the automatic rollout, schedule, licensing background and alternate-line controls are supported. Two minor clarifications remain: another Microsoft page gives conflicting government-cloud availability, and primary-line removal should be described specifically as a system provisioning event.",
+  "summary": "The briefing passes: the rollout, automatic enablement, licensing model and alternate-line controls are supported. Minor corrections should acknowledge Microsoft's conflicting government-cloud and mobile documentation and clarify that automatic removal of alternate lines follows system provisioning events, not manual primary-number removal.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "Teams is redesigning the Calls app experience for Teams Phone users with multi-line calling enabled and multiple numbers assigned.",
+      "claim": "This roadmap feature belongs to Microsoft Teams.",
       "status": "supported",
-      "source": "Message Center post MC1484013",
-      "quote": "Microsoft Teams is introducing a redesigned call history experience for Teams Phone users who have multi-line calling enabled.",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; Risk assessment; rationale: impact",
-      "type": "record",
-      "claim": "A dedicated Calls app tab is created for each assigned phone line.",
-      "status": "supported",
-      "source": "Message Center post MC1484013",
-      "quote": "A dedicated tab will be created in the Calls app for each assigned phone line.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "title; What's changing; Why it matters; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap and notice describe call history appearing under the phone line associated with the activity.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Call activity is organized into dedicated tabs for each line, so history, voicemails, and recordings appear under the line they belong to",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "title; What's changing; Why it matters; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap and notice describe voicemails appearing under the line where they were received.",
-      "status": "supported",
-      "source": "Message Center post MC1484013",
-      "quote": "Voicemails will appear under the phone line where they were received.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "title; What's changing; Why it matters; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap and notice describe recordings appearing under the phone line associated with the call.",
-      "status": "supported",
-      "source": "Message Center post MC1484013",
-      "quote": "Call recordings will appear under the phone line associated with the call.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; controls[0].note",
-      "type": "default",
-      "claim": "The default state is on because the notice says the feature is enabled automatically for eligible users with multi-line calling configured.",
-      "status": "supported",
-      "source": "Message Center post MC1484013",
-      "quote": "The feature will be enabled automatically for eligible users with multi-line calling configured.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "Users without multi-line calling are not affected.",
-      "status": "supported",
-      "source": "Message Center post MC1484013",
-      "quote": "Users without multi-line calling enabled are not affected",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing; Scope: Platforms",
-      "type": "record",
-      "claim": "The notice lists Microsoft Teams desktop for Windows.",
-      "status": "supported",
-      "source": "Message Center post MC1484013",
-      "quote": "Microsoft Teams desktop for Windows",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing; Scope: Platforms",
-      "type": "record",
-      "claim": "The notice lists Microsoft Teams desktop for Mac.",
-      "status": "supported",
-      "source": "Message Center post MC1484013",
-      "quote": "Microsoft Teams desktop for Mac",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing; Scope: Platforms",
-      "type": "record",
-      "claim": "The notice lists Microsoft Teams on the web.",
-      "status": "supported",
-      "source": "Message Center post MC1484013",
-      "quote": "Microsoft Teams on the web",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice lists Teams Phone among the platforms and services.",
-      "status": "supported",
-      "source": "Message Center post MC1484013",
-      "quote": "Platforms and services\n\n- Microsoft Teams desktop for Windows- Microsoft Teams desktop for Mac- Microsoft Teams on the web- Teams Phone",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -157,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is November CY2026.",
@@ -168,43 +58,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap lists General Availability and Targeted Release as the release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
-      "severity": "minor",
-      "fix": "Keep the roadmap cloud list. Add to Scope: 'The Teams Calling features page separately lists Multi-line for users as not yet available in GCC High and DoD, which differs from the roadmap and MC1484013.' Cite https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system#availability-in-gcc-high-and-dod-clouds, which states 'The following capabilities aren't yet available in GCC High and DoD Clouds' and lists 'Private Line and Multi-line for users'."
-    },
-    {
-      "n": 16,
-      "where": "front matter: platforms; Scope: Platforms",
-      "type": "record",
-      "claim": "The roadmap platform list is Desktop, Mac and Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Desktop\", \"Mac\", \"Web\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
+      "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap has no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -212,32 +69,219 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "front matter: roadmapModified",
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-11-03T00:14:11.",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-03T00:14:11\"",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": "minor",
+      "fix": "Keep the roadmap cloud list. Add to Scope: 'The Teams Calling features page separately lists Multi-line for users as not yet available in GCC High and DoD, which differs from the roadmap and MC1484013.' Cite https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system#availability-in-gcc-high-and-dod-clouds: 'The following capabilities aren't yet available in GCC High and DoD Clouds' includes 'Private Line and Multi-line for users'."
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap lists Desktop, Mac and Web, not mobile.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing: first paragraph; title",
+      "type": "record",
+      "claim": "The roadmap describes redesigned multi-line call activity organised into dedicated tabs for each phone line.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Multi-line users get a redesigned call history experience that organizes activity by phone line. Call activity is organized into dedicated tabs for each line",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing: first paragraph; title",
+      "type": "record",
+      "claim": "The roadmap says call history appears under the line it belongs to.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "so history, voicemails, and recordings appear under the line they belong to",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing: first paragraph; title",
+      "type": "record",
+      "claim": "The roadmap says voicemails appear under the line they belong to.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "so history, voicemails, and recordings appear under the line they belong to",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: first paragraph; title",
+      "type": "record",
+      "claim": "The roadmap says recordings appear under the line they belong to.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "so history, voicemails, and recordings appear under the line they belong to",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The change affects Teams Phone users with multi-line calling enabled and multiple phone numbers assigned.",
+      "status": "supported",
+      "source": "Message Center post MC1484013",
+      "quote": "Teams Phone users with multi-line calling enabled and multiple phone numbers assigned",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing: second paragraph; Risk assessment: Change & support",
+      "type": "record",
+      "claim": "Microsoft's notice says the Calls app creates a dedicated tab for each assigned phone line.",
+      "status": "supported",
+      "source": "Message Center post MC1484013",
+      "quote": "A dedicated tab will be created in the Calls app for each assigned phone line.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "The notice says call history is displayed under the phone line associated with the activity.",
+      "status": "supported",
+      "source": "Message Center post MC1484013",
+      "quote": "Call history will be displayed under the phone line associated with the activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "The notice says voicemails appear under the phone line where they were received.",
+      "status": "supported",
+      "source": "Message Center post MC1484013",
+      "quote": "Voicemails will appear under the phone line where they were received.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "The notice says recordings appear under the phone line associated with the call.",
+      "status": "supported",
+      "source": "Message Center post MC1484013",
+      "quote": "Call recordings will appear under the phone line associated with the call.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Governance controls",
+      "type": "default",
+      "claim": "The default state is on: the feature is enabled automatically for eligible users with multi-line calling configured.",
+      "status": "supported",
+      "source": "Message Center post MC1484013",
+      "quote": "The feature will be enabled automatically for eligible users with multi-line calling configured.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: second paragraph; Scope",
+      "type": "record",
+      "claim": "Users without multi-line calling enabled are not affected.",
+      "status": "supported",
+      "source": "Message Center post MC1484013",
+      "quote": "Users without multi-line calling enabled are not affected",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing",
+      "where": "What's changing: second paragraph; Scope: Platforms",
       "type": "record",
-      "claim": "MC1484013 was updated on 1 December 2026.",
+      "claim": "The notice lists Teams desktop for Windows, Teams desktop for Mac, Teams on the web and Teams Phone.",
       "status": "supported",
       "source": "Message Center post MC1484013",
-      "quote": "Updated December 1, 2026: We have updated the timeline.",
+      "quote": "Microsoft Teams desktop for Windows- Microsoft Teams desktop for Mac- Microsoft Teams on the web- Teams Phone",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing; Scope: Rollout",
+      "where": "What's changing: third paragraph",
+      "type": "behaviour",
+      "claim": "The multi-line Learn page says each alternate number appears as a separate tab in the Calls app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
+      "quote": "Each alternate number appears as a separate tab in the Calls app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: third paragraph; Why it matters; Open questions",
+      "type": "behaviour",
+      "claim": "The multi-line Learn page describes unified call history, unlike the per-line history in the roadmap and notice.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
+      "quote": "Supported (unified). All calls from all lines appear in a single call history with identifiers showing which number was used.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing: third paragraph",
+      "type": "behaviour",
+      "claim": "The Learn description of unified call history includes identifiers showing which number was used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
+      "quote": "All calls from all lines appear in a single call history with identifiers showing which number was used.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing: third paragraph; Why it matters; Open questions",
+      "type": "behaviour",
+      "claim": "The multi-line Learn page says all lines share one voicemail box, unlike the notice's per-line presentation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
+      "quote": "Supported (unified). All lines share one voicemail box. Notifications don't indicate which number the caller dialed. No separate voicemail per line.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing: fourth paragraph; Scope: Rollout",
       "type": "record",
-      "claim": "The notice gives the Targeted Release start as early November 2026.",
+      "claim": "The notice gives Targeted Release as beginning in early November 2026.",
       "status": "supported",
       "source": "Message Center post MC1484013",
       "quote": "Targeted Release: Beginning in early November 2026 (previously early October)",
@@ -245,8 +289,8 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing",
+      "n": 25,
+      "where": "What's changing: fourth paragraph",
       "type": "record",
       "claim": "The notice gives expected Targeted Release completion as early November 2026.",
       "status": "supported",
@@ -256,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Scope: Rollout",
+      "n": 26,
+      "where": "What's changing: fourth paragraph; Scope: Rollout",
       "type": "record",
-      "claim": "The notice gives General Availability in Worldwide, GCC, GCC High and DoD as beginning in early November 2026.",
+      "claim": "The notice gives General Availability for Worldwide, GCC, GCC High and DoD as beginning in early November 2026.",
       "status": "supported",
       "source": "Message Center post MC1484013",
       "quote": "General Availability (Worldwide, GCC, GCC High, DoD): Beginning in early November 2026",
@@ -267,8 +311,8 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; front matter: changes",
+      "n": 27,
+      "where": "What's changing: fourth paragraph",
       "type": "record",
       "claim": "The notice gives expected General Availability completion as late January 2027.",
       "status": "supported",
@@ -278,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing",
+      "n": 28,
+      "where": "What's changing: fourth paragraph",
       "type": "record",
-      "claim": "The previous General Availability completion target in the notice was the end of November 2026.",
+      "claim": "The notice's previous General Availability completion estimate was the end of November 2026.",
       "status": "supported",
       "source": "Message Center post MC1484013",
       "quote": "expected to complete by late January 2027 (previously end of November 2026)",
@@ -289,10 +333,21 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing",
+      "n": 29,
+      "where": "What's changing: fourth paragraph",
       "type": "record",
-      "claim": "The supplied notice sets no act-by date.",
+      "claim": "MC1484013 was updated on 1 December 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1484013",
+      "quote": "Updated December 1, 2026: We have updated the timeline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing: fourth paragraph",
+      "type": "record",
+      "claim": "The supplied notice has no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1484013",
       "quote": "Act by: none",
@@ -300,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 31,
       "where": "summary; Why it matters",
       "type": "record",
       "claim": "Microsoft's notice says no action is required.",
@@ -311,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Why it matters; Governance guidance: Before rollout",
+      "n": 32,
+      "where": "summary; Why it matters; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Microsoft recommends notifying help desk and support teams.",
+      "claim": "Microsoft recommends notifying help desk and support teams about the updated Calls app.",
       "status": "supported",
       "source": "Message Center post MC1484013",
       "quote": "Notify your help desk and support teams about the updated Calls app experience.",
@@ -322,7 +377,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 33,
       "where": "Why it matters; Governance guidance: At rollout",
       "type": "record",
       "claim": "Microsoft recommends informing affected users who manage multiple phone lines.",
@@ -333,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Why it matters; Cost and licensing; Governance guidance: Before rollout; rationale: cost",
+      "n": 34,
+      "where": "Why it matters; Cost and licensing; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Microsoft recommends updating documentation, training materials and support content referencing call history, voicemail or recordings in the Calls app.",
+      "claim": "Microsoft recommends updating documentation, training and support content referencing call history, voicemail or recordings in the Calls app.",
       "status": "supported",
       "source": "Message Center post MC1484013",
       "quote": "Update internal documentation, training materials, and support content that references call history, voicemail, or recordings in the Teams Calls app.",
@@ -344,68 +399,13 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The multi-line Learn page says each alternate number appears as a separate Calls app tab.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "Each alternate number appears as a separate tab in the Calls app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What's changing; Why it matters; Risk assessment; Open questions",
-      "type": "behaviour",
-      "claim": "The multi-line page describes unified call history with identifiers showing which number was used.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "Supported (unified). All calls from all lines appear in a single call history with identifiers showing which number was used.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "What's changing; Why it matters; Risk assessment; Open questions",
-      "type": "behaviour",
-      "claim": "The multi-line page describes one shared voicemail box rather than separate voicemail per line.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "Supported (unified). All lines share one voicemail box. Notifications don't indicate which number the caller dialed. No separate voicemail per line.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; Open questions",
-      "type": "behaviour",
-      "claim": "The multi-line page's unified history and voicemail description differs from the per-line presentation described in the roadmap and MC1484013.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "All calls from all lines appear in a single call history with identifiers showing which number was used. ... All lines share one voicemail box.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
+      "n": 35,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "absence",
-      "claim": "The notice describes no new data source, data access or sharing mechanism.",
+      "claim": "The notice describes presentation of existing call activity, not a new data source, data access or sharing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams multi-line Calls app per line tabs recordings voicemail access permissions retention. Read all of MC1484013 and multi-line; the notice describes reorganising call activity, not new data sources, access or sharing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The notice says no compliance considerations were identified.",
-      "status": "supported",
-      "source": "Message Center post MC1484013",
-      "quote": "No compliance considerations identified.",
+      "quote": "Searched: \"multi-line call history tabs\" \"permissions\" \"sign-in\" \"automated\"; read MC1484013, learn.microsoft.com/microsoftteams/multi-line and learn.microsoft.com/officeupdates/teams-admin. No new data source, access or sharing described.",
       "severity": null,
       "fix": null
     },
@@ -413,7 +413,18 @@
       "n": 36,
       "where": "Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The notice also tells administrators to review compliance considerations as appropriate for their organisation.",
+      "claim": "The notice states that no compliance considerations were identified.",
+      "status": "supported",
+      "source": "Message Center post MC1484013",
+      "quote": "No compliance considerations identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The notice also asks organisations to review compliance as appropriate.",
       "status": "supported",
       "source": "Message Center post MC1484013",
       "quote": "Review as appropriate for your organization.",
@@ -421,51 +432,51 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "No sign-in change is described for the tabs in the notice.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams multi-line Calls app per line tabs recordings voicemail access permissions retention. Read MC1484013 in full; it contains no sign-in change.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 38,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "No change to roles is described for the tabs in the notice.",
+      "claim": "No change to sign-in is described for the per-line tabs.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams multi-line Calls app per line tabs recordings voicemail access permissions retention. Read MC1484013 and multi-line; the notice describes no role change for the tabs.",
+      "quote": "Searched: \"multi-line call history tabs\" \"permissions\" \"sign-in\" \"automated\"; read MC1484013, learn.microsoft.com/microsoftteams/multi-line and learn.microsoft.com/officeupdates/teams-admin. No tab-specific sign-in change was documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Risk assessment: Security & identity; Open questions",
+      "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "The notice does not state whether recording or voicemail permissions and access rules change.",
+      "claim": "No change to roles or permissions is described for the new per-line presentation.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams multi-line Calls app per line tabs recordings voicemail access permissions retention. Read MC1484013 in full; it describes line-based presentation but makes no statement about changes to access rules.",
+      "quote": "Searched: \"multi-line call history tabs\" \"permissions\" \"sign-in\" \"automated\"; read MC1484013, learn.microsoft.com/microsoftteams/multi-line and learn.microsoft.com/officeupdates/teams-admin. No tab-specific role or permission change documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Risk assessment: Autonomy & actions",
+      "where": "Risk assessment: Security & identity; Open questions",
       "type": "absence",
-      "claim": "The notice describes no automated user actions introduced by the display change.",
+      "claim": "The notice does not say whether access rules for recordings or voicemail change under the per-line grouping.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams multi-line call history tabs disable enable admin policy PowerShell voicemail recordings licensing price. Read MC1484013 in full; automatic enablement is described, but no automated calling or management actions.",
+      "quote": "Searched: Teams multi-line call history tabs license price recordings voicemail permissions; read MC1484013, learn.microsoft.com/microsoftteams/multi-line and learn.microsoft.com/officeupdates/teams-admin. No changed tab access rules stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The notice describes no automated actions performed by the feature beyond its automatic enablement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"multi-line call history tabs\" \"permissions\" \"sign-in\" \"automated\"; read MC1484013 and learn.microsoft.com/officeupdates/teams-admin. The tab descriptions concern users viewing call activity, not autonomous actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "Users can view and manage activity separately for each phone line.",
@@ -476,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 43,
       "where": "front matter: licensing.model and licensing.notes",
       "type": "licensing",
-      "claim": "The licensing model is included for this new view inside already licensed Teams Phone multi-line calling.",
+      "claim": "The licensing model is included for this new view inside Teams Phone with multi-line calling already configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "Alternate lines have the same licensing requirements as the user's primary phone number.",
@@ -487,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 44,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Alternate lines have the same licensing requirements as the user's primary phone number.",
@@ -498,24 +509,13 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The multi-line page lists Teams Phone as a supported licence combination.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "| Teams Phone | Direct Routing, Operator Connect, Teams Phone Mobile |",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 45,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The multi-line page lists Teams Phone with Calling Plan as a supported licence combination.",
+      "claim": "The multi-line Learn page lists Teams Phone and Teams Phone with Calling Plan as supported user licence combinations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "| Teams Phone with Calling Plan | Direct Routing, Operator Connect, Teams Phone Mobile, Calling Plan |",
+      "quote": "Teams Phone | Direct Routing, Operator Connect, Teams Phone Mobile | Teams Phone with Calling Plan | Direct Routing, Operator Connect, Teams Phone Mobile, Calling Plan",
       "severity": null,
       "fix": null
     },
@@ -523,10 +523,10 @@
       "n": 46,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "No licence specific to the per-line tabs is published beyond the underlying Teams Phone licensing.",
+      "claim": "Microsoft has not published a licence specific to the per-line tabs, and the roadmap and notice name none.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"multi-line call history\" \"license\" \"price\" Teams tabs. Read multi-line, Teams Calling features, roadmap and MC1484013; results give underlying Teams Phone licensing, not a separate tabs licence.",
+      "quote": "Searched: \"multi-line call history tabs\" \"license\" \"price\"; read roadmap, MC1484013, and Learn pages multi-line, officeupdates/teams-admin and teams-add-on-licensing/microsoft-teams-add-on-licensing. No tab-specific licence published.",
       "severity": null,
       "fix": null
     },
@@ -534,49 +534,27 @@
       "n": 47,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "No charge or meter specific to the per-line tabs is published.",
+      "claim": "Microsoft has not published a charge or price specific to the per-line tabs.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"multi-line call history\" \"license\" \"price\" Teams tabs; Teams multi-line call history tabs disable enable admin policy PowerShell voicemail recordings licensing price. Read multi-line, Teams Calling features, roadmap and MC1484013; no tabs charge or meter found.",
+      "quote": "Searched: \"multi-line call history tabs\" \"license\" \"price\"; read roadmap, MC1484013, and Learn pages multi-line and teams-add-on-licensing/microsoft-teams-add-on-licensing. No tab-specific charge or price published.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "Cost and licensing",
+      "where": "Cost and licensing: first paragraph",
       "type": "absence",
-      "claim": "The roadmap item and supplied notice name no licence for the tabs.",
+      "claim": "The roadmap and notice name no meter for these tabs.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"multi-line call history\" \"license\" \"price\" Teams tabs. Read the complete roadmap record and MC1484013; neither names a licence for the tabs.",
+      "quote": "Searched: Teams multi-line call history tabs license price recordings voicemail permissions; read roadmap, MC1484013, and Learn pages multi-line and teams-add-on-licensing/microsoft-teams-add-on-licensing. No tab meter named.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The roadmap item and supplied notice name no meter for the tabs.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"multi-line call history\" \"license\" \"price\" Teams tabs. Read the complete roadmap record and MC1484013; neither names a meter for the tabs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The roadmap item and supplied notice name no price for the tabs.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"multi-line call history\" \"license\" \"price\" Teams tabs. Read the complete roadmap record and MC1484013; neither names a price for the tabs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing",
+      "where": "Cost and licensing: second paragraph",
       "type": "behaviour",
       "claim": "Call forwarding for alternate lines follows the same rules as the primary line.",
       "status": "supported",
@@ -586,13 +564,35 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Cost and licensing",
+      "n": 50,
+      "where": "Cost and licensing: second paragraph",
       "type": "cost",
-      "claim": "Forwarding alternate-line calls may result in extra cost depending on licensing.",
+      "claim": "Depending on licensing, alternate-line call forwarding may result in extra cost.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "If a user forwards the primary line to any phone number or delegate, calls to alternate lines are also forwarded to same phone number or delegate. Depending on licensing, this action may result in extra cost.",
+      "quote": "Depending on licensing, this action may result in extra cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "The multi-line page says mobile support for alternate lines is coming soon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
+      "quote": "Coming soon. Mobile app support for alternate lines is planned for a future update.",
+      "severity": "minor",
+      "fix": "Keep the statement attributed to the multi-line page. Append: 'The Teams admin release notes dated 12 August 2026 separately describe Multi-line Calling on Teams Mobile as enabling calls using multiple assigned numbers, which differs from that page; this does not add mobile to the platforms listed for these new tabs.' Cite https://learn.microsoft.com/officeupdates/teams-admin#august-12,-2026, which says 'This feature enables you to make and receive calls using multiple assigned phone numbers directly from your mobile device'."
+    },
+    {
+      "n": 52,
+      "where": "Scope: Multi-line prerequisites",
+      "type": "behaviour",
+      "claim": "The multi-line page lists one primary line per user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
+      "quote": "Users can be assigned one primary line and up to nine more alternate lines.",
       "severity": null,
       "fix": null
     },
@@ -600,7 +600,7 @@
       "n": 53,
       "where": "Scope: Multi-line prerequisites",
       "type": "behaviour",
-      "claim": "Multi-line users can be assigned one primary line.",
+      "claim": "The multi-line page allows up to nine alternate lines per user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "Users can be assigned one primary line and up to nine more alternate lines.",
@@ -611,17 +611,6 @@
       "n": 54,
       "where": "Scope: Multi-line prerequisites",
       "type": "behaviour",
-      "claim": "Multi-line users can be assigned up to nine alternate lines.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "Users can be assigned one primary line and up to nine more alternate lines.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Scope: Multi-line prerequisites",
-      "type": "behaviour",
       "claim": "A primary line must be assigned before an alternate line.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
@@ -630,7 +619,7 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 55,
       "where": "Scope: Multi-line prerequisites",
       "type": "behaviour",
       "claim": "Users must be voice enabled for alternate lines.",
@@ -641,7 +630,7 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 56,
       "where": "Scope: Multi-line prerequisites",
       "type": "availability",
       "claim": "Multi-line is not supported for users located in India.",
@@ -652,54 +641,32 @@
       "fix": null
     },
     {
+      "n": 57,
+      "where": "controls[0].ui and controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no admin UI or API switch to turn the per-line Calls app tabs on or off.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Calls app multi-line call history tabs disable enable admin setting Set-CsTeamsCallingPolicy; read MC1484013 and Learn pages multi-line, teams-calling-policy and powershell/module/microsoftteams/set-csteamscallingpolicy. No tab switch documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 58,
-      "where": "Scope: Platforms",
-      "type": "availability",
-      "claim": "The multi-line page marks mobile app support for alternate lines as coming soon.",
+      "where": "controls[1].ui; Governance controls: row 2; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Alternate lines are assigned in Teams admin center through Users > Manage users > user > Account > Assigned phone number > Assign alternate phone number.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "Coming soon. Mobile app support for alternate lines is planned for a future update.",
+      "quote": "From the Teams admin center, go to Users > Manage users. Select a user. From the user's Account tab, under Assigned phone number, select Assign alternate phone number.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Scope: Platforms",
-      "type": "record",
-      "claim": "Teams mobile is not listed for this change in the roadmap or notice.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Desktop\", \"Mac\", \"Web\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[0]; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No tenant or user-group admin UI setting or automation call is documented to turn the per-line Calls app tabs on or off separately.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"multi-line\" \"tabs\" \"policy\" disable Teams Calls app Set-CsTeamsCallingPolicy. Read multi-line, teams-calling-policy, MC1484013; searched Set-CsTeamsCallingPolicy reference for multi-line, history and tabs. No separate tabs switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Teams admin center > Users > Manage users > user > Account > Assigned phone number > Assign alternate phone number reaches the alternate-number assignment control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "From the Teams admin center, go to Users > Manage users. ... Select a user. ... From the user's Account tab, under Assigned phone number, select Assign alternate phone number.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[1].api; Governance controls table",
+      "where": "controls[1].api; Governance controls: row 2",
       "type": "command",
-      "claim": "Set-CsPhoneNumberAssignment -Identity user1@contoso.com -PhoneNumber '+14255551234' -PhoneNumberType CallingPlan -AssignmentCategory Alternate assigns an alternate Calling Plan line.",
+      "claim": "Set-CsPhoneNumberAssignment -Identity user1@contoso.com -PhoneNumber '+14255551234' -PhoneNumberType CallingPlan -AssignmentCategory Alternate assigns an alternate line using Teams PowerShell, not a tab toggle.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "Set-CsPhoneNumberAssignment -Identity user1@contoso.com -PhoneNumber '+14255551234' -PhoneNumberType CallingPlan -AssignmentCategory Alternate",
@@ -707,43 +674,21 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[1].note; Governance controls",
+      "n": 60,
+      "where": "controls[1].note; Governance controls: row 2 and accompanying prose",
       "type": "role",
-      "claim": "Teams Administrator is one of the roles permitted to configure multi-line.",
+      "claim": "Multi-line administration requires one of Teams Administrator, Teams Communications Administrator or Teams Telephony Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "Admin role: You must have one of the following roles: ... Teams Administrator",
+      "quote": "Admin role: You must have one of the following roles: Teams Administrator; Teams Communications Administrator; Teams Telephony Administrator",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
-      "where": "controls[1].note; Governance controls",
-      "type": "role",
-      "claim": "Teams Communications Administrator is one of the roles permitted to configure multi-line.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "Admin role: You must have one of the following roles: ... Teams Communications Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[1].note; Governance controls",
-      "type": "role",
-      "claim": "Teams Telephony Administrator is one of the roles permitted to configure multi-line.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "Admin role: You must have one of the following roles: ... Teams Telephony Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Teams PowerShell Module version 7.6.0 or later is required for updated alternate-line assignment functionality.",
+      "n": 61,
+      "where": "Governance controls: second paragraph after table",
+      "type": "command",
+      "claim": "Teams PowerShell Module version 7.6.0 or later is required for the updated Set-CsPhoneNumberAssignment cmdlets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "You must have Teams PowerShell Module version 7.6.0 or later to use the updated Set-CsPhoneNumberAssignment cmdlets.",
@@ -751,18 +696,7 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[1].governs and note; Governance controls",
-      "type": "applicability",
-      "claim": "The existing alternate-line assignment control determines who has alternate lines and thus eligibility, rather than separately enabling the new tabs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "Alternate lines can be configured in the Teams admin center or with PowerShell. ... Alternate lines can be assigned using Set-CsPhoneNumberAssignment cmdlet.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
+      "n": 62,
       "where": "Governance controls: last paragraph",
       "type": "behaviour",
       "claim": "Removing the primary line also removes all alternate lines from the user, so licence or number-assignment changes can affect which tabs appear.",
@@ -770,33 +704,22 @@
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "Removal of primary line also removes all alternate lines from the user. The primary line can be removed from the user by a system provisioning event such as license removal, phone number port-out",
       "severity": "minor",
-      "fix": "Replace the paragraph's first clause with 'System provisioning events that remove the primary line also remove all alternate lines from the user, according to the multi-line page'. This preserves the supported warning without suggesting a manual shortcut: the same page says 'You can't unassign a user's primary phone number while they still have alternate phone numbers assigned. You must remove all alternate phone numbers first, then remove the primary number.'"
+      "fix": "Replace the paragraph's first clause with 'System provisioning events that remove the primary line also remove all alternate lines from the user, according to the multi-line page'. Keep the remaining warning about licence or number-assignment changes. This avoids suggesting manual primary-number removal: https://learn.microsoft.com/microsoftteams/multi-line also says 'You can't unassign a user's primary phone number while they still have alternate phone numbers assigned. You must remove all alternate phone numbers first, then remove the primary number.'"
     },
     {
-      "n": 69,
-      "where": "Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Administrators can identify a user's assigned alternate lines from that user's Account tab in Teams admin center.",
+      "n": 63,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-11-03T00:14:11.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "From the Teams admin center, go to Users > Manage users. ... Select a user. ... From the user's Account tab, find the alternate phone number you want to configure under Assigned phone number section.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "front matter: cost; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "The low cost rating reflects known indirect communication, training and support work for the tabs, with no separate tabs price published.",
-      "status": "supported",
-      "source": "Message Center post MC1484013",
-      "quote": "Notify your help desk and support teams about the updated Calls app experience. ... Update internal documentation, training materials, and support content that references call history, voicemail, or recordings in the Teams Calls app.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-03T00:14:11\"",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-20T06:56:47.461Z",
+    "at": "2026-12-27T23:01:13.711Z",
     "summary": {
       "links": 3,
       "unreachable": 0,
@@ -867,6 +790,12 @@
     {
       "date": "2026-12-01",
       "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
+      "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

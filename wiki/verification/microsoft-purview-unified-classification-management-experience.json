@@ -3,7 +3,7 @@
   "roadmapId": 570844,
   "title": "Microsoft Purview: unified Classifiers page for sensitive information types and trainable classifiers",
   "status": "verified",
-  "date": "2026-12-20",
+  "date": "2026-12-27",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 82,
-    "confirmed": 82,
+    "claims": 89,
+    "confirmed": 89,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: the management capabilities, access roles, admin paths and PowerShell commands are supported by Microsoft documentation. It accurately distinguishes the roadmap's January target from the Message Center's March rollout and keeps the undocumented default and feature-specific licensing qualifications explicit.",
+  "summary": "The briefing passes: the management paths, PowerShell calls, access roles and product-level licensing are supported. It accurately reports the differing roadmap and Message Center dates and keeps the preview, default-state and feature-specific licensing uncertainties explicit.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The experience brings SITs, EDM, fingerprint SITs and trainable classifiers together.",
+      "claim": "The experience unifies SITs, EDM, fingerprint SITs and trainable classifiers in one place.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "The Unified Classification Management Experience unifies every classifier in Microsoft Purview—Sensitive Information Types (SITs), Exact Data Match (EDM), fingerprint SITs, and trainable classifiers",
+      "quote": "The Unified Classification Management Experience unifies every classifier in Microsoft Purview—Sensitive Information Types (SITs), Exact Data Match (EDM), fingerprint SITs, and trainable classifiers—into one place",
       "severity": null,
       "fix": null
     },
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes one place to discover, create, validate and manage classifiers.",
+      "claim": "The roadmap describes discovering classifiers in the unified experience.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "into one place to discover, create, validate, and manage classifiers.",
@@ -48,20 +48,42 @@
     },
     {
       "n": 3,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Classifiers page offers search to find classifiers.",
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The unified experience supports creating classifiers.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-classification-overview",
-      "quote": "Search and filtering help you find classifiers.",
+      "source": "roadmap record",
+      "quote": "into one place to discover, create, validate, and manage classifiers.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
       "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes validating classifiers in the unified experience.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "into one place to discover, create, validate, and manage classifiers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing; rationale: risk",
       "type": "behaviour",
-      "claim": "The Classifiers page offers filtering to find classifiers.",
+      "claim": "Classifiers is an administrator management page in the Microsoft Purview portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-classification-overview",
+      "quote": "Microsoft Purview classifiers help administrators identify sensitive content so they can protect and manage it. The Classifiers page brings classification types together in one experience where you can discover, create, inspect, and manage classifiers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The page provides search to find classifiers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-overview",
       "quote": "Search and filtering help you find classifiers.",
@@ -69,7 +91,18 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The page provides filtering to find classifiers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-classification-overview",
+      "quote": "Search and filtering help you find classifiers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "When creating a classifier, administrators can view how each classifier type works.",
@@ -80,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 9,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The Classified items count shows the number of items found with a particular classification.",
+      "claim": "The Classified items count reports how many items were found with a specific classification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-overview",
       "quote": "The Classified items count shows how many items were found with that specific classification.",
@@ -91,21 +124,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 10,
+      "where": "What's changing; Risk assessment; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The page shows how many policies use a classifier.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-classification-overview",
-      "quote": "You can also see how many policies use a classifier",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance",
-      "type": "behaviour",
-      "claim": "Administrators can inspect a classifier's policy dependencies before changing it.",
+      "claim": "Administrators can see how many policies use a classifier.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-overview",
       "quote": "You can also see how many policies use a classifier and inspect those dependencies before changing it.",
@@ -113,10 +135,21 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; Scope: Release phase",
+      "n": 11,
+      "where": "What's changing; Risk assessment; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Administrators can inspect classifier policy dependencies before changing a classifier.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-classification-overview",
+      "quote": "You can also see how many policies use a classifier and inspect those dependencies before changing it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope: Release phase; Risk assessment",
       "type": "availability",
-      "claim": "Microsoft Learn marks the new Classifiers experience as preview.",
+      "claim": "Microsoft Learn describes the new Classifiers experience as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-overview",
       "quote": "The new Classifiers experience in Microsoft Purview is in preview",
@@ -124,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 13,
       "where": "What's changing; Why it matters; Governance guidance; rationale: risk",
       "type": "behaviour",
       "claim": "The new experience is available alongside the existing classification experiences.",
@@ -135,8 +168,8 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 14,
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "Classifiers created in either experience are reflected in the other.",
       "status": "supported",
@@ -146,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: After rollout",
+      "n": 15,
+      "where": "What's changing; Risk assessment; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Classifier edits in either experience are reflected in the other.",
+      "claim": "Classifiers edited in either experience are reflected in the other.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-overview",
       "quote": "Classifiers you create, edit, or delete in either experience are reflected in the other.",
@@ -157,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 16,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Classifier deletions in either experience are reflected in the other.",
+      "claim": "Classifiers deleted in either experience are reflected in the other.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-overview",
       "quote": "Classifiers you create, edit, or delete in either experience are reflected in the other.",
@@ -168,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance: After rollout",
+      "n": 17,
+      "where": "What's changing; Risk assessment; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Features of the preview experience might change before general availability.",
+      "claim": "Features and functionality may change before general availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-overview",
       "quote": "Features and functionality in the new experience might change before general availability.",
@@ -179,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 18,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1486289 was updated on 30 November 2026.",
@@ -190,21 +223,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 19,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1486289 says Worldwide Public Preview rollout begins in early October 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1486289",
-      "quote": "Public Preview (Worldwide): We will begin rolling out on early October 2026",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1486289 says Worldwide Public Preview rollout is expected to complete by mid October 2026.",
+      "claim": "MC1486289 gives early October 2026 as the start of Worldwide Public Preview rollout.",
       "status": "supported",
       "source": "Message Center post MC1486289",
       "quote": "Public Preview (Worldwide): We will begin rolling out on early October 2026 and expect to complete by mid-October 2026.",
@@ -212,10 +234,21 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 20,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1486289 gives mid October 2026 as the expected completion of Worldwide Public Preview rollout.",
+      "status": "supported",
+      "source": "Message Center post MC1486289",
+      "quote": "Public Preview (Worldwide): We will begin rolling out on early October 2026 and expect to complete by mid-October 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "MC1486289 says Worldwide General Availability rollout begins in March 2027.",
+      "claim": "MC1486289 gives March 2027 as the start of Worldwide General Availability rollout.",
       "status": "supported",
       "source": "Message Center post MC1486289",
       "quote": "General Availability (Worldwide): We will begin rolling out March 2027 (previously mid-November 2026)",
@@ -223,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 22,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1486289 expects Worldwide General Availability rollout to complete by end of March 2027.",
@@ -234,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 23,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "The previous General Availability rollout start in MC1486289 was mid November 2026.",
+      "claim": "MC1486289 previously gave mid November 2026 as the General Availability rollout start.",
       "status": "supported",
       "source": "Message Center post MC1486289",
       "quote": "We will begin rolling out March 2027 (previously mid-November 2026)",
@@ -245,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 24,
       "where": "What's changing",
       "type": "record",
-      "claim": "The previous General Availability rollout completion in MC1486289 was late November 2026.",
+      "claim": "MC1486289 previously gave late November 2026 as the expected General Availability rollout completion.",
       "status": "supported",
       "source": "Message Center post MC1486289",
       "quote": "expect to complete by end of March 2027 (previously late November 2026).",
@@ -256,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 25,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -267,18 +300,7 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "front matter: targetDate; What's changing; Risk assessment: Change & support",
-      "type": "record",
-      "claim": "The roadmap target is January CY2027, earlier than the Message Center's March rollout.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
+      "n": 26,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is October CY2026.",
@@ -289,10 +311,21 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
+      "where": "front matter: targetDate; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The roadmap target date is January CY2027, earlier than the Message Center's March 2027 rollout.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "front matter: clouds; What's changing; Scope: Who and where",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and lists no other cloud.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and no other clouds.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -300,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 29,
       "where": "front matter: platforms; Scope: Who and where",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -311,120 +344,54 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "front matter: releasePhase; Scope: Release phase",
-      "type": "record",
-      "claim": "The roadmap lists General Availability as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: releasePhase; Scope: Release phase",
-      "type": "record",
-      "claim": "The roadmap lists Preview as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Sensitive information types are used in Microsoft Purview DLP policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
-      "quote": "Sensitive information types are used in\n- Microsoft Purview Data Loss Prevention policies",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 30,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Sensitive information types are used in sensitivity labels.",
+      "where": "front matter: releasePhase; Scope: Release phase",
+      "type": "record",
+      "claim": "The roadmap release phases include General Availability.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
-      "quote": "Sensitive information types are used in\n- Sensitivity labels",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Sensitive information types are used in retention labels.",
+      "where": "front matter: releasePhase; Scope: Release phase",
+      "type": "record",
+      "claim": "The roadmap release phases include Preview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
-      "quote": "Sensitive information types are used in\n- Retention labels",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Sensitive information types are used in insider risk management.",
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Purview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
-      "quote": "Sensitive information types are used in\n- Insider risk management",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Purview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Sensitive information types are used in communication compliance.",
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state is unknown: Microsoft has not stated what happens on arrival without administrator action.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
-      "quote": "Sensitive information types are used in\n- Communication compliance",
+      "source": null,
+      "quote": "Searched: Microsoft Purview unified Classifiers default automatic rollout; \"Classifiers\" \"experience\" \"default\". Read the classifiers overview, roadmap record and MC1486289; none specifies a default or required enablement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Sensitive information types are used in auto-labeling policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
-      "quote": "Sensitive information types are used in\n- Auto-labeling policies",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "default",
-      "claim": "Microsoft has not explicitly stated the experience's default on arrival or an administrator enablement requirement.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview new Classifiers unified classification management experience enable disable switch default opt in. Read classifiers overview, roadmap record and both supplied Message Center posts; none explicitly states a default or enablement requirement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "The sources do not say rollout itself changes existing classifier definitions without an administrator editing them.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview new Classifiers unified classification management experience enable disable switch default opt in. Read classifiers overview, roadmap record and MC1486289; documented synchronization concerns classifiers admins create, edit or delete.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "summary; Why it matters; Governance guidance: Before rollout",
+      "where": "summary; Why it matters; front matter: action",
       "type": "record",
-      "claim": "MC1486289 asks administrators to plan to review the unified experience when it becomes available.",
+      "claim": "MC1486289 asks administrators to plan to review the unified Classifiers experience when available.",
       "status": "supported",
       "source": "Message Center post MC1486289",
       "quote": "Plan to review the unified Classifiers experience in the Microsoft Purview portal when it becomes available.",
@@ -432,8 +399,129 @@
       "fix": null
     },
     {
+      "n": 35,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The sources do not say existing classifiers automatically change when the new experience arrives.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Purview new unified Classifiers experience default automatic rollout. Read the classifiers overview, roadmap record and MC1486289; they describe shared edits, not automatic modifications of existing definitions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Sensitive information types are used in DLP policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
+      "quote": "Sensitive information types are used in\n- Microsoft Purview Data Loss Prevention policies",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Sensitive information types are used in sensitivity labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
+      "quote": "Sensitive information types are used in\n- Microsoft Purview Data Loss Prevention policies\n- Sensitivity labels",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 38,
-      "where": "Risk assessment: Security & identity; Scope: Who can open it",
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Sensitive information types are used in retention labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
+      "quote": "Sensitive information types are used in\n- Microsoft Purview Data Loss Prevention policies\n- Sensitivity labels\n- Retention labels",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Sensitive information types are used in insider risk management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
+      "quote": "Sensitive information types are used in\n- Microsoft Purview Data Loss Prevention policies\n- Sensitivity labels\n- Retention labels\n- Insider risk management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Sensitive information types are used in communication compliance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
+      "quote": "Sensitive information types are used in\n- Microsoft Purview Data Loss Prevention policies\n- Sensitivity labels\n- Retention labels\n- Insider risk management\n- Communication compliance",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Sensitive information types are used in auto-labeling policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
+      "quote": "Sensitive information types are used in\n- Microsoft Purview Data Loss Prevention policies\n- Sensitivity labels\n- Retention labels\n- Insider risk management\n- Communication compliance\n- Auto-labeling policies",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Viewing item lists requires appropriate Data Explorer permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-classification-overview",
+      "quote": "Access to item lists and item contents requires the appropriate Data Explorer permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Viewing item contents requires appropriate Data Explorer permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-classification-overview",
+      "quote": "Access to item lists and item contents requires the appropriate Data Explorer permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Data Explorer item-access permissions are separate from access to the Classifiers page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-classification-overview",
+      "quote": "Access to item lists and item contents requires the appropriate Data Explorer permissions.\nAccess to the Classifiers page can come from a Microsoft Entra administrator role or a Microsoft Purview role group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Learn does not specify which roles can see the Classifiers page's counts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Purview Classifiers Classified items count roles permissions see counts. Read classifiers overview, Purview permissions and Data Explorer permissions; no passage assigns count visibility on the new page to particular roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Security & identity; Scope: Who can open it; controls[0].note",
       "type": "role",
       "claim": "The Microsoft Entra Global administrator role provides access to Classifiers.",
       "status": "supported",
@@ -443,8 +531,8 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Security & identity; Scope: Who can open it",
+      "n": 47,
+      "where": "Risk assessment: Security & identity; Scope: Who can open it; controls[0].note",
       "type": "role",
       "claim": "The Microsoft Entra Compliance administrator role provides access to Classifiers.",
       "status": "supported",
@@ -454,8 +542,8 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Security & identity; Scope: Who can open it",
+      "n": 48,
+      "where": "Risk assessment: Security & identity; Scope: Who can open it; controls[0].note",
       "type": "role",
       "claim": "The Microsoft Entra Security administrator role provides access to Classifiers.",
       "status": "supported",
@@ -465,8 +553,8 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Security & identity; Scope: Who can open it",
+      "n": 49,
+      "where": "Risk assessment: Security & identity; Scope: Who can open it; controls[0].note",
       "type": "role",
       "claim": "The Microsoft Entra Compliance data administrator role provides access to Classifiers.",
       "status": "supported",
@@ -476,8 +564,8 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Scope: Who can open it",
+      "n": 50,
+      "where": "Scope: Who can open it; Risk assessment: Security & identity; rationale: impact",
       "type": "role",
       "claim": "Information Protection Admin is an applicable Microsoft Purview role for Classifiers.",
       "status": "supported",
@@ -487,8 +575,8 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Scope: Who can open it",
+      "n": 51,
+      "where": "Scope: Who can open it; Risk assessment: Security & identity; rationale: impact",
       "type": "role",
       "claim": "Information Protection Analyst is an applicable Microsoft Purview role for Classifiers.",
       "status": "supported",
@@ -498,8 +586,8 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Scope: Who can open it",
+      "n": 52,
+      "where": "Scope: Who can open it; Risk assessment: Security & identity; rationale: impact",
       "type": "role",
       "claim": "Information Protection Investigator is an applicable Microsoft Purview role for Classifiers.",
       "status": "supported",
@@ -509,8 +597,8 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Scope: Who can open it",
+      "n": 53,
+      "where": "Scope: Who can open it; Risk assessment: Security & identity; rationale: impact",
       "type": "role",
       "claim": "Information Protection Reader is an applicable Microsoft Purview role for Classifiers.",
       "status": "supported",
@@ -520,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Scope: Who can open it",
+      "n": 54,
+      "where": "Scope: Who can open it; Risk assessment: Security & identity; rationale: impact",
       "type": "role",
-      "claim": "The Information Protection role group can assign access to Classifiers.",
+      "claim": "The Information Protection role group can be used to assign Classifiers access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-overview",
       "quote": "Applicable Microsoft Purview role groups\nUse the following role groups to assign access.\n- Information Protection",
@@ -531,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Scope: Who can open it",
+      "n": 55,
+      "where": "Scope: Who can open it; Risk assessment: Security & identity; rationale: impact",
       "type": "role",
-      "claim": "The Information Protection Admins role group can assign access to Classifiers.",
+      "claim": "The Information Protection Admins role group can be used to assign Classifiers access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-overview",
       "quote": "Applicable Microsoft Purview role groups\n- Information Protection\n- Information Protection Admins",
@@ -542,10 +630,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Scope: Who can open it",
+      "n": 56,
+      "where": "Scope: Who can open it; Risk assessment: Security & identity; rationale: impact",
       "type": "role",
-      "claim": "The Information Protection Analysts role group can assign access to Classifiers.",
+      "claim": "The Information Protection Analysts role group can be used to assign Classifiers access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-overview",
       "quote": "Applicable Microsoft Purview role groups\n- Information Protection\n- Information Protection Admins\n- Information Protection Analysts",
@@ -553,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Scope: Who can open it",
+      "n": 57,
+      "where": "Scope: Who can open it; Risk assessment: Security & identity; rationale: impact",
       "type": "role",
-      "claim": "The Information Protection Investigators role group can assign access to Classifiers.",
+      "claim": "The Information Protection Investigators role group can be used to assign Classifiers access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-overview",
       "quote": "Applicable Microsoft Purview role groups\n- Information Protection\n- Information Protection Admins\n- Information Protection Analysts\n- Information Protection Investigators",
@@ -564,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Scope: Who can open it",
+      "n": 58,
+      "where": "Scope: Who can open it; Risk assessment: Security & identity; rationale: impact",
       "type": "role",
-      "claim": "The Information Protection Readers role group can assign access to Classifiers.",
+      "claim": "The Information Protection Readers role group can be used to assign Classifiers access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-overview",
       "quote": "Applicable Microsoft Purview role groups\n- Information Protection\n- Information Protection Admins\n- Information Protection Analysts\n- Information Protection Investigators\n- Information Protection Readers",
@@ -575,7 +663,7 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 59,
       "where": "Risk assessment: Security & identity",
       "type": "role",
       "claim": "The applicable Purview role groups have different permissions.",
@@ -586,7 +674,7 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 60,
       "where": "Risk assessment: Security & identity",
       "type": "role",
       "claim": "Microsoft recommends least-privilege access to the Classifiers page.",
@@ -597,43 +685,10 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "Access to classified item lists requires appropriate Data Explorer permissions rather than simply page access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-classification-overview",
-      "quote": "The Classifiers page helps you manage classifiers. Use Data Explorer to review items with classification matches and see where those items are located. Access to item lists and item contents requires the appropriate Data Explorer permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "Access to classified item contents requires appropriate Data Explorer permissions rather than simply page access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-classification-overview",
-      "quote": "Access to item lists and item contents requires the appropriate Data Explorer permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "Learn does not explicitly identify which roles can see the Classified items counts.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview Classifiers Classified items count permissions roles visibility. Read classifiers overview and Permissions in the Microsoft Purview portal; page-access roles and Data Explorer permissions are given, but count visibility is not explicitly mapped to roles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
+      "n": 61,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Endpoint DLP classifies files against all tenant SITs, including custom SITs unused in any DLP policy.",
+      "claim": "Endpoint DLP classifies files against all SITs in the tenant, including custom SITs unused in DLP policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
       "quote": "Endpoint DLP classifies files based on all sensitive information types available in the tenant, including custom sensitive information types, regardless of their utilization in any DLP policies.",
@@ -641,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 62,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Poorly tuned SITs can cause excessive classification traffic.",
+      "claim": "Poorly tuned SITs that match many files can cause excessive classification traffic.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
       "quote": "This can cause excessive classification traffic if the sensitive information types aren't well tuned and end up matching many files.",
@@ -652,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 63,
       "where": "front matter: licensing.model; Cost and licensing",
       "type": "licensing",
-      "claim": "The Classifiers management screen uses the existing Purview entitlement, represented as included rather than a separately licensed new product.",
+      "claim": "The Classifiers management screen uses the existing Purview entitlement, so its licensing model is included.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "The per-user licensing model is the familiar Microsoft 365 E3/E5/A5/F5/G5 model. It remains unchanged. This licensing model enables you to apply Microsoft Purview controls and protections to Microsoft 365 and Windows/macOS endpoint-based assets.",
@@ -663,10 +718,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 64,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Purview documents the Microsoft 365 E3/E5/A5/F5/G5 per-user model for Microsoft 365 and Windows/macOS endpoint assets.",
+      "claim": "Purview's existing Microsoft 365 E3/E5/A5/F5/G5 per-user model covers Microsoft 365 and Windows/macOS endpoint assets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "The per-user licensing model is the familiar Microsoft 365 E3/E5/A5/F5/G5 model. It remains unchanged. This licensing model enables you to apply Microsoft Purview controls and protections to Microsoft 365 and Windows/macOS endpoint-based assets.",
@@ -674,32 +729,43 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 65,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Users assigned a Purview role for portal use require the appropriate license.",
+      "claim": "Users with a Purview role assigned for portal use require the appropriate licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Any user benefiting from the service requires a license.\nUsers with a Purview role assigned for use in the Microsoft Purview portal.",
+      "quote": "Any user benefiting from the service requires a license.\nFollowing are some examples of users benefiting from the service in Microsoft Purview; however, this list isn't exhaustive:\n- Users with a Purview role assigned for use in the Microsoft Purview portal.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
+      "n": 66,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "A license specific to the new Classifiers management page is not yet published.",
+      "claim": "A licence specific to the new Classifiers management page is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Purview Classifiers page unified classification management licensing license pricing meter. Read classifiers overview, Purview billing models and Purview service description; none names a license specific to the new management page.",
+      "quote": "Searched: Microsoft Purview unified Classifiers page licensing price meter license; \"Classifiers\" \"experience\" \"license\". Read classifiers overview, Purview billing models and service description; no separate licence for this management screen is stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 67,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Neither the roadmap record nor MC1486289 states a licence or a meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: licence, license, meter and pricing in the supplied roadmap record and MC1486289. Read both in full; neither states a licence requirement or billing meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Using credential scanning SITs requires an E5 license.",
+      "claim": "Credential scanning SITs require an E5 licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
       "quote": "E5 license is required to make use of credential scanning SITs.",
@@ -707,10 +773,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 69,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "The Classifiers overview lists Credentials among its classification types.",
+      "claim": "The Classifiers overview includes Credentials among classification types.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-overview",
       "quote": "Credentials\nCredential sensitive information types detect credentials in content.",
@@ -718,7 +784,7 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 70,
       "where": "Cost and licensing",
       "type": "behaviour",
       "claim": "The All credentials SIT groups individual credential types.",
@@ -729,131 +795,21 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "The roadmap and MC1486289 state no license or meter, and no separate management-page meter is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview Classifiers page unified classification management licensing license pricing meter. Read roadmap record, MC1486289, classifiers overview and Purview billing models; no management-page meter is named. Published scan meters concern other capabilities.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[0].ui; Governance controls: first row",
+      "n": 71,
+      "where": "Scope: Where it appears",
       "type": "admin-path",
-      "claim": "Role membership is managed in Purview via Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Go to Settings > Roles and scopes\nSelect Role groups.\nOn Role groups for Microsoft Purview solutions, select a Microsoft Purview role group you want to add users to. Select Edit on the control bar.\nOn Edit members of the role group, select Choose users or Choose groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[0].api; Governance controls: first row",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds the user to a Purview management role group using Security & Compliance PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember?view=exchange-ps",
-      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group.\n-Identity: Applicable: Security & Compliance\n-Member: Applicable: Security & Compliance\nUser ID or user principal name (UPN)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[0].note; Governance controls: first row",
-      "type": "role",
-      "claim": "The documented procedure for changing Purview role groups requires an account assigned Role management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Sign in to the Microsoft Purview portal by using credentials for an admin account assigned the Role management role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[0].note; Governance controls: first row",
-      "type": "applicability",
-      "claim": "The role-group membership operation is distinct from managing Microsoft Entra role assignments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "To manage members of a Microsoft Entra role, select Manage members in Microsoft Entra ID. This choice redirects you to the Azure management portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[1].ui; Governance guidance: At rollout; Governance controls: second row",
-      "type": "admin-path",
-      "claim": "The Classifiers page is reachable in the Microsoft Purview portal under Information Protection > Classifiers.",
+      "claim": "Classifiers is accessible under Information Protection, Data Loss Prevention or DSPM in the Purview portal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-overview",
       "quote": "In the Microsoft Purview portal, you can access Classifiers under Information Protection, Data Loss Prevention, or DSPM (Data Security Posture Management).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "controls[1].api; Governance guidance: Before rollout; Governance controls: second row",
-      "type": "command",
-      "claim": "Get-DlpSensitiveInformationType -IncludeDetails is a Security & Compliance PowerShell call for listing the organization's sensitive information types.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-dlpsensitiveinformationtype?view=exchange-ps",
-      "quote": "This cmdlet is available only in Security & Compliance PowerShell.\nUse the Get-DlpSensitiveInformationType cmdlet to list the sensitive information types that are defined for your organization\nGet-DlpSensitiveInformationType\n    [-IncludeDetails]",
       "severity": null,
       "fix": null
     },
     {
       "n": 72,
-      "where": "controls[1].note; Governance controls",
-      "type": "command",
-      "claim": "The SIT listing cmdlet reads sensitive information types rather than switching the new experience on or off.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-dlpsensitiveinformationtype?view=exchange-ps",
-      "quote": "Use the Get-DlpSensitiveInformationType cmdlet to list the sensitive information types that are defined for your organization in the Microsoft Purview compliance portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "controls[2].ui; controls[2].api; Governance controls: third row; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not document a tenant-wide UI or automation switch specifically enabling or disabling the new Classifiers experience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview new Classifiers unified classification management experience enable disable switch default opt in; Microsoft Purview unified Classifiers experience PowerShell enable disable Set classification experience. Read classifiers overview and both cited cmdlet references.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Scope: Where it appears",
-      "type": "admin-path",
-      "claim": "Classifiers is reachable under Data Loss Prevention in the Purview portal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-classification-overview",
-      "quote": "In the Microsoft Purview portal, you can access Classifiers under Information Protection, Data Loss Prevention, or DSPM (Data Security Posture Management).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Scope: Where it appears",
-      "type": "admin-path",
-      "claim": "Classifiers is reachable under DSPM, meaning Data Security Posture Management, in the Purview portal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-classification-overview",
-      "quote": "In the Microsoft Purview portal, you can access Classifiers under Information Protection, Data Loss Prevention, or DSPM (Data Security Posture Management).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
       "where": "Scope: Where it appears; Open questions",
       "type": "record",
-      "claim": "MC1481315 expects retirement of DSPM classic and DSPM for AI classic to complete by end of January 2027.",
+      "claim": "MC1481315 says DSPM classic and DSPM for AI classic retirement is expected to complete by end of January 2027.",
       "status": "supported",
       "source": "Message Center post MC1481315",
       "quote": "Microsoft is retiring the Microsoft Purview Data Security Posture Management (DSPM) classic and DSPM for AI classic experiences. Retirement will be completed by end of January 2027.",
@@ -861,10 +817,10 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 73,
       "where": "Scope: Where it appears",
       "type": "record",
-      "claim": "MC1481315 previously gave March for retirement completion.",
+      "claim": "MC1481315 describes the previous retirement timing as March.",
       "status": "supported",
       "source": "Message Center post MC1481315",
       "quote": "Retirement (Worldwide, GCC, GCC High, and DoD): Expected to complete by end of January 2027 (previously March)",
@@ -872,32 +828,43 @@
       "fix": null
     },
     {
-      "n": 78,
+      "n": 74,
       "where": "Scope: Where it appears",
       "type": "absence",
       "claim": "MC1481315 does not mention the Classifiers page.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Classifiers in the complete supplied MC1481315 text, read in this run. The post concerns retirement and transition of DSPM classic experiences and contains no mention of Classifiers.",
+      "quote": "Searched: Classifiers and classification management in supplied Message Center post MC1481315. Read the full post; it discusses DSPM retirement and migration without mentioning Classifiers.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
+      "n": 75,
       "where": "Governance guidance: Before rollout",
       "type": "record",
-      "claim": "MC1486289 recommends using the product tour and teaching bubbles to learn the experience.",
+      "claim": "MC1486289 asks administrators to use the product tour to learn the experience.",
       "status": "supported",
       "source": "Message Center post MC1486289",
-      "quote": "Use the product tour and teaching bubbles to learn about the experience, then explore search, filters, and classifier details to find and understand the classifiers your organization uses.",
+      "quote": "Use the product tour and teaching bubbles to learn about the experience",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
+      "n": 76,
       "where": "Governance guidance: Before rollout",
       "type": "record",
-      "claim": "MC1486289 recommends creation guidance to choose between SITs, EDM, trainable classifiers and document fingerprinting.",
+      "claim": "MC1486289 asks administrators to use teaching bubbles to learn the experience.",
+      "status": "supported",
+      "source": "Message Center post MC1486289",
+      "quote": "Use the product tour and teaching bubbles to learn about the experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "MC1486289 asks administrators to use creation guidance to choose between SITs, EDM, trainable classifiers and fingerprinting.",
       "status": "supported",
       "source": "Message Center post MC1486289",
       "quote": "When creating a classifier, use the guidance in the creation experience to choose between sensitive information types (SITs), Exact Data Match (EDM), trainable classifiers, and document fingerprinting based on your scenario.",
@@ -905,10 +872,109 @@
       "fix": null
     },
     {
+      "n": 78,
+      "where": "controls[0].ui; Governance controls: row 1",
+      "type": "admin-path",
+      "claim": "Purview role-group membership is reached through Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Go to Settings > Roles and scopes\nSelect Role groups.\nOn Role groups for Microsoft Purview solutions, select a Microsoft Purview role group you want to add users to. Select Edit on the control bar.\nOn Edit members of the role group, select Choose users or Choose groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[0].api; Governance controls: row 1",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to a Purview management role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember?view=exchange-ps",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group.\nThe Identity parameter specifies the role group to add a member to.\nThe Member parameter specifies who you want to add to the role group.\nUser ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "controls[0].note; Governance controls: row 1",
+      "type": "role",
+      "claim": "The Role management role permits changing Purview role groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Sign in to the Microsoft Purview portal by using credentials for an admin account assigned the Role management role.\nThe Role Management role allows users to view, create, and modify role groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 81,
+      "where": "controls[0].note; Governance controls: row 1",
+      "type": "command",
+      "claim": "The membership cmdlet operates on management role groups in Security & Compliance PowerShell, not Microsoft Entra role assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember?view=exchange-ps",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group.\nApplicable: Exchange Server 2010, Exchange Server 2013, Exchange Server 2016, Exchange Server 2019, Exchange Server SE, Exchange Online, Security & Compliance, Built-in security add-on for on-premises mailboxes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[1].ui; Governance controls: row 2; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Information Protection > Classifiers in the Microsoft Purview portal reaches the classifier management page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-classification-overview",
+      "quote": "In the Microsoft Purview portal, you can access Classifiers under Information Protection, Data Loss Prevention, or DSPM (Data Security Posture Management).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "controls[1].api; Governance controls: row 2; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-DlpSensitiveInformationType -IncludeDetails is a documented command to list the organization's sensitive information types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-dlpsensitiveinformationtype?view=exchange-ps",
+      "quote": "Use the Get-DlpSensitiveInformationType cmdlet to list the sensitive information types that are defined for your organization in the Microsoft Purview compliance portal.\nGet-DlpSensitiveInformationType\n    [-IncludeDetails]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "controls[1].note; Governance controls: row 2",
+      "type": "command",
+      "claim": "Get-DlpSensitiveInformationType is available in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-dlpsensitiveinformationtype?view=exchange-ps",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "The SIT listing cmdlet reads sensitive information types; it is not an enablement switch for the new experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-dlpsensitiveinformationtype?view=exchange-ps",
+      "quote": "Use the Get-DlpSensitiveInformationType cmdlet to list the sensitive information types that are defined for your organization in the Microsoft Purview compliance portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "controls[2]; Governance controls: row 3; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "No separate tenant-wide UI or API switch for enabling or disabling the new Classifiers experience is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Purview new unified Classifiers experience enable disable tenant switch PowerShell; \"Classifiers\" \"experience\" \"enable\". Read classifiers overview, Purview permissions, relevant cmdlet references, roadmap and MC1486289; no experience switch was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
       "where": "Governance controls",
       "type": "record",
-      "claim": "MC1486289 says the change includes or affects admin controls and directs administrators to documentation or admin-center controls for group-based support.",
+      "claim": "MC1486289's group-membership compliance answer mentions admin controls and directs readers to documentation without naming a setting.",
       "status": "supported",
       "source": "Message Center post MC1486289",
       "quote": "Yes. The feature includes or affects admin controls, policies, permissions, roles, authentication, or management settings as described in this message. Review the linked documentation or admin center controls for group-based configuration support.",
@@ -916,19 +982,30 @@
       "fix": null
     },
     {
-      "n": 82,
-      "where": "Governance controls",
+      "n": 88,
+      "where": "rationale: cost",
       "type": "absence",
-      "claim": "The roadmap and MC1486289 do not name a separate switch or setting for the new experience.",
+      "claim": "The Classifiers overview itself names no licence requirement for the new management experience.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Purview new Classifiers unified classification management experience enable disable switch default opt in. Read the complete roadmap description and MC1486289; neither names a switch, and the compliance answer refers generically to documentation and controls.",
+      "quote": "Searched: \"Classifiers\" \"experience\" \"license\". Read https://learn.microsoft.com/purview/data-classification-overview in full; it describes classification types, preview, Data Explorer and access permissions but states no licence for the management page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to the new Classifiers management page is published in the checked sources.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Purview unified Classifiers page licensing price meter license. Read classifiers overview, billing models, service description, roadmap and MC1486289; meters cover separate capabilities, not management of this page.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-20T09:04:42.222Z",
+    "at": "2026-12-27T23:01:06.361Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -1069,6 +1146,12 @@
     },
     {
       "date": "2026-12-02",
+      "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
       "status": "verified",
       "version": 4,
       "model": "gpt-6.1-sol"

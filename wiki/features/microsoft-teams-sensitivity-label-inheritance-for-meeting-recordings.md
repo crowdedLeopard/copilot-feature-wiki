@@ -99,15 +99,17 @@ changes:
     note: "Added the Purview portal route for MP4 label support (enable only; disabling needs PowerShell), corrected the label policy path to edit an existing policy, and updated the preview status: Learn no longer marks the setting preview."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0

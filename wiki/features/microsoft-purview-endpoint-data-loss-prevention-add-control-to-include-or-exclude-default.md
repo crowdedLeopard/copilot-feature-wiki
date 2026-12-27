@@ -34,6 +34,9 @@ sources:
   - title: "Get started with endpoint data loss prevention"
     url: "https://learn.microsoft.com/purview/endpoint-dlp-getting-started"
     kind: "learn"
+  - title: "Roles and role groups in Microsoft Defender for Office 365 and Microsoft Purview"
+    url: "https://learn.microsoft.com/defender-office-365/scc-permissions"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 560057"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=560057"
     kind: "roadmap"
@@ -58,7 +61,7 @@ controls:
     note: "Described on the roadmap only. Learn documents a toggle for recommended macOS exclusions but none for Windows."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-30"
+updated: "2026-12-27"
 roadmapModified: "2026-07-14T22:41:38"
 changes:
   - date: "2026-11-23"
@@ -79,19 +82,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 45 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-27"
+    note: "Correction after the independent check: Scope now names the Information Protection Admin role, which can manage endpoint DLP settings, and the PowerShell open question no longer asks which role is needed."
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-27"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
+  claims: 52
+  confirmed: 51
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "01102beb32ad0051809b22485c687317"
+  attempts: 0
+  hash: "894a3a2d123941af0d02d4eae3af72e6"
 ---
 
 ## What's changing
@@ -134,7 +141,7 @@ No licence, meter or charge specific to this control is published at the time of
 
 The roadmap item covers Microsoft Purview Endpoint DLP on Windows, with the record listing Worldwide (Standard Multi-Tenant) as the only cloud, platform Web, and release phases General Availability and Preview. Learn documents Windows exclusion paths for Windows 10 and Windows 11 devices.
 
-Endpoint DLP settings apply to all DLP policies for devices, according to Learn, so the control would apply tenant-wide rather than to a single policy. Devices must be onboarded to Endpoint DLP for any of this to matter. Which roles can change the new control is not yet published.
+Endpoint DLP settings apply to all DLP policies for devices, according to Learn, so the control would apply tenant-wide rather than to a single policy. Devices must be onboarded to Endpoint DLP for any of this to matter. The [Information Protection Admin](https://learn.microsoft.com/defender-office-365/scc-permissions) role can manage endpoint DLP settings.
 
 ## Governance guidance
 
@@ -172,7 +179,7 @@ The Set-PolicyConfig reference lists `PathExclusion` example values. The referen
 - Is the Microsoft-managed list of default Windows file path exclusions included or excluded until an administrator chooses? Watch the Learn page Configure endpoint data loss prevention settings and Message center.
 - Which paths does the Microsoft-managed list contain, and how does an administrator see it? The Learn page lists only two default Windows paths today.
 - Does Microsoft change the list over time without administrator action, and how are changes announced?
-- Will the control be available through Security & Compliance PowerShell, and which role is needed to change it?
+- Will the control be available through Security & Compliance PowerShell?
 - The August CY2026 target has passed with the item still In development: what is the current availability date?
 
 <!-- rationale
@@ -181,8 +188,8 @@ cost: Low. The only cost the sources show is admin time to review exclusions; En
 impact: Low. This is an Endpoint DLP setting that DLP and security administrators configure; end users would only notice a change in which files DLP audits or restricts.
 -->
 
-<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope; Open questions / absence: Which roles can change the new Endpoint DLP control is not yet published. | Found: Information Protection Admin | Create, edit, and delete DLP policies, sensitivity labels and their policies, and all classifier types. Manage endpoint DLP settings and simulation mode for auto-labeling policies. | Fix: Replace 'Which roles can change the new control is not yet published.' with 'The Information Protection Admin role can manage endpoint DLP settings.' Cite https://learn.microsoft.com/defender-office-365/scc-permissions. Remove 'and which role is needed to change it' from the PowerShell open question; the documented role's reach already covers endpoint DLP settings. | Source: https://learn.microsoft.com/defender-office-365/scc-permissions
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist directs readers to check audit activity in Activity explorer, but the controls table has no row for that monitoring surface. | Found: Test with a file in a path from the managed list and confirm in activity explorer whether activity is audited. The table contains only administrator-entered Windows exclusions and the new managed-list inclusion/exclusion control. | Fix: Replace the After rollout bullet with: "Test with a file in a path from the managed list and confirm whether activity is audited." This removes the unmatched named monitoring surface without adding a control row.
 -->

@@ -83,15 +83,17 @@ changes:
     note: "Corrected licensing: added that users also need a Teams licence and that Teams admins need Teams Premium to access the dashboard; removed the archive checklist item and reworded the external domains review step."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-20"
+  status: "verified-with-gaps"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -185,4 +187,10 @@ The Collaboration activity reports are a view, not a policy: Learn describes lic
 risk: Low. The feature is a set of admin reports; Learn says user names in the report cards are hidden by default, so exposure rests on an org-wide report setting.
 cost: Medium. Learn's page for the existing feature requires a Teams Premium licence for each user you want insights about; a GCC-specific licence statement is not yet published.
 impact: Low. Teams admins who read the reports notice it; the roadmap describes insights for admins, not a change for end users.
+-->
+
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].ui; Governance controls; Governance guidance: Before rollout / admin-path: The privacy setting is at Microsoft 365 admin center > Settings > Org Settings > Services > Reports > Conceal user, group, and site names in all reports. | Found: Select Settings. ... Select Org Settings. ... On the Services tab, select Reports. ... Conceal user, group, and site names in all reports | Fix: Keep the cited path. Add to controls[1].note: 'The Microsoft Teams analytics and reporting page instead labels the option "Display concealed user, group, and site names in all reports".' Cite https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference, whose 'Make the user specific data anonymous' section gives that alternative label. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports
 -->

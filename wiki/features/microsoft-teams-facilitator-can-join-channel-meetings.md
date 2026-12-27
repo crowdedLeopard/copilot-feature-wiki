@@ -104,10 +104,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -214,7 +216,7 @@ cost: Low. The Facilitator page says Facilitator is included with a Microsoft Co
 impact: Medium. Licensed users in organisations that have enabled Facilitator can add it to channel meetings; everyone in those meetings sees its responses and notes.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Why it matters / behaviour: Private scheduled meetings have specific named invitees, unlike channel meetings visible to the channel. | Found: Private meetings - Meetings that individual users schedule with specific people. Channel meetings - Meetings that are visible to everyone in a channel. | Fix: Add 'Plan for Teams meetings' at https://learn.microsoft.com/microsoftteams/plan-meetings to sources for the comparison with scheduled meetings with named invitees. | Source: https://learn.microsoft.com/microsoftteams/plan-meetings

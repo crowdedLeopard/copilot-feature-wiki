@@ -14,7 +14,7 @@ previewDate: null
 risk: "medium"
 cost: "variable"
 impact: "low"
-defaultState: "unknown"
+defaultState: "admin-opt-in"
 action: "act-now"
 licensing:
   model: "consumption"
@@ -62,7 +62,7 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember"
     kind: "learn"
 videos: []
-related: ["microsoft-purview-insider-risk-management-pay-as-you-go-model-for-other-generative-ai-apps","insider-risk-management","microsoft-purview-insider-risk-management-ai-app-selection-for-generative-ai-apps-indicato","microsoft-purview-compliance-portal-insider-risk-management-generative-ai-apps-activities","microsoft-purview-data-lifecycle-management-dlm-meter-change"]
+related: ["microsoft-purview-insider-risk-management-pay-as-you-go-model-for-other-generative-ai-apps","insider-risk-management","microsoft-purview-insider-risk-management-ai-app-selection-for-generative-ai-apps-indicato","microsoft-purview-compliance-portal-insider-risk-management-generative-ai-apps-activities"]
 controls:
   - governs: "Whether the Other AI applications indicator is used in all Insider Risk Management policies"
     scope: "tenant"
@@ -114,7 +114,7 @@ controls:
     note: "The Insider Risk Management Admins role group can also configure policies and settings."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-27"
 roadmapModified: "2026-04-09T23:15:51"
 changes:
   - date: "2026-11-29"
@@ -129,19 +129,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 80 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-27"
+    note: "Corrected the default state to admin opt-in: Learn says the Other AI applications indicator needs pay-as-you-go billing enabled before it can be used."
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-27"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 79
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "9be0967c7ba38b4c98512b71961a60e9"
+  contradicted: 0
+  attempts: 0
+  hash: "94a2e28ae66c3f48b94bf9aba47faec9"
 ---
 
 ## What's changing
@@ -242,10 +246,4 @@ Policy indicators chosen in settings apply to all insider risk policies and cann
 risk: Medium. Learn says that to use the Other AI applications indicator you must enable pay-as-you-go billing, so a tenant either takes on Azure spend that the Usage center lists as not pausable for Insider Risk Management, or loses that signal.
 cost: Variable. Insider Risk Management's generative AI indicators for non-Microsoft 365 locations are metered in data security processing units, measured daily and billed to a linked Azure subscription.
 impact: Low. Insider Risk Management administrators, analysts and whoever owns the Azure subscription notice; end users see no change from a billing move.
--->
-
-<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState / default: The default state is unknown. | Found: To use this indicator, enable pay-as-you-go billing in your organization. | Fix: Set defaultState to "admin-opt-in": using this indicator requires administrative enablement of pay-as-you-go billing. The cited subscription-enablement procedure permits only a Global Administrator to enable it. Retain the narrower open question about existing policy state and precise scoring behaviour. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
 -->

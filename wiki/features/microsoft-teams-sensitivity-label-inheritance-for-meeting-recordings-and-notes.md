@@ -102,15 +102,17 @@ changes:
     note: "Removed the description of Apply meeting label to artifacts as a preview setting, and added the Microsoft Purview portal path (Settings > Information Protection > MP4 video file support) for turning on MP4 label support."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
   contradicted: 0
   attempts: 0

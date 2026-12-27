@@ -67,15 +67,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -183,9 +185,10 @@ cost: Low. The only cost the sources show is admin time for help desk, training 
 impact: Medium. Only Teams Phone users with multi-line calling and several assigned numbers see the new layout, but it changes where they find call history, voicemail and recordings.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: clouds; What's changing; Scope: Clouds / record: The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD. | Found: "clouds": [ "Worldwide (Standard Multi-Tenant)", "GCC", "GCC High", "DoD" ] | Fix: Keep the roadmap cloud list. Add to Scope: 'The Teams Calling features page separately lists Multi-line for users as not yet available in GCC High and DoD, which differs from the roadmap and MC1484013.' Cite https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system#availability-in-gcc-high-and-dod-clouds, which states 'The following capabilities aren't yet available in GCC High and DoD Clouds' and lists 'Private Line and Multi-line for users'.
-- [supported, minor] Governance controls: last paragraph / behaviour: Removing the primary line also removes all alternate lines from the user, so licence or number-assignment changes can affect which tabs appear. | Found: Removal of primary line also removes all alternate lines from the user. The primary line can be removed from the user by a system provisioning event such as license removal, phone number port-out | Fix: Replace the paragraph's first clause with 'System provisioning events that remove the primary line also remove all alternate lines from the user, according to the multi-line page'. This preserves the supported warning without suggesting a manual shortcut: the same page says 'You can't unassign a user's primary phone number while they still have alternate phone numbers assigned. You must remove all alternate phone numbers first, then remove the primary number.' | Source: https://learn.microsoft.com/microsoftteams/multi-line
+- [supported, minor] front matter: clouds; What's changing; Scope: Clouds / record: The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD. | Found: "clouds": ["Worldwide (Standard Multi-Tenant)", "GCC", "GCC High", "DoD"] | Fix: Keep the roadmap cloud list. Add to Scope: 'The Teams Calling features page separately lists Multi-line for users as not yet available in GCC High and DoD, which differs from the roadmap and MC1484013.' Cite https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system#availability-in-gcc-high-and-dod-clouds: 'The following capabilities aren't yet available in GCC High and DoD Clouds' includes 'Private Line and Multi-line for users'.
+- [supported, minor] Scope: Platforms / availability: The multi-line page says mobile support for alternate lines is coming soon. | Found: Coming soon. Mobile app support for alternate lines is planned for a future update. | Fix: Keep the statement attributed to the multi-line page. Append: 'The Teams admin release notes dated 12 August 2026 separately describe Multi-line Calling on Teams Mobile as enabling calls using multiple assigned numbers, which differs from that page; this does not add mobile to the platforms listed for these new tabs.' Cite https://learn.microsoft.com/officeupdates/teams-admin#august-12,-2026, which says 'This feature enables you to make and receive calls using multiple assigned phone numbers directly from your mobile device'. | Source: https://learn.microsoft.com/microsoftteams/multi-line
+- [supported, minor] Governance controls: last paragraph / behaviour: Removing the primary line also removes all alternate lines from the user, so licence or number-assignment changes can affect which tabs appear. | Found: Removal of primary line also removes all alternate lines from the user. The primary line can be removed from the user by a system provisioning event such as license removal, phone number port-out | Fix: Replace the paragraph's first clause with 'System provisioning events that remove the primary line also remove all alternate lines from the user, according to the multi-line page'. Keep the remaining warning about licence or number-assignment changes. This avoids suggesting manual primary-number removal: https://learn.microsoft.com/microsoftteams/multi-line also says 'You can't unassign a user's primary phone number while they still have alternate phone numbers assigned. You must remove all alternate phone numbers first, then remove the primary number.' | Source: https://learn.microsoft.com/microsoftteams/multi-line
 -->

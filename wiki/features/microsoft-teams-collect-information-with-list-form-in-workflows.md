@@ -104,15 +104,17 @@ changes:
     note: "Correction: removed the outdated preview label from the SharePoint When a form is submitted operation, noted that before unified app management the Workflows app is allowed or blocked in both admin centres, and completed the data policy path."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 90
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -217,8 +219,8 @@ cost: Low. The only cost the sources show is admin time to communicate and revie
 impact: Medium. Users who can create workflows in Teams see a new trigger and can start collecting form responses in SharePoint lists, which may create new lists and sites.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Cost and licensing; Governance controls / behaviour: The SharePoint connector reference documents When a form is submitted, operation GetOnNewItemsFromForm, for list forms. | Found: When a form is submitted ... Operation ID: ... GetOnNewItemsFromForm ... This operation triggers a flow when a list, document generation, or file upload form is submitted. | Fix: After the operation reference, add: 'The SharePoint connector reference does not label this operation preview, although the Azure Connectors SDK reference still calls the equivalent trigger "When a form is submitted (preview)".' Cite https://learn.microsoft.com/dotnet/api/azure.connectors.sdk.sharepointonline.models.sharepointonlineonnewitemsfromformtriggerpayload?view=azure-dotnet. That page states: 'Typed trigger payload for the OnNewItemsFromForm trigger (SharePointOnline "When a form is submitted (preview)", operationId: GetOnNewItemsFromForm).' Keep the roadmap status Launched. | Source: https://learn.microsoft.com/connectors/sharepointonline/
+- [supported, minor] What's changing; Cost and licensing; Governance controls / behaviour: The SharePoint connector reference documents the equivalent When a form is submitted trigger, operation GetOnNewItemsFromForm. | Found: When a form is submitted ... Operation ID: GetOnNewItemsFromForm ... This operation triggers a flow when a list, document generation, or file upload form is submitted. | Fix: After the operation reference, add: 'The SharePoint connector reference does not label this operation preview, although the Azure Connectors SDK reference still calls the equivalent trigger "When a form is submitted (preview)".' Cite https://learn.microsoft.com/dotnet/api/azure.connectors.sdk.sharepointonline.models.sharepointonlineonnewitemsfromformtriggerpayload?view=azure-dotnet, which says 'Typed trigger payload for the OnNewItemsFromForm trigger (SharePointOnline "When a form is submitted (preview)", operationId: GetOnNewItemsFromForm).' Keep the roadmap status Launched. | Source: https://learn.microsoft.com/connectors/sharepointonline/
 -->

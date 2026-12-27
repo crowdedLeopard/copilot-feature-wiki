@@ -106,15 +106,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
+  claims: 66
+  confirmed: 65
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -214,8 +216,9 @@ cost: Low. Teams is part of many Microsoft 365 licences and no card-specific lic
 impact: Medium. Teams users on Desktop and Mac who share or receive app and agent links in chats see the new card and its Add action; admins see more install activity and app requests.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks administrators to review and decide app requests, but the controls table has no request-management row. | Found: Review requests users send for apps that are not available to them, and decide each in the Teams admin center. Controls rows cover app allow/block, app availability, and optional connected experiences, not reviewing requests. | Fix: Remove the After rollout bullet 'Review requests users send for apps that are not available to them, and decide each in the Teams admin center.' The requested request-review workflow has no corresponding row; do not add a new row as part of this correction.
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Microsoft 365 Apps admin center route goes through Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Allow the use of additional optional connected experiences in Office. | Found: On the Policy configurations page, select Create. On the Start with the basics page, enter a name (required) and a description (optional), then select Next. On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups | Fix: Replace controls[2].ui.path and the matching table route with 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of additional optional connected experiences in Office'. The omitted page only collects a name and description. The existing Cloud Policy overview source documents it; the current privacy docs link supports the final policy setting. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks administrators to review and decide app requests, but the controls table has no request-management row. | Found: Review requests users send for apps that are not available to them, and decide each in the Teams admin center. The table covers app allow/block, app availability and optional connected experiences, not reviewing requests. | Fix: Remove the After rollout bullet 'Review requests users send for apps that are not available to them, and decide each in the Teams admin center.' Do not add a new control row as part of this correction.
 -->

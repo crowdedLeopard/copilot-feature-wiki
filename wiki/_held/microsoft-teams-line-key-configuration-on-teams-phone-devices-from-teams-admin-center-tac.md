@@ -84,18 +84,20 @@ changes:
     note: "Corrected the summary to say admin-assigned line keys appear once a profile is applied, removed an unsupported sign-in statement, and reworded the app version check to the documented Teams admin center path."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 79 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-20"
+  status: "held"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 65
+  claims: 79
+  confirmed: 77
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "b6b74878b3492985b8ce94f145f8d710"
 ---
 
@@ -188,8 +190,12 @@ cost: Low. Microsoft Learn ties the feature to licences the phones already need 
 impact: Low. Only users of Teams-certified desk phones on supported software notice, and only on phones where an admin applies line keys.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance guidance: At rollout / admin-path: The checklist gives the device route to Allow admin override starting at Calling > Line Keys settings. | Found: On the phone, open Device Settings. Open Admin Settings. Open Calling > Line Keys settings. Turn on Allow admin override. | Fix: Replace the At rollout bullet with: 'Check Allow admin override is on for target phones under Device Settings > Admin Settings > Calling > Line Keys settings > Allow admin override.' This is the full route documented at https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/line-keys-issues-teams-phones. | Source: https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/line-keys-issues-teams-phones
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing / behaviour: A phone sidecar is an expansion module. | Found: Your phone sidecar (expansion module) shows the normal boot screen during startup. | Fix: Add https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/phone-sidecar-screen-black to sources for the sidecar expansion-module definition, or remove the parenthetical '(key expansion modules)'. | Source: https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/phone-sidecar-screen-black#summary
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The line-key configuration route is Teams admin center > Teams Devices > Phones > Configuration Profile > Add Profile > Line Keys > Configure line keys. | Found: Go to Teams Devices > Phones > Configuration Profile > Add Profile. Scroll to the Line Keys section. Toggle Configure line keys to ON. | Fix: Keep the cited line-key path. Add to controls[0].note: 'The Manage Teams phones guide uses Teams Devices > Phone > Configuration profiles > Add for profile creation.' Reference https://learn.microsoft.com/microsoftteams/phones/manage-teams-phones for this documented label difference. | Source: https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac
 - [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist's software-version check has no corresponding control row. | Found: Checklist: Check Teams admin center > Teams Devices > Phones > phone, then Software type > Teams > Current version. Table: only line key configuration, profile assignment and Allow admin override. | Fix: Remove the Before rollout bullet beginning 'Check Teams admin center > Teams Devices > Phones > phone'; the software prerequisite already remains in Scope. Do not add a control row.
 -->

@@ -88,15 +88,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 56
+  claims: 67
+  confirmed: 65
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -191,11 +193,10 @@ cost: Low. It works only for meetings that already carry a label, which the Purv
 impact: Low. The change is admin-opt-in and affects Loop notes from labelled meetings in the policy's scope.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing; Scope; controls[0].note; Governance guidance; Open questions / behaviour: Learn still marked Apply meeting label to artifacts as preview in November 2026. | Found: Searched: "Apply meeting label to artifacts" "preview"; "Apply meeting label to artifacts" "Generally available". Read meetings page and Purview What's new May 2026 excerpt: May preview is stated, but November status is not established; current meetings page has no preview marker. | Fix: Remove the sentence claiming Learn still marked the setting as preview in November 2026, the 'Preview on Learn' row note and the current-preview statement in Scope. Replace 'Review the setting when Learn removes the preview label, in case its behaviour or licensing changes' with 'Review the setting for changes to its documented behaviour or licensing'. Remove 'when it leaves preview' from the licensing question; do not infer a new availability date.
+- [unsupported, major] What's changing; Scope; controls[0].note; Governance guidance; Open questions / behaviour: Learn still marked Apply meeting label to artifacts as preview in November 2026 and the setting remains marked preview. | Found: Searched: "Apply meeting label to artifacts" "preview" "November"; opened sensitivity-labels-meetings and Purview What's new. May 2026 says preview; the current meetings page has no preview marker or November status. | Fix: Remove the sentence claiming Learn still marked the setting as preview in November 2026. Remove 'Preview on Learn.' from controls[0].note and the rendered row, and remove the preview clause from Scope's Status bullet. Replace the After rollout review step with 'Review the setting for changes to its documented behaviour or licensing.' Remove 'when it leaves preview' from the licensing question. Do not infer a new availability date.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls / admin-path: The control is reached in Microsoft Purview portal through Solutions > Information Protection > Publishing policies > Publish label > Apply meeting label to artifacts. | Found: Solutions > Information Protection > Publishing policies. ... On the Label policies page, select Publish label to start the Create policy configuration. | Fix: For the existing-policy configuration described in the note, replace the path with 'Solutions > Information Protection > Publishing policies > policy > Edit Policy > Apply meeting label to artifacts'. The create-sensitivity-labels page documents the route and Edit Policy; the cited meetings page documents the final setting. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The audit-monitoring checklist step has no corresponding controls-table row. | Found: Check the audit events Applied sensitivity label to file and Changed sensitivity label applied to file ...; the table has only meeting-artifact label inheritance and enabling SharePoint/OneDrive sensitivity labels. | Fix: The After rollout step asking readers to check Applied sensitivity label to file and Changed sensitivity label applied to file has no corresponding row in Governance controls. Remove that checklist step to resolve the mismatch without adding an unverified control row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The audit-monitoring checklist step lacks a corresponding controls-table row. | Found: Check the audit events Applied sensitivity label to file and Changed sensitivity label applied to file ...; the table contains only meeting-label inheritance and enabling SharePoint/OneDrive sensitivity labels. | Fix: Remove the After rollout checklist step 'Check the audit events Applied sensitivity label to file and Changed sensitivity label applied to file for .loop files from labelled meetings.' This resolves the mismatch without adding a control row.
 -->
