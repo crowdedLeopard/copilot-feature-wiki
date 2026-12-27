@@ -98,15 +98,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 75 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 79 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 74 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 78
+  claims: 74
+  confirmed: 73
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -208,11 +210,11 @@ cost: Low. The Purview service description lists inline DLP for cloud apps in th
 impact: Medium. Only the users and groups a policy targets notice anything: blocked uploads in Edge for Business, and other browsers restricted on their managed devices.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: The 3 MB evaluation limit means a blocking policy is not a complete barrier for large files. | Found: Searched: Purview Edge unmanaged apps file upload larger than 3 MB uploadFile limit behavior blocked allowed pricing meter. Read dlp-browser-dlp-learn and dlp-policy-reference; neither states that oversized files bypass blocking. | Fix: Replace the sentence with 'Microsoft documents a 3 MB evaluation limit but does not state what happens to larger files.' Cite https://learn.microsoft.com/purview/dlp-browser-dlp-learn.
+- [unsupported, major] Why it matters / behaviour: The 3 MB evaluation limit means a blocking policy is not a complete barrier for large files. | Found: Searched: Purview Edge unmanaged file uploads greater than 3 MB limit allowed blocked file type size condition values; Purview uploadFile 3 MB. Read dlp-browser-dlp-learn and dlp-policy-reference; neither establishes that oversized files bypass blocking. | Fix: Replace the sentence with 'Microsoft documents a 3 MB evaluation limit but does not state what happens to larger files.' Cite https://learn.microsoft.com/purview/dlp-browser-dlp-learn.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Purview portal wizard path reaches the Edge for Business enforcement control. | Found: Select Custom from the Categories list and then select Custom policy from the Regulations list. ... Select Edit scope ... On the Choose where to enforce the policy step, select Edge for Business. | Fix: Expand the path to 'Data loss prevention > Policies > Create policy > Inline web traffic > Categories > Custom > Regulations > Custom policy > Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edit scope > Include only specific > Add inclusions > group > Choose where to enforce the policy > Edge for Business'. This is the documented specific-group route at https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed file-upload rule path reaches the Actions section in the correct policy wizard. | Found: On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. ... On the Customize advanced DLP rules page, select + Create rule. ... Under Actions, add an action | Fix: Expand the path to 'Data loss prevention > Policies > Create policy > Inline web traffic > Categories > Custom > Regulations > Custom policy > Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edit scope > Include only specific > Add inclusions > group > Choose where to enforce the policy > Edge for Business > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > Actions > Restrict browser and network activities > File uploaded to or shared with cloud or AI app > Block'. See https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
+- [supported, minor] controls[0].ui; Governance controls / admin-path: The printed Purview wizard path reaches the Edge for Business enforcement control. | Found: Select Edit scope Select Include only specific Choose + Add inclusions Select Finance Team On the Choose where to enforce the policy step, select Edge for Business. | Fix: Use 'Data loss prevention > Policies > Create policy > Inline web traffic > Categories > Custom > Regulations > Custom policy > Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edit scope > Include only specific > Add inclusions > group > Choose where to enforce the policy > Edge for Business'. The omitted steps are headings and scope selection in the documented specific-group route, not a different control. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
+- [supported, minor] controls[1].ui; Governance controls / admin-path: The printed file-upload rule path reaches Actions in the correct policy wizard. | Found: On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. On the Customize advanced DLP rules page, select + Create rule. Under Actions, add an action with these values: | Fix: Use 'Data loss prevention > Policies > Create policy > Inline web traffic > Categories > Custom > Regulations > Custom policy > Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edit scope > Include only specific > Add inclusions > group > Choose where to enforce the policy > Edge for Business > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > Actions > Restrict browser and network activities > File uploaded to or shared with cloud or AI app > Block'. The omitted scope steps, headings and already-selected option are non-blocking omissions; the current path stops on the right rule page. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
 -->

@@ -95,15 +95,17 @@ changes:
     note: "Correction: removed the statements that Learn marks Apply meeting label to artifacts as preview, added the Purview portal route for enabling MP4 label support, and extended the label policy path."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 61 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 58
+  confirmed: 57
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -199,9 +201,9 @@ cost: Low. The only cost the sources show is admin time and licences organisatio
 impact: Medium. Meeting organisers and participants who record or transcribe meetings notice it: a labelled recording that is encrypted cannot be downloaded, and an unencrypted download loses its label.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls prose; Open questions / absence: No specific PowerShell or API operation for configuring artifact inheritance is documented in the searched references. | Found: Searched: "Apply meeting label to artifacts" PowerShell API; "Apply meeting label to artifacts" PowerShell Set-LabelPolicy default GCC licensing approval role. Read Set-LabelPolicy advanced settings and create-sensitivity-labels; no artifact-specific key or call found. | Fix: Keep controls[0].api null. Replace the automation sentence in Governance controls with: 'Create and configure sensitivity labels and their policies says label policy settings can be fully scripted, but the Set-LabelPolicy reference does not list an artifact-inheritance key at the time of writing (December 2026).' Both cited pages are already in sources.
-- [unsupported, minor] rationale: risk / default: Until a policy applies the meeting label to artifacts, recordings, transcripts and Loop notes are not labelled from the meeting. | Found: Searched: "Apply meeting label to artifacts" "default". Read roadmap 581739, sensitivity-labels-meetings and create-sensitivity-labels. They describe configurable inheritance, but do not state the initial policy-option state or guarantee the asserted preconfiguration behaviour. | Fix: Replace the risk rationale with: 'Medium. Microsoft has not stated the default for this setting. Assess the remaining exposure on the assumption that today's behaviour continues, and decide whether meeting labels should reach artifacts.' This removes the unsupported promise without changing the rating.
+- [supported, minor] controls[0].api; Governance controls prose; Open questions / absence: No specific documented PowerShell key or API operation for artifact inheritance was found in the cited references. | Found: Searched: "Apply meeting label to artifacts" "PowerShell"; "Set-LabelPolicy" "artifact"; "Apply meeting label to artifacts" API licensing price. Read Set-LabelPolicy advanced settings and create-sensitivity-labels; no artifact-specific operation or key found. | Fix: Keep controls[0].api null. Replace the automation sentence in Governance controls with: 'Create and configure sensitivity labels and their policies says label policy settings can be fully scripted, but the Set-LabelPolicy reference does not list an artifact-inheritance key at the time of writing (December 2026).' Both pages are already cited.
+- [unsupported, minor] rationale: risk / default: Until a policy applies the meeting label to artifacts, recordings, transcripts and Loop notes are not labelled from the meeting. | Found: Searched: "Apply meeting label to artifacts" "default". Read roadmap, sensitivity-labels-meetings and create-sensitivity-labels; they document configurable inheritance but do not guarantee that the option starts unconfigured or that no inheritance occurs before an administrator acts. | Fix: Replace the risk rationale with: 'Medium. Microsoft has not stated the default for this setting. Assess the remaining exposure on the assumption that today's behaviour continues, and decide whether meeting labels should reach artifacts.' This retains the rating without asserting an undocumented arrival state.
 -->

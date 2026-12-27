@@ -137,15 +137,17 @@ changes:
     note: "Corrected: the per-case premium features control no longer gives a Microsoft Graph call (now Not yet documented); its note says Graph documents updating caseType but not as automation for the portal toggle."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 6
 verification:
-  status: "verified"
-  date: "2026-12-20"
+  status: "verified-with-gaps"
+  date: "2026-12-27"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -240,4 +242,10 @@ The flip side is that each review set is another copy of collected content. Stor
 risk: Low. The change raises a ceiling inside existing eDiscovery cases; who can create review sets is still decided by eDiscovery role groups, and review set content stays in Microsoft-managed storage for the case.
 cost: None. Microsoft publishes no separate charge for the higher limit itself; it sits under premium eDiscovery features, which already require Office 365 or Microsoft 365 E5 or an eligible add-on. Adding non-Microsoft 365 AI data to a review set is billed pay-as-you-go whatever the limit.
 impact: Low. Only eDiscovery managers, administrators and reviewers who work in large cases will notice: they can split collections across more review sets in one case.
+-->
+
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing: Licence / licensing: Administrators, compliance officers and legal case staff do not need an E5 licence to work with premium features. | Found: Administrators, compliance officers, or legal personnel who are assigned to cases as members and use premium eDiscovery features to collect, view, and analyze data don't need an E5 license. | Fix: After this sentence, add: 'The Microsoft Purview service description also says that both the user whose data is analysed and the administrator performing premium analysis must have an appropriate licence or add-on.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-ediscovery. | Source: https://learn.microsoft.com/purview/edisc-permissions
 -->

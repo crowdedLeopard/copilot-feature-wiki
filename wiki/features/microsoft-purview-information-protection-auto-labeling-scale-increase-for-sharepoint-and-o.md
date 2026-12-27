@@ -123,15 +123,17 @@ changes:
     note: "Correction: removed the unsupported claim that simulation is the only checkpoint, dropped the 48-hour refresh clause from the Activity explorer step, and removed the label encryption checklist step that had no control row."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 91
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
   contradicted: 0
   attempts: 0

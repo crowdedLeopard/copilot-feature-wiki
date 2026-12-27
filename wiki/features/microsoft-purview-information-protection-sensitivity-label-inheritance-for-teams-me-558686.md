@@ -95,15 +95,17 @@ changes:
     note: "Corrected after the independent check: added the Purview portal route for MP4 support, the Label policies step in the policy path, the May 2026 preview announcement, and removed an unsupported assumption about the default."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -198,9 +200,9 @@ cost: Low. The known cost is admin time plus licences already needed to label Te
 impact: Medium. People who record, transcribe or take Loop notes in labelled meetings notice it: a recording whose label applies encryption plays in the browser but cannot be downloaded.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Purview route is Solutions > Information Protection > Publishing policies > Label policies > Publish label > Apply meeting label to artifacts. | Found: Solutions > Information Protection > Publishing policies. On the Label policies page, select Publish label ... On the Choose sensitivity labels to publish page ... Select the labels ... The policy settings that you see match the scope of the labels that you selected. | Fix: Include the omitted label-selection stage: 'Solutions > Information Protection > Publishing policies > Label policies > Publish label > Choose sensitivity labels to publish > label > Apply meeting label to artifacts'. The creation page documents the route and target selection; the already-cited meetings page documents the final setting. No other printed step is contradicted. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
-- [supported, minor] controls[0].api; Governance controls; Open questions / absence: Microsoft does not document a specific PowerShell or API call for Apply meeting label to artifacts. | Found: Searched: "Apply meeting label to artifacts" PowerShell API Set-LabelPolicy; searched the Set-LabelPolicy reference for artifact, inherit and meeting. No deciding parameter is documented, although create-sensitivity-labels says all admin-centre settings can be scripted. | Fix: Keep controls[0].api null. Replace the automation sentence with: 'The Set-LabelPolicy reference documents mandatory and default meeting labels but no call for artifact inheritance; Microsoft's Create and configure sensitivity labels and their policies page nevertheless says all labelling admin-centre settings can be scripted.' Both https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy and https://learn.microsoft.com/purview/create-sensitivity-labels are already cited.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The artifact policy setting is reached through Microsoft Purview portal > Solutions > Information Protection > Publishing policies > Label policies > Publish label > Apply meeting label to artifacts. | Found: On the Label policies page, select Publish label ... On the Choose sensitivity labels to publish page, select the Choose sensitivity labels to publish link. Select the labels that you want to make available in apps and to services | Fix: Use 'Solutions > Information Protection > Publishing policies > Label policies > Publish label > Choose sensitivity labels to publish > label > Apply meeting label to artifacts' in controls[0].ui.path and the table. The already-cited create-sensitivity-labels page supplies label selection; the linked meetings page supplies the final control. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [supported, minor] controls[0].api; Governance controls; Open questions / absence: Microsoft does not document a specific PowerShell or API call for Apply meeting label to artifacts. | Found: Searched: "Apply meeting label to artifacts" PowerShell API; also with Set-LabelPolicy. Read Set-LabelPolicy for artifact, inherit and meeting; no deciding key. Read create-sensitivity-labels, which nevertheless says all labeling admin-center settings can be scripted. | Fix: Keep controls[0].api null. Replace the automation discussion with: 'The Set-LabelPolicy reference documents mandatory and default meeting labels but no call for artifact inheritance; Microsoft's Create and configure sensitivity labels and their policies page nevertheless says all labelling admin-centre settings can be scripted.' Both reference pages are already cited.
 -->

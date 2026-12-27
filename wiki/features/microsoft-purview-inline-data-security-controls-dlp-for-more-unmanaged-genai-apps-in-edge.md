@@ -115,15 +115,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 114 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 116 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 112 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 116
-  confirmed: 116
+  claims: 112
+  confirmed: 112
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -228,9 +230,9 @@ cost: Variable. Inline browser DLP is included in the listed licences, but audit
 impact: Medium. Users inside a policy's scope who paste or upload to generative AI sites in Edge for Business see audits or blocks, and under a Block policy lose other browsers on managed devices.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; What's changing; Governance guidance; Governance controls table / admin-path: The printed Purview policy-creation path selects All unmanaged AI apps and Edge for Business enforcement. | Found: Select Custom from the Categories list and then select Custom policy from the Regulations list. ... Select Edit scope ... On the Choose where to enforce the policy step, select Edge for Business. | Fix: Use the full documented pilot-group route: 'Data loss prevention > Policies > + Create policy > Inline web traffic > Categories > Custom > Regulations > Custom policy > + Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edit scope > Include only specific > + Add inclusions > group > Choose where to enforce the policy > Edge for Business'. Update the rendered row consistently. Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
-- [supported, minor] controls[1].ui; Governance controls table; Governance guidance / admin-path: Microsoft Purview portal > Data loss prevention > Policies reaches the policy list from which the simulation-mode creation procedure starts. | Found: Select Data loss prevention > Policies > + Create policy. ... On the Policy mode page, select Run the policy in simulation mode. | Fix: Extend the route to 'Data loss prevention > Policies > + Create policy > Inline web traffic > Categories > Custom > Regulations > Custom policy > + Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edit scope > Include only specific > + Add inclusions > group > Choose where to enforce the policy > Edge for Business > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > + Create rule > Policy mode > Run the policy in simulation mode'. Keep the rule-configuration note and update the rendered row consistently. Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
+- [supported, minor] controls[0].ui; What's changing; Governance guidance; Governance controls table / admin-path: The printed Purview creation path reaches All unmanaged AI apps and Edge for Business enforcement. | Found: Select Custom from the Categories list and then select Custom policy from the Regulations list. ... Select Edit scope ... On the Choose where to enforce the policy step, select Edge for Business. | Fix: Use the full documented pilot-group route: 'Data loss prevention > Policies > + Create policy > Inline web traffic > Categories > Custom > Regulations > Custom policy > + Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edit scope > Include only specific > + Add inclusions > group > Choose where to enforce the policy > Edge for Business'. Update the rendered row consistently. The omitted headings and user-scoping steps are a minor, not a wrong route. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance / admin-path: Data loss prevention > Policies in the Purview portal reaches the policy list from which simulation mode is configured. | Found: Select Data loss prevention > Policies > + Create policy. ... On the Policy mode page, select Run the policy in simulation mode. | Fix: Extend the row to the control: 'Data loss prevention > Policies > + Create policy > Inline web traffic > Categories > Custom > Regulations > Custom policy > + Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edit scope > Include only specific > + Add inclusions > group > Choose where to enforce the policy > Edge for Business > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > + Create rule > Policy mode > Run the policy in simulation mode'. Keep the note that rule configuration precedes Policy mode and update the rendered row consistently. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
 -->

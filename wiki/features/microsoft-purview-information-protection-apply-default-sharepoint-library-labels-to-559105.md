@@ -131,10 +131,12 @@ changes:
     note: "Corrected the status of the GCC, GCC High and DoD roadmap item 575283 from In development to Rolling out, as its current record gives it."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
 version: 6
 verification:
   status: "verified"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"

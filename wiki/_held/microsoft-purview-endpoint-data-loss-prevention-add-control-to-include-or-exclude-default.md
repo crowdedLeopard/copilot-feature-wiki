@@ -77,18 +77,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 45 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-20"
+  status: "held"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 45
+  confirmed: 44
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "01102beb32ad0051809b22485c687317"
 ---
 
@@ -177,4 +179,10 @@ The Set-PolicyConfig reference lists `PathExclusion` example values. The referen
 risk: Low. The roadmap describes a new control over exclusions, and the default state is not stated, so this rates today's behaviour continuing; Learn says files in excluded paths are not audited or enforced.
 cost: Low. The only cost the sources show is admin time to review exclusions; Endpoint DLP is listed as included in several plans, and no licence or charge specific to this control is published.
 impact: Low. This is an Endpoint DLP setting that DLP and security administrators configure; end users would only notice a change in which files DLP audits or restricts.
+-->
+
+<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Scope; Open questions / absence: Which roles can change the new Endpoint DLP control is not yet published. | Found: Information Protection Admin | Create, edit, and delete DLP policies, sensitivity labels and their policies, and all classifier types. Manage endpoint DLP settings and simulation mode for auto-labeling policies. | Fix: Replace 'Which roles can change the new control is not yet published.' with 'The Information Protection Admin role can manage endpoint DLP settings.' Cite https://learn.microsoft.com/defender-office-365/scc-permissions. Remove 'and which role is needed to change it' from the PowerShell open question; the documented role's reach already covers endpoint DLP settings. | Source: https://learn.microsoft.com/defender-office-365/scc-permissions
 -->
