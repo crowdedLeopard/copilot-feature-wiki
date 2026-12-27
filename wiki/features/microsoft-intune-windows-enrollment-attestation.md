@@ -113,15 +113,17 @@ changes:
     note: "Corrected the Attest device path to include Generate report before selecting devices, and removed an unsupported statement that user data does not change."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 95
+  confirmed: 95
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -227,8 +229,8 @@ cost: Low. The feature comes with the Intune licence each user or device already
 impact: Low. What Microsoft documents is an admin report and an admin device action; Intune administrators and help desk staff are the people who notice.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance guidance: Before rollout / admin-path: The attestation permission is on the custom-role Permissions page under Remote tasks using the long label printed in the briefing. | Found: Tenant administration > Roles > All roles > Create. ... | Remote tasks | Indicates remote device action to initiate Mobile Device Management (MDM) attestation if device is capable for it. | ... The change takes effect only after the approval. | Fix: Keep the path. Add to Governance controls: 'When Multi Admin Approval for RBAC is enabled, changes to role permissions, admin groups or member group assignments take effect only after a second administrator approves them.' Both the create-custom-role and assign-role pages state this qualification. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
+- [supported, minor] controls[1].ui; Governance guidance: Before rollout; Governance controls / admin-path: The custom-role attestation permission is reached through Tenant administration > Roles > All roles > Create > Basics > Permissions > Remote tasks > Indicates remote device action to initiate Mobile Device Management (MDM) attestation if device is capable for it. | Found: Tenant administration > Roles > All roles > Create. On the Basics page On the Permissions page | Remote tasks | Indicates remote device action to initiate Mobile Device Management (MDM) attestation if device is capable for it. | | Fix: Keep the control path. Add to Governance controls: 'When Multi Admin Approval for RBAC is enabled, changes to role permissions, admin groups or member group assignments take effect only after a second administrator approves them.' The create-custom-role and assign-role pages both state this qualification: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role and https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
 -->

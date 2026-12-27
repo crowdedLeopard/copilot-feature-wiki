@@ -104,15 +104,17 @@ changes:
     note: "Corrected the backup policy's admin path to include New policy, Create and Add settings from the settings catalog wizard, and removed three checklist steps that had no matching control."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 87 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-20"
+  status: "verified-with-gaps"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 87
+  claims: 101
+  confirmed: 101
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -212,4 +214,10 @@ Where it is available, the feature copies user settings and a Store app list int
 risk: Low. Microsoft documents restore as off until an administrator turns it on (default Not configured), describes the feature as opt-in, and excludes sovereign or restricted cloud environments from the Windows 11, version 26H2 default-on backup.
 cost: Low. It sits inside Intune, which needs an Intune licence for each user or device that benefits; Microsoft publishes no separate charge for this feature. The known cost is admin time and testing.
 impact: Low. Microsoft documents restore as off until an administrator turns it on. Once the tenant-wide restore page is on, every user who sets up a qualifying new or reset PC is offered a restore.
+-->
+
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The backup path is Devices > Managed devices > Configuration > Create > New policy > Windows 10 and later > Settings Catalog > Create > Configuration settings > Add settings > Sync your settings > Enable Windows backup. | Found: Go to Devices > Managed devices > Configuration. ... Under the Sync your settings category, find the Enable Windows backup setting. | Fix: Keep the path, whose wizard steps are supported by the cited settings catalog article. Add to controls[1].note: "The feature article calls the navigation 'Managed devices'; the settings catalog article calls it 'Manage devices'." The latter wording is at https://learn.microsoft.com/intune/device-configuration/settings-catalog/. | Source: https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore
 -->

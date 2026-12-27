@@ -105,15 +105,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -210,9 +212,9 @@ cost: Low. The only cost the sources show is admin time; a licence for app deact
 impact: Low. Administrators and app owners use it; users notice only when an app they rely on is deactivated and sign-in fails with a 'disabled by its owner' error.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; controls[0].note; Governance controls table; Scope / command: PATCH /beta/applications/{applicationObjectId} sets deactivation through the isDisabled request-body property. | Found: PATCH /applications/{applicationObjectId}; isDisabled | Boolean ... true if the application is deactivated (disabled); otherwise false. APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported. | Fix: Append to controls[0].note and its rendered table note: 'The beta API is subject to change and its use in production applications is not supported.' This warning is at https://learn.microsoft.com/graph/api/application-update?view=graph-rest-beta. | Source: https://learn.microsoft.com/graph/api/application-update?view=graph-rest-beta
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: Monitoring & health > Audit logs > Update application > Modified Properties reaches the deactivation audit details in Microsoft Entra admin center. | Found: In the Microsoft Entra admin center, you can find these events under Monitoring & health > Audit logs. When you select an Update application event, navigate to the Modified Properties tab in the Audit Log Details pane. | Fix: Set controls[3].ui.path and the rendered table path to 'Monitoring & health > Audit logs > Update application > Audit Log Details > Modified Properties', including the pane named at https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration. | Source: https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration
+- [supported, minor] controls[0].api; controls[0].note; Scope; Governance controls table and prose / command: PATCH /beta/applications/{applicationObjectId} changes deactivation through the isDisabled request-body property. | Found: PATCH /applications/{applicationObjectId}; isDisabled | Boolean; APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported. | Fix: Append to controls[0].note and its rendered table note: 'The beta API is subject to change and its use in production applications is not supported.' This warning is at https://learn.microsoft.com/graph/api/application-update?view=graph-rest-beta. | Source: https://learn.microsoft.com/graph/api/application-update?view=graph-rest-beta
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: Microsoft Entra admin center > Monitoring & health > Audit logs > Update application > Modified Properties reaches the audit details. | Found: In the Microsoft Entra admin center, you can find these events under Monitoring & health > Audit logs. When you select an Update application event, navigate to the Modified Properties tab in the Audit Log Details pane. | Fix: Set controls[3].ui.path and the rendered table path to 'Monitoring & health > Audit logs > Update application > Audit Log Details > Modified Properties', including the pane named at https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration. | Source: https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration
 -->

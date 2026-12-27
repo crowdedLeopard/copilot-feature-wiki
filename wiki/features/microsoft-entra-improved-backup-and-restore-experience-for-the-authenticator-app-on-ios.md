@@ -90,15 +90,17 @@ changes:
     note: "Corrected: Why it matters now says backup requires user enablement and cites Microsoft's separate announcement of an updated iOS restore flow from August 2026; added the Authenticator app page as a source for TOTP."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 66
+  confirmed: 65
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -192,8 +194,8 @@ cost: Low. The only cost shown is admin and help desk time for users who must si
 impact: Low. Only users who turn on the iCloud backup and then change iPhone notice it, and nothing is documented as changing for anyone else.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: Review is the appropriate action rating for the change described on the page. | Found: action: "review"; Why it matters: "an updated iOS restore flow starting August 2026 ... no further admin or user action is required." | Fix: Change action from review to prepare. The standard assigns prepare to a redesign that reaches existing eligible users without another choice and needs communication; retain the user-opt-in default for enabling backup.
+- [contradicted, minor] front matter: action; Why it matters / consistency: Review fits the action scale for the automatic restore redesign described in the briefing. | Found: action: "review"; Why it matters: "an updated iOS restore flow starting August 2026 ... no further admin or user action is required." | Fix: Change action from review to prepare. The assessment scale assigns prepare to a redesign of existing behavior that reaches eligible users automatically and needs communication. Retain user-opt-in for enabling backup.
 -->

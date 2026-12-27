@@ -109,24 +109,28 @@ changes:
     note: "Corrected after the independent check: the triggers sentence now gives Microsoft's documented trigger (asking Copilot to \"Create a page\" or \"Generate a page\") and the open question is narrowed; clarified access to existing Pages when creation is disabled."
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-27"
+    note: "Corrected after the independent check: What's changing now gives the training page's description of creating a Page by asking Chat to \"create a page\" or \"generate a page\", and says other triggers and any confirmation step are not stated."
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-27"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "c72f10ab6c4fcb67793ecd8cebda0332"
+  contradicted: 0
+  attempts: 0
+  hash: "83664b479d97994cf128712d666d4a65"
 ---
 
 ## What's changing
 
-Copilot Chat can now create a Copilot Page on its own and open it beside the conversation. The roadmap item states that Copilot Chat "can automatically create and open a Page side-by-side when it detects a relevant scenario, enabling instant editing, steering, and sharing." Microsoft Learn does not describe the automatic behaviour itself, such as whether the user is asked first, so what follows about it is the roadmap's description.
+Copilot Chat can now create a Copilot Page on its own and open it beside the conversation. The roadmap item states that Copilot Chat "can automatically create and open a Page side-by-side when it detects a relevant scenario, enabling instant editing, steering, and sharing." Microsoft Learn describes creating a Page by asking Chat to "create a page" or "generate a page" while drafting something durable. Microsoft has not stated which other scenarios trigger automatic creation or whether a separate confirmation appears before saving.
 
 A Copilot Page is a `.page` file that the user can edit, keep refining with Copilot and share. The Copilot Pages storage page says Pages are stored in OneDrive for Business and count against the user's OneDrive storage limit, while Pages created before November 2025 remain in a user-owned SharePoint Embedded container. The admin policy and requirements pages still describe Pages as stored in that SharePoint Embedded container, so Microsoft's pages differ on this; check where your users' Pages land.
 
@@ -210,12 +214,4 @@ Sensitivity labels, DLP and retention policies for all SharePoint sites apply to
 risk: Medium. Chat answers can become saved, shareable .page files when Copilot Chat detects a relevant scenario; sensitivity labels, DLP and retention cover Copilot Pages, but Information Barriers do not and no switch for the automatic behaviour alone is documented.
 cost: Low. Copilot Pages need a OneDrive licence and an active OneDrive site, and new Pages count against the user's OneDrive storage limit; the cost the sources show is storage and admin time.
 impact: High. It changes Copilot Chat behaviour on the web: users may see a Page open beside the chat when Copilot Chat detects a relevant scenario.
--->
-
-<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: first paragraph / absence: Microsoft Learn does not describe the automatic behaviour itself, such as whether the user is asked first. | Found: **From a prompt:** Ask Chat to "create a page" or "generate a page" when you're drafting something durable. The page opens beside your conversation. Changes are saved automatically. | Fix: Replace the final sentence of the first What's changing paragraph with: 'Microsoft Learn describes creating a Page by asking Chat to "create a page" or "generate a page" while drafting something durable. Microsoft has not stated which other scenarios trigger automatic creation or whether a separate confirmation appears before saving.' The training page is already cited; retain the existing Microsoft Support trigger sentence. | Source: https://learn.microsoft.com/training/modules/work-smarter-with-microsoft-365-copilot-chat/3-create-collaborate-with-copilot-pages
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope; rationale: cost / licensing: The requirements page lists a OneDrive licence as the licence requirement for Copilot Pages. | Found: ### Copilot Pages Users need a OneDrive license and an active OneDrive site. | Fix: Keep the attributed requirements-page statement and add: 'Microsoft Support separately says Copilot Pages is available to work or school users with SharePoint or OneDrive storage, including users without a Microsoft 365 Copilot licence.' Cite https://support.microsoft.com/topic/get-started-with-microsoft-365-copilot-pages-6674bd51-9ff5-42c4-9256-44d9428a726f. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
 -->

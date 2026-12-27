@@ -25,6 +25,9 @@ sources:
   - title: "PostgreSQL connectors (Preview)"
     url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector"
     kind: "learn"
+  - title: "Deploy connectors in the Microsoft 365 admin center"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview"
+    kind: "learn"
   - title: "Prerequisites for deploying connectors"
     url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites"
     kind: "learn"
@@ -53,7 +56,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Connectors > Gallery > connector"
+      path: "Copilot > Connectors > Gallery > connector > Create"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout"
     api: null
     note: "AI administrator. Connector in preview; the admin account needs Targeted Release. The Copilot connectors REST API is documented for building custom connectors."
@@ -61,7 +64,7 @@ controls:
     scope: "other"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Connectors > Gallery > connector > Users > Access permissions"
+      path: "Copilot > Connectors > Gallery > connector > Custom setup > Users > Access permissions"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector"
     api: null
     note: "Set per connection during setup. ACL columns are optional in the full crawl query and accept UPN, Microsoft Entra ID or AD security ID values."
@@ -83,7 +86,7 @@ controls:
     note: "Visible by default; does not affect declarative agents; crawls continue while off; up to 30 minutes to apply. Learn files it under partner data sources: confirm it shows on a PostgreSQL connection."
 confidence: "medium"
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-27"
 roadmapModified: "2025-10-24T22:00:49"
 changes:
   - date: "2026-12-02"
@@ -98,19 +101,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 77 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-27"
+    note: "Corrected the admin path for record access permissions (via Custom setup > Users), ended the connection-creation path at Create, and worded the connector agent's three-connection figure as sizing guidance."
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-27"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 76
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "4c249def3c0867ce5fd8050aa608088f"
+  contradicted: 0
+  attempts: 0
+  hash: "f1463e2487a1464ef5562eca3524a772"
 ---
 
 ## What's changing
@@ -149,7 +156,7 @@ If nobody acts, nothing changes: the connector does nothing until an AI administ
 
 **Meter.** The same page states that indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences. For agents used under pay-as-you-go it points to Copilot Studio's billing rates page.
 
-**Indirect costs.** A server for the connector agent: Microsoft's recommended configuration is 8 cores at 3 GHz and 16 GB of RAM, and one agent handles up to three connections. Add database administrator time to create the service account and write the query.
+**Indirect costs.** A server for the connector agent: Microsoft's recommended configuration is 8 cores at 3 GHz and 16 GB of RAM, and an agent using the recommended configuration can handle up to three connections; adding more might degrade performance for all connections on that agent. Add database administrator time to create the service account and write the query.
 
 ## Scope
 
@@ -184,8 +191,8 @@ If nobody acts, nothing changes: the connector does nothing until an AI administ
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a PostgreSQL connection is created at all</strong><br><small>Tenant</small><br><small class="controls__note">AI administrator. Connector in preview; the admin account needs Targeted Release. The Copilot connectors REST API is documented for building custom connectors.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › connector <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether database records are restricted by their access-control columns or visible to everyone</strong><br><small class="controls__note">Set per connection during setup. ACL columns are optional in the full crawl query and accept UPN, Microsoft Entra ID or AD security ID values.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › connector › Users › Access permissions <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether a PostgreSQL connection is created at all</strong><br><small>Tenant</small><br><small class="controls__note">AI administrator. Connector in preview; the admin account needs Targeted Release. The Copilot connectors REST API is documented for building custom connectors.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › connector › Create <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether database records are restricted by their access-control columns or visible to everyone</strong><br><small class="controls__note">Set per connection during setup. ACL columns are optional in the full crawl query and accept UPN, Microsoft Entra ID or AD security ID values.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › connector › Custom setup › Users › Access permissions <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users and groups see a connection's results during staged rollout</strong><br><small>User</small><br><small class="controls__note">Up to 100 users and 15 Microsoft 365 groups. End Staging releases results to everyone in the organisation who has access.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connection › Staged Rollout › Edit <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a synced connection's data appears in Copilot Search and Copilot Chat</strong><br><small class="controls__note">Visible by default; does not affect declarative agents; crawls continue while off; up to 30 minutes to apply. Learn files it under partner data sources: confirm it shows on a PostgreSQL connection.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connection › Copilot Visibility <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -204,13 +211,4 @@ All four controls need the AI administrator role. They work in layers: the acces
 risk: Medium. Nothing is indexed until an AI administrator sets up a connection, but the administrator's SQL query and access-permission choice decide which database rows Copilot can show to whom, including an option to make them visible to everyone.
 cost: Low. Microsoft states that connector grounding is included with Microsoft 365 Copilot licences with no extra charges; the known cost is a server for the Microsoft Graph connector agent and administrator time.
 impact: Medium. The records reach the users the connection’s access columns and staged rollout admit, typically the teams who use that database, not the whole organisation by default.
--->
-
-<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; Governance controls: second row / admin-path: Copilot > Connectors > Gallery > connector > Users > Access permissions is the route to configure record access. | Found: On the connector page in the admin center, select Custom setup. This option includes three tabs: Users ... On the Users tab, under Access Permissions, choose whether indexed data is visible to: Only users with access to the content; Everyone in the organization. | Fix: Replace controls[1].ui.path and its rendered path with 'Copilot > Connectors > Gallery > connector > Custom setup > Users > Access permissions'. Add https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview to sources for the route into Custom setup; retain the PostgreSQL docs link for its Access permissions step. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Indirect costs / behaviour: One connector agent handles up to three connections. | Found: When you use the recommended configuration, the connector agent instance can handle up to three connections. Any connections beyond that might degrade the performance of all connections on the agent. | Fix: Replace 'and one agent handles up to three connections' with 'and an agent using the recommended configuration can handle up to three connections; adding more might degrade performance for all connections on that agent'. This is sizing guidance, not an absolute connection limit. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/connector-agent
-- [supported, minor] controls[0].ui; Governance controls: first row; Governance guidance: Before rollout / admin-path: Microsoft 365 admin center > Copilot > Connectors > Gallery > connector reaches connection setup. | Found: In the Microsoft 365 admin center, go to Copilot > Connectors. ... On the Gallery tab, choose the connector that you want to deploy. ... Choose Create to create the connection. | Fix: Change controls[0].ui.path and its rendered row to 'Copilot > Connectors > Gallery > connector > Create'. The current path reaches setup but stops before the button that creates the connection. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout
 -->

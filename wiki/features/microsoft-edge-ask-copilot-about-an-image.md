@@ -89,15 +89,17 @@ changes:
     note: "Corrected the licensing statement: a Microsoft Copilot licence can be bought without a qualifying Microsoft 365 subscription; removed the DLP stock-take checklist step that had no control row."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-20"
+  status: "verified-with-gaps"
+  date: "2026-12-27"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,4 +201,10 @@ EdgeEntraCopilotPageContext is mandatory-only, and the page says it cannot be se
 risk: Medium. Images from web pages go to Copilot; the EdgeEntraCopilotPageContext policy documents image sharing and a DLP exclusion, but the arrival default is not stated, so existing controls only mostly cover it.
 cost: Low. The only cost the sources show is admin time to review two Edge policies; a licence or meter specific to this feature is not yet published.
 impact: Medium. Users signed in to Edge with a work account who right-click images would notice it; Microsoft has not stated whether it arrives on by default.
+-->
+
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing / licensing: The included licensing model reflects the product-level entitlement to Copilot Chat with eligible Microsoft 365 subscriptions. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Add 'Microsoft Copilot overview' at https://learn.microsoft.com/copilot/plan/copilot-overview to sources and cite it for the sentence 'Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.' The requirements page no longer states this entitlement explicitly. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps
 -->

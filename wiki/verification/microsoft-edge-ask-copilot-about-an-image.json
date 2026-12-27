@@ -2,8 +2,8 @@
   "slug": "microsoft-edge-ask-copilot-about-an-image",
   "roadmapId": 566864,
   "title": "Microsoft Edge: Ask Copilot about an image from the context menu",
-  "status": "verified",
-  "date": "2026-12-20",
+  "status": "verified-with-gaps",
+  "date": "2026-12-27",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 69,
-    "confirmed": 69,
+    "claims": 62,
+    "confirmed": 62,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "The briefing accurately reports the roadmap target and the two documented Edge policies, including image sharing and the DLP restriction. Its licensing statements are supported, and it correctly distinguishes browser-context access defaults from the unpublished arrival default of the image menu option.",
+  "summary": "The briefing passes: the roadmap facts, both policy paths and registry values, and the documented image-sharing and DLP behaviour are supported. The product-level Copilot Chat entitlement needs a citation to Microsoft's overview; the image option's arrival default and feature-specific licensing remain unpublished.",
   "claims": [
     {
       "n": 1,
-      "where": "title; What's changing",
-      "type": "record",
-      "claim": "The roadmap names the feature Microsoft Edge: Ask Copilot about an image.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Microsoft Edge: Ask Copilot about an image",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "summary; What's changing; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "Microsoft plans to let Edge users send web images directly to Copilot from the Edge context menu.",
+      "claim": "Microsoft plans to let Edge users send a web image directly to Copilot from the context menu.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Ask Copilot about an image in Edge enables users to instantly analyze images from the web by sending them directly to Copilot from the Edge context menu",
@@ -47,10 +36,10 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "What's changing",
+      "n": 2,
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The planned image action enables users to ask questions and gain insights about visual content.",
+      "claim": "The planned option lets users ask questions about images and gain insights.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "making it easy to ask questions, gain insights, and understand visual content",
@@ -58,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes using the image action without leaving the browsing experience.",
+      "claim": "The roadmap describes this interaction as not requiring users to leave their browsing experience.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "without leaving their browsing experience.",
@@ -69,10 +58,21 @@
       "fix": null
     },
     {
+      "n": 4,
+      "where": "title; What's changing",
+      "type": "record",
+      "claim": "The roadmap calls the feature Microsoft Edge: Ask Copilot about an image.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Edge: Ask Copilot about an image\"",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 5,
       "where": "summary; What's changing; controls[0].note; Governance controls",
       "type": "record",
-      "claim": "The roadmap names EdgeEntraCopilotPageContext as an availability control for this feature.",
+      "claim": "The roadmap names EdgeEntraCopilotPageContext as an administrator control for feature availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admins can control availability to this feature using the EdgeEntraCopilotPageContext and Microsoft365CopilotChatIconEnabled policies.",
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "summary; What's changing; controls[1].note; Governance controls",
       "type": "record",
-      "claim": "The roadmap names Microsoft365CopilotChatIconEnabled as an availability control for this feature.",
+      "claim": "The roadmap names Microsoft365CopilotChatIconEnabled as an administrator control for feature availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admins can control availability to this feature using the EdgeEntraCopilotPageContext and Microsoft365CopilotChatIconEnabled policies.",
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status remains In development.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -103,12 +103,12 @@
     },
     {
       "n": 8,
-      "where": "summary; front matter: targetDate; What's changing",
+      "where": "front matter: targetDate; summary; What's changing",
       "type": "record",
-      "claim": "January CY2027 is the roadmap target, not a committed availability date.",
+      "claim": "The roadmap target is January CY2027, presented as a plan rather than a commitment.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"targetDate\": \"January CY2027\"",
+      "quote": "\"targetDate\": \"January CY2027\"",
       "severity": null,
       "fix": null
     },
@@ -119,7 +119,7 @@
       "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
       "severity": null,
       "fix": null
     },
@@ -130,7 +130,7 @@
       "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "\"platforms\": [ \"Web\" ]",
       "severity": null,
       "fix": null
     },
@@ -138,21 +138,21 @@
       "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
+      "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant), without listing US Government clouds.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "Scope",
+      "where": "front matter: products; What's changing",
       "type": "record",
-      "claim": "The roadmap lists no US Government clouds, without asserting their exclusion.",
+      "claim": "The roadmap lists Microsoft Edge as a product.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"products\": [ \"Microsoft Edge\", \"Microsoft Copilot (Microsoft 365)\" ]",
       "severity": null,
       "fix": null
     },
@@ -160,29 +160,18 @@
       "n": 13,
       "where": "front matter: products; What's changing",
       "type": "record",
-      "claim": "The roadmap lists Microsoft Edge as a product.",
+      "claim": "The roadmap lists Microsoft Copilot (Microsoft 365) as a product.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Edge\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "\"products\": [ \"Microsoft Edge\", \"Microsoft Copilot (Microsoft 365)\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: products; What's changing",
-      "type": "record",
-      "claim": "The roadmap lists Microsoft Copilot (Microsoft 365) as a product.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Edge\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap provides no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -190,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-10-28T23:04:31.",
@@ -201,40 +190,29 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 16,
       "where": "front matter: defaultState; summary; Why it matters; Risk assessment; Open questions; rationales",
       "type": "absence",
-      "claim": "Microsoft has not stated whether the image menu option appears automatically on arrival.",
+      "claim": "Microsoft has not stated whether the image context-menu entry appears automatically on arrival, so its arrival default is unknown.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge \"Ask Copilot about this image\" default availability Android iOS pricing license; \"Ask Copilot about this image\" \"default\". Read both cited policy pages and the roadmap; access defaults are stated, menu-arrival defaults are not.",
+      "quote": "Searched: Microsoft Edge \"Ask Copilot about this image\" context menu default availability Android iOS. Read both cited policy pages and mobile-policy excerpts; they give access and toolbar defaults, not the image entry's arrival default.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The included licensing model reflects the product-level entitlement to Copilot Chat with eligible Microsoft 365 subscriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": "minor",
+      "fix": "Add 'Microsoft Copilot overview' at https://learn.microsoft.com/copilot/plan/copilot-overview to sources and cite it for the sentence 'Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.' The requirements page no longer states this entitlement explicitly."
     },
     {
       "n": 18,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "Included is the product-level entitlement model, while image-option-specific licensing remains unpublished.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Licensed Microsoft Copilot capabilities require a Microsoft Copilot licence.",
@@ -245,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 19,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription.",
@@ -256,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 20,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Users need licences for the Microsoft 365 apps and services where they plan to use Copilot.",
@@ -267,13 +245,35 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 21,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has published no image-option-specific licence requirement.",
+      "claim": "No image-option-specific licence requirement is published, including on the cited Copilot requirements page.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge \"Ask Copilot about an image\" licensing price meter admin policy default; Edge image context menu Copilot pricing billing meter license. Read requirements, licence options, service description and both policy pages; none names this option's licence.",
+      "quote": "Searched: Microsoft Edge Ask Copilot about an image licensing price meter Copilot Chat. Read Copilot requirements, Manage Copilot Chat and overview excerpts; these give product entitlements but no licence requirement specific to the image option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The roadmap record and both policy pages name no licence for the image feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge Ask Copilot about an image licensing price meter Copilot Chat. Read the roadmap record and both policy pages in full; neither specifies the image option's licence. The icon page refers to both licensed and unlicensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has published no price specific to this image feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge Ask Copilot about an image licensing price meter Copilot Chat. Read requirements, both policy pages and overview/licensing search excerpts; no image-option-specific price was stated.",
       "severity": null,
       "fix": null
     },
@@ -281,62 +281,18 @@
       "n": 24,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No price specific to the image feature is published.",
+      "claim": "Microsoft has published no meter specific to this image feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Edge image context menu Copilot pricing billing meter license; \"Ask Copilot about\" \"image\" \"price\" \"license\". Read Copilot licence options, requirements, service description and pay-as-you-go overview; no image-option price is given.",
+      "quote": "Searched: Microsoft Edge Ask Copilot about an image licensing price meter Copilot Chat. Read requirements, both policy pages and overview billing excerpts; the latter meter other named capabilities, not the image context-menu option.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No billing meter specific to the image feature is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edge image context menu Copilot pricing billing meter license; Microsoft Edge \"Ask Copilot about an image\" licensing price meter admin policy default. Read pay-as-you-go overview and billing-rate search excerpts; these describe agents, not this image option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap record names no licence for the feature.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Admins can control availability to this feature using the EdgeEntraCopilotPageContext and Microsoft365CopilotChatIconEnabled policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The EdgeEntraCopilotPageContext reference names no licence for the image feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge \"Ask Copilot about an image\" licensing price meter admin policy default. Read the entire cited EdgeEntraCopilotPageContext reference; it describes experiences, policy scope and settings but names no image-feature licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The Microsoft365CopilotChatIconEnabled reference names no licence requirement for the image feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge \"Ask Copilot about an image\" licensing price meter admin policy default. Read the entire cited Microsoft365CopilotChatIconEnabled reference; licensed and unlicensed toolbar users are covered, but no image-feature licence is named.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[0].ui; Governance controls table",
+      "where": "controls[0].ui; Governance controls: first row",
       "type": "admin-path",
-      "claim": "Group Policy exposes the stated EdgeEntraCopilotPageContext setting under Administrative Templates > Microsoft Edge.",
+      "claim": "Group Policy locates the named EdgeEntraCopilotPageContext control under Administrative Templates > Microsoft Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
       "quote": "GP name: Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane; GP path (Mandatory): Administrative Templates/Microsoft Edge",
@@ -344,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[0].api; Governance controls table",
+      "n": 26,
+      "where": "controls[0].api; Governance controls: first row",
       "type": "command",
-      "claim": "The Windows registry control is EdgeEntraCopilotPageContext, a REG_DWORD under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "claim": "The Windows registry setting is EdgeEntraCopilotPageContext of type REG_DWORD under SOFTWARE\\Policies\\Microsoft\\Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
       "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge; Value name: EdgeEntraCopilotPageContext; Value type: REG_DWORD",
@@ -355,65 +311,21 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Group Policy exposes Control whether Microsoft 365 Copilot Chat shows in the Microsoft Edge for Business toolbar under Administrative Templates > Microsoft Edge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
-      "quote": "GP name: Control whether Microsoft 365 Copilot Chat shows in the Microsoft Edge for Business toolbar; GP path (Mandatory): Administrative Templates/Microsoft Edge",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "The mandatory Windows registry control is Microsoft365CopilotChatIconEnabled, a REG_DWORD under SOFTWARE\\Policies\\Microsoft\\Edge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge; Value name: Microsoft365CopilotChatIconEnabled; Value type: REG_DWORD",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
+      "n": 27,
       "where": "controls[0].governs; Why it matters; Governance controls",
-      "type": "behaviour",
-      "claim": "EdgeEntraCopilotPageContext controls Copilot's access to page content in the Edge side pane.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "This policy controls whether Copilot in the Microsoft Edge side pane can access page content, browsing history, and video transcript.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[0].governs; Governance controls table",
-      "type": "behaviour",
-      "claim": "EdgeEntraCopilotPageContext controls Copilot's access to browsing history in the Edge side pane.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "This policy controls whether Copilot in the Microsoft Edge side pane can access page content, browsing history, and video transcript.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[0].governs; Governance controls table",
-      "type": "behaviour",
-      "claim": "EdgeEntraCopilotPageContext controls Copilot's access to video transcript in the Edge side pane.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "This policy controls whether Copilot in the Microsoft Edge side pane can access page content, browsing history, and video transcript.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[0].note; What's changing; Why it matters; Risk assessment; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "EdgeEntraCopilotPageContext explicitly covers sharing an image from the context menu, labelled Ask Copilot about this image.",
+      "claim": "EdgeEntraCopilotPageContext governs Copilot access to page content, browsing history and video transcript in the Edge side pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "This policy controls whether Copilot in the Microsoft Edge side pane can access page content, browsing history, and video transcript.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; What's changing; Why it matters; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "The policy explicitly includes sharing an image with Copilot from the context menu, labelled Ask Copilot about this image.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
       "quote": "This includes page summarization, video summarization, sharing an image with Copilot from the context menu (\"Ask Copilot about this image\"), and other contextual queries.",
@@ -421,32 +333,32 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope",
+      "n": 29,
+      "where": "controls[0].scope and note; Risk assessment; Scope",
       "type": "applicability",
       "claim": "EdgeEntraCopilotPageContext applies only to users signed in to Edge with a Microsoft Entra account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "This policy applies only to users who are signed in to Microsoft Edge with a Microsoft Entra account and are using Copilot in the side pane.",
+      "quote": "This policy applies only to users who are signed in to Microsoft Edge with a Microsoft Entra account",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Scope; Why it matters",
-      "type": "applicability",
-      "claim": "EdgeEntraCopilotPageContext applies to Copilot experiences in the side pane.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "It applies to Copilot experiences in the side pane",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
+      "n": 30,
       "where": "Scope",
       "type": "applicability",
-      "claim": "EdgeEntraCopilotPageContext covers Microsoft 365 Copilot Business Chat in the side pane.",
+      "claim": "EdgeEntraCopilotPageContext applies to users using Copilot in the side pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "and are using Copilot in the side pane. It applies to Copilot experiences in the side pane",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "The policy includes Microsoft 365 Copilot Business Chat in the side pane.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
       "quote": "including Microsoft 365 Copilot Business Chat and Microsoft Copilot with enterprise data protection (EDP).",
@@ -454,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 32,
       "where": "Scope",
       "type": "applicability",
-      "claim": "EdgeEntraCopilotPageContext covers Microsoft Copilot with enterprise data protection in the side pane.",
+      "claim": "The policy includes Microsoft Copilot with enterprise data protection in the side pane.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
       "quote": "including Microsoft 365 Copilot Business Chat and Microsoft Copilot with enterprise data protection (EDP).",
@@ -465,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 33,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "Profiles signed in with a personal Microsoft account are outside EdgeEntraCopilotPageContext.",
+      "claim": "EdgeEntraCopilotPageContext does not apply to profiles signed in with a personal Microsoft account, including on managed devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
       "quote": "Applies to a profile that is signed in with a Microsoft account: No",
@@ -476,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope",
+      "n": 34,
+      "where": "controls[0].note; Risk assessment; Scope",
       "type": "availability",
-      "claim": "EdgeEntraCopilotPageContext is supported on Windows from version 130.",
+      "claim": "EdgeEntraCopilotPageContext is supported on Windows from Edge version 130.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
       "quote": "Windows: ≥ 130",
@@ -487,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope",
+      "n": 35,
+      "where": "controls[0].note; Risk assessment; Scope",
       "type": "availability",
-      "claim": "EdgeEntraCopilotPageContext is supported on macOS from version 130.",
+      "claim": "EdgeEntraCopilotPageContext is supported on macOS from Edge version 130.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
       "quote": "macOS: ≥ 130",
@@ -498,8 +410,8 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Security & identity; Scope; Open questions",
+      "n": 36,
+      "where": "Risk assessment; Scope; Open questions",
       "type": "availability",
       "claim": "EdgeEntraCopilotPageContext is not supported on Android.",
       "status": "supported",
@@ -509,8 +421,8 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Security & identity; Scope; Open questions",
+      "n": 37,
+      "where": "Risk assessment; Scope; Open questions",
       "type": "availability",
       "claim": "EdgeEntraCopilotPageContext is not supported on iOS.",
       "status": "supported",
@@ -520,7 +432,7 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 38,
       "where": "Risk assessment: Data exposure",
       "type": "default",
       "claim": "When EdgeEntraCopilotPageContext is unconfigured, access for its contextual queries is enabled by default in non-EU regions.",
@@ -531,29 +443,29 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 39,
       "where": "Risk assessment: Data exposure",
       "type": "default",
       "claim": "When EdgeEntraCopilotPageContext is unconfigured, access for its contextual queries is disabled by default in EU regions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "If you don't configure this policy: Access is disabled by default in EU regions.",
+      "quote": "If you don't configure this policy: ... Access is disabled by default in EU regions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 40,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "When EdgeEntraCopilotPageContext is unconfigured, users can change the access setting in Edge settings.",
+      "claim": "When the policy is unconfigured, users can turn its access setting on or off in Edge settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "If you don't configure this policy: Users can turn this setting on or off in Microsoft Edge settings.",
+      "quote": "If you don't configure this policy: ... Users can turn this setting on or off in Microsoft Edge settings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 41,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "applicability",
       "claim": "Copilot cannot access page content on pages protected by DLP policies even when EdgeEntraCopilotPageContext is enabled.",
@@ -564,21 +476,65 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[1].governs; controls[1].note; What's changing; Risk assessment; Governance controls",
+      "n": 42,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft365CopilotChatIconEnabled controls whether the Microsoft 365 Copilot Chat icon appears in the Edge for Business toolbar.",
+      "claim": "EdgeEntraCopilotPageContext can be mandatory.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
-      "quote": "this policy controls whether the Microsoft 365 Copilot Chat icon is shown in the Microsoft Edge for Business toolbar for Microsoft 365 Copilot licensed and unlicensed users.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "Can be mandatory: Yes",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Scope",
+      "n": 43,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "EdgeEntraCopilotPageContext cannot be set as recommended.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "Can be recommended: No; GP path (Recommended): N/A",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].ui; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "Group Policy locates Control whether Microsoft 365 Copilot Chat shows in the Microsoft Edge for Business toolbar under Administrative Templates > Microsoft Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
+      "quote": "GP name: Control whether Microsoft 365 Copilot Chat shows in the Microsoft Edge for Business toolbar; GP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].api; Governance controls: second row",
+      "type": "command",
+      "claim": "The Windows registry setting is Microsoft365CopilotChatIconEnabled of type REG_DWORD under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge; Value name: Microsoft365CopilotChatIconEnabled; Value type: REG_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].governs and note; What's changing; Risk assessment; Governance controls",
       "type": "applicability",
-      "claim": "Microsoft365CopilotChatIconEnabled applies to Entra ID Edge profiles.",
+      "claim": "Microsoft365CopilotChatIconEnabled controls whether the Copilot Chat icon shows in the Edge for Business toolbar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
+      "quote": "this policy controls whether the Microsoft 365 Copilot Chat icon is shown in the Microsoft Edge for Business toolbar",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].scope; Scope",
+      "type": "applicability",
+      "claim": "Microsoft365CopilotChatIconEnabled applies to users in an Entra ID Edge profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
       "quote": "For users in an Entra ID Microsoft Edge profile",
@@ -586,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 48,
       "where": "Scope",
       "type": "applicability",
-      "claim": "Microsoft365CopilotChatIconEnabled covers Microsoft 365 Copilot licensed users.",
+      "claim": "Microsoft365CopilotChatIconEnabled applies to both Microsoft 365 Copilot licensed and unlicensed users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
       "quote": "for Microsoft 365 Copilot licensed and unlicensed users.",
@@ -597,18 +553,7 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "Microsoft365CopilotChatIconEnabled also covers users without a Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
-      "quote": "for Microsoft 365 Copilot licensed and unlicensed users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
+      "n": 49,
       "where": "controls[1].note; Scope",
       "type": "applicability",
       "claim": "Microsoft365CopilotChatIconEnabled applies only when users access Copilot in the side pane.",
@@ -619,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 50,
       "where": "controls[1].note; Scope",
       "type": "availability",
-      "claim": "Microsoft365CopilotChatIconEnabled is supported on Windows from version 139.",
+      "claim": "Microsoft365CopilotChatIconEnabled is supported on Windows from Edge version 139.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
       "quote": "Windows: ≥ 139",
@@ -630,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 51,
       "where": "controls[1].note; Scope",
       "type": "availability",
-      "claim": "Microsoft365CopilotChatIconEnabled is supported on macOS from version 139.",
+      "claim": "Microsoft365CopilotChatIconEnabled is supported on macOS from Edge version 139.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
       "quote": "macOS: ≥ 139",
@@ -641,7 +586,7 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 52,
       "where": "Scope; Open questions",
       "type": "availability",
       "claim": "Microsoft365CopilotChatIconEnabled is not supported on Android.",
@@ -652,7 +597,7 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 53,
       "where": "Scope; Open questions",
       "type": "availability",
       "claim": "Microsoft365CopilotChatIconEnabled is not supported on iOS.",
@@ -663,32 +608,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 54,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "EdgeEntraCopilotPageContext can be set as a mandatory policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "Can be mandatory: Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "EdgeEntraCopilotPageContext cannot be set as recommended.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "Can be recommended: No",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft365CopilotChatIconEnabled can be set as mandatory.",
+      "claim": "Microsoft365CopilotChatIconEnabled can be mandatory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
       "quote": "Can be mandatory: Yes",
@@ -696,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 55,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft365CopilotChatIconEnabled can be set as recommended.",
+      "claim": "Microsoft365CopilotChatIconEnabled can be recommended.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
       "quote": "Can be recommended: Yes",
@@ -707,32 +630,32 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 56,
       "where": "What's changing; Risk assessment: Change & support; Governance controls; Open questions",
       "type": "absence",
-      "claim": "The Microsoft365CopilotChatIconEnabled reference does not document its interaction with the image context-menu entry.",
+      "claim": "The icon policy page does not document its interaction with the image context-menu item.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Microsoft365CopilotChatIconEnabled\" \"image\" \"context menu\". Read the entire cited icon-policy reference and Configuring Copilot Features; neither describes the image-menu interaction. The roadmap separately names this policy as an availability control.",
+      "quote": "Searched: Microsoft365CopilotChatIconEnabled image context menu EdgeEntraCopilotPageContext. Read the full icon policy, context policy and management-service page; the icon policy describes toolbar visibility, not image-menu interaction.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
+      "n": 57,
       "where": "Risk assessment: Security & identity; Open questions",
       "type": "absence",
-      "claim": "Availability of this image option on Android and iOS is not stated.",
+      "claim": "Microsoft has not stated whether this image option is available on Android or iOS.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge \"Ask Copilot about this image\" default availability Android iOS pricing license. Read the roadmap, both policy references and EdgeCopilotEnabled search excerpts; mobile Copilot is documented, but this image option's mobile availability is not.",
+      "quote": "Searched: Microsoft Edge \"Ask Copilot about this image\" context menu default availability Android iOS. Read policy pages and mobile Edge configuration/EdgeCopilotEnabled excerpts; mobile Copilot is documented, but not this image option's availability.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 58,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap describes a user-initiated context-menu action, not autonomous Copilot action.",
+      "claim": "The roadmap describes a user-initiated context-menu action, not Copilot acting autonomously.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "enables users to instantly analyze images from the web by sending them directly to Copilot from the Edge context menu",
@@ -740,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 59,
       "where": "Risk assessment: Change & support",
       "type": "record",
-      "claim": "The roadmap record gives no link to user-facing documentation for this feature.",
+      "claim": "The roadmap supplies no link to user-facing documentation for the feature.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"moreInfoLink\": null",
@@ -751,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 60,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The Edge management service Copilot features page lists an Access to browser context dropdown.",
+      "claim": "The Edge management service Copilot features page documents an Access to browser context dropdown.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features",
       "quote": "use each dropdown to select Enabled or Disabled ... Access to browser context: Allows Microsoft 365 Copilot Chat to use a user's browser context, such as page content, to provide contextual responses.",
@@ -762,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 61,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The Edge management service Copilot features page lists a Copilot icon in the toolbar dropdown.",
+      "claim": "The Edge management service Copilot features page documents a Copilot icon in the toolbar dropdown.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features",
       "quote": "use each dropdown to select Enabled or Disabled ... Copilot icon in the toolbar: Shows the Copilot icon in the Microsoft Edge for Business toolbar.",
@@ -773,19 +696,19 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 62,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "The cited Edge management service Copilot features page does not name the policies behind its dropdowns.",
+      "claim": "The management-service Copilot features page does not name the policies behind those dropdowns.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"microsoft-edge-management-service-copilot-features\" \"EdgeEntraCopilotPageContext\" \"Microsoft365CopilotChatIconEnabled\". Read the complete Configuring Copilot Features page; it names dropdowns but neither underlying policy.",
+      "quote": "Searched: Microsoft365CopilotChatIconEnabled image context menu EdgeEntraCopilotPageContext. Read Configuring Copilot Features in full; it names dropdowns but neither EdgeEntraCopilotPageContext nor Microsoft365CopilotChatIconEnabled.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-20T13:41:09.365Z",
+    "at": "2026-12-27T12:28:47.284Z",
     "summary": {
       "links": 5,
       "unreachable": 0,
@@ -905,6 +828,12 @@
       "date": "2026-12-20",
       "status": "held",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
+      "status": "verified",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

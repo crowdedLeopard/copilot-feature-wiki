@@ -76,15 +76,17 @@ changes:
     note: "Corrected the default state to admin opt-in, since Monitor data needs tenant-level analytics turned on; the rollout check now gives the full Monitor > Products > Power Pages path."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -180,9 +182,9 @@ cost: Low. Microsoft states tenant-level analytics is free and Monitor needs no 
 impact: Low. Power Platform and Dynamics 365 administrators can view all tenant sites; System administrators can view sites in environments where they have that role.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: At rollout / admin-path: The site list is reached at Power Platform admin center > Monitor > Products > Power Pages. | Found: In the navigation pane, select Monitor. In the Monitor pane, under Products, select Power Pages. Preview features aren't meant for production use and might have restricted functionality. | Fix: Replace 'Open Monitor > Products > Power Pages in the Power Platform admin center and confirm that active production sites appear; expect sites without traffic to be missing.' with 'Open Monitor > Products > Power Pages in the Power Platform admin center to evaluate the preview with active test sites; expect sites without traffic to be missing.' | Source: https://learn.microsoft.com/power-pages/admin/monitor-site-usage-performance
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The rollout checklist directs readers to check the Power Pages Monitor view, but the controls table has no row for that check. | Found: Open Monitor > Products > Power Pages in the Power Platform admin center and confirm that active production sites appear; the controls table contains only the tenant-level analytics setting. | Fix: Remove the checklist bullet beginning 'Open Monitor > Products > Power Pages' because its Monitor view has no controls-table row; do not add a row during this correction.
+- [supported, minor] Governance guidance: At rollout / admin-path: Administrators can open the site list at Power Platform admin center > Monitor > Products > Power Pages to check active production sites. | Found: In the navigation pane, select Monitor. In the Monitor pane, under Products, select Power Pages. Preview features aren't meant for production use and might have restricted functionality. | Fix: Replace the rollout bullet with 'Open Monitor > Products > Power Pages in the Power Platform admin center to evaluate the preview with active test sites; expect sites without traffic to be missing.' The cited Power Pages preview page says preview features are not meant for production use. | Source: https://learn.microsoft.com/power-pages/admin/monitor-site-usage-performance
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The rollout checklist asks readers to check the Power Pages Monitor view, but that check has no corresponding controls-table row. | Found: Open Monitor > Products > Power Pages in the Power Platform admin center and confirm that active production sites appear; the controls table contains only the tenant-level analytics setting. | Fix: Remove the checklist bullet beginning 'Open Monitor > Products > Power Pages' because its Monitor view has no controls-table row; do not add a row during this correction. Removing it also resolves the preview-production wording finding.
 -->

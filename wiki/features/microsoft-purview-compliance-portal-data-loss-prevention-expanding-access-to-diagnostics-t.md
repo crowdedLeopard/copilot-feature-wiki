@@ -83,15 +83,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 73 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 71 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 72 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 68
+  claims: 72
+  confirmed: 69
   unconfirmed: 2
   contradicted: 1
   attempts: 0
@@ -185,12 +187,12 @@ cost: Low. Microsoft publishes DLP licensing by workload (Microsoft 365 E3 for D
 impact: Low. Only administrators in the named Microsoft Entra roles and Purview role groups notice; end users see nothing.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first sentence / behaviour: Most DLP troubleshooting is done by compliance and security staff. | Found: Searched: Microsoft Purview DLP diagnostics compliance security staff most troubleshooting end users. Read self-help diagnostics, Purview permissions and related search excerpts; these establish eligible roles, not who performs most troubleshooting. | Fix: Replace the first sentence with 'This change gives compliance and security administrators a troubleshooting route that does not require Global Administrator.'
+- [unsupported, major] Why it matters: first sentence / behaviour: Most DLP troubleshooting is done by compliance and security staff. | Found: Searched: "Purview" "DLP troubleshooting" "compliance" "security staff"; "DLP diagnostics" "most" "troubleshooting" "end users". Read self-help diagnostics, permissions and search excerpts; these establish roles, not who performs most troubleshooting. | Fix: Replace the first sentence with 'This change gives compliance and security administrators a troubleshooting route that does not require Global Administrator.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: notes / role: The role groups page lists Role Management in Purview Administrators. | Found: Purview Administrators ... Admin Unit Extension Manager Purview Domain Manager Role Management | Fix: Add 'The Permissions in the Microsoft Purview portal page says Role Management is assigned only to Organization Management, while the roles-and-role-groups page lists it in both groups.' Cite https://learn.microsoft.com/purview/purview-permissions and https://learn.microsoft.com/defender-office-365/scc-permissions. | Source: https://learn.microsoft.com/defender-office-365/scc-permissions
-- [unsupported, minor] rationale: impact / behaviour: Only administrators in the named roles notice the change and end users see nothing. | Found: Searched: Microsoft Purview DLP diagnostics compliance security staff most troubleshooting end users. Read roadmap and self-help diagnostics; they describe administrator access, not a guarantee that all end-user-visible effects are absent. | Fix: Replace the impact rationale with 'Low. The documented change expands access to administrator diagnostics in the Microsoft Purview portal.'
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The diagnostic access check named in the governance checklist has no corresponding controls row. | Found: Open Solutions > Data Loss Prevention > Diagnostics as a Compliance Administrator ... Controls rows cover only Purview role group membership and Microsoft Entra role assignment. | Fix: Remove the checklist bullet 'Open Solutions > Data Loss Prevention > Diagnostics as a Compliance Administrator to confirm the page is available in your tenant.' The verified diagnostic path remains in What's changing and Scope.
+- [supported, minor] Governance controls: role groups page / role: The roles-and-role-groups page lists Role Management in Purview Administrators. | Found: | Purview Administrators | Create, edit, and delete domains and perform role assignments. | Admin Unit Extension Manager  Purview Domain Manager  Role Management | | Fix: Add 'The Permissions in the Microsoft Purview portal page says Role Management is assigned only to Organization Management, while the roles-and-role-groups page lists it in both groups.' Cite https://learn.microsoft.com/purview/purview-permissions and https://learn.microsoft.com/defender-office-365/scc-permissions. | Source: https://learn.microsoft.com/defender-office-365/scc-permissions
+- [unsupported, minor] rationale: impact / behaviour: Only administrators in the named roles notice the change and end users see nothing. | Found: Searched: "Purview" "DLP diagnostics" "end-user"; "DLP diagnostics" "most" "troubleshooting" "end users". Read roadmap, self-help diagnostics and search excerpts; they describe administrator eligibility, not a guarantee of no end-user-visible effects. | Fix: Replace the impact rationale with 'Low. The documented change expands access to administrator diagnostics in the Microsoft Purview portal.'
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist's diagnostic access check has no corresponding controls row. | Found: Open Solutions > Data Loss Prevention > Diagnostics as a Compliance Administrator to confirm the page is available in your tenant. ... Controls rows cover Purview role group membership and Microsoft Entra role assignment. | Fix: Remove the checklist bullet 'Open Solutions > Data Loss Prevention > Diagnostics as a Compliance Administrator to confirm the page is available in your tenant.' The verified diagnostic path remains in What's changing and Scope.
 -->

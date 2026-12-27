@@ -64,7 +64,7 @@ controls:
     note: "Microsoft Learn documents no setting for either at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-27"
 roadmapModified: "2026-02-24T16:30:56"
 changes:
   - date: "2026-11-29"
@@ -83,19 +83,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-27"
+    note: "Corrected the Data exposure risk: reporting mailbox only stops messages going to Microsoft for analysis, but Microsoft still retrieves metadata from supported non-Microsoft reporting tools; clarified when the agentic layer is used."
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-27"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 72
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "2a06cb17c1ebc930180c08e4e00ebf04"
+  contradicted: 0
+  attempts: 0
+  hash: "0ec35381c497dd8eddb4e8dfdde97650"
 ---
 
 ## What's changing
@@ -112,12 +116,12 @@ The roadmap item is **Launched** (General Availability), with a target of Novemb
 
 The verdict an analyst sees for a reported message may now come from an AI agent rather than a model score or a human grader, and arrives with a written reason. Analysts act on these results: they create Tenant Allow/Block List entries, tell users the outcome and decide whether to dispute. A fluent explanation can make a wrong verdict more persuasive, so the review habit matters more than before.
 
-Learn describes agentic grading as available in Plan 2 and documents no setting to turn it on or off, so phishing reports that reach Microsoft from a Plan 2 tenant go through it without any admin action. Whether user reports reach Microsoft at all is still decided by **Send reported items to**, whose default is **Microsoft and my reporting mailbox**.
+Learn describes agentic grading as available in Plan 2 and documents no setting to turn it on or off, so phishing reports that reach Microsoft from a Plan 2 tenant enter the documented grading workflow; the agentic layer is used when machine learning does not return a high-confidence verdict. Whether user reports reach Microsoft at all is still decided by **Send reported items to**, whose default is **Microsoft and my reporting mailbox**.
 
 ## Risk assessment
 
 **Data exposure**
-- Submitting a message to Microsoft copies its content, headers, attachments and routing data; Learn says the submission is held in data centres in the USA, Microsoft personnel might read it, and Microsoft might use AI to evaluate it. **Send reported items to** > **My reporting mailbox only** keeps user reports in the tenant unless an admin submits them.
+- Submitting a message to Microsoft copies its content, headers, attachments and routing data; Learn says the submission is held in data centres in the USA, Microsoft personnel might read it, and Microsoft might use AI to evaluate it. **Send reported items to** > **My reporting mailbox only** prevents messages being sent to Microsoft for analysis unless an admin submits them; with supported non-Microsoft reporting tools, Microsoft still retrieves message metadata to populate the Submissions page and fire alerts ([Set-ReportSubmissionPolicy](https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy)).
 
 **Security & identity**
 - Learn describes no new role or permission for this feature. Reading results on the Submissions page needs the Security Administrator or Security Reader role groups, the matching Microsoft Entra roles, or Defender XDR unified RBAC permissions.
@@ -184,12 +188,4 @@ The **Send reported items to** setting governs reports from the built-in Report 
 risk: Low. It changes how Microsoft grades messages already submitted to it, not what is submitted; the existing Send reported items to setting still decides whether user reports reach Microsoft.
 cost: Low. Learn ties agentic grading to Defender for Office 365 Plan 2 and publishes no separate price or meter; the cost is analyst time reading and checking the new verdicts.
 impact: Low. Security analysts who read results on the Submissions page notice the change; Learn describes the explanations as written for admins.
--->
-
-<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure / behaviour: Send reported items to > My reporting mailbox only keeps user reports in the tenant unless an administrator submits them. | Found: Reported messages are sent only to the reporting mailbox: Microsoft pulls metadata from messages sent to the Exchange Online reporting mailbox by non-Microsoft tools. Microsoft uses the metadata to populate the submissions page in the Microsoft Defender Portal and fire alerts. | Fix: Replace the final sentence of the Data exposure bullet with 'Send reported items to > My reporting mailbox only prevents messages being sent to Microsoft for analysis unless an admin submits them; with supported non-Microsoft reporting tools, Microsoft still retrieves message metadata to populate the Submissions page and fire alerts.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: second paragraph / behaviour: Phishing reports reaching Microsoft from a Plan 2 tenant go through its grading without administrator action. | Found: If machine learning returns a verdict with high confidence, this verdict is shown for the submission result. If not, the message goes to agentic grading for additional analysis/response. | Fix: Replace 'so phishing reports that reach Microsoft from a Plan 2 tenant go through it without any admin action' with 'so phishing reports that reach Microsoft from a Plan 2 tenant enter the documented grading workflow; the agentic layer is used when machine learning does not return a high-confidence verdict'. | Source: https://learn.microsoft.com/defender-office-365/submissions-result-definitions
 -->

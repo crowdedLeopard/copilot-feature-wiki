@@ -17,8 +17,8 @@ impact: "low"
 defaultState: "unknown"
 action: "none"
 licensing:
-  model: "mixed"
-  notes: "Microsoft's Windows page says web-scoped Copilot Chat is at no additional cost for Microsoft Entra users, and work-scoped chat needs the paid add-on Microsoft 365 Copilot licence. No licence specific to the goodbye word is published."
+  model: "included"
+  notes: "The goodbye option is within the licensed Copilot voice experience. Microsoft's voice FAQ says voice features are not currently available without a Microsoft Copilot licence; the licensing page lists Microsoft Copilot with Microsoft 365 E7 or as an add-on. No licence specific to the goodbye word is published."
 audiences: ["m365-admin","change-adoption"]
 tags: ["m365-copilot","copilot-chat","speech","retention"]
 sources:
@@ -30,6 +30,15 @@ sources:
     kind: "learn"
   - title: "copilotAdminSetting resource type"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotadminsetting"
+    kind: "learn"
+  - title: "Frequently asked questions about voice features in Microsoft Copilot"
+    url: "https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64"
+    kind: "docs"
+  - title: "Get started with Copilot Voice"
+    url: "https://support.microsoft.com/topic/get-started-with-voice-features-in-microsoft-365-copilot-9262968d-565e-470c-a04b-991eb8e0d1ea"
+    kind: "docs"
+  - title: "What you need to use Microsoft Copilot"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-license-options"
     kind: "learn"
   - title: "Microsoft 365 Roadmap item 529864"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=529864"
@@ -44,7 +53,7 @@ controls:
     note: "Microsoft states there is no feature-specific toggle for admins to disable voice chat today (November 2026)."
 confidence: "low"
 created: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-27"
 roadmapModified: "2026-09-15T23:00:36"
 changes:
   - date: "2026-11-30"
@@ -57,26 +66,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 36 statements not yet confirmed"
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-27"
+    note: "Corrected licensing: voice needs a Microsoft Copilot licence per Microsoft's voice FAQ, not general Copilot Chat; also noted the documented end-session buttons, activation options and temporary feedback audio storage."
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-27"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 41
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "95774052dff68ab18a3d518ac8bac725"
+  contradicted: 0
+  attempts: 0
+  hash: "a1dc1dfc022b230be1259e59ee353555"
 ---
 
 ## What's changing
 
-Users of voice in Microsoft 365 Copilot on Windows can end a voice session by saying "bye" or "goodbye". The roadmap item describes this as a "semantic goodbye word" that, paired with the "Hey Copilot" wake word, gives a fully hands-free voice experience on Windows devices. Microsoft Learn does not describe the goodbye word itself at the time of writing (November 2026), so what follows about its behaviour is the roadmap's description.
+Users of voice in Microsoft 365 Copilot on Windows can end a voice session by saying "bye" or "goodbye". The roadmap item describes this as a "semantic goodbye word" that, paired with the "Hey Copilot" wake word, gives a fully hands-free voice experience on Windows devices. Microsoft Learn does not describe the goodbye word itself at the time of writing (November 2026), so what follows about its behaviour is the roadmap's description. The roadmap describes ending a session by saying bye or goodbye; Microsoft's [voice FAQ](https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64) instead instructs users to select Mute or Dismiss, and [Get started with Copilot Voice](https://support.microsoft.com/topic/get-started-with-voice-features-in-microsoft-365-copilot-9262968d-565e-470c-a04b-991eb8e0d1ea) instructs users to select X.
 
-Microsoft's Windows client management page describes the voice chat it ends. Users can start a voice chat with a short or long press of the Copilot key (or Win+C), or with the "Hey Copilot" wake word, which the page calls an opt-in feature that starts a conversation whenever it is enabled and the PC is unlocked. Voice chats give real-time spoken responses grounded in the user's work data through Microsoft Graph and the web. See [the Hey Copilot briefing](/features/m365-copilot-say-hey-copilot-to-activate-voice-conversations-with-the-m365-copilot-app-on/) for the wake word.
+Microsoft's Windows client management page describes the voice chat it ends. Users can start a voice chat by briefly pressing the Copilot key (or Win+C) and selecting Start a new voice chat, by long-pressing the key or shortcut to open the voice controller directly, or by using the Hey Copilot wake word. The page calls the wake word an opt-in feature that starts a conversation whenever it is enabled and the PC is unlocked. Voice chats give real-time spoken responses grounded in the user's work data through Microsoft Graph and the web. See [the Hey Copilot briefing](/features/m365-copilot-say-hey-copilot-to-activate-voice-conversations-with-the-m365-copilot-app-on/) for the wake word.
 
 The roadmap record shows the item as Launched, with a preview date of November CY2025 and a target of December CY2025, release phases General Availability and Preview, the Desktop platform and the Worldwide (Standard Multi-Tenant) cloud. Microsoft has not stated whether the goodbye word is on for every voice user or needs a setting.
 
@@ -89,7 +102,7 @@ Microsoft has not stated what happens on arrival, and the Windows page says ther
 ## Risk assessment
 
 **Data exposure**
-- No change from voice chat itself: Microsoft's Windows page says text transcripts from voice chats are stored and managed like regular Copilot conversations, so existing retention, eDiscovery and audit policies apply, and no user or Copilot audio is stored.
+- No change from voice chat itself: Microsoft's Windows page says text transcripts from voice chats are stored and managed like regular Copilot conversations, so existing retention, eDiscovery and audit policies apply. The Windows page says no user or Copilot audio is stored, but [Get started with Copilot Voice](https://support.microsoft.com/topic/get-started-with-voice-features-in-microsoft-365-copilot-9262968d-565e-470c-a04b-991eb8e0d1ea) says work or school account audio is temporarily stored for feedback, accessed only if feedback is submitted, and deleted after 48 hours.
 
 **Security & identity**
 - No change: the roadmap describes a way to close a session, not a new sign-in, identity or permission.
@@ -104,11 +117,13 @@ Microsoft has not stated what happens on arrival, and the Windows page says ther
 
 Microsoft's [Windows client management page](https://learn.microsoft.com/windows/client-management/manage-windows-copilot) says the web scope of Microsoft Copilot Chat is available at no additional cost to customers signed in with a Microsoft Entra account, and that users with the paid add-on Microsoft 365 Copilot licence can toggle between web and work in the Microsoft Copilot app. Voice chats are described on the same page as grounded in work data through Microsoft Graph and the web.
 
+General Chat licensing does not establish voice eligibility: Microsoft's [voice FAQ](https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64) says voice features are not currently available without a Microsoft Copilot licence, and [Get started with Copilot Voice](https://support.microsoft.com/topic/get-started-with-voice-features-in-microsoft-365-copilot-9262968d-565e-470c-a04b-991eb8e0d1ea) says availability depends on subscription and region. Microsoft's [licensing page](https://learn.microsoft.com/copilot/plan/copilot-license-options) says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education Microsoft 365 subscription plans.
+
 A licence, meter or charge specific to the goodbye word is not yet published. The indirect cost is a line in user communications about voice.
 
 ## Scope
 
-- **Users:** people using voice in Microsoft 365 Copilot on Windows devices, per the roadmap item. Copilot Chat licensing applies as set out under Cost and licensing.
+- **Users:** people using voice in Microsoft 365 Copilot on Windows devices, per the roadmap item. Microsoft's voice FAQ requires a Microsoft Copilot licence for voice features.
 - **Platform:** Desktop, per the roadmap record; the description names Windows devices.
 - **Cloud:** Worldwide (Standard Multi-Tenant), per the roadmap record. Other clouds are not listed on the item.
 - **Rollout:** Launched; preview November CY2025, target December CY2025; release phases General Availability and Preview.
@@ -149,16 +164,6 @@ Microsoft's Windows client management page states that there is no feature-speci
 
 <!-- rationale
 risk: Low. The change adds a spoken way to close a voice session; Microsoft's pages describe no new data access, and voice transcripts are kept like regular Copilot conversations.
-cost: Low. No licence or meter specific to the goodbye word is published; the known cost is user communication. Copilot Chat's own licence rules still apply.
+cost: Low. No licence or meter specific to the goodbye word is published; the known cost is user communication. Microsoft's voice FAQ requires a Microsoft Copilot licence for voice features.
 impact: Low. Only people who already use voice chat in the Copilot app on Windows notice it, and only when they say "bye" or "goodbye".
--->
-
-<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.model and notes; Scope: Users / licensing: The goodbye feature has mixed entitlement described by free Entra web Chat and paid Microsoft 365 Copilot work Chat licensing. | Found: Can users without a Microsoft Copilot license interact with Copilot using voice too? Voice features aren't currently available for users without a Microsoft Copilot license; however, it will be available to those users soon. | Fix: Set licensing.model to 'included'. Replace licensing.notes with: 'The goodbye option is within the licensed Copilot voice experience. Microsoft's voice FAQ says voice features are not currently available without a Microsoft Copilot license; the licensing page lists Microsoft Copilot with Microsoft 365 E7 or as an add-on. No licence specific to the goodbye word is published.' In Scope replace 'Copilot Chat licensing applies as set out under Cost and licensing' with 'Microsoft's voice FAQ requires a Microsoft Copilot license for voice features.' In Cost and licensing retain the attributed general Chat background, then add: 'General Chat licensing does not establish voice eligibility: Microsoft's voice FAQ says voice features are not currently available without a Microsoft Copilot license, and Get started with Copilot Voice says availability depends on subscription and region.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64, https://learn.microsoft.com/copilot/plan/copilot-license-options and https://support.microsoft.com/topic/get-started-with-voice-features-in-microsoft-365-copilot-9262968d-565e-470c-a04b-991eb8e0d1ea. | Source: https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; What's changing; Risk assessment; Governance guidance; rationale: impact / record: Users can close a Microsoft 365 Copilot voice session on Windows by saying bye or goodbye. | Found: Now users can close a voice session on Windows by simply saying bye or goodbye when they want to close voice session. | Fix: Keep the roadmap attribution and add: 'The roadmap describes ending a session by saying bye or goodbye; Microsoft's voice FAQ instead instructs users to select Mute or Dismiss, and Get started with Copilot Voice instructs users to select X.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64 and https://support.microsoft.com/topic/get-started-with-voice-features-in-microsoft-365-copilot-9262968d-565e-470c-a04b-991eb8e0d1ea. Do not invent a reconciliation.
-- [supported, minor] What's changing: second paragraph / behaviour: Users can start a voice chat with a short press of the Copilot key or Win+C. | Found: Short press the Copilot key (or Win+C) and select the Start a new voice chat icon on the lightweight prompt box. | Fix: Replace the activation sentence with: 'Users can start a voice chat by briefly pressing the Copilot key (or Win+C) and selecting Start a new voice chat, by long-pressing the key or shortcut to open the voice controller directly, or by using the Hey Copilot wake word.' | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
-- [supported, minor] Risk assessment: Data exposure / behaviour: The Windows page says no user or Copilot audio is stored. | Found: No user or Copilot audio is stored. | Fix: Replace the audio clause with: 'The Windows page says no user or Copilot audio is stored, but Get started with Copilot Voice says work or school account audio is temporarily stored for feedback, accessed only if feedback is submitted, and deleted after 48 hours.' Cite https://support.microsoft.com/topic/get-started-with-voice-features-in-microsoft-365-copilot-9262968d-565e-470c-a04b-991eb8e0d1ea. The voice FAQ at https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64 also describes temporary feedback storage and deletion after 48 hours. | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
 -->
