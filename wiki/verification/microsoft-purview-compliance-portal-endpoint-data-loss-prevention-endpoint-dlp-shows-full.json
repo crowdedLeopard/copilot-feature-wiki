@@ -3,7 +3,7 @@
   "roadmapId": 480734,
   "title": "Microsoft Purview Endpoint DLP: show the full path of the target domain in Activity explorer",
   "status": "verified-with-gaps",
-  "date": "2026-12-20",
+  "date": "2026-12-27",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 53,
-    "confirmed": 51,
+    "claims": 52,
+    "confirmed": 50,
     "unconfirmed": 0,
     "contradicted": 2,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "Pass: the roadmap facts, licensing and Activity explorer permissions are supported, and targeted searches found no documented setting for the longer target address. Minor corrections concern the action rating, an access-review checklist item missing from the controls table, and a citation for exporting activity data.",
+  "summary": "The briefing passes: its roadmap facts, Endpoint DLP licensing and Activity explorer background are supported, and targeted searches did not resolve the narrowly stated documentation gaps. Minor corrections remain: use prepare rather than review, remove the access-review checklist step that has no controls row, and cite the export reference.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
+      "where": "title; summary; What's changing; Risk assessment; controls[0].governs; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes Endpoint DLP showing the full path of the target domain, rather than just the domain name, in Activity explorer.",
+      "claim": "The roadmap describes Endpoint DLP showing the full path of the target domain rather than just the domain name in Activity explorer.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Endpoint DLP should show full path of target domain and not just the domain name in Activity Explorer.",
@@ -37,17 +37,6 @@
     },
     {
       "n": 2,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The quoted sentence is the whole roadmap description.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"description\": \"Endpoint DLP should show full path of target domain and not just the domain name in Activity Explorer.\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -58,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is April CY2025.",
@@ -69,18 +58,7 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
+      "n": 4,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -91,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -102,10 +80,32 @@
       "fix": null
     },
     {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "GCC is listed on the roadmap record.",
+      "claim": "The roadmap lists DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
@@ -114,31 +114,9 @@
     },
     {
       "n": 9,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "GCC High is listed on the roadmap record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "DoD is listed on the roadmap record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: products; title",
-      "type": "record",
-      "claim": "The change belongs to Microsoft Purview.",
+      "claim": "The roadmap product is Microsoft Purview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Purview\"]",
@@ -146,7 +124,18 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 10,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-09-16T22:57:03.",
@@ -157,98 +146,21 @@
       "fix": null
     },
     {
+      "n": 12,
+      "where": "What's changing; front matter: changes; Governance guidance: After rollout",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this specific full-target-domain-path display change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Endpoint DLP\" \"full path\" \"Activity\"; opened Get started with activity explorer, Learn about Endpoint data loss prevention and Configure endpoint data loss prevention settings; no description of this change found.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 13,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated the default state of this full-target-path display change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Endpoint DLP\" \"full path\" \"default\" \"historical\"; read the roadmap record, Get started with activity explorer, Learn about Endpoint data loss prevention and Configure endpoint data loss prevention settings. No default for this display change was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The included licensing model is appropriate for a display option within licensed Endpoint DLP.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance |\n| Endpoint Data Loss Prevention (DLP) | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The Purview service description lists Endpoint DLP as included in Microsoft 365 E5/A5/G5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance |\n| Endpoint Data Loss Prevention (DLP) | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The Purview service description lists Endpoint DLP as included in Microsoft Purview Suite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance |\n| Endpoint Data Loss Prevention (DLP) | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate licence specific to this display change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview Endpoint DLP Activity explorer full path target domain licensing price meter; read Microsoft Purview service description, Get started with activity explorer and Learn about Endpoint data loss prevention. No display-specific licence was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate meter for this display change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview Endpoint DLP Activity explorer full path target domain licensing price meter; read Microsoft Purview service description, Get started with activity explorer and Learn about Endpoint data loss prevention. No meter for this display change was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate price for this display change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview Endpoint DLP Activity explorer full path target domain licensing price meter; read Microsoft Purview service description, Get started with activity explorer and Learn about Endpoint data loss prevention. No display-specific price was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; front matter: changes",
-      "type": "absence",
-      "claim": "Microsoft Learn does not describe the specific roadmap change to the displayed target-domain path.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Activity explorer\" \"target domain\" \"full path\"; read Get started with activity explorer, Learn about Endpoint data loss prevention and dlpEndpointAuditRecord resource type. No passage described this specific display change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Activity explorer obtains its activity information from the Microsoft 365 unified audit logs.",
+      "claim": "Activity explorer gets its activity information from the Microsoft 365 unified audit logs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
       "quote": "The activity information comes from the Microsoft 365 unified audit logs. It's transformed and then made available in the activity explorer UI.",
@@ -256,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 14,
       "where": "What's changing; Scope",
       "type": "behaviour",
       "claim": "When Endpoint DLP is enabled, Activity explorer includes device-level activities from onboarded Windows 10 devices.",
@@ -267,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 15,
       "where": "What's changing; Scope",
       "type": "behaviour",
       "claim": "When Endpoint DLP is enabled, Activity explorer includes device-level activities from onboarded Windows 11 devices.",
@@ -278,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 16,
       "where": "What's changing; Scope",
       "type": "behaviour",
       "claim": "When Endpoint DLP is enabled, Activity explorer includes device-level activities from onboarded devices running the three most recent major macOS versions.",
@@ -289,84 +201,106 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 17,
       "where": "What's changing; Why it matters; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not specified which Endpoint DLP activities show the longer target-domain value.",
+      "claim": "Microsoft does not state which Endpoint DLP activities carry the longer target-domain value.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Purview Endpoint DLP Activity explorer full target URL path masking redaction browser operating system; read Get started with activity explorer and Learn about Endpoint data loss prevention. No activity-by-activity coverage for the longer target-domain display was stated.",
+      "quote": "Searched: \"Activity explorer\" \"full path\" \"target\" \"browsers\" and \"Endpoint DLP\" \"full path\" \"Activity\"; opened Activity explorer and Endpoint DLP Learn pages and Export-ActivityExplorerData; no event mapping for this change found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft does not state which browsers show the longer target-domain value.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Activity explorer\" \"full path\" \"target\" \"browsers\"; opened Activity explorer, Endpoint DLP and Configure endpoint data loss prevention settings; browser restrictions are documented, but browser coverage of this display change is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope",
+      "type": "absence",
+      "claim": "Microsoft does not state which operating systems show the longer target-domain value.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Endpoint DLP Activity explorer full path target domain 480734 default enabled rollout historical events GCC; opened Activity explorer and Endpoint DLP Learn pages; general device support does not specify coverage of this display change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state of this display change is unknown because Microsoft does not state what happens on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Endpoint DLP\" \"target domain\" \"default\" and Endpoint DLP Activity explorer full path target domain 480734 default enabled rollout historical events GCC; read roadmap record, Activity explorer, Endpoint DLP and Endpoint settings; no change-specific default found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state whether events recorded before the change display the longer target-domain value.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Endpoint DLP\" \"target domain\" \"historical\" \"rollout\"; read roadmap record, Activity explorer, Endpoint DLP and Export-ActivityExplorerData; no statement about retroactive full-target-domain-path display found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "Learn does not explain how the new target-domain path is used in investigations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Endpoint DLP\" \"full path\" \"Activity\"; read Get started with activity explorer and Learn about Endpoint data loss prevention; no explanation of this new target-domain path's investigative use found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Learn does not say whether the new target-domain path is masked, trimmed or shown unredacted.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Endpoint DLP\" \"target domain\" \"redacted\" \"trimmed\" and \"Activity explorer\" \"target domain\" \"mask\" \"path\"; opened Activity explorer, Endpoint DLP, Endpoint settings and dlpEndpointAuditRecord; no change-specific masking rule found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope; Governance guidance: At rollout; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state rollout mechanics for this display change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Endpoint DLP\" \"target domain\" \"historical\" \"rollout\" and Endpoint DLP Activity explorer full path target domain 480734 default enabled rollout historical events GCC; read roadmap record, Activity explorer and Endpoint DLP; no rollout mechanics found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The sources describe no change to existing behaviour beyond the target-domain display.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Endpoint DLP\" \"full path\" \"Activity\"; read roadmap record, Activity explorer, Endpoint DLP and Endpoint settings; the record describes the display only, and Learn does not identify additional behaviour for this change.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft has not specified which browsers produce the longer target-domain value for this display change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview Endpoint DLP Activity explorer full target URL path masking redaction browser operating system; read Learn about Endpoint data loss prevention and Configure endpoint data loss prevention settings. Browser enforcement coverage does not specify this display change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing; Scope",
-      "type": "absence",
-      "claim": "Microsoft has not specified which operating systems show the longer target-domain value.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview Endpoint DLP Activity explorer full target URL path masking redaction browser operating system; read Get started with activity explorer and Learn about Endpoint data loss prevention. General supported-device lists do not specify this display change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing; Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether events recorded before the change acquire the longer target-domain value.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Endpoint DLP\" \"full path\" \"default\" \"historical\"; read the roadmap record, Get started with activity explorer, Learn about Endpoint data loss prevention and dlpEndpointAuditRecord resource type. No historical-event treatment for this change was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn does not specify whether this displayed target-domain path is trimmed, masked or shown unredacted.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Activity explorer\" \"target\" \"path\" \"redact\"; read Get started with activity explorer, Learn about Endpoint data loss prevention, Configure endpoint data loss prevention settings and dlpEndpointAuditRecord resource type. No redaction treatment for this field was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Rollout mechanics for this display change are not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview Endpoint DLP Activity explorer full path target domain display setting default rollout historical events; read the roadmap record, Get started with activity explorer and Learn about Endpoint data loss prevention. No change-specific rollout mechanics were stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "summary",
-      "type": "absence",
-      "claim": "No administrator action to enable this specific display change is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview Endpoint DLP Activity explorer full path target domain display setting default rollout historical events; read the roadmap record, Get started with activity explorer and Configure endpoint data loss prevention settings. No enablement action for this change was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap item names no new permission.",
@@ -377,7 +311,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 27,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap item names no new role.",
@@ -388,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 28,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap item names no new identity.",
@@ -399,19 +333,8 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 29,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes no new enforcement behaviour.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Endpoint DLP should show full path of target domain and not just the domain name in Activity Explorer.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "The roadmap describes no new policy action.",
       "status": "supported",
@@ -421,21 +344,98 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Why it matters",
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new enforcement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Endpoint DLP should show full path of target domain and not just the domain name in Activity Explorer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model is supported by Endpoint DLP being included in Microsoft 365 E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance |\n| Endpoint Data Loss Prevention (DLP) | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Purview service description lists Endpoint DLP as included in Microsoft 365 A5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance |\n| Endpoint Data Loss Prevention (DLP) | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Purview service description lists Endpoint DLP as included in Microsoft 365 G5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance |\n| Endpoint Data Loss Prevention (DLP) | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Purview service description lists Endpoint DLP as included in Microsoft Purview Suite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance |\n| Endpoint Data Loss Prevention (DLP) | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No source describes this change altering existing behaviour beyond the display.",
+      "claim": "Microsoft publishes no separate licence specific to this display change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Activity explorer\" \"target domain\" \"full path\"; read the roadmap record, Get started with activity explorer, Learn about Endpoint data loss prevention and Configure endpoint data loss prevention settings. No additional behavioural change was described for this roadmap item.",
+      "quote": "Searched: Endpoint DLP full path target domain Activity explorer license price meter cost; read Microsoft Purview service description, Activity explorer and Endpoint DLP; the Endpoint DLP entitlement is published, but no separate display-change licence was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate meter specific to this display change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Endpoint DLP full path target domain Activity explorer license price meter cost; read Microsoft Purview service description, Activity explorer and Endpoint DLP; no meter for this display change was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price specific to this display change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Endpoint DLP full path target domain Activity explorer license price meter cost; read Microsoft Purview service description, Activity explorer and Endpoint DLP; no price for this display change was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Scope; Governance guidance: Before rollout",
+      "where": "Scope",
       "type": "role",
-      "claim": "Information Protection Admin is a Purview role listed for Activity explorer.",
+      "claim": "Learn lists Information Protection Admin as a Microsoft Purview role for Activity explorer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
       "quote": "Microsoft Purview roles\n- Information Protection Admin",
@@ -444,42 +444,42 @@
     },
     {
       "n": 39,
-      "where": "Scope; Governance guidance: Before rollout",
+      "where": "Scope",
       "type": "role",
-      "claim": "Information Protection Analyst is a Purview role listed for Activity explorer.",
+      "claim": "Learn lists Information Protection Analyst as a Microsoft Purview role for Activity explorer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
-      "quote": "Microsoft Purview roles\n- Information Protection Admin\n- Information Protection Analyst",
+      "quote": "Microsoft Purview roles\n- Information Protection Analyst",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Scope; Governance guidance: Before rollout",
+      "where": "Scope",
       "type": "role",
-      "claim": "Information Protection Investigator is a Purview role listed for Activity explorer.",
+      "claim": "Learn lists Information Protection Investigator as a Microsoft Purview role for Activity explorer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
-      "quote": "- Information Protection Investigator",
+      "quote": "Microsoft Purview roles\n- Information Protection Investigator",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "Scope; Governance guidance: Before rollout",
+      "where": "Scope",
       "type": "role",
-      "claim": "Information Protection Reader is listed for Activity explorer together with Information Protection Admin.",
+      "claim": "Learn lists Information Protection Reader along with Information Protection Admin for Activity explorer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
-      "quote": "- Information Protection Reader (along with Information Protection Admin)",
+      "quote": "Information Protection Reader (along with Information Protection Admin)",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Scope; Governance guidance: Before rollout",
+      "where": "Scope",
       "type": "role",
-      "claim": "Compliance Admins is a Microsoft 365 role listed for Activity explorer.",
+      "claim": "Learn lists Compliance Admins as a Microsoft 365 role for Activity explorer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
       "quote": "Microsoft 365 roles\n- Compliance Admins",
@@ -488,61 +488,50 @@
     },
     {
       "n": 43,
-      "where": "Scope; Governance guidance: Before rollout",
+      "where": "Scope",
       "type": "role",
-      "claim": "Security Admins is a Microsoft 365 role listed for Activity explorer.",
+      "claim": "Learn lists Security Admins as a Microsoft 365 role for Activity explorer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
-      "quote": "Microsoft 365 roles\n- Compliance Admins\n- Security Admins",
+      "quote": "Microsoft 365 roles\n- Security Admins",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Scope; Governance guidance: Before rollout",
+      "where": "Scope",
       "type": "role",
-      "claim": "Compliance Data Admins is a Microsoft 365 role listed for Activity explorer.",
+      "claim": "Learn lists Compliance Data Admins as a Microsoft 365 role for Activity explorer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
-      "quote": "- Compliance Data Admins",
+      "quote": "Microsoft 365 roles\n- Compliance Data Admins",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
       "where": "controls[0].note; Risk assessment: Data exposure; Governance controls; rationale: impact",
-      "type": "applicability",
-      "claim": "Activity explorer access is granted through the roles and role groups listed in its documentation.",
+      "type": "role",
+      "claim": "Access to Activity explorer and its events is governed by the documented roles and role groups for the feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
-      "quote": "An account must be explicitly assigned membership in any one of these role groups, or must be explicitly granted the role.",
+      "quote": "An account must be explicitly assigned membership in any one of these role groups, or must be explicitly granted the role.\nUse roles and role groups to fine-tune your access controls.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Governance controls",
+      "where": "controls[0].ui and api; summary; Governance controls",
       "type": "absence",
-      "claim": "The documented Activity explorer access roles are not a separate access control for this target-address field.",
+      "claim": "No tenant UI setting or automation operation is documented to choose how much of the target-domain address this change displays.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Purview Activity explorer target domain full path field permissions role access control; read Get started with activity explorer and Permissions in the Microsoft Purview portal search excerpts. Access roles were documented for Activity explorer, not for this field separately.",
+      "quote": "Searched: Endpoint DLP Activity explorer full target domain path setting PowerShell Microsoft Graph display configure masking redaction; \"Endpoint DLP\" \"full path\" \"PowerShell\"; opened Endpoint settings, dlpEndpointAuditRecord and Export-ActivityExplorerData; no display control found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "controls[0].ui; controls[0].api; controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents neither an admin UI setting nor an automation operation that chooses how much of the target address Activity explorer shows for Endpoint DLP events.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Activity explorer\" \"full path\" \"PowerShell\" \"setting\"; read Activity explorer, Endpoint DLP settings, dlpEndpointAuditRecord and Set-DlpComplianceRule syntax search excerpts. Export-ActivityExplorerData exports records; no operation setting the displayed address length was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
       "where": "Open questions",
       "type": "behaviour",
       "claim": "Activity explorer reports on up to 30 days of data.",
@@ -553,40 +542,7 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "rationale: impact",
-      "type": "record",
-      "claim": "The roadmap does not describe a different experience for end users.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Endpoint DLP should show full path of target domain and not just the domain name in Activity Explorer.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Governance guidance: Before rollout; Governance controls",
-      "type": "consistency",
-      "claim": "The checklist recommends reviewing and removing Activity explorer access, but the controls table has no row for that access control.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Review who holds the Information Protection roles and the Microsoft 365 roles that Learn lists for Activity explorer, and remove access nobody needs. / How much of the target address Activity explorer shows for Endpoint DLP events",
-      "severity": "minor",
-      "fix": "Remove the first Before rollout bullet, beginning 'Review who holds the Information Protection roles'. Keep the documented role information in Scope and Governance controls; do not add a control row."
-    },
-    {
-      "n": 51,
-      "where": "front matter: action",
-      "type": "consistency",
-      "claim": "The review action rating treats this existing display change as an optional capability or a new control.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "action: \"review\" / Endpoint DLP events in Activity explorer are to show the full path of the target domain, not just the domain name. / Tell compliance and security analysts that Endpoint DLP events may show a longer target value than before.",
-      "severity": "minor",
-      "fix": "Change action from 'review' to 'prepare'. The assessment scale assigns prepare to a redesign of existing behaviour that needs low-risk communication, including when its default state is unknown."
-    },
-    {
-      "n": 52,
+      "n": 48,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Activity explorer data can be exported.",
@@ -594,22 +550,55 @@
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/export-activityexplorerdata?view=exchange-ps",
       "quote": "Use the Export-ActivityExplorerData cmdlet to export activities from Data classification &gt; Activity Explorer in the Microsoft 365 Purview compliance portal.",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/powershell/module/exchangepowershell/export-activityexplorerdata?view=exchange-ps to sources with the title 'Export-ActivityExplorerData'; it supports the After rollout bullet's reference to exported Activity explorer data."
+      "fix": "Add https://learn.microsoft.com/powershell/module/exchangepowershell/export-activityexplorerdata?view=exchange-ps to sources with the title 'Export-ActivityExplorerData'. Keep the After rollout bullet unchanged."
     },
     {
-      "n": 53,
+      "n": 49,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist asks administrators to review and remove Activity explorer access, but the controls table has no access-control row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review who holds the Information Protection roles and the Microsoft 365 roles that Learn lists for Activity explorer, and remove access nobody needs. / How much of the target address Activity explorer shows for Endpoint DLP events",
+      "severity": "minor",
+      "fix": "Remove the first Before rollout bullet, beginning 'Review who holds the Information Protection roles'. Keep the role information in Scope and Governance controls unchanged; do not add a controls row."
+    },
+    {
+      "n": 50,
+      "where": "front matter: action; Governance guidance: Before rollout",
+      "type": "consistency",
+      "claim": "The review action rating does not fit an existing display redesign for which the briefing recommends low-risk communication.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "action: \"review\" / Endpoint DLP events in Activity explorer are to show the full path of the target domain, not just the domain name. / Tell compliance and security analysts that Endpoint DLP events may show a longer target value than before.",
+      "severity": "minor",
+      "fix": "Change action from 'review' to 'prepare'. The Assessment scales assign prepare to a redesign of existing behaviour that needs low-risk communication, including when its default state is unknown."
+    },
+    {
+      "n": 51,
       "where": "rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes no new data access beyond the change in what Activity explorer displays.",
+      "type": "absence",
+      "claim": "No new data access is described for this display change.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Endpoint DLP should show full path of target domain and not just the domain name in Activity Explorer.",
+      "source": null,
+      "quote": "Searched: \"Endpoint DLP\" \"full path\" \"Activity\"; read roadmap record, Activity explorer, Endpoint DLP and dlpEndpointAuditRecord; no new data-access mechanism is described for this display change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "rationale: impact",
+      "type": "absence",
+      "claim": "End users are not described as seeing anything different from this display change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Endpoint DLP\" \"full path\" \"Activity\"; read roadmap record, Activity explorer and Endpoint DLP; the change concerns Activity explorer and no end-user-facing change is described.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-20T03:50:18.563Z",
+    "at": "2026-12-27T13:24:50.377Z",
     "summary": {
       "links": 5,
       "unreachable": 0,
@@ -658,6 +647,12 @@
     },
     {
       "date": "2026-11-30",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

@@ -118,15 +118,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 63
+  claims: 66
+  confirmed: 64
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -233,11 +235,11 @@ cost: Low. Inactive mailboxes need no usage licence and no meter is documented f
 impact: Low. Only Exchange and compliance administrators notice. Inactive mailboxes belong to former employees, so no current user sees a change.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout / applicability: The restore procedure is not supported for inactive mailboxes configured with an auto-expanding archive. | Found: An inactive mailbox that's configured with an auto-expanding archive can't be recovered or restored. | Fix: Cite https://learn.microsoft.com/purview/inactive-mailboxes-in-office-365#inactive-mailboxes-and-auto-expanding-archives for the auto-expanding archive restriction and add that page to sources if the sentence is retained. | Source: https://learn.microsoft.com/purview/inactive-mailboxes-in-office-365#inactive-mailboxes-and-auto-expanding-archives
-- [supported, minor] Governance guidance: At rollout / behaviour: Microsoft advises identifying the test inactive mailbox by Distinguished Name or Exchange GUID rather than SMTP address. | Found: the best way to do this is by using its Distinguished Name or Exchange GUID value. ... for instructions that specifically tell you to use the primary SMTP address, you can't use the Distinguished Name or Exchange GUID value | Fix: Replace the checklist sentence with 'Test the Set-Mailbox removal on one inactive mailbox, identified by its Distinguished Name or Exchange GUID rather than its SMTP address, as Microsoft advises.' This avoids extending the advice to Invoke-HoldRemovalAction, whose reference requires an email address. | Source: https://learn.microsoft.com/purview/delete-an-inactive-mailbox
-- [contradicted, minor] front matter: risk; rationale: risk / consistency: The medium risk rating fits the standard for a new removal control that does nothing until an administrator opts in. | Found: Page: 'Medium. Nothing happens until someone runs the command'. Standard: low means 'nothing happens until an admin opts in'; a new control is rated on exposure remaining at its default. | Fix: Set risk to 'low' and replace its rationale with 'Low. Leaving this removal control unused does not change existing holds. Administrators must still approve its use carefully because removing the final hold leads to permanent deletion after the 30-day soft-deleted retention period.'
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The restore procedure recommended by the checklist is represented in the controls table. | Found: Checklist: 'Copy mail still needed to another mailbox before removing the final hold, using the Restore an inactive mailbox procedure'. The table lists hold removal, hold inspection and removal history, but no restore procedure. | Fix: Remove the Before rollout bullet recommending Restore an inactive mailbox, which has no matching controls-table row. Retain the existing discussion of copying needed mail in Cost and licensing; do not add a control row during this correction.
+- [supported, minor] Governance guidance: Before rollout / applicability: The restore procedure is unsupported for an inactive mailbox with an auto-expanding archive. | Found: An inactive mailbox that's configured with an auto-expanding archive can't be recovered or restored. | Fix: If this sentence is retained, cite https://learn.microsoft.com/purview/inactive-mailboxes-in-office-365#inactive-mailboxes-and-auto-expanding-archives and add that page to sources; the cited Restore an inactive mailbox page does not state the restriction. | Source: https://learn.microsoft.com/purview/inactive-mailboxes-in-office-365#inactive-mailboxes-and-auto-expanding-archives
+- [supported, minor] Governance guidance: At rollout / behaviour: Microsoft advises identifying the test inactive mailbox by Distinguished Name or Exchange GUID rather than SMTP address. | Found: the best way to do this is by using its Distinguished Name or Exchange GUID value. ... for instructions that specifically tell you to use the primary SMTP address, you can't use the Distinguished Name or Exchange GUID value | Fix: Replace the bullet with 'Test the Set-Mailbox removal on one inactive mailbox, identified by its Distinguished Name or Exchange GUID rather than its SMTP address, as Microsoft advises.' Invoke-HoldRemovalAction requires an email address. | Source: https://learn.microsoft.com/purview/delete-an-inactive-mailbox
+- [contradicted, minor] front matter: risk; rationale: risk / consistency: The medium risk rating agrees with the standard for a removal control that does nothing until an administrator uses it. | Found: Page: 'Medium. Nothing happens until someone runs the command'. Standard: low includes 'nothing happens until an admin opts in'; a new control is rated on exposure remaining at its default. | Fix: Set risk to 'low' and replace its rationale with 'Low. Leaving this removal control unused does not change existing holds. Administrators must still approve its use carefully because removing the final hold leads to permanent deletion after the 30-day soft-deleted retention period.'
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The restore control recommended in the checklist is represented in the controls table. | Found: Checklist: 'Copy mail still needed to another mailbox before removing the final hold, using the Restore an inactive mailbox ... procedure'. The table contains hold removal, hold inspection and removal history, but no restore control. | Fix: Remove the Before rollout bullet recommending Restore an inactive mailbox because it has no matching controls-table row. Retain the existing discussion of copying needed mail in Cost and licensing; do not add a row during correction.
 -->

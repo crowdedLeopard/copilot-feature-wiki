@@ -124,15 +124,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 109 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 109 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 105 statements not yet confirmed"
 version: 7
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 109
-  confirmed: 109
+  claims: 105
+  confirmed: 105
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -235,10 +237,10 @@ cost: Medium. Learn lists licences that give user rights to the Priority cleanup
 impact: Low. Microsoft's notice says user workflows do not change unless an admin configures and applies a priority cleanup policy, so the people who notice are Purview administrators and approvers.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; rationale: cost / licensing: The mixed licensing classification reflects eligible suites and an Information Protection and Governance add-on. | Found: Microsoft 365 A5 Information Protection and Governance – Students is an add-on license that extends advanced data protection and governance capabilities to student accounts. | Fix: Add https://learn.microsoft.com/microsoft-365/education/guide/1-addons/addons-students#microsoft-365-a5-info-protection-and-governance---students to sources for the add-on classification. Retain the Purview service description for Priority cleanup entitlements. | Source: https://learn.microsoft.com/microsoft-365/education/guide/1-addons/addons-students#microsoft-365-a5-info-protection-and-governance---students
-- [supported, minor] Open questions / command: Set-RetentionCompliancePolicy has a PriorityCleanup parameter. | Found: The PriorityCleanup switch specifies whether to update a Priority cleanup policy. You don't need to specify a value with this switch. | Fix: Add https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancepolicy to sources for the PriorityCleanup parameter mentioned in Open questions. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancepolicy
-- [supported, minor] Open questions / command: New-RetentionComplianceRule has a PriorityCleanup parameter. | Found: The PriorityCleanup switch specifies whether to create a rule associated with a Priority cleanup policy. You don't need to specify a value with this switch. | Fix: Add https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule to sources for the PriorityCleanup parameter mentioned in Open questions. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule
+- [supported, minor] front matter: licensing.model; licensing.notes; rationale: cost / licensing: The mixed licensing classification reflects eligible suites and an Information Protection and Governance add-on. | Found: Microsoft 365 A5 Information Protection and Governance – Students is an add-on license that extends advanced data protection and governance capabilities to student accounts. | Fix: Add https://learn.microsoft.com/microsoft-365/education/guide/1-addons/addons-students#microsoft-365-a5-info-protection-and-governance---students to sources for the add-on classification; retain the Purview service description for Priority cleanup entitlements. | Source: https://learn.microsoft.com/microsoft-365/education/guide/1-addons/addons-students
+- [supported, minor] Open questions / command: Set-RetentionCompliancePolicy has a PriorityCleanup parameter. | Found: The PriorityCleanup switch specifies whether to update a Priority cleanup policy. You don't need to specify a value with this switch. | Fix: Add https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancepolicy to sources for the PriorityCleanup parameter named in Open questions. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancepolicy
+- [supported, minor] Open questions / command: New-RetentionComplianceRule has a PriorityCleanup parameter. | Found: The PriorityCleanup switch specifies whether to create a rule associated with a Priority cleanup policy. You don't need to specify a value with this switch. | Fix: Add https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule to sources for the PriorityCleanup parameter named in Open questions. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule
 -->

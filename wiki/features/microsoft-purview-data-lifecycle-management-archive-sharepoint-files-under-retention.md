@@ -116,15 +116,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -237,8 +239,8 @@ cost: Variable. Learn says file-level archive requires a Microsoft 365 E5 licenc
 impact: Low. Compliance and SharePoint admins see a new option; users notice once a policy archives their files, which then need reactivating before they can be read.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview retention-policy route passes through Full directory and Static to Choose locations, with the note providing the archive-setting continuation. | Found: If you chose Static: On the Choose locations page, toggle on or off any of the locations except the locations for Teams and Viva Engage. ... For Decide if you want to retain content, delete it, or both page, specify the configuration options for retaining and deleting content. | Fix: In front matter and the rendered table, replace the path with 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations > SharePoint sites > Decide if you want to retain content, delete it, or both > Archive retained items in secure and compliant Microsoft 365 Archive to reduce cost'. The final setting label is documented at the already-cited https://learn.microsoft.com/purview/retention-settings. | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview retention-policy path passes through Full directory and Static to Choose locations, with the note continuing to the archive option. | Found: If you chose Static: On the Choose locations page, toggle on or off any of the locations except the locations for Teams and Viva Engage. For Decide if you want to retain content, delete it, or both page, specify the configuration options for retaining and deleting content. | Fix: In front matter and the rendered table, extend controls[0].ui.path to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations > SharePoint classic and communication sites > Decide if you want to retain content, delete it, or both > Archive retained items in secure and compliant Microsoft 365 Archive to reduce cost'. Use 'SharePoint classic and communication sites' in the note for this Static route. The static location name and final archive option are on the already-cited https://learn.microsoft.com/purview/retention-settings. | Source: https://learn.microsoft.com/purview/create-retention-policies
 -->

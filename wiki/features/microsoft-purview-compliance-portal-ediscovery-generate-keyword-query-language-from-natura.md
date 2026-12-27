@@ -139,15 +139,17 @@ changes:
     note: "Corrected: added that Security Copilot in eDiscovery needs premium eDiscovery entitlement (Office 365 E5, Microsoft 365 E5 or a related E5 add-on) to licensing and scope, and completed the Copilot role assignment path."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-20"
+  status: "verified-with-gaps"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -246,4 +248,11 @@ The Graph beta plugin resource page lists only List, but the Microsoft.Graph.Bet
 risk: Medium. Case details typed into the prompt are processed by Security Copilot, which by default lets some documented Microsoft Purview roles use it; the query only runs when a person pastes it and selects Run query.
 cost: Variable. Each use consumes Security Compute Units (SCUs): from the monthly allowance included with Microsoft 365 E5 and E7, or from provisioned and overage capacity billed through Azure for other tenants.
 impact: Low. The documented workflow is for building searches in eDiscovery cases.
+-->
+
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].ui; Governance controls / admin-path: Copilot roles are assigned through Home menu > Role assignment > Add members > person or group > Copilot owner or Copilot contributor. | Found: Select the home menu. Select Role assignment > Add members. ... Select the person or group. Select the Security Copilot role to assign (Copilot owner or Copilot contributor). | Fix: Keep the path supported by authentication. Add: 'Microsoft's navigation overview also groups Role assignment under Home menu > Owner > Role assignment.' Cite https://learn.microsoft.com/copilot/security/navigating-security-copilot, whose home-menu section lists Role assignment under Owner. | Source: https://learn.microsoft.com/copilot/security/authentication
+- [supported, minor] controls[3].ui; Governance controls / admin-path: The usage dashboard is reached through Home menu > Owner settings > Usage monitoring. | Found: Sign in to Security Copilot ... and go to the Home menu > Owner settings. Select Usage monitoring. | Fix: Keep the path supported by manage-usage. Add: 'Microsoft's navigation overview also lists Usage monitoring directly under Home menu > Owner > Usage monitoring.' Cite https://learn.microsoft.com/copilot/security/navigating-security-copilot, whose home-menu section lists Usage monitoring under Owner. | Source: https://learn.microsoft.com/copilot/security/manage-usage
 -->

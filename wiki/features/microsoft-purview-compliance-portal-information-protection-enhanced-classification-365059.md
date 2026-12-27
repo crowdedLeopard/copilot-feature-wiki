@@ -109,15 +109,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 66 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
+  claims: 66
+  confirmed: 65
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -211,10 +213,13 @@ cost: Low. Endpoint DLP is included in Microsoft 365 E5/A5/G5 and the other plan
 impact: Medium. Users who write in Thai on devices covered by Endpoint DLP policies may see more policy tips or blocks; other users notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The Thai spacing change reads no new data and makes no change to the files or devices scanned. | Found: Searched: "Purview" "Thai" "classification" "data access"; Purview Thai keyword spacing endpoint 365059 license charge meter automatic classification new data access. Read endpoint settings, Endpoint DLP overview and custom SIT creation; no unchanged-data-access assurance found. | Fix: Replace the Data exposure bullet with 'The roadmap describes improved keyword matching, not an expansion of the files or devices scanned.' Replace 'it reads no new data' in the risk rationale with 'the roadmap describes improved keyword matching, not an expansion of the files or devices scanned'.
+- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The Thai spacing change reads no new data and makes no change to the files or devices scanned. | Found: Searched: Purview Thai classification new data permissions scans 365059. Read the roadmap, custom SIT creation, SIT overview and Endpoint DLP settings/overview; no passage guarantees unchanged data access or scanning scope for Thai spacing. | Fix: Replace the Data exposure bullet with 'The roadmap describes improved keyword matching, not an expansion of the files or devices scanned.' Replace 'it reads no new data' in the risk rationale with 'the roadmap describes improved keyword matching, not an expansion of the files or devices scanned'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: After rollout / behaviour: Administrators can edit an existing custom sensitive information type in the Microsoft Purview portal. | Found: Information Protection > Classifiers > Sensitive info types and choose the sensitive information type from the list that you want to modify. ... Choose Edit. ... or edit/remove the existing ones. | Fix: Cite https://learn.microsoft.com/purview/sit-manage-custom-sits-compliance-center for 'by editing the SIT in the portal' in the After rollout bullet and add it to sources with the title 'Manage custom sensitive information types'. | Source: https://learn.microsoft.com/purview/sit-manage-custom-sits-compliance-center
+- [supported, minor] What's changing / behaviour: Thai is written without spaces between words. | Found: Writing systems used for other East Asian languages, such as Thai, Japanese, and Chinese, don't separate words or syllables with word separators like spaces. | Fix: Cite https://learn.microsoft.com/globalization/fonts-layout/text-boundaries for 'Thai is written without spaces between words' and add it to sources with the title 'Text boundaries'. | Source: https://learn.microsoft.com/globalization/fonts-layout/text-boundaries
+- [supported, minor] What's changing; Scope: Not covered here / record: Separate roadmap item 366697 covers automatic Thai keyword spacing in Exchange Online, Teams, SharePoint and OneDrive. | Found: Record 366697: spaces will be added automatically in keywords which will ensure higher match accuracy across all cloud locations (Exchange, Teams, One Drive, SharePoint). | Fix: Cite https://www.microsoft.com/microsoft-365/roadmap?id=366697 for the separate cloud-workload feature and add it to sources as 'Microsoft 365 Roadmap item 366697'; the related briefing alone is not evidence.
+- [supported, minor] Scope: Location / availability: Endpoint DLP can monitor onboarded macOS devices. | Found: onboarded macOS devices running any of the three latest released versions. | Fix: In the Location bullet, replace 'and macOS devices' with 'and macOS devices running any of the three latest released versions', preserving the statement that Thai-spacing operating-system coverage is not stated. | Source: https://learn.microsoft.com/purview/endpoint-dlp-getting-started
+- [supported, minor] Governance guidance: After rollout / behaviour: An administrator can edit an existing custom SIT in the Microsoft Purview portal. | Found: Information Protection > Classifiers > Sensitive info types and choose the sensitive information type from the list that you want to modify. ... Choose Edit. ... or edit/remove the existing ones. | Fix: Cite https://learn.microsoft.com/purview/sit-manage-custom-sits-compliance-center for 'by editing the SIT in the portal' in the After rollout bullet and add it to sources with the title 'Manage custom sensitive information types'. | Source: https://learn.microsoft.com/purview/sit-manage-custom-sits-compliance-center
 -->
