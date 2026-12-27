@@ -57,15 +57,17 @@ changes:
     note: "Corrected the Microsoft Copilot licence requirement (no qualifying Microsoft 365 subscription needed), removed an unsupported claim about what data the option reads, and stopped calling user guidance the only control."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 40
+  claims: 36
+  confirmed: 36
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -1,18 +1,19 @@
 # Lint report
 
-Generated 2026-12-27T10:08:08.328Z. 1963 briefings, 111 concepts, 0 quarantined.
-Independent check: 633 verified, 1441 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 13 held and not published.
+Generated 2026-12-27T11:02:41.891Z. 1962 briefings, 111 concepts, 0 quarantined.
+Independent check: 632 verified, 1441 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 14 held and not published.
 
 ## Errors (0)
 
-## Warnings (27)
+## Warnings (28)
 - _held/agent-365-control-plane-for-agents.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 30, 71, 73, 75)
 - _held/copilot-studio-computer-use-for-web-browsing-on-microsoft-copilot-harness.md: held (parked since 2026-11-16, 6 attempts): 5 blocking findings (claims 28, 48, 64, 66, 73)
 - _held/copilot-studio-mcp-tools-in-agents.md: held (parked since 2026-11-16, 6 attempts): 6 blocking findings (claims 20, 50, 51, 52, 68, 72)
 - _held/dataverse-agent-users-entra-agent-identity.md: held (parked since 2026-11-16, 6 attempts): 2 blocking findings (claims 33, 49)
 - _held/facilitator.md: held (parked since 2026-11-22, 4 attempts): 1 blocking finding (claim 14)
 - _held/m365-admin-center-cross-tenant-orchestrated-migration.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 25, 53, 59, 70)
-- _held/m365-copilot-connect-m365-copilot-to-guru-for-internal-knowledge-and-insights.md: held (failed since 2026-12-27, 1 attempt): 1 blocking finding (claim 82)
+- _held/m365-copilot-edit-capability-for-selecting-permission-reading-option-for-existing-servicen.md: held (failed since 2026-12-27, 1 attempt): 2 blocking findings (claims 17, 18)
+- _held/m365-copilot-increased-efficiency-with-auto-generated-copilot-pages.md: held (failed since 2026-12-27, 1 attempt): 1 blocking finding (claim 36)
 - _held/microsoft-copilot-studio-conversational-configuration-of-connectors-in-copilot-studio.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 28, 70)
 - _held/microsoft-purview-integration-with-entra-gsa-internet-access-to-enable-sensitive-file-filt.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 68, 73)
 - _held/planner-support-for-microsoft-information-protection-mip-content-sensitivity-labels.md: held (parked since 2026-12-03, 5 attempts): 3 blocking findings (claims 25, 45, 54)
@@ -34,7 +35,7 @@ Independent check: 633 verified, 1441 verified with gaps, 0 awaiting correction 
 - concepts/sensitivity-labels.md: body link to missing concepts/retention
 - concepts/version-history.md: body link to missing concepts/retention
 
-## Info (2281)
+## Info (2263)
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: control "Administrator switch for LinkMasterFields and LinkChildFields on Access combo and list boxes" has neither an admin UI nor an API documented
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: low confidence, roadmap text only
 - features/access-design-access-forms-and-reports-without-22-inch-size-constraints.md: control "Whether designers can build forms and reports wider than 22 inches" has neither an admin UI nor an API documented
@@ -165,23 +166,18 @@ Independent check: 633 verified, 1441 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-copilot-response-personalization-memory-citations.md: control "Separate switch for memory citations" has neither an admin UI nor an API documented
 - features/m365-copilot-copilot-search-copilot-search-copilot-chat-available-when-using-copilot-searc.md: control "Separate switch for the Copilot Chat side pane in Copilot Search" has neither an admin UI nor an API documented
 - features/m365-copilot-copilot-search-helps-you-discover-people.md: control "Tenant-wide switch for people results in Copilot Search" has neither an admin UI nor an API documented
-- features/m365-copilot-copilot-search-matches-on-people-s-department.md: last checked 7 days ago (re-check due)
 - features/m365-copilot-copilot-search-matches-on-people-s-department.md: control "Whether Copilot Search matches people on department, as a tenant switch" has neither an admin UI nor an API documented
-- features/m365-copilot-copilot-shortcuts-for-pages-on-mobile.md: last checked 7 days ago (re-check due)
+- features/m365-copilot-copilot-shortcuts-for-pages-on-mobile.md: related "m365-copilot-increased-efficiency-with-auto-generated-copilot-pages" is held and not published (the link is dropped from the page until it returns)
 - features/m365-copilot-copilot-shortcuts-for-pages-on-mobile.md: control "Separate switch for Copilot Shortcuts or Copilot edits in Pages on mobile" has neither an admin UI nor an API documented
 - features/m365-copilot-copilot-suggested-rename.md: control "Tenant-wide switch for Copilot suggested rename in OneDrive" has neither an admin UI nor an API documented
 - features/m365-copilot-copilot-suggested-rename.md: low confidence, roadmap text only
 - features/m365-copilot-copilot-surfaces-key-statistics-in-the-top-of-a-document-487850.md: control "Switch for the key statistics summary in Word on desktop on its own" has neither an admin UI nor an API documented
 - features/m365-copilot-copilot-surfaces-key-statistics-in-the-top-of-a-document.md: control "Switch for the key statistics summary in Word for Mac on its own" has neither an admin UI nor an API documented
 - features/m365-copilot-copilot-takes-emails-and-meetings-into-account-while-drafting-content-in-word.md: control "Whether this automatic email and meeting context can be turned off on its own in Word" has neither an admin UI nor an API documented
-- features/m365-copilot-copilot-uses-enterprise-assets-hosted-on-adobe-experience-manager-when-516037.md: last checked 7 days ago (re-check due)
 - features/m365-copilot-copilot-uses-enterprise-assets-hosted-on-adobe-experience-manager-when-516037.md: control "PowerPoint-side switch for AEM images, separate from the connection" has neither an admin UI nor an API documented
-- features/m365-copilot-copilot-uses-enterprise-assets-hosted-on-adobe-experience-manager-when-516038.md: last checked 7 days ago (re-check due)
-- features/m365-copilot-copilot-uses-enterprise-assets-hosted-on-adobe-experience-manager-when-creati.md: last checked 7 days ago (re-check due)
 - features/m365-copilot-copilot-voice-support-in-word-and-powerpoint.md: control "A switch that turns off voice in Word and PowerPoint without turning off Copilot" has neither an admin UI nor an API documented
 - features/m365-copilot-copilot-workspaces-add-an-existing-project-as-a-reference.md: control "Separate switch for linking Projects to Copilot Workspaces" has neither an admin UI nor an API documented
 - features/m365-copilot-copilot-workspaces-add-an-existing-project-as-a-reference.md: low confidence, roadmap text only
-- features/m365-copilot-copilot-workspaces-organize-shared-workspace-content-into-sections.md: last checked 7 days ago (re-check due)
 - features/m365-copilot-copilot-workspaces-organize-shared-workspace-content-into-sections.md: control "Separate switch for sections in Copilot Workspaces" has neither an admin UI nor an API documented
 - features/m365-copilot-copilot-workspaces-organize-shared-workspace-content-into-sections.md: low confidence, roadmap text only
 - features/m365-copilot-copilot-workspaces-updated-workspace-memory.md: control "Whether workspace memory is available to users" has neither an admin UI nor an API documented
@@ -193,19 +189,16 @@ Independent check: 633 verified, 1441 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-create-a-presentation-with-copilot-in-powerpoint-directly-from-the-pow-560536.md: control "Whether the Copilot option on PowerPoint Home can be hidden on its own" has neither an admin UI nor an API documented
 - features/m365-copilot-create-a-presentation-with-copilot-in-powerpoint-directly-from-the-pow-560537.md: control "Whether the Copilot option on the PowerPoint for the web home screen can be hidden on its own" has neither an admin UI nor an API documented
 - features/m365-copilot-create-and-update-crm-records-from-sales-agent.md: control "Whether sellers can create, update and delete CRM records from Sales agent chat in an environment" has neither an admin UI nor an API documented
-- features/m365-copilot-create-copilot-pages-on-your-mobile-phone.md: last checked 7 days ago (re-check due)
+- features/m365-copilot-create-copilot-pages-on-your-mobile-phone.md: related "m365-copilot-increased-efficiency-with-auto-generated-copilot-pages" is held and not published (the link is dropped from the page until it returns)
 - features/m365-copilot-create-excel-spreadsheets-from-copilot-notebooks.md: control "Separate switch for creating spreadsheets from Copilot Notebooks" has neither an admin UI nor an API documented
+- features/m365-copilot-create-interactive-visuals-in-copilot-pages.md: related "m365-copilot-increased-efficiency-with-auto-generated-copilot-pages" is held and not published (the link is dropped from the page until it returns)
 - features/m365-copilot-create-interactive-visuals-in-copilot-pages.md: control "Tenant-wide switch for interactive reports, visualisations and dashboards in Pages" has neither an admin UI nor an API documented
-- features/m365-copilot-create-powerpoint-presentations-from-copilot-notebooks.md: last checked 7 days ago (re-check due)
 - features/m365-copilot-create-powerpoint-presentations-from-copilot-notebooks.md: control "Separate switch for creating PowerPoint presentations from a notebook" has neither an admin UI nor an API documented
 - features/m365-copilot-create-the-perfect-banner-for-your-document-with-copilot-and-designer.md: control "Separate switch for Word's banner feature alone" has neither an admin UI nor an API documented
-- features/m365-copilot-create-word-documents-from-copilot-notebooks.md: last checked 7 days ago (re-check due)
 - features/m365-copilot-create-word-documents-from-copilot-notebooks.md: control "Separate switch for creating Word documents from a notebook" has neither an admin UI nor an API documented
 - features/m365-copilot-critique-in-researcher.md: control "Tenant switch for Critique separate from Researcher and the Anthropic setting" has neither an admin UI nor an API documented
-- features/m365-copilot-csv-and-tsv-references-in-copilot-notebooks.md: last checked 7 days ago (re-check due)
 - features/m365-copilot-current-web-content-included-when-drafting-with-copilot-in-word.md: control "A setting for web content in Draft with Copilot separately from other Copilot web search" has neither an admin UI nor an API documented
 - features/m365-copilot-customize-ai-generated-notes-in-meeting-recap.md: control "Whether users can use built-in or custom AI note templates, separately from intelligent recap" has neither an admin UI nor an API documented
-- features/m365-copilot-customize-copy-behavior-on-copilot.md: last checked 7 days ago (re-check due)
 - features/m365-copilot-customize-copy-behavior-on-copilot.md: control "Tenant-wide setting for whether citations are included when users copy Copilot responses" has neither an admin UI nor an API documented
 - features/m365-copilot-customize-copy-behavior-on-copilot.md: low confidence, roadmap text only
 - features/m365-copilot-deep-citations-in-copilot.md: control "Whether users see deep citations (tenant or user switch)" has neither an admin UI nor an API documented
@@ -218,21 +211,18 @@ Independent check: 633 verified, 1441 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-dynamic-tool-discovery-for-declarative-agents-and-federated-copilot-connector.md: control "A tenant or agent switch for dynamic tool discovery itself" has neither an admin UI nor an API documented
 - features/m365-copilot-easier-access-to-researcher-in-microsoft-word-497913.md: control "Separate switch for Researcher entry points in Word" has neither an admin UI nor an API documented
 - features/m365-copilot-easier-access-to-researcher-in-microsoft-word.md: control "Separate switch for Researcher entry points in Word" has neither an admin UI nor an API documented
-- features/m365-copilot-edit-a-page-using-copilot-chat-on-mobile.md: last checked 7 days ago (re-check due)
+- features/m365-copilot-edit-a-page-using-copilot-chat-on-mobile.md: related "m365-copilot-increased-efficiency-with-auto-generated-copilot-pages" is held and not published (the link is dropped from the page until it returns)
 - features/m365-copilot-edit-a-page-using-copilot-chat-on-mobile.md: control "Separate switch for editing Pages with Copilot Chat on mobile" has neither an admin UI nor an API documented
-- features/m365-copilot-edit-capability-for-selecting-permission-reading-option-for-existing-servicen.md: last checked 7 days ago (re-check due)
 - features/m365-copilot-edit-scheduled-prompts.md: control "Whether scheduled tasks, and editing them, are available in the tenant" has neither an admin UI nor an API documented
 - features/m365-copilot-edit-with-copilot-in-excel-web-win32-mac-gcc.md: control "Setting that turns Edit with Copilot in Excel on or off on its own" has neither an admin UI nor an API documented
 - features/m365-copilot-edit-with-the-model-of-your-choice-in-powerpoint.md: control "Whether Claude is limited to Microsoft 365 apps (retired option)" has neither an admin UI nor an API documented
 - features/m365-copilot-edit-with-the-model-of-your-choice-in-powerpoint.md: control "Switch for model choice in Copilot in PowerPoint alone" has neither an admin UI nor an API documented
 - features/m365-copilot-edit-your-document-with-copilot-in-powerpoint-in-government-clouds-gcc-high.md: control "A switch for Edit with Copilot in PowerPoint alone" has neither an admin UI nor an API documented
 - features/m365-copilot-education-create-multi-week-unit-plans-with-teach.md: control "A switch for Teach, or for unit plans in Teach, separate from Copilot Chat" has neither an admin UI nor an API documented
-- features/m365-copilot-enable-m365-copilot-integration-with-sharepoint-server.md: last checked 7 days ago (re-check due)
 - features/m365-copilot-enable-semantic-model-in-sales-agent.md: control "Scripted switch for Work IQ or the Sales agent semantic model" has neither an admin UI nor an API documented
 - features/m365-copilot-enable-watermarks-for-ai-generated-content-for-m365-copilot.md: control "Organisation-wide enforcement of watermarks on AI-generated images" has neither an admin UI nor an API documented
 - features/m365-copilot-engage-customers-across-multiple-channels-web-voice-sms-and-email.md: control "Switch for multichannel customer outreach (web chat, voice, SMS, email)" has neither an admin UI nor an API documented
 - features/m365-copilot-engage-customers-across-multiple-channels-web-voice-sms-and-email.md: low confidence, roadmap text only
-- features/m365-copilot-engage-private-content-in-m365-copilot.md: last checked 7 days ago (re-check due)
 - features/m365-copilot-engage-private-content-in-m365-copilot.md: control "Tenant or per-community switch to keep Viva Engage content out of Copilot grounding" has neither an admin UI nor an API documented
 - features/m365-copilot-enhanced-prompt-categories-for-m365-copilot.md: control "Whether the enhanced categories replace the legacy prompt categories" has neither an admin UI nor an API documented
 - features/m365-copilot-explain-slide-selection-during-powerpoint-live.md: control "Admin switch for Copilot explanations of slide selections in PowerPoint Live" has neither an admin UI nor an API documented
@@ -240,7 +230,6 @@ Independent check: 633 verified, 1441 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-export-copilot-responses-to-word-excel-powerpoint-and-pdf.md: low confidence, roadmap text only
 - features/m365-copilot-federated-copilot-connectors-in-m365-copilot.md: control "Tenant-wide switch for all write, update and delete tools" has neither an admin UI nor an API documented
 - features/m365-copilot-files-found-via-chat-search-can-be-now-analyzed-by-code-interpreter.md: control "Tenant-wide switch for code interpreter on files found by Copilot Chat search" has neither an admin UI nor an API documented
-- features/m365-copilot-find-exactly-what-you-need-faster.md: last checked 7 days ago (re-check due)
 - features/m365-copilot-find-exactly-what-you-need-faster.md: control "Tenant switch for person and source filter suggestions in the Search box" has neither an admin UI nor an API documented
 - features/m365-copilot-find-meetings-based-on-topics-and-keywords.md: control "Switch to turn meeting search by topic and keyword on or off on its own" has neither an admin UI nor an API documented
 - features/m365-copilot-fix-all-spelling-and-grammar-issues-with-copilot.md: control "Whether the Fix spelling and grammar quick action is available, separately from Copilot" has neither an admin UI nor an API documented
@@ -250,34 +239,26 @@ Independent check: 633 verified, 1441 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-identify-the-group-of-decision-makers-to-engage-in-each-account.md: control "Switch for the Target Group skill on its own, separate from the plugin" has neither an admin UI nor an API documented
 - features/m365-copilot-image-effects-in-m365-copilot.md: control "Whether users can use image effects or other individual built-in Create features" has neither an admin UI nor an API documented
 - features/m365-copilot-image-upload-in-copilot-chat-for-government-cloud.md: control "A switch for image upload in Copilot Chat on its own" has neither an admin UI nor an API documented
-- features/m365-copilot-increased-efficiency-with-auto-generated-copilot-pages.md: last checked 7 days ago (re-check due)
-- features/m365-copilot-increased-efficiency-with-auto-generated-copilot-pages.md: control "Whether Copilot Chat creates and opens Pages automatically, separately from Page creation" has neither an admin UI nor an API documented
 - features/m365-copilot-infinite-scroll-chat-history.md: control "Tenant-wide or per-user switch for infinite scroll in the Copilot Chat history list" has neither an admin UI nor an API documented
 - features/m365-copilot-initiate-copilot-chat-by-sharing-files-to-the-m365-copilot-app-on-iphone-and.md: control "A switch for sharing files into Copilot Chat from other iOS apps" has neither an admin UI nor an API documented
-- features/m365-copilot-integrate-the-sales-development-agent-with-salesforce.md: last checked 7 days ago (re-check due)
 - features/m365-copilot-intelligent-meeting-recap-can-summarize-content-shared-on-screen.md: control "Whether intelligent recap uses content shared on screen, separately from recap itself" has neither an admin UI nor an API documented
 - features/m365-copilot-jpg-and-png-references-in-copilot-notebooks.md: control "Switch for JPG and PNG references in Copilot Notebooks" has neither an admin UI nor an API documented
-- features/m365-copilot-learning-agent-in-m365-copilot.md: last checked 7 days ago (re-check due)
 - features/m365-copilot-learning-agent-personalization-updates.md: control "Whether the Learning agent uses memory to personalise, separately from other Copilot features" has neither an admin UI nor an API documented
 - features/m365-copilot-link-meetings-to-crm-records-automatically-with-ai.md: control "Switch for automatic linking of meetings to CRM records" has neither an admin UI nor an API documented
 - features/m365-copilot-link-meetings-to-crm-records-automatically-with-ai.md: low confidence, roadmap text only
 - features/m365-copilot-list-email-attachments-in-m365-copilot.md: control "Tenant-wide switch for listing email attachments in Copilot" has neither an admin UI nor an API documented
 - features/m365-copilot-lists-in-context-iq.md: control "Tenant-wide switch for referencing SharePoint lists in Copilot Chat" has neither an admin UI nor an API documented
-- features/m365-copilot-live-subtitles-on-voice-chat-in-copilot-when-using-the-quick-composer.md: last checked 7 days ago (re-check due)
 - features/m365-copilot-live-subtitles-on-voice-chat-in-copilot-when-using-the-quick-composer.md: control "Admin switch for voice chat or its live subtitles" has neither an admin UI nor an API documented
 - features/m365-copilot-local-file-support-for-agent-mode-in-excel.md: control "Switch for local file support in Agent Mode in Excel" has neither an admin UI nor an API documented
 - features/m365-copilot-local-inferencing.md: control "Tenant choice of local inferencing for Copilot" has neither an admin UI nor an API documented
 - features/m365-copilot-local-inferencing.md: low confidence, roadmap text only
 - features/m365-copilot-m365-copilot-open-word-excel-and-powerpoint-files-in-copilot-chat.md: control "Whether cited files open inside Copilot Chat or outside it" has neither an admin UI nor an API documented
-- features/m365-copilot-m365-copilot-query-bitbucket-pull-requests-with-copilot-connectors.md: last checked 7 days ago (re-check due)
-- features/m365-copilot-m365-copilot-search-supports-sharepoint-online-custom-properties-search.md: last checked 7 days ago (re-check due)
 - features/m365-copilot-m365-copilot-search-supports-sharepoint-online-custom-properties-search.md: control "Tenant switch for custom property search in Copilot Search" has neither an admin UI nor an API documented
 - features/m365-copilot-makers-can-build-da-s-with-flexible-layouts-and-rich-ux-components.md: low confidence, roadmap text only
 - features/m365-copilot-meeting-prepare-from-up-next.md: control "Tenant or user switch for the Prepare option on the Up Next card alone" has neither an admin UI nor an API documented
 - features/m365-copilot-meetings-search-using-categories-added-in-outlook.md: control "Tenant switch for finding meetings by Outlook category in Copilot" has neither an admin UI nor an API documented
 - features/m365-copilot-meetings-search-using-categories-added-in-outlook.md: low confidence, roadmap text only
 - features/m365-copilot-metadata-understanding-support-for-queries-scoped-to-sharepoint-document-libr.md: control "Tenant-wide switch for column metadata use in library- or folder-scoped Copilot queries" has neither an admin UI nor an API documented
-- features/m365-copilot-mind-maps-in-copilot-notebooks.md: last checked 7 days ago (re-check due)
 - features/m365-copilot-mind-maps-in-copilot-notebooks.md: control "Separate switch for mind maps in Copilot Notebooks" has neither an admin UI nor an API documented
 - features/m365-copilot-multiple-voice-styles-in-m365-copilot-voice-chats.md: control "Admin switch for voice chat or for the choice of voice style" has neither an admin UI nor an API documented
 - features/m365-copilot-new-create-module-with-word-excel-and-ppt-templates.md: control "Whether the Create module is available, for the tenant or for chosen users" has neither an admin UI nor an API documented
@@ -288,7 +269,6 @@ Independent check: 633 verified, 1441 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-outlook-emails-in-copilot-notebooks.md: control "Separate switch for Outlook emails as notebook references" has neither an admin UI nor an API documented
 - features/m365-copilot-overview-of-recent-comments-and-changes-in-word.md: control "Switch for the comments-and-changes summary on its own" has neither an admin UI nor an API documented
 - features/m365-copilot-overview-of-recent-comments-and-changes-in-word.md: low confidence, roadmap text only
-- features/m365-copilot-people-skills-expanded-ai-inferencing-for-e3-e5-users.md: last checked 7 days ago (re-check due)
 - features/m365-copilot-polished-html-reports-by-default-in-sharepoint.md: control "Whether the built-in design skill is applied to HTML reports, tenant-wide" has neither an admin UI nor an API documented
 - features/m365-copilot-power-bi-reports-as-references-in-copilot-notebooks.md: control "Whether users can add Power BI reports as Notebook references" has neither an admin UI nor an API documented
 - features/m365-copilot-press-and-hold-win-c-or-copilot-key-to-activate-voice-on-the-m365-copilot-app.md: control "Feature-specific admin switch for Copilot voice chat, including press and hold of Win + C or the Copilot key" has neither an admin UI nor an API documented
@@ -357,6 +337,7 @@ Independent check: 633 verified, 1441 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-the-more-you-use-copilot-in-office-the-better-it-gets.md: control "Which information is added to Copilot memory" has neither an admin UI nor an API documented
 - features/m365-copilot-the-more-you-use-copilot-in-office-the-better-it-gets.md: control "Retention rules for Copilot memory" has neither an admin UI nor an API documented
 - features/m365-copilot-the-more-you-use-copilot-in-office-the-better-it-gets.md: control "Audit entries for memory and personalisation actions" has neither an admin UI nor an API documented
+- features/m365-copilot-ticket-status-updates-more-frequently-in-servicenow-tickets-copilot-connector.md: related "m365-copilot-edit-capability-for-selecting-permission-reading-option-for-existing-servicen" is held and not published (the link is dropped from the page until it returns)
 - features/m365-copilot-ticket-status-updates-more-frequently-in-servicenow-tickets-copilot-connector.md: last checked 7 days ago (re-check due)
 - features/m365-copilot-unified-plus-menu.md: control "Admin switch for the Plus menu (+) layout in Copilot Chat" has neither an admin UI nor an API documented
 - features/m365-copilot-unified-plus-menu.md: low confidence, roadmap text only
@@ -1662,6 +1643,7 @@ Independent check: 633 verified, 1441 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-catch-up-on-a-summary-of-document-comments-in-the-top-of-your-document-487849.md: orphan (no inbound related links)
 - features/m365-copilot-chat-history-landing-page-filtering-ui-refresh.md: orphan (no inbound related links)
 - features/m365-copilot-choose-the-ai-model-and-reasoning-effort-in-sharepoint-and-onedrive.md: orphan (no inbound related links)
+- features/m365-copilot-connect-m365-copilot-to-guru-for-internal-knowledge-and-insights.md: orphan (no inbound related links)
 - features/m365-copilot-copilot-can-edit-your-document-in-powerpoint-557276.md: orphan (no inbound related links)
 - features/m365-copilot-copilot-chat-can-now-better-match-search-results-from-scanned-pdfs.md: orphan (no inbound related links)
 - features/m365-copilot-copilot-chat-in-word-excel-powerpoint-onenote-and-outlook-for-dod.md: orphan (no inbound related links)
@@ -1939,6 +1921,7 @@ Independent check: 633 verified, 1441 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-dlp-for-microsoft-foundry-agents.md: orphan (no inbound related links)
 - features/microsoft-purview-dspm-data-risk-assessments-item-level-investigation-and-remediati-523202.md: orphan (no inbound related links)
 - features/microsoft-purview-ediscovery-add-sample-to-review-set.md: orphan (no inbound related links)
+- features/microsoft-purview-ediscovery-enhancement-of-loop-and-copilot-pages-in-review-and-export.md: orphan (no inbound related links)
 - features/microsoft-purview-ediscovery-review-set-limit-increase-558858.md: orphan (no inbound related links)
 - features/microsoft-purview-ediscovery-tenant-level-process-report.md: orphan (no inbound related links)
 - features/microsoft-purview-endpoint-data-loss-prevention-add-control-to-include-or-exclude-default.md: orphan (no inbound related links)

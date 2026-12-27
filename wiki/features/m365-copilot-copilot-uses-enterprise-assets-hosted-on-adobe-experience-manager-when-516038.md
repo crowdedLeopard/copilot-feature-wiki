@@ -94,15 +94,17 @@ changes:
     note: "Corrected the Copilot Visibility note: the toggle is documented for partner connectors, and its availability on the AEM Assets connector is not stated; removed an unneeded release-notes clause."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0

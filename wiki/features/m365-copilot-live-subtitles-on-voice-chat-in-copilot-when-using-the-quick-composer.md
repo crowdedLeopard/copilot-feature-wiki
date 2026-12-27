@@ -64,15 +64,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -172,8 +174,9 @@ cost: Low. The only cost the sources show is help-desk and communication time. A
 impact: Low. This roadmap item concerns users who start voice chats from the quick composer on desktop; nothing in the record changes what voice chat can reach or do.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Microsoft's requirements page says Microsoft Copilot users also need a qualifying prerequisite licence. | Found: Users need a Microsoft Copilot license and a qualifying prerequisite license. | Fix: The indexed requirements excerpt supports this wording, but the fetched requirements page and https://learn.microsoft.com/copilot/plan/copilot-license-options explicitly allow purchase without a qualifying Microsoft 365 subscription. In licensing.notes and Cost and licensing, replace the prerequisite-licence statement with: "Microsoft's current Copilot requirements page says users need a Microsoft Copilot licence, which can be purchased without a qualifying Microsoft 365 subscription. Users need licences for the Microsoft 365 apps and services where they plan to use Copilot." Cite the license-options page as well. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements#licensing-requirements
+- [supported, minor] Risk assessment / Data exposure / behaviour: The Windows page says no user or Copilot audio is stored, with the voice FAQ qualifying this for feedback. | Found: No user or Copilot audio is stored. | Fix: Keep the existing Windows-page statement and FAQ qualification, then add: "Microsoft's Get started with Copilot Voice page instead says work-account user and Copilot audio are temporarily stored to support feedback scenarios, accessed only if feedback is submitted, and deleted after 48 hours." Add https://support.microsoft.com/microsoft-365-copilot/get-started-with-voice-features-in-microsoft-365-copilot to sources. | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Microsoft's requirements page says Microsoft Copilot users also need a qualifying prerequisite licence. | Found: Users need a Microsoft Copilot license and a qualifying prerequisite license. | Fix: The indexed requirements excerpt supports the claim, but the fetched requirements and license-options pages explicitly allow standalone purchase. Replace the prerequisite-licence wording in licensing.notes and Cost and licensing with: "Microsoft's current Copilot requirements page says users need a Microsoft Copilot licence, which can be purchased without a qualifying Microsoft 365 subscription. Users need licences for the Microsoft 365 apps and services where they plan to use Copilot." Add https://learn.microsoft.com/copilot/plan/copilot-license-options to sources. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements#licensing-requirements
 -->

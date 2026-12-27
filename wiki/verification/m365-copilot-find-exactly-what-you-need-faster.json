@@ -3,7 +3,7 @@
   "roadmapId": 508529,
   "title": "Microsoft Copilot app: person and source filter suggestions in the Search box",
   "status": "verified-with-gaps",
-  "date": "2026-12-20",
+  "date": "2026-12-27",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 48,
-    "confirmed": 47,
+    "claims": 54,
+    "confirmed": 53,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
     "minor": 1
   },
-  "summary": "The briefing passes: the roadmap facts, licensing, and both documented control paths and commands are supported. Microsoft does not substantiate the statement that the suggestions add no connector, and the briefing should acknowledge conflicting Microsoft descriptions of Restricted Content Discovery for recently interacted files.",
+  "summary": "The briefing passes: the roadmap facts, licensing, and both documented controls are supported. Microsoft does not substantiate the statement that the suggestions add no connector, and its pages disagree about whether Restricted Content Discovery excludes recently accessed files.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope: Users",
+      "where": "title; summary; What's changing; Scope: Users; rationale: impact",
       "type": "record",
-      "claim": "The change adds person and source filters in the Search box of Microsoft Copilot (Microsoft 365).",
+      "claim": "The change adds filters directly in the Search box of Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft Copilot (Microsoft 365): Find Exactly What You Need, Faster. Use person and source filters right in the Search box to refine results instantly.",
+      "quote": "Use person and source filters right in the Search box to refine results instantly.",
       "severity": null,
       "fix": null
     },
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "summary; What's changing; Governance guidance: At rollout; rationale: impact",
       "type": "record",
-      "claim": "Typing person or source produces relevant filter suggestions.",
+      "claim": "Typing person brings up relevant filter suggestions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When “person” or “source” is typed, a list of relevant filter suggestions appears.",
@@ -48,6 +48,17 @@
     },
     {
       "n": 3,
+      "where": "summary; What's changing; Governance guidance: At rollout; rationale: impact",
+      "type": "record",
+      "claim": "Typing source brings up relevant filter suggestions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When “person” or “source” is typed, a list of relevant filter suggestions appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "What's changing",
       "type": "record",
       "claim": "The suggestions help complete the filter expression and pre-scope the search.",
@@ -58,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "What's changing",
       "type": "record",
-      "claim": "After filters are applied, all subsequent suggestions are refined by those filters.",
+      "claim": "After filters are applied, every subsequent suggestion is refined by those filters.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Once filters are applied in the Search box, all subsequent suggestions are refined based on those filters.",
@@ -69,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: status; summary; What's changing; Why it matters; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -80,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: releasePhase; What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The release phases are General Availability and Targeted Release.",
+      "claim": "General Availability is a listed release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -91,7 +102,18 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "Targeted Release is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is January CY2026.",
@@ -102,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 10,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is February CY2026.",
@@ -113,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
       "where": "front matter: platforms; What's changing; Scope: Platforms",
       "type": "record",
-      "claim": "The roadmap lists Desktop, Mac and Web.",
+      "claim": "Desktop is a listed platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
@@ -124,10 +146,32 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "Mac is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "Web is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in this roadmap record.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in this roadmap item.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -135,21 +179,21 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 15,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe these in-box person and source suggestions.",
+      "claim": "Microsoft Learn does not yet describe the in-box person and source suggestions as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Search person filter suggestions people directory Search box default rollout automatically', '\"508529\" \"Search\"', '\"Copilot\" \"person\" \"source\" \"suggestions\"'; opened Search overview, FAQ and admin experience. Results describe other search features, not this one.",
+      "quote": "Searched: Copilot Search \"person\" \"source\" filter suggestions Search box; opened Copilot Search overview, FAQ and admin experience. Results describe right-rail filters or other products, not these suggestions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 16,
       "where": "What's changing; Scope: Users",
       "type": "behaviour",
-      "claim": "Copilot Search is the dedicated Search module in the Microsoft Copilot app.",
+      "claim": "Microsoft documents Copilot Search as the dedicated Search module in the Microsoft Copilot app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
       "quote": "Copilot Search is integrated into the Microsoft Copilot app as a dedicated Search module.",
@@ -157,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 17,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "An existing data source filter in the right rail narrows Copilot Search results.",
+      "claim": "An existing data source filter sits in the right rail of Copilot Search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
       "quote": "The data source filter is in the right rail of Copilot Search. It enables users to filter the search results, narrowing results to specific data sources in Microsoft 365",
@@ -168,10 +212,54 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "licensing.notes; controls[0].note; Cost and licensing; Scope: Users",
+      "n": 18,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot Search returns only information the user already has access to and respects existing permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+      "quote": "Copilot only returns information that the user already has access to-respecting existing permissions and security boundaries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The described change narrows search results rather than granting new data access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+      "quote": "Copilot only returns information that the user already has access to-respecting existing permissions and security boundaries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; summary; rationale: impact",
+      "type": "default",
+      "claim": "Administrators and users need not take any action to set up Copilot Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+      "quote": "Admins and users don't need to take any action to set up Copilot Search. If a user has an eligible Microsoft Copilot license, Copilot Search appears as a tab in the Microsoft Copilot app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The launched suggestions appear when users type without an administrator enabling them, corresponding to defaultState on.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now you can filter your search as you type. ... When “person” or “source” is typed, a list of relevant filter suggestions appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; controls[0].note; Cost and licensing; Scope: Users",
       "type": "licensing",
-      "claim": "Copilot Search requires an eligible Microsoft Copilot licence.",
+      "claim": "Copilot Search is available to users with an eligible Microsoft Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
       "quote": "Copilot Search is available to users with an eligible Microsoft Copilot license at no extra cost.",
@@ -179,21 +267,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model is included because Copilot Search is part of the Microsoft Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
-      "quote": "No, there's no additional cost for Microsoft Copilot Search itself. It's included as part of the Microsoft Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: cost; licensing.notes; Cost and licensing; rationale: cost",
+      "n": 23,
+      "where": "front matter: cost; licensing.notes; Cost and licensing: Licence; rationale: cost",
       "type": "cost",
-      "claim": "Copilot Search itself has no additional cost, supporting a cost rating of none for this search usability change.",
+      "claim": "Copilot Search itself has no additional cost.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
       "quote": "No, there's no additional cost for Microsoft Copilot Search itself. It's included as part of the Microsoft Copilot license.",
@@ -201,8 +278,19 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "licensing.notes; Cost and licensing",
+      "n": 24,
+      "where": "front matter: licensing.model; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Copilot Search is included in the Microsoft Copilot licence, supporting the included licensing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+      "quote": "It's included as part of the Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
       "claim": "Copilot Search is not included with Microsoft Copilot Chat.",
       "status": "supported",
@@ -212,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "controls[0].note; Cost and licensing; Scope: Users",
+      "n": 26,
+      "where": "controls[0].note; Cost and licensing: Licence; Scope: Users; Governance controls",
       "type": "licensing",
-      "claim": "Users without an eligible assigned licence receive Microsoft Search instead.",
+      "claim": "Users without an eligible assigned Microsoft Copilot licence receive the Microsoft Search experience instead.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
       "quote": "Users who don't have an assigned and eligible Microsoft Copilot license will continue to see the classic search experience in Microsoft 365 (also known as Microsoft Search).",
@@ -223,186 +311,32 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "licensing.notes; Cost and licensing: Not yet published; rationale: cost",
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft publishes no licensing or pricing requirement specific to these filter suggestions.",
+      "claim": "Microsoft publishes no licensing requirement specific to the in-box filter suggestions.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Search person source filter suggestions licensing price meter connector provisioning'; opened Search overview and FAQ, and read connector search results. Product-level licensing is stated; no separate entitlement or price for these suggestions is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The launched suggestions appear for their intended users without an administrator enabling them, corresponding to defaultState on.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Now you can filter your search as you type. When “person” or “source” is typed, a list of relevant filter suggestions appears.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "summary; Why it matters",
-      "type": "behaviour",
-      "claim": "Administrators and users do not need to take action to set up Copilot Search.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
-      "quote": "Admins and users don't need to take any action to set up Copilot Search. If a user has an eligible Microsoft Copilot license, Copilot Search appears as a tab in the Microsoft Copilot app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Copilot Search respects existing permissions and returns only information the user already has access to.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
-      "quote": "Copilot only returns information that the user already has access to-respecting existing permissions and security boundaries.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The change narrows search results rather than introducing a new data-access operation.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Use person and source filters right in the Search box to refine results instantly. This helps auto-complete the filter expression and enables effective pre-scoping.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[1].governs; Risk assessment: Data exposure; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "Restricted Content Discovery limits a SharePoint site's appearance in organisation-wide search and Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses",
-      "severity": "minor",
-      "fix": "Add to the Restricted Content Discovery explanation: 'Microsoft's Restricted Content Discovery page includes recently interacted files, while the Copilot Search FAQ states an exception for recent interaction; the pages disagree.' Cite https://learn.microsoft.com/sharepoint/restricted-content-discovery and https://learn.microsoft.com/copilot/manage/copilot-search-faq."
-    },
-    {
-      "n": 25,
-      "where": "controls[1].note; Scope: Roles",
-      "type": "role",
-      "claim": "By default only SharePoint administrators manage Restricted Content Discovery.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[1].note; Governance controls",
-      "type": "licensing",
-      "claim": "Restricted Content Discovery requires a Copilot-licensed organisation with SharePoint Advanced Management available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "Licence assignment is at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section",
+      "quote": "Searched: Copilot Search person source filter suggestions licensing price meter connector provisioning; opened Search overview, FAQ and admin experience. They give Search licensing but no separate entitlement for these suggestions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns the specified licence through Microsoft Graph PowerShell.",
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter or separate charge for the filter suggestions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "source": null,
+      "quote": "Searched: Copilot Search person source filter suggestions licensing price meter connector provisioning; opened Search overview, FAQ and admin experience; read connector search results. No suggestion-specific meter or price was stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Restricted Content Discovery is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "In the SharePoint admin center, expand Sites and select Active sites. Select the site you want to configure. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery for a site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Enable Restricted Content Discovery for a site. Use PowerShell. Open PowerShell as an administrator and run the following command: Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[2].ui; controls[2].api; controls[2].note; summary; Governance controls",
-      "type": "absence",
-      "claim": "No tenant UI setting or automation operation specifically toggling the in-box person and source suggestions is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Search person source filter suggestions Search box admin disable switch Microsoft Graph PowerShell', '\"Copilot Search\" \"filter suggestions\" \"disable\" Graph'; opened Search overview, FAQ, admin experience and copilotAdminSetting. None documents this switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Security & identity; Why it matters",
-      "type": "record",
-      "claim": "The roadmap describes no new sign-in, permission, identity or administrative setup step.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When “person” or “source” is typed, a list of relevant filter suggestions appears. Once filters are applied in the Search box, all subsequent suggestions are refined based on those filters.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The described capability refines the user's search rather than performing autonomous actions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Use person and source filters right in the Search box to refine results instantly. Once filters are applied in the Search box, all subsequent suggestions are refined based on those filters.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not described which people are eligible to appear in the person filter suggestions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Search person filter suggestions people directory Search box default rollout automatically'; opened Search overview, FAQ and admin experience. People-search release-note excerpts describe department matching, not the membership of this suggestion list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
       "where": "Cost and licensing: Indirect costs",
       "type": "behaviour",
-      "claim": "Copilot Search data source filters can include sources connected through Copilot connectors.",
+      "claim": "Data source filters in Copilot Search can include sources connected through Copilot connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
       "quote": "additional data sources connected via Copilot connectors that include PowerBI, Viva Engage, Viva Learning or third-party sources.",
@@ -410,68 +344,134 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 30,
       "where": "Cost and licensing: Indirect costs",
       "type": "licensing",
-      "claim": "The FAQ says connectors are licensed separately and may need Microsoft 365 E5, Microsoft Viva or additional capacity depending on indexed data.",
+      "claim": "Microsoft 365 Copilot connectors are licensed separately.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
-      "quote": "Microsoft 365 Copilot connectors are licensed separately and may require Microsoft 365 E5, Microsoft Viva, or additional capacity units depending on the volume and type of data being indexed.",
+      "quote": "Microsoft 365 Copilot connectors are licensed separately",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 31,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "Connector licensing may require Microsoft 365 E5, Microsoft Viva or additional capacity according to the indexed data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+      "quote": "may require Microsoft 365 E5, Microsoft Viva, or additional capacity units depending on the volume and type of data being indexed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
       "where": "Cost and licensing: Indirect costs",
       "type": "behaviour",
       "claim": "The suggestions themselves add no connector.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: 'Copilot Search person source filter suggestions licensing price meter connector provisioning'; opened Search overview, FAQ and admin experience and read connector search results. Neither these pages nor the roadmap states connector provisioning behaviour for the suggestions.",
+      "quote": "Searched: Copilot Search person source filter suggestions licensing price meter connector provisioning; opened Search overview, FAQ and admin experience and read connector results. Neither these pages nor the roadmap states connector provisioning behaviour for the suggestions.",
       "severity": "major",
-      "fix": "Remove 'The suggestions themselves add no connector.'"
+      "fix": "Remove the sentence 'The suggestions themselves add no connector.'"
+    },
+    {
+      "n": 33,
+      "where": "controls[0].ui; Governance controls: licence row",
+      "type": "admin-path",
+      "claim": "Licences can be assigned through Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].api; Governance controls: licence row",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].governs; Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery limits a SharePoint site's content surfacing in organisation-wide search and Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses",
+      "severity": "minor",
+      "fix": "Add to the Restricted Content Discovery explanation: 'Microsoft's Restricted Content Discovery page includes recently interacted files, while the Copilot Search FAQ states an exception for recent interaction; the pages disagree.' Cite https://learn.microsoft.com/sharepoint/restricted-content-discovery and https://learn.microsoft.com/copilot/manage/copilot-search-faq."
+    },
+    {
+      "n": 36,
+      "where": "controls[1].scope; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Restricted Content Discovery is configured site by site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery is a site-level setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].ui; Governance controls: Restricted Content Discovery row",
+      "type": "admin-path",
+      "claim": "The setting is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "In the SharePoint admin center, expand Sites and select Active sites. ... Select the site you want to configure. ... Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 38,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter or separate charge specifically for these filter suggestions.",
+      "where": "controls[1].api; Governance controls: Restricted Content Discovery row",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Search person source filter suggestions licensing price meter connector provisioning'; opened Search overview and FAQ and read connector search results. No meter or separate charge for the in-box suggestions is documented.",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Enable Restricted Content Discovery for a site ... Use PowerShell ... Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Scope: Users; Open questions",
-      "type": "record",
-      "claim": "The roadmap does not specify whether these suggestions also appear in the Microsoft Search experience for unlicensed users.",
+      "where": "controls[1].note; Governance controls",
+      "type": "licensing",
+      "claim": "Restricted Content Discovery requires the organisation to be licensed for Copilot.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Use person and source filters right in the Search box to refine results instantly. When “person” or “source” is typed, a list of relevant filter suggestions appears.",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Governance controls; controls[0].note",
+      "where": "controls[1].note; Governance controls",
       "type": "licensing",
-      "claim": "Removing an eligible Copilot licence moves the user to the Microsoft Search experience rather than independently toggling suggestions.",
+      "claim": "Restricted Content Discovery requires SharePoint Advanced Management to be available.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-admin-experience",
-      "quote": "Users without an eligible Microsoft Copilot license receive the Microsoft Search experience when they select the Search module in the Microsoft 365 app.",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Restricted Content Discovery changes discoverability, not permissions.",
+      "where": "controls[1].note; Scope: Roles",
+      "type": "role",
+      "claim": "By default, only SharePoint administrators manage Restricted Content Discovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "No. Restricted Content Discovery affects discoverability, not access permissions. Users who already have access to content can continue to access it.",
+      "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
       "severity": null,
       "fix": null
     },
@@ -479,7 +479,18 @@
       "n": 42,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "For sites with more than 500,000 items, a Restricted Content Discovery update can take more than a week to reflect in search and Copilot.",
+      "claim": "Restricted Content Discovery changes discoverability, not existing permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery affects discoverability, not access permissions. Users who already have access to content can continue to access it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "For sites with more than 500,000 items, an update to Restricted Content Discovery could take more than a week.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "For sites with more than 500,000 items, an update to Restricted Content Discovery could take more than a week to fully process and reflect in search and Copilot experiences.",
@@ -487,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 44,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Restricted SharePoint Search uses an allowed list to define which SharePoint sites participate in organisation-wide search and Copilot experiences.",
+      "claim": "Restricted SharePoint Search uses an allowed list of sites for organisation-wide search and Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
       "quote": "The allowed list defines which SharePoint sites can participate in organization-wide search and Copilot experiences.",
@@ -498,7 +509,7 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 45,
       "where": "Governance controls",
       "type": "default",
       "claim": "Restricted SharePoint Search is off by default.",
@@ -509,7 +520,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 46,
       "where": "Governance controls",
       "type": "default",
       "claim": "The Restricted SharePoint Search allowed list is empty by default.",
@@ -520,41 +531,96 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Governance controls",
+      "n": 47,
+      "where": "Governance controls: Copilot Search admin experience",
       "type": "admin-path",
       "claim": "The Copilot Search admin experience is reached through Microsoft 365 admin center > Copilot > Search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-search-admin-experience",
-      "quote": "In the Microsoft 365 admin center: Go to https://admin.microsoft.com. From the left navigation menu, select Copilot from the dropdown menu and select Search.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The Copilot Search admin experience lists customising search results and filters as a capability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-admin-experience",
-      "quote": "The Copilot Search admin experience enables admins to: Configure frequently searched content within your organization like bookmarks and acronyms. Customize search results and filters.",
+      "quote": "In the Microsoft 365 admin center: ... From the left navigation menu, select Copilot from the dropdown menu and select Search.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "Scope: Roles; Why it matters; rationale: impact",
+      "where": "Governance controls: Copilot Search admin experience",
+      "type": "behaviour",
+      "claim": "The Copilot Search admin experience lists customising search results and filters among its capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-admin-experience",
+      "quote": "The Copilot Search admin experience enables admins to: ... Customize search results and filters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2]; summary; Risk assessment: Change & support; Governance guidance; Governance controls",
       "type": "absence",
-      "claim": "No administrative configuration role is documented for the suggestions themselves.",
+      "claim": "Microsoft Learn documents no tenant UI or API switch for the person and source suggestions as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Search Search box person source filter suggestions configuration roles permissions sign in autonomous actions'; opened Search overview, FAQ and admin experience. They require no Search setup and document no role or configuration for these suggestions.",
+      "quote": "Searched: Copilot Search person source filter suggestions disable tenant admin setting Graph beta PowerShell; opened Search overview, FAQ, admin experience and copilotAdminSetting reference. No switch for these suggestions was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described which people the person suggestions draw on.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Search person filter suggestions people directory default automatically setup permissions; also person/source Search box query; opened Search overview, FAQ and admin experience. No passage identifies the person suggestion population.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Security & identity; Why it matters",
+      "type": "record",
+      "claim": "The roadmap description names no new sign-in, permission, identity or administrator step.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Use person and source filters right in the Search box to refine results instantly. ... Once filters are applied in the Search box, all subsequent suggestions are refined based on those filters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The described suggestions refine a user-run search rather than performing autonomous actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now you can filter your search as you type. Use person and source filters right in the Search box to refine results instantly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "No administrator role is needed to set up the search capability itself.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+      "quote": "Admins and users don't need to take any action to set up Copilot Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Users; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not say whether these suggestions also appear in the Microsoft Search experience for unlicensed users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Use person and source filters right in the Search box to refine results instantly. Get smart suggestions and see only what matters, all without leaving the box.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-20T19:43:45.327Z",
+    "at": "2026-12-27T10:35:43.247Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -659,6 +725,12 @@
   "history": [
     {
       "date": "2026-12-04",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

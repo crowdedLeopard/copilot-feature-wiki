@@ -106,15 +106,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-20"
+  status: "verified-with-gaps"
+  date: "2026-12-27"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -215,4 +217,10 @@ All the documented controls act on the connection, not on PowerPoint, so they al
 risk: Medium. The Adobe Experience Manager Assets connector does not crawl Adobe permissions, so every published asset it indexes is visible to all Microsoft 365 users in the tenant; content ingestion filters and staged rollout are the controls.
 cost: Low. Microsoft's connectors licensing table includes Copilot grounding on synced connectors with the Microsoft 365 Copilot add-on or Microsoft 365 E7, with no extra charge; the cost is set-up work. A licence rule specific to this PowerPoint capability is not yet published.
 impact: Medium. Presentation authors using Copilot in PowerPoint for Mac notice it, in organisations that connect an Adobe Experience Manager Assets library; other tenants see no change.
+-->
+
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The connection-creation path is Microsoft 365 admin center > Copilot > Connectors > Gallery > Adobe Experience Manager Assets > Roll out > Create. | Found: choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Adobe Experience Manager Assets. ... Set display name ... Set instance URL ... Choose authentication type ... Roll out ... Choose Create to deploy the connection. | Fix: Expand controls[0].ui.path and the matching table path to 'Copilot > Connectors > Gallery > Adobe Experience Manager Assets > Set display name > Set instance URL > Choose authentication type > Roll out > Create'. These intervening headings appear in the cited deployment guide; the existing route is otherwise correct. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment
 -->

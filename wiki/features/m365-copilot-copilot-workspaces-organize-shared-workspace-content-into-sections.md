@@ -81,15 +81,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -186,8 +188,9 @@ cost: Low. The only cost the sources show is the time to brief workspace users; 
 impact: Low. People who use Copilot Workspaces notice it; the roadmap says everyone in a workspace sees the same organisation, so one member's sections change the view for all members.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the policy configuration with applyOnce mode. | Found: applies a desired-state baseline once in applyOnce mode. ... POST /admin/configurationManagement/configurationMonitors ... APIs under the /beta version ... Use of these APIs in production applications is not supported. | Fix: Append to controls[0].note and the matching rendered table note: 'Graph automation is preview; Microsoft does not support beta APIs in production applications.' | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[0].ui; Governance controls table / Admin UI; Governance guidance / Before rollout / admin-path: The setting is in Microsoft 365 Apps admin center > Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks. | Found: Select **Customization** from the left pane. 3. Select **Policy Management**. 4. Create a new policy configuration or edit an existing one. | Fix: Keep the path unchanged. Add https://learn.microsoft.com/deployoffice/admincenter/overview-cloud-policy to sources; it confirms that https://config.office.com is the Microsoft 365 Apps admin center, while the cited admin-policy page supplies the complete setting path. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [supported, minor] controls[0].api; Governance controls table / API and automation / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the policy configuration with applyOnce mode. | Found: applies a desired-state baseline once in `applyOnce` mode. APIs under the `/beta` version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported. | Fix: Append to controls[0].note and the matching rendered table note: 'Graph automation is preview; Microsoft does not support beta APIs in production applications.' | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

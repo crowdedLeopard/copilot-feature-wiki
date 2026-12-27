@@ -86,15 +86,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 36 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 38 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 40 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 35
+  claims: 40
+  confirmed: 37
   unconfirmed: 2
   contradicted: 1
   attempts: 0
@@ -189,11 +191,11 @@ cost: Low. The Learn page requires the Microsoft Copilot licence for users and s
 impact: Medium. Users with a Microsoft 365 Copilot licence who belong to private Engage communities or events notice richer answers; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first paragraph / behaviour: Copilot pulls private community content into answers for every member who asks a related question. | Found: Searched: "Viva Engage content" "Copilot" identity actions grounding every query. Read Viva Engage content and Microsoft Copilot and August 25 release notes; they establish eligible content and permitted access, not guaranteed retrieval for every member's related question. | Fix: Replace 'but Copilot now pulls them into answers, in any Microsoft 365 app where Copilot runs, for every member who asks a related question' with 'but Copilot can now use them to ground answers, in any Microsoft 365 app where the user runs Copilot, when the user has permission to view them'.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: This feature introduces no new identity. | Found: Searched: "Viva Engage content" "Copilot" identity actions grounding every query. Read Viva Engage content and Microsoft Copilot and release notes; they state permission trimming, not the identity architecture. Returned Cowork plugin identity statements concern a separate feature. | Fix: Remove 'No new identity:' and retain 'The content page says Copilot only grounds responses in Viva Engage content that the user has permission to access.'
+- [unsupported, major] Why it matters: first paragraph / behaviour: Copilot pulls private community discussions into answers for every member who asks a related question. | Found: Searched: Viva Engage content Copilot grounding identity action every query meter charge. Read Viva Engage content and Microsoft Copilot and the August 25 release notes; they establish eligibility and access trimming, not guaranteed retrieval for every related query. | Fix: Replace 'but Copilot now pulls them into answers, in any Microsoft 365 app where Copilot runs, for every member who asks a related question' with 'but Copilot can now use them to ground answers, in any Microsoft 365 app where the user runs Copilot, when the user has permission to view them'.
+- [unsupported, major] Risk assessment: Security & identity / behaviour: This feature introduces no new identity. | Found: Searched: Viva Engage content Copilot grounding identity action every query meter charge. Read the Engage content/Copilot page and release notes. They state permission trimming, not identity architecture; identity statements for the Cowork plugin concern another feature. | Fix: Remove 'No new identity:' and retain 'The content page says Copilot only grounds responses in Viva Engage content that the user has permission to access.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency / consistency: The controls table represents every control the governance checklist tells readers to set or check. | Found: Checklist: 'ask their community admins to remove members who no longer need access.' The table has only Microsoft Copilot licence assignment and an undocumented tenant or per-community grounding switch. | Fix: Remove 'and ask their community admins to remove members who no longer need access' from the Before rollout checklist bullet, retaining the private-community and event inventory advice. Membership removal has no corresponding controls-table row.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control the governance checklist tells readers to set or check is represented in the controls table. | Found: Checklist: 'ask their community admins to remove members who no longer need access.' Table: Microsoft Copilot licence assignment and an undocumented tenant or per-community grounding switch; no membership-removal row. | Fix: Remove 'and ask their community admins to remove members who no longer need access' from the Before rollout checklist bullet, retaining the private-community and event inventory advice.
 -->

@@ -92,15 +92,17 @@ changes:
     note: "Corrected: the autonomy risk now gives the preview TCM reference's statement that disabling the Pages setting removes Copilot Chat live access to edit shared Loop files; impact rationale now notes collaborators see edits."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-20"
+  status: "verified-with-gaps"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -190,4 +192,10 @@ The Cloud Policy setting governs creation of and integration with Copilot Pages 
 risk: Low. Copilot respects existing SharePoint and OneDrive permissions, and no new storage location, data path or admin surface is documented for editing Pages with Copilot on mobile.
 cost: Low. Copilot Pages need a OneDrive licence and Copilot Chat needs an eligible Microsoft 365 subscription; no separate licence or meter is published for this capability, so the cost is communication and support time.
 impact: Low. Direct use is limited to iPhone users who choose to ask Copilot to edit a Page; collaborators on shared Pages also see the edits.
+-->
+
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope; rationale: cost / licensing: The Learn requirements page says users need a OneDrive licence for Pages. | Found: Users need a OneDrive license and an active OneDrive site. | Fix: Add: 'The mobile support article instead says Copilot Pages is available to work or school accounts with SharePoint or OneDrive storage, including accounts without a Microsoft 365 Copilot licence.' Cite https://support.microsoft.com/topic/create-edit-and-share-microsoft-365-copilot-pages-from-your-phone-6426dfd5-081c-4a9f-b35e-830685deeda7. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
 -->

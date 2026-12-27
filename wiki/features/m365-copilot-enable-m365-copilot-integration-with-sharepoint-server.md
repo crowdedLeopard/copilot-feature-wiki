@@ -113,15 +113,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 115 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 104
-  confirmed: 103
+  claims: 115
+  confirmed: 114
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -243,10 +245,11 @@ cost: Low. Microsoft says synced connector indexing costs nothing extra with Mic
 impact: Low. Nobody notices until an administrator deploys a connection; after that, users who can see SharePoint Server content find it in Copilot and Microsoft Search.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Governance controls / behaviour: This is a Microsoft-built connector deployed in the Microsoft 365 admin center. | Found: The articles in this section provide information about how to deploy connectors published by Microsoft in the Microsoft 365 admin center. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview to sources for the Microsoft-published connector classification. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview
-- [supported, minor] Risk assessment: Security & identity; Governance guidance; Open questions / behaviour: The connector offers deprecated Basic authentication that will be removed. | Found: Basic (deprecated) — Enter a username and password. This option is deprecated and will be removed. | Fix: Keep the connector-specific statement and add: 'Separately, SharePoint Server Subscription Edition documentation says Basic authentication support ended July 14, 2026, and it will eventually be removed for all scenarios.' Cite https://learn.microsoft.com/sharepoint/what-s-new/what-s-deprecated-or-removed-from-sharepoint-server-subscription-edition#basic-authentication. This is not the connector removal date. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment
-- [contradicted, minor] Governance guidance versus Governance controls table / consistency: Every control the governance checklist asks the reader to configure or check has a corresponding table row. | Found: Checklist: Confirm Microsoft Entra Connect Sync; Choose Windows (NTLM), or Entra ID OIDC; Write a connection description; Check sample items on the Index browser; Review ... Detail and Error tabs. Table: creation, access, exclusions, visibility, licences. | Fix: The directory-sync verification, source-permission review, authentication/indexing-account configuration, connection description, Index browser/Check user access and Detail/Error monitoring checklist steps have no corresponding table rows. Remove those checklist bullets from Governance guidance, including the After rollout user-access recheck, while retaining the verified explanations elsewhere. Do not add rows in this correction.
+- [supported, minor] What's changing; Governance controls / behaviour: SharePoint Server is a Microsoft-built connector deployed in the Microsoft 365 admin center. | Found: The articles in this section provide information about how to deploy connectors published by Microsoft in the Microsoft 365 admin center. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview to sources for the Microsoft-published connector classification. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview
+- [supported, minor] Risk assessment: Security & identity; Governance guidance; Open questions / behaviour: The connector offers Basic authentication, marked deprecated and to be removed. | Found: Basic (deprecated) — Enter a username and password. This option is deprecated and will be removed. | Fix: Keep the connector-specific wording and add: 'Separately, SharePoint Server Subscription Edition documentation says Basic authentication support ended July 14, 2026, and it will eventually be removed for all scenarios.' Cite https://learn.microsoft.com/sharepoint/what-s-new/what-s-deprecated-or-removed-from-sharepoint-server-subscription-edition#basic-authentication. Do not present that as the connector's removal date. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment
+- [supported, minor] Scope: Roles / role: An Azure App admin registers the Entra app. | Found: Install and configure the Microsoft Graph connector agent | AI administrator (agent installation), Azure App admin (app registration in Entra ID) | Fix: Replace the app-registration clause with: 'The SharePoint Server setup page calls the app-registration role Azure App admin; the connector-agent page instead specifies Application Administrator or Cloud Application Administrator for app registration and Privileged Role Administrator for tenant-wide Microsoft Graph application-permission consent.' Add https://learn.microsoft.com/microsoft-365/copilot/connectors/connector-agent to sources. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-admin-setup
+- [contradicted, minor] Governance guidance versus Governance controls table / consistency: Every control the governance checklist asks readers to configure or check has a corresponding controls-table row. | Found: Checklist: Confirm Microsoft Entra Connect Sync; Check SharePoint Server permissions; Choose Windows (NTLM), or Entra ID OIDC; Write a connection description; Index browser; Detail and Error. Table: creation, access, exclusions, visibility, licences. | Fix: Remove the Before rollout directory-sync, source-permission-review and authentication/indexing-account bullets, the At rollout connection-description and Index browser/Check user access bullets, and the After rollout Detail/Error and user-access-recheck bullets from Governance guidance: those controls have no table rows. Retain their verified factual explanations elsewhere. Do not add rows.
 -->

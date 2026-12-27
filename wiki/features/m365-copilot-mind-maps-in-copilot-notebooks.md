@@ -98,15 +98,17 @@ changes:
     note: "Corrected: the Cloud Policy note now says users cannot create Notebooks where OneDrive creation is disabled, and the storage bullet separates current notebooks (OneDrive limit) from legacy ones (SharePoint quota)."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -201,9 +203,9 @@ cost: Low. Copilot Notebooks needs the Microsoft Copilot or Copilot Chat licence
 impact: Medium. Copilot Notebooks users in OneNote and the Microsoft 365 Copilot app see a new Mind map option under Quick create; people who do not use Notebooks see nothing new.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope; controls[2].note; rationale: cost / licensing: The requirements page says Copilot Notebooks users need the Microsoft Copilot or Copilot Chat licence. | Found: ### Copilot Notebooks Users need the Microsoft Copilot or Copilot Chat license. | Fix: Keep the attributed requirements-page statement. Add to Cost and licensing: "Microsoft's Copilot service description separately lists Copilot Notebooks as a premium feature requiring a Microsoft 365 Copilot licence." Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. That page marks Notebooks with footnote 2, which requires the Microsoft 365 Copilot licence; the requirements page also names Copilot Chat. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
-- [supported, minor] controls[0].api; Governance controls table / absence: No API that sets this group-scoped Cloud Policy control is documented. | Found: Searched: Cloud Policy group API Copilot Pages Notebooks; PowerShell Microsoft Graph Cloud Policy automation. Read cpcn-admin-configuration, overview-cloud-policy and utcm-copilot-resources. TCM documents tenant-level policies only and fails for group-level settings. | Fix: Keep controls[0].api null for its group scope. Append to controls[0].note: "The automation gap here is group-scoped: Microsoft Graph TCM (preview) supports this setting only in tenant-level policies and fails if the setting is configured in a group-level policy." Cite https://learn.microsoft.com/graph/utcm-copilot-resources. Do not present the tenant-only API as a group-scoped equivalent.
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope; controls[2]; rationale: cost / licensing: The requirements page says Copilot Notebooks users need the Microsoft Copilot or Copilot Chat licence. | Found: Copilot Notebooks Users need the Microsoft Copilot or Copilot Chat license. | Fix: Keep the attributed requirements-page statement. Add to Cost and licensing: "Microsoft's Copilot service description separately lists Copilot Notebooks as a premium feature requiring a Microsoft 365 Copilot licence." Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot, whose Notebooks row has footnote 2: "A Microsoft 365 Copilot license is required to access this feature." | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
+- [supported, minor] controls[0].api; Governance controls table / absence: No documented automation sets this group-scoped Cloud Policy control. | Found: Searched: Cloud Policy Create and view Copilot Pages and Copilot Notebooks group PowerShell Microsoft Graph API automation. Read admin configuration, Cloud Policy overview and utcm-copilot-resources; TCM supports tenant-level policies only and fails when the setting is in group-level policies. | Fix: Keep controls[0].api null for the row's group scope. Append to controls[0].note: "The automation gap here is group-scoped: Microsoft Graph TCM (preview) supports this setting only in tenant-level policies and fails if the setting is configured in a group-level policy." Cite https://learn.microsoft.com/graph/utcm-copilot-resources.
 -->

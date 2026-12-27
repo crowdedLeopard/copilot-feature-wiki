@@ -110,15 +110,17 @@ changes:
     note: "Corrected the Show AI-inferred skills PowerShell call to target groups with -GroupIds, completed the admin paths to each control, and removed the AI-restricted skills checklist step."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -224,9 +226,9 @@ cost: Low. Microsoft states People Skills needs no separate licence, and the E3/
 impact: Medium. Nobody notices until an admin opts in; after that every Microsoft 365 E3/E5 user's profile card can gain AI-inferred skills that colleagues see by default.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: The E3/E5 checkbox is under Copilot > Settings > Data access > People Skills in Microsoft Copilot > Settings > Manage skill inferencing by AI. | Found: select Settings > Data access and then People Skills in Microsoft Copilot. On the Manage People Skills for your organization page, Select Settings Select Manage skill inferencing by AI Check the box to enable AI-powered inferencing for E3 and E5 licensed users | Fix: Add to the existing row note: 'The Set up People Skills page gives another route: Copilot > Settings > View all > People Skills in Microsoft Copilot > Go to People Skills to set up and manage (https://learn.microsoft.com/copilot/manage/people-skills-setup).' Keep the existing path: its cited E3/E5 instructions support it, including the descriptive checkbox wording. | Source: https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library
-- [supported, minor] What's changing; Risk assessment; Governance guidance / behaviour: Initial inferred skills for Microsoft 365 E3/E5 users may take up to 15 days to appear. | Found: Once AI-powered inferencing is turned on for Microsoft 365 E3/E5 licensed users, it may take up to 15 days for inferred skills to be added to their profiles. | Fix: After the existing initial-timing sentence in What's changing, add: 'The Set up People Skills page gives a general initial-inference window of 48 hours to five days (https://learn.microsoft.com/copilot/manage/people-skills-setup), rather than the E3/E5 section's up-to-15-day window.' Retain the E3/E5-specific timing. | Source: https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library
+- [supported, minor] controls[0].ui / admin-path: The E3/E5 checkbox is at Copilot > Settings > Data access > People Skills in Microsoft Copilot > Settings > Manage skill inferencing by AI > E3 and E5 licensed users checkbox. | Found: select Settings > Data access and then People Skills in Microsoft Copilot. ... Select Settings ... Select Manage skill inferencing by AI ... Check the box to enable AI-powered inferencing for E3 and E5 licensed users | Fix: Keep the existing path and descriptive checkbox wording. Add to the row note: 'The Set up People Skills page gives another route: Copilot > Settings > View all > People Skills in Microsoft Copilot > Go to People Skills to set up and manage (https://learn.microsoft.com/copilot/manage/people-skills-setup).' | Source: https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library
+- [supported, minor] What's changing; Risk assessment; Governance guidance / behaviour: Initial inferred skills for E3/E5 users may take up to 15 days to appear after enabling inferencing. | Found: Once AI-powered inferencing is turned on for Microsoft 365 E3/E5 licensed users, it may take up to 15 days for inferred skills to be added to their profiles. | Fix: Retain the E3/E5-specific timing. Add after the initial-timing sentence in What's changing: 'The Set up People Skills page gives a general initial-inference window of 48 hours to five days (https://learn.microsoft.com/copilot/manage/people-skills-setup), rather than the E3/E5 section's up-to-15-day window.' | Source: https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library
 -->

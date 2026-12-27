@@ -100,18 +100,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-20"
+  status: "held"
+  date: "2026-12-27"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 71
+  confirmed: 70
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "8c62f963f24845b98db996a9bd8f1978"
 ---
 
@@ -203,8 +205,10 @@ cost: Low. Copilot Pages need a OneDrive licence and an active OneDrive site, an
 impact: High. It changes Copilot Chat behaviour on the web: users may see a Page open beside the chat when Copilot Chat detects a relevant scenario.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment / Autonomy & actions; Open questions / absence: Microsoft has not described the triggers for automatic Page creation. | Found: By explicitly asking Copilot to "Create a page..." or "Generate a page...", it can automatically create a page when it detects you're drafting something durable (e.g. a project brief) and keep refining it with you. | Fix: Replace 'Microsoft has not described the triggers or whether the user confirms first' with 'Microsoft documents automatic Page creation when a user explicitly asks "Create a page" or "Generate a page" while drafting something durable, such as a project brief; it does not state whether a separate confirmation appears before saving.' Cite https://support.microsoft.com/topic/get-started-with-microsoft-365-copilot-pages-6674bd51-9ff5-42c4-9256-44d9428a726f. Narrow the corresponding open question to which other scenarios trigger automatic creation and whether a separate confirmation appears. | Source: https://support.microsoft.com/topic/get-started-with-microsoft-365-copilot-pages-6674bd51-9ff5-42c4-9256-44d9428a726f
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / behaviour: When creation is disabled, users can still view and edit existing items if they have permission. | Found: Users can still view and edit existing items if they have permission. ... Loop application: For viewing and editing Pages | Fix: Replace the access clause with: 'Users can still view and edit existing Pages in the Loop application if they have permission; the Graph resource documentation separately says that disabling this policy removes Copilot Chat live access to view or edit shared Loop files.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type alongside the admin policies page. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [supported, minor] Governance controls / behaviour / behaviour: When creation is disabled, users can still view and edit existing items if they have permission. | Found: Users can still view and edit existing items if they have permission. ... Loop application: For viewing and editing Pages | Fix: Replace the access clause with 'Users can still view and edit existing Pages in the Loop application if they have permission; the Graph resource documentation separately says that disabling this policy removes Copilot Chat live access to view or edit shared Loop files.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type alongside the admin policies page. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
 -->
