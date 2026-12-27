@@ -88,15 +88,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -194,8 +196,10 @@ cost: Low. No price or meter is published for the new test; Learn requires an Ex
 impact: Low. Administrators and analysts who can open the Classifiers page are the people who would use it; the roadmap describes no change for end users.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] What's changing; Scope; Open questions / record: Microsoft tracks the same feature separately as roadmap item 557554. | Found: "id": 557554; "title": "Microsoft Purview: Data Loss Prevention – File Testing Against Sensitive Information Classifiers" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=557554 to sources as a roadmap source for the separate item's identity, cloud, status, target and preview date.
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing; Open questions / licensing: Licensing for the new all-classifier test is recorded as unknown because no feature-specific licence is published. | Found: The per-user licensing model is the familiar Microsoft 365 E3/E5/A5/F5/G5 model. It remains unchanged. This licensing model enables you to apply Microsoft Purview controls and protections to Microsoft 365 and Windows/macOS endpoint-based assets. | Fix: Set licensing.model to included. Add to licensing.notes and Cost and licensing: 'Purview's general Microsoft 365 licensing uses the Microsoft 365 E3/E5/A5/F5/G5 per-user model; Microsoft has not published an entitlement specific to this all-classifier test.' Cite https://learn.microsoft.com/purview/purview-billing-models. Preserve the separate existing-Test Exchange Online condition. | Source: https://learn.microsoft.com/purview/purview-billing-models
+- [supported, minor] Scope / role: The Classifiers overview lists Information Protection Admin, Analyst, Investigator and Reader as applicable Purview roles. | Found: Applicable Microsoft Purview roles: Information Protection Admin; Information Protection Analyst; Information Protection Investigator; Information Protection Reader | Fix: After the listed Purview roles, add: 'The separate roles reference describes Information Protection Reader as view-only access to reports for DLP policies and sensitivity labels and their policies, rather than classifier access.' Cite https://learn.microsoft.com/defender-office-365/scc-permissions. Keep the recommendation to check access in a test account. | Source: https://learn.microsoft.com/purview/data-classification-overview
 -->

@@ -88,17 +88,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-20"
+  status: "verified-with-gaps"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
+  claims: 61
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "146552257213246ed025d04e3edf738d"
 ---
@@ -190,4 +192,11 @@ Microsoft Learn documents no setting to switch the redesigned layout off or to k
 risk: Low. The roadmap item describes a layout and performance change to an existing page; the four new columns are event properties Microsoft Learn already lists for DLP alert events, and access stays governed by Purview role groups.
 cost: Low. The only cost the sources show is analyst and admin time to update triage runbooks; the alerts page follows the licensing Microsoft publishes for DLP alerts, and nothing specific to this redesign is published.
 impact: Low. Only people who triage DLP alerts in the Microsoft Purview portal notice the new layout; end users see nothing.
+-->
+
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Security & identity; Scope: Administrative units / role: Administrative-unit-restricted administrators see only their administrative unit's DLP alerts. | Found: If you're an administrative unit restricted admin, you'll only see the DLP alerts for your administrative unit. | Fix: Add after this statement: 'The Purview permissions page also states that overlapping Microsoft Entra roles take precedence over scoped Purview assignments and grant unscoped access.' Cite https://learn.microsoft.com/purview/purview-permissions#role-precedence-and-scope-behavior. | Source: https://learn.microsoft.com/purview/dlp-learn-about-dlp
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: An impact rating of low fits a redesign noticed by security and compliance analysts using the existing Purview DLP Alerts page. | Found: impact: "low"; "Only people who triage DLP alerts in the Microsoft Purview portal notice the new layout". The assessment scale defines medium as "specific roles such as makers, analysts or one business unit". | Fix: Set impact to "medium" and replace its rationale with: 'Medium. Security and compliance analysts who triage DLP alerts in the Microsoft Purview portal notice the new layout; this is not an end-user interface change.'
 -->

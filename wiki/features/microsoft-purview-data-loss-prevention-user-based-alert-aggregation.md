@@ -86,15 +86,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-20"
+  status: "verified-with-gaps"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -189,4 +191,11 @@ In the portal, adding members to a role group needs the Role management role. Le
 risk: Low. The change regroups alerts for matches DLP already detects as described by the roadmap; the exposure left is an analyst missing a later match that Learn says folds into an alert already closed within the window.
 cost: Low. Learn says single-event alerts, which this option modifies, can be configured by every organisation with a DLP subscription; no separate licence or meter for it is published, so the cost is admin and analyst time.
 impact: Low. The documented change groups DLP rule-match events into per-user alerts for administrators to analyse; the operational impact to assess is alert triage.
+-->
+
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Scope / behaviour: The audit log retention policy controls how long an alert stays visible. | Found: Your organization's audit log retention policy configuration controls for how long an alert remains visible in the console. DLP alerts are available in the Microsoft Defender portal for six months. They're only available in the Microsoft Purview DLP alerts dashboard for 30 days. | Fix: Replace the sentence with: "Learn's DLP alerts page says audit log retention controls alert visibility; its DLP overview separately says alerts are available in the Microsoft Defender portal for six months and in the Microsoft Purview DLP alerts dashboard for 30 days." Cite https://learn.microsoft.com/purview/dlp-learn-about-dlp#dlp-alerts alongside the existing source. | Source: https://learn.microsoft.com/purview/dlp-alerts-get-started
+- [supported, minor] Governance guidance: After rollout / behaviour: DLP alerts can be checked in both Microsoft Defender XDR and the Microsoft Purview portal. | Found: DLP alerts can be investigated and managed in the [Microsoft Defender XDR dashboard](/en-us/defender-xdr/dlp-investigate-alerts-defender) and in the [Microsoft Purview portal](https://purview.microsoft.com). | Fix: Qualify the Defender check with: "For investigation in Defender, Learn lists Microsoft Office 365 E5/A5, Microsoft 365 E5/A5, Microsoft 365 E5/A5 Compliance, or Microsoft 365 E5/A5 Information Protection and Governance, and says the built-in DLP alert tuning rule must be disabled to retain DLP signals as alerts." Cite https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender. | Source: https://learn.microsoft.com/purview/dlp-alerts-get-started
 -->

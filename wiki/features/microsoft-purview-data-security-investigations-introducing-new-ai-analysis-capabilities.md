@@ -90,15 +90,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
+  - date: "2026-12-27"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-27"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 93
+  claims: 106
+  confirmed: 105
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -202,9 +204,9 @@ cost: Variable. AI analysis is billed through Data Security Investigations Compu
 impact: Low. Only members of the Data Security Investigations role groups, and the Purview role groups that include its roles, see or use these tools.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Risk assessment; Scope; Governance controls; rationale: risk and impact / applicability: Data Security Investigations role groups govern access to investigation tools. | Found: To manage Data Security Investigations workflow and investigations, assign users to specific role groups to manage different sets of Data Security Investigations features. | Fix: Append to Governance controls: 'Microsoft documentation disagrees on investigation access: the permissions page lists Admins, Investigators and Reviewers, while the access-settings page says users must be added to Data Security Investigations Manager before accessing an investigation (https://learn.microsoft.com/purview/data-security-investigations-settings-access-permissions).' Add that URL to sources. | Source: https://learn.microsoft.com/purview/data-security-investigations-permissions
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist tells investigators to control category selection without a corresponding controls-table row. | Found: Ask investigators to add categories incrementally rather than selecting all at once. | The controls table covers role membership, AI capacity/location, usage reporting and a separate Search with AI switch; it has no category-selection row. | Fix: Remove the At rollout bullet 'Ask investigators to add categories incrementally rather than selecting all at once.' Do not add a control row.
+- [supported, minor] controls[0].note; Risk assessment; Scope; Governance controls; rationale: impact / applicability: Data Security Investigations role groups govern access to investigation capabilities. | Found: To manage Data Security Investigations workflow and investigations, assign users to specific role groups to manage different sets of Data Security Investigations features. | Fix: Append to Governance controls: 'Microsoft documentation disagrees on investigation access: the permissions page lists Admins, Investigators and Reviewers, while the access-settings page says users must be added to Data Security Investigations Manager before accessing an investigation.' Add https://learn.microsoft.com/purview/data-security-investigations-settings-access-permissions to sources. | Source: https://learn.microsoft.com/purview/data-security-investigations-permissions
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist asks investigators to control category selection but the controls table has no corresponding row. | Found: Ask investigators to add categories incrementally rather than selecting all at once. The table covers role membership, AI capacity/location, usage reporting and a separate Search with AI switch, not category selection. | Fix: Remove the At rollout bullet 'Ask investigators to add categories incrementally rather than selecting all at once.' Do not add a control row.
 -->
