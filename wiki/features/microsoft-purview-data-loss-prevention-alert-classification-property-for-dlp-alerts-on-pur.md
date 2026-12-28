@@ -99,15 +99,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -205,8 +207,8 @@ cost: Low. DLP alerts come with a DLP subscription per Microsoft Learn, and no l
 impact: Low. The roadmap describes classification as helping security teams organise, track and manage DLP alerts.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support; Governance guidance: After rollout / applicability: A DLP alert can be present in both portals, allowing the two classifications to be compared. | Found: DLP alerts can be investigated and managed in the [Microsoft Defender XDR dashboard](/en-us/defender-xdr/dlp-investigate-alerts-defender) and in the [Microsoft Purview portal](https://purview.microsoft.com). | Fix: Replace the After rollout comparison bullet with: 'Compare only DLP alerts present in both portals. A built-in Defender DLP tuning rule took effect in early October 2026 and sets DLP signals as behaviors instead of alerts unless disabled.' Add the same qualification to the two-classifications discussion and cite https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender, which states: 'In Microsoft Defender XDR, the rule sets these signals as behaviors instead of alerts, so they don't generate alerts or appear in the incident queue.' Do not add a control row. | Source: https://learn.microsoft.com/purview/dlp-alerts-get-started
+- [supported, minor] Risk assessment: Change & support; Why it matters; Governance guidance: After rollout / applicability: A DLP alert may have classifications in both Purview and Defender that analysts can compare. | Found: When the built-in DLP alert tuning rule is disabled, you can manage and respond to Microsoft Purview Data Loss Prevention (DLP) alerts and incidents in the Microsoft Defender portal. | Fix: Qualify the two-portal discussion with: 'Compare only alerts present in both portals: a built-in Defender DLP tuning rule took effect in early October 2026 and sets DLP signals as behaviors instead of alerts unless disabled.' Replace the After rollout comparison bullet with: 'Compare a sample of DLP alerts present in both Purview and the Defender alerts queue to see whether their classification values match.' Cite https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender. Do not add a control row. | Source: https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender
 -->

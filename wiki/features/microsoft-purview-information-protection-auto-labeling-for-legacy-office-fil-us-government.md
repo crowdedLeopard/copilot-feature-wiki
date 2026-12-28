@@ -112,15 +112,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 62
+  confirmed: 61
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -226,8 +228,8 @@ cost: Low. The Purview service description lists client and service-side automat
 impact: Medium. Owners of .doc, .xls and .ppt files in the SharePoint sites and OneDrive accounts a policy covers may see labels appear; compliance administrators manage the change.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout bullets 2-4 and After rollout bullet 1; controls table / consistency: The checklist directs administrators to configure or check controls that have no corresponding controls-table rows. | Found: Checklist: 'add an exception using the Attachment or file extension is condition'; 'Check which policies apply labels with encryption'; 'Confirm ... Data Classification Content Viewer'; 'Watch Labeled items and Labeling failures'. Table: only policy mode and locations. | Fix: Remove the Before rollout directions to add file-extension exceptions, check labels' encryption and check reviewer/admin role assignments, and remove the After rollout direction to monitor Labeled items, Labeling failures and labeling progress. Those checklist controls have no table rows. Retain the simulation/location guidance and the factual discussion of these capabilities; do not add rows.
+- [contradicted, minor] Governance guidance: Before rollout bullets 2-4 and After rollout bullet 1; controls / consistency: Every control the governance checklist asks readers to configure or check has a controls-table row. | Found: Checklist: 'add an exception'; 'Check which policies apply labels with encryption'; 'Confirm ... Data Classification Content Viewer'; 'Watch Labeled items and Labeling failures'. Table: policy mode and locations only. | Fix: Remove Before rollout bullets 2, 3 and 4 and After rollout bullet 1: the directions to configure file-extension exceptions, check label encryption, check reviewer/admin role assignments and monitor labeling results have no controls-table rows. Keep the factual discussion of these capabilities and the simulation/location guidance; do not add rows.
 -->

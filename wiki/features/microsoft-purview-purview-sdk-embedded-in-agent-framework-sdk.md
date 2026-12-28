@@ -94,15 +94,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 83
+  claims: 83
+  confirmed: 82
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -205,8 +207,8 @@ cost: Variable. Microsoft Learn lists a Microsoft 365 E5 licence and pay-as-you-
 impact: Low. Developers and the security and compliance teams notice it; the Message Center post says there is no change to user experiences in Microsoft 365 services.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks readers to check middleware type and ignore_exceptions even though those settings have no controls-table row. | Found: Require developers to say which Purview middleware type they attached and whether ignore_exceptions is set. | The two rows cover the policy that blocks content and the policy that captures interactions. | Fix: Remove the checklist bullet 'Require developers to say which Purview middleware type they attached and whether ignore_exceptions is set.' Keep the documented middleware discussion in Risk assessment.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The rollout checklist asks readers to check middleware type and ignore_exceptions without a corresponding controls-table row. | Found: Require developers to say which Purview middleware type they attached and whether ignore_exceptions is set. | The two rows cover the policy that blocks content and the policy that captures interactions. | Fix: Remove the At rollout bullet 'Require developers to say which Purview middleware type they attached and whether ignore_exceptions is set.' Keep the documented middleware discussion in Risk assessment unchanged.
 -->

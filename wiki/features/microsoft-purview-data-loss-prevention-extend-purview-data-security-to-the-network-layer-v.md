@@ -117,15 +117,17 @@ changes:
     note: "Correction: replaced the QUIC statement with the current cloud firewall prerequisite, spelled out the three admin paths in full and noted which checklist steps have no table row."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 81
+  claims: 89
+  confirmed: 88
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -242,10 +244,10 @@ cost: Medium. Learn requires Microsoft 365 E7, or Purview E5 (or equivalent) plu
 impact: Medium. Users in the configured pilot group can see uploads and prompts to AI and cloud apps blocked.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: The printed Purview wizard path reaches Network and non-Microsoft secure browsers after selecting Inline web traffic and Custom policy. | Found: Select Inline web traffic. ... Select Custom from the Categories list and then select Custom policy from the Regulations list. ... On the Choose where to enforce the policy page, ensure Network and non-Microsoft secure browsers is On | Fix: The note correctly acknowledges the omitted app and user scope choices. For the documented unmanaged-AI pilot route, use 'Data loss prevention > Policies > + Create policy > Inline web traffic > Categories > Custom > Regulations > Custom policy > + Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edit scope > Include only specific > + Add inclusions > Specific users and groups > group > Choose where to enforce the policy > Network and non-Microsoft secure browsers'. | Source: https://learn.microsoft.com/purview/dlp-create-policy-ai-network-data-security
-- [supported, minor] controls[2].ui; Governance controls: third table row / admin-path: The Conditional Access path reaches Use Global Secure Access Security Profile through the printed target-resource selection. | Found: Set the Target resources to All internet resources with Global Secure Access. ... Under Session, select Use Global Secure Access Security Profile and select the security profile you created. | Fix: Extend the path to 'Identity > Protection > Conditional Access > + Create new policy > Target resources > All internet resources with Global Secure Access > Session > Use Global Secure Access Security Profile > security profile'. Add to the note: 'Select the users and groups to apply the policy to before setting Target resources.' | Source: https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering
-- [contradicted, minor] Governance guidance; Governance controls: final paragraph / consistency: The governance checklist names controls that have no corresponding controls-table rows. | Found: Check ... the Internet Access forwarding profile, a TLS inspection policy ... Review Data loss prevention > Alerts and Activity explorer ... Query GSA traffic logs ... The forwarding profile, TLS inspection policy, security-profile link ... have no rows in this table. | Fix: The forwarding profile, TLS inspection policy, security-profile link, Purview alerts, Activity explorer and GSA traffic logs are checklist controls without rows. Acknowledging this does not meet the checklist/table consistency requirement. Remove these checklist instructions; retain the independently documented explanatory text. Do not add rows as part of this correction.
+- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The printed Purview wizard path reaches Network and non-Microsoft secure browsers through Inline web traffic and Custom policy. | Found: Select Inline web traffic. ... Select Custom from the Categories list and then select Custom policy from the Regulations list. ... On the Choose where to enforce the policy page, ensure Network and non-Microsoft secure browsers is On | Fix: Include the omitted app and user scope selections for the cited pilot route: 'Data loss prevention > Policies > + Create policy > Inline web traffic > Categories > Custom > Regulations > Custom policy > + Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edit scope > Include only specific > + Add inclusions > Specific users and groups > group > Choose where to enforce the policy > Network and non-Microsoft secure browsers'. | Source: https://learn.microsoft.com/purview/dlp-create-policy-ai-network-data-security
+- [supported, minor] controls[2].ui; Governance controls: third row / admin-path: The Conditional Access path reaches Use Global Secure Access Security Profile through the printed target-resource selection. | Found: Select the users and groups to apply the policy to. ... Set the Target resources to All internet resources with Global Secure Access. ... Under Session, select Use Global Secure Access Security Profile and select the security profile you created. | Fix: Extend the path to 'Identity > Protection > Conditional Access > + Create new policy > Target resources > All internet resources with Global Secure Access > Session > Use Global Secure Access Security Profile > security profile'. Add to the note: 'Select the users and groups to apply the policy to before setting Target resources.' | Source: https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering
+- [contradicted, minor] Governance guidance; Governance controls: final paragraph / consistency: The governance checklist names controls that have no corresponding controls-table rows. | Found: Check ... the Internet Access forwarding profile, a TLS inspection policy ... Review Data loss prevention > Alerts and Activity explorer ... Query GSA traffic logs ... The forwarding profile, TLS inspection policy, security-profile link ... have no rows in this table. | Fix: Remove the checklist instructions to check the Internet Access forwarding profile and TLS inspection policy, link the content policy to a security profile, review Purview alerts and Activity explorer, and query GSA traffic logs. These have no table rows; acknowledging that does not satisfy the checklist/table rule. Retain the independently documented explanatory text and do not add rows as part of this correction.
 -->

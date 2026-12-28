@@ -94,15 +94,17 @@ changes:
     note: "Corrected the Foundry enforcement condition to a user-context token only, as Purview's Foundry page states, and attributed prompt-only blocking to that page alongside Microsoft's Agent Framework guidance."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -202,8 +204,8 @@ cost: Variable. Purview's Foundry page says managing policies for Foundry AI int
 impact: Low. Compliance and security administrators and Foundry agent owners notice it first; agent users notice only once a policy scoped to their agent blocks something.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / absence: No Microsoft Purview portal creation route is documented for the Entra-registered application DLP rule. | Found: Searched: Purview Foundry Entra registered AI app DLP UploadText Block portal UI configure policy. Read developer/use-the-api search excerpt: 'The Microsoft Purview portal doesn't currently support creating DLP policies for Entra-registered applications.' | Fix: Add https://learn.microsoft.com/purview/developer/use-the-api to sources; its Prerequisites section explicitly states that the Microsoft Purview portal does not currently support creating DLP policies for Entra-registered applications.
+- [supported, minor] controls[1].ui / absence: The Microsoft Purview portal does not currently document a creation route for DLP policies for Entra-registered applications. | Found: The Microsoft Purview portal doesn't currently support creating DLP policies for Entra-registered applications. | Fix: Add https://learn.microsoft.com/purview/developer/use-the-api to sources; its Prerequisites section explicitly supports this UI absence. | Source: https://learn.microsoft.com/purview/developer/use-the-api
 -->

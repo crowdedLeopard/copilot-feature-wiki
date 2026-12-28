@@ -89,7 +89,7 @@ controls:
     note: "Usage center is in preview. Insider Risk Management is listed as not pausable. Needs Global Reader, Security Reader or Global Admin."
 confidence: "high"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-28"
 roadmapModified: "2026-03-16T23:00:10"
 changes:
   - date: "2026-11-29"
@@ -106,19 +106,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 55 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-28"
+    note: "Corrected the open question on report export: Microsoft Learn documents chart-image and CSV export, so the question now asks only about API retrieval."
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-28"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 54
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "86ca26f44d03338d605a1fafcd52b747"
+  contradicted: 0
+  attempts: 0
+  hash: "13d2aea68aee3e0e749d7577e1d17151"
 ---
 
 ## What's changing
@@ -203,17 +207,11 @@ The report is present in the Reports page by default. The lever on the spend it 
 
 - Which Insider Risk Management role groups can open the Pay-as-you-go report? Watch the IRM permissions page.
 - Does the report show any user-level detail, or only totals by data source category and indicator? Watch the IRM reports page.
-- Can the report data be exported or retrieved by API for FinOps tooling? Watch the IRM reports page.
+- Can the report data be retrieved by API for FinOps tooling? Watch the IRM reports page.
 - Will Microsoft add a way to pause or cap Insider Risk Management pay-as-you-go usage in the Usage center? Watch Message center and the Usage center page.
 
 <!-- rationale
 risk: Low. The report shows billed usage that already exists, and Insider Risk Management role groups govern who can open the solution.
 cost: Low. The report itself adds no documented charge; it explains spend on the existing data security processing unit meter, billed through Azure. The only new cost shown is admin time.
 impact: Low. Only Insider Risk Management administrators and whoever tracks Purview spend will notice; the report is aimed at administrators reviewing billed usage.
--->
-
-<!-- verifier-findings (2026-12-28, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: Can the report data be exported or retrieved by API / absence: Whether report data can be exported is not yet documented. | Found: To export data in a report, select **Export** to download either an image of the report chart or a .csv file with the report values. | Fix: Replace the question with 'Can the report data be retrieved by API for FinOps tooling? Watch the IRM reports page.' The cited reports page already documents chart-image and CSV export. | Source: https://learn.microsoft.com/purview/insider-risk-management-reports
 -->

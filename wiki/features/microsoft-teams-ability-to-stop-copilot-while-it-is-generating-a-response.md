@@ -77,16 +77,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-21"
+  status: "verified-with-gaps"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 42
-  unconfirmed: 0
+  claims: 45
+  confirmed: 44
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "33b376aa0b01675364c95a301e20ac44"
@@ -176,4 +178,10 @@ Who sees the button follows who has Copilot in Teams. The licence assignment row
 risk: Low. The button only lets a user end a Copilot response they started; Microsoft describes no new data access or action.
 cost: Low. The button is part of Copilot in Teams, which Microsoft lists as needing the Microsoft Copilot licence; no separate charge is published, so the only cost is a line in user communications.
 impact: Low. Only users of Copilot in Teams on desktop see the new button, and it changes nothing unless they choose to press it.
+-->
+
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [unsupported, minor] rationale: impact / availability: Only users of Copilot in Teams on desktop see the new stop button. | Found: Searched: "Copilot" "Teams" "stop" "Mac" "response". Read roadmap platforms and opened 2025 Copilot release notes. They list Desktop and tag Windows, respectively; neither establishes desktop-only availability or excludes other clients. | Fix: Replace the impact rationale with: "Low. The roadmap lists Desktop and the Learn release note tags Windows; the button lets users stop a response they started."
 -->

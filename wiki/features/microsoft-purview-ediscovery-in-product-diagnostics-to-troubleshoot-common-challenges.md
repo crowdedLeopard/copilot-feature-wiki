@@ -119,15 +119,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 80 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 76 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 77 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
+  claims: 77
+  confirmed: 76
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -233,10 +235,10 @@ cost: Low. Microsoft documents Microsoft 365 Enterprise E3 or E5 licensing for e
 impact: Low. MC1515937 names eDiscovery admins as the affected group; end users and case reviewers are not mentioned.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: final sentence / record: The notice moved each date later than its earlier schedule. | Found: Searched: the supplied MC1515937 rollout schedule and every 'previously' comparison. Earlier GCC, GCC High and DoD completion dates are not supplied, so postponement of every date is not established. | Fix: Replace the sentence with: 'The notice postponed the preview start and completion, all GA start dates, and the Worldwide GA completion date.'
+- [unsupported, major] What's changing: final sentence / record: The notice moved each date later than its earlier schedule. | Found: Searched: every current date and 'previously' comparison in supplied MC1515937. Earlier GCC, GCC High and DoD completion dates are not given; postponement of every date is not established. | Fix: Replace the sentence with: 'The notice postponed the preview start and completion, all GA start dates, and the Worldwide GA completion date.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api; Governance controls table / command: New-ComplianceSecurityFilter -FilterName <name of filter> -Users <user or role group> -Filters <filter> creates a search permissions filter. | Found: Use the **New-ComplianceSecurityFilter** cmdlet to create a search permissions filter. ... New-ComplianceSecurityFilter -FilterName <name of filter> -Users <user or role group> -Filters <filter> | Fix: Keep the guide-supported call. Append to the row note: 'The cmdlet reference additionally marks -Action as mandatory; it selects Search, Preview, Export, Purge or All.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/new-compliancesecurityfilter?view=exchange-ps, whose Action parameter table states Mandatory: True. | Source: https://learn.microsoft.com/purview/edisc-search-permission-filtering
+- [supported, minor] controls[2].api; Governance controls table / command: New-ComplianceSecurityFilter -FilterName <name of filter> -Users <user or role group> -Filters <filter> creates a search permissions filter. | Found: Use the **New-ComplianceSecurityFilter** cmdlet to create a search permissions filter. ... New-ComplianceSecurityFilter -FilterName <name of filter> -Users <user or role group> -Filters <filter> | Fix: Keep the guide-supported call. Append to the row note: 'The cmdlet reference additionally marks -Action as mandatory; it selects Search, Preview, Export, Purge or All.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/new-compliancesecurityfilter?view=exchange-ps, whose Action parameter table states 'Mandatory: True'. | Source: https://learn.microsoft.com/purview/edisc-search-permission-filtering
 -->
