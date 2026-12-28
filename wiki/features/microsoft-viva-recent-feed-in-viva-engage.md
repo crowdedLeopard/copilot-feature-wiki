@@ -63,15 +63,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 36 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 40
+  claims: 41
+  confirmed: 41
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -162,7 +164,7 @@ cost: Low. The Viva Engage service description lists Viva Engage feeds in its Sm
 impact: Medium. People who read the Viva Engage Home feed and the communicators who post to them notice a second feed; Microsoft has not stated which feed opens first.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Why it matters: opening paragraph / behaviour: Home is a place for employees to discover organisational communications, including leadership posts. | Found: Home Feed - Keep up with what's happening in your organization. It's useful for finding out what your leadership team, coworkers, and people in other departments are talking about and seeing news from SharePoint. | Fix: Replace the first sentence of Why it matters with 'The Home feed helps users keep up with what their leadership team, coworkers and other departments are discussing.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-engage-features and add it to sources. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-engage-features

@@ -64,15 +64,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 40
+  claims: 46
+  confirmed: 45
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -174,9 +176,9 @@ cost: Low. Viva Glint needs a Viva Suite or Viva Glint subscription already; the
 impact: Low. Admins notice it first; survey takers see different wording only if an admin turns off the default statement and publishes their own.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: At rollout / admin-path: The dashboard route is Configuration > Service Configuration > General Settings > Company Information > Confidentiality and privacy statements > Manage. | Found: Select the **Configuration** symbol on your Viva Glint admin dashboard and then **General Settings** in the **Service Configuration** section. | Fix: Set controls[0].ui.path and the rendered table route to 'Configuration > Service Configuration > General Settings > Company Information > Confidentiality and privacy statements > Manage > Show default Microsoft statements'. Use that full route in Governance guidance: At rollout. The cited General Settings page documents Manage and the toggle. | Source: https://learn.microsoft.com/viva/glint/setup/manage-general-settings
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The checklist tells readers to check confidentiality thresholds, raw export settings and administrator role assignments, but the controls table does not represent those controls. | Found: Check each program's confidentiality threshold in program setup ... Recheck the statements whenever a program's confidentiality threshold or its raw export setting changes ... Review who holds the Viva Glint Service Administrator role. | Fix: Add after the table: 'The checklist also refers to program confidentiality thresholds, raw export settings and Viva Glint Service Administrator assignments; these controls are not represented in the table.' Do not add control rows as part of this correction.
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: At rollout / admin-path: The dashboard route is Configuration > Service Configuration > General Settings > Company Information > Confidentiality and privacy statements > Manage. | Found: From the admin dashboard, navigate to **General Settings**>**Company Information**>**Confidentiality and privacy statements**>click **Manage** | Fix: Set controls[0].ui.path and the rendered table route to 'Configuration > Service Configuration > General Settings > Company Information > Confidentiality and privacy statements > Manage > Show default Microsoft statements'. Use that full route in Governance guidance: At rollout. The cited General Settings page documents both Manage and the toggle. | Source: https://learn.microsoft.com/viva/glint/setup/manage-general-settings
+- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: Every control the governance checklist asks readers to check or review is represented in the controls table. | Found: Checklist: 'Check each program's confidentiality threshold'; 'its raw export setting changes'; 'Review who holds the Viva Glint Service Administrator role'. Table: only 'Whether the default confidentiality statement is replaced by custom statements'. | Fix: Add after the controls table: 'The checklist also refers to program confidentiality thresholds, raw export settings and Viva Glint Service Administrator assignments; these controls are not represented in the table.' Do not add control rows as part of this correction.
 -->

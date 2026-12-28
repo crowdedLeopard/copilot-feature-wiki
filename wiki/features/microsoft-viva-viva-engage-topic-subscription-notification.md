@@ -93,15 +93,17 @@ changes:
     note: "Corrected the Autonomy & actions risk to the roadmap's wording, reworded the open question on availability without Answers, and added the Answers FAQ's Knowledge service plan requirement to Cost and licensing."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0

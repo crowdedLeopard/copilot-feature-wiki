@@ -87,15 +87,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 90
+  claims: 97
+  confirmed: 97
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -200,11 +202,11 @@ cost: Low. Neither the roadmap item nor Microsoft's notice names an additional l
 impact: Medium. Leaders, managers and delegates gain publishing; analysts already have it. Recipients receive an email notification and can access the report in the Viva Insights Reports tab.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] What's changing; Risk assessment: Autonomy & actions; rationale: impact / record: Recipients receive an email notification when a report is published to them. | Found: Recipients will receive an email notification when a report is published to them | Fix: After the notification sentence in What's changing, add: 'For existing analyst publishing, Learn qualifies security-group notifications: the group must be mail-enabled and allow external senders.' This qualification is documented at https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports under Publish.
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown although the notes identify existing product licensing and only a leader-specific additional requirement as unpublished. | Found: Viva Insights requires the applicable Viva Insights licensing and a Microsoft 365 or Office 365 tenant with Exchange Online Plan 1 or Plan 2. | Fix: Set licensing.model to 'included', the standard's model for a new option inside an already licensed product. Retain the notes naming applicable Viva Insights licensing and a Microsoft 365 or Office 365 tenant with Exchange Online Plan 1 or Plan 2, and the narrower absence of a published additional leader-publishing requirement. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements
-- [supported, minor] controls[0].ui; rendered Governance controls table / admin-path: Microsoft 365 admin center > Viva > Settings > Manage feature access > Create a policy reaches the publishing-policy creation page. | Found: Select Create a policy. Name the policy and select the app and feature for which you'd like to set the policy. Select the Access setting option and choose On or Off to enable or disable the feature. | Fix: Complete controls[0].ui.path and the rendered row as 'Viva > Settings > Manage feature access > Create a policy > Viva Insights > Report publish > Access setting'. Choose On or Off there. The route is documented at https://learn.microsoft.com/viva/control-access-admin-center; the announced Report publish label is in MC1489942. | Source: https://learn.microsoft.com/viva/control-access-admin-center
-- [supported, minor] controls[1].ui; rendered Governance controls table / admin-path: Microsoft 365 admin center > Viva > Settings > Manage feature access > Create a policy reaches the expanded-recipient policy creation page. | Found: Select Create a policy. Name the policy and select the app and feature for which you'd like to set the policy. Select the Access setting option and choose On or Off to enable or disable the feature. | Fix: Complete controls[1].ui.path and the rendered row as 'Viva > Settings > Manage feature access > Create a policy > Viva Insights > Expanded publish report recipients > Access setting'. Choose On or Off there. See https://learn.microsoft.com/viva/control-access-admin-center and https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports. | Source: https://learn.microsoft.com/viva/control-access-admin-center
+- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: Microsoft 365 admin center > Viva > Settings > Manage feature access > Create a policy reaches the publishing-policy creation experience. | Found: From the Microsoft 365 admin center, select Viva from the settings menu. Select the Settings tab and select Manage feature access. Select Create a policy. | Fix: The path stops at the documented policy wizard. Extend controls[0].ui.path and the corresponding rendered row to 'Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting > On or Off > Apply access settings to > Everyone or Specific people and groups', retaining 'Microsoft 365 admin center' as the surface. The cited page documents these choices. | Source: https://learn.microsoft.com/viva/control-access-admin-center
+- [supported, minor] controls[1].ui; Governance controls: second row / admin-path: Microsoft 365 admin center > Viva > Settings > Manage feature access > Create a policy reaches the expanded-recipient policy creation experience. | Found: Name the policy and select the app and feature for which you'd like to set the policy. Select the Access setting option and choose On or Off to enable or disable the feature. | Fix: The path stops at the documented policy wizard. Extend controls[1].ui.path and the corresponding rendered row to 'Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting > On or Off > Apply access settings to > Everyone or Specific people and groups', retaining 'Microsoft 365 admin center' as the surface. The cited page documents these choices. | Source: https://learn.microsoft.com/viva/control-access-admin-center
+- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown although the notes identify existing product licensing and only an additional leader-specific requirement as unpublished. | Found: Viva Insights requires the applicable Viva Insights licensing and a Microsoft 365 or Office 365 tenant with Exchange Online Plan 1 or Plan 2. | Fix: Set licensing.model to 'included', the schema's model for a new option inside an already licensed product. Retain the notes identifying applicable Viva Insights licensing and a Microsoft 365 or Office 365 tenant with Exchange Online Plan 1 or Plan 2, and the narrower absence of an additional leader-publishing requirement. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements
 -->

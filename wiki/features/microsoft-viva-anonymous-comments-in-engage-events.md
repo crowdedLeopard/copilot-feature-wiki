@@ -100,15 +100,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-21"
+  status: "verified-with-gaps"
+  date: "2026-12-28"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -212,4 +214,10 @@ The Teams meeting policy **Q&A** setting is documented for Q&A in Teams meetings
 risk: Medium. The roadmap says anonymous comments are fully anonymous in compliance systems as well as on screen, and Microsoft Learn documents no admin setting for the option; organisers turn it on per event.
 cost: None. Microsoft's April 2026 Viva Engage blog says the new event features, including optional anonymous posting, need no premium licence for events up to 10,000 attendees.
 impact: Medium. Event organisers and the attendees of events where an organiser turns anonymous comments on notice it; compliance and HR teams notice when an anonymous comment needs investigating.
+-->
+
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].ui; Governance controls / admin-path: The cited reporting guide gives Viva Engage admin center > Setup & Configuration > Tenant settings > Conversation settings > Edit > Report conversations. | Found: In the Setup & Configuration tab, select Tenant settings. 3. In the Tenant settings page, under Conversation settings, select Edit. 4. In the Conversation settings page, enable the Report conversations toggle. | Fix: Append to controls[2].note: "For Communication Compliance routing, Microsoft's policy guide instead gives Viva Engage admin center > Settings > Report Conversations (https://learn.microsoft.com/purview/communication-compliance-policies#user-reported-messages-policy)." The cited reporting guide gives the existing path under its section for customers without a Communication Compliance licence. | Source: https://learn.microsoft.com/viva/engage/report-conversation-overview
 -->

@@ -124,15 +124,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-21"
+  status: "verified-with-gaps"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -231,4 +233,10 @@ No documented setting turns video recap off on its own. The intelligent recap po
 risk: Medium. Video recap turns meeting recordings into AI-narrated clips stored inside the recording file; existing recording, transcription and intelligent recap policies govern it, but Microsoft documents no switch for video recap alone.
 cost: Low. Microsoft states video recap requires a Microsoft Copilot license and publishes no separate charge for it; the known extra costs are admin time and a small amount of added data in recording files in OneDrive or SharePoint.
 impact: Medium. Copilot-licensed users who record and transcribe meetings of at least 10 minutes notice a new kind of recap; other users see no change.
+-->
+
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters / default: Meeting recording is on by default. | Found: | Meeting recording | On | When **On**, users can record their Teams meetings and group calls to capture audio, video, and screen sharing activity. | Fix: Replace the recording-default clause with: 'The settings and policies reference lists Meeting recording as On by default; the Teams Rooms overview inconsistently calls it off by default, so check the assigned policy.' The differing statement is at https://learn.microsoft.com/microsoftteams/rooms/copilot-admin-mtr under Turn on Live transcription: 'turn on Meeting recording. This setting is off by default.' | Source: https://learn.microsoft.com/microsoftteams/settings-policies-reference
 -->

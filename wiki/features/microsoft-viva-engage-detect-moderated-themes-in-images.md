@@ -110,15 +110,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-21"
+  status: "verified-with-gaps"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -225,4 +227,11 @@ AI Summarization is the broadest control: Microsoft says it controls all AI data
 risk: Low. Theme moderation is disabled by default, so the change matters only where admins already run themes; there, a theme that mutes or blocks could start acting on images, and Microsoft has not stated whether that is automatic.
 cost: Low. Image matching extends theme moderation, which already requires at least 50% of users to hold Viva Suite or Viva Employee Communications and Communities; a separate licence or meter for image matching is not yet published.
 impact: Low. Moderators who configure themes see it first; posters notice only where a theme that blocks or mutes matches an image they share.
+-->
+
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: The documented parent capability uses a Viva add-on entitlement rather than the base Microsoft 365 entitlement alone. | Found: Add Viva to your Microsoft 365 plan Contact your Microsoft representative to add Viva to your existing enterprise subscription. | Fix: Add https://www.microsoft.com/microsoft-viva/pricing to sources to support the add-on classification; retain the separately documented theme-moderation licence threshold. | Source: https://www.microsoft.com/microsoft-viva/pricing
+- [supported, minor] controls[3].ui; Governance guidance: Before rollout; Governance controls / admin-path: Advanced moderation role permissions are managed in Viva Engage admin center > Setup & Configuration > Admin Roles. | Found: Go to the Viva Engage Admin Center. Open Setup & Configuration. Select Admin Roles. | Fix: Keep the dedicated roles guide's path. Add to the row note: 'The advanced moderation overview calls this area Admin role management; the dedicated roles guide labels it Admin Roles.' The differing wording is at https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance. | Source: https://learn.microsoft.com/viva/engage/lmc-keyword-monitoring-admin-article
 -->

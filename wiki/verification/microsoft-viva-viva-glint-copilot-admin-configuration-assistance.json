@@ -3,7 +3,7 @@
   "roadmapId": 567320,
   "title": "Viva Glint: Copilot admin configuration assistant for how-to guidance",
   "status": "verified-with-gaps",
-  "date": "2026-12-21",
+  "date": "2026-12-28",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 54,
-    "confirmed": 52,
+    "claims": 55,
+    "confirmed": 53,
     "unconfirmed": 1,
     "contradicted": 1,
     "blocker": 0,
     "major": 1,
     "minor": 4
   },
-  "summary": "The briefing passes: its roadmap facts, guidance-only boundaries and documented Copilot controls are supported. The assertion that administrators are usually HR or people-analytics staff rather than IT is unsupported; minor corrections concern licensing context, the end of the settings path, differing role documentation and a checklist item without a controls row.",
+  "summary": "The briefing passes: its roadmap facts, guidance-only behavior and documented Copilot controls are supported. Microsoft does not substantiate the claim that Glint administrators are often HR or people-analytics staff rather than IT; minor corrections should name the product subscription, complete the control path and acknowledge differing role documentation.",
   "claims": [
     {
       "n": 1,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Viva.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Viva\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
       "where": "title; summary; What's changing",
       "type": "behaviour",
-      "claim": "The Viva Glint admin configuration assistant is built on Copilot and embedded in the Viva Glint admin experience.",
+      "claim": "The Viva Glint admin configuration assistant is a Copilot-powered conversational experience embedded in Viva Glint administration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
       "quote": "The Viva Glint admin configuration assistant is an AI-powered experience, built on Microsoft Copilot, that is embedded directly in the Viva Glint admin experience.",
@@ -36,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "summary; What's changing",
+      "n": 3,
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Administrators can ask configuration and how-to questions in plain language and receive conversational, step-by-step guidance.",
+      "claim": "Administrators can ask configuration and how-to questions in plain language.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
       "quote": "Ask in plain language—for example, \"How do I add missing survey takers?\"—and the assistant will guide you to the right steps and settings.",
@@ -47,8 +58,19 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "The assistant provides step-by-step configuration guidance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
+      "quote": "It helps administrators find answers and complete configuration tasks by providing conversational, step-by-step guidance without leaving Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing",
       "type": "record",
       "claim": "The roadmap says responses include deep links to configuration pages.",
       "status": "supported",
@@ -58,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "What's changing; Governance guidance",
+      "n": 6,
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Answers include attribution and links to their Microsoft Learn documentation sources.",
+      "claim": "Answers include attribution and links to the source documentation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
       "quote": "Every answer is grounded in trusted sources and includes source attribution so you can verify the guidance.",
@@ -69,8 +91,8 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "What's changing",
+      "n": 7,
+      "where": "summary; What's changing",
       "type": "behaviour",
       "claim": "The assistant opens in a collapsible side pane similar to Copilot in Microsoft Edge and Microsoft Teams.",
       "status": "supported",
@@ -80,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Suggested prompts adapt to the admin page the user is on.",
+      "claim": "Suggested prompts adapt to the current admin page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
       "quote": "The configuration assistant surfaces suggested prompts that adapt to the admin page you're on, so relevant questions are one click away.",
@@ -91,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 9,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "A question can be up to 500 characters.",
+      "claim": "A question can contain up to 500 characters.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
       "quote": "Select one of the suggested prompts, or type your own question in the entry field (up to 500 characters).",
@@ -102,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "n": 10,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "The assistant provides guidance only and makes no changes to the tenant, programs, users, data or settings.",
+      "claim": "The assistant provides guidance only and does not change the tenant, programs, users, data or settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
       "quote": "The Viva Glint admin configuration assistant provides guidance only. It does not make changes to your tenant, programs, users, data, or settings. You remain in control of every action.",
@@ -113,63 +135,52 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The assistant cannot change surveys.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
-      "quote": "The configuration assistant provides guidance and can't:\n\n- Make changes to surveys, programs, or settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
+      "n": 11,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "The assistant cannot manage users, roles or permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
-      "quote": "The configuration assistant provides guidance and can't:\n\n- Make changes to surveys, programs, or settings.\n- Manage users, roles, or permissions.\n- Modify or export survey data or comments.\n- Take proactive or autonomous actions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The assistant cannot modify or export survey data or comments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
-      "quote": "The configuration assistant provides guidance and can't:\n\n- Make changes to surveys, programs, or settings.\n- Manage users, roles, or permissions.\n- Modify or export survey data or comments.",
+      "quote": "The configuration assistant provides guidance and can't:\n\n- Make changes to surveys, programs, or settings.\n- Manage users, roles, or permissions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The assistant cannot take proactive or autonomous actions.",
+      "claim": "The assistant cannot modify or export survey data or comments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
-      "quote": "It can't make changes on your behalf; add, remove, or modify users, roles, or permissions; delete, modify, or export data or comments; take autonomous actions; or report on your tenant's specific state.",
+      "quote": "Modify or export survey data or comments.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing",
+      "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The assistant cannot report on the tenant's current configuration.",
+      "claim": "The assistant cannot take proactive or autonomous actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
-      "quote": "It can't make changes on your behalf; add, remove, or modify users, roles, or permissions; delete, modify, or export data or comments; take autonomous actions; or report on your tenant's specific state.",
+      "quote": "Take proactive or autonomous actions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The assistant cannot report on the tenant's current configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
+      "quote": "Report on your tenant's current configuration or program status.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: status; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
       "status": "supported",
@@ -179,8 +190,8 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: targetDate; What's changing; Scope",
+      "n": 16,
+      "where": "front matter: targetDate; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap target is September CY2026.",
       "status": "supported",
@@ -190,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "n": 17,
+      "where": "front matter: releasePhase; What's changing; Scope: Where",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -201,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: clouds; What's changing; Scope",
+      "n": 18,
+      "where": "front matter: clouds; What's changing; Scope: Where",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
@@ -212,10 +223,21 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "front matter: platforms; What's changing; Scope",
+      "n": 19,
+      "where": "front matter: clouds; What's changing; Scope: Where",
       "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: platforms; What's changing; Scope: Where",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -223,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
       "where": "What's changing; Open questions; rationale: impact",
       "type": "record",
-      "claim": "The roadmap says the assistant is only available to Viva Glint users with Admin permissions.",
+      "claim": "The roadmap restricts availability to Viva Glint users with Admin permissions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Only available for Viva Glint users with Admin permissions.",
@@ -234,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Scope: Who; Governance guidance; Open questions",
+      "n": 22,
+      "where": "What's changing; Scope: Who; Governance guidance; Open questions; rationale: impact",
       "type": "role",
-      "claim": "Learn names Viva Glint service admins and users with Admin permissions, such as survey designers, as the audience.",
+      "claim": "Learn identifies Viva Glint service admins and users with Admin permissions, such as survey designers, as the audience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
       "quote": "Viva Glint service admins and users with admin permissions—such as survey designers—who already have access to the Viva Glint admin experience.",
@@ -245,8 +267,85 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "licensing.notes; controls[1].note; Risk assessment; Scope; Governance controls",
+      "n": 23,
+      "where": "Why it matters; Scope: Who",
+      "type": "behaviour",
+      "claim": "The assistant is intended to help people configuring surveys, nudges, people data, roles or reporting settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
+      "quote": "Anyone responsible for configuring surveys, nudges, people data, roles, or reporting settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Viva Glint admins are often HR or people-analytics staff rather than IT.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Viva Glint administrators typically HR people analytics IT roles. Read role-definitions, gdpr-special-categories, people-page, set-up-user-roles and upload-employee-data excerpts; none establishes admins' usual department.",
+      "severity": "major",
+      "fix": "Remove 'often HR or people-analytics staff rather than IT' from Why it matters."
+    },
+    {
+      "n": 25,
+      "where": "front matter: defaultState; summary; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated the admin configuration assistant's default state.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Glint\" \"admin configuration assistant\" \"default\" enable disable policy PowerShell. Read copilot-viva-glint-admin, mac-copilot-access and copilot-admin-intro; the latter describe feedback Copilot defaults, not this assistant's arrival.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Learn says the assistant does not collect, access or process customer organization data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
+      "quote": "It does not collect, access, or process customer organization data or survey response data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Learn says the assistant does not collect, access or process survey response data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
+      "quote": "It does not collect, access, or process customer organization data or survey response data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The assistant currently bases guidance on product documentation and user-selected context within Viva Glint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
+      "quote": "It currently provides guidance based on product documentation and user-selected context within the Viva Glint experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Administrators can enter their own prompt text.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
+      "quote": "Select one of the suggested prompts, or type your own question in the entry field (up to 500 characters).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Security & identity; Cost and licensing; Scope; controls[1].note; Governance controls",
       "type": "role",
       "claim": "Using the assistant requires existing access to the Viva Glint admin experience.",
       "status": "supported",
@@ -256,54 +355,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Why it matters; Scope: Who",
+      "n": 31,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The assistant serves people configuring surveys, nudges, people data, roles or reporting settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
-      "quote": "Anyone responsible for configuring surveys, nudges, people data, roles, or reporting settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Viva Glint admins are often HR or people-analytics staff rather than IT.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Viva Glint administrators typically HR people analytics IT roles. Read role-definitions, set-up-user-roles, people-page and upload-employee-data search excerpts; none establishes administrators' usual department.",
-      "severity": "major",
-      "fix": "Remove 'often HR or people-analytics staff rather than IT' from Why it matters."
-    },
-    {
-      "n": 24,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Learn says the assistant does not collect, access or process customer organisation data or survey response data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
-      "quote": "It does not collect, access, or process customer organization data or survey response data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The assistant currently provides guidance based on product documentation and user-selected context within Viva Glint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
-      "quote": "It currently provides guidance based on product documentation and user-selected context within the Viva Glint experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance",
-      "type": "behaviour",
-      "claim": "The assistant does not stop administrators making changes, which remain under their control.",
+      "claim": "The assistant will not prevent an administrator from making a change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
       "quote": "The configuration assistant won't stop you from making a change—it can only tell you how.",
@@ -311,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 32,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Learn describes launching surveys, updating confidentiality settings, changing user data and deleting content as hard-to-reverse actions.",
+      "claim": "Learn names launching surveys, updating confidentiality settings, changing user data and deleting content as hard-to-reverse actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
       "quote": "Before you perform actions that are hard to reverse (such as launching a survey, updating confidentiality settings, changing user data, or deleting content), review the steps carefully and confirm they match your intent.",
@@ -322,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 33,
       "where": "Risk assessment: Change & support; rationale: risk",
       "type": "behaviour",
-      "claim": "AI-generated assistant responses may be inaccurate.",
+      "claim": "AI-generated assistant answers may be inaccurate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
       "quote": "AI-generated responses may not always be accurate.",
@@ -333,54 +388,32 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 34,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Each response includes a reminder about possible inaccuracies.",
+      "claim": "Each response reminds users that AI-generated answers may be inaccurate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
-      "quote": "Every response includes source attribution and a reminder that AI-generated responses may not be accurate.",
+      "quote": "AI-generated responses may not always be accurate. Each response includes a reminder to this effect.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The assistant's own Learn page names no licence requirement or meter.",
+      "claim": "The assistant's own Learn page names no license requirement or meter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Glint\" \"admin configuration assistant\" license pricing meter rollout. Read the assistant page in full, including its access prerequisite and FAQ; it names neither a licence nor a meter.",
+      "quote": "Searched: \"Viva Glint admin configuration assistant\" \"license\". Read copilot-viva-glint-admin in full: access to the admin experience is required, with no license or meter named on that page.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: licensing.model, licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The assistant is an included option in the licensed Viva Glint product.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
-      "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
-      "severity": "minor",
-      "fix": "Keep licensing.model as included. Add to licensing.notes and Cost and licensing: 'Using Viva Glint requires a Viva Suite or Viva Glint subscription plan; no licence specific to the admin configuration assistant is published.' Add https://learn.microsoft.com/viva/glint/setup/glint-order-teams to sources."
-    },
-    {
-      "n": 32,
-      "where": "licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No licence, credit rate or charge specific to the admin configuration assistant is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Glint\" \"admin configuration assistant\" license pricing meter rollout. Read copilot-viva-glint-admin, glint-order-teams, mac-copilot-access and copilot-admin-intro; no assistant-specific licence, rate or charge found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
+      "n": 36,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Copilot in Viva Glint access pages require Viva Glint, Microsoft Viva Suite or Microsoft Viva Workplace Analytics and Employee Feedback.",
+      "claim": "The surrounding Copilot in Viva Glint documentation requires Viva Glint, Microsoft Viva Suite or Microsoft Viva Workplace Analytics and Employee Feedback.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
       "quote": "A license for Viva Glint, Microsoft Viva Suite, or Microsoft Viva Workplace Analytics and Employee Feedback is required to access Copilot in Viva Glint.",
@@ -388,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 37,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Those Copilot in Viva Glint pages say a Microsoft Copilot licence is not required.",
+      "claim": "Those Copilot in Viva Glint pages say a Microsoft Copilot license is not required.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
       "quote": "A license for Microsoft Copilot is not required to access Copilot in Viva Glint.",
@@ -399,76 +432,65 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The cited Copilot introduction and access pages discuss Highlights and comment summarisation without mentioning the admin configuration assistant.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Glint\" \"admin configuration assistant\" license pricing meter rollout. Read copilot-admin-intro and mac-copilot-access in full; their named experiences are survey feedback features, not the admin assistant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "front matter: defaultState; summary; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The assistant's default state on arrival is not stated, despite the neighbouring Copilot experience being enabled by default.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Glint\" \"admin configuration assistant\" \"disable\" \"default\". Read assistant, mac-copilot-access and copilot-admin-intro pages; enabled-by-default text describes survey Copilot, not the assistant's arrival.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Scope: Rollout",
-      "type": "absence",
-      "claim": "The assistant's Learn page does not describe a rollout mechanism or the experience before arrival.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Glint admin configuration assistant\" \"roles\" \"rollout\"; \"Viva Glint\" \"admin configuration assistant\" license pricing meter rollout. Read assistant page in full; no pre-arrival experience or rollout mechanism is given.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 38,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The org-wide Copilot setting is reached through Microsoft 365 admin center > Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Org-wide setting > Manage.",
+      "where": "Cost and licensing; controls[0].governs and note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The cited feedback Copilot pages do not explicitly identify the admin configuration assistant as covered by their licensing and access setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
-      "quote": "Select Settings > Viva.\nSelect Viva Glint and choose Manage settings for Microsoft Copilot in Viva Glint.\nIn the Manage Microsoft Copilot in Viva Glint pane, select Manage in the Org-wide setting section.\nChoose On.",
-      "severity": "minor",
-      "fix": "Extend controls[0].ui.path and the rendered table path to 'Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Org-wide setting > Manage > On / Off'. The cited page documents both choices; omit Save."
+      "source": null,
+      "quote": "Searched: \"Viva Glint\" \"admin configuration assistant\" \"default\" enable disable policy PowerShell. Read mac-copilot-access, copilot-admin-intro and feature-access-management; their described Glint features do not explicitly name the admin configuration assistant.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 39,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaGlint -FeatureId <featureId> -Name <policyName> -IsFeatureEnabled $false -Everyone creates a tenant-default disabling policy for the selected feature.",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No license, credit rate or charge specific to the admin configuration assistant is published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "The policy disables the feature for the specified users and group members. If you want to disable the feature for all users, use the -Everyone parameter instead.",
+      "source": null,
+      "quote": "Searched: \"Viva Glint admin configuration assistant\" \"license\"; \"Viva Glint\" \"admin configuration assistant\" license pricing credits rollout roles. Read assistant, Glint licensing and Copilot access pages; no assistant-specific charge found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "controls[0].api",
+      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The assistant is an included option within the licensed Viva Glint product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
+      "severity": "minor",
+      "fix": "Keep licensing.model as included. Add to licensing.notes and Cost and licensing: 'Using Viva Glint requires a Viva Suite or Viva Glint subscription plan; no license specific to the admin configuration assistant is published.' Add https://learn.microsoft.com/viva/glint/setup/glint-order-teams to sources."
+    },
+    {
+      "n": 41,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The org-wide Copilot control is under Microsoft 365 admin center > Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Org-wide setting > Manage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
+      "quote": "Select Settings > Viva.\nSelect Viva Glint and choose Manage settings for Microsoft Copilot in Viva Glint.\nIn the Manage Microsoft Copilot in Viva Glint pane, select Manage in the Org-wide setting section.\nChoose On.",
+      "severity": "minor",
+      "fix": "Extend controls[0].ui.path and the rendered table path to 'Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Org-wide setting > Manage > On / Off'. The cited page documents both options; omit Save."
+    },
+    {
+      "n": 42,
+      "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "VivaGlint is the documented ModuleId for Glint access policies.",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaGlint -FeatureId <featureId> -Name <policyName> -IsFeatureEnabled $false -Everyone creates a tenant-default disabling policy for the selected Viva Glint feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "| Glint | VivaGlint |",
+      "quote": "Now that you have the featureID, use the Add-VivaModuleFeaturePolicy PowerShell cmdlet to create an access policy for the feature.\nIf you want to disable the feature for all users, use the -Everyone parameter instead.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 43,
       "where": "controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "Get-VivaModuleFeature supplies feature IDs for access-policy commands.",
+      "claim": "Get-VivaModuleFeature supplies feature identifiers for access policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/manage-access-policies",
       "quote": "Use the Get-VivaModuleFeature PowerShell cmdlet to get a list of all of the features available in a specific Microsoft 365 app and their associated IDs.",
@@ -476,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 44,
       "where": "controls[0].note; Governance controls table and prose",
       "type": "role",
       "claim": "Global Administrators, Viva Glint Tenant Administrators and AI Administrators can manage the documented Copilot setting.",
@@ -487,10 +509,10 @@
       "fix": "Retain the feature-specific roles. Add to controls[0].note and the rendered note: 'The general VFAM feature table lists only Global admin for Glint, while the feature-specific access page also lists Viva Glint Tenant Administrators and AI Administrators.' The differing page is https://learn.microsoft.com/viva/feature-access-management."
     },
     {
-      "n": 43,
-      "where": "controls[0].note; Governance guidance: At rollout; Governance controls",
+      "n": 45,
+      "where": "controls[0].note; Governance guidance: At rollout; Governance controls table",
       "type": "behaviour",
-      "claim": "Copilot in Viva Glint access-policy changes can take up to 24 hours.",
+      "claim": "Copilot access policy changes can take up to 24 hours to take effect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
       "quote": "Changes to Copilot access policies in the Microsoft 365 admin center can take up to 24 hours to take effect for users.",
@@ -498,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 46,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Microsoft advises against changing the same access policy again within 24 hours.",
+      "claim": "Microsoft advises against changing the same policy again within 24 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
       "quote": "Avoid making additional changes to the same policy within 24 hours of an initial change, as successive changes may not apply as expected.",
@@ -509,7 +531,29 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 47,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The assistant offers thumbs up and thumbs down response feedback controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
+      "quote": "Use the thumbs up / thumbs down controls to rate a response. Your feedback helps improve answer quality.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].ui and api; summary; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate admin UI or automation switch for the admin configuration assistant is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Glint admin configuration assistant\" \"disable\"; \"Viva Glint\" \"admin configuration assistant\" \"default\" enable disable policy PowerShell. Read assistant, mac-copilot-access, manage-access-policies and feature-access-management; no dedicated switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Custom Copilot access policies override the organization-wide setting.",
@@ -520,62 +564,40 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[1].ui and controls[1].api; summary; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No separate tenant switch or automation specifically for the admin configuration assistant is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Glint\" \"admin configuration assistant\" \"disable\" \"default\"; \"Viva Glint\" \"admin configuration assistant\" PowerShell Graph policy settings enable. Read assistant, access, admin-enable, VFAM and manage-access-policies pages; no dedicated switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[0].governs and note; Governance guidance; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The documented Copilot access setting is demonstrated for Highlights and comment summarisation, without explicitly confirming its coverage of the admin configuration assistant.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Glint\" \"admin configuration assistant\" PowerShell Graph policy settings enable. Read mac-copilot-access, copilot-admin-intro, admin-enable, feature-access-management and assistant pages; none explicitly ties the admin assistant to VFAM.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The assistant provides thumbs-up and thumbs-down controls for response feedback that informs quality improvements.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
-      "quote": "Give feedback. Thumbs up / thumbs down signals directly inform ongoing quality improvements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Microsoft advises verifying guidance against linked sources before applying critical changes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-viva-glint-admin",
-      "quote": "Always verify guidance against the linked source and validate critical steps before applying changes in a live program.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 50,
       "where": "Open questions",
       "type": "absence",
-      "claim": "Microsoft gives audience examples but no exhaustive assistant-specific role list.",
+      "claim": "Microsoft gives examples rather than a complete list of roles that see the admin configuration assistant.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Glint admin configuration assistant\" \"roles\" \"rollout\"; Viva Glint administrators typically HR people analytics IT roles. Read assistant page and role-definitions and set-up-user-roles excerpts; no exhaustive assistant-specific role list found.",
+      "quote": "Searched: \"Viva Glint\" \"admin configuration assistant\" license pricing credits rollout roles. Read copilot-viva-glint-admin and role-definitions excerpts; assistant access is described through admin permissions and examples, not an exhaustive assistant-specific role list.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "The assistant's Learn page does not describe a rollout mechanism or what an administrator sees before arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Glint admin configuration assistant\" \"rollout\". Read copilot-viva-glint-admin in full; it explains access and use but gives no rollout mechanism or pre-arrival experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Viva Glint handles employee feedback.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/copilot-admin-intro",
+      "quote": "Microsoft Copilot in Viva Glint provides AI-powered tools that help you understand and act on employee survey feedback.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
       "where": "Governance guidance: Before rollout; Governance controls table",
       "type": "consistency",
       "claim": "The checklist asks readers to inventory existing Viva Glint admin-role access without a corresponding controls-table row.",
@@ -583,24 +605,13 @@
       "source": "page",
       "quote": "Identify who holds Viva Glint service admin or Admin permissions ... Table rows: Access to Microsoft Copilot in Viva Glint; A switch for the Viva Glint admin configuration assistant on its own.",
       "severity": "minor",
-      "fix": "Remove the first Before rollout checklist bullet, which asks readers to inventory existing Viva Glint admin-role access without a controls-table row. Do not add a row."
+      "fix": "Remove the first Before rollout checklist bullet, which asks readers to inventory existing Viva Glint admin-role access without a corresponding controls-table row. Do not add a row."
     },
     {
-      "n": 52,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap lists Microsoft Viva as the product.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Viva\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
+      "n": 54,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap specifies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -608,7 +619,7 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 55,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap record's modification timestamp is 2026-08-28T21:59:29.",
@@ -620,7 +631,7 @@
     }
   ],
   "precheck": {
-    "at": "2026-12-21T08:06:38.642Z",
+    "at": "2026-12-28T23:27:02.223Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -706,6 +717,12 @@
     },
     {
       "date": "2026-12-07",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

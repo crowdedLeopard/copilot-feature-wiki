@@ -3,7 +3,7 @@
   "roadmapId": 492742,
   "title": "Viva Learning: tenant-wide notification settings for learning notifications",
   "status": "verified-with-gaps",
-  "date": "2026-12-21",
+  "date": "2026-12-28",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,13 +22,13 @@
     "major": 0,
     "minor": 1
   },
-  "summary": "Pass: the roadmap facts, tenant-wide scope, administrator permissions, licensing description and role-assignment API are supported. One minor correction would extend the notification-tab route to the documented Copilot Academy checkbox. Editing directions in the historical verifier comment were ignored as source content.",
+  "summary": "The briefing passes: the roadmap details, tenant-wide notification control, administrator permissions and licensing statements are supported. One minor correction would extend the notification-settings route to the documented Copilot Academy checkbox.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment: Data exposure; controls[0].governs",
+      "where": "summary; What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "Viva Learning provides a centralized page for administrators to enable or disable learning-related notifications.",
+      "claim": "The roadmap describes a centralized page for administrators to enable or disable all learning-related notifications.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admins can now enable/disable all learning-related notifications from a centralized settings page.",
@@ -37,20 +37,9 @@
     },
     {
       "n": 2,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Viva.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Viva\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap item is Rolling out.",
+      "claim": "The roadmap status is Rolling out.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
@@ -58,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -69,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is July CY2025.",
@@ -80,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap record supplies no preview date.",
@@ -91,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -102,10 +91,21 @@
       "fix": null
     },
     {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop as a platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Desktop.",
+      "claim": "The roadmap lists Web as a platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
@@ -114,17 +114,6 @@
     },
     {
       "n": 9,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2025-09-24T23:15:27.",
@@ -135,21 +124,43 @@
       "fix": null
     },
     {
+      "n": 10,
+      "where": "controls[0].ui; What's changing; Governance guidance: At rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "Admin > Notification Settings in Viva Learning reaches the tenant notification settings tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
+      "quote": "1. Navigate to the Viva Learning Admin portal: Admin | Viva Learning.\n2. Open the Notification Settings tab.\n3. Uncheck the option for Copilot Academy notifications.",
+      "severity": "minor",
+      "fix": "Add to controls[0].note: 'For Copilot Academy, the full route is Admin > Notification Settings > Copilot Academy notifications; uncheck that option to disable its notifications.' The final option is documented at https://learn.microsoft.com/viva/learning/academy-copilot."
+    },
+    {
       "n": 11,
-      "where": "front matter: defaultState; What's changing; Why it matters; Governance guidance; rationale: risk",
-      "type": "default",
-      "claim": "Microsoft has not stated the Notification Settings control's starting state.",
+      "where": "controls[0].api; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented a PowerShell or Graph operation for changing these notification settings.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Learning\" \"notification\" \"default\"; site:learn.microsoft.com/viva/learning \"Notification Settings\" default. Read academy-copilot, set-up-viva-learning and the roadmap; none states this control's default, as distinct from the academy's default availability.",
+      "quote": "Searched: Viva Learning notification settings PowerShell Graph API tenant group user; \"Viva Learning\" \"notification\" \"PowerShell\". Read academy-copilot, viva/feature-access-management and graph/api/resources/viva-learning-api-overview; none documents notification-setting automation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
+      "where": "front matter: defaultState; What's changing; Why it matters; At rollout; rationale: risk",
+      "type": "default",
+      "claim": "Microsoft has not stated the Notification Settings tab's initial option states, so its default state is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Learning \"Notification Settings\" default notifications types audit log; \"learn.microsoft.com/viva/learning\" \"Notification Settings\" \"default\". Read academy-copilot and set-up-viva-learning; neither states the notification control's initial state.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The licensing model is per-user.",
+      "claim": "The Viva Learning licensing model is per-user.",
       "status": "supported",
       "source": "https://www.microsoft.com/microsoft-viva/learning?rtc=1",
       "quote": "Microsoft Viva Learning\n$4.00\nuser/month, paid yearly\n(Annual commitment)",
@@ -157,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Features in the Viva Learning Admin tab require a Viva Suite or Viva Learning licence.",
+      "claim": "Microsoft states that Viva Learning Admin tab features require a Viva Suite or Viva Learning licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/learning/use-tabs",
       "quote": "Features in the Viva Learning Admin tab require both:\n- Viva Suite or Viva Learning license\n- Global admin, knowledge admin, or knowledge manage role",
@@ -168,24 +179,13 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "role",
-      "claim": "The Manage providers page lists Global admin, knowledge admin or knowledge manager as the Admin tab roles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/learning/use-tabs",
-      "quote": "Admin Tab: global admin, knowledge admin, knowledge manager",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
       "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No licence specific to the Notification Settings tab is published.",
+      "type": "role",
+      "claim": "The Manage providers page lists Global admin, knowledge admin or knowledge manager as the Admin tab role requirement.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Learning\" \"notification settings\" license price meter. Read academy-copilot, use-tabs, set-up-viva-learning and the Viva Learning product/pricing page; found general Admin tab licensing, not a notification-specific licence.",
+      "source": "https://learn.microsoft.com/viva/learning/use-tabs",
+      "quote": "The following features are accessible by the listed admin roles:\n\nManage Providers: global admin, knowledge admin, knowledge manager (read only) Admin Tab: global admin, knowledge admin, knowledge manager",
       "severity": null,
       "fix": null
     },
@@ -193,260 +193,40 @@
       "n": 16,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "No price specific to the Notification Settings tab is published.",
+      "claim": "Microsoft has not published a licence specific to the Notification Settings tab.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Learning\" \"notification settings\" license price meter. Read the Viva Learning product/pricing page, academy-copilot and use-tabs; product subscription prices are published, but no separate Notification Settings price was found.",
+      "quote": "Searched: Viva Learning \"Notification Settings\" licensing price meter. Read academy-copilot, use-tabs, set-up-viva-learning and microsoft.com/microsoft-viva/learning?rtc=1; they give product/Admin tab licensing, not a Notification Settings-specific licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "controls[0].ui; What's changing; Governance guidance: At rollout; Governance controls table",
-      "type": "admin-path",
-      "claim": "Admin > Notification Settings in Viva Learning reaches the tenant notification settings tab.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a price specific to the Notification Settings tab.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
-      "quote": "Navigate to the Viva Learning Admin portal: Admin | Viva Learning.\n2. Open the Notification Settings tab.\n3. Uncheck the option for Copilot Academy notifications.",
-      "severity": "minor",
-      "fix": "Add to controls[0].note: 'For Copilot Academy, the full route is Admin > Notification Settings > Copilot Academy notifications; uncheck that option to disable its notifications.' The final option is documented at https://learn.microsoft.com/viva/learning/academy-copilot."
+      "source": null,
+      "quote": "Searched: Viva Learning \"Notification Settings\" licensing price meter. Read academy-copilot, use-tabs, set-up-viva-learning and microsoft.com/microsoft-viva/learning?rtc=1; the published per-user product prices do not price this tab separately.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 18,
-      "where": "controls[0].api; Governance controls table; Governance controls prose; Open questions",
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "A notification-settings API or PowerShell operation is not yet documented.",
+      "claim": "No meter is documented for this notification-settings feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Learning\" \"notification settings\" \"Graph\" \"PowerShell\"; site:learn.microsoft.com/graph \"learning\" \"notificationSettings\". Read academy-copilot, viva/feature-access-management and graph/api/resources/viva-learning-api-overview; found no notification-setting operation.",
+      "quote": "Searched: Viva Learning \"Notification Settings\" licensing price meter. Read academy-copilot, use-tabs, set-up-viva-learning and microsoft.com/microsoft-viva/learning?rtc=1; none documents a notification-settings usage meter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Microsoft Entra admin center > Identity > Roles & admins > role > Add assignments is the tenant role-assignment route.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "Browse to Identity > Roles & admins.\n3. Select a role name to open the role. Don't add a check mark next to the role.\n4. Select Add assignments and then select the users, groups, or agent identities you want to assign to this role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra directory role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "Use the Create unifiedRoleAssignment API to assign the role.\nPOST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[1].note; Governance controls table",
-      "type": "role",
-      "claim": "Tenant role assignment requires at least Privileged Role Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "Sign in to the Microsoft Entra admin center as at least a Privileged Role Administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "The role-assignment request body uses roleDefinitionId to identify the role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "\"roleDefinitionId\": \"<ID of role definition>\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "The role-assignment request body uses principalId to identify the assignee.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "\"principalId\": \"<Object ID of user or group>\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "summary; controls[0]; What's changing; Why it matters; Risk assessment; Scope; Governance controls",
-      "type": "behaviour",
-      "claim": "A notification-settings change applies to all users within the tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
-      "quote": "Any changes to notification settings will apply to all users within the tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[0].note; controls[1].governs; Risk assessment; Scope; Governance controls; rationale: impact",
-      "type": "role",
-      "claim": "Knowledge Administrators can modify notification settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
-      "quote": "Only users with Knowledge Administrator or Knowledge Manager roles, or those with delegated access through Manage Feature-level access, can modify the Notification settings in Viva Learning.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls; rationale: impact",
-      "type": "role",
-      "claim": "Knowledge Managers can modify notification settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
-      "quote": "Only users with Knowledge Administrator or Knowledge Manager roles, or those with delegated access through Manage Feature-level access, can modify the Notification settings in Viva Learning.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls; rationale: impact",
-      "type": "role",
-      "claim": "Users delegated access through Manage Feature-level access can modify notification settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
-      "quote": "Only users with Knowledge Administrator or Knowledge Manager roles, or those with delegated access through Manage Feature-level access, can modify the Notification settings in Viva Learning.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Unchecking the Copilot Academy notifications option disables those notifications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
-      "quote": "To disable Copilot Academy notifications:\n1. Navigate to the Viva Learning Admin portal: Admin | Viva Learning.\n2. Open the Notification Settings tab.\n3. Uncheck the option for Copilot Academy notifications.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "summary; Why it matters; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Copilot Academy notifications are monthly.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
-      "quote": "Only Users with a Microsoft Copilot license will receive monthly personalized notifications about Copilot Academy in Microsoft Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Copilot Academy notifications are personalized.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
-      "quote": "Only Users with a Microsoft Copilot license will receive monthly personalized notifications about Copilot Academy in Microsoft Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Copilot Academy notifications are delivered in Microsoft Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
-      "quote": "Only Users with a Microsoft Copilot license will receive monthly personalized notifications about Copilot Academy in Microsoft Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Why it matters; Governance guidance: Before rollout",
-      "type": "licensing",
-      "claim": "The documented Copilot Academy notifications go only to users with a Microsoft Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
-      "quote": "Only Users with a Microsoft Copilot license will receive monthly personalized notifications about Copilot Academy in Microsoft Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn does not list the tab's other notification types as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Learning\" \"notification settings\" types groups users. Read academy-copilot, use-tabs and set-up-viva-learning; the relevant documentation identifies the Copilot Academy option without a list of other notification types.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Why it matters; Open questions",
-      "type": "absence",
-      "claim": "No per-group or per-user notification scope is documented for this tab.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Learning\" \"notification settings\" types groups users. Read academy-copilot and viva/feature-access-management; the notification change is tenant-wide and the VFAM feature table contains no Viva Learning entry.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Why it matters; rationale: risk",
-      "type": "absence",
-      "claim": "No source found says introduction of this control changes existing notification behaviour.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Learning\" \"notification\" \"default\"; site:learn.microsoft.com/viva/learning \"Notification Settings\" default. Read roadmap, academy-copilot and set-up-viva-learning; none states an arrival-time change to existing notification behaviour.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Security & identity; Governance controls prose",
-      "type": "behaviour",
-      "claim": "Viva Learning feature delegation is granted through Microsoft 365 groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/learning/feature-access-management",
-      "quote": "This action can be done using Microsoft 365 groups. Any user who is part of Microsoft 365 group assigned to a specific feature gets the feature access in their Viva Learning admin tab.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Membership in a group delegated notification-settings access gives the member access to change those tenant-wide settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/learning/feature-access-management",
-      "quote": "Any user who is part of Microsoft 365 group assigned to a specific feature gets the feature access in their Viva Learning admin tab.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn does not describe an audit record specifically for changes on the Notification Settings tab.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Learning\" \"notification\" \"audit\"; \"VivaLearning\" \"notification\" audit settings. Read academy-copilot, security-vivalearningauditrecord and searched purview/audit-log-activities for Viva Learning and notification settings; no tab-change event found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "A Microsoft 365 or Office 365 Enterprise subscription includes Viva Learning basic features.",
+      "claim": "A Microsoft 365 or Office 365 Enterprise subscription includes Viva Learning with basic features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/learning/set-up-viva-learning",
       "quote": "Your Microsoft 365 or Office 365 Enterprise subscription includes Viva Learning with basic features.",
@@ -454,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 20,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Viva Learning premium features require a Viva Learning or Viva Suite licence.",
@@ -465,8 +245,173 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Cost and licensing; Governance controls prose",
+      "n": 21,
+      "where": "controls[0].note; Risk assessment; Scope; Before rollout; Governance controls; rationale: impact",
+      "type": "role",
+      "claim": "Knowledge Administrators can modify the notification settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
+      "quote": "Only users with Knowledge Administrator or Knowledge Manager roles, or those with delegated access through Manage Feature-level access, can modify the Notification settings in Viva Learning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Risk assessment; Scope; Governance controls; rationale: impact",
+      "type": "role",
+      "claim": "Knowledge Managers can modify the notification settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
+      "quote": "Only users with Knowledge Administrator or Knowledge Manager roles, or those with delegated access through Manage Feature-level access, can modify the Notification settings in Viva Learning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Risk assessment; Scope; Governance controls; rationale: impact",
+      "type": "role",
+      "claim": "Users delegated access through Manage Feature-level access can modify the notification settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
+      "quote": "Only users with Knowledge Administrator or Knowledge Manager roles, or those with delegated access through Manage Feature-level access, can modify the Notification settings in Viva Learning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Microsoft limits modification of notification settings to Knowledge Administrators, Knowledge Managers or users with delegated feature access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
+      "quote": "Only users with Knowledge Administrator or Knowledge Manager roles, or those with delegated access through Manage Feature-level access, can modify the Notification settings in Viva Learning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "summary; controls[0]; What's changing; Why it matters; Risk assessment; Scope; Governance controls",
+      "type": "behaviour",
+      "claim": "A notification-settings change applies to all users within the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
+      "quote": "Any changes to notification settings will apply to all users within the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "summary; Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Copilot Academy notifications are monthly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
+      "quote": "Only Users with a Microsoft Copilot license will receive monthly personalized notifications about Copilot Academy in Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Copilot Academy notifications are personalized.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
+      "quote": "Only Users with a Microsoft Copilot license will receive monthly personalized notifications about Copilot Academy in Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The documented Copilot Academy notifications are delivered in Microsoft Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
+      "quote": "Only Users with a Microsoft Copilot license will receive monthly personalized notifications about Copilot Academy in Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "The documented monthly Copilot Academy notifications are for users with a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
+      "quote": "Only Users with a Microsoft Copilot license will receive monthly personalized notifications about Copilot Academy in Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions; At rollout",
+      "type": "behaviour",
+      "claim": "An administrator disables Copilot Academy notifications by unchecking their option in Notification Settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
+      "quote": "To disable Copilot Academy notifications:\n1. Navigate to the Viva Learning Admin portal: Admin | Viva Learning.\n2. Open the Notification Settings tab.\n3. Uncheck the option for Copilot Academy notifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Learn does not list the other notification types on the tab at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Learning \"Notification Settings\" default notifications types audit log. Read academy-copilot, use-tabs and set-up-viva-learning; the Notification Settings instructions name Copilot Academy, not a list of other notification options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "There is no documented per-group or per-user scope on this tenant-wide notification-settings tab.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Learning notification settings PowerShell Graph API tenant group user. Read academy-copilot and viva/feature-access-management; the notification instructions say changes apply to all tenant users, and the VFAM feature table does not include Viva Learning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "No source found says introduction of this tab changes existing notification behaviour without an administrator acting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"learn.microsoft.com/viva/learning\" \"Notification Settings\" \"default\". Read roadmap record, academy-copilot, use-tabs and set-up-viva-learning; none states that introduction of the notification control changes existing notification behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "behaviour",
+      "claim": "Viva Learning feature-access delegation uses Microsoft 365 groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/feature-access-management",
+      "quote": "This action can be done using Microsoft 365 groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Any user belonging to a Microsoft 365 group delegated a feature receives access to that feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/feature-access-management",
+      "quote": "Any user who is part of Microsoft 365 group assigned to a specific feature gets the feature access in their Viva Learning admin tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing; Governance controls",
       "type": "role",
       "claim": "Global admins can delegate Viva Learning Admin tab feature access.",
       "status": "supported",
@@ -476,8 +421,8 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Cost and licensing; Governance controls prose",
+      "n": 37,
+      "where": "Cost and licensing; Governance controls",
       "type": "role",
       "claim": "Knowledge admins can delegate Viva Learning Admin tab feature access.",
       "status": "supported",
@@ -487,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 38,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Manage Feature Access requires the delegating global or knowledge admin to have a Viva Suite or Viva Learning licence.",
+      "claim": "Manage Feature Access is available to global admins and knowledge admins who have a Viva Suite or Viva Learning licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/learning/feature-access-management",
       "quote": "Manage Feature Access is available for global admins and knowledge admins who have a Viva Suite or Viva Learning license.",
@@ -498,8 +443,30 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Scope; controls[1]",
+      "n": 39,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Administrators grant delegated feature access by adding Microsoft 365 groups in the feature's Edit feature access window.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/feature-access-management",
+      "quote": "1. Select the edit icon on the feature where you want to add, edit, or delete access.\n2. You can view the Edit feature access window.\n3. Add or delete the Microsoft 365 groups in Edit feature access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Feature-access changes for newly added group members can take 24 hours to reflect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/feature-access-management",
+      "quote": "Changes for newly added members in a group can take 24 hours to reflect. Changes reflect immediately for existing members.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope",
       "type": "role",
       "claim": "Knowledge admin is a Microsoft Entra role.",
       "status": "supported",
@@ -509,52 +476,74 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[0].ui.surface; Scope; Governance controls table",
+      "n": 42,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "The Viva Learning Admin tab is accessible in the Teams app or the Viva Learning web app.",
+      "claim": "Microsoft Entra admin center > Identity > Roles & admins > role > Add assignments is the documented route to assign a tenant-scoped role.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/learning/use-tabs",
-      "quote": "Open the Viva Learning App in Teams or go to the Viva Learning Web App.\n2. Go to the Admin tab in Viva Learning and select Manage Providers on the left menu.",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "2. Browse to Identity > Roles & admins.\n3. Select a role name to open the role. Don't add a check mark next to the role.\n4. Select Add assignments and then select the users, groups, or agent identities you want to assign to this role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra directory role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Use the Create unifiedRoleAssignment API to assign the role.\n\nPOST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].note; Governance controls table",
+      "type": "role",
+      "claim": "Assigning the directory role through the documented admin route requires at least Privileged Role Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Sign in to the Microsoft Entra admin center as at least a Privileged Role Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "The role-assignment request body uses roleDefinitionId to identify the role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "\"roleDefinitionId\": \"<ID of role definition>\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Governance controls prose",
-      "type": "admin-path",
-      "claim": "Feature delegation is configured by adding Microsoft 365 groups in the feature's Edit feature access window.",
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "The role-assignment request body uses principalId to identify the assignee.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/learning/feature-access-management",
-      "quote": "Select the edit icon on the feature where you want to add, edit, or delete access.\n2. You can view the Edit feature access window.\n3. Add or delete the Microsoft 365 groups in Edit feature access.",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "\"principalId\": \"<Object ID of user or group>\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Governance controls prose",
-      "type": "behaviour",
-      "claim": "Feature-access changes for newly added group members can take 24 hours.",
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Viva Learning does not appear in the Viva feature access management feature table.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/learning/feature-access-management",
-      "quote": "Changes for newly added members in a group can take 24 hours to reflect. Changes reflect immediately for existing members.",
+      "source": null,
+      "quote": "Searched: Viva Learning notification settings PowerShell Graph API tenant group user. Opened https://learn.microsoft.com/viva/feature-access-management and read its complete Viva features management table; Viva Learning is not listed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "Governance controls prose",
-      "type": "absence",
-      "claim": "Viva Learning does not appear in the Viva feature access management feature table.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Learning\" \"notification settings\" \"Graph\" \"PowerShell\". Read the complete Viva features management table at https://learn.microsoft.com/viva/feature-access-management; Viva Learning is not listed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Governance controls prose",
+      "where": "Governance controls",
       "type": "behaviour",
       "claim": "The Microsoft Graph employee learning API manages learning providers.",
       "status": "supported",
@@ -564,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Governance controls prose",
+      "n": 49,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The Microsoft Graph employee learning API manages learning content.",
+      "claim": "The Microsoft Graph employee learning API uploads and manages learning content metadata.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/viva-learning-api-overview?view=graph-rest-1.0",
       "quote": "Learning content to upload and manage learning content metadata from your LMS or learning provider in Viva Learning.",
@@ -575,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Governance controls prose",
+      "n": 50,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The Microsoft Graph employee learning API manages learner course activity.",
+      "claim": "The Microsoft Graph employee learning API uploads and manages learning course activity records.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/viva-learning-api-overview?view=graph-rest-1.0",
       "quote": "Learning course activities to upload and manage learner course activity records from your LMS or learning provider in Viva Learning.",
@@ -586,19 +575,30 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Cost and licensing; rationale: cost",
+      "n": 51,
+      "where": "Risk assessment: Change & support; Open questions",
       "type": "absence",
-      "claim": "No meter is documented for the Notification Settings feature.",
+      "claim": "Microsoft Learn does not describe an audit record specifically for changes on the Notification Settings tab.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Learning\" \"notification settings\" license price meter. Read the Viva Learning product/pricing page, academy-copilot, use-tabs and set-up-viva-learning; found subscription licensing but no notification-settings consumption meter.",
+      "quote": "Searched: Viva Learning \"Notification Settings\" default notifications types audit log; \"learn.microsoft.com/viva/learning\" notifications \"audit\". Read academy-copilot and searched purview/audit-log-activities for Viva Learning and notification settings; no tab-change event found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].ui.surface; Scope",
+      "type": "availability",
+      "claim": "The Viva Learning Admin tab is accessible in the Teams app or the Viva Learning web app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/use-tabs",
+      "quote": "1. Open the Viva Learning App in Teams or go to the Viva Learning Web App.\n2. Go to the Admin tab in Viva Learning and select Manage Providers on the left menu.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-21T08:06:40.250Z",
+    "at": "2026-12-28T23:27:05.017Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -703,6 +703,12 @@
     },
     {
       "date": "2026-12-07",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

@@ -70,15 +70,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -170,8 +172,8 @@ cost: Low. Engage analytics sit partly in Viva Engage Premium (Viva Suite or Emp
 impact: Medium. Event organisers and communications teams who run Engage events are the people likely to notice; no source says other users see a change.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table and prose; Governance guidance: At rollout / admin-path: Viva Engage admin center > Setup & Configuration > Analytics and AI leads to existing analytics settings including benchmarks. | Found: On the Setup & Configuration tab, select Analytics and AI. To enable benchmarks for Network analytics, go to Network Analytics and turn on Benchmarks. | Fix: Keep the cited route and add to the existing row note: 'For network benchmarks, continue to Network Analytics > Benchmarks; for audience benchmarks, continue to Audience Analytics > Benchmarks. The analytics overview gives Setup & configuration > Manage analytics, while the benchmarking guide gives Setup & Configuration > Analytics and AI.' Both https://learn.microsoft.com/viva/engage/analytics and https://learn.microsoft.com/viva/engage/benchmarking are already cited. | Source: https://learn.microsoft.com/viva/engage/benchmarking
+- [supported, minor] controls[1].ui; Governance controls table and prose; Governance guidance: At rollout / admin-path: Viva Engage admin center > Setup & Configuration > Analytics and AI leads to existing analytics settings including benchmarks. | Found: On the **Setup & Configuration** tab, select **Analytics and AI**. To enable benchmarks for Network analytics, go to **Network Analytics** and turn on **Benchmarks**. | Fix: Keep the cited route and append to the existing row note: 'For network benchmarks, continue to Network Analytics > Benchmarks; for audience benchmarks, continue to Audience Analytics > Benchmarks. The analytics overview gives Setup & configuration > Manage analytics, while the benchmarking guide gives Setup & Configuration > Analytics and AI.' Both https://learn.microsoft.com/viva/engage/analytics and https://learn.microsoft.com/viva/engage/benchmarking are already cited. | Source: https://learn.microsoft.com/viva/engage/benchmarking
 -->

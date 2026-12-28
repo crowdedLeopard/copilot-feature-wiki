@@ -110,15 +110,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 94
+  claims: 104
+  confirmed: 103
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -224,10 +226,10 @@ cost: Low. Customisation sits inside Viva Insights advanced analysis, which come
 impact: Medium. Insights Analysts get the editor; leaders, managers and groups who receive published reports see its output.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: An unfiltered publish can show individuals and security groups across the organisation the report as the analyst sees it. | Found: This option lets you publish the report as you see it, with no filtering applied. You can publish to individuals and security groups across your organization. | Fix: After the organisation-wide publishing description, add: 'Microsoft Learn gives differing publishing boundaries: Publish reports describes unfiltered publication to individuals and security groups across the organisation, while the Reports page says analyst sharing stays within assigned partitions and recipients do not gain access outside existing permissions. Confirm the effective boundary before broad publication.' Cite https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports and https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page. | Source: https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports
+- [supported, minor] summary; What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Unfiltered publishing can show individuals and security groups across the organisation the report as the analyst sees it. | Found: This option lets you publish the report as you see it, with no filtering applied. You can publish to individuals and security groups across your organization. | Fix: After the organisation-wide publishing description, add: 'Microsoft Learn gives differing publishing boundaries: Publish reports describes unfiltered publication across the organisation, while the Reports page says analyst sharing stays within assigned partitions and recipients gain no access outside existing permissions. Confirm the effective boundary before broad publication.' Cite https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports and https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page. | Source: https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports
 - [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: At least 50 assigned Viva Insights licences are required to access advanced analysis. | Found: At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard. | Fix: Attribute the 50-licence requirement explicitly to Environment requirements, including in licensing.notes. Add: 'The Microsoft Viva service description instead says Microsoft Copilot Dashboard and Advanced Copilot Reporting in Viva Insights come with Microsoft 365 Copilot or 10 Insights licences; confirm the applicable threshold with Microsoft.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description#feature-availability. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The governance checklist includes monitoring and publish-management controls not represented in the controls table. | Found: After rollout: "Review PublishReport and RemovedPublishedReport events"; "Review active publishes"; "Check feature access policy changes". The controls table contains three feature access policies and analyst role assignment, but none of these monitoring or publish-management controls. | Fix: Remove the three After rollout checklist steps for unified audit-log review, active-publish review/removal and VFAM change-log review because they have no controls-table rows. Retain the supported explanatory audit prose.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The governance checklist names audit monitoring and publish-management controls not represented in the controls table. | Found: After rollout: "Review PublishReport and RemovedPublishedReport events"; "Review active publishes"; "Check feature access policy changes". The table contains only Report Customization, Analyst Report Publish, Expanded publish report recipients and analyst role assignment. | Fix: Remove the three After rollout checklist steps for unified audit-log review, active-publish review/removal and VFAM change-log review because they have no controls-table rows. Retain the supported explanatory audit prose.
 -->

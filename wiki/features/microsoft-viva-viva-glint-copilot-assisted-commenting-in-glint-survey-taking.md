@@ -71,15 +71,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 61
+  confirmed: 60
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -179,8 +181,8 @@ cost: Low. The only cost the pages show is admin time and communications. Learn 
 impact: Low. Nobody sees the feature until an administrator turns the setting on; after that, the people who notice are survey takers who write comments.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls / consistency: The checklist directs administrators to configure and rescope the Survey Taking access control, but the controls table has no matching row. | Found: Turn on the Copilot in Viva Glint Survey Taking setting for the pilot users or groups / Review the scope and widen or narrow it using the same setting / Microsoft documents the setting but does not give its exact navigation path, so the table has no row for it | Fix: Remove the At rollout bullet beginning 'Turn on the Copilot in Viva Glint Survey Taking setting' and the After rollout bullet beginning 'Review the scope'. Those checklist steps configure a control absent from the table. Retain the setting description and navigation gap in Governance controls; do not add a row.
+- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls / consistency: The checklist directs administrators to enable and rescope Survey Taking access, but its control has no matching table row. | Found: Turn on the Copilot in Viva Glint Survey Taking setting for the pilot users or groups / Review the scope and widen or narrow it using the same setting / Microsoft documents the setting but does not give its exact navigation path, so the table has no row for it | Fix: Remove the At rollout bullet beginning 'Turn on the Copilot in Viva Glint Survey Taking setting' and the After rollout bullet beginning 'Review the scope'. These configure a control absent from the table. Retain the setting description and navigation gap in Governance controls; do not add a row.
 -->
