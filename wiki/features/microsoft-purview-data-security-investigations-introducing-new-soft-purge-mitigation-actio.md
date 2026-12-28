@@ -121,17 +121,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-24"
+  status: "verified"
+  date: "2026-12-28"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 75
-  confirmed: 74
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
   hash: "82543537f3916e4367d37fcb07fcb32b"
 ---
@@ -231,10 +233,4 @@ Microsoft Learn documents no tenant-wide setting that turns soft purge, or purge
 risk: Low. Soft purge moves Exchange mailbox items to the Recoverable Items folder instead of deleting them, it respects holds and retention policies, and only Data Security Investigations role holders can run purges.
 cost: Variable. Microsoft says you pay for the processing needed to purge through the Data Security Investigations compute unit, a pay-as-you-go meter; no compute-unit figure for a purge is published.
 impact: Low. Investigators and Data Security Investigations administrators use it; mailbox owners notice only when an investigator purges items from their mailbox.
--->
-
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist recommends investigation deletion as a storage-spending control without a corresponding controls-table row. | Found: Review compute-unit and storage use on the DSI Usage dashboard, and delete closed investigations to stop storage charges. Storage and compute unit spend per investigation Data Security Investigations > Usage dashboard | Fix: Replace the final After rollout bullet with 'Review compute-unit and storage use on the DSI Usage dashboard.' Keep the deletion and storage-charge explanation in Cost and licensing; do not add a control row.
 -->

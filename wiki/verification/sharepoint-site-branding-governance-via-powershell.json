@@ -3,7 +3,7 @@
   "roadmapId": 526794,
   "title": "SharePoint: govern site branding and themes with PowerShell",
   "status": "verified-with-gaps",
-  "date": "2026-12-26",
+  "date": "2026-12-28",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,84 +14,40 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 62,
-    "confirmed": 62,
+    "claims": 66,
+    "confirmed": 66,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: the roadmap facts, control paths, PowerShell calls and licensing statements are supported. Add the SharePoint site theming CSOM reference as evidence for the tenant theme list and the tenant-wide scope of hiding default themes; the arrival default and disabled-state experience remain undocumented.",
+  "summary": "The roadmap facts, documented commands, licensing and branding audit events are supported, including on the changed audit activities page. Two statements need the CSOM reference added as a citation; the arrival default and disabled-state experience remain undocumented.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The feature concerns SharePoint site branding governance through PowerShell.",
+      "claim": "The feature belongs to SharePoint.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "SharePoint: Site Branding Governance via PowerShell",
+      "quote": "\"products\": [\"SharePoint\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing: first paragraph",
-      "type": "record",
-      "claim": "The roadmap says tenant administrators can centrally enforce consistent branding.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Empower tenant admins to centrally manage SharePoint site branding using PowerShell scripts. This feature enables organizations to enforce consistent branding",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing: first paragraph; summary",
-      "type": "record",
-      "claim": "The roadmap says administrators can apply enterprise themes to individual sites.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "apply enterprise themes to individual sites",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing: first paragraph; summary",
-      "type": "record",
-      "claim": "The roadmap says administrators can disable custom branding on specific sites.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "disable custom branding on specific sites",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing: first paragraph; summary",
-      "type": "record",
-      "claim": "The roadmap says administrators can audit branding changes.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "and audit branding changes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: status; What's changing: Audit",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
+      "n": 3,
       "where": "front matter: targetDate; What's changing: Audit",
       "type": "record",
       "claim": "The roadmap target is February CY2026.",
@@ -102,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap provides no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -113,107 +69,173 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 5,
       "where": "front matter: releasePhase; What's changing: Audit",
       "type": "record",
       "claim": "General Availability is a listed release phase.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing: Audit",
       "type": "record",
       "claim": "Targeted Release is a listed release phase.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: clouds; What's changing: Audit; Scope: Clouds",
+      "where": "front matter: platforms; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is listed on the roadmap.",
+      "claim": "The roadmap lists Desktop.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"Worldwide (Standard Multi-Tenant)\"",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: clouds; What's changing: Audit; Scope: Clouds",
+      "where": "front matter: platforms; Scope",
       "type": "record",
-      "claim": "GCC is listed on the roadmap.",
+      "claim": "The roadmap lists Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: clouds; What's changing: Audit; Scope: Clouds",
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "GCC High is listed on the roadmap.",
+      "claim": "The roadmap modification timestamp is 2026-04-07T23:15:03.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"GCC High\"",
+      "quote": "\"modified\": \"2026-04-07T23:15:03\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: clouds; What's changing: Audit; Scope: Clouds",
+      "where": "What's changing: opening paragraph",
       "type": "record",
-      "claim": "DoD is listed on the roadmap.",
+      "claim": "The roadmap describes tenant administrators enforcing consistent branding through PowerShell.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"DoD\"",
+      "quote": "Empower tenant admins to centrally manage SharePoint site branding using PowerShell scripts. This feature enables organizations to enforce consistent branding",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: platforms; What's changing: Audit; Scope: Platforms",
+      "where": "What's changing: opening paragraph",
       "type": "record",
-      "claim": "Desktop is a listed platform.",
+      "claim": "The roadmap describes applying enterprise themes to individual sites.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Desktop\", \"Web\" ]",
+      "quote": "apply enterprise themes to individual sites",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "front matter: platforms; What's changing: Audit; Scope: Platforms",
+      "where": "What's changing: opening paragraph",
       "type": "record",
-      "claim": "Web is a listed platform.",
+      "claim": "The roadmap describes disabling custom branding on specific sites.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Desktop\", \"Web\" ]",
+      "quote": "disable custom branding on specific sites",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "controls[0].api; What's changing: Disable branding; Governance guidance",
-      "type": "command",
-      "claim": "Set-SPOSite -Identity <site-url> -DisableSiteBranding $true disables branding on the specified site collection.",
+      "where": "What's changing: opening paragraph",
+      "type": "record",
+      "claim": "The roadmap describes auditing branding changes.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
-      "quote": "For any parameters that are passed in, the `Set-SPOSite` cmdlet sets or updates the setting for the site collection identified by parameter Identity. When `DisableSiteBranding` is set to `$true`, the site branding is disabled on the site collection.",
+      "source": "roadmap record",
+      "quote": "and audit branding changes",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls",
+      "where": "controls[0].api; summary; What's changing; Governance controls",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -DisableSiteBranding $true disables site branding on the identified site collection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+      "quote": "For any parameters that are passed in, the `Set-SPOSite` cmdlet sets or updates the setting for the site collection identified by parameter Identity. Enables or disables site branding. When `DisableSiteBranding` is set to `$true`, the site branding is disabled on the site collection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].ui; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented an admin UI control equivalent to DisableSiteBranding.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"DisableSiteBranding\" \"admin center\"; \"DisableSiteBranding\" \"Change the look\". Read Set-SPOSite, site theming overview and Site theme; no equivalent admin UI path found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; Risk assessment; Scope; Governance controls",
       "type": "role",
       "claim": "Set-SPOSite requires the caller to be a SharePoint Online administrator.",
       "status": "supported",
@@ -223,117 +245,139 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls",
+      "n": 21,
+      "where": "controls[0].note; Risk assessment; Scope; Governance controls",
       "type": "role",
       "claim": "Set-SPOSite also requires site collection administrator rights on the target site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
-      "quote": "For any parameters that are passed in, the `Set-SPOSite` cmdlet sets or updates the setting for the site collection identified by parameter Identity. You must be a SharePoint Online administrator and be a site collection administrator to run the cmdlet.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[0].note; Risk assessment: Change & support; Scope: Sites; Open questions",
-      "type": "absence",
-      "claim": "The Set-SPOSite reference's list of valid parameters for Groups site collections omits DisableSiteBranding.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: DisableSiteBranding and Groups site collection in the fetched Set-SPOSite reference; read its complete Groups parameter list and the DisableSiteBranding section. The list omits DisableSiteBranding.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[0].ui; Governance controls: table",
-      "type": "absence",
-      "claim": "Microsoft has not documented an admin UI control equivalent to disabling site branding with DisableSiteBranding.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint DisableSiteBranding default enabled disabled site branding admin center settings Change the look; \"DisableSiteBranding\" \"Change the look\". Read Set-SPOSite and theming overview; results documented no equivalent UI switch.",
+      "quote": "You must be a SharePoint Online administrator and be a site collection administrator to run the cmdlet.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "where": "controls[0].note; Risk assessment; Scope; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated the branding governance control's arrival default.",
+      "claim": "DisableSiteBranding is absent from the reference's list of valid parameters for Groups site collections.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint DisableSiteBranding default enabled disabled site branding admin center settings Change the look; \"DisableSiteBranding\" theme existing default. Read roadmap and Set-SPOSite: neither states arrival enforcement; parameter default None is not an arrival default.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+      "quote": "For Groups site collection, the only valid parameters are Identity, AllowSelfServiceUpgrade, DefaultLinkPermission, DefaultSharingLinkType, DenyAddAndCustomizePages, DisableCompanyWideSharingLinks, DisableSharingForNonOwners",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing: Disable branding; Risk assessment: Change & support; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not describe what site owners see in Change the look when branding is disabled.",
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The arrival default of the branding restriction is not stated, and no source states that existing branding changes on arrival.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"DisableSiteBranding\" \"Change the look\"; SharePoint DisableSiteBranding default enabled disabled site branding admin center settings Change the look. Read Set-SPOSite and theming overview; no hidden or read-only panel behaviour is described.",
+      "quote": "Searched: \"DisableSiteBranding\" \"default\" \"branding\". Read roadmap description and Set-SPOSite's DisableSiteBranding section, plus theming overview; none states rollout behavior or an arrival default. Parameter metadata says None, not an arrival state.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "What's changing: Disable branding; Open questions",
+      "where": "What's changing: opening paragraph",
       "type": "absence",
-      "claim": "Microsoft does not say whether disabling branding removes branding already applied to a site.",
+      "claim": "Microsoft Learn has no dedicated page for this roadmap item as such.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"DisableSiteBranding\" theme existing default; \"DisableSiteBranding\" \"Change the look\". Read Set-SPOSite's DisableSiteBranding section and theme references; no existing-branding reset behaviour is stated.",
+      "quote": "Searched: \"526794\" SharePoint branding. Results concerned general branding, site theming and related references rather than a dedicated roadmap-item article; read the cited cmdlet, theme and audit references.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "controls[1].api; What's changing: Apply a theme; Governance guidance",
-      "type": "command",
-      "claim": "Set-SPOWebTheme -Theme <theme-name> -Web <site-url> sets a custom theme on a SharePoint site.",
+      "where": "What's changing: Disable branding; Risk assessment; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The documentation does not describe what site owners see in Change the look after branding is disabled.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spowebtheme",
-      "quote": "Sets the theme for a SharePoint site. Set-SPOWebTheme [-Theme] <SpoThemePipeBind> [-Web] <SpoSitePipeBind>. -Theme: Name of the theme or SPOTheme object. -Web: Applicable: SharePoint Online Url of the site",
+      "source": null,
+      "quote": "Searched: SharePoint \"DisableSiteBranding\" \"Change the look\". Read Set-SPOSite's parameter section, site theming overview and Site theme; none describes hidden or read-only options in the disabled state.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[1].ui; Why it matters; Governance controls",
-      "type": "admin-path",
-      "claim": "A SharePoint site owner selects a theme through gear icon > Change the look > theme on the site.",
+      "where": "What's changing: Disable branding; Open questions",
+      "type": "absence",
+      "claim": "The reference does not state whether disabling branding removes existing branding.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
-      "quote": "SharePoint site owners have options for applying custom styles and colors to sites. To select from the available themes for a SharePoint site, choose the gear icon in the top right corner of the screen, select Change the look, then select theme.",
+      "source": null,
+      "quote": "Searched: \"DisableSiteBranding\" \"Set-SPOWebTheme\" interaction existing branding; SharePoint \"DisableSiteBranding\" \"Change the look\". Read Set-SPOSite and Set-SPOWebTheme; neither describes removal or resetting of existing branding.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "What's changing: Apply a theme",
-      "type": "behaviour",
-      "claim": "The tenant's custom theme list contains themes created through command tools and through the Brand Center.",
+      "where": "controls[1].api; summary; What's changing; Governance guidance",
+      "type": "command",
+      "claim": "Set-SPOWebTheme -Theme <theme-name> -Web <site-url> sets a custom theme on the specified SharePoint site.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-csom",
-      "quote": "GetAllGlobalThemes public method: Retrieve the complete set of custom themes defined at the tenant level, including themes created through command-based tools and those created in the Brand Center UI.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-csom to sources; its GetAllGlobalThemes description explicitly supports the tenant theme list containing both command-created and Brand Center themes."
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spowebtheme",
+      "quote": "Sets the theme for a SharePoint site. Set-SPOWebTheme -Theme \"Custom cyan\" -Web https://contoso.sharepoint.com/sites/Contoso1",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 28,
-      "where": "What's changing: Apply a theme",
-      "type": "command",
-      "claim": "Add-SPOTheme creates a custom theme in the SharePoint Online PowerShell module.",
+      "where": "controls[1].ui; Why it matters; Governance controls",
+      "type": "admin-path",
+      "claim": "A site owner selects a theme through gear icon > Change the look > theme on the SharePoint site.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spotheme",
-      "quote": "Module: Microsoft.Online.SharePoint.PowerShell Module. Creates a new custom theme, or overwrites an existing theme to modify its settings.",
+      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
+      "quote": "To select from the available themes for a SharePoint site, choose the gear icon (⚙️) in the top right corner of the screen, select Change the look, then select theme.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The theme UI row describes a site-owner experience rather than an admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
+      "quote": "SharePoint site owners have options for applying custom styles and colors to sites, making it easier to define and manage themes across site collections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing: Apply a theme",
+      "type": "behaviour",
+      "claim": "Administrators can create custom themes using Add-SPOTheme.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spotheme",
+      "quote": "Creates a new custom theme, or overwrites an existing theme to modify its settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing: Apply a theme; Why it matters; Scope",
+      "type": "role",
+      "claim": "Brand managers can create organization themes in the SharePoint brand center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-theme",
+      "quote": "In the SharePoint brand center, a brand manager can create custom themes for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing: Apply a theme",
+      "type": "behaviour",
+      "claim": "The tenant's custom theme list includes themes created through command tools and the brand center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-csom",
+      "quote": "Retrieve the complete set of custom themes defined at the tenant level, including themes created through command-based tools and those created in the Brand Center UI.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-csom to sources; its GetAllGlobalThemes description supports this statement."
+    },
+    {
+      "n": 33,
       "where": "What's changing: Apply a theme",
       "type": "behaviour",
       "claim": "Adding a theme does not automatically apply it to any site.",
@@ -344,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 34,
       "where": "What's changing: Apply a theme",
       "type": "behaviour",
-      "claim": "An added theme becomes available in Change the look for modern SharePoint pages.",
+      "claim": "An added theme becomes available under Change the look for modern SharePoint pages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spotheme",
       "quote": "Instead, the theme becomes available in the list of themes under the Change the look option for modern SharePoint pages.",
@@ -355,63 +399,107 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing: Apply a theme; Why it matters; Scope: Who configures it",
-      "type": "role",
-      "claim": "Brand managers can create organisation themes in the SharePoint brand center for site owners to apply.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/site-theme",
-      "quote": "In the SharePoint brand center, a brand manager can create custom themes for your organization. These themes are available in the Change the Look experience for site owners and Viva Connections operators to apply to their sites and experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Scope: Who configures it",
-      "type": "behaviour",
-      "claim": "Creating themes in the Brand center requires an administrator to have enabled it from the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/site-theme",
-      "quote": "To create custom themes in the Brand center, your administrator must have enabled the Brand center from the Microsoft 365 Admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Why it matters: first paragraph",
-      "type": "behaviour",
-      "claim": "Site owners manage the site header for branding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/site-theme",
-      "quote": "Site Header and Footer: Managed by site owners to establish consistent branding.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Why it matters: first paragraph",
-      "type": "behaviour",
-      "claim": "Site owners manage the site footer for branding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/site-theme",
-      "quote": "Site Header and Footer: Managed by site owners to establish consistent branding.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 35,
-      "where": "controls[2].api; Risk assessment: Data exposure; Governance guidance",
-      "type": "command",
-      "claim": "Set-SPOHideDefaultThemes -HideDefaultThemes $true hides SharePoint's default themes from the theme picker.",
+      "where": "What's changing: Audit; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "UpdateDisableSiteBranding records an administrator enabling or disabling site branding.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
-      "quote": "Set-SPOHideDefaultThemes [-HideDefaultThemes] <Boolean>. Specify the setting as either `$true` to hide the default themes, or `$false` (the default setting) to allow use of the default themes.",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Update DisableSiteBranding config | UpdateDisableSiteBranding | A SharePoint or global administrator enables or disables site branding. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[2].note; Risk assessment: Change & support; Scope: Sites",
+      "where": "What's changing: Audit; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "WebThemeApplied records a SharePoint administrator, global administrator or site owner applying a web theme.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Apply theme to a web | WebThemeApplied | A SharePoint, global administrator, or a site owner applied a web theme. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing: Audit",
+      "type": "behaviour",
+      "claim": "TenantWideThemeCreated is documented for creating a custom theme applied across all SharePoint sites in the organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Create tenant-wide theme | TenantWideThemeCreated | A SharePoint administrator, global administrator, or brand manager created a custom theme applied across all SharePoint sites in your organization. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing: Audit; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "TenantWideThemeUpdated is documented for updating a custom theme applied across all SharePoint sites in the organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Update tenant-wide theme | TenantWideThemeUpdated | A SharePoint administrator, global administrator, or brand manager updated a custom theme applied across all SharePoint sites in your organization. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing: Audit",
+      "type": "behaviour",
+      "claim": "TenantWideThemeDeleted is documented for deleting a custom theme applied across all SharePoint sites in the organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Delete tenant-wide theme | TenantWideThemeDeleted | A SharePoint administrator, global administrator, or brand manager deleted a custom theme applied across all SharePoint sites in your organization. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters: opening paragraph",
+      "type": "role",
+      "claim": "Site owners manage the site header's branding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-theme",
+      "quote": "Site Header and Footer: Managed by site owners to establish consistent branding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters: opening paragraph",
+      "type": "role",
+      "claim": "Site owners manage the site footer's branding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-theme",
+      "quote": "Site Header and Footer: Managed by site owners to establish consistent branding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].api; Risk assessment; Governance guidance",
+      "type": "command",
+      "claim": "Set-SPOHideDefaultThemes -HideDefaultThemes $true hides SharePoint's default themes from the theme picker.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
+      "quote": "Set-SPOHideDefaultThemes [-HideDefaultThemes] <Boolean> [<CommonParameters>]. Specify the setting as either `$true` to hide the default themes, or `$false` (the default setting) to allow use of the default themes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].ui",
+      "type": "absence",
+      "claim": "Microsoft has not documented an admin UI control for hiding SharePoint's default themes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"hide default themes\" \"UI\"; SharePoint branding DisableSiteBranding default admin center hide default themes licensing meter. Read Set-SPOHideDefaultThemes, site theming overview and CSOM HideDefaultThemes; no admin UI route found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].note; Risk assessment; Scope",
       "type": "applicability",
       "claim": "Set-SPOHideDefaultThemes hides default themes on modern sites.",
       "status": "supported",
@@ -421,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[2].note; Risk assessment: Change & support",
+      "n": 45,
+      "where": "controls[2].note; Risk assessment",
       "type": "applicability",
-      "claim": "The cmdlet cannot hide default themes on classic sites.",
+      "claim": "Default themes cannot be hidden on classic sites using this control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
       "quote": "You cannot hide the default themes on Classic Sites.",
@@ -432,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[2].note; Governance controls: table",
+      "n": 46,
+      "where": "controls[2].note",
       "type": "default",
-      "claim": "The default HideDefaultThemes setting is $false, leaving default themes available.",
+      "claim": "The default setting for hiding default themes is false, allowing those themes to remain available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
       "quote": "Specify the setting as either `$true` to hide the default themes, or `$false` (the default setting) to allow use of the default themes.",
@@ -443,7 +531,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 47,
       "where": "controls[2].scope; Governance controls: final bullet",
       "type": "applicability",
       "claim": "Hiding default themes is a tenant-wide setting.",
@@ -451,13 +539,13 @@
       "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-csom",
       "quote": "HideDefaultThemes public property. This property indicates whether the default themes are available in the theme picker UI. Namespace: Microsoft.Online.SharePoint.TenantAdministration.Tenant",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-csom to sources; HideDefaultThemes is documented as a Tenant property there, supplying explicit tenant-scope evidence."
+      "fix": "Add https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-csom to sources; HideDefaultThemes is documented there as a Tenant property."
     },
     {
-      "n": 40,
+      "n": 48,
       "where": "Governance controls: final bullet",
       "type": "behaviour",
-      "claim": "Hiding default themes hides or shows all default themes, not particular ones.",
+      "claim": "The default-theme control hides or shows all default themes rather than selected individual default themes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
       "quote": "Allows you to hide or show ALL default themes, no any particular ones.",
@@ -465,98 +553,32 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[2].ui; Governance controls: table",
-      "type": "absence",
-      "claim": "Microsoft has not documented an admin UI setting for hiding SharePoint's default themes.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint hide default themes admin center UI HideDefaultThemes. Read Set-SPOHideDefaultThemes, site theming overview, PowerShell cmdlets and CSOM development; results document PowerShell/CSOM, not an admin UI switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "What's changing: Audit; controls[3].note; Governance guidance",
-      "type": "behaviour",
-      "claim": "UpdateDisableSiteBranding records an administrator enabling or disabling site branding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "Update DisableSiteBranding config | UpdateDisableSiteBranding | A SharePoint or global administrator enables or disables site branding.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "What's changing: Audit; controls[3].note; Governance guidance",
-      "type": "behaviour",
-      "claim": "WebThemeApplied records a theme being applied by a SharePoint administrator, global administrator or site owner.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "Apply theme to a web | WebThemeApplied | A SharePoint, global administrator, or a site owner applied a web theme.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "What's changing: Audit; Open questions",
-      "type": "behaviour",
-      "claim": "TenantWideThemeCreated records creation of a custom theme described as applied across all SharePoint sites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "Create tenant-wide theme | TenantWideThemeCreated | A SharePoint administrator, global administrator, or brand manager created a custom theme applied across all SharePoint sites in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "What's changing: Audit; Governance guidance: After rollout; Open questions",
-      "type": "behaviour",
-      "claim": "TenantWideThemeUpdated records an update to a custom theme described as applied across all SharePoint sites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "Update tenant-wide theme | TenantWideThemeUpdated | A SharePoint administrator, global administrator, or brand manager updated a custom theme applied across all SharePoint sites in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "What's changing: Audit; Open questions",
-      "type": "behaviour",
-      "claim": "TenantWideThemeDeleted records deletion of a custom theme described as applied across all SharePoint sites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "Delete tenant-wide theme | TenantWideThemeDeleted | A SharePoint administrator, global administrator, or brand manager deleted a custom theme applied across all SharePoint sites in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[3].ui; Governance controls: table",
-      "type": "admin-path",
-      "claim": "Microsoft Purview portal > Audit > Search reaches the audit search page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "Sign in to the Microsoft Purview portal. Select the Audit solution card. If the Audit solution card isn't displayed, select View all solutions and then select Audit from the Core section. On the Search page, configure the following search criteria as applicable",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[3].api; Governance controls: table",
+      "n": 49,
+      "where": "controls[3].api; Governance controls",
       "type": "command",
-      "claim": "Search-UnifiedAuditLog -StartDate <date> -EndDate <date> -Operations UpdateDisableSiteBranding,WebThemeApplied searches those branding operations over a date range.",
+      "claim": "Search-UnifiedAuditLog -StartDate <date> -EndDate <date> -Operations UpdateDisableSiteBranding,WebThemeApplied searches the unified audit log for the named operations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
-      "quote": "Use the Search-UnifiedAuditLog cmdlet to search the unified audit log. The Operations parameter filters the log entries by operation. You can enter multiple values separated by commas. The StartDate parameter specifies the start date of the date range.",
+      "quote": "The Operations parameter filters the log entries by operation. The available values for this parameter depend on the RecordType value. For a list of the available values for this parameter, see Audited activities. You can enter multiple values separated by commas.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[3].note; Governance controls: first bullet",
+      "n": 50,
+      "where": "controls[3].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The audit search is reached through Microsoft Purview portal > Audit > Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Sign in to the Microsoft Purview portal. Select the Audit solution card. If the Audit solution card isn't displayed, select View all solutions and then select Audit from the Core section. On the Search page, configure the following search criteria as applicable:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[3].note; Governance controls",
       "type": "role",
-      "claim": "Searching the audit log in Microsoft Purview requires the Audit Logs or View-Only Audit Logs role.",
+      "claim": "Searching the audit log requires the Audit Logs or View-Only Audit Logs role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
       "quote": "You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log.",
@@ -564,7 +586,7 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 52,
       "where": "Governance controls: first bullet",
       "type": "command",
       "claim": "Search-UnifiedAuditLog runs in Exchange Online PowerShell.",
@@ -575,10 +597,21 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 53,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included within plans that include SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "Unless otherwise noted, the following table lists the major features available across all plans (Small Business, Enterprise, Education, GCC, GCC-High, and DOD Plans) that include SharePoint, and all SharePoint standalone plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Users in the organisation need an assigned licence that includes SharePoint to access SharePoint.",
+      "claim": "Users need a license that includes SharePoint to access SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
       "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
@@ -586,21 +619,32 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "front matter: licensing.model and notes; Cost and licensing: Licence; rationale: cost",
+      "n": 55,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The included licensing model is supported by the service description listing the Management Shell and site theming across plans that include SharePoint.",
+      "claim": "The service description lists SharePoint Online Management Shell among features available in plans including SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-      "quote": "Unless otherwise noted, the following table lists the major features available across all plans ... that include SharePoint, and all SharePoint standalone plans. Developer features: Site theming. IT admin features: SharePoint Online Management Shell.",
+      "quote": "SharePoint admin center and SharePoint Online Management Shell: organizations with Frontline workers need at least one Enterprise user to access the admin center",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 56,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists site theming among features available in plans including SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "Site designs, site scripts, and Site theming",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Organisations with Frontline workers need at least one Enterprise user to access the admin center.",
+      "claim": "Organizations with Frontline workers need at least one Enterprise user to access the admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
       "quote": "organizations with Frontline workers need at least one Enterprise user to access the admin center",
@@ -608,32 +652,32 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 58,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "absence",
-      "claim": "Microsoft publishes no licence specific to these branding cmdlets.",
+      "claim": "Microsoft publishes no license specific to these branding cmdlets.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint site branding governance PowerShell DisableSiteBranding licensing price meter. Read SharePoint service description, Set-SPOSite, Set-SPOWebTheme, Add-SPOTheme and site-theme; no branding-cmdlet-specific licence is named.",
+      "quote": "Searched: \"Set-SPOSite\" \"DisableSiteBranding\" licensing billing; \"Set-SPOWebTheme\" \"Set-SPOHideDefaultThemes\" pricing billing license. Read their references and the SharePoint service description; no branding-cmdlet-specific license found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 59,
       "where": "Cost and licensing: Meter",
       "type": "absence",
-      "claim": "Microsoft publishes no meter for these branding cmdlets.",
+      "claim": "Microsoft publishes no meter for these cmdlets.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint site branding governance PowerShell DisableSiteBranding licensing price meter; \"SharePoint\" \"site themes\" \"meter\" pricing. Read service description and cmdlet references; returned document-processing and Embedded meters do not meter these branding cmdlets.",
+      "quote": "Searched: \"SharePoint\" \"branding\" \"PowerShell\" \"license\" \"meter\"; \"Set-SPOSite\" \"DisableSiteBranding\" licensing billing; \"Set-SPOWebTheme\" \"Set-SPOHideDefaultThemes\" pricing billing license. Read cmdlet references and SharePoint service description; no meter found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 60,
       "where": "Cost and licensing: Indirect costs",
-      "type": "licensing",
-      "claim": "Audit records for users with non-E5 Office 365 or Microsoft 365 licences are retained for 180 days.",
+      "type": "behaviour",
+      "claim": "Audit records for users with non-E5 Office 365 or Microsoft 365 licenses are retained for 180 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
       "quote": "For users assigned any other (non-E5) Office 365 or Microsoft 365 license, the system retains audit records for 180 days.",
@@ -641,29 +685,29 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 61,
       "where": "Cost and licensing: Indirect costs",
-      "type": "licensing",
-      "claim": "SharePoint activity audit records are retained for one year for users with Office 365 E5, Microsoft 365 E5 or the documented compliance add-ons.",
+      "type": "behaviour",
+      "claim": "SharePoint audit activity for users with Office 365 E5, Microsoft 365 E5 or the listed compliance add-ons is retained for one year.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "For users assigned an Office 365 E5 or Microsoft 365 E5 license (or users with a Microsoft Purview Suite ... or Microsoft 365 E5 eDiscovery and Audit add-on license), the system retains audit records for Microsoft Entra ID, Exchange, and SharePoint activity for one year by default.",
+      "quote": "the system retains audit records for Microsoft Entra ID, Exchange, and SharePoint activity for one year by default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Governance controls: second bullet",
-      "type": "absence",
-      "claim": "Microsoft does not document how setting a theme interacts with disabling site branding.",
+      "n": 62,
+      "where": "Scope: Who configures it",
+      "type": "behaviour",
+      "claim": "An administrator must enable the brand center from the Microsoft 365 admin center before custom themes can be created there.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"DisableSiteBranding\" theme existing default; \"DisableSiteBranding\" \"Change the look\". Read Set-SPOSite, Set-SPOWebTheme and site-theme; no interaction or preservation of a previously applied theme is stated.",
+      "source": "https://learn.microsoft.com/sharepoint/site-theme",
+      "quote": "To create custom themes in the Brand center, your administrator must have enabled the Brand center from the Microsoft 365 Admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 63,
       "where": "Scope: Multi-geo",
       "type": "applicability",
       "claim": "Add-SPOTheme is not supported for administrators in satellite geographies.",
@@ -674,10 +718,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 64,
       "where": "Scope: Multi-geo",
       "type": "behaviour",
-      "claim": "Themes added in the primary geography propagate across the organisation.",
+      "claim": "Themes added by an administrator in the primary geography propagate across the organization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spotheme",
       "quote": "In multi-geo environments, themes added by an administrator in the primary geography are automatically propagated and available across the organization.",
@@ -685,37 +729,37 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "What's changing: first paragraph",
+      "n": 65,
+      "where": "Governance controls: second bullet",
       "type": "absence",
-      "claim": "Microsoft Learn has no page dedicated to this roadmap item as such.",
+      "claim": "Microsoft does not document how disabling branding interacts with setting a theme.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"SharePoint\" \"branding\" \"PowerShell\" \"526794\"; SharePoint site branding governance PowerShell DisableSiteBranding licensing price meter. Read cmdlet, site-theme and audit references; no dedicated roadmap-item article appeared.",
+      "quote": "Searched: \"DisableSiteBranding\" \"Set-SPOWebTheme\" interaction existing branding. Read Set-SPOSite, Set-SPOWebTheme, site theming overview and Site theme; no interaction or ordering behavior is stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Scope: Platforms; Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "SharePoint theme management PowerShell cmdlets run through the SharePoint Online Management Shell.",
+      "n": 66,
+      "where": "Open questions: final bullet",
+      "type": "absence",
+      "claim": "The cited references do not identify a single cmdlet or setting that applies a theme across all sites as the TenantWideTheme audit descriptions suggest.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-powershell",
-      "quote": "To run the PowerShell cmdlets for theme management, you must do the following: Download and install the SharePoint Online Management Shell. If you already have a previous version of the shell installed, uninstall it first and then install the latest version.",
+      "source": null,
+      "quote": "Searched: SharePoint \"TenantWideTheme\" \"apply\" \"cmdlet\". Read site theming PowerShell and CSOM pages, Set-SPOWebTheme, Add-SPOTheme and audit activities; found tenant theme creation and per-site application, not one all-sites application operation.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-26T00:36:19.730Z",
+    "at": "2026-12-28T08:53:10.778Z",
     "summary": {
       "links": 12,
-      "unreachable": 0,
+      "unreachable": 8,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 4,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 3,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -726,33 +770,33 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spowebtheme",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spotheme",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-powershell",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/site-theme",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-activities",
@@ -766,13 +810,13 @@
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
@@ -786,40 +830,44 @@
         "side": "api",
         "governs": "Whether site branding is disabled on a site collection",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-SPOSite",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which theme a SharePoint site uses",
         "docs": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "gear icon",
           "Change the look",
           "theme"
         ],
-        "missing": []
+        "missing": [
+          "gear icon",
+          "Change the look",
+          "theme"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which theme a SharePoint site uses",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spowebtheme",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-SPOWebTheme",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether SharePoint's default themes appear in the Change the look theme list",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-SPOHideDefaultThemes",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
@@ -860,6 +908,12 @@
     },
     {
       "date": "2026-12-17",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-26",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

@@ -122,15 +122,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 43
+  claims: 46
+  confirmed: 45
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -227,10 +229,8 @@ cost: Low. Microsoft names the Microsoft 365 Copilot licence as the requirement 
 impact: Medium. Users with a Microsoft 365 Copilot licence who work in classic Outlook for Windows notice it, along with meeting attendees and whoever looks after meeting rooms.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first paragraph / behaviour: Agendas drafted by this scheduling feature pull in content from email. | Found: Searched: Copilot schedule meetings classic Outlook agenda email calendar data sources. Read release-notes and microsoft-365-copilot-privacy; email-thread agenda generation is described for another feature, not this scheduling feature. | Fix: Replace 'Expect questions about wrong times, wrong rooms and agendas that pull in content from email.' with 'Expect questions about wrong times, wrong rooms and drafted agendas.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui / admin-path: Microsoft Purview portal > Solutions > Audit > Search > Activities – operation names reaches Copilot audit search. | Found: On the left navigation pane, select Solutions and then select Audit. On the Search page, you can filter for different Power Platform activities in the Activities list. | Fix: Add https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-dataverse-model-driven-apps#access-the-logs to sources for the Solutions > Audit navigation. Keep the existing audit-copilot link, which documents the Activities – operation names field. | Source: https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-dataverse-model-driven-apps#access-the-logs
+- [unsupported, major] Why it matters: first paragraph / behaviour: Agendas drafted by this scheduling feature pull in content from email. | Found: Searched: "Copilot" "scheduling" "agenda" "email". Read release-notes and microsoft-365-copilot-privacy. Email-thread agenda generation appears in 2025 release notes for another feature; no passage establishes it for classic Outlook chat scheduling. | Fix: Replace 'Expect questions about wrong times, wrong rooms and agendas that pull in content from email.' with 'Expect questions about wrong times, wrong rooms and drafted agendas.'
 -->

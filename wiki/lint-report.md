@@ -1,7 +1,7 @@
 # Lint report
 
-Generated 2026-12-28T08:26:14.284Z. 1964 briefings, 111 concepts, 0 quarantined.
-Independent check: 632 verified, 1443 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 12 held and not published.
+Generated 2026-12-28T09:29:31.968Z. 1964 briefings, 111 concepts, 0 quarantined.
+Independent check: 633 verified, 1442 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 12 held and not published.
 
 ## Errors (0)
 
@@ -33,7 +33,7 @@ Independent check: 632 verified, 1443 verified with gaps, 0 awaiting correction 
 - concepts/sensitivity-labels.md: body link to missing concepts/retention
 - concepts/version-history.md: body link to missing concepts/retention
 
-## Info (2272)
+## Info (2266)
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: control "Administrator switch for LinkMasterFields and LinkChildFields on Access combo and list boxes" has neither an admin UI nor an API documented
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: low confidence, roadmap text only
 - features/access-design-access-forms-and-reports-without-22-inch-size-constraints.md: control "Whether designers can build forms and reports wider than 22 inches" has neither an admin UI nor an API documented
@@ -785,7 +785,6 @@ Independent check: 632 verified, 1443 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-explicit-consent-for-recording-and-transcription-in-one-to-one-pstn-calls.md: control "A PSTN-only or keypad-only consent switch" has neither an admin UI nor an API documented
 - features/microsoft-teams-explicit-consent-now-covers-copilot-for-phone-participants-pstn.md: control "Separate setting for whether consent covers Copilot" has neither an admin UI nor an API documented
 - features/microsoft-teams-express-face-enrollment.md: control "A dedicated switch for express face enrollment" has neither an admin UI nor an API documented
-- features/microsoft-teams-external-bot-detection-and-activity-reports-in-admin-center.md: last checked 7 days ago (re-check due)
 - features/microsoft-teams-external-bot-detection-and-activity-reports-in-admin-center.md: control "External bot activity report in the Teams admin center" has neither an admin UI nor an API documented
 - features/microsoft-teams-external-presenter-support-for-event-group-chat.md: control "Switch for external presenters in event group chat" has neither an admin UI nor an API documented
 - features/microsoft-teams-facilitator-detects-and-answers-questions.md: control "A separate switch for proactive question detection and answers" has neither an admin UI nor an API documented
@@ -997,7 +996,6 @@ Independent check: 632 verified, 1443 verified with gaps, 0 awaiting correction 
 - features/microsoft-viva-copilot-dashboard-trendline-additions.md: control "Separate switch for the weekly and monthly trendlines" has neither an admin UI nor an API documented
 - features/microsoft-viva-copilot-enhanced-topic-assignment.md: last checked 7 days ago (re-check due)
 - features/microsoft-viva-copilot-enhanced-topic-assignment.md: control "Separate switch for Copilot-enhanced topic assignment" has neither an admin UI nor an API documented
-- features/microsoft-viva-create-and-customize-pbi-reports.md: last checked 7 days ago (re-check due)
 - features/microsoft-viva-customize-visuals-and-pages-in-embedded-powerbi-reports.md: last checked 7 days ago (re-check due)
 - features/microsoft-viva-discussion-post-previews.md: last checked 7 days ago (re-check due)
 - features/microsoft-viva-discussion-post-previews.md: control "Tenant-wide switch for discussion post previews" has neither an admin UI nor an API documented
@@ -1019,7 +1017,6 @@ Independent check: 632 verified, 1443 verified with gaps, 0 awaiting correction 
 - features/microsoft-viva-experts-and-verified-answers-in-communities-in-engage-and-teams-for-ios-and.md: control "Network-wide switch for community experts and verified answers" has neither an admin UI nor an API documented
 - features/microsoft-viva-feature-conversations-to-all-network-members.md: control "Network-wide switch for featuring conversations to all network members" has neither an admin UI nor an API documented
 - features/microsoft-viva-glint-ai-generated-survey-insights-with-copilot-highlights.md: control "Separate switch for Copilot Highlights apart from the rest of Copilot in Viva Glint" has neither an admin UI nor an API documented
-- features/microsoft-viva-hide-a-user-s-messages-in-viva-engage.md: last checked 7 days ago (re-check due)
 - features/microsoft-viva-hide-a-user-s-messages-in-viva-engage.md: control "Whether users in the network can hide other users' messages" has neither an admin UI nor an API documented
 - features/microsoft-viva-hide-a-user-s-messages-in-viva-engage.md: low confidence, roadmap text only
 - features/microsoft-viva-inline-images-in-discussion-posts.md: control "Tenant-wide switch for inline images in discussion posts" has neither an admin UI nor an API documented
@@ -1062,13 +1059,11 @@ Independent check: 632 verified, 1443 verified with gaps, 0 awaiting correction 
 - features/microsoft-viva-viva-glint-export-heat-map-report-in-viva-glint-to-editable-powerpoint-slid.md: control "Tenant or role switch for the editable PowerPoint export" has neither an admin UI nor an API documented
 - features/microsoft-viva-viva-glint-in-product-access-to-feature-announcements.md: control "Switch to hide the announcement icon in the Viva Glint header" has neither an admin UI nor an API documented
 - features/microsoft-viva-viva-glint-new-permissions.md: last checked 7 days ago (re-check due)
-- features/microsoft-viva-viva-glint-new-survey-owner-role-provides-access-to-survey-results.md: last checked 7 days ago (re-check due)
 - features/microsoft-viva-viva-glint-new-survey-owner-role-provides-access-to-survey-results.md: control "Tenant-wide switch to allow or block Survey Owner designation" has neither an admin UI nor an API documented
 - features/microsoft-viva-viva-glint-new-survey-owner-role-provides-access-to-survey-results.md: low confidence, roadmap text only
 - features/microsoft-viva-viva-glint-remove-bulk-users-from-closed-survey.md: control "Tenant-wide switch to turn off removing participants from results" has neither an admin UI nor an API documented
 - features/microsoft-viva-viva-glint-remove-users-from-closed-survey.md: control "Tenant-wide or per-admin switch to turn off removing participants from results" has neither an admin UI nor an API documented
 - features/microsoft-viva-viva-glint-self-service-for-historical-imports.md: control "Whether the self-service historical import is available, for the tenant or for particular admins" has neither an admin UI nor an API documented
-- features/microsoft-viva-viva-glint-survey-designer-role.md: last checked 7 days ago (re-check due)
 - features/microsoft-viva-viva-glint-survey-taking-experience-refinements.md: control "Tenant-wide switch for the survey-taking refinements" has neither an admin UI nor an API documented
 - features/microsoft-viva-viva-glint-topic-assignments-included-in-comment-report-export.md: last checked 7 days ago (re-check due)
 - features/microsoft-viva-viva-insights-skills-landscape-report-for-organizations.md: last checked 7 days ago (re-check due)
@@ -1093,7 +1088,6 @@ Independent check: 632 verified, 1443 verified with gaps, 0 awaiting correction 
 - features/onedrive-create-a-presentation-from-a-word-file.md: control "Switch for the OneDrive create-presentation action separate from the Copilot licence" has neither an admin UI nor an API documented
 - features/onedrive-create-a-presentation-from-a-word-file.md: low confidence, roadmap text only
 - features/onedrive-discover-copilot-actions-in-file-preview.md: control "Whether suggested Copilot prompts appear in the OneDrive and SharePoint web file preview" has neither an admin UI nor an API documented
-- features/onedrive-document-library-views-now-available-in-onedrive.md: last checked 7 days ago (re-check due)
 - features/onedrive-document-library-views-now-available-in-onedrive.md: control "Whether document library views are available in OneDrive on the web, tenant-wide" has neither an admin UI nor an API documented
 - features/onedrive-document-library-views-now-available-in-onedrive.md: low confidence, roadmap text only
 - features/onedrive-find-document-libraries-in-onedrive-search-results.md: control "Tenant-wide switch for document library results in OneDrive search" has neither an admin UI nor an API documented

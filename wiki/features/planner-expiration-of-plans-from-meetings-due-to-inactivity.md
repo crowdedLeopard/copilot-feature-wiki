@@ -81,15 +81,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-26"
+  date: "2026-12-28"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -188,8 +190,8 @@ cost: Low. The expiry is part of Planner, which Microsoft's Planner set-up page 
 impact: Medium. Noticed by people who rely on plans created from Teams meetings and return to one after 180 days without task activity; the tasks remain in the meeting notes and Loop component.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The Planner set-up page says people with a Microsoft 365 license can use the Planner app. | Found: Planner: People with a Microsoft 365 license can use the Planner app. | Fix: Replace the general licensing sentence with 'People with a qualifying Microsoft 365 licence can use Planner; Microsoft's broader admin guidance notes that some subscriptions do not include Planner.' Cite https://learn.microsoft.com/planner/planner-for-admins, which says 'Users with a qualifying Microsoft 365 license' and 'If your current subscription doesn't include Planner'. Retain the narrower statement that no expiry-specific licence is published. | Source: https://learn.microsoft.com/planner/get-planner-set-up-for-your-organization
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The Planner set-up page says people with a Microsoft 365 license can use the Planner app. | Found: Planner: People with a Microsoft 365 license can use the Planner app. | Fix: Replace the general licensing sentence with 'People with a qualifying Microsoft 365 licence can use Planner; Microsoft's broader admin guidance notes that some subscriptions do not include Planner.' Cite https://learn.microsoft.com/planner/planner-for-admins, which says 'Users with a qualifying Microsoft 365 license' and 'If your current subscription doesn't include Planner'. Keep the included model and the narrower absence of expiry-specific licensing. | Source: https://learn.microsoft.com/planner/get-planner-set-up-for-your-organization
 -->

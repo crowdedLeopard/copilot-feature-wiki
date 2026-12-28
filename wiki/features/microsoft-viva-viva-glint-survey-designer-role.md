@@ -118,15 +118,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -228,11 +230,11 @@ cost: Low. The role is part of Viva Glint, which needs a Viva Suite or Viva Glin
 impact: Low. The people assigned to the role gain its capabilities, typically HR or programme owners who run their own listening surveys.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; rendered controls table; Governance guidance: At rollout / admin-path: Survey Designers membership is reached through Configuration > User Roles > role > Add/Edit Employees in the Viva Glint admin dashboard. | Found: In the Employees section, select User Roles. ... From the User Roles page, select a role to view or edit. ... Select the Add/Edit Employees button. | Fix: In controls[0].ui.path and the rendered table, use 'Configuration > Employees > User Roles > role > Add/Edit Employees > Choose a way to add employees > Import'. The current path omits the Employees heading and stops on the correct membership page before the documented Import choice. | Source: https://learn.microsoft.com/viva/glint/setup/set-up-user-roles
-- [supported, minor] controls[1].ui; rendered controls table; Governance guidance: Before rollout / admin-path: Role permissions are reached through Configuration > User Roles > role > Permissions in the Viva Glint admin dashboard. | Found: Select the Configuration symbol. ... In the Employees section, select User Roles. ... Navigate to the Survey Designer role. ... Select Permissions. | Fix: In controls[1].ui.path and the rendered table, use 'Configuration > Employees > User Roles > role > Permissions', adding the documented Employees heading. | Source: https://learn.microsoft.com/viva/glint/setup/set-up-user-roles
-- [supported, minor] controls[2].ui; rendered controls table; Governance guidance: Before rollout / admin-path: Report attributes are reached through Configuration > User Roles > role > Report Attributes in the Viva Glint admin dashboard. | Found: In the Employees section, select User Roles. ... Now, navigate to the Report Attributes section of the Survey Designer Role. | Fix: In controls[2].ui.path and the rendered table, use 'Configuration > Employees > User Roles > role > Report Attributes', adding the documented Employees heading. | Source: https://learn.microsoft.com/viva/glint/setup/set-up-user-roles
+- [supported, minor] controls[0].ui; rendered controls table; Governance guidance: At rollout / admin-path: Role membership is reached through Viva Glint admin dashboard > Configuration > User Roles > role > Add/Edit Employees. | Found: In the Employees section, select User Roles. ... From the User Roles page, select a role to view or edit. ... Select the Add/Edit Employees button. The Choose a way to add employees window opens. | Fix: In controls[0].ui.path and the rendered table use 'Configuration > Employees > User Roles > role > Add/Edit Employees > Choose a way to add employees > Import'. The current path omits the Employees heading and stops on the correct membership page before the Import choice. | Source: https://learn.microsoft.com/viva/glint/setup/set-up-user-roles
+- [supported, minor] controls[1].ui; rendered controls table; Governance guidance: Before rollout / admin-path: Role permissions are reached through Viva Glint admin dashboard > Configuration > User Roles > role > Permissions. | Found: Select the Configuration symbol. ... In the Employees section, select User Roles. ... Navigate to the Survey Designer role. ... Select Permissions. | Fix: In controls[1].ui.path and the rendered table use 'Configuration > Employees > User Roles > role > Permissions', adding the documented Employees heading. | Source: https://learn.microsoft.com/viva/glint/setup/set-up-user-roles
+- [supported, minor] controls[2].ui; rendered controls table; Governance guidance: Before rollout / admin-path: Report attributes are reached through Viva Glint admin dashboard > Configuration > User Roles > role > Report Attributes. | Found: In the Employees section, select User Roles. ... Now, navigate to the Report Attributes section of the Survey Designer Role. | Fix: In controls[2].ui.path and the rendered table use 'Configuration > Employees > User Roles > role > Report Attributes', adding the documented Employees heading. | Source: https://learn.microsoft.com/viva/glint/setup/set-up-user-roles
 - [supported, minor] controls[3].ui; rendered controls table; Governance guidance: At rollout / admin-path: Role custom access is reached through Configuration > User roles > role > Permissions > Team access > Custom > Populations access > Define populations > Access permissions scope. | Found: Select Permissions and go to Team access. ... Select Custom and in the Populations access section, select Define populations. ... In the Access permissions scope pane that appears | Fix: Keep the path, which reaches the correct pane. Add to controls[3].note and the rendered note: 'In Access permissions scope, choose Populations > + New Population > + Add filters and select attribute values; for survey programmes, choose Programs and select the programmes.' | Source: https://learn.microsoft.com/viva/glint/setup/custom-user-role
 -->

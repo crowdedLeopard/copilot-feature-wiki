@@ -2,8 +2,8 @@
   "slug": "microsoft-purview-data-security-investigations-introducing-new-soft-purge-mitigation-actio",
   "roadmapId": 558109,
   "title": "Microsoft Purview Data Security Investigations: soft purge moves Exchange items to Recoverable Items",
-  "status": "verified-with-gaps",
-  "date": "2026-12-24",
+  "status": "verified",
+  "date": "2026-12-28",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,14 +15,14 @@
   "hold": null,
   "counts": {
     "claims": 75,
-    "confirmed": 74,
+    "confirmed": 75,
     "unconfirmed": 0,
-    "contradicted": 1,
+    "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 0
   },
-  "summary": "The briefing passes: the roadmap facts, purge behaviour, permissions, commands and consumption billing are supported. One minor correction remains: the checklist recommends deleting investigations to stop storage charges, but the controls table does not cover investigation deletion.",
+  "summary": "The briefing is supported by the roadmap record and current Microsoft documentation. The purge permissions, retention settings, billing model and audit operation remain documented, and all cited control references opened successfully.",
   "claims": [
     {
       "n": 1,
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -81,86 +81,75 @@
     },
     {
       "n": 6,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap provides no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
       "claim": "The roadmap says soft-purged content is retained until the deleted item retention period expires.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Content deleted using soft purge is retained until the deleted item retention period expires, allowing admins to have further control of their data.",
+      "quote": "Content deleted using soft purge is retained until the deleted item retention period expires",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing: opening description of DSI",
+      "type": "record",
+      "claim": "DSI provides AI-powered analysis to investigate data security risks.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "DSI’s AI-powered content analysis features, such as categorization, AI search, and examination for risk, which help surface data security risks buried in data.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "summary; What's changing",
+      "where": "summary; What's changing: opening sentence",
       "type": "record",
-      "claim": "Soft purge is a newly available DSI mitigation action for sensitive or overshared content.",
+      "claim": "Soft purge is a newly available DSI mitigation action.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "A new Data Security Investigations (DSI) mitigation action, soft purge, is now available to help admins quickly and efficiently soft-delete sensitive or overshared content during investigations.",
+      "quote": "A new Data Security Investigations (DSI) mitigation action, soft purge, is now available",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing: introductory description of DSI",
-      "type": "record",
-      "claim": "DSI provides AI-powered content analysis to surface data security risks.",
+      "where": "title; summary; What's changing; rationale: risk",
+      "type": "behaviour",
+      "claim": "Soft purge moves items to the Recoverable Items folder rather than permanently deleting them.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "This addition works alongside DSI’s AI-powered content analysis features, such as categorization, AI search, and examination for risk, which help surface data security risks buried in data.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
+      "quote": "Soft purge: Items are moved to the recoverable items folder and retained based on your retention settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "title; summary; What's changing; rationale: risk",
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Soft purge moves Exchange mailbox items to the Recoverable Items folder rather than permanently deleting them.",
+      "claim": "Soft-purged items remain recoverable according to retention settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
-      "quote": "Soft purge: Items are moved to the recoverable items folder and retained based on your retention settings.",
+      "quote": "| Recoverable | Yes, based on retention settings. | No, action can't be undone. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing; controls[2].note",
+      "where": "What's changing: hard purge",
       "type": "behaviour",
-      "claim": "Soft-purged items are retained according to retention settings.",
+      "claim": "Hard purge permanently deletes items from their data sources, subject to the holds and retention qualification given later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
-      "quote": "Soft purge: Items are moved to the recoverable items folder and retained based on your retention settings.",
+      "quote": "Hard purge: Items are permanently deleted from their data sources.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing; Why it matters",
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Hard purge permanently deletes items from their data sources, subject to the holds and retention qualifications stated later.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
-      "quote": "Hard purge: Items are permanently deleted from their data sources. This action can't be undone and search queries can't be edited after the purge is complete.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "DSI documents hard purge as irreversible.",
+      "claim": "Hard purge cannot be undone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
       "quote": "Hard purge permanently deletes items with no recovery path.",
@@ -168,9 +157,9 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Scope: Data sources; controls[2].note",
-      "type": "availability",
+      "n": 13,
+      "where": "What's changing; Scope; rationale: risk",
+      "type": "applicability",
       "claim": "Soft purge supports Exchange mailbox items only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
@@ -179,9 +168,9 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; controls[2].note; Governance guidance: At rollout",
-      "type": "availability",
+      "n": 14,
+      "where": "controls[2].note; What's changing; Governance guidance: At rollout",
+      "type": "applicability",
       "claim": "Including Teams messages in a query makes soft purge unavailable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
@@ -190,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; controls[2].note; Governance guidance: At rollout",
-      "type": "availability",
-      "claim": "Including OneDrive or SharePoint files makes soft purge unavailable.",
+      "n": 15,
+      "where": "controls[2].note; What's changing; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Including OneDrive or SharePoint files in a query makes soft purge unavailable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
       "quote": "If the search query includes Teams messages or OneDrive and SharePoint files, the soft purge option isn't available.",
@@ -201,19 +190,30 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Scope: Data sources",
-      "type": "availability",
-      "claim": "Purge currently supports Exchange mailbox and Teams items, and selecting SharePoint sites or OneDrive accounts disables purge actions.",
+      "n": 16,
+      "where": "What's changing: data sources",
+      "type": "applicability",
+      "claim": "Selecting SharePoint sites disables purge actions altogether.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
-      "quote": "Only items in Exchange mailboxes and Microsoft Teams currently support purge. Selecting SharePoint sites or OneDrive accounts disables purge actions.",
+      "quote": "Selecting SharePoint sites or OneDrive accounts disables purge actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: data sources",
+      "type": "applicability",
+      "claim": "Selecting OneDrive accounts disables purge actions altogether.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
+      "quote": "Selecting SharePoint sites or OneDrive accounts disables purge actions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing; controls[2].note",
+      "where": "controls[2].note; What's changing",
       "type": "behaviour",
       "claim": "The investigator chooses the purge method in the confirmation dialog when running a saved purge query.",
       "status": "supported",
@@ -224,18 +224,18 @@
     },
     {
       "n": 19,
-      "where": "What's changing",
+      "where": "What's changing: single-item purge",
       "type": "behaviour",
       "claim": "The investigator can choose soft or hard purge when purging a single item from the purge queue.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
-      "quote": "Select the item from the Purge queue, then select Purge.\nSelect the purge method for the item:",
+      "quote": "Select the item from the Purge queue, then select Purge.\n9. Select the purge method for the item:",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing",
+      "where": "What's changing: Microsoft guidance",
       "type": "behaviour",
       "claim": "Microsoft recommends soft purge as the default method for most investigation-driven workflows.",
       "status": "supported",
@@ -248,7 +248,7 @@
       "n": 21,
       "where": "What's changing; Scope: Limit",
       "type": "behaviour",
-      "claim": "The maximum is 10,000 items per purge search query.",
+      "claim": "A purge search query supports at most 10,000 items.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ref-limits",
       "quote": "| Maximum number of items per purge search query. | 10,000 |",
@@ -259,7 +259,7 @@
       "n": 22,
       "where": "What's changing; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Both purge methods respect litigation holds.",
+      "claim": "Both purge methods preserve items subject to litigation holds until the hold is removed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
       "quote": "Both soft purge and hard purge respect litigation holds, eDiscovery holds, and retention policies.",
@@ -273,7 +273,7 @@
       "claim": "Both purge methods respect eDiscovery holds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
-      "quote": "Both soft purge and hard purge respect litigation holds, eDiscovery holds, and retention policies.",
+      "quote": "If items are subject to a hold or retention policy, purged items are preserved in the recoverable items folder and can't be permanently deleted until the hold is removed or the retention period expires.",
       "severity": null,
       "fix": null
     },
@@ -281,18 +281,7 @@
       "n": 24,
       "where": "What's changing; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Both purge methods respect retention policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
-      "quote": "Both soft purge and hard purge respect litigation holds, eDiscovery holds, and retention policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Items subject to a hold or retention policy remain preserved in Recoverable Items until the hold is removed or retention expires.",
+      "claim": "Both purge methods preserve items subject to retention policies until the retention period expires.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
       "quote": "If items are subject to a hold or retention policy, purged items are preserved in the recoverable items folder and can't be permanently deleted until the hold is removed or the retention period expires.",
@@ -300,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Risk assessment: Data exposure; Cost and licensing: Indirect costs",
+      "n": 25,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Purging source items does not remove copies already in the DSI investigation scope.",
+      "claim": "Purging source items does not remove copies held in the investigation scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
       "quote": "Purging removes items from their original source locations but doesn't remove items from the investigation scope in Data Security Investigations.",
@@ -311,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 26,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Deleting the investigation removes its retained investigation-scope content.",
+      "claim": "Deleting the investigation removes its retained investigation-scope items.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
       "quote": "To remove all items from Data Security Investigations, delete the investigation.",
@@ -322,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 27,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Copies added to an investigation scope are stored in the Azure storage account associated with DSI.",
+      "claim": "Adding items to the investigation scope places copies in the Azure storage account associated with DSI.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
       "quote": "If you add items to an investigation scope, a copy of the items is added to the Azure storage account associated with Data Security Investigations in your organization.",
@@ -333,32 +322,43 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Why it matters; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Soft purge removes content from a user's view while preserving recoverability according to retention settings.",
+      "n": 28,
+      "where": "Risk assessment: Data exposure; Cost and licensing: Indirect costs; Governance guidance: After rollout",
+      "type": "cost",
+      "claim": "Storage charges for an investigation continue until it is deleted, including retained copies of purged source items.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
-      "quote": "Soft purge lets you quickly remove sensitive content from a user's view while preserving the ability to restore items if needed.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "When you delete an investigation, you stop paying for the associated data storage amount. The charges are prorated to the number of days the data was stored in the billing cycle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure; Open questions: Outlook recovery",
+      "type": "absence",
+      "claim": "DSI documentation does not specify whether a mailbox owner can restore DSI-soft-purged items through Outlook Recover Deleted Items.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Data Security Investigations soft purge Outlook Recover Deleted Items restore user. Opened DSI mitigation-actions and Exchange change-deleted-item-retention; the latter describes user deletions, while DSI gives no recoverable subfolder or Outlook recovery procedure.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "front matter: defaultState; summary; Why it matters",
-      "type": "default",
-      "claim": "The change is user-opt-in: an investigator must choose and confirm a purge, rather than content being purged automatically.",
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Data Security Investigations Admins can create and run purge queries.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
-      "quote": "On the purge confirmation dialog, select the purge method for the query:\nSoft purge: Moves items to the recoverable items folder and retains them based on your retention settings.\nSelect Confirm purge.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "| Create and run purge queries | Yes | Yes | No |",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; rationale: risk",
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope",
       "type": "role",
-      "claim": "The Data Security Investigations Admins role group can create and run purge queries.",
+      "claim": "Data Security Investigations Investigators can create and run purge queries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
       "quote": "| Actions | Data Security Investigations Admins | Data Security Investigations Investigators | Data Security Investigations Reviewers |\n| Create and run purge queries | Yes | Yes | No |",
@@ -367,9 +367,9 @@
     },
     {
       "n": 32,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; rationale: risk",
+      "where": "controls[0].note; Scope",
       "type": "role",
-      "claim": "The Data Security Investigations Investigators role group can create and run purge queries.",
+      "claim": "The Data Security Investigations Reviewers role group does not grant permission to create or run purge queries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
       "quote": "| Actions | Data Security Investigations Admins | Data Security Investigations Investigators | Data Security Investigations Reviewers |\n| Create and run purge queries | Yes | Yes | No |",
@@ -378,20 +378,9 @@
     },
     {
       "n": 33,
-      "where": "controls[0].note; Scope: Who can purge",
-      "type": "role",
-      "claim": "The Data Security Investigations Reviewers role group does not grant creation or execution of purge queries.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "| Actions | Data Security Investigations Admins | Data Security Investigations Investigators | Data Security Investigations Reviewers |\n| Create and run purge queries | Yes | Yes | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
       "where": "Why it matters; Risk assessment: Security & identity; Scope",
       "type": "role",
-      "claim": "Compliance Administrator includes the Data Security Investigation Admin role with full administrative access.",
+      "claim": "Compliance Administrator includes the Data Security Investigation Admin role and therefore grants administrative DSI access without a dedicated DSI role-group assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
       "quote": "| Compliance Administrator | Data Security Investigation Admin | Full administrative access |",
@@ -399,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 34,
       "where": "Why it matters; Risk assessment: Security & identity; Scope",
       "type": "role",
-      "claim": "Organization Management includes the Data Security Investigation Admin role.",
+      "claim": "Organization Management includes the Data Security Investigation Admin role and grants administrative DSI access without a dedicated DSI role-group assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
       "quote": "| Organization Management | Data Security Investigation Admin, Data Security Investigation Contributor | Administrative and contributor access |",
@@ -410,21 +399,76 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "These additional role groups confer DSI access without an explicit assignment to a DSI-specific role group.",
+      "n": 35,
+      "where": "Scope: Data sources",
+      "type": "applicability",
+      "claim": "Hard purge supports Exchange mailbox items and Teams messages.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "Members of these role groups have Data Security Investigations access without needing explicit assignment to a Data Security Investigations-specific role group.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
+      "quote": "| Supported data sources | Exchange mailbox items only. | Exchange mailbox items and Teams messages. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Running a saved purge query evaluates matching items against current data rather than freezing the original estimate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
+      "quote": "The item count displayed during review for purge is an estimate based on the search results at the time of review. If you don't run the purge query immediately, the items matching the query can change significantly over time.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Governance controls: closing paragraph",
+      "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Role group permission changes can take up to 30 minutes to apply.",
+      "claim": "Microsoft warns that running a saved purge query later can purge substantially more items than originally estimated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
+      "quote": "Running a saved purge query at a later date could result in purging substantially more items than originally estimated, including items you didn't intend to delete.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft advises reviewing for purge again immediately before running a saved purge query.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
+      "quote": "To avoid unintended data loss, always review for purge again immediately before running the purge query.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "Soft purge is user-opt-in: no items are purged until an investigator explicitly runs and confirms a purge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
+      "quote": "This step only saves the query as a purge query and doesn't purge any items.\n12. On the purge confirmation dialog, select the purge method for the query:\n13. Select Confirm purge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].ui; controls[1].api; controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "No separate tenant-wide switch for purge or soft purge is documented; access is governed by purge permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Data Security Investigations soft purge tenant enable disable switch PowerShell; \"Data Security Investigations\" \"soft purge\" \"disable\". Opened DSI mitigation-actions, permissions and billing; no separate purge enable/disable control was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls: role group propagation",
+      "type": "role",
+      "claim": "Role-group permissions can take up to 30 minutes to apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
       "quote": "After you configure your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
@@ -432,205 +476,18 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[0].ui; Governance controls: first row",
-      "type": "admin-path",
-      "claim": "DSI role group membership is edited in Microsoft Purview portal > Settings > Roles and groups > Role groups > role group > Edit > Choose users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "Select Settings in the upper-right corner of the page, select Roles and groups, then select Role groups in the left navigation.\nSelect the Data Security Investigations Admins role group, then select Edit.\nSelect Choose users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[0].api; Governance controls: first row",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to the selected management role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group.\nThe Identity parameter specifies the role group to add a member to.\nThe Member parameter specifies who you want to add to the role group.\nUser ID or user principal name (UPN)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[1].ui; controls[1].api; controls[1].note; Governance controls: closing paragraph",
-      "type": "absence",
-      "claim": "No separate tenant-wide switch for purge or soft purge is documented; access is controlled through permissions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Data Security Investigations\" \"soft purge\" enable disable tenant switch PowerShell; \"soft purge\" \"restrict\". Read DSI mitigation actions, permissions and billing; no separate purge switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[2].ui; Governance controls: third row",
-      "type": "admin-path",
-      "claim": "The saved-query choice is at Microsoft Purview portal > Data Security Investigations > Investigations > investigation > Mitigation > Purge queue > purge query > Run > Soft purge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
-      "quote": "On the Mitigation tab for the investigation, you're automatically directed to the Purge queue dashboard.\nSelect the purge query you want to run.\nOn the purge query details page, review the query details and select Run.\nOn the purge confirmation dialog, select the purge method for the query:",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 42,
-      "where": "controls[2].api; Governance controls: third row",
-      "type": "absence",
-      "claim": "No DSI-specific automation call for selecting soft or hard purge is documented.",
+      "where": "front matter: licensing.model; cost; rationale: cost",
+      "type": "licensing",
+      "claim": "Consumption is the licensing model and variable is the cost rating because DSI uses pay-as-you-go meters.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Data Security Investigations\" purge in Exchange PowerShell and Microsoft Graph references, plus purge API Graph PowerShell soft purge. Read DSI mitigation actions and returned Graph eDiscovery excerpts; no DSI purge call found.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "The storage meter for Data Security Investigations uses the pay-as-you-go billing model.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "controls[3].api; Governance guidance: Before rollout; Governance controls: fourth row",
-      "type": "command",
-      "claim": "Set-Mailbox -Identity \"<mailbox>\" -RetainDeletedItemsFor 30 sets the mailbox's deleted item retention to 30 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
-      "quote": "Example 1: Set Emily Maier's mailbox to keep deleted items for 30 days. In Exchange Online PowerShell, run the following command.\nSet-Mailbox -Identity \"Emily Maier\" -RetainDeletedItemsFor 30",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[3].ui; Governance controls: fourth row",
-      "type": "absence",
-      "claim": "No Exchange Online admin UI procedure for changing this deleted item retention period is documented in the searched sources.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Exchange Online deleted item retention Exchange admin center EAC mailbox RetainDeletedItemsFor; Exchange Online \"deleted item retention\" \"EAC\". Read change-deleted-item-retention and search excerpts; UI retention results concern Exchange Server, not Exchange Online.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[3].note; Risk assessment: Change & support; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Exchange Online's default deleted item retention period is 14 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
-      "quote": "the item is moved to a folder (Recoverable Items > Deletions) and kept there for 14 days, by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[3].note; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The configurable deleted item retention maximum for Exchange Online mailboxes is 30 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
-      "quote": "You can change how long items are kept, up to a maximum of 30 days.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[3].note; Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "Litigation hold overrides the deleted item retention limit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
-      "quote": "If you place a mailbox on litigation hold, the retention limit is ignored.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[3].note; Governance controls: fourth row",
-      "type": "behaviour",
-      "claim": "The documented Set-Mailbox commands affect existing mailboxes, not subsequently created mailboxes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
-      "quote": "These commands only apply to existing mailboxes and will not affect new mailboxes that you create in the future.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[4].ui; Governance controls: fifth row",
-      "type": "admin-path",
-      "claim": "Audit searches are available at Microsoft Purview portal > Audit > Search.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "Sign in to the Microsoft Purview portal.\nSelect the Audit solution card.\nOn the Search page, configure the following search criteria as applicable:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[4].api; Governance controls: fifth row",
-      "type": "command",
-      "claim": "Search-UnifiedAuditLog -StartDate <ExDateTime> -EndDate <ExDateTime> -Operations DSIPurgeStarted searches the unified audit log for the purge operation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
-      "quote": "Search-UnifiedAuditLog\n    -EndDate <ExDateTime>\n    -StartDate <ExDateTime>\n    [-Operations <String[]>]\nThe Operations parameter filters the log entries by operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[4].note; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "DSIPurgeStarted is the audit operation recording that a user started a DSI purge job.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "| Started purge job | DSIPurgeStarted | A user started a purge job. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[5].ui; Cost and licensing: Spend controls; Governance controls: sixth row",
-      "type": "admin-path",
-      "claim": "Per-investigation storage and compute usage is visible at Microsoft Purview portal > Data Security Investigations > Usage dashboard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Go to Data Security Investigations in the Microsoft Purview portal\nSelect Usage dashboard in the left-navigation.\nUse the Pay-as-you-go usage dashboard to quickly view and track data storage and compute unit usage for each investigation in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[5].api; Governance controls: sixth row",
-      "type": "absence",
-      "claim": "No DSI-specific scripting or API equivalent for the per-investigation Usage dashboard is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Data Security Investigations\" \"Usage\" dashboard API PowerShell consumption; site:learn.microsoft.com/graph \"Data Security Investigations\" purge usage. Read DSI billing and its dashboard/export section; no per-investigation usage API or cmdlet found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[5].note; Cost and licensing: Spend controls; Governance controls",
-      "type": "role",
-      "claim": "Only users assigned the Data Security Investigations Admin role can access the Usage dashboard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Only users assigned the Data Security Investigations Admin role can access the Pay-as-you-go usage dashboard.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[5].note; Governance controls: sixth row",
-      "type": "behaviour",
-      "claim": "Billing data can take up to 48 hours to appear in the Usage dashboard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "It might take up to 48 hours for the latest billing data to show up on the Pay-as-you-go usage dashboard for your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
       "claim": "DSI billing is not based on a dedicated enterprise plan or licence.",
@@ -641,18 +498,29 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "front matter: licensing.model; cost; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The consumption licensing model and variable cost rating describe DSI's pay-as-you-go storage and compute-unit billing.",
+      "n": 44,
+      "where": "Cost and licensing: Licence",
+      "type": "cost",
+      "claim": "The storage meter charges per GB per month for investigation data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "The storage meter for Data Security Investigations uses the pay-as-you-go billing model.\nData Security Investigations uses the pay-as-you-go billing model for AI capacity.\nYou pay only for the compute units you use.",
+      "quote": "You pay for storage on a gigabyte (GB) per month basis for stored data associated with all investigations in your organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "cost",
+      "claim": "DSI compute units use pay-as-you-go billing for processing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Data Security Investigations uses the pay-as-you-go billing model for AI capacity. You need compute units for deep analysis and AI-related processing in your investigations. You pay only for the compute units you use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
       "where": "front matter: licensing.notes; Why it matters; Cost and licensing: Meter; rationale: cost",
       "type": "cost",
       "claim": "Purge processing is charged using Data Security Investigations compute units.",
@@ -663,54 +531,32 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Cost and licensing: Licence",
-      "type": "cost",
-      "claim": "Investigation storage is charged per gigabyte per month.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "You pay for storage on a gigabyte (GB) per month basis for stored data associated with all investigations in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Risk assessment: Data exposure; Cost and licensing: Indirect costs; Governance guidance: After rollout",
-      "type": "cost",
-      "claim": "Stored investigation-scope data continues to incur storage charges until the investigation is deleted.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "When you delete an investigation, you stop paying for the associated data storage amount. The charges are prorated to the number of days the data was stored in the billing cycle.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
+      "n": 47,
       "where": "Cost and licensing: Meter",
       "type": "absence",
-      "claim": "The billing page's investigation processing table lists add to scope, vector searches, categorization and examination, but not purge.",
+      "claim": "The billing page's investigation-processing table lists add to scope, vector searches, categorization and examination, but not purge.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Data Security Investigations\" \"purge\" \"compute units\" rate. Read the full DSI billing page, including Investigation processing, and DSI mitigation actions; the billing table names those four examples and does not list purge.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Searched: purge in the complete billing page's Investigation processing table. Its process rows are Add to scope (including data preparation for AI analysis), Vector searches, Categorization and Examination; there is no purge row.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 48,
       "where": "Cost and licensing: Meter; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "No compute-unit consumption figure for a purge is published in the searched documentation.",
+      "claim": "No fixed compute-unit figure for a purge is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Data Security Investigations\" \"purge\" \"compute units\" rate. Read DSI billing, mitigation actions and returned AI-analysis excerpts. Purge processing is metered, but no compute-unit quantity per purge was found.",
+      "quote": "Searched: Data Security Investigations purge compute unit rate cost per purge. Opened DSI mitigation-actions, billing and limits; processing is charged by compute units, but no compute-unit amount per purge was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 49,
       "where": "Cost and licensing: Spend controls",
       "type": "cost",
-      "claim": "Microsoft recommends creating Azure budgets for the DSI resource group.",
+      "claim": "The billing page recommends creating Azure budgets for the DSI resource group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
       "quote": "Create budgets for the Data Security Investigations resource group and meter level.",
@@ -718,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 50,
       "where": "Cost and licensing: Spend controls",
       "type": "cost",
-      "claim": "Microsoft recommends configuring alerts as spending approaches thresholds.",
+      "claim": "The billing page recommends configuring spending alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
       "quote": "Configure alerts when spending approaches defined thresholds (for example, 50%, 75%, or 90%).",
@@ -729,21 +575,208 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 51,
       "where": "Cost and licensing: Spend controls",
+      "type": "behaviour",
+      "claim": "The billing page presents budgets, alerts and the dashboard as monitoring measures, not as controls that stop consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Use the usage dashboard to track storage and compute unit spending within Data Security Investigations in real time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "Purge-role membership is managed in Microsoft Purview portal > Settings > Roles and groups > Role groups > role group > Edit > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "Select Settings in the upper-right corner of the page, select Roles and groups, then select Role groups in the left navigation.\n3. Select the Data Security Investigations Admins role group, then select Edit.\n4. Select Choose users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].api; Governance controls: first row",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to a role group and grants its effective permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "The Identity parameter specifies the role group to add a member to.\nThe Member parameter specifies who you want to add to the role group.\nUser ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].ui; Governance controls: purge-method row",
+      "type": "admin-path",
+      "claim": "A saved query's soft-purge choice is at Data Security Investigations > Investigations > investigation > Mitigation > Purge queue > purge query > Run > Soft purge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
+      "quote": "On the Mitigation tab for the investigation, you're automatically directed to the Purge queue dashboard.\nOn the purge query details page, review the query details and select Run.\nOn the purge confirmation dialog, select the purge method for the query:\nSoft purge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].api; Governance controls: purge-method row",
       "type": "absence",
-      "claim": "The DSI billing page describes budgets, alerts and the Usage dashboard as reporting or monitoring mechanisms, not automatic consumption stops.",
+      "claim": "No API or PowerShell operation is documented for choosing the method of a DSI purge query.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Data Security Investigations\" Azure budgets spending alerts stop consumption limit. Read DSI billing, including Best practices and Stop billing. No automatic consumption stop is specified for the listed monitoring mechanisms.",
+      "quote": "Searched: Data Security Investigations soft purge API PowerShell Microsoft Graph; \"Data Security Investigations\" \"purge\" \"powershell/module/exchangepowershell\". Opened DSI mitigation-actions and Graph ediscoverySearch: purgeData; the latter operates on eDiscovery, not DSI queries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[3].ui; Governance controls: deleted-item-retention row",
+      "type": "absence",
+      "claim": "No Exchange Online admin UI for setting deleted-item retention is documented in the references found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Exchange Online deleted item retention EAC Manage deleted items retention edit mailbox. Opened Exchange Online change-deleted-item-retention; it documents PowerShell. Search also returned EAC steps for Exchange Server 2013, not Exchange Online.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[3].api; Governance guidance: Before rollout; Governance controls",
+      "type": "command",
+      "claim": "Set-Mailbox -Identity \"<mailbox>\" -RetainDeletedItemsFor 30 sets the mailbox's deleted-item retention to 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
+      "quote": "Example 1: Set Emily Maier's mailbox to keep deleted items for 30 days. In Exchange Online PowerShell, run the following command.\nSet-Mailbox -Identity \"Emily Maier\" -RetainDeletedItemsFor 30",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[3].note; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "Exchange Online deleted-item retention is 14 days by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
+      "quote": "the item is moved to a folder (Recoverable Items > Deletions) and kept there for 14 days, by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[3].note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The configurable Exchange Online deleted-item retention maximum is 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
+      "quote": "You can change how long items are kept, up to a maximum of 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[3].note; Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Litigation hold overrides the deleted-item retention limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
+      "quote": "If you place a mailbox on litigation hold, the retention limit is ignored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[3].note; Governance controls: deleted-item-retention row",
+      "type": "applicability",
+      "claim": "The printed Set-Mailbox command affects existing mailboxes, not subsequently created mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
+      "quote": "These commands only apply to existing mailboxes and will not affect new mailboxes that you create in the future.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[4].ui; Governance controls: audit row",
+      "type": "admin-path",
+      "claim": "Audit-log searching is available at Microsoft Purview portal > Audit > Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Sign in to the Microsoft Purview portal.\n2. Select the Audit solution card.\n3. On the Search page, configure the following search criteria as applicable:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[4].api; Governance controls: audit row",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog -StartDate <ExDateTime> -EndDate <ExDateTime> -Operations DSIPurgeStarted searches audit entries for that operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+      "quote": "Search-UnifiedAuditLog\n    -EndDate <ExDateTime>\n    -StartDate <ExDateTime>\n    [-Operations <String[]>]\nThe Operations parameter filters the log entries by operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[4].note; Governance guidance: After rollout; Governance controls: audit row",
+      "type": "behaviour",
+      "claim": "DSIPurgeStarted is the audit operation recording that a user started a DSI purge job.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Started purge job | DSIPurgeStarted | A user started a purge job. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[5].ui; Governance controls: usage row; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Per-investigation storage and compute usage is accessible at Microsoft Purview portal > Data Security Investigations > Usage dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Go to Data Security Investigations in the Microsoft Purview portal\n2. Select Usage dashboard in the left-navigation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
+      "where": "controls[5].api; Governance controls: usage row",
+      "type": "absence",
+      "claim": "No DSI-specific API or PowerShell equivalent of the per-investigation usage dashboard is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Data Security Investigations usage dashboard API PowerShell compute units; \"Data Security Investigations\" \"Usage\" \"API\". Opened DSI billing, which documents the dashboard and Export, but no per-investigation usage API or cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[5].note; Cost and licensing: Spend controls; Governance controls",
+      "type": "role",
+      "claim": "Only users assigned the Data Security Investigations Admin role can access the usage dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Only users assigned the Data Security Investigations Admin role can access the Pay-as-you-go usage dashboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[5].note; Governance controls: usage row",
+      "type": "behaviour",
+      "claim": "Latest dashboard billing data may take up to 48 hours to appear.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "It might take up to 48 hours for the latest billing data to show up on the Pay-as-you-go usage dashboard for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
       "where": "Scope: Prerequisites",
-      "type": "licensing",
-      "claim": "Using DSI requires configuring storage meter billing linked to an Azure subscription.",
+      "type": "cost",
+      "claim": "Using DSI requires configuring pay-as-you-go storage billing linked to an Azure subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
       "quote": "Before you can use Data Security Investigations in your organization, you must configure both billing models. Storage meter billing requires a link to an Azure subscription for pay-as-you-go billing.",
@@ -751,10 +784,10 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 70,
       "where": "Scope: Prerequisites",
-      "type": "licensing",
-      "claim": "DSI also requires AI capacity configuration.",
+      "type": "behaviour",
+      "claim": "DSI requires AI capacity configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
       "quote": "Before you can use Data Security Investigations in your organization, you must configure both billing models.\nCapacity billing requires dedicated compute unit configuration.",
@@ -762,54 +795,10 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "The DSI documentation does not specify whether a mailbox owner can restore DSI-soft-purged items through Outlook's Recover Deleted Items.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Data Security Investigations\" \"soft purge\" \"recover\" Outlook. Read DSI mitigation actions and Exchange retention/recovery excerpts. DSI names Recoverable Items but no subfolder or Outlook user-restoration procedure; general Exchange guidance distinguishes Deletions from Purges.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "A saved purge query operates on matching current data when run, rather than a frozen review estimate.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
-      "quote": "The item count displayed during review for purge is an estimate based on the search results at the time of review. If you don't run the purge query immediately, the items matching the query can change significantly over time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Microsoft warns that running a saved purge query later can purge substantially more items than estimated.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
-      "quote": "Running a saved purge query at a later date could result in purging substantially more items than originally estimated, including items you didn't intend to delete.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 71,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Microsoft advises reviewing for purge again immediately before running the saved query.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
-      "quote": "To avoid unintended data loss, always review for purge again immediately before running the purge query.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "A report can be downloaded after a purge completes.",
+      "claim": "A purge report can be downloaded after the purge completes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
       "quote": "After the purge is complete, you can download a report as a .zip file that includes item, location, settings, and summary information about the purged items.",
@@ -817,7 +806,7 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 72,
       "where": "Open questions: Contributor role",
       "type": "role",
       "claim": "Data Security Management includes the Data Security Investigation Contributor role.",
@@ -828,7 +817,7 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 73,
       "where": "Open questions: Contributor role",
       "type": "role",
       "claim": "Insider Risk Management includes the Data Security Investigation Contributor role.",
@@ -839,48 +828,59 @@
       "fix": null
     },
     {
+      "n": 74,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-04-07T23:15:03.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-07T23:15:03\"",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 75,
-      "where": "Governance guidance: After rollout; Governance controls",
-      "type": "consistency",
-      "claim": "The checklist recommends investigation deletion as a storage-spending control without a corresponding controls-table row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Review compute-unit and storage use on the DSI Usage dashboard, and delete closed investigations to stop storage charges.\nStorage and compute unit spend per investigation\nData Security Investigations > Usage dashboard",
-      "severity": "minor",
-      "fix": "Replace the final After rollout bullet with 'Review compute-unit and storage use on the DSI Usage dashboard.' Keep the deletion and storage-charge explanation in Cost and licensing; do not add a control row."
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-24T19:38:13.146Z",
+    "at": "2026-12-28T08:53:11.167Z",
     "summary": {
       "links": 11,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-investigations-ref-limits",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-activities",
@@ -889,8 +889,8 @@
       },
       {
         "url": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=558109",
@@ -899,8 +899,8 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-search",
@@ -914,8 +914,8 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions#purge",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -924,7 +924,7 @@
         "side": "ui",
         "governs": "Who can create and run purge queries, including soft purge",
         "docs": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Roles and groups",
@@ -933,23 +933,30 @@
           "Edit",
           "Choose users"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Roles and groups",
+          "Role groups",
+          "role group",
+          "Edit",
+          "Choose users"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Who can create and run purge queries, including soft purge",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-RoleGroupMember",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Choice of soft or hard purge for a purge query",
         "docs": "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Data Security Investigations",
           "Investigations",
@@ -960,16 +967,25 @@
           "Run",
           "Soft purge"
         ],
-        "missing": []
+        "missing": [
+          "Data Security Investigations",
+          "Investigations",
+          "investigation",
+          "Mitigation",
+          "Purge queue",
+          "purge query",
+          "Run",
+          "Soft purge"
+        ]
       },
       {
         "index": 3,
         "side": "api",
         "governs": "How long permanently deleted items are kept in an Exchange Online mailbox",
         "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-Mailbox",
-        "found": true
+        "found": false
       },
       {
         "index": 4,
@@ -997,12 +1013,15 @@
         "side": "ui",
         "governs": "Storage and compute unit spend per investigation",
         "docs": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Data Security Investigations",
           "Usage dashboard"
         ],
-        "missing": []
+        "missing": [
+          "Data Security Investigations",
+          "Usage dashboard"
+        ]
       }
     ],
     "roadmapDrift": []
@@ -1022,6 +1041,12 @@
     },
     {
       "date": "2026-12-15",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-24",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

@@ -111,10 +111,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -215,8 +217,8 @@ cost: Low. The only cost the sources show is admin time to read the report and a
 impact: Low. Teams, security and compliance administrators notice it; Microsoft's notice describes nothing new for meeting organisers or participants.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing / record: No admin action is required. | Found: No immediate action is required. The new reporting and audit capabilities will become available as part of the rollout. However, we recommend that Teams administrators: | Fix: In the summary, replace 'No admin action is required' with 'No immediate admin action is required', preserving the notice's qualification and the preparation recommendations already given in the body.
+- [supported, minor] summary; What's changing / record: No admin action is required. | Found: No immediate action is required. The new reporting and audit capabilities will become available as part of the rollout. However, we recommend that Teams administrators: | Fix: In the summary, replace 'No admin action is required' with 'No immediate admin action is required'. The body already preserves this qualification and the preparation recommendations.
 -->

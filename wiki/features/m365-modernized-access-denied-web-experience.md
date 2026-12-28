@@ -114,15 +114,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2026-12-28"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -224,9 +226,9 @@ cost: Low. The OneDrive service description lists sharing and collaboration feat
 impact: Medium. The roadmap describes a visual refresh of the web experience for requesting access to files, sites and meeting recordings. Site and OneDrive owners may need to handle more requests.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; Scope: Roles today; Governance guidance: At rollout / role: Only site admins or members of the site's Owners group can process requests in the Access Requests list. | Found: These issues occur because the affected users are not site admins (previously called site collection administrators) or members of the Owners group for the site. Only users with these specific permissions can process requests to the Access Requests list. | Fix: Keep the cited troubleshooting statement and add: "Microsoft's Set up and manage access requests article also lists SharePoint administrators in Microsoft 365 among users permitted to use the Access Requests page." Cite and add to sources https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3. | Source: https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/request-approval-failed
-- [supported, minor] controls[1].note; Governance controls / role: Site owners can configure the site's access-request feature inside the site. | Found: As a site owner, you can configure the feature to send you mail when someone requests access to a site. | Fix: Add https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3 to sources and cite it for the statement that site owners configure access requests. | Source: https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3
+- [supported, minor] Risk assessment: Data exposure; Scope: Roles today; Governance guidance: At rollout / role: Only site admins or members of the site's Owners group can process requests in the Access Requests list. | Found: These issues occur because the affected users are not site admins (previously called site collection administrators) or members of the Owners group for the site. Only users with these specific permissions can process requests to the Access Requests list. | Fix: Keep the cited troubleshooting statement and add: "Microsoft's Set up and manage access requests guide also lists SharePoint administrators in Microsoft 365 among users permitted to use the Access Requests page." Cite and add to sources https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3. | Source: https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/request-approval-failed
+- [supported, minor] controls[1].note; Governance controls: site owners / role: Site owners can configure site access requests inside the site. | Found: As a site owner, you can configure the feature to send you mail when someone requests access to a site. | Fix: Cite and add to sources https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3 for the site-owner configuration statement. Qualify Scope: Roles today as: "Microsoft's troubleshooting article requires a site collection administrator to enable access requests; its support guide also documents site owners configuring them." | Source: https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3
 -->

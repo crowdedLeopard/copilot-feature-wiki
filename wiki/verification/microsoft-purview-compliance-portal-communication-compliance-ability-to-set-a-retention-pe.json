@@ -3,7 +3,7 @@
   "roadmapId": 68688,
   "title": "Microsoft Purview Communication Compliance: set how long policy matches are retained",
   "status": "verified",
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "version": 5,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 60,
-    "confirmed": 60,
+    "claims": 66,
+    "confirmed": 66,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its roadmap dates, portal controls, licensing and preservation behaviour are supported. It correctly distinguishes the planned roadmap change from the setting already documented on Learn, and identifies the unresolved automation and documentation gaps.",
+  "summary": "The briefing accurately separates the planned roadmap change from the preservation controls already documented by Microsoft. The controls, licensing, retention behaviour and audit activities are supported, and the briefing explicitly reports the conflicting dates and retention descriptions in Microsoft's documentation.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "summary; What's changing; title",
       "type": "record",
-      "claim": "Roadmap item 68688 introduces the ability to define how long content captured by a Communication Compliance policy is retained.",
+      "claim": "The roadmap plans the ability to define how long content captured by a Communication Compliance policy is retained.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Introducing the ability to define how long content captured by a Communication Compliance policy is retained.",
@@ -61,10 +61,10 @@
       "n": 4,
       "where": "front matter: targetDate; What's changing; Why it matters; Scope",
       "type": "record",
-      "claim": "The roadmap release target is February CY2027, not a commitment.",
+      "claim": "The roadmap target is February CY2027, presented as a target rather than a commitment.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"February CY2027\", \"status\": \"In development\"",
+      "quote": "\"targetDate\": \"February CY2027\"",
       "severity": null,
       "fix": null
     },
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview as release phases.",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -105,10 +105,10 @@
       "n": 8,
       "where": "front matter: defaultState; Why it matters; Open questions; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft has not stated the arrival default or changes to existing policies for roadmap item 68688 specifically.",
+      "claim": "Microsoft has not stated what roadmap item 68688 does on arrival, including its effect on existing policies.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '68688 retention policy default rollout Communication Compliance'; read the roadmap record and Learn investigate/remediate and policies pages. The documented 2025 default is not explicitly attributed to item 68688.",
+      "quote": "Searched: '\"68688\" retention default existing policies' and '\"Policy Match Preservation\"'; read roadmap record and investigate/remediate page. No item-specific default or migration behaviour was stated.",
       "severity": null,
       "fix": null
     },
@@ -116,18 +116,18 @@
       "n": 9,
       "where": "What's changing; controls[0].note; Open questions",
       "type": "absence",
-      "claim": "Neither source explicitly identifies roadmap item 68688 as the already documented Policy Match Preservation setting or a further change to it.",
+      "claim": "The sources do not establish whether item 68688 is the existing Policy Match Preservation setting or a further change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '68688 retention policy default rollout Communication Compliance'; read the roadmap record and Learn investigate/remediate page. Neither explicitly links item 68688 to the named 2025 setting.",
+      "quote": "Searched: '\"68688\" retention default existing policies' and '\"Policy Match Preservation\"'; read roadmap record and investigate/remediate page. Neither connects the numbered item to the existing setting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing; Scope; Governance controls",
+      "where": "summary; What's changing; Why it matters; Scope",
       "type": "behaviour",
-      "claim": "Learn documents Policy Match Preservation as a setting governing how long Communication Compliance policy matches are saved.",
+      "claim": "Learn already documents Policy Match Preservation as an available Communication Compliance portal control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "Starting June 1, 2025, you can use the **Policy Match Preservation** setting to specify how long to save policy matches in Communication Compliance.",
@@ -138,7 +138,7 @@
       "n": 11,
       "where": "What's changing; Why it matters; Risk assessment; rationale: impact",
       "type": "behaviour",
-      "claim": "When a policy finds a matching message, Communication Compliance stores a copy rather than the original.",
+      "claim": "Communication Compliance stores a copy, not the original, when a message matches a policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "When a Communication Compliance policy finds a message that matches the policy, the solution stores a *copy* of the message (not the original message).",
@@ -147,9 +147,9 @@
     },
     {
       "n": 12,
-      "where": "What's changing; Open questions",
+      "where": "What's changing",
       "type": "date",
-      "claim": "Learn says the preservation setting can be used starting June 1, 2025.",
+      "claim": "Learn says the setting can be used starting June 1, 2025.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "Starting June 1, 2025, you can use the **Policy Match Preservation** setting to specify how long to save policy matches in Communication Compliance.",
@@ -158,9 +158,9 @@
     },
     {
       "n": 13,
-      "where": "What's changing; Why it matters; controls[0].note; Risk assessment",
+      "where": "What's changing; controls[0].note",
       "type": "behaviour",
-      "claim": "The documented preservation options are 1 month, 6 months, 1 year and 7 years.",
+      "claim": "One month is an available preservation period.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "You can choose **1 month**, **6 months**, **1 year**, or **7 years**.",
@@ -169,9 +169,42 @@
     },
     {
       "n": 14,
+      "where": "What's changing; controls[0].note",
+      "type": "behaviour",
+      "claim": "Six months is an available preservation period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
+      "quote": "You can choose **1 month**, **6 months**, **1 year**, or **7 years**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; controls[0].note",
+      "type": "behaviour",
+      "claim": "One year is an available preservation period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
+      "quote": "You can choose **1 month**, **6 months**, **1 year**, or **7 years**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Why it matters; Risk assessment; controls[0].note",
+      "type": "behaviour",
+      "claim": "Seven years is the longest preservation option Learn lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
+      "quote": "You can choose **1 month**, **6 months**, **1 year**, or **7 years**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "summary; What's changing; Why it matters; controls[0].note; rationale: risk",
       "type": "default",
-      "claim": "Learn documents a 1-year default for the global Policy Match Preservation setting.",
+      "claim": "The documented global Policy Match Preservation default is one year.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "The default value is **1 year**.",
@@ -179,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 18,
       "where": "What's changing; Risk assessment; Governance guidance; Governance controls",
       "type": "behaviour",
-      "claim": "A preservation period selected within a policy takes precedence over the global setting.",
+      "claim": "A preservation period selected within a policy takes precedence over the global period.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "The preservation period you select within a policy takes precedence over the global **Policy Match Preservation** setting.",
@@ -190,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 19,
       "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "The system automatically deletes policy matches older than the selected preservation period.",
+      "claim": "The system automatically deletes policy matches older than the selected period.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "The system automatically deletes policy matches that are older than the selected time period.",
@@ -201,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 20,
       "where": "Risk assessment; rationale: risk",
       "type": "behaviour",
       "claim": "Deletion of expired policy matches is permanent.",
@@ -212,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 21,
       "where": "What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "Preservation-period deletion affects the Communication Compliance copies, not original messages in user shards.",
+      "claim": "Preservation expiry deletes the Communication Compliance copies, not original messages in user shards.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "Only the policy matches in Communication Compliance are deleted because they're copies of the original messages. This process doesn't delete original copies from user shards.",
@@ -223,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 22,
       "where": "What's changing; Risk assessment",
       "type": "applicability",
-      "claim": "Microsoft Purview Data Lifecycle Management can provide a retention policy for the original messages.",
+      "claim": "Learn points to Microsoft Purview Data Lifecycle Management for retention policies on the original messages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "You can use [Microsoft Purview Data Lifecycle Management](retention) to set up a retention policy for original messages.",
@@ -234,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The channel-signals page still describes message copies as retained for as long as a policy is in place, differing from the preservation-period description.",
+      "claim": "The channel-signals page still describes copies as retained for as long as a policy is in place, unlike the preservation-period description.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-channels",
       "quote": "Communication Compliance policies retain copies of messages used for analysis and investigation for as long as a policy is in place, even if users leave your organization and their mailboxes are deleted.",
@@ -245,21 +278,21 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 24,
       "where": "What's changing; Risk assessment; Open questions",
       "type": "date",
-      "claim": "The investigate/remediate page also says the global setting goes into effect on April 1, 2025, conflicting with its June 1 wording.",
+      "claim": "The investigate and remediate page gives both April 1, 2025 and June 1, 2025 as the global setting's effective date.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
-      "quote": "When the global **Policy Match Preservation** setting goes into effect on April 1, 2025:",
+      "quote": "On June 1, 2025, the new **Policy Match Preservation** setting goes into effect. ... When the global **Policy Match Preservation** setting goes into effect on April 1, 2025:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
+      "n": 25,
       "where": "Why it matters; Risk assessment; Governance controls",
       "type": "behaviour",
-      "claim": "Learn says subsequent changes to the global preservation period apply going forward.",
+      "claim": "Changes to the global preservation period apply going forward.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "If you change the time period in the setting after September 1, the preservation period applies going forward.",
@@ -267,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 26,
       "where": "Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "Previously stamped matches retain their earlier preservation period when the global period is subsequently changed.",
+      "claim": "Previously stamped policy matches retain their earlier preservation period when the global period changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "policy matches from September 1 and September 2 are preserved for 1 year, and policy matches starting on September 3 are preserved for 7 years.",
@@ -278,32 +311,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Why it matters; rationale: impact",
-      "type": "behaviour",
-      "claim": "Reviewers use policy matches to review flagged messages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
-      "quote": "From the **Policy details** page, you can review a summary of the activities, review, and act on policy matches on the **Pending** tab",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Messages in Communication Compliance can be escalated for investigation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
-      "quote": "**Escalate for investigation**: Use **Escalate for investigation** to create a new [eDiscovery (Premium) case](ediscovery-overview) for single or multiple messages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
+      "n": 27,
       "where": "Why it matters",
       "type": "record",
-      "claim": "The roadmap description names SEC and FINRA as examples of regulatory compliance violations Communication Compliance helps detect.",
+      "claim": "The roadmap gives SEC and FINRA as examples of regulations Communication Compliance helps detect violations of.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Purview Communication Compliance provides the tools to help organizations detect regulatory compliance violations (e.g. SEC or FINRA)",
@@ -311,43 +322,76 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Flagged messages can contain sensitive or confidential information.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "such as sensitive or confidential information, harassing or threatening language, and sharing of adult content.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 28,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Communication Compliance is included in Microsoft 365 E5/A5/G5, Microsoft Purview Suite and Office 365 E5/A5/G5.",
+      "where": "Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Policy matches are messages that reviewers examine.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management | Office 365 E5/A5/G5; Communication Compliance | Included | Included | Included | Included",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
+      "quote": "From the **Policy details** page, you can review a summary of the activities, review, and act on policy matches on the **Pending** tab",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The preservation-setting pages publish no separate licence specific to this setting.",
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Policy-match messages can be escalated for investigation.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Policy Match Preservation Communication Compliance licensing price meter'; read investigate/remediate, policies, configure and the Purview service description. No separate preservation-setting licence was documented.",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
+      "quote": "**Escalate for investigation**: Use **Escalate for investigation** to create a new [eDiscovery (Premium) case](ediscovery-overview) for single or multiple messages.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "Included is the licensing model for this setting inside the named licensed Communication Compliance product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Communication Compliance | Included | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description lists Communication Compliance as included in Microsoft 365 E5/A5/G5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management ... | Communication Compliance | Included | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists Communication Compliance as included in Microsoft Purview Suite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management ... | Communication Compliance | Included | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description lists Communication Compliance as included in Office 365 E5/A5/G5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Office 365 E5/A5/G5 ... | Communication Compliance | Included | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "cost",
-      "claim": "Detecting inappropriate or risky interactions for non-Microsoft 365 AI data requires pay-as-you-go billing to be enabled.",
+      "claim": "Detecting inappropriate or risky non-Microsoft 365 AI interactions requires enabling pay-as-you-go billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
       "quote": "Additionally, to detect inappropriate or risky interactions for non-Microsoft 365 AI data, you need to enable [pay-as-you-go billing](/en-us/purview/purview-billing-models) in your organization.",
@@ -355,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 35,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "There are no pay-as-you-go billing requirements or charges for detecting inappropriate or risky interactions in Microsoft 365 Copilot data.",
+      "claim": "Learn states there are no pay-as-you-go requirements or charges for detecting inappropriate or risky Microsoft 365 Copilot interactions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
       "quote": "There aren't any pay-as-you-go billing requirements or charges for Microsoft 365 detecting inappropriate or risky interaction for Microsoft 365 Copilot data.",
@@ -366,18 +410,29 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to Policy Match Preservation is published in the setting documentation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Policy Match Preservation\" licensing pricing meter API global PowerShell' and '\"Policy Match Preservation\"'; read investigate/remediate, policies, Get started and Purview service description. No setting-specific licence stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
       "claim": "The pages describing Policy Match Preservation publish no separate meter for the setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Policy Match Preservation Communication Compliance licensing price meter'; read investigate/remediate, policies, configure and the service description. Billing for AI detection is documented, but no separate preservation-setting meter.",
+      "quote": "Searched: '\"Policy Match Preservation\" licensing pricing meter API global PowerShell' and '\"Policy Match Preservation\"'; read investigate/remediate, policies, Get started and Purview service description. No preservation-setting meter stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 38,
       "where": "Cost and licensing",
       "type": "behaviour",
       "claim": "Policy matches are stored in a scoped mailbox for each policy.",
@@ -388,7 +443,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 39,
       "where": "Cost and licensing",
       "type": "behaviour",
       "claim": "The documented current scoped-mailbox storage limit is 100 GB.",
@@ -399,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 40,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "The documented current scoped-mailbox message limit is 1 million messages.",
+      "claim": "The documented current scoped-mailbox message limit is 1 million.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-reports-audits",
       "quote": "make sure you aren't approaching the current 100-GB storage size or 1 million message limit.",
@@ -410,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 41,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "The system does not capture policy matches when the scoped mailbox reaches its limit.",
+      "claim": "The system stops capturing policy matches when the mailbox limit is reached.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-reports-audits",
       "quote": "If you reach the mailbox limit, the system doesn't capture policy matches and you need to create a new policy (with the same settings) to continue to capture matches for the same activities.",
@@ -421,186 +476,164 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Security & identity; Scope: Roles",
-      "type": "role",
-      "claim": "The Communication Compliance role group can configure policies and settings, subject to administrative-unit restrictions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "| Configure policies and settings | Yes | Yes | No | No | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Security & identity; Scope: Roles; Governance guidance; rationale: impact",
-      "type": "role",
-      "claim": "The Communication Compliance Admins role group can configure policies and settings, subject to administrative-unit restrictions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "| Actions | Communication Compliance | Communication Compliance Admins | Communication Compliance Analysts | Communication Compliance Investigators | Communication Compliance Viewers |; | Configure policies and settings | Yes | Yes | No | No | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[2].note; Risk assessment; Scope; Governance guidance",
-      "type": "role",
-      "claim": "Administrative-unit-scoped members can configure policies only within their assigned scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "Scoped, in the following table, means that the admin actions for that role are limited by their assigned admin unit. | Configure policies | Scoped | Scoped | No | No | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[2].note; Risk assessment; Scope; Governance guidance",
-      "type": "role",
-      "claim": "Administrative-unit-scoped members cannot configure global settings; the global period needs an unrestricted administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "| Configure settings (including notice templates) | No | No | No | No | No |; Members who aren't assigned administrative units are unrestricted administrators and have access to all settings, policies, and user data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "Microsoft Entra Global Administrator has the same solution permissions as the Communication Compliance Admins role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "Members of the following roles have the same solution permissions included with the Communication Compliance Admins role group: - Microsoft Entra ID Global Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 42,
-      "where": "Scope: Roles",
+      "where": "Risk assessment; Scope; Governance guidance",
       "type": "role",
-      "claim": "Microsoft Entra Compliance Administrator has the same solution permissions as the Communication Compliance Admins role group.",
+      "claim": "The Communication Compliance role group can configure policies and settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "Members of the following roles have the same solution permissions included with the Communication Compliance Admins role group: - Microsoft Entra ID Compliance Administrator",
+      "quote": "| Actions | Communication Compliance | Communication Compliance Admins | Communication Compliance Analysts | Communication Compliance Investigators | Communication Compliance Viewers | ... | Configure policies and settings | Yes | Yes | No | No | No |",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "Scope: Roles",
+      "where": "Risk assessment; Scope; Governance guidance; rationale: impact",
       "type": "role",
-      "claim": "The Microsoft Purview portal Organization Management role group has the same solution permissions as Communication Compliance Admins.",
+      "claim": "The Communication Compliance Admins role group can configure policies and settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "Members of the following roles have the same solution permissions included with the Communication Compliance Admins role group: - Microsoft Purview portal Organization Management",
+      "quote": "| Actions | Communication Compliance | Communication Compliance Admins | Communication Compliance Analysts | Communication Compliance Investigators | Communication Compliance Viewers | ... | Configure policies and settings | Yes | Yes | No | No | No |",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Scope: Roles",
+      "where": "Scope",
       "type": "role",
-      "claim": "The Microsoft Purview portal Compliance Administrator role group has the same solution permissions as Communication Compliance Admins.",
+      "claim": "Microsoft Entra Global Administrator has the same solution permissions as Communication Compliance Admins.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "Members of the following roles have the same solution permissions included with the Communication Compliance Admins role group: - Microsoft Purview portal Compliance Administrator",
+      "quote": "Members of the following roles have the same solution permissions included with the *Communication Compliance Admins* role group: ... Microsoft Entra ID *Global Administrator*",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The global preservation control is at Microsoft Purview portal > Settings > Communication Compliance > Policy Match Preservation.",
+      "where": "Scope",
+      "type": "role",
+      "claim": "Microsoft Entra Compliance Administrator has the same solution permissions as Communication Compliance Admins.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
-      "quote": "Select the Settings button in the upper-right corner of the page, then select Communication Compliance to go to the Communication Compliance global settings. Select the Policy Match Preservation setting, then select a new time period.",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "Members of the following roles have the same solution permissions included with the *Communication Compliance Admins* role group: ... Microsoft Entra ID *Compliance Administrator*",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "controls[0].api; Governance controls table; Open questions",
-      "type": "absence",
-      "claim": "No automation operation is documented for changing the global Policy Match Preservation setting.",
+      "where": "Scope",
+      "type": "role",
+      "claim": "The Purview Organization Management role group has the same solution permissions as Communication Compliance Admins.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Communication Compliance global Policy Match Preservation PowerShell Graph API setting'; read investigate/remediate, policies and Set-SupervisoryReviewPolicyV2. The global setting has portal instructions, not a documented automation operation.",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "Members of the following roles have the same solution permissions included with the *Communication Compliance Admins* role group: ... Microsoft Purview portal *Organization Management*",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The policy control is at Microsoft Purview portal > Communication Compliance > Policies > policy > More actions > Edit > Name and describe your policy > Preserve policy matches.",
+      "where": "Scope",
+      "type": "role",
+      "claim": "The Purview Compliance Administrator role group has the same solution permissions as Communication Compliance Admins.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
-      "quote": "Go to the Communication Compliance solution, then select Policies in the left navigation. Select the More actions (ellipsis) button in the row for the policy you want to change, then select Edit. On the Name and describe your policy page ... under Preserve policy matches, make a selection.",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "Members of the following roles have the same solution permissions included with the *Communication Compliance Admins* role group: ... Microsoft Purview portal *Compliance Administrator*",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "controls[1].api; Governance controls table and notes; Open questions",
-      "type": "absence",
-      "claim": "The references do not explicitly establish an automation operation corresponding to the portal's Preserve policy matches control.",
+      "where": "controls[2].note; Risk assessment; Scope",
+      "type": "role",
+      "claim": "Administratively scoped Communication Compliance administrators can configure policies only within their assigned scope.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Communication Compliance Preserve policy matches PreservationPeriodInDays RetentionPeriodInDays API'; read policies, investigate/remediate, Set-SupervisoryReviewPolicyV2 and the New-SupervisoryReviewPolicyV2 excerpt. No explicit portal-to-parameter mapping was documented.",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "*Scoped*, in the following table, means that the admin actions for that role are limited by their assigned admin unit. ... | Configure policies | Scoped | Scoped | No | No | No |",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Role-group membership is configured at Microsoft Purview portal > Settings > Roles and groups > Role groups > role group > Edit > Choose users.",
+      "where": "controls[2].note; Risk assessment; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Administratively scoped members cannot configure global settings, so the global period needs an unrestricted administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "Select Settings ... select Roles and groups, then select Role groups in the left navigation pane. Select the Communication Compliance role group, then select Edit. Select Choose users",
+      "quote": "| Configure settings (including notice templates) | No | No | No | No | No | ... Members who aren't assigned administrative units are *unrestricted administrators* and have access to all settings, policies, and user data.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds the identified user to the identified role group.",
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The global control is at Microsoft Purview portal > Settings > Communication Compliance > Policy Match Preservation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "The Identity parameter specifies the role group to add a member to. The Member parameter specifies who you want to add to the role group. ... User ID or user principal name (UPN)",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
+      "quote": "Select the **Settings** button in the upper-right corner of the page, then select **Communication Compliance** to go to the Communication Compliance global settings. ... Select the **Policy Match Preservation** setting, then select a new time period.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "controls[1].note; Governance controls; Open questions",
-      "type": "behaviour",
-      "claim": "The Set-SupervisoryReviewPolicyV2 reference lists PreservationPeriodInDays but leaves its purpose undescribed.",
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No automation operation for the global Policy Match Preservation period is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-supervisoryreviewpolicyv2",
-      "quote": "### -PreservationPeriodInDays ... {{ Fill PreservationPeriodInDays Description }}",
+      "source": null,
+      "quote": "Searched: 'Communication Compliance Policy Match Preservation global PowerShell API PreservationPeriodInDays retention setting license default roadmap 68688', '\"Policy Match Preservation\"', '\"Set-SupervisoryReviewConfig\"'; read investigate/remediate, policies and Set-SupervisoryReviewPolicyV2.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Governance controls; Open questions",
-      "type": "behaviour",
-      "claim": "The Set-SupervisoryReviewPolicyV2 reference describes RetentionPeriodInDays as the number of days messages are retained for review.",
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The per-policy control is at Communication Compliance > Policies > policy > More actions > Edit > Name and describe your policy > Preserve policy matches.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-supervisoryreviewpolicyv2",
-      "quote": "The RetentionPeriodInDays parameter specifies the number of days that the messages are retained for review.",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
+      "quote": "Go to the **Communication Compliance** solution, then select **Policies** ... Select the **More actions** (ellipsis) button in the row for the policy ... **Edit**. ... On the **Name and describe your policy** page ... under **Preserve policy matches**, make a selection.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "The reference does not establish an automation operation that sets the portal's per-policy preservation selection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Communication Compliance\" \"PreservationPeriodInDays\" \"PowerShell\"'; read Set-SupervisoryReviewPolicyV2, policies and investigate/remediate. PreservationPeriodInDays is undescribed; RetentionPeriodInDays is not explicitly mapped to Preserve policy matches.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Role-group membership is configured at Settings > Roles and groups > Role groups > role group > Edit > Choose users in the Microsoft Purview portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "Select **Settings** ... select **Roles and groups**, then select **Role groups** ... Select the *Communication Compliance* role group, then select **Edit**. ... Select **Choose users**, then select the checkboxes for all the users you want to add to the role group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to the specified role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... User ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "The Learn policies page says PowerShell is not supported for creating and managing Communication Compliance policies.",
+      "claim": "The Learn policies page states that PowerShell is not supported for creating and managing Communication Compliance policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
       "quote": "PowerShell isn't supported for creating and managing Communication Compliance policies. To create and manage these policies, use the policy management controls in the Communication Compliance solution.",
@@ -608,57 +641,24 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "A policy left on Global Setting uses the global Policy Match Preservation period.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
-      "quote": "If you leave the **Global Setting** selection, the policy uses the time period selected in the global **Policy Match Preservation** setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "SupervisionPolicyCreated is the audit operation for Communication Compliance policy creation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-reports-audits",
-      "quote": "To audit when Communication Compliance policies are created, updated, or deleted ... -Operations SupervisionPolicyCreated,SupervisionPolicyUpdated,SupervisionPolicyDeleted",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "SupervisionPolicyUpdated is the audit operation for Communication Compliance policy updates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-reports-audits",
-      "quote": "To audit when Communication Compliance policies are created, updated, or deleted ... -Operations SupervisionPolicyCreated,SupervisionPolicyUpdated,SupervisionPolicyDeleted",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 57,
-      "where": "Governance controls",
+      "where": "controls[1].note; Governance controls; Open questions",
       "type": "behaviour",
-      "claim": "SupervisionPolicyDeleted is the audit operation for Communication Compliance policy deletion.",
+      "claim": "Set-SupervisoryReviewPolicyV2 lists PreservationPeriodInDays without describing what it sets.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-reports-audits",
-      "quote": "To audit when Communication Compliance policies are created, updated, or deleted ... -Operations SupervisionPolicyCreated,SupervisionPolicyUpdated,SupervisionPolicyDeleted",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-supervisoryreviewpolicyv2",
+      "quote": "### -PreservationPeriodInDays ... {{ Fill PreservationPeriodInDays Description }}",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "Search-UnifiedAuditLog can retrieve the documented Communication Compliance policy audit activities.",
+      "where": "Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "Set-SupervisoryReviewPolicyV2 describes RetentionPeriodInDays as the number of days messages are retained for review.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-reports-audits",
-      "quote": "Search-UnifiedAuditLog -StartDate $startDate -EndDate $endDate -RecordType Discovery -Operations SupervisionPolicyCreated,SupervisionPolicyUpdated,SupervisionPolicyDeleted",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-supervisoryreviewpolicyv2",
+      "quote": "The RetentionPeriodInDays parameter specifies the number of days that the messages are retained for review.",
       "severity": null,
       "fix": null
     },
@@ -666,34 +666,100 @@
       "n": 59,
       "where": "Governance controls; Open questions",
       "type": "absence",
-      "claim": "The published Communication Compliance audit-activities list names no operation for the global Policy Match Preservation setting.",
+      "claim": "The cmdlet documentation does not explicitly explain how RetentionPeriodInDays and PreservationPeriodInDays relate to the portal preservation setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Communication Compliance global Policy Match Preservation audit operation'; read reports/audits and searched Audit log activities for Preservation and SupervisionPolicy. The list names policy match, policy update and tagging, not global preservation changes.",
+      "quote": "Searched: '\"Communication Compliance\" \"PreservationPeriodInDays\" \"PowerShell\"'; read Set-SupervisoryReviewPolicyV2, policies and investigate/remediate. No explicit portal mapping or relationship between the parameters is stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "Scope: Rollout",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "A policy left on Global Setting follows the global preservation period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
+      "quote": "If you leave the **Global Setting** selection, the policy uses the time period selected in the global **Policy Match Preservation** setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Communication Compliance policy creation is recorded as SupervisionPolicyCreated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-reports-audits",
+      "quote": "To audit when Communication Compliance policies are created, updated, or deleted ... -Operations SupervisionPolicyCreated,SupervisionPolicyUpdated,SupervisionPolicyDeleted",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Communication Compliance policy updates are recorded as SupervisionPolicyUpdated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Policy update | SupervisionPolicyCreated, SupervisionPolicyUpdated, SupervisionPolicyDeleted | A communication compliance administrator performed a policy update. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Communication Compliance policy deletion is recorded as SupervisionPolicyDeleted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-reports-audits",
+      "quote": "To audit when Communication Compliance policies are created, updated, or deleted ... -Operations SupervisionPolicyCreated,SupervisionPolicyUpdated,SupervisionPolicyDeleted",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "These Communication Compliance audit activities are visible through Search-UnifiedAuditLog.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "You can see these activities when you use the [Search-UnifiedAuditLog](/en-us/powershell/module/exchange/search-unifiedauditlog) PowerShell cmdlet. You can't see these activities in the **Activities** drop-down list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls; Open questions",
       "type": "absence",
-      "claim": "Rollout mechanics for item 68688 are not stated beyond its roadmap preview and target dates.",
+      "claim": "Learn's Communication Compliance audit-activity list names no operation for the global Policy Match Preservation setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '68688 retention policy default rollout Communication Compliance'; read the roadmap record and investigate/remediate page. The record gives January and February CY2027 targets; Learn describes the separate 2025 setting without an item-specific rollout.",
+      "quote": "Searched: '\"Communication Compliance\" \"Policy Match Preservation\" \"audit\" \"global\"'; read the Communication compliance activities table in Audit log activities and reports/audits; searched Audit log activities for Preservation. No global-setting operation listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "Beyond its preview and target dates, item 68688 has no stated rollout mechanics.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"68688\" retention default existing policies' and '\"Policy Match Preservation\"'; read the roadmap record and investigate/remediate page. Neither provides an item-specific rollout procedure or window beyond the record's target months.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-27T12:28:52.099Z",
+    "at": "2026-12-28T08:53:10.678Z",
     "summary": {
       "links": 11,
-      "unreachable": 0,
+      "unreachable": 8,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -704,28 +770,28 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-policies",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-configure",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-reports-audits",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-activities",
@@ -734,18 +800,18 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-channels",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-supervisoryreviewpolicyv2",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
@@ -759,20 +825,24 @@
         "side": "ui",
         "governs": "Global time period for preserving Communication Compliance policy matches",
         "docs": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Communication Compliance",
           "Policy Match Preservation"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Communication Compliance",
+          "Policy Match Preservation"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Preservation period for the policy matches of one policy",
         "docs": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Communication Compliance",
           "Policies",
@@ -781,14 +851,21 @@
           "Name and describe your policy",
           "Preserve policy matches"
         ],
-        "missing": []
+        "missing": [
+          "Communication Compliance",
+          "Policies",
+          "More actions",
+          "Edit",
+          "Name and describe your policy",
+          "Preserve policy matches"
+        ]
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Who can configure Communication Compliance policies and settings",
         "docs": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Roles and groups",
@@ -797,16 +874,23 @@
           "Edit",
           "Choose users"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Roles and groups",
+          "Role groups",
+          "role group",
+          "Edit",
+          "Choose users"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Who can configure Communication Compliance policies and settings",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-RoleGroupMember",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -844,6 +928,12 @@
     },
     {
       "date": "2026-12-20",
+      "status": "verified",
+      "version": 5,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-27",
       "status": "verified",
       "version": 5,
       "model": "gpt-6.1-sol"
