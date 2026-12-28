@@ -115,14 +115,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 91
+  claims: 93
+  confirmed: 93
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -206,8 +208,8 @@ The tenant switch gates everything: the data lifecycle management setting cannot
 - Will Microsoft publish an API or PowerShell for the Adaptive Protection switch and level definitions?
 - How do insider risk levels for agents, which the permissions table mentions, interact with Conditional Access and DLP?
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].ui; Governance controls table / admin-path: DLP policies using insider risk levels can be reached through Microsoft Purview portal > Data loss prevention > Policies. | Found: Open the Data loss prevention solution and go to Policies > + Create policy. | Fix: Extend the existing-policy path to 'Data loss prevention > Policies > policy' in the front matter and rendered table. Retain the note to configure the rule with 'Insider risk level for Adaptive Protection is'; the cited Adaptive Protection article explicitly says to select the policy to update. | Source: https://learn.microsoft.com/purview/dlp-create-policy-cc-email
+- [supported, minor] controls[4].ui; Governance controls table / admin-path: DLP policies using insider risk levels are reached through Microsoft Purview portal > Data loss prevention > Policies. | Found: Open the Data loss prevention solution and go to Policies > + Create policy. | Fix: In the front matter and rendered table, extend the existing-policy path to 'Data loss prevention > Policies > policy'. Keep the rule-condition note. Selecting the policy to update is documented at https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection#configure-adaptive-protection. | Source: https://learn.microsoft.com/purview/dlp-create-policy-cc-email
 -->

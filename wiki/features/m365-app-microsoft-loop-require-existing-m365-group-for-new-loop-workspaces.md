@@ -82,15 +82,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -190,7 +192,7 @@ cost: Low. The cost the sources show is admin time. Loop workspaces need the Loo
 impact: Low. The roadmap describes the policy as optional; once applied, it changes how people who create shared Loop workspaces set them up.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Why it matters: naming example / behaviour: Microsoft 365 groups can be governed with naming policies. | Found: You can use a naming policy to enforce a consistent naming strategy for Microsoft 365 groups and teams created by users in your organization. | Fix: Add https://learn.microsoft.com/microsoft-365/enterprise/groups-naming-policy to sources for the group-naming example. | Source: https://learn.microsoft.com/microsoft-365/enterprise/groups-naming-policy

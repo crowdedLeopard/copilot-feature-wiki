@@ -3,7 +3,7 @@
   "roadmapId": 515178,
   "title": "Microsoft 365 Copilot: Shortcut Story connector for indexing Shortcut stories",
   "status": "verified",
-  "date": "2026-12-21",
+  "date": "2026-12-28",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 90,
-    "confirmed": 90,
+    "claims": 86,
+    "confirmed": 86,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: the roadmap facts, deployment paths, defaults and licensing match the sources checked. The access-permissions path is supported by the general deployment guide together with the Shortcut-specific instructions; the pre-check's missing-word warning does not identify a wrong path.",
+  "summary": "The briefing passes: its roadmap facts, deployment controls, access defaults and licensing match the Microsoft sources checked. The access-permissions route is supported by the general deployment guide together with the Shortcut-specific deployment instructions; the pre-check's missing connector name does not indicate a wrong path.",
   "claims": [
     {
       "n": 1,
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -125,9 +125,9 @@
     },
     {
       "n": 10,
-      "where": "summary; What's changing; Why it matters; rationale: impact",
+      "where": "summary; What's changing; Risk assessment; rationale: impact",
       "type": "behaviour",
-      "claim": "Indexed Shortcut stories can be discovered in Microsoft 365 Copilot.",
+      "claim": "Indexed Shortcut stories are discoverable in Microsoft 365 Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-overview",
       "quote": "After you configure and deploy the connector, it automatically crawls Shortcut stories, making them easily discoverable through Microsoft 365 Copilot and any Microsoft Search client.",
@@ -138,7 +138,7 @@
       "n": 11,
       "where": "summary; What's changing; Risk assessment; rationale: impact",
       "type": "behaviour",
-      "claim": "Indexed Shortcut stories can be discovered in Microsoft Search.",
+      "claim": "Indexed Shortcut stories are discoverable in Microsoft Search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-overview",
       "quote": "After you configure and deploy the connector, it automatically crawls Shortcut stories, making them easily discoverable through Microsoft 365 Copilot and any Microsoft Search client.",
@@ -149,7 +149,7 @@
       "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Developers can use this connector as a knowledge source in declarative agents built with Copilot Studio.",
+      "claim": "Developers can use the connector as a knowledge source in declarative agents built with Copilot Studio.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-overview",
       "quote": "Developers can use the Shortcut Story connector as a knowledge source in declarative agents built with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
@@ -160,7 +160,7 @@
       "n": 13,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The connector can supply knowledge to declarative agents built with Agent Builder in Microsoft 365 Copilot.",
+      "claim": "Developers can use the connector as a knowledge source in declarative agents built with Agent Builder in Microsoft 365 Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-overview",
       "quote": "Developers can use the Shortcut Story connector as a knowledge source in declarative agents built with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
@@ -171,7 +171,7 @@
       "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The connector can supply knowledge to declarative agents built with the Microsoft 365 Agents Toolkit.",
+      "claim": "Developers can use the connector as a knowledge source in declarative agents built with the Microsoft 365 Agents Toolkit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-overview",
       "quote": "Developers can use the Shortcut Story connector as a knowledge source in declarative agents built with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
@@ -180,12 +180,12 @@
     },
     {
       "n": 15,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "where": "front matter: defaultState; summary; Why it matters",
       "type": "default",
-      "claim": "The feature is admin-opt-in: an administrator must configure and create the connection before its content reaches users.",
+      "claim": "The connector is admin-opt-in: content does not reach users until an administrator configures and creates the connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
-      "quote": "To add the Shortcut Story connector for your organization:\n1. In the Microsoft 365 admin center, in the left pane, choose Copilot > Connectors.\nChoose Create to deploy the connection. The Shortcut connector starts indexing content right away.",
+      "quote": "Choose Create to deploy the connection. The Shortcut connector starts indexing content right away.",
       "severity": null,
       "fix": null
     },
@@ -204,7 +204,7 @@
       "n": 17,
       "where": "summary; controls[0].note; What's changing; Risk assessment; Scope",
       "type": "behaviour",
-      "claim": "The connection authenticates using a valid Shortcut API token generated from the workspace.",
+      "claim": "The connection authenticates using a valid Shortcut API token.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
       "quote": "Choose API Key and enter the API token that you generated from your Shortcut workspace.",
@@ -215,15 +215,26 @@
       "n": 18,
       "where": "What's changing; Risk assessment; Governance guidance",
       "type": "admin-path",
-      "claim": "A Shortcut API token is generated under Settings > My Account > API Token in the selected Shortcut workspace.",
+      "claim": "The token is generated in Shortcut under Settings > My Account > API Token.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
-      "quote": "Sign in to your Shortcut account.\nChoose your Shortcut workspace.\nGo to Settings > My Account > API Token.\nGenerate a token by providing a token name.",
+      "quote": "Go to Settings > My Account > API Token.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
+      "where": "Scope: Shortcut side; Governance guidance",
+      "type": "behaviour",
+      "claim": "The API token is generated from the selected Shortcut workspace.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
+      "quote": "Sign in to your Shortcut account.\nChoose your Shortcut workspace.\nGo to Settings > My Account > API Token.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "controls[0].note; What's changing; Governance guidance",
       "type": "behaviour",
       "claim": "Indexing starts as soon as the connection is created.",
@@ -234,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 21,
       "where": "What's changing",
-      "type": "default",
-      "claim": "Incremental crawls run every 15 minutes by default.",
+      "type": "behaviour",
+      "claim": "The default incremental crawl interval is 15 minutes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
       "quote": "Incremental crawl: Default is every 15 minutes.",
@@ -245,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 22,
       "where": "What's changing",
-      "type": "default",
-      "claim": "Full crawls run every day by default.",
+      "type": "behaviour",
+      "claim": "The default full crawl interval is every day.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
       "quote": "Full crawl: Default is every day.",
@@ -256,18 +267,18 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The connector's indexed-property list contains 20 story properties.",
+      "claim": "The connector indexes 20 story properties.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-overview",
-      "quote": "Blocked, CreatedBy, CreatedOn, Description, DueDate, EpicId, EpicName, Estimate, Id, IterationId, IterationName, Labels, Name, Owners, StoryType, TeamName, Url, UpdatedBy, UpdatedOn, Workspace",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-overview#data-types-indexed-from-shortcut",
+      "quote": "1. Blocked\n2. CreatedBy\n3. CreatedOn\n4. Description\n5. DueDate\n6. EpicId\n7. EpicName\n8. Estimate\n9. Id\n10. IterationId\n11. IterationName\n12. Labels\n13. Name\n14. Owners\n15. StoryType\n16. TeamName\n17. Url\n18. UpdatedBy\n19. UpdatedOn\n20. Workspace",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 24,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Story name is indexed.",
@@ -278,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 25,
       "where": "What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "Story descriptions are indexed for search.",
+      "claim": "Story description is indexed and searchable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
       "quote": "| Description | Content | Description of story | Search |",
@@ -289,8 +300,8 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Risk assessment",
+      "n": 26,
+      "where": "What's changing; Why it matters; Risk assessment",
       "type": "behaviour",
       "claim": "Story owners are indexed.",
       "status": "supported",
@@ -300,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 27,
       "where": "What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "Story labels are indexed for search.",
+      "claim": "Story labels are indexed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
       "quote": "| Labels | | | Retrieve, Search |",
@@ -311,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 28,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Story epic information is indexed.",
+      "claim": "Epic properties are indexed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
       "quote": "| EpicId | | | Query, Retrieve |\n| EpicName | | | Query, Retrieve |",
@@ -322,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 29,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Story iteration information is indexed.",
+      "claim": "Iteration properties are indexed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
       "quote": "| IterationId | | | Query, Retrieve |\n| IterationName | | | Search, Query, Retrieve |",
@@ -333,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 30,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Story team information is indexed.",
+      "claim": "Team name is indexed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
       "quote": "| TeamName | | | Query, Refine |",
@@ -344,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 31,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Story workspace information is indexed.",
+      "claim": "Workspace is indexed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
       "quote": "| Workspace | | | Query, Refine, Retrieve |",
@@ -355,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 32,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Story estimate is indexed.",
+      "claim": "Estimate is indexed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
       "quote": "| Estimate | | | Query, Retrieve |",
@@ -366,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 33,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Story due date is indexed.",
+      "claim": "Due date is indexed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
       "quote": "| DueDate | | | Query, Retrieve |",
@@ -377,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 34,
       "where": "What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "Story URLs are indexed for search.",
+      "claim": "Story URL is indexed and searchable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
       "quote": "| Url | url | The target URL of the item in the data source | Search |",
@@ -388,8 +399,8 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What's changing; Scope",
+      "n": 35,
+      "where": "What's changing; Scope: Content",
       "type": "behaviour",
       "claim": "Only stories from the most recent two-year period are crawled.",
       "status": "supported",
@@ -399,8 +410,8 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing; Scope",
+      "n": 36,
+      "where": "What's changing; Scope: Content",
       "type": "behaviour",
       "claim": "Shortcut comments are not indexed.",
       "status": "supported",
@@ -410,8 +421,8 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "What's changing; Scope",
+      "n": 37,
+      "where": "What's changing; Scope: Content",
       "type": "behaviour",
       "claim": "Shortcut customised fields are not indexed.",
       "status": "supported",
@@ -421,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 38,
       "where": "controls[1].note; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "default",
-      "claim": "The default access permission is Only users with access to the data source.",
+      "claim": "Access permissions default to Only users with access to the data source.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
       "quote": "By default, Only users with access to the data source is selected.",
@@ -432,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 39,
       "where": "controls[1].note; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Access control maps Shortcut source identities to Microsoft Entra IDs.",
+      "claim": "Shortcut identities are mapped to Microsoft Entra IDs for access control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
       "quote": "Map Shortcut data source identities to Microsoft Entra IDs to ensure proper access control.",
@@ -443,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 40,
       "where": "controls[1].note; What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "Selecting Everyone allows everyone in the organisation to view results from the data source.",
+      "claim": "An administrator can change access permissions to Everyone so everyone in the organisation can view source results.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
       "quote": "You can change the value to allow Everyone in your organization to view results from the data source.",
@@ -454,63 +465,107 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 41,
       "where": "controls[1].note",
       "type": "admin-path",
       "claim": "Identity mapping is configured in the same Custom setup user settings as access permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
-      "quote": "On the Users tab, under Access Permissions, choose whether indexed data is visible to:\nOnly users with access to the content\nEveryone in the organization\nIn the Map Identities section, you can provide a custom mapping formula.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[0].ui; What's changing; Governance controls table",
-      "type": "admin-path",
-      "claim": "A connection is created in Microsoft 365 admin center at Copilot > Connectors > Gallery > Shortcut Story > Create.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
-      "quote": "In the Microsoft 365 admin center, in the left pane, choose Copilot > Connectors.\nChoose the Gallery tab.\nFrom the list of available connectors, search for or choose Shortcut Story.\nChoose Create to deploy the connection.",
+      "quote": "On the Users tab, under Access Permissions, choose whether indexed data is visible to:\nOnly users with access to the content\nEveryone in the organization\n\nBy default, the system maps users by matching their email to UserPrincipalName or Mail in Microsoft Entra ID.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "controls[1].ui; Governance controls table",
+      "where": "controls[0].ui; What's changing; Governance controls table",
       "type": "admin-path",
-      "claim": "Access permissions are at Copilot > Connectors > Gallery > Shortcut Story > Custom setup > Users > Access Permissions.",
+      "claim": "A connection is created in Microsoft 365 admin center at Copilot > Connectors > Gallery > Shortcut Story > Create.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
-      "quote": "On the connector page in the admin center, select Custom setup. This option includes three tabs:\nUsers\nContent\nSync\nOn the Users tab, under Access Permissions, choose whether indexed data is visible to:",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
+      "quote": "choose Copilot > Connectors.\n2. Choose the Gallery tab.\n3. From the list of available connectors, search for or choose Shortcut Story.\n\nChoose Create to deploy the connection.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "controls[2].ui; Risk assessment; Governance guidance; Governance controls table",
-      "type": "admin-path",
-      "claim": "The initial pilot is configured at Copilot > Connectors > Gallery > Shortcut Story > Rollout to limited audience.",
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no Graph or PowerShell operation to create this Microsoft-built Shortcut Story connection.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
-      "quote": "To roll out to a limited audience, choose the toggle next to Rollout to limited audience and specify the users and groups to roll the connector out to.",
+      "source": null,
+      "quote": "Searched: \"Shortcut Story\" connector create API Microsoft Graph PowerShell access permissions rollout. Read Shortcut deployment, Graph connectors API overview and Graph manage-connections reference; no Shortcut ingestion-configuration operation found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "controls[3].ui; Governance guidance; Governance controls table",
+      "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Staged audience membership is edited at Copilot > Connectors > Your Connections > connector > Staged Rollout > Edit.",
+      "claim": "Access permissions are at Copilot > Connectors > Gallery > Shortcut Story > Custom setup > Users > Access Permissions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "In the Microsoft 365 admin center, go to Copilot > Connectors > Your Connections.\nFind the connector that you want to modify.\nIn the Staged Rollout column, next to Staged, choose Edit.\nAdd or remove users and groups from the staged rollout, and choose Save.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
+      "quote": "On the connector page in the admin center, select Custom setup. This option includes three tabs:\nUsers\nContent\nSync\n\nOn the Users tab, under Access Permissions, choose whether indexed data is visible to:",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "controls[2].note; Scope; Governance controls table",
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no Graph or PowerShell operation for the Microsoft-built connector's access-permissions or identity-mapping settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"synced\" \"connectors\" \"Access Permissions\" \"API\"; \"Shortcut Story\" connector create API Microsoft Graph PowerShell access permissions rollout. Read deployment-overview, Shortcut deployment and Graph connectors API overview; no matching settings operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Initial staging is at Copilot > Connectors > Gallery > Shortcut Story > Rollout to limited audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
+      "quote": "choose Copilot > Connectors.\n2. Choose the Gallery tab.\n3. From the list of available connectors, search for or choose Shortcut Story.\n\nTo roll out to a limited audience, choose the toggle next to Rollout to limited audience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no Graph or PowerShell operation to set the initial limited audience for this connector.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"connectors\" \"staged rollout\" \"API\" PowerShell; \"Shortcut Story\" connector create API Microsoft Graph PowerShell access permissions rollout. Read staged-rollout, Shortcut deployment and Graph connectors API overview; no initial-audience API found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[3].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Staging is edited at Copilot > Connectors > Your Connections > connector > Staged Rollout > Edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "go to Copilot > Connectors > Your Connections.\n2. Find the connector that you want to modify.\n3. In the Staged Rollout column, next to Staged, choose Edit.\n4. Add or remove users and groups from the staged rollout, and choose Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[3].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no Graph or PowerShell operation to modify or end staged rollout for this Microsoft-built connector.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"connectors\" \"staged rollout\" \"API\" PowerShell; Microsoft built connectors manage connections Graph PowerShell access permissions staged rollout API. Read staged-rollout, manage-connector and Graph connectors API overview; no staged-audience operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].note; Scope: Users",
       "type": "behaviour",
       "claim": "Staged rollout supports up to 100 users.",
       "status": "supported",
@@ -520,8 +575,8 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[2].note; Scope; Governance controls table",
+      "n": 51,
+      "where": "controls[2].note; Scope: Users",
       "type": "behaviour",
       "claim": "Staged rollout supports up to 15 Microsoft 365 groups.",
       "status": "supported",
@@ -531,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[2].note; Governance controls table",
+      "n": 52,
+      "where": "controls[2].note",
       "type": "applicability",
-      "claim": "Staged rollout applies to Search experiences.",
+      "claim": "Staged rollout settings apply to Search and Copilot experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
       "quote": "Staged rollout settings are applicable to all Search and Copilot experiences.",
@@ -542,30 +597,19 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[2].note; Governance controls table",
-      "type": "applicability",
-      "claim": "Staged rollout applies to Copilot experiences.",
+      "n": 53,
+      "where": "controls[2].governs; controls[3].governs; Governance controls",
+      "type": "behaviour",
+      "claim": "During staging, only the specified audience sees connector results, subject to its content permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "Staged rollout settings are applicable to all Search and Copilot experiences.",
+      "quote": "When the rollout finishes, only the users and groups you specified see connector data in results, depending on their permissions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[3].note; Governance guidance",
-      "type": "admin-path",
-      "claim": "Staging can be ended using End Staging after opening Staged Rollout > Edit for the connection under Your Connections.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "In the Staged Rollout column, next to Staged, choose Edit.\nChoose End Staging, and when prompted, choose Remove.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[3].note; Governance controls",
+      "n": 54,
+      "where": "controls[3].note; Governance controls; Governance guidance",
       "type": "behaviour",
       "claim": "Ending staging makes connection results appear to all users in the organisation who have access.",
       "status": "supported",
@@ -575,161 +619,7 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Staged audience membership does not override the access permissions on indexed content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "When the rollout finishes, only the users and groups you specified see connector data in results, depending on their permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[0].api; Governance controls table; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no Graph or PowerShell operation that deploys the Microsoft-built Shortcut Story connector.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft built connectors create connection Shortcut Story Microsoft Graph beta PowerShell API. Opened shortcut-story-deployment, connectors-api-overview and beta externalConnection; no operation deploys the prebuilt Shortcut connector.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[1].api; Governance controls table; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no Graph or PowerShell operation for the Microsoft-built connector's setup access-permission or identity-mapping settings.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot connectors API access permissions identity mapping Microsoft built connection PowerShell. Read deployment-overview, shortcut-story-deployment, manage-access-permissions and beta externalConnection; no matching prebuilt setup operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[2].api; Governance controls table; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no Graph or PowerShell operation for this connector's initial limited-audience rollout.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: connectors staged rollout limited audience Microsoft Graph beta API PowerShell. Opened staged-rollout, shortcut-story-deployment, connectors-api-overview and beta externalConnection; none documents an operation for the initial rollout audience.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 55,
-      "where": "controls[3].api; Governance controls table; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no Graph or PowerShell operation for changing this connector's staged-rollout audience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: connectors staged rollout limited audience Microsoft Graph beta API PowerShell. Opened staged-rollout, connectors-api-overview and beta externalConnection; none documents a property or operation for editing this connector's staged audience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Data indexed before a connection failure remains searchable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Data that was indexed until the error occurred is searchable.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "When connection failures prevent reliable delete detection, items not rediscovered for 28 days are automatically removed from the Microsoft 365 index.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "If connection failures prevent delete detection from running reliably, items that aren't rediscovered during crawls for 28 days are automatically removed from the Microsoft 365 index to maintain compliance.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The manage page instructs administrators to delete and recreate a connection with a data source exclusion filter to stop indexing unwanted items.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Identify connections that contain items you no longer want to index. To update this connection, first delete the existing connection and create a new one with a data source exclusion filter that excludes the items you no longer want to index.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not specify whose Shortcut access determines the crawl's content scope.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Shortcut Story token permissions crawl. Read shortcut-story-deployment, shortcut-story-overview, shortcut-story-troubleshooting and prerequisites; none specifies whose access scopes ingestion.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The Shortcut Story documentation describes indexing and agent knowledge, not write actions in Shortcut.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Shortcut Story connector custom identity mapping formula API token administrator account write actions. Opened shortcut-story-overview and shortcut-story-deployment; no Shortcut write action is documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "A permanent crawl failure marks the connection Failed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "If a permanent failure occurs, the connection is marked as Failed, and notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Permanent crawl failures generate notifications in the service health dashboard's Issues section.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "If a permanent failure occurs, the connection is marked as Failed, and notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Permanent crawl failures require administrator intervention.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Some failures are temporary, and crawl resume automatically, while others are permanent and require administrative intervention to restart.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The mixed licensing model reflects different entitlements for Search, Copilot grounding and agent use.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Your tenant must have Microsoft 365 licenses. The surfaces available to your users (Microsoft Search, Microsoft 365 Copilot grounding, Copilot Chat agents) and the connector types you can deploy depend on your organization's licensing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
       "where": "Cost and licensing; rationale: cost",
       "type": "cost",
       "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences.",
@@ -740,7 +630,7 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 56,
       "where": "front matter: licensing.notes; Cost and licensing; Scope",
       "type": "licensing",
       "claim": "Any Microsoft 365 plan supports synced connector results in Microsoft Search.",
@@ -751,7 +641,7 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 57,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Microsoft 365 with the Microsoft 365 Copilot add-on supports synced connector Copilot grounding and agents.",
@@ -762,7 +652,7 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 58,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Microsoft 365 E7 supports synced connector Copilot grounding and agents.",
@@ -773,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 59,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 with a Copilot Studio licence supports synced connector use through agents.",
+      "claim": "With Microsoft 365, a Copilot Studio licence enables synced connector agents but not Copilot grounding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "| Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌ |",
@@ -784,21 +674,10 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 60,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The Copilot Studio licensing route does not include synced connector Copilot grounding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot pay-as-you-go supports synced connector use through agents.",
+      "claim": "Microsoft 365 Copilot pay-as-you-go supports synced connector agents but not Copilot grounding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "| Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌ |",
@@ -806,21 +685,10 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot pay-as-you-go does not include synced connector Copilot grounding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Cost and licensing; rationale: cost",
+      "n": 61,
+      "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Connector grounding is included without extra charges where the organisation has Microsoft 365 Copilot licences.",
+      "claim": "For organisations with Microsoft 365 Copilot licences, connector grounding in Copilot is included without extra charges.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
@@ -828,7 +696,7 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 62,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Semantic search requires at least one Microsoft 365 Copilot licence in the tenant.",
@@ -839,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 63,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The connector prerequisites page directs readers to Copilot Studio's billing rates for usage billing.",
+      "claim": "The connector prerequisites page directs readers to Copilot Studio billing rates for usage billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "For information about usage billing rates, see Billing rates and management.",
@@ -850,40 +718,128 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The Shortcut deployment page asks for an API token but names no Shortcut plan.",
+      "n": 64,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects the documented included Search, Copilot add-on and agent licensing options.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Shortcut Story price license. Read the full shortcut-story-deployment prerequisites and setup: admin permissions, a workspace API token and an instance URL are listed, but no Shortcut plan.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "The surfaces available to your users (Microsoft Search, Microsoft 365 Copilot grounding, Copilot Chat agents) and the connector types you can deploy depend on your organization's licensing.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
+      "n": 65,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft publishes no price specific to the Shortcut Story connector.",
+      "claim": "The Shortcut deployment page's prerequisites name a valid API token but no Shortcut plan.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Shortcut Story price license; Shortcut Story connector API token account permissions crawl pricing cost. Opened prerequisites, shortcut-story-deployment and shortcut-story-overview; found the general synced connector licensing rules, not a Shortcut-specific price.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
+      "quote": "You have Microsoft 365 admin permissions.\nYou have a valid Shortcut API token generated from your Shortcut workspace.\nThe Shortcut instance URL is available: https://api.app.shortcut.com.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 78,
+      "n": 66,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft publishes no meter specific to the Shortcut Story connector.",
+      "claim": "Microsoft publishes no price or meter specific to the Shortcut Story connector.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Shortcut Story connector API token account permissions crawl pricing cost; Shortcut Story price license. Opened prerequisites, shortcut-story-deployment and shortcut-story-overview; no Shortcut-specific meter was documented, distinct from general agent usage billing.",
+      "quote": "Searched: site:learn.microsoft.com Shortcut Story connector API token permissions account pricing license meter; \"Shortcut Story\" \"Copilot Visibility\" price actions identity mapping. Read Shortcut deployment, overview and connector prerequisites; no connector-specific price or meter found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
+      "n": 67,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Data indexed before a connection failure remains searchable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Data that was indexed until the error occurred is searchable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "When failures prevent reliable delete detection, items not rediscovered for 28 days are automatically removed from the Microsoft 365 index.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If connection failures prevent delete detection from running reliably, items that aren't rediscovered during crawls for 28 days are automatically removed from the Microsoft 365 index to maintain compliance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The manage page instructs administrators to delete and recreate a connection with a data source exclusion filter to stop indexing unwanted items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Identify connections that contain items you no longer want to index. To update this connection, first delete the existing connection and create a new one with a data source exclusion filter that excludes the items you no longer want to index.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whose Shortcut permissions define the crawl's accessible content.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Shortcut Story\" \"token\" \"permissions\" crawl account. Read Shortcut deployment, overview, troubleshooting search excerpts and connector prerequisites; they require a workspace token and permissions but do not identify the crawl's permission principal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The Shortcut connector documentation describes indexing, retrieval and agent knowledge, not actions that modify Shortcut.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Shortcut Story\" \"Copilot Visibility\" price actions identity mapping. Read Shortcut overview, deployment and troubleshooting excerpts; these describe indexed content, search and declarative-agent knowledge, with no Shortcut write action documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A permanent crawl failure marks the connection Failed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If a permanent failure occurs, the connection is marked as Failed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Permanent crawl failures generate notifications in the service health dashboard's Issues section.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A Failed connection requires administrator intervention.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Failed - The connection had a critical failure. This error requires manual intervention. The admin needs to take appropriate action based on the error message shown.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
       "where": "Scope: Shortcut side",
       "type": "behaviour",
       "claim": "The Shortcut instance URL is always https://api.app.shortcut.com.",
@@ -894,18 +850,18 @@
       "fix": null
     },
     {
-      "n": 80,
+      "n": 76,
       "where": "Scope: Roles",
       "type": "role",
       "claim": "The Shortcut deployment page lists Microsoft 365 admin permissions as a prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/shortcut-story-deployment",
-      "quote": "Before you deploy the Shortcut Story connector, make sure that:\nYou have Microsoft 365 admin permissions.",
+      "quote": "You have Microsoft 365 admin permissions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 81,
+      "n": 77,
       "where": "Governance controls",
       "type": "admin-path",
       "claim": "An administrator can pause crawls with the Pause button on the connector page.",
@@ -916,10 +872,10 @@
       "fix": null
     },
     {
-      "n": 82,
+      "n": 78,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Already indexed connection data remains searchable while crawls are paused.",
+      "claim": "Already indexed data remains searchable while a connection is paused.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "The next crawl runs when it's manually resumed. However, the data from this connection continues to be searchable.",
@@ -927,74 +883,63 @@
       "fix": null
     },
     {
-      "n": 83,
+      "n": 79,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The Microsoft Graph Copilot connectors API is documented for building custom connectors.",
+      "claim": "The Microsoft Graph Copilot connectors API is documented as a way to build custom connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/connectors-api-overview?view=graph-rest-1.0",
-      "quote": "Build a custom Copilot connector\nBuilding a custom Copilot connector involves four steps:",
+      "quote": "Build a custom Copilot connector\n\nBuilding a custom Copilot connector involves four steps:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Open questions: Shortcut administrator rights",
+      "type": "role",
+      "claim": "The general prerequisites page requires administrator access to the external service for prebuilt synced connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "for prebuilt synced connectors (such as Google Drive, Confluence, ServiceNow), you must have admin access to the external service",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Open questions: Shortcut administrator rights",
+      "type": "absence",
+      "claim": "The Shortcut-specific documentation does not state whether the token owner's Shortcut account must itself have administrator rights.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Shortcut Story\" \"token\" \"permissions\" crawl account. Read Shortcut deployment, overview, troubleshooting excerpts and general prerequisites; general admin access is required, but no text identifies a required Shortcut role for the token-owning account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Open questions: Copilot Visibility",
+      "type": "applicability",
+      "claim": "The manage page documents the Copilot Visibility toggle for partner connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Admins can control the visibility of partner connectors in Copilot and Copilot Search via a simple toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Open questions: Copilot Visibility",
+      "type": "absence",
+      "claim": "The documented partner-connector Copilot Visibility toggle is not confirmed for the Microsoft-built Shortcut Story connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Shortcut Story\" \"Copilot Visibility\" price actions identity mapping. Read manage-connector and Shortcut deployment and overview; visibility documentation specifies partner connectors and does not place Shortcut Story in that class.",
       "severity": null,
       "fix": null
     },
     {
       "n": 84,
-      "where": "Open questions: Shortcut administrator rights",
-      "type": "role",
-      "claim": "The general prerequisites page requires external-service administrator access for prebuilt synced connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "For prebuilt synced connectors (such as Google Drive, Confluence, ServiceNow), you must have admin access to the data source - for example, Google Workspace Super Admin or Confluence Admin.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "Open questions: Shortcut administrator rights",
-      "type": "absence",
-      "claim": "The documents do not specify whether the account that owns the Shortcut API token itself must have Shortcut administrator rights.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Shortcut Story connector custom identity mapping formula API token administrator account write actions. Read prerequisites and shortcut-story-deployment; external admin access is required, but the token-owning account's role is not specified.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "Open questions: identity mapping",
-      "type": "absence",
-      "claim": "Shortcut-specific instructions do not state whether a custom mapping formula is required when Shortcut email addresses differ from Microsoft Entra user names.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Shortcut Story connector custom identity mapping formula API token administrator account write actions. Read shortcut-story-deployment, deployment-overview and map-entra-id excerpt; general matching/formulas are documented, not a Shortcut-specific requirement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "Open questions: Copilot Visibility",
-      "type": "absence",
-      "claim": "Applicability of the partner-connector Copilot Visibility toggle to the Microsoft-built Shortcut Story connector is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Visibility Microsoft partner connectors. Opened manage-connector, prebuilt-connectors-overview and shortcut-story-deployment; the visibility section expressly covers partner connectors, and no text extends it to the Microsoft-built Shortcut Story connector.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
-      "where": "Open questions: Copilot Visibility",
-      "type": "applicability",
-      "claim": "Microsoft documents a Copilot Visibility toggle for partner connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Admins can control the visibility of partner connectors in Copilot and Copilot Search via a simple toggle.\nUnder Copilot Visibility, select the toggle to turn the connector on or off, and choose Save.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
-      "where": "controls[3].note; Scope; Governance controls",
+      "where": "controls[3].note; Scope: Roles; Governance controls",
       "type": "role",
       "claim": "Accessing staged rollout requires the AI administrator role.",
       "status": "supported",
@@ -1004,19 +949,30 @@
       "fix": null
     },
     {
-      "n": 90,
+      "n": 85,
       "where": "Scope: Roles; Governance controls",
       "type": "role",
-      "claim": "Accessing and managing the organisation's connector connections requires the AI administrator role.",
+      "claim": "Managing Copilot connector connections requires the AI administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "An administrator can end staging from the connection's staged rollout editor under Your Connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "go to Copilot > Connectors > Your Connections.\n2. Find the connector that you want to modify.\n3. In the Staged Rollout column, next to Staged, choose Edit.\n4. Choose End Staging, and when prompted, choose Remove.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-21T02:57:30.599Z",
+    "at": "2026-12-28T03:41:22.177Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -1145,6 +1101,12 @@
     },
     {
       "date": "2026-12-06",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"

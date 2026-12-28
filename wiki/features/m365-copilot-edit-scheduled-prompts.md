@@ -89,15 +89,17 @@ changes:
     note: "Corrected the legacy Power Platform scheduled prompts retirement date to 25 January 2027 throughout, reworded the open questions on the legacy inventory, and reworded the risk rationale."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 52
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -192,10 +194,10 @@ cost: Low. Learn says scheduled prompts are available to all users with a Micros
 impact: Low. Only licensed users who already schedule prompts notice, plus owners of legacy Power Platform prompts who must recreate them.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Surfaces / availability: The admin page describes scheduled prompts across Microsoft Teams, Office.com chat and Microsoft Outlook. | Found: Microsoft Copilot scheduled prompts let users automate Copilot interactions at specified times and frequencies across Microsoft Teams, Office.com chat, and Microsoft Outlook. | Fix: After the surfaces statement add: 'Microsoft's linked Support page describes the new scheduled tasks experience differently: Copilot Chat on web or Desktop, with Teams, Outlook and mobile not included in its initial release.' Cite https://support.microsoft.com/topic/29dfd5fb-211a-4515-88a6-730b8074e489. | Source: https://learn.microsoft.com/copilot/manage/scheduled-prompts
-- [supported, minor] What's changing; Scope: Users; Governance guidance: At rollout / availability: The admin page says creating and managing scheduled prompts is available only in the Work IQ tab. | Found: Scheduled Prompts is available only in the Work IQ tab in Microsoft Copilot. Users won't see the option to create or manage scheduled prompts outside of the Work IQ tab. | Fix: After the Work IQ statement add: 'The linked Support page now calls these scheduled tasks and directs users to Task Hub: select the Task icon in the Copilot app's left sidebar header, then the Scheduled tab. Microsoft's pages therefore differ on the management experience.' Cite https://support.microsoft.com/topic/29dfd5fb-211a-4515-88a6-730b8074e489. Attribute the At rollout Work IQ advice to the admin page rather than presenting it as an uncontested route. | Source: https://learn.microsoft.com/copilot/manage/scheduled-prompts
-- [supported, minor] Risk assessment: Change & support; Scope: Legacy prompts / behaviour: Public-preview prompts continue running in Power Automate until they expire. | Found: If you scheduled a prompt during the public preview, it continues to run in Power Automate until it expires before December 31st 2026. | Fix: Replace the public-preview expiry sentence in Scope with: 'The admin page separately says public-preview prompts continue in Power Automate until they expire before December 31, 2026; it also gives January 25, 2027 as the general Power Platform retirement date.' This preserves both dates published at https://learn.microsoft.com/copilot/manage/scheduled-prompts without silently resolving their differing scope. | Source: https://learn.microsoft.com/copilot/manage/scheduled-prompts
+- [supported, minor] What's changing; Scope: Surfaces / availability: The admin page describes scheduled prompts across Microsoft Teams, Office.com chat and Microsoft Outlook. | Found: Microsoft Copilot scheduled prompts let users automate Copilot interactions at specified times and frequencies across Microsoft Teams, Office.com chat, and Microsoft Outlook. | Fix: After the surfaces statement add: 'Microsoft's linked Support page describes the new scheduled tasks experience as Copilot Chat on web or Desktop, with Microsoft Teams, Microsoft Outlook and mobile not included in its initial release.' Cite https://support.microsoft.com/topic/29dfd5fb-211a-4515-88a6-730b8074e489, which states those exclusions. | Source: https://learn.microsoft.com/copilot/manage/scheduled-prompts
+- [supported, minor] What's changing; Scope: Users; Governance guidance: At rollout / availability: The admin page says creating and managing scheduled prompts is available only in the Work IQ tab. | Found: Scheduled Prompts is available only in the Work IQ tab in Microsoft Copilot. Users won't see the option to create or manage scheduled prompts outside of the Work IQ tab. | Fix: After the Work IQ statement add: 'The linked Support page instead describes management in Task Hub: select the Task icon in the Copilot app's left sidebar header, then the Scheduled tab. Microsoft's pages differ on the management experience.' Cite https://support.microsoft.com/topic/29dfd5fb-211a-4515-88a6-730b8074e489. Replace the At rollout Work IQ instruction with: 'Tell users that the admin page places scheduled prompt management in Work IQ, while the linked Support page directs users to Task Hub.' | Source: https://learn.microsoft.com/copilot/manage/scheduled-prompts
+- [supported, minor] Risk assessment: Change & support; Scope: Legacy prompts / behaviour: Prompts scheduled during the public preview continue running in Power Automate until they expire. | Found: If you scheduled a prompt during the public preview, it continues to run in Power Automate until it expires before December 31st 2026. | Fix: Replace the public-preview expiry sentence in Scope with: 'The admin page separately says public-preview prompts continue in Power Automate until they expire before December 31, 2026; it also gives January 25, 2027 as the general Power Platform retirement date.' This preserves both published statements at https://learn.microsoft.com/copilot/manage/scheduled-prompts. | Source: https://learn.microsoft.com/copilot/manage/scheduled-prompts
 -->

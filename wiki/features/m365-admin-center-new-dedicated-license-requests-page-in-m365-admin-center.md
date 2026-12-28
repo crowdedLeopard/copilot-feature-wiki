@@ -103,15 +103,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -207,9 +209,9 @@ cost: Low. The only cost the sources show is admin time. The release note names 
 impact: Low. Admins who handle licensing notice it. Microsoft has not said whether it changes anything users see.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; rendered table; What's changing; Governance guidance; Governance controls / admin-path: Microsoft 365 admin center > Billing > Licenses > Requests reaches the existing self-service request process. | Found: On the Licenses page, select the Requests tab. Select the row that contains the request you want to review. Assign licenses to each user through the default Approve the selected license requests option. | Fix: The route stops on the right page. For the all-users approval route, set controls[1].ui.path and its rendered path to 'Billing > Licenses > Requests > request > Approve the selected license requests > Approve'. Add to its note: 'Select all user checkboxes before choosing Approve.' Retain the qualification that this is not confirmed as the new page. Source: https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests. | Source: https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests
-- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: Microsoft Copilot is available as an add-on for eligible commercial Microsoft 365 plans. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. | Fix: The add-on statement remains true, but the source now gives another purchasing option. Add after the licensing-options sentence: 'Microsoft also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Source: https://learn.microsoft.com/copilot/plan/copilot-license-options. Do not infer a licence requirement for the admin page. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
+- [supported, minor] controls[1].ui; rendered table; What's changing; Governance guidance; Governance controls / admin-path: Microsoft 365 admin center > Billing > Licenses > Requests reaches the existing self-service licence request process. | Found: On the **Licenses** page, select the **Requests** tab. ... Select the row that contains the request you want to review. ... Assign licenses to each user through the default **Approve the selected license requests** option. | Fix: The route stops on the right page. Set controls[1].ui.path and its rendered path to 'Billing > Licenses > Requests > request > Approve the selected license requests > Approve'. Add to its note: 'For approval of all users, select all user checkboxes before choosing Approve.' Retain the qualification that this is not confirmed as the new page. Source: https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests. | Source: https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: Microsoft Copilot is available as an add-on for eligible commercial, US Government and education Microsoft 365 subscription plans. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. | Fix: Retain the supported E7 and add-on statement, but add after the licensing-options sentence: 'Microsoft also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Source: https://learn.microsoft.com/copilot/plan/copilot-license-options. Do not infer a licence requirement for the administrator page. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
 -->

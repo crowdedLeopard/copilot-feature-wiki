@@ -111,14 +111,16 @@ changes:
     note: "Corrected: the access row now gives the Microsoft Graph call for adding members to a Copilot role-assignable group and the full role-assignment path; capacity-path navigation caveat added; three What to check items that had no control row revised or removed."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 119 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 123 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 119
-  confirmed: 119
+  claims: 123
+  confirmed: 123
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -204,9 +206,9 @@ In Purview, who can deploy Security Copilot agents is a Purview role group quest
 - Can an administrator reserve part of a capacity for, or cap, a single agent, plugin or user?
 - How do included and provisioned capacities combine in a tenant that has both, and which do embedded experiences draw on first?
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls / admin-path: Azure capacity creation starts at Microsoft Security compute capacities > Resource groups > Plan > Microsoft Security Copilot > Create. | Found: Under Plan, select Microsoft Security Copilot. Then select Create. Confirm that you acknowledge and have read the terms and conditions, then select Review + create. Verify that all the information is correct, then select Create. | Fix: Extend controls[2].ui.path and its rendered table path to 'Microsoft Security compute capacities > Resource groups > Plan > Microsoft Security Copilot > Create > Review + create > Create'. The current path reaches the creation wizard but stops before resource creation. | Source: https://learn.microsoft.com/copilot/security/manual-onboarding
-- [supported, minor] controls[4].api; Governance controls / command: POST /v1.0/groups/{group-id}/members/$ref adds a member to a group already assigned a Copilot role. | Found: POST https://graph.microsoft.com/v1.0/groups/{group-id}/members/$ref | Fix: Append 'The request body sets @odata.id to the member reference.' to controls[4].note and the matching rendered table note. This property is already correctly described in the prose; the call itself needs no change. | Source: https://learn.microsoft.com/graph/api/group-post-members
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Azure capacity creation starts at Microsoft Security compute capacities > Resource groups > Plan > Microsoft Security Copilot > Create. | Found: Under Plan, select Microsoft Security Copilot. Then select Create. Confirm that you acknowledge and have read the terms and conditions, then select Review + create. Verify that all the information is correct, then select Create. | Fix: Extend controls[2].ui.path and the corresponding rendered path to 'Microsoft Security compute capacities > Resource groups > Plan > Microsoft Security Copilot > Create > Review + create > Create'. The existing route reaches the creation wizard but stops before resource creation. | Source: https://learn.microsoft.com/copilot/security/manual-onboarding
+- [supported, minor] controls[4].api; Governance controls table / command: POST /v1.0/groups/{group-id}/members/$ref adds a member to a group already assigned a Copilot role. | Found: POST https://graph.microsoft.com/v1.0/groups/{group-id}/members/$ref | Fix: Append 'The request body sets @odata.id to the member reference.' to controls[4].note and the corresponding rendered table note. The endpoint and its version are correct; the existing prose already describes this property. | Source: https://learn.microsoft.com/graph/api/group-post-members
 -->

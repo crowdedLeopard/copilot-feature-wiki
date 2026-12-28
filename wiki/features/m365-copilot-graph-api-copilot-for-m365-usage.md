@@ -111,15 +111,17 @@ changes:
     note: "Corrected after the independent check: the summary now separates app consent from the reporting role needed for delegated calls; the checklist role path ends at Add assignment; the app-consent review step is removed."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 81
+  claims: 86
+  confirmed: 85
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -220,9 +222,9 @@ cost: Low. Microsoft's Copilot APIs overview lists the usage reports API and req
 impact: Low. Only administrators, analysts and developers who build Copilot adoption reports notice it; end users see no change.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity / behaviour: An application's secret or certificate is an authentication control point for application-level access. | Found: These apps can authenticate and get tokens by using the app's identity, rather than a user's delegated identity, with the OAuth 2.0 client credentials flow. You can prove the app's identity using a client secret or certificate. | Fix: Add https://learn.microsoft.com/entra/identity-platform/v2-app-types#server,-daemons,-and-scripts to sources for the app-secret or certificate advice. | Source: https://learn.microsoft.com/entra/identity-platform/v2-app-types#server,-daemons,-and-scripts
-- [contradicted, minor] Governance controls: standalone disable switch and table / consistency: The prose reports a standalone API disable control as undocumented, but the table has no row representing that gap. | Found: Microsoft Learn documents no switch that turns the Copilot usage reports API off on its own ... [The table contains only reporting-role assignment and report-name concealment.] | Fix: Remove the sentence 'Microsoft Learn documents no switch that turns the Copilot usage reports API off on its own at the time of writing (November 2026).' This removes the unmatched control-absence statement without adding a control row.
+- [supported, minor] Risk assessment: Security & identity / behaviour: An application's secret or certificate is an authentication control point for application-level access. | Found: These apps can authenticate and get tokens by using the app's identity, rather than a user's delegated identity, with the OAuth 2.0 client credentials flow. You can prove the app's identity using a client secret or certificate. | Fix: Add https://learn.microsoft.com/entra/identity-platform/v2-app-types#server-daemons-and-scripts to sources for the app-secret or certificate advice. | Source: https://learn.microsoft.com/entra/identity-platform/v2-app-types
+- [contradicted, minor] Governance controls: standalone disable switch and table / consistency: The prose describes a missing standalone API-disable control, but the controls table does not represent that gap as the standard requires. | Found: Microsoft Learn documents no switch that turns the Copilot usage reports API off on its own at the time of writing (November 2026). [The table contains only role assignment and report-name concealment.] | Fix: Remove the sentence 'Microsoft Learn documents no switch that turns the Copilot usage reports API off on its own at the time of writing (November 2026).' This removes the unmatched control-absence statement without adding a control row.
 -->

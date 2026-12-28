@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Microsoft's licensing page for new Outlook for Windows says using the desktop app with a Microsoft 365 organisational email address needs a plan that includes the desktop versions of the Microsoft 365 apps. Nothing specific to these rule actions is published."
+  notes: "For a single Microsoft 365 organisational account, Microsoft's licensing page for new Outlook for Windows says using the desktop app needs a plan that includes the desktop versions of the Microsoft 365 apps; secondary accounts such as Business Basic or E1 can be added alongside a qualifying one. Nothing specific to these rule actions is published."
 audiences: ["m365-admin","end-user","change-adoption"]
 tags: ["outlook","new-outlook","inbox-rules","exchange","gcc","gcc-high","dod"]
 sources:
@@ -46,8 +46,11 @@ sources:
   - title: "New-InboxRule"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps"
     kind: "learn"
+  - title: "Set-InboxRule"
+    url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-inboxrule?view=exchange-ps"
+    kind: "learn"
 videos: []
-related: ["outlook-manage-multiple-inbox-rules-at-once","outlook-emails-marked-with-external-to-be-supported-as-rules-conditions","outlook-instantly-find-rules-quick-steps-and-more-by-name"]
+related: ["outlook-rule-to-display-desktop-alert-496141","outlook-rule-to-display-desktop-alert","outlook-mailbox-policies"]
 controls:
   - governs: "Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows"
     scope: "user"
@@ -67,7 +70,7 @@ controls:
     note: "Microsoft Learn documents no setting for these actions alone at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-28"
 roadmapModified: "2026-11-25T00:10:31"
 changes:
   - date: "2026-12-04"
@@ -78,19 +81,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
   - date: "2026-12-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 39 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-28"
+    note: "Corrected the licensing statements: the desktop-app licence requirement now applies to a single organisational account, and secondary accounts such as Business Basic or E1 can be added alongside a qualifying one."
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-28"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 38
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "51c2971434bf231bca2790caafb0ecac"
+  contradicted: 0
+  attempts: 0
+  hash: "8957358db9b7f481b712d6ec1745d0a7"
 ---
 
 ## What's changing
@@ -124,7 +131,7 @@ If nobody acts, nothing is switched on for anyone: on the roadmap's description,
 
 ## Cost and licensing
 
-**Licence.** Microsoft's [licensing page for new Outlook for Windows](https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options) says that to use the Outlook for Windows desktop app (classic or new) with a Microsoft 365 organisational email address, you need a plan that includes the desktop versions of the Microsoft 365 apps. Its table lists, among others, Microsoft 365 E3 and E5 and Office 365 E3 and E5. The same page says Microsoft 365 accounts with a Frontline licence can't be added to new Outlook. Nothing specific to the play-a-sound or desktop alert actions is published.
+**Licence.** For a single Microsoft 365 organisational account, Microsoft's [licensing page for new Outlook for Windows](https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options) says that to use the Outlook for Windows desktop app (classic or new) with a Microsoft 365 organisational email address, you need a plan that includes the desktop versions of the Microsoft 365 apps. Its table lists, among others, Microsoft 365 E3 and E5 and Office 365 E3 and E5. For multiple-account setups, if any account added to new Outlook has a qualifying desktop-app licence, secondary accounts such as Business Basic or E1 can also be added. The same page says Microsoft 365 accounts with a Frontline licence can't be added to new Outlook. Nothing specific to the play-a-sound or desktop alert actions is published.
 
 **Meter.** Microsoft publishes no meter or charge for this feature at the time of writing (December 2026).
 
@@ -132,7 +139,7 @@ If nobody acts, nothing is switched on for anyone: on the roadmap's description,
 
 ## Scope
 
-- **Users:** people using new Outlook for Windows with an account whose licence includes the desktop apps (see Cost and licensing).
+- **Users:** People using new Outlook for Windows with a qualifying desktop-app licence on at least one account; eligible secondary accounts can use plans without desktop apps (see Cost and licensing).
 - **Platforms:** Desktop, per the roadmap record; the item is tagged for new Outlook for Windows.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, as the roadmap record lists them.
 - **Rollout:** status Launched, release phase General Availability, target January CY2026.
@@ -175,15 +182,12 @@ The Exchange Online New-InboxRule reference lists a PlaySound parameter, availab
 
 <!-- rationale
 risk: Low. The roadmap describes an alert to the user when matching email arrives in their own mailbox, with no new data access, sharing or automated handling of mail.
-cost: Low. New Outlook already needs a plan that includes the desktop Microsoft 365 apps; Microsoft publishes no separate licence or meter for this rule action, so the cost is user communication and helpdesk time.
+cost: Low. New Outlook needs a qualifying desktop-app licence on at least one account in an organisational-account setup; Microsoft publishes no separate licence or meter for this rule action, so the cost is user communication and helpdesk time.
 impact: Low. Only people using new Outlook for Windows who choose to create such a rule notice the change.
 -->
 
-<!-- verifier-findings (2026-12-28, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence; Scope: Users; rationale: cost / licensing: Using a Microsoft 365 organisational account in new Outlook requires that account's licence to include the desktop Microsoft 365 apps. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: In licensing.notes and the Licence paragraph, qualify the desktop-app requirement as 'For a single Microsoft 365 organisational account' and add: 'For multiple-account setups, if any account added to new Outlook has a qualifying desktop-app licence, secondary accounts such as Business Basic or E1 can also be added.' Replace Scope: Users with 'People using new Outlook for Windows with a qualifying desktop-app licence on at least one account; eligible secondary accounts can use plans without desktop apps (see Cost and licensing).' Keep the Frontline restriction. In the cost rationale, replace the blanket requirement with 'New Outlook needs a qualifying desktop-app licence on at least one account in an organisational-account setup.' | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The EAC path is Roles > Outlook web app policies > policy > Manage features > Information management. | Found: go to Roles > Outlook web app policies. [...] select the policy [...] Features: Select Manage features. In the Edit features flyout [...] Information management | Fix: Complete controls[0].ui.path and the rendered path as 'Roles > Outlook web app policies > policy > Manage features > Information management > Inbox Rules', and use that route in Before rollout. The already-cited create-outlook-web-app-mailbox-policy page places Inbox Rules under Information management. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
-- [supported, minor] Open questions: PowerShell / command: Set-InboxRule also has a PlaySound parameter. | Found: -PlaySound [...] Applicable: Exchange Online [...] This parameter is available only in the cloud-based service. [...] {{ Fill PlaySound Description }} | Fix: Add the Set-InboxRule reference to sources: https://learn.microsoft.com/powershell/module/exchangepowershell/set-inboxrule?view=exchange-ps. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-inboxrule?view=exchange-ps
+- [supported, minor] controls[0].ui; Governance guidance: Before rollout; rendered controls table / admin-path: The Exchange admin center route is Roles > Outlook web app policies > policy > Manage features > Information management. | Found: go to Roles > Outlook web app policies. ... select the policy ... Features: Select Manage features. ... Information management | Fix: Complete the control and checklist paths as 'Exchange admin center > Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules'. The cited modify-policy page gives the route; the already-cited create-policy page lists Inbox Rules under Information management: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
 -->

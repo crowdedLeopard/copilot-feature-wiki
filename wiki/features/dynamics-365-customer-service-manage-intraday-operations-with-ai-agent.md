@@ -81,10 +81,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -194,9 +196,9 @@ cost: Low. The only cost the sources show is admin and supervisor time to config
 impact: Medium. Supervisors, schedulers and service representatives in contact centres would notice first, because their breaks, shifts and channel assignments are what the agent is described as changing.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's instruction to take stock of workforce-management installation and use has a corresponding controls-table row. | Found: Check whether workforce management is already installed and in use in your environments ... Controls table: Intraday Agent availability/actions; existing workforce alerts. | Fix: Remove the Before rollout bullet beginning 'Check whether workforce management is already installed and in use in your environments': the installation and enablement control it asks readers to check has no corresponding controls-table row.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist's instruction to check the intraday performance and adherence history reports has corresponding controls-table rows. | Found: Check the existing preview intraday performance report and adherence history report ... Controls table: Intraday Agent availability/actions; existing workforce alerts. | Fix: Remove the After rollout bullet beginning 'Check the existing preview intraday performance report and adherence history report': the reporting controls it asks readers to check have no corresponding controls-table rows.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's instruction to check workforce-management installation and use has a corresponding controls-table row. | Found: Check whether workforce management is already installed and in use in your environments ... Controls table: Intraday Agent availability/actions; existing workforce alerts. | Fix: Remove the Before rollout bullet beginning 'Check whether workforce management is already installed and in use in your environments': the installation and enablement check has no corresponding controls-table row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist's instruction to check the intraday performance and adherence history reports has corresponding controls-table rows. | Found: Check the existing preview intraday performance report and adherence history report ... Controls table: Intraday Agent availability/actions; existing workforce alerts. | Fix: Remove the After rollout bullet beginning 'Check the existing preview intraday performance report and adherence history report': the reporting check has no corresponding controls-table rows.
 -->

@@ -98,19 +98,23 @@ changes:
     note: "Corrected: removal is documented as taking participants out of the cycle's raw data exports, so that open question now asks only about Viva Insights; removed an overstated sentence that Service Admin membership is managed only from the Microsoft 365 admin center."
   - date: "2026-12-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-28"
+    note: "Corrected: removed the open question asking whether a removal from a closed cycle also removes the participant's data from Viva Insights."
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-28"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 64
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "2924fbab8a6e5f2bd2abb88522530824"
+  contradicted: 0
+  attempts: 0
+  hash: "eee870285ee2ddb765f7fee120a5119d"
 ---
 
 ## What's changing
@@ -194,16 +198,9 @@ Learn attributes the action to Viva Glint Admins but does not name the user-role
 - Is the roadmap item the existing **Remove participants from results** feature (manual selection up to 25 participants per removal; file upload with no limit on the number of participants), a larger batch size, or its release in GCC? Watch the Learn page and Message center.
 - Which Viva Glint user-role permission allows **Remove participants from results**, and can it be withheld from non-Service Admin roles?
 - Is a participant removal also recorded in the Microsoft Purview audit log, outside the Glint Activity Audit Log?
-- Does a removal from a closed cycle also remove that participant's data from Viva Insights analysis for the cycle?
 
 <!-- rationale
 risk: Low. The removal is an action for Viva Glint admins on a closed cycle, and nothing is removed until one runs it; the care needed is that Microsoft documents it as irreversible and as recalculating manager and overall results.
 cost: Low. Viva Glint already requires a Viva Suite or Viva Glint subscription plan, and Microsoft publishes no separate charge for this action; the cost is Glint admin time.
 impact: Low. Viva Glint admins use it; managers and leaders notice when a closed cycle's reports are recalculated after a removal.
--->
-
-<!-- verifier-findings (2026-12-28, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: fourth bullet / absence: Microsoft has not said whether a removal's deleted cycle data is also removed from Viva Insights analysis. | Found: User data is deleted from the **People** feature on the Viva Glint admin dashboard. Any data deleted from Glint is deleted from Insights, as well. | Fix: Remove the final Open questions bullet, 'Does a removal from a closed cycle also remove that participant's data from Viva Insights analysis for the cycle?' The integration guidance at https://learn.microsoft.com/viva/glint/setup/insights-integration states that any data deleted from Glint is deleted from Insights as well; the removal documentation explicitly says this action permanently deletes the participant's cycle data. | Source: https://learn.microsoft.com/viva/glint/setup/insights-integration
 -->

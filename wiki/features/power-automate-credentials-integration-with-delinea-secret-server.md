@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
-  notes: "Power Automate Premium includes premium RPA features, including retrieving and using desktop-flow credentials; for unattended desktop flow executions, use Power Automate Process or enable pay-as-you-go. Microsoft has not published licensing specific to the Delinea provider."
+  notes: "Power Automate Premium includes premium RPA features, including retrieving and using desktop-flow credentials; for unattended desktop flow executions, use Power Automate Process or enable pay-as-you-go. For runs triggered from cloud flows under the Process license, the connection user also needs Premium or another user license with desktop flows entitlement."
 audiences: ["power-platform-admin","security","service-owner","maker"]
 tags: ["power-automate","desktop-flows","authentication","identity","integration","automation"]
 sources:
@@ -99,7 +99,7 @@ controls:
     note: "Applies to Credential records referenced by the Get credential action; manage their access through the component page or Dataverse security roles. PrincipalAccess identifies the recipient and access rights."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-11-23"
+updated: "2026-12-28"
 roadmapModified: "2026-11-12T01:35:00"
 changes:
   - date: "2026-11-16"
@@ -122,19 +122,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-12-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-28"
+    note: "Corrected after verification: added that desktop flow runs triggered from cloud flows under the Process licence need a connection user with Power Automate Premium or another licence with desktop flows entitlement."
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-28"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "f20123316c9fd17a1a445e4f1efe03c2"
+  contradicted: 0
+  attempts: 0
+  hash: "f1cc5ea63f1add9774a2f992945aaecf"
 ---
 
 ## What's changing
@@ -176,7 +180,7 @@ If nobody acts, nothing is documented to change. The decision for a service owne
 
 Licensing specific to the Delinea provider is not yet published. The roadmap item names no licence, and Microsoft Learn has no page on the Delinea provider at the time of writing (November 2026).
 
-For credentials in desktop flows generally, the [Premium RPA features](https://learn.microsoft.com/power-automate/desktop-flows/premium-features) page lists "Credentials: Retrieve and use credentials in desktop flows" among the features that the Power Automate Premium licence includes. For unattended desktop flow executions, use Power Automate Process or enable pay-as-you-go ([Types of Power Automate licenses](https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types)). Desktop flow users in a pay-as-you-go-enabled environment have access to most of the premium features in that environment. What the Delinea provider will need beyond this is not stated, so check the Power Automate licensing pages once Microsoft documents the provider.
+For credentials in desktop flows generally, the [Premium RPA features](https://learn.microsoft.com/power-automate/desktop-flows/premium-features) page lists "Credentials: Retrieve and use credentials in desktop flows" among the features that the Power Automate Premium licence includes. For unattended desktop flow executions, use Power Automate Process or enable pay-as-you-go ([Types of Power Automate licenses](https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types)). For desktop flow runs triggered from cloud flows operating under the Process license, the connection user also needs Power Automate Premium or another user license with desktop flows entitlement ([Types of Power Automate licenses](https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types)). Desktop flow users in a pay-as-you-go-enabled environment have access to most of the premium features in that environment. What the Delinea provider will need beyond this is not stated, so check the Power Automate licensing pages once Microsoft documents the provider.
 
 Indirect costs may include admin time to configure the provider and any infrastructure the Delinea integration needs; neither is documented yet. Delinea's own licence terms are set by Delinea and are outside the Microsoft sources. No separate Delinea-provider meter is published. Microsoft's [Power Automate flow-run meters](https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters) are in preview: in a pay-as-you-go environment, attended desktop runs cost $0.60 per run unless the user's licence includes attended RPA, and unattended runs cost $3.00 per run regardless of assigned environment capacity; these charges bill the linked Azure subscription.
 
@@ -235,12 +239,4 @@ For CyberArk, the application and its certificate are configured per machine or 
 risk: Medium. The feature would let unattended desktop flows retrieve machine credentials from an external vault, and Microsoft Learn documents no setup path, admin switch or permission model for it at the time of writing (November 2026).
 cost: Variable. In pay-as-you-go environments, the preview Power Automate flow-run meters charge $0.60 per attended desktop run unless the user has attended RPA entitlement, and $3.00 per unattended run. No separate Delinea-provider meter or provider-specific licensing is published.
 impact: Low. Admins, security teams and makers who run desktop flows would notice; end users would not, and the roadmap item describes an additional credential provider, not a change to existing flows.
--->
-
-<!-- verifier-findings (2026-12-28, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: The unattended licensing guidance says to use Power Automate Process or enable pay-as-you-go, without the connection-user qualification for cloud-triggered Process-licensed runs. | Found: To trigger attended or unattended desktop flow runs from cloud flows that are operating under the Process license, the user whose connection is used to run the desktop flow needs a Power Automate Premium license (or other user license with desktop flows entitlement). | Fix: In licensing.notes and Cost and licensing, retain the Process/pay-as-you-go guidance and append: "For desktop flow runs triggered from cloud flows operating under the Process license, the connection user also needs Power Automate Premium or another user license with desktop flows entitlement." Cite https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types. | Source: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: The Azure Key Vault guide documents Get credential use inside desktop flows with a sensitive produced variable. | Found: This variable is marked as "sensitive" and can't be changed. ... Limitations ... Currently, this feature is available only for desktop flow connections. | Fix: Add: "The Azure Key Vault guide also retains a limitation saying 'Currently, this feature is available only for desktop flow connections', despite documenting Get credential use in desktop flows." Cite https://learn.microsoft.com/power-automate/desktop-flows/create-azurekeyvault-credential. | Source: https://learn.microsoft.com/power-automate/desktop-flows/create-azurekeyvault-credential
 -->

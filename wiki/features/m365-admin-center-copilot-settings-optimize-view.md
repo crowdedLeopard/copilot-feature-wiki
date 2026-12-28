@@ -66,15 +66,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 43
+  claims: 49
+  confirmed: 47
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -166,9 +168,9 @@ cost: Low. The only cost the sources show is admin time; no licence or meter spe
 impact: Low. It is an admin-facing landing experience in the Microsoft 365 admin center; users notice only if an admin acts on a recommendation and changes a Copilot setting.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The review action rating fits the described new landing experience. | Found: action: "review"; What's changing: "a new Copilot settings landing experience". The assessment scale assigns prepare to a redesign that arrives anyway, including when its default state is unknown. | Fix: Change action from review to prepare: this is a new landing experience rather than a capability that changes nothing until an administrator chooses it.
-- [contradicted, minor] Governance guidance: Before rollout, first bullet / consistency: Every control that the governance checklist asks readers to check has a controls-table row. | Found: Checklist: "Confirm who holds the AI Administrator and Global Reader roles". The controls table has only Optimize-view visibility and AI-subprocessor access, not role assignments. | Fix: Remove the Before rollout bullet 'Confirm who holds the AI Administrator and Global Reader roles, because those roles decide who can change and who can only view Copilot settings.' Retain the supported role descriptions elsewhere; do not add a control row.
+- [contradicted, minor] front matter: action; What's changing / consistency: The review action rating fits the new landing experience described by the page. | Found: action: "review"; "a new Copilot settings landing experience". The assessment scale assigns prepare to a redesign that arrives anyway, even when its default state is unknown. | Fix: Change action from review to prepare: the roadmap describes a new landing experience, not an optional capability that changes nothing until an administrator chooses it.
+- [contradicted, minor] Governance guidance: Before rollout, first bullet; Governance controls / consistency: Every control the governance checklist asks readers to check has a controls-table row. | Found: "Confirm who holds the AI Administrator and Global Reader roles"; the table contains only Optimize-view visibility and AI-provider subprocessor access, not role assignments. | Fix: Remove the Before rollout bullet 'Confirm who holds the AI Administrator and Global Reader roles, because those roles decide who can change and who can only view Copilot settings.' Retain the supported role descriptions elsewhere; do not add a control row.
 -->

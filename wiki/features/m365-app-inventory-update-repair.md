@@ -94,15 +94,17 @@ changes:
     note: "Corrected after verification: removed the unsupported OfficeClickToRun.exe command and its note, added the documented error-code exception to Needs repair, and narrowed the CDN download to the latest available build."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 85
+  claims: 96
+  confirmed: 96
   unconfirmed: 0
   contradicted: 0
   attempts: 0
