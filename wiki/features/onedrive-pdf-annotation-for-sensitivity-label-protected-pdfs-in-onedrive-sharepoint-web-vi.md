@@ -105,15 +105,17 @@ changes:
     note: "Removed the unsupported statement that the PDF sensitivity-label tenant setting defaults to False, from Risk assessment and the Before rollout checklist."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-28"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -206,8 +208,8 @@ cost: Low. The only cost the sources show is admin time to test it; a licence or
 impact: Low. Only users who open label-protected PDFs in the OneDrive or SharePoint web viewer, and hold usage rights on them, would notice.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table row 2 / admin-path: Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels reaches the page from which label encryption permissions are configured. | Found: Sign in to the Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels ... To edit an existing label, select it, and then select the Edit label icon. | Fix: The path stops on the correct page. Expand the row's note to: 'Select a label and then Edit label. On the Access control page, select Configure access control settings and Assign permissions now; use Assign permissions to add users or groups and choose their permissions.' The route is documented at https://learn.microsoft.com/purview/create-sensitivity-labels and https://learn.microsoft.com/purview/encryption-sensitivity-labels. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [supported, minor] controls[1].ui; Governance controls table row 2 / admin-path: Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels reaches the page from which label encryption permissions are configured. | Found: Sign in to the Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels ... To edit an existing label, select it, and then select the Edit label icon. | Fix: Keep the path, which stops on the correct page, and expand the note to: 'Select a label and then Edit label. On Choose protection settings for the types of items you selected, select Control access. On Access control, select Configure access control settings and Assign permissions now; use Assign permissions to add users or groups and choose permissions.' The remaining steps are documented at https://learn.microsoft.com/purview/create-sensitivity-labels and https://learn.microsoft.com/purview/encryption-sensitivity-labels. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
 -->

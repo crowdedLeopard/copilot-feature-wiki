@@ -71,15 +71,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
+  claims: 49
+  confirmed: 48
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -169,8 +171,8 @@ cost: Low. Viva Glint's licensing page names a Viva Suite or Viva Glint subscrip
 impact: Low. The documented CSV capability is chosen by survey authors when editing multiple-choice questions.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The CSV authoring field that the Before rollout checklist tells administrators to check is represented in the controls table. | Found: Check whether the CSV upload field appears on a multiple-choice question in the Viva Glint app [...] Controls: Tenant or survey-level switch for long option lists, CSV option upload and search; ui: null; api: null. | Fix: Remove the Before rollout bullet 'Check whether the CSV upload field appears on a multiple-choice question in the Viva Glint app, since the roadmap item still shows In development.' The existing row concerns a separate enablement switch, not the editable CSV authoring field.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The CSV authoring field that the checklist asks administrators to check has a corresponding controls-table row. | Found: Check whether the CSV upload field appears on a multiple-choice question in the Viva Glint app [...] Tenant or survey-level switch for long option lists, CSV option upload and search [...] Not yet documented | Fix: Remove the Before rollout bullet 'Check whether the CSV upload field appears on a multiple-choice question in the Viva Glint app, since the roadmap item still shows In development.' The existing table row concerns a separate enablement switch, not the editable CSV authoring field.
 -->

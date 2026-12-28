@@ -2,33 +2,39 @@
   "slug": "microsoft-viva-viva-glint-remove-bulk-users-from-closed-survey",
   "roadmapId": 557978,
   "title": "Viva Glint: remove participants in bulk from closed survey cycles",
-  "status": "verified-with-gaps",
-  "date": "2026-12-20",
+  "status": "held",
+  "date": "2026-12-28",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 60,
-    "confirmed": 60,
-    "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 0,
-    "minor": 2
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-28",
+    "reasons": [
+      "1 blocking finding (claim 61)"
+    ]
   },
-  "summary": "The briefing passes: the removal limits, irreversible deletion, administrator paths, licensing and audit summaries are supported by Microsoft documentation, and the roadmap facts match the record. Two minor clarifications remain: Microsoft pages disagree about where Service Admin membership can be managed, and the final open question includes raw data exports even though their removal is documented.",
+  "counts": {
+    "claims": 62,
+    "confirmed": 61,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the briefing treats removal from raw data exports as an open question, although Microsoft explicitly documents that the selected cycle's raw exports are affected. The control paths, removal limits and licensing are supported. The exclusive claim about managing Service Admin membership also needs to acknowledge conflicting Microsoft guidance.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; title",
+      "where": "summary; What's changing: first paragraph",
       "type": "record",
-      "claim": "Microsoft plans to enable Viva Glint Admins to remove survey participants from closed surveys in bulk.",
+      "claim": "Microsoft plans to enable Viva Glint Admins to remove participants from closed surveys in bulk.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature enhancement will enable Viva Glint Admins to remove survey participants from closed surveys in bulk.",
@@ -37,7 +43,18 @@
     },
     {
       "n": 2,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "This change belongs to Microsoft Viva and concerns Viva Glint.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Viva: Viva Glint - Remove bulk users from closed survey\"; \"products\": [\"Microsoft Viva\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
@@ -47,32 +64,10 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: targetDate; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap target is December CY2026, not a committed availability date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"December CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 4,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -80,19 +75,8 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: clouds; What's changing; Scope",
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
       "claim": "GCC is the only cloud listed in the roadmap record.",
       "status": "supported",
@@ -102,120 +86,54 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: roadmapModified",
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope: Platform",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-06-11T23:15:28.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-06-11T23:15:28\"",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap target is December CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Viva.",
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Removal is user-opt-in: a Glint admin chooses to run it, rather than participants being removed automatically.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Viva\"]",
+      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
+      "quote": "From the Actions menu or the overflow menu (⋯), select [Remove participants from results].",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "controls[0].ui; Governance controls table; What's changing",
-      "type": "admin-path",
-      "claim": "The removal control is in the Viva Glint admin dashboard at Configuration > Survey programs > program > closed cycle > Actions > Remove participants from results.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
-      "quote": "Go to Configuration. Select Survey programs. Choose the relevant program. Open the closed cycle where you want to remove participants. ... From the Actions menu or the overflow menu (⋯), select [Remove participants from results].",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "controls[0].api; Governance controls table",
-      "type": "absence",
-      "claim": "Microsoft has not documented an API or automation call for removing participants from a closed survey cycle.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint remove participants from results closed survey cycle API PowerShell Microsoft Graph. Read Delete user data from Viva Glint and the returned removal, deletion FAQ and Graph excerpts; none documents this operation as an API.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Service Admin assignment is at Microsoft 365 admin center > Settings > Viva > Viva Glint > Assign Glint service admin > Add users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
-      "quote": "Go to Settings and select Viva. In the list of applications, select Viva Glint. Select Assign Glint service admin and choose Add users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "Microsoft has not documented an automation call that assigns the Viva Glint Service Admin role.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint Service Admin assign remove Microsoft Graph PowerShell API role membership. Read Assign Viva Glint Service and Tenant Administrators and returned Graph assignment and key-role excerpts; no passage maps those APIs to this in-app role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The in-app Activity Audit Log is at Viva Glint admin dashboard > Configuration > Service Configuration > Activity Audit Log.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
-      "quote": "From the admin dashboard, select the Configuration symbol, then in Service Configuration, choose Activity Audit Log.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "controls[2].api; Governance controls table",
-      "type": "absence",
-      "claim": "Microsoft has not documented an API or automation call for the in-app Viva Glint Activity Audit Log.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint Activity Audit Log API download PowerShell Microsoft Graph. Read Activity Audit Log and returned Graph audit-record excerpts; Graph describes the Microsoft 365 unified audit log, not retrieval of this in-app log or its removal summaries.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[3]; Governance controls table and prose",
-      "type": "absence",
-      "claim": "Microsoft has not documented a tenant-wide UI switch or API that disables removing participants from results.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint remove participants from results disable tenant switch approval permission custom user role; \"Viva Glint\" \"Remove participants from results\" permission admin enable. Read Delete user data, User Roles and returned access excerpts; no such switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "Removal is user-opt-in: nothing is removed until a Viva Glint admin chooses and runs the action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
-      "quote": "From the Actions menu or the overflow menu (⋯), select [Remove participants from results]. ... Choose a removal method ... Review the impact summary, then select [Confirm exclusions].",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The action is an included option within the licensed Viva Glint product rather than a separately documented entitlement.",
+      "claim": "The licensing model is included, as an option inside the licensed Viva Glint product.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
       "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
@@ -223,7 +141,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 11,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Using Viva Glint requires a Viva Suite or Viva Glint subscription plan.",
@@ -234,10 +152,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "Cost and licensing",
+      "n": 12,
+      "where": "Cost and licensing: first paragraph",
       "type": "licensing",
-      "claim": "The number of active licences should be greater than or equal to the number of active users in Viva Glint.",
+      "claim": "The total number of active subscription licences should be at least the number of active users in the app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
       "quote": "The total number of active licenses in your subscriptions should be greater than or equal to the number of active users in the app.",
@@ -245,7 +163,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 13,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Individual user licence assignment is not required for using Viva Glint.",
@@ -256,54 +174,54 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 14,
       "where": "front matter: licensing.notes",
       "type": "absence",
       "claim": "The Viva Glint licensing page names no separate licence for removing participants.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Glint remove participants results pricing license meter roadmap 557978. Read the entire Viva Glint licensing page and the removal feature page; neither names a separate participant-removal licence.",
+      "quote": "Searched: Viva Glint remove participants closed survey bulk roadmap 557978 licensing price meter charge. Read Viva Glint licensing and Delete user data in full; neither names a separate removal licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 15,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft publishes no separate price, charge or meter for this participant-removal action or the roadmap enhancement.",
+      "claim": "Microsoft publishes no separate removal price or meter on the licensing page or for this roadmap item.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Glint remove participants results pricing license meter roadmap 557978. Read Viva Glint licensing, Delete user data from Viva Glint, the roadmap record and returned licensing excerpts; no separate price, charge or meter is stated.",
+      "quote": "Searched: Viva Glint remove participants closed survey bulk roadmap 557978 licensing price meter charge. Read Viva Glint licensing, Delete user data and the roadmap record; no removal-specific price or meter was stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment: Security & identity; Scope",
-      "type": "role",
-      "claim": "The documented action requires the Viva Glint Admin role.",
+      "n": 16,
+      "where": "controls[0].ui; Governance controls: first table row; What's changing",
+      "type": "admin-path",
+      "claim": "The removal path is Viva Glint admin dashboard > Configuration > Survey programs > program > closed cycle > Actions > Remove participants from results.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
-      "quote": "Required role. You need the Viva Glint Admin role to remove participants.",
+      "quote": "Go to Configuration. Select Survey programs. Choose the relevant program. Open the closed cycle where you want to remove participants. ... From the Actions menu or the overflow menu (⋯), select [Remove participants from results].",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Scope; controls[0].note",
-      "type": "behaviour",
-      "claim": "Each removal applies to a single closed survey cycle.",
+      "n": 17,
+      "where": "controls[0].api; Governance controls: first table row",
+      "type": "absence",
+      "claim": "No API or automation for participant removal from a closed cycle is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
-      "quote": "Each removal applies to one survey cycle (or timeline) at a time.",
+      "source": null,
+      "quote": "Searched: Viva Glint remove participants from results API PowerShell Microsoft Graph closed cycle. Read Delete user data and search excerpts; results document the UI or unrelated call-participant cmdlets, not Glint removal automation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Scope; controls[0].note",
+      "n": 18,
+      "where": "controls[0].note; What's changing; Scope: Where",
       "type": "behaviour",
-      "claim": "Participants cannot be removed while the survey cycle is live.",
+      "claim": "Participants can be removed only from closed cycles, not while a cycle is live.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
       "quote": "You can only remove participants from closed survey cycles. ... You can't remove participants while a cycle is live.",
@@ -311,8 +229,19 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Risk assessment; Scope; controls[0].note; Governance guidance",
+      "n": 19,
+      "where": "What's changing; Scope: Where",
+      "type": "behaviour",
+      "claim": "Each removal applies to one survey cycle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
+      "quote": "Each removal applies to one survey cycle (or timeline) at a time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; What's changing; Risk assessment; Scope; Open questions",
       "type": "behaviour",
       "claim": "Manual selection allows up to 25 participants per removal.",
       "status": "supported",
@@ -322,10 +251,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Risk assessment; Scope; Open questions",
+      "n": 21,
+      "where": "What's changing; Risk assessment; Scope: Where; Open questions",
       "type": "behaviour",
-      "claim": "File upload has no limit on the number of participants.",
+      "claim": "The file-upload method has no limit on the number of participants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
       "quote": "Upload a file | Large removals | No limit on the number of participants. See Prepare your file.",
@@ -333,43 +262,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; Governance guidance: Before rollout",
+      "n": 22,
+      "where": "summary; controls[0].note; What's changing; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "Microsoft describes mistaken inclusion as a use for participant removal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
-      "quote": "Use it when participants were included by mistake",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing; Why it matters; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Microsoft describes supporting a Data Subject Request as a use for participant removal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
-      "quote": "to support a Data Subject Request (DSR)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What's changing; Why it matters; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Microsoft describes correcting data after results are generated as a use for participant removal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
-      "quote": "or to correct data after results are generated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "summary; What's changing; Risk assessment; controls[0].note; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "Removal is irreversible, and Viva Glint cannot restore the removed participants or their cycle data.",
+      "claim": "Participant removal is irreversible and removed results cannot be restored.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
       "quote": "Removing participants is permanent and can't be undone. ... Viva Glint can't restore removed participants or their data.",
@@ -377,10 +273,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "summary; What's changing; controls[0].governs",
+      "n": 23,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The action removes the participant from the selected survey cycle.",
+      "claim": "The action removes participants from the selected survey cycle.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
       "quote": "Remove the participant from the selected survey cycle, whether or not they responded.",
@@ -388,10 +284,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "summary; What's changing; Risk assessment: Data exposure; controls[0].governs",
+      "n": 24,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure and Change & support",
       "type": "behaviour",
-      "claim": "Removal permanently removes the participant's results from that cycle's reports and analytics.",
+      "claim": "The participant's results are permanently removed from the selected cycle's analytics and reporting views.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
       "quote": "The participant and their survey data are permanently removed from that cycle's reports, analytics, and raw data exports.",
@@ -399,8 +295,8 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk and impact",
+      "n": 25,
+      "where": "What's changing; Risk assessment; Governance guidance; rationale: risk and impact",
       "type": "behaviour",
       "claim": "Manager results are recalculated after removal.",
       "status": "supported",
@@ -410,7 +306,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 26,
       "where": "What's changing; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
       "claim": "Overall results are recalculated after removal.",
@@ -421,10 +317,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 27,
       "where": "What's changing; Risk assessment: Data exposure; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Participant removal does not delete the user's profile or employee record.",
+      "claim": "Participant removal does not delete the user's profile data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
       "quote": "Removal doesn't: Delete the user's profile or employee record in Viva Glint.",
@@ -432,7 +328,7 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 28,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Participant removal does not affect other survey cycles.",
@@ -443,106 +339,84 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "What's changing",
+      "n": 29,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft describes mistaken inclusion as a use case for removal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
+      "quote": "Use it when participants were included by mistake",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft describes supporting a data subject request as a use case for removal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
+      "quote": "to support a Data Subject Request (DSR)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft describes correcting data after results are generated as a use case for removal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
+      "quote": "or to correct data after results are generated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing: second paragraph",
       "type": "absence",
-      "claim": "The documented removal procedure contains no step to enable the feature first.",
+      "claim": "The removal documentation gives no prerequisite step to enable the feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Glint\" \"Remove participants from results\" permission admin enable. Read Before you begin and Steps to remove participants on Delete user data from Viva Glint; the procedure starts at Configuration and has no preceding enablement step.",
+      "quote": "Searched: Viva Glint remove participants from results disable tenant switch enable approval permission user role. Read Delete user data and Manage General Settings; no participant-removal enablement switch or prerequisite was documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "What's changing",
-      "type": "admin-path",
-      "claim": "Delete User is an action available after opening an employee from the People page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
-      "quote": "Select People from the Employees section on your Glint admin dashboard. ... Open that employee's page. From the Actions dropdown menu, choose Delete User.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "What's changing",
+      "n": 33,
+      "where": "What's changing: Delete User comparison",
       "type": "behaviour",
-      "claim": "Delete User deletes the person from Viva Glint, unlike participant removal from a single cycle.",
+      "claim": "Delete User on the People page deletes the person from Viva Glint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
-      "quote": "Select Delete to delete the user. ... When a user is deleted, they're not immediately permanently deleted. A user's employee record is in a soft-deleted state for 30 days.",
+      "quote": "Select People from the Employees section on your Glint admin dashboard. ... From the Actions dropdown menu, choose Delete User.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "What's changing",
+      "n": 34,
+      "where": "What's changing: Delete User comparison",
       "type": "behaviour",
-      "claim": "Deleting a user can erase their survey responses depending on the platform-level data deletion setting.",
+      "claim": "Deleting a user can also erase their survey responses, depending on the platform-level deletion setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
-      "quote": "retain all survey responses and identifiable data for deleted users ... or erase all data related to the requester, including survey responses. This configuration is set at the platform level and applies to all delete requests equally",
+      "quote": "Viva Glint Admins ... can choose to either: retain all survey responses and identifiable data for deleted users ... or erase all data related to the requester, including survey responses.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Why it matters; Risk assessment: Change & support; controls[2].note; Governance guidance",
-      "type": "behaviour",
-      "claim": "Every participant removal is recorded in the Viva Glint Activity Audit Log.",
+      "n": 35,
+      "where": "What's changing; Risk assessment: Security & identity; Scope: Who runs it",
+      "type": "role",
+      "claim": "The required role for participant removal is Viva Glint Admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
-      "quote": "Every removal, whether manual or by file upload, is recorded in the Activity Audit Log.",
+      "quote": "Required role. You need the Viva Glint Admin role to remove participants.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Why it matters; Risk assessment: Change & support; controls[2].note; Governance guidance",
-      "type": "behaviour",
-      "claim": "A participant-removal summary can be downloaded from the Activity Audit Log.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
-      "quote": "Find the participant removal event. Download the summary file.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Why it matters; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The downloadable summary identifies who ran the removal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
-      "quote": "The summary file includes: ... Who ran the removal",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Why it matters; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The downloadable summary identifies the survey cycle.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
-      "quote": "Survey program and cycle (or timeline)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Why it matters; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The downloadable summary lists every included email address with its removal result.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
-      "quote": "Each email address included in the removal and its result",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
+      "n": 36,
       "where": "controls[1].governs; Risk assessment: Security & identity",
       "type": "role",
       "claim": "Viva Glint Service Admins have access to all administrative functionality in the app.",
@@ -553,10 +427,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 37,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Viva Glint Service Admins have access to all survey data within the app.",
+      "claim": "Viva Glint Service Admins have access to all survey data in the app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
       "quote": "having access to all administrative functionality and all survey data within the app.",
@@ -564,10 +438,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[1].note; Risk assessment: Security & identity; Scope; Governance controls",
+      "n": 38,
+      "where": "controls[1].note; Risk assessment; Scope; Governance controls",
       "type": "role",
-      "claim": "Only a Microsoft 365 Global Administrator or Viva Glint Tenant Administrator can add or remove Service Admin members.",
+      "claim": "A Microsoft 365 Global Administrator can assign Viva Glint Service Admins.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
       "quote": "Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center.",
@@ -575,8 +449,41 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Governance controls",
+      "n": 39,
+      "where": "controls[1].note; Risk assessment; Scope; Governance controls",
+      "type": "role",
+      "claim": "A Viva Glint Tenant Administrator can assign Viva Glint Service Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].ui; Governance controls: second table row; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The Service Admin assignment path is Microsoft 365 admin center > Settings > Viva > Viva Glint > Assign Glint service admin > Add users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Go to Settings and select Viva. In the list of applications, select Viva Glint. Select Assign Glint service admin and choose Add users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].api; Governance controls: second table row",
+      "type": "absence",
+      "claim": "No API or automation for assigning the Viva Glint Service Admin role is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint Service Admin assign membership Microsoft Graph PowerShell API; \"Viva Glint\" \"Service Admin\" \"API\". Read administrator-assignment, tenant-provisioning and role excerpts; general Graph role APIs do not identify this in-app role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls: closing paragraph",
       "type": "admin-path",
       "claim": "Service Admin membership is managed only from the Microsoft 365 admin center.",
       "status": "supported",
@@ -586,30 +493,151 @@
       "fix": "Replace the sentence with: 'The administrator-assignment page directs Global Administrators or Viva Glint Tenant Administrators to manage Service Admin membership in the Microsoft 365 admin center; the tenant-provisioning page separately says Service Admins can be updated or added within the product.' Cite https://learn.microsoft.com/viva/glint/setup/viva-glint-tenant-provision, which says 'You can update this or add more Viva Glint service administrators within the product anytime.'"
     },
     {
-      "n": 52,
-      "where": "Risk assessment: Autonomy & actions; Governance controls",
+      "n": 43,
+      "where": "controls[2].ui; Governance controls: third table row; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "The audit-log path is Viva Glint admin dashboard > Configuration > Service Configuration > Activity Audit Log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "From the admin dashboard, select the Configuration symbol, then in Service Configuration, choose Activity Audit Log.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].api; Governance controls: third table row",
       "type": "absence",
-      "claim": "Microsoft documents no separate approval step before an admin runs participant removal.",
+      "claim": "No API or automation for reviewing the in-app Activity Audit Log is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Glint remove participants from results disable tenant switch approval permission custom user role. Read the full removal procedure in Delete user data from Viva Glint; it requires the initiating admin's impact-summary confirmation, not another approver.",
+      "quote": "Searched: Viva Glint Activity Audit Log download API Microsoft Graph PowerShell participant removal; \"Viva Glint\" \"Activity Audit Log\" \"API\". Read Activity Audit Log, Delete user data and Purview excerpts; no in-app log API was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[2].note; Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Every participant removal is recorded in the Activity Audit Log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
+      "quote": "Every removal, whether manual or by file upload, is recorded in the Activity Audit Log.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].note; Why it matters; Risk assessment; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The removal summary is downloadable from the Activity Audit Log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
+      "quote": "Find the participant removal event. Download the summary file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The summary identifies who ran the removal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
+      "quote": "The summary file includes: ... Who ran the removal",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The summary identifies the survey cycle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
+      "quote": "The summary file includes: ... Survey program and cycle (or timeline)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The summary lists each included email address and its result.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
+      "quote": "Each email address included in the removal and its result",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Service Admin additions appear in the Activity Audit Log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "Service Admin added | A user was added to the Service Admin role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Service Admin removals appear in the Activity Audit Log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "Service Admin removed | A user was removed from the Service Admin role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[3]; Governance controls: final table row and closing paragraph",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant-wide UI or API switch to disable participant removal.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint remove participants from results disable tenant switch enable approval permission user role. Read Delete user data, Manage General Settings, Set up User Roles and custom-access guidance; no removal-specific tenant switch was documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "Governance controls; Open questions",
+      "where": "Risk assessment: Autonomy & actions; Governance controls: closing paragraph",
       "type": "absence",
-      "claim": "Microsoft does not name the custom user-role permission that grants the participant-removal action.",
+      "claim": "Microsoft documents no separate approval step before participant removal runs.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Glint remove participants from results disable tenant switch approval permission custom user role; \"Viva Glint\" \"Remove participants from results\" permission admin enable. Read Delete user data and Set up Viva Glint User Roles; no specific permission is named.",
+      "quote": "Searched: Viva Glint remove participants from results disable tenant switch enable approval permission user role. Read the complete removal procedure in Delete user data; it requires the operator's confirmation, not approval by another person.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "Scope",
+      "where": "Governance controls: closing paragraph; Open questions: user-role permission",
+      "type": "absence",
+      "claim": "Microsoft does not name the custom user-role permission that specifically allows participant removal.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Glint\" \"remove participants\" \"permission\" and the tenant-switch/permission query. Read Delete user data, Set up User Roles and custom-access guidance; the removal page names Viva Glint Admin, not a deciding permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "What's changing: final sentence; Open questions: first question",
+      "type": "absence",
+      "claim": "Microsoft does not explicitly identify whether the roadmap enhancement is the documented action, a larger batch size or its arrival in GCC.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint remove participants closed survey bulk roadmap 557978 licensing price meter charge. Read the roadmap, Delete user data and supported environments; none explicitly maps roadmap 557978 to a batch-size or GCC-specific change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope: Clouds",
       "type": "availability",
       "claim": "Microsoft documents Viva Glint as available for commercial tenants.",
       "status": "supported",
@@ -619,10 +647,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Scope",
+      "n": 57,
+      "where": "Scope: Clouds",
       "type": "availability",
-      "claim": "Microsoft documents Viva Glint as available in GCC.",
+      "claim": "Microsoft documents Viva Glint as available for GCC tenants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/viva-glint-tenant-provision",
       "quote": "Microsoft Viva Glint is available for commercial tenants and Government Community Cloud (GCC)",
@@ -630,10 +658,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Scope",
+      "n": 58,
+      "where": "Scope: Clouds",
       "type": "availability",
-      "claim": "Microsoft documents Viva Glint as unavailable for GCC High entities.",
+      "claim": "Viva Glint is not available for GCC High entities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/viva-glint-tenant-provision",
       "quote": "but isn't available for Government Community Cloud High (GCC High) entities.",
@@ -641,10 +669,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Scope",
+      "n": 59,
+      "where": "Scope: Clouds",
       "type": "availability",
-      "claim": "The GCC availability page lists survey administration as available in GCC.",
+      "claim": "Microsoft lists survey administration as available in GCC.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/supported-environments",
       "quote": "Survey administration | Available | Available | Administrative experiences are supported in GCC.",
@@ -652,41 +680,41 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The Activity Audit Log records Service Admin additions and removals.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
-      "quote": "Service Admin added | A user was added to the Service Admin role. ... Service Admin removed | A user was removed from the Service Admin role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not explained whether the roadmap enhancement is the already documented action, a larger batch size or its arrival in GCC.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint 557978 bulk remove participants closed surveys December 2026 GCC enhancement. Read the roadmap record, Delete user data and supported-environments; none identifies how this roadmap enhancement differs from the documented action.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 60,
-      "where": "Open questions: final question",
+      "where": "Open questions: Microsoft Purview audit log",
       "type": "absence",
-      "claim": "The combined effect of participant removal on raw data exports and Viva Insights analysis remains an open question.",
+      "claim": "Whether participant removal is also recorded in Microsoft Purview remains undocumented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Glint\" \"remove participants\" \"Viva Insights\". Read Delete user data and Insights integration excerpts: raw exports are explicitly removed; the Insights deletion passage concerns People-page deletion and does not specify participant removal.",
-      "severity": "minor",
-      "fix": "Narrow the question to 'Does removal of a participant from a closed cycle also remove that participant's data from Viva Insights analysis for the cycle?' The existing cited page https://learn.microsoft.com/viva/glint/setup/delete-user-data already states that participants and their survey data are removed from that cycle's raw data exports."
+      "quote": "Searched: Viva Glint remove participants results Microsoft Purview audit activities. Read Activity Audit Log, Delete user data and the Viva Glint activities search excerpts from Purview; no operation explicitly identifies participant removal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Open questions: final question, raw data exports",
+      "type": "absence",
+      "claim": "Whether closed-cycle participant removal also removes the participant's data from raw data exports remains an open question.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
+      "quote": "The participant and their survey data are permanently removed from that cycle's reports, analytics, and raw data exports.",
+      "severity": "blocker",
+      "fix": "Remove the raw-data-export uncertainty by replacing the final question with: 'Does a removal from a closed cycle also remove that participant's data from Viva Insights analysis for the cycle?' The existing cited page https://learn.microsoft.com/viva/glint/setup/delete-user-data explicitly states that removal affects the cycle's raw data exports."
+    },
+    {
+      "n": 62,
+      "where": "Open questions: final question, Viva Insights",
+      "type": "absence",
+      "claim": "Whether closed-cycle participant removal also removes the participant's data from Viva Insights analysis remains an open question.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint remove participants closed cycle raw data exports Viva Insights deletion analysis. Read Delete user data and Send Viva Glint survey results to Viva Insights; the integration deletion passage describes People-page deletion, not cycle removal.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-20T06:56:45.337Z",
+    "at": "2026-12-28T01:45:04.140Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -802,6 +830,12 @@
       "date": "2026-12-20",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -43,6 +43,9 @@ sources:
   - title: "Plan your deployment for Teams Phones"
     url: "https://learn.microsoft.com/microsoftteams/phones/plan-device-deployment"
     kind: "learn"
+  - title: "Phone sidecar expansion module screen is black"
+    url: "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/phone-sidecar-screen-black"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-teams-phone-user-multi-line","microsoft-teams-multi-line-call-history-tabs-in-the-calls-app","microsoft-teams-one-stop-admin-portal-for-teams-devices-with-teams-rooms-pro-management"]
 controls:
@@ -71,7 +74,7 @@ controls:
     note: "Set on the device; on by default per Learn. Learn pages disagree on whether a configuration profile can set it."
 confidence: "high"
 created: "2026-12-02"
-updated: "2026-12-20"
+updated: "2026-12-28"
 roadmapModified: "2026-02-20T23:15:06"
 changes:
   - date: "2026-12-02"
@@ -86,19 +89,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 79 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-28"
+    note: "Gave the full on-device route to Allow admin override in the At rollout checklist, removed the software-version check from Before rollout, and cited the sidecar expansion module page."
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-27"
-  version: 2
+  status: "verified"
+  date: "2026-12-28"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 77
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "b6b74878b3492985b8ce94f145f8d710"
+  contradicted: 0
+  attempts: 0
+  hash: "dbe479b55b3a10dee118965180be218d"
 ---
 
 ## What's changing
@@ -149,13 +156,12 @@ Line keys appear on a phone once an admin applies a profile with line keys. Wher
 ## Governance guidance
 
 ### Before rollout
-- Check Teams admin center > Teams Devices > Phones > phone, then Software type > Teams > Current version, for Teams Phone App 1449/1.0.94.2025443703 or later; plan updates for phones below that version.
 - Identify phones that need shared-line or call queue keys, and confirm the signed-in accounts are the boss or delegate for that line or have the queue permissions.
 - Decide per device type whether admin layouts should replace user-set keys, and tell users of affected personal phones.
 
 ### At rollout
 - Create a phone configuration profile with **Configure line keys** on, using **Device Profile Template** where models differ.
-- Check **Allow admin override** is on for target phones, on the device under Calling > Line Keys settings.
+- Check **Allow admin override** is on for target phones under Device Settings > Admin Settings > Calling > Line Keys settings > Allow admin override.
 - Assign the profile to a pilot set of phones with **Assign configuration** before wider assignment.
 
 ### After rollout
@@ -188,14 +194,4 @@ Line key layouts are set through configuration profiles in the Teams admin cente
 risk: Low. Line keys reach a phone only through a configuration profile an admin creates and applies, and shared-line and call queue keys work only for accounts already associated with that line or queue.
 cost: Low. Microsoft Learn ties the feature to licences the phones already need (Teams Shared Device License or Teams Phone License); the cost is admin time to build and assign profiles.
 impact: Low. Only users of Teams-certified desk phones on supported software notice, and only on phones where an admin applies line keys.
--->
-
-<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: At rollout / admin-path: The checklist gives the device route to Allow admin override starting at Calling > Line Keys settings. | Found: On the phone, open Device Settings. Open Admin Settings. Open Calling > Line Keys settings. Turn on Allow admin override. | Fix: Replace the At rollout bullet with: 'Check Allow admin override is on for target phones under Device Settings > Admin Settings > Calling > Line Keys settings > Allow admin override.' This is the full route documented at https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/line-keys-issues-teams-phones. | Source: https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/line-keys-issues-teams-phones
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: A phone sidecar is an expansion module. | Found: Your phone sidecar (expansion module) shows the normal boot screen during startup. | Fix: Add https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/phone-sidecar-screen-black to sources for the sidecar expansion-module definition, or remove the parenthetical '(key expansion modules)'. | Source: https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/phone-sidecar-screen-black#summary
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The line-key configuration route is Teams admin center > Teams Devices > Phones > Configuration Profile > Add Profile > Line Keys > Configure line keys. | Found: Go to Teams Devices > Phones > Configuration Profile > Add Profile. Scroll to the Line Keys section. Toggle Configure line keys to ON. | Fix: Keep the cited line-key path. Add to controls[0].note: 'The Manage Teams phones guide uses Teams Devices > Phone > Configuration profiles > Add for profile creation.' Reference https://learn.microsoft.com/microsoftteams/phones/manage-teams-phones for this documented label difference. | Source: https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist's software-version check has no corresponding control row. | Found: Checklist: Check Teams admin center > Teams Devices > Phones > phone, then Software type > Teams > Current version. Table: only line key configuration, profile assignment and Allow admin override. | Fix: Remove the Before rollout bullet beginning 'Check Teams admin center > Teams Devices > Phones > phone'; the software prerequisite already remains in Scope. Do not add a control row.
 -->

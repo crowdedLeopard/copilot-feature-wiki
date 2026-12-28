@@ -75,7 +75,7 @@ controls:
       path: "Teams apps > Manage apps > Org-wide app settings > User requests configuration > Redirect requests to external link"
       docs: "https://learn.microsoft.com/microsoftteams/user-requests-approve-apps"
     api: null
-    note: "The message field (300 characters) and the Redirect requests to external link toggle are set here."
+    note: "The message field (300 characters) and the Redirect requests to external link toggle are set here. The management overview places Org-wide app settings under Actions on Manage apps."
   - governs: "Teams channel alert when a user requests an app"
     scope: "tenant"
     ui:
@@ -86,7 +86,7 @@ controls:
     note: "Configuring alert rules needs a Teams service admin. Alerts are documented for commercial and GCC clouds only."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-30"
+updated: "2026-12-28"
 roadmapModified: "2026-07-01T23:03:18"
 changes:
   - date: "2026-11-29"
@@ -105,19 +105,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-28"
+    note: "Corrected per the independent check: the unblocking step now says to keep allow/block in step with Microsoft 365 admin center Integrated apps until unified app management; trimmed the queue-owner step; noted the Actions menu route."
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+version: 4
 verification:
-  status: "held"
-  date: "2026-12-27"
-  version: 3
+  status: "verified"
+  date: "2026-12-28"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 63
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "de2e63226958dbbc8a3865b2f24dfab0"
+  contradicted: 0
+  attempts: 0
+  hash: "f11732f9e1b95211d3f7e5aac0543e9f"
 ---
 
 ## What's changing
@@ -174,14 +178,14 @@ The approval screen is also an access-control screen. **Approve for the organiza
 - Decide whether users should request inside Teams or through your own process, and if the latter, turn on **Redirect requests to external link** under **User requests configuration** in **Org-wide app settings**.
 - Write the custom message users see on blocked apps (up to 300 characters) to say who reviews requests and how long a decision takes.
 - Decide whether users may request apps at all; if not, set **allowUserRequestsForAppAccess** to false with the Microsoft Graph teamsAppSettings update operation.
-- Name a Teams Administrator who owns the request queue and agree who may use **Approve for the organization**.
+- Name a Teams Administrator who owns the request queue.
 
 ### At rollout
 - Set up the **Requests to use an app** rule under **Notifications & alerts** > **Rules** to post new requests to a monitored Teams channel; a Teams service admin configures it.
 - Tell users that an approved app may still need unblocking and that a denied request can be resubmitted after a few hours.
 
 ### After rollout
-- Unblock an approved app with **Allow** on the **Manage apps** page, or with Update-M365TeamsApp, so requesters are not left with an approval they cannot use.
+- Unblock an approved app with **Allow** on the **Manage apps** page, or with Update-M365TeamsApp, so requesters are not left with an approval they cannot use. Until your tenant is migrated to unified app management, keep the app's allow/block settings synchronized in Teams admin center and Microsoft 365 admin center > **Integrated apps**; changing the Teams setting alone is not sufficient ([management overview](https://learn.microsoft.com/microsoftteams/manage-apps)).
 
 ## Governance controls
 
@@ -192,7 +196,7 @@ The approval screen is also an access-control screen. **Approve for the organiza
 <tbody>
 <tr><td data-label="Control"><strong>Whether users can request access to Teams apps that are not available to them</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets allowUserRequestsForAppAccess. Delegated permission TeamworkAppSettings.ReadWrite.All; application permissions not supported.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/teamwork/teamsAppSettings</code> <a href="https://learn.microsoft.com/graph/api/teamsappsettings-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether an individual app or agent is allowed or blocked for the organisation</strong><br><small>App</small><br><small class="controls__note">An approved app that remains blocked cannot be used. Approve and unblock can approve the request and unblock the app in one action.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Custom message on blocked apps and redirection of requests to an organisation's own URL</strong><br><small>Tenant</small><br><small class="controls__note">The message field (300 characters) and the Redirect requests to external link toggle are set here.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Org-wide app settings › User requests configuration › Redirect requests to external link <a href="https://learn.microsoft.com/microsoftteams/user-requests-approve-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Custom message on blocked apps and redirection of requests to an organisation's own URL</strong><br><small>Tenant</small><br><small class="controls__note">The message field (300 characters) and the Redirect requests to external link toggle are set here. The management overview places Org-wide app settings under Actions on Manage apps.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Org-wide app settings › User requests configuration › Redirect requests to external link <a href="https://learn.microsoft.com/microsoftteams/user-requests-approve-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Teams channel alert when a user requests an app</strong><br><small>Tenant</small><br><small class="controls__note">Configuring alert rules needs a Teams service admin. Alerts are documented for commercial and GCC clouds only.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Notifications &amp; alerts › Rules › Requests to use an app <a href="https://learn.microsoft.com/microsoftteams/user-requests-approve-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -211,13 +215,4 @@ Approving a request and unblocking an app are separate decisions: an approved ap
 risk: Low. A request changes nothing by itself: an app stays blocked until an admin approves and unblocks it, so the exposure is an approval that widens availability in one step.
 cost: Low. The flow is part of Microsoft Teams; no separate licence or charge for it is published. The cost is admin time to triage requests.
 impact: Medium. Users who meet a blocked app or agent see the new request flow, and Teams administrators get a request queue to work through.
--->
-
-<!-- verifier-findings (2026-12-27, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: After rollout / applicability: Unblocking an approved app through Allow in Teams admin center or Update-M365TeamsApp is sufficient to leave requesters with an app they can use. | Found: If your organization isn't migrated to unified app management, allow or block the agent or app in Teams admin center and under the Integrated apps page in Microsoft 365 admin center. | Fix: Append to the After rollout unblocking bullet: 'Until your tenant is migrated to unified app management, keep the app's allow/block settings synchronized in Teams admin center and Microsoft 365 admin center > Integrated apps; changing the Teams setting alone is not sufficient.' Cite https://learn.microsoft.com/microsoftteams/manage-apps. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The redirect control is at Teams apps > Manage apps > Org-wide app settings > User requests configuration > Redirect requests to external link. | Found: go to Teams apps > Manage apps. At the upper-right corner, select Org-wide app settings. enter a text message in text field under User requests configuration. Turn on the Redirect requests to external link toggle. | Fix: Keep the route supported by the request page and add to controls[2].note: 'The management overview places Org-wide app settings under Actions on Manage apps.' This alternative is documented at https://learn.microsoft.com/microsoftteams/manage-apps, already cited; carry the note into the rendered table. | Source: https://learn.microsoft.com/microsoftteams/user-requests-approve-apps
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks administrators to agree who may use Approve for the organization, but the controls table has no row for request approval or its organization-wide availability choice. | Found: Name a Teams Administrator who owns the request queue and agree who may use Approve for the organization. Table rows cover the request switch, Allow or Block, custom message/redirect, and channel alerts. | Fix: Replace that checklist bullet with 'Name a Teams Administrator who owns the request queue.' Do not add a control row.
 -->

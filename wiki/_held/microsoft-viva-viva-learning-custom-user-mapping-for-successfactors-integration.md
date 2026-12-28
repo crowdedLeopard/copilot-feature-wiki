@@ -94,18 +94,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 66 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-20"
+  status: "held"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 55
-  unconfirmed: 1
+  claims: 66
+  confirmed: 64
+  unconfirmed: 2
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "5f7e03504356d7a7679224f7dcb8b2b1"
 ---
 
@@ -198,10 +200,11 @@ cost: Low. The SuccessFactors integration already needs a Viva Learning or Viva 
 impact: Low. Viva Learning and SuccessFactors administrators set it. Learners notice only if their assigned and completed courses start or stop appearing because the mapping changed.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Custom user mapping adds no new action. | Found: Searched: Viva Learning SuccessFactors custom user mapping attributes setup default existing mappings provisioning; "Viva Learning" "SuccessFactors" "mapping" "default" "sync". Read roadmap, learner-record sync and SuccessFactors setup pages; none describes the option's action or sync side effects. | Fix: Remove 'No change:' and 'and the option adds no new action' from the Autonomy & actions bullet. Retain the separately sourced statement about the existing synchronization schedule.
+- [unsupported, blocker] summary / default: No action is forced when custom user mapping arrives. | Found: Searched: "Viva Learning" "SuccessFactors" mapping default existing sync changes; Viva Learning SuccessFactors custom user mapping attributes setup default existing mappings provisioning. Read roadmap, learner record sync and SuccessFactors setup; no passage states this assurance. | Fix: Remove 'no action is forced' from the summary, leaving 'Review fit.' Keep defaultState as unknown and the existing statement that Microsoft has not stated what happens to existing mappings on arrival.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Custom user mapping adds no new action. | Found: Searched: "Viva Learning" "SuccessFactors" "custom user mapping"; "Viva Learning" "SuccessFactors" mapping default existing sync changes. Read roadmap, learner record sync and SuccessFactors setup; none describes the option's actions or synchronization side effects. | Fix: Remove 'No change:' and 'and the option adds no new action' from the Autonomy & actions bullet. Retain the independently documented statement about existing synchronization, with the schedule qualification.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: SuccessFactors synchronization already runs twice a day. | Found: Synchronization occurs twice a day. Sync status and error logs can be reviewed on the dashboard. | Fix: Replace the schedule statement with: 'The SuccessFactors-specific setup page says synchronization occurs twice a day; the general LMS page describes a refresh every 24 hours.' Both sources are already cited: https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source and https://learn.microsoft.com/viva/learning/configure-lms. | Source: https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: The existing SuccessFactors synchronization runs twice a day. | Found: Synchronization occurs twice a day. Sync status and error logs can be reviewed on the dashboard. | Fix: Replace the schedule statement with 'The SuccessFactors-specific setup page says synchronization occurs twice a day; the general LMS page describes a refresh every 24 hours.' Both pages are already cited: https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source and https://learn.microsoft.com/viva/learning/configure-lms. | Source: https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source
 -->

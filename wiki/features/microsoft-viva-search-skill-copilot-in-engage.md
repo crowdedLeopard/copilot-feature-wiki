@@ -77,15 +77,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 44 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 45 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 42
+  claims: 45
+  confirmed: 43
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -180,12 +182,12 @@ cost: None. Microsoft's setup page says Copilot in Viva Engage only needs a Micr
 impact: Medium. Engage users who hold a Microsoft Copilot licence notice it, and community owners may see their posts quoted in Copilot answers.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The search introduces no new identity. | Found: Searched: "Copilot in Viva Engage" search permissions identity new identity. Read enhanced Copilot setup and Cowork pages. Setup states existing RBAC, not the absence of a new identity; Cowork's identity statement concerns its separate plugin. | Fix: Remove 'No new identity or permission is introduced by the search.' Keep the preceding sentence describing existing Microsoft 365 role-based access controls.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The search introduces no new permission. | Found: Searched: "Copilot in Viva Engage" search permissions identity new identity. Read enhanced Copilot setup and Cowork pages. Existing content-access boundaries are documented, but no passage states that search introduces no permission. | Fix: Remove 'No new identity or permission is introduced by the search.' Keep the preceding sentence describing existing Microsoft 365 role-based access controls.
+- [unsupported, major] Risk assessment: Security & identity / behaviour: The search introduces no new identity. | Found: Searched: "Copilot in Viva Engage" search permissions identity "new". Read enhanced Copilot setup and Cowork pages and Work IQ search excerpt; existing RBAC does not establish that search introduces no identity. Cowork and Work IQ concern separate capabilities. | Fix: Remove 'No new identity or permission is introduced by the search.' Keep the preceding sentence about existing Microsoft 365 role-based access controls.
+- [unsupported, major] Risk assessment: Security & identity / behaviour: The search introduces no new permission. | Found: Searched: "Copilot in Viva Engage" search permissions identity "new". Read enhanced Copilot setup and Cowork pages and Work IQ search excerpt; the setup page states content-access boundaries, not that search introduces no permission. | Fix: Remove 'No new identity or permission is introduced by the search.' Keep the preceding sentence about existing Microsoft 365 role-based access controls.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui and api; controls[1].note; Governance controls; Open questions / absence: The Copilot in Viva Engage setup page states there is no separate Engage setting apart from licence assignment. | Found: Access is controlled by license assignment. To turn the experience off for a user, remove their Microsoft Copilot license. There is no separate Engage setting. | Fix: Keep the cited setup-page statement, but add: 'The Viva feature-access documentation separately lists AI Summarization under the Viva Engage module as manageable by an Engage admin and links to this same setup page; it does not explain how that listing relates to the enhanced Copilot experience.' Cite https://learn.microsoft.com/viva/feature-access-management. The targeted search for '"Copilot in Viva Engage" disable setting PowerShell Microsoft Graph license' and the opened feature-access and Copilot-access pages did not establish a separate switch for this search skill; leave both control sides null. | Source: https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Microsoft 365 admin center > Users > Active users is the page from which to check users' licence assignments. | Found: go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section | Fix: Complete the parenthetical path as 'Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses', matching controls[0].ui. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
+- [supported, minor] controls[1].note; Governance controls; Open questions / absence: The enhanced Copilot setup page states there is no separate Engage setting apart from licence assignment. | Found: Access is controlled by license assignment. To turn the experience off for a user, remove their Microsoft Copilot license. There is no separate Engage setting. | Fix: Keep the setup-page statement and add: 'Microsoft's feature-access table separately lists AI Summarization under Viva Engage as manageable by an Engage admin and links to the same setup page; it does not explain how that listing relates to enhanced Copilot.' Cite https://learn.microsoft.com/viva/feature-access-management. Leave the search-specific control sides null. | Source: https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Users > Active users is the starting page for checking users' licence assignments in the Microsoft 365 admin center. | Found: go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section | Fix: Complete the first Before rollout bullet's parenthetical path as 'Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses', matching controls[0].ui. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
 -->

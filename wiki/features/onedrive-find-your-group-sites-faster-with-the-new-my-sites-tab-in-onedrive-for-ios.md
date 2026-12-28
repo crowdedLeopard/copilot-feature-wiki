@@ -96,15 +96,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 53
+  confirmed: 52
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -199,10 +201,10 @@ cost: None. The OneDrive service description lists mobile features as available 
 impact: Medium. People who use OneDrive on iPhone or iPad see a new tab; users on other platforms and administrators see no change.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on the user's behalf. | Found: Searched: 'OneDrive iOS "My Sites" SharePoint direct permissions private shared channels autonomous actions'; '"My Sites tab" "OneDrive"'. Read roadmap and returned excerpts; no passage establishes the unrestricted absence of autonomous action. | Fix: Replace 'No change: the tab lists and opens sites; nothing acts on the user's behalf.' with 'The roadmap describes users browsing sites and opening their default document libraries; it describes no autonomous action.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on the user's behalf. | Found: Searched: 'OneDrive iOS "My Sites" "autonomous" permissions'; 'OneDrive iOS "My Sites" tab default enable admin configuration licensing rollout permissions autonomous'. Read roadmap and returned excerpts; user-directed browsing is described, but no passage establishes this absolute absence. | Fix: Replace 'No change: the tab lists and opens sites; nothing acts on the user's behalf.' with 'The roadmap describes users browsing sites and opening their default document libraries; it describes no autonomous action.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table; Governance guidance / admin-path: Members can be added through Microsoft 365 admin center > Teams & groups > Active teams & groups > group > Membership > Members > Add. | Found: expand Teams & groups, and then click Active teams & groups. Click the name of the group you want to manage to open the settings pane. On the Membership tab, choose if you want to manage Owners or Members. Choose Add to add someone | Fix: Keep the path. Add to controls[1].note: 'Microsoft's Add or remove members from Microsoft 365 groups using the admin center page labels the same step Add members, whereas Manage a group labels it Add.' The other cited page is https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups. | Source: https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance / admin-path: Members can be added through Microsoft 365 admin center > Teams & groups > Active teams & groups > group > Membership > Members > Add. | Found: expand Teams & groups, and then click Active teams & groups. Click the name of the group you want to manage to open the settings pane. On the Membership tab, choose if you want to manage Owners or Members. Choose Add to add someone | Fix: Keep the path. Add to controls[1].note: 'Microsoft's Add or remove members from Microsoft 365 groups using the admin center page labels this step Add members, whereas Manage a group labels it Add.' The other already-cited page is https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups. | Source: https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups
 -->

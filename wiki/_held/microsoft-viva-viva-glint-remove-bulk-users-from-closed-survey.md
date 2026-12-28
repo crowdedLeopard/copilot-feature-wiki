@@ -92,18 +92,20 @@ changes:
     note: "Corrected: the 25-participant limit applies to manual selection only (file upload has no limit); the menu option is Remove participants from results; removals are recorded in the Activity Audit Log; removed an unsupported data-exposure sentence."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 62 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-20"
+  status: "held"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 62
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "5f02e6e6aae00392eed9414d8e117f93"
 ---
 
@@ -196,9 +198,10 @@ cost: Low. Viva Glint already requires a Viva Suite or Viva Glint subscription p
 impact: Low. Viva Glint admins use it; managers and leaders notice when a closed cycle's reports are recalculated after a removal.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Open questions: final question, raw data exports / absence: Whether closed-cycle participant removal also removes the participant's data from raw data exports remains an open question. | Found: The participant and their survey data are permanently removed from that cycle's reports, analytics, and raw data exports. | Fix: Remove the raw-data-export uncertainty by replacing the final question with: 'Does a removal from a closed cycle also remove that participant's data from Viva Insights analysis for the cycle?' The existing cited page https://learn.microsoft.com/viva/glint/setup/delete-user-data explicitly states that removal affects the cycle's raw data exports. | Source: https://learn.microsoft.com/viva/glint/setup/delete-user-data
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / admin-path: Service Admin membership is managed only from the Microsoft 365 admin center. | Found: Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center. | Fix: Replace the sentence with: 'The administrator-assignment page directs Global Administrators or Viva Glint Tenant Administrators to manage Service Admin membership in the Microsoft 365 admin center; the tenant-provisioning page separately says Service Admins can be updated or added within the product.' Cite https://learn.microsoft.com/viva/glint/setup/viva-glint-tenant-provision, which says 'You can update this or add more Viva Glint service administrators within the product anytime.' | Source: https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps
-- [supported, minor] Open questions: final question / absence: The combined effect of participant removal on raw data exports and Viva Insights analysis remains an open question. | Found: Searched: "Viva Glint" "remove participants" "Viva Insights". Read Delete user data and Insights integration excerpts: raw exports are explicitly removed; the Insights deletion passage concerns People-page deletion and does not specify participant removal. | Fix: Narrow the question to 'Does removal of a participant from a closed cycle also remove that participant's data from Viva Insights analysis for the cycle?' The existing cited page https://learn.microsoft.com/viva/glint/setup/delete-user-data already states that participants and their survey data are removed from that cycle's raw data exports.
+- [supported, minor] Governance controls: closing paragraph / admin-path: Service Admin membership is managed only from the Microsoft 365 admin center. | Found: Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center. | Fix: Replace the sentence with: 'The administrator-assignment page directs Global Administrators or Viva Glint Tenant Administrators to manage Service Admin membership in the Microsoft 365 admin center; the tenant-provisioning page separately says Service Admins can be updated or added within the product.' Cite https://learn.microsoft.com/viva/glint/setup/viva-glint-tenant-provision, which says 'You can update this or add more Viva Glint service administrators within the product anytime.' | Source: https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps
 -->

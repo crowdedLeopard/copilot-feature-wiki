@@ -63,15 +63,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-28"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 66
+  confirmed: 65
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -175,9 +177,9 @@ cost: Low. The only cost the sources show is admin time to update training and b
 impact: High. MC1457226 says all users of OneDrive for the web are affected and the feature is enabled by default, so everyone who uses the web app sees a different layout.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; Scope; Open questions; rationale: cost / licensing: The licensing model is unknown because no licence specific to this refresh is published. | Found: OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan. | Fix: Set licensing.model to 'included' and cite https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description. Replace the licensing notes and Cost and licensing conclusion with: 'OneDrive is provided for individual licensed users and is included in Microsoft 365 and Office 365 plans and SharePoint plans, or purchased as a standalone plan. No separate licensing requirement specific to this refresh is published.' In Scope replace 'No role, licence or prerequisite for using the new layout is stated in the sources.' with 'No role or prerequisite specific to the new layout is stated in the sources.' In the cost rationale replace 'licensing is not yet published' with 'no separate feature-specific licensing requirement is published'. Replace the licensing open question with 'Will Microsoft publish a licensing requirement specific to this refresh?' | Source: https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description
-- [contradicted, minor] Risk assessment: Security & identity; Governance guidance: After rollout / consistency: The briefing directs readers to sharing and access settings in its controls table, but neither has a row. | Found: using the settings listed in the controls table. / Table rows: Setting to keep or defer the refreshed OneDrive web layout; "Return to classic SharePoint" link on modern list and library pages. | Fix: Delete ', using the settings listed in the controls table' from Risk assessment: Security & identity. Replace the After rollout bullet about sharing and access with: 'Ask the pilot group to confirm that the same files remain accessible, since MC1457226 says permissions, sharing settings and policies are unchanged.' Do not add a control row.
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing; Scope; Open questions; rationale: cost / licensing: Licensing is shown as unknown because no licence specific to this refresh is published. | Found: OneDrive for work and school accounts is online storage space in the cloud that's provided for individual licensed users in an organization. OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan. | Fix: Set licensing.model to 'included' and add https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description to sources. Replace the licensing notes and Cost and licensing conclusion with: 'OneDrive is provided for individual licensed users and is included in Microsoft 365 and Office 365 plans and SharePoint plans, or purchased as a standalone plan. No separate licensing requirement specific to this refresh is published.' In Scope replace 'No role, licence or prerequisite for using the new layout is stated in the sources.' with 'No role or prerequisite specific to the new layout is stated in the sources.' In the cost rationale replace 'licensing is not yet published' with 'no separate feature-specific licensing requirement is published'. Replace the licensing open question with 'Will Microsoft publish a licensing requirement specific to this refresh?' | Source: https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description
+- [contradicted, minor] Risk assessment: Security & identity; Governance guidance: After rollout / consistency: Sharing and access settings that readers are told to check are listed in the controls table. | Found: confirm after rollout that your sharing and access settings behave as before, using the settings listed in the controls table. Table rows: Setting to keep or defer the refreshed OneDrive web layout; "Return to classic SharePoint" link on modern list and library pages. | Fix: Delete ', using the settings listed in the controls table' from Risk assessment: Security & identity. Replace the After rollout bullet about sharing and access with: 'Ask the pilot group to confirm that the same files remain accessible, since MC1457226 says permissions, sharing settings and policies are unchanged.' Do not add a control row.
 -->

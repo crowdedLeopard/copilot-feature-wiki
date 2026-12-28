@@ -100,10 +100,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -208,8 +210,8 @@ cost: Low. The sync reports page names no licence for the dashboard; the known c
 impact: Low. Only administrators see the dashboard; Microsoft's setup steps say the setting does not affect users.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The dashboard-monitoring checklist steps have no corresponding controls-table row. | Found: After rollout: Open the Microsoft 365 Apps admin center at Health > OneDrive Sync ... Use the Issues tab ... Known folders card. Controls table: only domain-joined Windows, Intune-managed Windows and Mac device reporting settings. | Fix: Remove the first two After rollout checklist bullets, which name dashboard monitoring without a corresponding table row. Keep the supported dashboard path and reporting descriptions in What's changing; do not add a new control row as part of this correction.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The dashboard-monitoring checklist steps have no corresponding controls-table row. | Found: After rollout: Open the Microsoft 365 Apps admin center at Health > OneDrive Sync ... Use the Issues tab ... Known folders card. Controls table: only Windows Group Policy, Windows Intune and Mac reporting settings. | Fix: Remove the first two After rollout checklist bullets, which name dashboard monitoring without a corresponding table row. Keep the supported dashboard path and reporting descriptions in What's changing; do not add a new control row as part of this correction.
 -->
