@@ -90,18 +90,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 96 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-21"
+  status: "held"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 96
+  claims: 96
+  confirmed: 94
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "58b260484a56b42b949d9f117063c6bc"
 ---
 
@@ -216,10 +218,12 @@ cost: Variable. Learn lists Microsoft Entra ID P1 plus a Face Check licence, and
 impact: Low. Admins configure it and only users in a profile's scope who have lost all authentication methods would use it; the tenant policy is disabled until an admin enables it.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Change & support; Governance guidance: At rollout / availability: TAP-free registration's device restriction is stated as Android-only when passkey attestation is required, without the Android Management API qualification. | Found: For users enrolled through Android Management API (AM API), keep TAP issuance on and configure recovery to issue a TAP at completion instead of requiring passkey setup. | Fix: After 'When passkey attestation is required, TAP-free registration is supported only on Android.', add: 'For users enrolled through Android Management API (AM API), keep TAP issuance on and configure recovery to issue a TAP at completion instead of requiring passkey setup.' The cited FAQ states this separate Android work-profile restriction. | Source: https://learn.microsoft.com/entra/identity/authentication/self-service-account-recovery
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; controls[1].governs; Governance controls table / admin-path: Verified ID > ID verification profiles > Profiles > Create profile opens the profile wizard in the Microsoft Entra admin center. | Found: Go to Verified ID > ID verification profiles. ... If you already have profiles, select Profiles > Create profile instead. | Fix: Keep the supported wizard-entry path, but change controls[1].governs and the rendered row heading to 'Creating an identity verification profile'. The path opens creation rather than reaching every configuration setting named in the current heading. | Source: https://learn.microsoft.com/entra/verified-id/how-to-create-id-verification-profile
-- [supported, minor] controls[1].note; Governance controls table / command: isEnabledForTestOnly selects evaluation or production usage. | Found: isEnabledForTestOnly | Boolean | Sets profile usage for evaluation (test-only) or production. | Fix: Add https://learn.microsoft.com/graph/api/resources/verifiedidusageconfiguration?view=graph-rest-1.0 to sources; it explicitly documents the evaluation-versus-production meaning of isEnabledForTestOnly. | Source: https://learn.microsoft.com/graph/api/resources/verifiedidusageconfiguration?view=graph-rest-1.0
-- [contradicted, minor] Governance guidance; Governance controls table / consistency: Every control the governance checklist tells readers to check has a controls-table row. | Found: Check that users ... have first and last name properties ... Check the Conditional Access results in the sign-in logs ... use View audit logs ... Table rows cover tenant recovery settings and profile creation. | Fix: Remove the checklist bullet beginning 'Check that users in the pilot group', the bullet beginning 'Check the Conditional Access results', and the clause ', and use **View audit logs** on the Profiles tab to review configuration changes'. Keep the explanatory prose; do not add control rows.
+- [supported, minor] controls[1].ui; controls[1].governs; Governance controls table / admin-path: Microsoft Entra admin center > Verified ID > ID verification profiles > Profiles > Create profile opens the wizard used to configure recovery profiles. | Found: Go to Verified ID > ID verification profiles. ... If you already have profiles, select Profiles > Create profile instead. | Fix: Keep the supported wizard-entry path, but narrow controls[1].governs and the rendered row heading to 'Creating an identity verification profile'. The printed path stops at creation rather than at all of the individual configuration controls named in the current heading. | Source: https://learn.microsoft.com/entra/verified-id/how-to-create-id-verification-profile
+- [supported, minor] controls[1].note; Governance controls table / command: isEnabledForTestOnly selects evaluation or production usage. | Found: isEnabledForTestOnly | Boolean | Sets profile usage for evaluation (test-only) or production. | Fix: Add https://learn.microsoft.com/graph/api/resources/verifiedidusageconfiguration?view=graph-rest-1.0 to sources; it states the evaluation-versus-production meaning of isEnabledForTestOnly. | Source: https://learn.microsoft.com/graph/api/resources/verifiedidusageconfiguration?view=graph-rest-1.0
+- [contradicted, minor] Governance guidance; Governance controls table / consistency: Every control the governance checklist tells readers to check has a controls-table row. | Found: Check that users in the pilot group have first and last name properties ... Check the Conditional Access results in the sign-in logs ... use View audit logs ... Table rows cover tenant recovery settings and profile creation. | Fix: Remove the checklist bullet beginning 'Check that users in the pilot group', the bullet beginning 'Check the Conditional Access results', and the clause ', and use **View audit logs** on the Profiles tab to review configuration changes'. Keep the explanatory prose; do not add control rows.
 -->

@@ -127,10 +127,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-27"
+  date: "2026-12-28"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -240,9 +242,9 @@ cost: Variable. Examinations consume Data Security Investigations Compute Units,
 impact: Low. Only investigators and administrators who use Data Security Investigations see the new focus area.
 -->
 
-<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; controls[0].note; controls[2].note; Governance controls; rationale: risk / applicability: Investigation membership controls investigation access in addition to DSI role-group permissions. | Found: You can add or remove users to manage who can access the investigation. However, before a user can access an investigation (and perform tasks in the investigation), you must add the user to the Data Security Investigations Manager role group in the Microsoft Purview portal. | Fix: Append to the investigation-access sentence: "Microsoft's investigation-access page names a Data Security Investigations Manager role group as a prerequisite, whereas its permissions page lists Admins, Investigators and Reviewers." Retain both https://learn.microsoft.com/purview/data-security-investigations-settings-access-permissions and https://learn.microsoft.com/purview/data-security-investigations-permissions. | Source: https://learn.microsoft.com/purview/data-security-investigations-settings-access-permissions
-- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence; rationale: cost / licensing: DSI billing is not based on a dedicated enterprise plan or licence, summarized in the rationale as no licence covers it. | Found: Billing in Data Security Investigations is based solely on the combination of the amount of stored data and the associated computing capacity needed for AI analysis. It isn't based on a dedicated enterprise plan or license. | Fix: In the cost rationale, replace "no licence covers it" with "billing is not based on a dedicated enterprise plan or licence" to retain the billing page's precise scope. | Source: https://learn.microsoft.com/purview/data-security-investigations-billing
+- [supported, minor] Why it matters; controls[0].note; controls[2].note; Governance controls; rationale: risk / applicability: Investigation membership controls investigation access alongside DSI role-group permissions. | Found: You can add or remove users to manage who can access the investigation. However, before a user can access an investigation (and perform tasks in the investigation), you must add the user to the *Data Security Investigations Manager* role group in the Microsoft Purview portal. | Fix: Append to the investigation-access explanation: "Microsoft's investigation-access page names a Data Security Investigations Manager role group as a prerequisite, whereas its permissions page lists Admins, Investigators and Reviewers." Retain both https://learn.microsoft.com/purview/data-security-investigations-settings-access-permissions and https://learn.microsoft.com/purview/data-security-investigations-permissions as sources. | Source: https://learn.microsoft.com/purview/data-security-investigations-settings-access-permissions
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence; rationale: cost / licensing: DSI billing is not based on a dedicated enterprise plan or licence, summarized in the rationale as no licence covers it. | Found: It isn't based on a dedicated enterprise [plan or license] | Fix: In the cost rationale, replace "no licence covers it" with "billing is not based on a dedicated enterprise plan or licence". The billing source supports this narrower statement, not an unrestricted claim about every licence. | Source: https://learn.microsoft.com/purview/data-security-investigations-billing
 -->

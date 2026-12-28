@@ -101,15 +101,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-27"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -215,8 +217,8 @@ cost: Variable. Microsoft publishes no separate charge for templates, but result
 impact: Low. Only members of the Data Security Investigations role groups who build searches notice the change.
 -->
 
-<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Meters / cost: The DSI billing page links to Azure's Microsoft Purview pricing page for rates. | Found: | Data Security Investigations Compute | Standard | $-/Compute Unit/hour | ... | Data Security Investigations Storage | Standard | $-/GB/Month | | Fix: Add https://azure.microsoft.com/pricing/details/purview/ to sources with the title 'Microsoft Purview consumption pricing'; the briefing already directs readers to this pricing reference. | Source: https://azure.microsoft.com/pricing/details/purview/
+- [supported, minor] Cost and licensing: Meters / cost: Azure's Microsoft Purview pricing page is the pricing reference linked by the DSI billing page. | Found: | Data Security Investigations Compute | Standard | $-/Compute Unit/hour | | Data Security Investigations Storage | Standard | $-/GB/Month | | Fix: Add https://azure.microsoft.com/pricing/details/purview/ to sources with the title 'Microsoft Purview consumption pricing'; the briefing already directs readers to this pricing reference. | Source: https://azure.microsoft.com/pricing/details/purview/
 -->
