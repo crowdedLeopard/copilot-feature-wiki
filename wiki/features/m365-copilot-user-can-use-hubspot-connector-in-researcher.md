@@ -126,15 +126,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -237,9 +239,9 @@ cost: Low. The connector needs a Microsoft 365 Copilot add-on licence (or Micros
 impact: Medium. Sales, marketing and other HubSpot users with a Copilot licence notice it in Researcher's Sources menu; admins see a new connector in Your connections.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table and prose / command: POST /beta/admin/configurationManagement/configurationMonitors can apply publisher-type configuration using applyOnce and microsoft.agent.allowedagenttypes. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode. | Fix: Append to controls[0].note: 'The request body sets mode to applyOnce; baseline.resources includes a microsoft.agent.allowedagenttypes resource whose properties.valueObject sets areMicrosoftAppsAllowed, areTenantScopedAppsAllowed or areISVAppsAllowed.' The resource schema is at https://learn.microsoft.com/graph/utcm-agent-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
-- [supported, minor] controls[1].api; Governance controls table and prose / command: POST /beta/admin/configurationManagement/configurationMonitors can apply User access using applyOnce and microsoft.agent.useraccess. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Append to controls[1].note: 'The request body sets mode to applyOnce; baseline.resources includes a microsoft.agent.useraccess resource whose properties.valueObject.userAssignmentCategory accepts everyone or noOne.' The resource schema is at https://learn.microsoft.com/graph/utcm-agent-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[0].api; Governance controls table and prose / command: POST /beta/admin/configurationManagement/configurationMonitors can apply publisher-type configuration using applyOnce and microsoft.agent.allowedagenttypes. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode. | Fix: Append to controls[0].note: 'The request body sets mode to applyOnce; baseline.resources includes a microsoft.agent.allowedagenttypes resource whose properties.valueObject sets areMicrosoftAppsAllowed, areTenantScopedAppsAllowed or areISVAppsAllowed.' This repeats the verified prose in the actionable row; the resource schema is https://learn.microsoft.com/graph/utcm-agent-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[1].api; Governance controls table and prose / command: POST /beta/admin/configurationManagement/configurationMonitors can apply User access using applyOnce and microsoft.agent.useraccess. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Append to controls[1].note: 'The request body sets mode to applyOnce; baseline.resources includes a microsoft.agent.useraccess resource whose properties.valueObject.userAssignmentCategory accepts everyone or noOne.' This repeats the verified prose in the actionable row; the resource schema is https://learn.microsoft.com/graph/utcm-agent-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

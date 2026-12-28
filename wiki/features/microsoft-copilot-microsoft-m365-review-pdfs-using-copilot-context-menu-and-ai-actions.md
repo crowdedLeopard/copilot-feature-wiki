@@ -100,15 +100,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 45
+  confirmed: 45
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -205,8 +207,9 @@ cost: Low. PDF context-menu actions are part of Copilot in OneDrive, and Microso
 impact: Medium. People who review PDFs in OneDrive and SharePoint on the web notice a new Copilot menu; Microsoft says Copilot in OneDrive is always on for licensed users.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: paragraph after table / behaviour: KnowledgeAgentScope controls which SharePoint sites the different Knowledge Agent feature is available on. | Found: This parameter allows administrators to control which SharePoint sites the Knowledge Agent feature is available on. | Fix: Remove the clause beginning '; its Copilot-related parameters, such as KnowledgeAgentScope'. Although the cmdlet reference supports it, https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started says these preview controls are retiring, existing settings remain in effect until November 1, 2026, and availability is managed through Site AI settings and Restricted Content Discovery after that date. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps
+- [supported, minor] controls[0]; Risk assessment: Change & support; Governance controls; Open questions; rationale: risk / absence: No tenant-wide or site-level switch dedicated to these PDF actions alone is documented. | Found: Searched: 'Copilot OneDrive SharePoint PDF context menu AI actions disable tenant site setting' and 'OneDrive SharePoint PDF actions disable'; read Copilot settings, Set-SPOTenant, OneDrive FAQ and SharePoint getting-started. No PDF-only switch was stated. | Fix: Narrow controls[0].governs to 'Switch dedicated solely to PDF context-menu actions in OneDrive and SharePoint on the web'. Replace its note and the first Governance controls paragraph with 'No switch dedicated solely to these PDF actions is documented. The OneDrive FAQ documents disabling Copilot in both OneDrive and SharePoint by unchecking Microsoft Copilot for SharePoint in the service plan; the SharePoint getting-started page says Restricted Content Discovery hides Copilot in SharePoint and AI actions on a site.' Keep both control sides null and the PDF-only Open question. Cite the already-listed OneDrive FAQ and SharePoint getting-started pages.
+- [supported, minor] Governance controls: paragraph after table / KnowledgeAgentScope / behaviour: KnowledgeAgentScope controls which SharePoint sites the separate Knowledge Agent feature is available on. | Found: This parameter allows administrators to control which SharePoint sites the Knowledge Agent feature is available on. | Fix: Remove the clause beginning '; its Copilot-related parameters, such as KnowledgeAgentScope'. The already-cited https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started says the preview controls are retiring, existing settings remain effective until November 1, 2026, and availability is managed through Site AI settings and Restricted Content Discovery after that date. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps
 -->

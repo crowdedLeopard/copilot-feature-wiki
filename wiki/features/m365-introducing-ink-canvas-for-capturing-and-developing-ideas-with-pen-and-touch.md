@@ -146,15 +146,17 @@ changes:
     note: "Corrected: describes Ink Canvas's Copilot features and their licensing (non-AI features need no Microsoft 365 subscription; Copilot features need an eligible one) from Microsoft's Surface training, and notes that the training describes it as preinstalled on Surface Pro 12-inch (2nd Edition)."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0

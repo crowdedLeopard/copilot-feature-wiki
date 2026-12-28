@@ -117,15 +117,17 @@ changes:
     note: "Removed the unsupported claims that every Edge Administrator can change any configuration policy and that the feature takes no action of its own; noted that the user-policy precedence reference differs from the service guide."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-21"
+  status: "verified-with-gaps"
+  date: "2026-12-28"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -225,4 +227,12 @@ All configuration-policy controls sit in the Microsoft 365 admin center and need
 risk: Low. Settings reach macOS, iOS and Android through administrator-configured policies; the main exposure is a policy reaching devices it was not tested on.
 cost: Low. The management service page names no licence for Cloud policies, so the known cost is admin time; an Intune licence is needed only for Intune-type policies, which support Windows only. Licensing for cloud policies is not yet published.
 impact: Low. Edge Administrators notice first; the effect on users with existing Windows policies is not stated.
+-->
+
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance controls / admin-path: Platform targeting is reached via Microsoft 365 admin center > Settings > Microsoft Edge > Configuration policies > Create policy > Basics. | Found: go to Settings > Microsoft Edge. Navigate to the Configuration policies tab. Select Create policy. Basics: Give your configuration policy a name. You may also add an optional description. Select the platforms for you would like to configure Edge settings for. | Fix: Keep the cited wizard route, but add: 'Microsoft also documents a preview Organization setup experience, entered through Settings > Microsoft Edge > Organization setup > New next to Configuration policies, with Edge management as the configuration type.' Cite https://learn.microsoft.com/deployedge/configure-edge-with-edge-management-service, which documents this different creation flow. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
+- [supported, minor] controls[1].ui; Governance controls / admin-path: Per-setting platforms are configured via Settings > Microsoft Edge > Configuration policies > Create policy > Basics > Cloud > Settings > Add setting > setting. | Found: Choose whether you would like to create an Intune type policy or Cloud Settings: Select Add setting Choose the setting you would like to configure, set the desired value, and then modify any platforms you would like it to apply to. | Fix: Keep the cited wizard route, but add to its note: 'In Microsoft's separate preview Organization setup experience, open the policy and use Settings > Add setting > setting > Applies to.' Cite https://learn.microsoft.com/deployedge/configure-edge-with-edge-management-service, which documents that alternative. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
+- [supported, minor] controls[2].ui; Governance controls / admin-path: User assignment follows Settings > Microsoft Edge > Configuration policies > Create policy > Basics > Cloud > Settings > Extensions > Assignments > Select group. | Found: a. Basics Choose whether you would like to create an Intune type policy or Cloud b. Settings c. Extensions d. Assignments: Choose Select group to search for Microsoft Entra groups that you would like to assign this configuration policy to. | Fix: Keep the cited wizard route, but add to its note: 'Microsoft's separate preview Organization setup experience creates a targeted policy by choosing Assign to > Targeted, then assigns groups from the opened policy through Assignments > Add group.' Cite https://learn.microsoft.com/deployedge/configure-edge-with-edge-management-service, which uses those labels instead. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
 -->

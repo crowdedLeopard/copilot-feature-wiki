@@ -84,15 +84,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 50 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 48 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 51 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 46
+  claims: 51
+  confirmed: 49
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -185,13 +187,13 @@ cost: Low. Microsoft publishes no licence or charge for this change; the cost is
 impact: Medium. iPhone and iPad users who browse and manage OneDrive files in the Microsoft 365 Copilot app notice it; they must switch to the OneDrive app for folders, sharing permissions, downloads and deletions.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: No new data is reached: the actions move between Microsoft apps over the same OneDrive content. | Found: Searched: "Copilot" "OneDrive" "iPhone" "data" "automatic" file management. Read roadmap, configure-microsoft-365-mobile, copilot-app-overview and data-protection search excerpts; none establishes unchanged data reach for this redirect. | Fix: Replace 'No new data is reached: the actions move from one Microsoft app to another over the same OneDrive content' with 'The roadmap describes moving OneDrive file browsing and management from the Copilot app to the OneDrive app.' In the risk rationale, replace 'The same OneDrive content moves to another Microsoft app' with 'OneDrive file browsing and management move to the OneDrive app'.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on files without the user. | Found: Searched: "Copilot" "OneDrive" "iPhone" "data" "automatic" file management. Read roadmap, configure-microsoft-365-mobile and copilot-app-overview; none states that file actions cannot occur without the user. | Fix: Replace 'No change: nothing acts on files without the user' with 'The roadmap describes user file-management actions, not a new autonomous capability.'
+- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: No new data is reached because the actions move between Microsoft apps over the same OneDrive content. | Found: Searched: "Copilot" "OneDrive" "file browsing" "data" "automatic". Read roadmap, configure-microsoft-365-mobile, copilot-app-overview and data-protection search excerpts; none establishes unchanged data reach for this redirect. | Fix: Replace 'No new data is reached: the actions move from one Microsoft app to another over the same OneDrive content' with 'The roadmap describes moving OneDrive file browsing and management from the Copilot app to the OneDrive app.' In the risk rationale, replace 'The same OneDrive content moves to another Microsoft app' with 'OneDrive file browsing and management move to the OneDrive app'.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on files without the user. | Found: Searched: "Copilot" "OneDrive" "file browsing" "data" "automatic". Read roadmap, configure-microsoft-365-mobile and copilot-app-overview; none states that file actions cannot occur without the user. | Fix: Replace 'No change: nothing acts on files without the user' with 'The roadmap describes user file-management actions, not a new autonomous capability.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].ui; controls[2].api; Why it matters; Risk assessment; Governance controls / absence: Microsoft documents no admin UI setting or app configuration/API control to keep OneDrive file browsing and management inside the Copilot app. | Found: Searched: "Copilot" "OneDrive" "file management" configuration Graph PowerShell. Read configure-microsoft-365-mobile and configure-copilot-admin-center; neither documents a control to retain this workflow. | Fix: Replace 'No setting governs the change itself' with 'Microsoft documents no setting to keep OneDrive file browsing and management in the Copilot app at the time of writing (December 2026).' Keep the two null control sides.
 - [supported, minor] front matter: licensing.notes; Governance controls / licensing: Deploying and protecting the OneDrive app through Intune requires Intune licensing. | Found: An Intune license is required for any user or device that benefits directly or indirectly from the Microsoft Intune service, including access through a Microsoft API. | Fix: Add https://learn.microsoft.com/intune/fundamentals/licensing to sources for the general Intune licensing statement. | Source: https://learn.microsoft.com/intune/fundamentals/licensing
-- [supported, minor] controls[0].note; Scope: Roles / role: The app-assignment Graph operation needs DeviceManagementApps.ReadWrite.All. | Found: One of the following permissions is required to call this API. ... DeviceManagementConfiguration.ReadWrite.All, DeviceManagementApps.ReadWrite.All | Fix: Replace 'Needs DeviceManagementApps.ReadWrite.All' in controls[0].note with 'Accepts DeviceManagementConfiguration.ReadWrite.All or DeviceManagementApps.ReadWrite.All.' In Scope, replace 'the Graph calls need the DeviceManagementApps.ReadWrite.All permission' with 'DeviceManagementApps.ReadWrite.All authorizes both Graph calls.' | Source: https://learn.microsoft.com/graph/api/intune-apps-mobileappassignment-create?view=graph-rest-1.0
-- [supported, minor] Governance controls: opening sentence / absence: No setting governs the change itself. | Found: Searched: "Copilot" "OneDrive" "configuration" "browsing"; "Copilot" "file browsing" "Graph" "PowerShell". Read configure-microsoft-365-mobile and configure-copilot-admin-center; no setting to retain the old file-management workflow was documented. | Fix: Replace 'No setting governs the change itself' with 'Microsoft documents no setting to keep OneDrive file browsing and management in the Copilot app at the time of writing (December 2026).' This confines the statement to the documented gap.
+- [supported, minor] controls[0].note; Scope: Roles; Governance controls: row 1 / role: The app-assignment Graph operation needs DeviceManagementApps.ReadWrite.All. | Found: One of the following permissions is required to call this API. ... DeviceManagementConfiguration.ReadWrite.All, DeviceManagementApps.ReadWrite.All | Fix: Replace 'Needs DeviceManagementApps.ReadWrite.All' in controls[0].note and the rendered row with 'Accepts DeviceManagementConfiguration.ReadWrite.All or DeviceManagementApps.ReadWrite.All.' In Scope, replace 'the Graph calls need the DeviceManagementApps.ReadWrite.All permission' with 'DeviceManagementApps.ReadWrite.All authorizes both Graph calls.' | Source: https://learn.microsoft.com/graph/api/intune-apps-mobileappassignment-create?view=graph-rest-1.0
 -->

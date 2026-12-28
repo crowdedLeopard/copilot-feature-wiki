@@ -101,15 +101,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 90
+  claims: 98
+  confirmed: 97
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -221,9 +223,9 @@ cost: Medium. The preview page requires a Microsoft 365 Copilot licence for comm
 impact: Medium. Community admins and experts set it up and review drafts, and community members see agent answers posted as replies to their questions.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Knowledge settings are under Viva Engage > community > More items (...) > Settings > Agent settings > Knowledge. | Found: To change the agent's settings, open the **More items (...)** menu in the community header, select **Settings** > **Agent settings**. ... Manage the sources and settings below in the **Knowledge** section of **Agent settings**. | Fix: The path reaches the correct section but stops before a control. Extend it to 'community > More items (...) > Settings > Agent settings > Knowledge > Add SharePoint site', retaining the note about the other knowledge controls, as documented at https://learn.microsoft.com/viva/engage/community-agent. | Source: https://learn.microsoft.com/viva/engage/community-agent
-- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The monitoring checklist names controls that are absent from the controls table. | Found: Checklist: 'Search the Microsoft Purview audit log'; 'Use the network analytics view'; 'run the Network Data Export'. Table: preview toggle, review mode, knowledge sources and licence assignment only. | Fix: Remove the three After rollout checklist bullets, retaining the existing monitoring explanation in Governance controls. These checklist steps have no corresponding control rows; this fixes the checklist/table mismatch without adding unverified rows.
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Knowledge sources are managed at Viva Engage > community > More items (...) > Settings > Agent settings > Knowledge. | Found: To change the agent's settings, open the More items (...) menu in the community header, select Settings > Agent settings. ... Manage the sources and settings below in the Knowledge section of Agent settings. | Fix: Extend controls[2].ui.path and the corresponding rendered table path to 'community > More items (...) > Settings > Agent settings > Knowledge > Add SharePoint site'. Keep the note naming the other knowledge controls. The current path reaches the correct section but stops before its control; see https://learn.microsoft.com/viva/engage/community-agent. | Source: https://learn.microsoft.com/viva/engage/community-agent
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The monitoring checklist names controls that are absent from the controls table. | Found: Checklist: 'Search the Microsoft Purview audit log'; 'Use the network analytics view'; 'run the Network Data Export'. Table: preview toggle, review-before-posting, knowledge sources and licence assignment. | Fix: Remove the three bullets under Governance guidance > After rollout. Retain the existing monitoring paragraph under Governance controls. This resolves the checklist/table mismatch without adding control rows.
 -->
