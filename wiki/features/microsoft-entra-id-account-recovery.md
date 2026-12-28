@@ -49,6 +49,9 @@ sources:
   - title: "Create verifiedIdProfile"
     url: "https://learn.microsoft.com/graph/api/identityverifiedidroot-post-profiles?view=graph-rest-1.0"
     kind: "learn"
+  - title: "verifiedIdUsageConfiguration resource type"
+    url: "https://learn.microsoft.com/graph/api/resources/verifiedidusageconfiguration?view=graph-rest-1.0"
+    kind: "learn"
 videos: []
 related: []
 controls:
@@ -60,7 +63,7 @@ controls:
       docs: "https://learn.microsoft.com/entra/identity/authentication/how-to-account-recovery-enable"
     api: null
     note: "Authentication Policy Administrator. Tenant enablement is the Account recovery policy on the same settings page; it is disabled by default. Preview TAP and stale-credential cleanup options are under Actions after recovery."
-  - governs: "Which users, provider, purpose and mode an identity verification profile uses for recovery"
+  - governs: "Creating an identity verification profile"
     scope: "group"
     ui:
       surface: "Microsoft Entra admin center"
@@ -73,7 +76,7 @@ controls:
     note: "Creates the profile, not its user-group assignment or the tenant policy. acceptedIssuer sets the issuer; purpose sets Recovery and isEnabledForTestOnly sets evaluation or production. Set user scope in the admin UI."
 confidence: "high"
 created: "2026-11-24"
-updated: "2026-11-24"
+updated: "2026-12-28"
 roadmapModified: "2026-01-21T00:15:51"
 changes:
   - date: "2026-11-24"
@@ -92,19 +95,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
   - date: "2026-12-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 96 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-28"
+    note: "Corrected after verification: added the Android Management API (AM API) work-profile qualification to TAP-free registration, narrowed the profile row's heading, and removed checklist steps that had no control row."
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 98 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-28"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 94
+  claims: 98
+  confirmed: 98
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "58b260484a56b42b949d9f117063c6bc"
+  contradicted: 0
+  attempts: 0
+  hash: "55f7c9d628a8fd96e91dc2d998a52830"
 ---
 
 ## What's changing
@@ -146,7 +153,7 @@ For tenants that have not used the earlier preview, if nobody acts the tenant po
 - Conditional Access policies can block recovery if they require controls unsupported for the onboarding and recovery user action, including **Require authentication strength** and **Terms of use**.
 - Name mismatches between the ID and the user's first and last name properties can stop TAP issuance, so directory data needs checking before rollout.
 - Learn does not support B2B users, external guest users or federated users, so those users need another route.
-- Users need Microsoft Authenticator at the versions Learn lists. When passkey attestation is required, TAP-free registration is supported only on Android.
+- Users need Microsoft Authenticator at the versions Learn lists. When passkey attestation is required, TAP-free registration is supported only on Android. For users enrolled through Android Management API (AM API), keep TAP issuance on and configure recovery to issue a TAP at completion instead of requiring passkey setup.
 
 ## Cost and licensing
 
@@ -172,7 +179,6 @@ For tenants that have not used the earlier preview, if nobody acts the tenant po
 
 - Confirm licences with the finance owner: Microsoft Entra ID P1, Face Check and the provider offer in the Microsoft Security Store, plus the Azure subscription role for the provider subscription.
 - Review the identity verification provider's privacy and data retention terms with your privacy and compliance leads before any user is in scope.
-- Check that users in the pilot group have first and last name properties matching their government ID.
 
 ### At rollout
 
@@ -183,8 +189,7 @@ For tenants that have not used the earlier preview, if nobody acts the tenant po
 ### After rollout
 
 - Move the profile to **Production** only after Evaluation succeeds, then widen the group in steps.
-- Check the Conditional Access results in the sign-in logs when a user reports that recovery is blocked.
-- Allow 5-10 minutes after any profile change before retesting, and use **View audit logs** on the Profiles tab to review configuration changes.
+- Allow 5-10 minutes after any profile change before retesting.
 - Brief the help desk on the **Recover your account** option and on name-mismatch errors.
 
 ## Governance controls
@@ -195,7 +200,7 @@ For tenants that have not used the earlier preview, if nobody acts the tenant po
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether account recovery is enabled for the tenant, and TAP issuance after recovery</strong><br><small>Tenant</small><br><small class="controls__note">Authentication Policy Administrator. Tenant enablement is the Account recovery policy on the same settings page; it is disabled by default. Preview TAP and stale-credential cleanup options are under Actions after recovery.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Account recovery › Settings (preview) › Actions after recovery › Issue Temporary Access Pass <a href="https://learn.microsoft.com/entra/identity/authentication/how-to-account-recovery-enable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users, provider, purpose and mode an identity verification profile uses for recovery</strong><br><small>Group</small><br><small class="controls__note">Creates the profile, not its user-group assignment or the tenant policy. acceptedIssuer sets the issuer; purpose sets Recovery and isEnabledForTestOnly sets evaluation or production. Set user scope in the admin UI.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Verified ID › ID verification profiles › Profiles › Create profile <a href="https://learn.microsoft.com/entra/verified-id/how-to-create-id-verification-profile" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/identity/verifiedId/profiles</code> <a href="https://learn.microsoft.com/graph/api/identityverifiedidroot-post-profiles?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Creating an identity verification profile</strong><br><small>Group</small><br><small class="controls__note">Creates the profile, not its user-group assignment or the tenant policy. acceptedIssuer sets the issuer; purpose sets Recovery and isEnabledForTestOnly sets evaluation or production. Set user scope in the admin UI.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Verified ID › ID verification profiles › Profiles › Create profile <a href="https://learn.microsoft.com/entra/verified-id/how-to-create-id-verification-profile" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/identity/verifiedId/profiles</code> <a href="https://learn.microsoft.com/graph/api/identityverifiedidroot-post-profiles?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -216,14 +221,4 @@ Microsoft Learn documents no Microsoft Graph operation for the tenant-level Acco
 risk: Low. The tenant policy is disabled until an administrator enables it; third-party identity proofing, name matching and Conditional Access need review before opting in.
 cost: Variable. Learn lists Microsoft Entra ID P1 plus a Face Check licence, and the identity verification provider's charge depends on the offer subscribed to in the Microsoft Security Store.
 impact: Low. Admins configure it and only users in a profile's scope who have lost all authentication methods would use it; the tenant policy is disabled until an admin enables it.
--->
-
-<!-- verifier-findings (2026-12-28, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support; Governance guidance: At rollout / availability: TAP-free registration's device restriction is stated as Android-only when passkey attestation is required, without the Android Management API qualification. | Found: For users enrolled through Android Management API (AM API), keep TAP issuance on and configure recovery to issue a TAP at completion instead of requiring passkey setup. | Fix: After 'When passkey attestation is required, TAP-free registration is supported only on Android.', add: 'For users enrolled through Android Management API (AM API), keep TAP issuance on and configure recovery to issue a TAP at completion instead of requiring passkey setup.' The cited FAQ states this separate Android work-profile restriction. | Source: https://learn.microsoft.com/entra/identity/authentication/self-service-account-recovery
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; controls[1].governs; Governance controls table / admin-path: Microsoft Entra admin center > Verified ID > ID verification profiles > Profiles > Create profile opens the wizard used to configure recovery profiles. | Found: Go to Verified ID > ID verification profiles. ... If you already have profiles, select Profiles > Create profile instead. | Fix: Keep the supported wizard-entry path, but narrow controls[1].governs and the rendered row heading to 'Creating an identity verification profile'. The printed path stops at creation rather than at all of the individual configuration controls named in the current heading. | Source: https://learn.microsoft.com/entra/verified-id/how-to-create-id-verification-profile
-- [supported, minor] controls[1].note; Governance controls table / command: isEnabledForTestOnly selects evaluation or production usage. | Found: isEnabledForTestOnly | Boolean | Sets profile usage for evaluation (test-only) or production. | Fix: Add https://learn.microsoft.com/graph/api/resources/verifiedidusageconfiguration?view=graph-rest-1.0 to sources; it states the evaluation-versus-production meaning of isEnabledForTestOnly. | Source: https://learn.microsoft.com/graph/api/resources/verifiedidusageconfiguration?view=graph-rest-1.0
-- [contradicted, minor] Governance guidance; Governance controls table / consistency: Every control the governance checklist tells readers to check has a controls-table row. | Found: Check that users in the pilot group have first and last name properties ... Check the Conditional Access results in the sign-in logs ... use View audit logs ... Table rows cover tenant recovery settings and profile creation. | Fix: Remove the checklist bullet beginning 'Check that users in the pilot group', the bullet beginning 'Check the Conditional Access results', and the clause ', and use **View audit logs** on the Profiles tab to review configuration changes'. Keep the explanatory prose; do not add control rows.
 -->

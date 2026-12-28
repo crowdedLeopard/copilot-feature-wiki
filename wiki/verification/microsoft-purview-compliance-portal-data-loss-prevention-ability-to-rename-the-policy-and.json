@@ -3,7 +3,7 @@
   "roadmapId": 380678,
   "title": "Microsoft Purview DLP: rename existing policies and rules (GCC, GCC High, DoD)",
   "status": "verified-with-gaps",
-  "date": "2026-12-21",
+  "date": "2026-12-28",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,29 +14,18 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 55,
-    "confirmed": 55,
+    "claims": 56,
+    "confirmed": 56,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: its roadmap facts, documented preview behavior, permissions, licensing and control routes are supported. Two minor corrections remain: acknowledge conflicting Microsoft guidance about renaming policies, and cite the policy reference for editing permissions.",
+  "summary": "Pass with two minor documentation corrections. Acknowledge Microsoft's conflicting policy-renaming guidance and cite the policy-scoping reference for editing permissions; the roadmap details, controls and product-level licensing are supported.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
-      "type": "record",
-      "claim": "This roadmap item concerns Microsoft Purview.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Purview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "summary; What's changing; Why it matters",
       "type": "record",
       "claim": "Microsoft plans to let DLP administrators rename an existing policy without recreating it.",
@@ -47,13 +36,24 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "summary; What's changing; Scope: Objects",
+      "n": 2,
+      "where": "summary; What's changing",
       "type": "record",
       "claim": "Microsoft plans to let DLP administrators rename an existing rule without recreating it.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature gives the ability for the DLP admin to rename the existing policy/rule without having to create the entire the rule or policy again.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; front matter: products; What's changing",
+      "type": "record",
+      "claim": "The roadmap feature belongs to Microsoft Purview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Purview\"]",
       "severity": null,
       "fix": null
     },
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "front matter: targetDate; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap target is October CY2025, which has passed by the run date.",
+      "claim": "The roadmap target is October CY2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"October CY2025\"",
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -92,50 +92,6 @@
     },
     {
       "n": 7,
-      "where": "title; front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "title; front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC High.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "title; front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -146,10 +102,54 @@
       "fix": null
     },
     {
+      "n": 8,
+      "where": "title; front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap item lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap item lists GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap item lists DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 12,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
-      "claim": "The roadmap record was last modified in April 2025.",
+      "claim": "The supplied roadmap record was last modified in April 2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2025-04-18T22:15:14\"",
@@ -158,6 +158,17 @@
     },
     {
       "n": 13,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The October CY2025 target has passed as of the run date, 2026-12-28.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "What's changing; controls[1].note; controls[2].note; Scope; Open questions",
       "type": "availability",
       "claim": "Microsoft Learn describes the rename capability as preview.",
@@ -168,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
       "where": "What's changing; Risk assessment: Data exposure; Autonomy & actions; rationale: risk",
       "type": "behaviour",
       "claim": "Renaming a DLP policy changes its display name.",
@@ -176,10 +187,10 @@
       "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
       "quote": "In preview You can change the display name of DLP policies and rules.",
       "severity": "minor",
-      "fix": "After the preview description, add: \"Microsoft's SharePoint and OneDrive policy-creation article still says 'You can't rename policies', so the Learn guidance is inconsistent.\" Cite and add https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external to sources; that article states \"You can't rename policies.\""
+      "fix": "After the preview description in What's changing, add: \"Microsoft's SharePoint and OneDrive policy-creation article still says 'You can't rename policies', so the Learn guidance is inconsistent.\" Cite and add https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external to sources; that article states \"You can't rename policies.\""
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "What's changing; Risk assessment: Data exposure; Autonomy & actions; rationale: risk",
       "type": "behaviour",
       "claim": "Renaming a DLP rule changes its display name.",
@@ -190,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "What's changing; Why it matters; Risk assessment: Change & support; rationale: risk",
       "type": "behaviour",
       "claim": "Existing activity explorer events retain the previous policy or rule name after a rename.",
@@ -201,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "What's changing; Why it matters; Risk assessment: Change & support; rationale: risk",
       "type": "behaviour",
       "claim": "Existing alerts retain the previous policy or rule name after a rename.",
@@ -212,8 +223,8 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support; Governance guidance",
+      "n": 19,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support; rationale: risk",
       "type": "behaviour",
       "claim": "Existing audit records retain the previous policy or rule name after a rename.",
       "status": "supported",
@@ -223,8 +234,8 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support",
+      "n": 20,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "New activity explorer events reflect the new policy or rule name.",
       "status": "supported",
@@ -234,8 +245,8 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support",
+      "n": 21,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "New alerts reflect the new policy or rule name.",
       "status": "supported",
@@ -245,8 +256,8 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support",
+      "n": 22,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "New audit records reflect the new policy or rule name.",
       "status": "supported",
@@ -256,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "n": 23,
+      "where": "What's changing; Why it matters; Governance guidance; Open questions",
       "type": "behaviour",
-      "claim": "Old names persist on existing records until the items age out of the system.",
+      "claim": "Previous names remain in existing records until the items age out of the system.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
       "quote": "These names will remain until the items age out of the system.",
@@ -267,24 +278,13 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Open questions: old-name persistence",
-      "type": "absence",
-      "claim": "The feature documentation does not specify a duration for old-name persistence.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"DLP\" \"rename\" \"retention\" \"cloud\"; opened learn.microsoft.com/purview/dlp-create-deploy-policy. It says names remain until items age out, without a duration.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 24,
-      "where": "What's changing; Scope: Learn status; Open questions",
+      "where": "What's changing; Scope: Learn status",
       "type": "absence",
-      "claim": "The cited Learn page does not identify which clouds receive the rename preview.",
+      "claim": "The Learn rename description does not identify which clouds the preview covers.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"DLP\" \"rename\" \"retention\" \"cloud\"; opened learn.microsoft.com/purview/dlp-create-deploy-policy. Its preview paragraph gives no cloud availability.",
+      "quote": "Searched: site:learn.microsoft.com/purview DLP rename policy preview GCC GCC High DoD. Opened https://learn.microsoft.com/purview/dlp-create-deploy-policy; its rename preview paragraph names no clouds.",
       "severity": null,
       "fix": null
     },
@@ -292,29 +292,117 @@
       "n": 25,
       "where": "front matter: defaultState; summary; What's changing; Why it matters",
       "type": "default",
-      "claim": "The capability is user-opt-in: renaming is an action an administrator chooses, not an automatic rename on rollout.",
+      "claim": "The rename capability is user-opt-in: a DLP administrator chooses to use it rather than names changing on arrival.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"DLP\" \"renaming\" \"enable\" and Purview DLP rename policy rule enable disable tenant setting licensing price meter rename; opened dlp-create-deploy-policy and both Set-DlpCompliance references. Learn says \"You can change the display name\"; no rename-enablement switch was found.",
+      "quote": "Searched: site:learn.microsoft.com/purview rename DLP policy display name tenant enable disable switch. Opened dlp-create-deploy-policy and the Set-DlpCompliancePolicy/Rule references: an optional rename is described, with no rename-enablement switch.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Risk assessment: Security & identity; Scope: Who uses it",
-      "type": "role",
-      "claim": "Compliance administrator is a role group listed for creating and deploying DLP policies.",
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Renaming is an included policy-management option under the product-level DLP licensing, with no separately published rename entitlement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
-      "quote": "The account you use to create and deploy policies must be a member of one of these role groups: ... Compliance administrator",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Which licenses provide the rights for a user to benefit from the service? Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Risk assessment: Security & identity; Scope: Who uses it",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 E5/A5/G5/E3/A3/G3 license DLP for Exchange Online, SharePoint Online and OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 Business Premium licenses DLP for Exchange Online, SharePoint Online and OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Office 365 E5/A5/G5/E3/A3/G3 license DLP for Exchange Online, SharePoint Online and OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Which licenses provide the rights for a user to benefit from the service? ... Office 365 E5/A5/G5/E3/A3/G3",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a licensing term specific to renaming DLP policies or rules.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com DLP policy rename licensing charge meter; \"Purview\" \"rename\" \"licensing\" \"price\". Opened the Purview service description and dlp-create-deploy-policy; neither publishes a rename-specific entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented specifically for renaming DLP policies or rules.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com DLP policy rename licensing charge meter. Opened the Purview service description and dlp-create-deploy-policy; no rename meter found. Search results about metering DLP evaluations concern evaluation, not renaming.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No charge specific to renaming DLP policies or rules is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com DLP policy rename licensing charge meter; \"Purview\" \"rename\" \"licensing\" \"price\". Opened the Purview service description and dlp-create-deploy-policy; no rename-specific charge found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].governs; Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "DLP editing permissions through roles and role groups govern who can edit and rename policies and their rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference#policy-scoping",
+      "quote": "Unrestricted policies are created and managed by users in these role groups: ... Unrestricted administrator ... edit all DLP policies",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/purview/dlp-policy-reference#policy-scoping to sources and cite it after the statement that DLP editing permissions govern renaming. It documents unrestricted policy management and editing policies associated with an administrator's administrative unit."
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity; Scope: Who uses it; controls[0].note",
       "type": "role",
-      "claim": "Compliance data administrator is a role group listed for creating and deploying DLP policies.",
+      "claim": "Compliance administrator is a listed role group for creating and deploying DLP policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
+      "quote": "The account you use to create and deploy policies must be a member of one of these role groups: Compliance administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity; Scope: Who uses it; controls[0].note",
+      "type": "role",
+      "claim": "Compliance data administrator is a listed role group for creating and deploying DLP policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
       "quote": "The account you use to create and deploy policies must be a member of one of these role groups: ... Compliance data administrator",
@@ -322,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Risk assessment: Security & identity; Scope: Who uses it",
+      "n": 36,
+      "where": "Risk assessment: Security & identity; Scope: Who uses it; controls[0].note",
       "type": "role",
-      "claim": "Information Protection is a role group listed for creating and deploying DLP policies.",
+      "claim": "Information Protection is a listed role group for creating and deploying DLP policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
       "quote": "The account you use to create and deploy policies must be a member of one of these role groups: ... Information Protection",
@@ -333,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment: Security & identity; Scope: Who uses it",
+      "n": 37,
+      "where": "Risk assessment: Security & identity; Scope: Who uses it; controls[0].note",
       "type": "role",
-      "claim": "Information Protection Admin is a role group listed for creating and deploying DLP policies.",
+      "claim": "Information Protection Admin is a listed role group for creating and deploying DLP policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
       "quote": "The account you use to create and deploy policies must be a member of one of these role groups: ... Information Protection Admin",
@@ -344,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Security & identity; Scope: Who uses it",
+      "n": 38,
+      "where": "Risk assessment: Security & identity; Scope: Who uses it; controls[0].note",
       "type": "role",
-      "claim": "Security administrator is a role group listed for creating and deploying DLP policies.",
+      "claim": "Security administrator is a listed role group for creating and deploying DLP policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
       "quote": "The account you use to create and deploy policies must be a member of one of these role groups: ... Security administrator",
@@ -355,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 39,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "DLP Compliance Management is an applicable granular role.",
+      "claim": "DLP Compliance Management is a listed granular role applicable to DLP policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
       "quote": "Granular Roles and Role Groups ... Here's a list of applicable roles. ... DLP Compliance Management",
@@ -366,32 +454,21 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[0].governs; Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "DLP policy-management permissions granted through roles and role groups govern who can edit and rename policies and their rules.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-policy-reference#policy-scoping",
-      "quote": "Unrestricted policies are created and managed by users in these role groups: ... Unrestricted administrator ... edit all DLP policies",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/purview/dlp-policy-reference#policy-scoping to sources and cite it after the statement that DLP editing permissions govern renaming. It documents unrestricted policy management and editing of policies associated with an administrator's administrative unit."
-    },
-    {
-      "n": 33,
+      "n": 40,
       "where": "controls[0].note; Governance controls",
       "type": "role",
-      "claim": "Adding role-group members through the documented portal procedure requires the Role Management role.",
+      "claim": "Managing Microsoft Purview role-group membership in the portal requires Role Management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Sign in to the Microsoft Purview portal by using credentials for an admin account assigned the Role management role.",
+      "quote": "Sign in to the Microsoft Purview portal by using credentials for an admin account assigned the Role management role. Go to Settings > Roles and scopes to view and manage compliance and governance roles in your organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls table",
+      "n": 41,
+      "where": "controls[0].ui; Governance controls; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Role-group membership is managed in Microsoft Purview portal through Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
+      "claim": "Role-group membership is managed in Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "Go to Settings > Roles and scopes ... Select Role groups. ... On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit ... On Edit members of the role group, select Choose users or Choose groups.",
@@ -399,19 +476,19 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[0].api; Governance controls table",
+      "n": 42,
+      "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to a role group and grants its effective permissions.",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds the specified user to a role group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "When you add a member to a role group, the member is given the effective permissions provided by the management roles assigned to the role group. ... The Identity parameter specifies the role group ... User ID or user principal name (UPN)",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... The Member parameter specifies who you want to add ... User ID or user principal name (UPN)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[1].ui; Governance controls table",
+      "n": 43,
+      "where": "controls[1].ui; Governance controls",
       "type": "admin-path",
       "claim": "Microsoft Purview portal > Data loss prevention > Policies > policy > Edit policy opens the existing policy editor.",
       "status": "supported",
@@ -421,10 +498,21 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[2].ui; Governance controls table",
+      "n": 44,
+      "where": "controls[1].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented a policy-renaming automation operation with an explained rename effect.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Set-DlpCompliancePolicy\" \"DisplayName\" \"rename\". Opened https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancepolicy; -DisplayName is String, but its description is only {{ Fill DisplayName Description }}.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[2].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Microsoft Purview portal > Data loss prevention > Policies > policy > Edit policy > Customize advanced DLP rules > rule opens an existing rule for editing.",
+      "claim": "Microsoft Purview portal > Data loss prevention > Policies > policy > Edit policy > Customize advanced DLP rules > rule opens an existing rule editor.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-detect-pii-data-exposure",
       "quote": "Sign in to the Microsoft Purview portal > Data loss prevention > Policies. ... Choose Edit policy. ... Go to the Customize advanced DLP rules page and edit the Low volume of content detected scenarios U.S. PII Data Enhanced.",
@@ -432,62 +520,51 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[1].note; Governance controls",
+      "n": 46,
+      "where": "controls[2].api; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Learn does not document the subsequent policy-wizard steps to the rename field.",
+      "claim": "Microsoft has not documented a rule-renaming automation operation with an explained rename effect.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Purview\" \"rename\" \"policy\" \"Edit policy\"; opened learn.microsoft.com/purview/dlp-create-deploy-policy and endpoint-dlp-create-policy-detect-pii-data-exposure. Neither gives the policy rename field's wizard location.",
+      "quote": "Searched: \"Set-DlpComplianceRule\" \"DisplayName\" \"rename\". Opened https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule; -DisplayName is String, but its description is only {{ Fill DisplayName Description }}.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[2].note; Governance controls",
-      "type": "absence",
-      "claim": "Learn does not document the subsequent rule-editor steps to the rename field.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview DLP rename policy rule display name DisplayName Set-DlpCompliancePolicy Set-DlpComplianceRule; opened dlp-create-deploy-policy and endpoint-dlp-create-policy-detect-pii-data-exposure. Neither gives the rule rename field's location.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[1].api; Governance controls table; Open questions",
-      "type": "absence",
-      "claim": "No reference explicitly documents an automation operation that performs the policy-display-name rename.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Set-DlpCompliancePolicy\" \"DisplayName\" rename; opened learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancepolicy. DisplayName is listed as String with only \"{{ Fill DisplayName Description }}\", not a documented rename operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[2].api; Governance controls table; Open questions",
-      "type": "absence",
-      "claim": "No reference explicitly documents an automation operation that performs the rule-display-name rename.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Set-DlpComplianceRule\" \"DisplayName\" rename; opened learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule. DisplayName is listed as String with only \"{{ Fill DisplayName Description }}\", not a documented rename operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
+      "n": 47,
       "where": "controls[3]; What's changing; Governance controls",
       "type": "absence",
-      "claim": "Microsoft Learn documents no tenant-wide UI or automation switch to enable or disable the rename capability.",
+      "claim": "Microsoft Learn documents no tenant-wide UI or API switch specifically enabling or disabling the rename capability.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"DLP\" \"renaming\" \"enable\"; Purview DLP rename policy rule enable disable tenant setting licensing price meter rename. Opened dlp-create-deploy-policy, dlp-policy-reference and both Set-DlpCompliance references; no rename availability switch was found.",
+      "quote": "Searched: site:learn.microsoft.com/purview rename DLP policy display name tenant enable disable switch; \"DLP\" \"rename\" \"enable\" \"disable\". Opened dlp-create-deploy-policy and the Set-DlpCompliancePolicy/Rule references; no rename switch found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 48,
+      "where": "controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "The cited Learn guidance does not document the subsequent policy-editor steps to the rename field.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/purview rename DLP policies rules edit display name wizard. Opened dlp-create-deploy-policy and endpoint-dlp-create-policy-detect-pii-data-exposure; neither gives the policy rename field's location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].note; Governance controls",
+      "type": "absence",
+      "claim": "The cited Learn guidance does not document the subsequent rule-editor steps to the rename field.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/purview rename DLP policies rules edit display name wizard. Opened dlp-create-deploy-policy and endpoint-dlp-create-policy-detect-pii-data-exposure; neither gives the rule rename field's location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "command",
       "claim": "Set-DlpCompliancePolicy -Identity accepts a policy name, distinguished name, GUID or Id.",
@@ -498,7 +575,7 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 51,
       "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "command",
       "claim": "Set-DlpComplianceRule -Identity accepts a rule name, distinguished name, GUID or Id.",
@@ -509,120 +586,54 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 52,
       "where": "Governance controls; Open questions",
       "type": "command",
-      "claim": "The Set-DlpCompliancePolicy reference lists -DisplayName as String.",
+      "claim": "Set-DlpCompliancePolicy lists a -DisplayName parameter of type String.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancepolicy",
-      "quote": "### -DisplayName ... {{ Fill DisplayName Description }} ... | Type: | String |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Governance controls; Open questions",
-      "type": "command",
-      "claim": "The Set-DlpComplianceRule reference lists -DisplayName as String.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
-      "quote": "### -DisplayName ... {{ Fill DisplayName Description }} ... | Type: | String |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "The policy cmdlet reference does not state whether changing the display name affects name-based Identity resolution.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Set-DlpCompliancePolicy\" \"DisplayName\" rename; searched the opened Set-DlpCompliancePolicy reference for rename, display name, DisplayName and Identity. Identity lists identifiers; DisplayName has no behavioral description or resolution guarantee.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "The rule cmdlet reference does not state whether changing the display name affects name-based Identity resolution.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Set-DlpComplianceRule\" \"DisplayName\" rename; searched the opened Set-DlpComplianceRule reference for rename, display name, DisplayName and Identity. Identity lists identifiers; DisplayName has no behavioral description or resolution guarantee.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Renaming is an included management option within licensed Microsoft Purview DLP rather than a separately documented entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Which licenses provide the rights for a user to benefit from the service? ... Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium ... Office 365 E5/A5/G5/E3/A3/G3",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
-      "type": "licensing",
-      "claim": "Microsoft 365 E5/A5/G5/E3/A3/G3 provide rights to DLP for Exchange Online, SharePoint Online and OneDrive.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft Purview Data Loss Prevention: Data Loss Prevention (DLP) for Exchange Online, SharePoint Online, and OneDrive for Business ... Which licenses provide the rights for a user to benefit from the service? ... Microsoft 365 E5/A5/G5/E3/A3/G3",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
-      "type": "licensing",
-      "claim": "Office 365 E5/A5/G5/E3/A3/G3 provide rights to DLP for Exchange Online, SharePoint Online and OneDrive.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft Purview Data Loss Prevention: Data Loss Prevention (DLP) for Exchange Online, SharePoint Online, and OneDrive for Business ... Which licenses provide the rights for a user to benefit from the service? ... Office 365 E5/A5/G5/E3/A3/G3",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Microsoft 365 Business Premium provides rights to DLP for Exchange Online, SharePoint Online and OneDrive.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Which licenses provide the rights for a user to benefit from the service? ... Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
+      "quote": "Set-DlpCompliancePolicy ... [-DisplayName <String>] ... ### -DisplayName ... {{ Fill DisplayName Description }} ... Type: String",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a licensing term specific to renaming DLP policies or rules.",
+      "where": "Governance controls; Open questions",
+      "type": "command",
+      "claim": "Set-DlpComplianceRule lists a -DisplayName parameter of type String.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"DLP\" \"rename\" \"licensing\" \"price\" and Purview DLP rename policy rule enable disable tenant setting licensing price meter rename; opened dlp-create-deploy-policy and the Microsoft Purview service description, and searched the latter for rename/DisplayName. No rename-specific term found.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "Set-DlpComplianceRule ... [-DisplayName <String>] ... ### -DisplayName ... {{ Fill DisplayName Description }} ... Type: String",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "Cost and licensing: Meter; rationale: cost",
+      "where": "Risk assessment: Change & support; Open questions",
       "type": "absence",
-      "claim": "No meter or charge specific to renaming is documented.",
+      "claim": "The policy cmdlet reference does not explain whether changing the display name changes name-based -Identity resolution.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"DLP\" \"rename\" \"licensing\" \"price\" and Purview DLP rename policy rule enable disable tenant setting licensing price meter rename; opened dlp-create-deploy-policy and the Microsoft Purview service description. No rename charge or meter found.",
+      "quote": "Searched: Set-DlpCompliancePolicy Set-DlpComplianceRule Identity DisplayName renamed name resolution. Opened Set-DlpCompliancePolicy; read -Identity and -DisplayName and searched rename/display name. No post-rename resolution semantics stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Scope: Objects; controls[2].governs",
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "The rule cmdlet reference does not explain whether changing the display name changes name-based -Identity resolution.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Set-DlpCompliancePolicy Set-DlpComplianceRule Identity DisplayName renamed name resolution. Opened Set-DlpComplianceRule; read -Identity and -DisplayName and searched rename/display name. No post-rename resolution semantics stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope: Objects; Why it matters",
       "type": "behaviour",
-      "claim": "DLP policies contain rules that can be edited through the policy editor.",
+      "claim": "DLP policies contain configurable rules.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-detect-pii-data-exposure",
       "quote": "Choose Edit policy. ... Go to the Customize advanced DLP rules page and edit the Low volume of content detected scenarios U.S. PII Data Enhanced.",
@@ -631,7 +642,7 @@
     }
   ],
   "precheck": {
-    "at": "2026-12-21T11:46:09.336Z",
+    "at": "2026-12-28T13:42:02.988Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -756,6 +767,12 @@
     },
     {
       "date": "2026-12-08",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

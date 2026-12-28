@@ -3,7 +3,7 @@
   "roadmapId": 469032,
   "title": "Microsoft Intune: new enrollment policies experience for iOS/iPadOS automated device enrollment",
   "status": "verified-with-gaps",
-  "date": "2026-12-21",
+  "date": "2026-12-28",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,54 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 90,
-    "confirmed": 89,
+    "claims": 92,
+    "confirmed": 91,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The briefing passes: its actionable claims are supported, and it reports the roadmap and authentication discrepancies rather than concealing them. Minor corrections concern an omitted wizard page, conflicting tutorial guidance about Company Portal single app mode, and checklist controls missing from the controls table.",
+  "summary": "The briefing passes: its roadmap facts, licensing, default state and enrollment-time grouping API are supported. Minor corrections should acknowledge conflicting single-app-mode guidance, complete the wizard path and identify checklist controls missing from the controls table.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing; Open questions",
+      "where": "front matter: products; Scope",
       "type": "record",
-      "claim": "The roadmap status is In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "front matter: targetDate; What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap target is January CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap gives no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "title; front matter: products; Scope",
-      "type": "record",
-      "claim": "The roadmap item concerns Microsoft Intune.",
+      "claim": "The roadmap product is Microsoft Intune.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Intune\"]",
@@ -69,7 +36,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 2,
       "where": "front matter: platforms; Scope",
       "type": "record",
       "claim": "The roadmap platform is iOS.",
@@ -80,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 3,
       "where": "front matter: releasePhase; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -91,51 +58,51 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 4,
       "where": "front matter: clouds; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"Worldwide (Standard Multi-Tenant)\"",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record has no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "front matter: clouds; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"GCC\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: clouds; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC High.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"GCC High\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: clouds; Scope",
-      "type": "record",
-      "claim": "The roadmap lists DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"DoD\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
       "claim": "The roadmap record was last modified in September 2025.",
@@ -146,21 +113,21 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "summary; What's changing; Why it matters",
+      "n": 9,
+      "where": "title; summary; What's changing",
       "type": "behaviour",
-      "claim": "The new enrollment policies experience replaces the old creation experience for iOS/iPadOS ADE profiles.",
+      "claim": "The new enrollment policies experience replaces the older iOS/iPadOS ADE profile experience.",
       "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/intunecustomersuccess/new-iosipados-visionos-tvos-and-macos-ade-enrollment-policies-experience/4393531",
-      "quote": "iOS/iPadOS and macOS automated device enrollment (ADE) profiles will move to a new infrastructure which enables Intune to speed up the delivery of new features.",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
+      "quote": "This article reflects the updated policy creation experience (**Enrollment program tokens** > **Enrollment policies**) for devices going through automated device enrollment. The older experience (**Enrollment program tokens** > **Profiles**) differs and will eventually be retired.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 10,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap describes enrollment time grouping as part of the new policies.",
+      "claim": "The roadmap describes enrollment time grouping as part of the new iOS/iPadOS policies.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "These enrollment policies for iOS/iPadOS contains enrollment time grouping",
@@ -168,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 11,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap describes an improved interface.",
@@ -179,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing",
+      "n": 12,
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap says the new policies remove automatic Company Portal app deployment.",
+      "claim": "The roadmap describes removal of automatic Company Portal deployment.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "removes automatic deployment of the Company Portal app",
@@ -190,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 13,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says the new policies remove deprecated settings.",
+      "claim": "The roadmap describes removal of deprecated settings.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "removes automatic deployment of the Company Portal app and deprecated settings.",
@@ -201,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: defaultState; What's changing",
+      "n": 14,
+      "where": "front matter: defaultState",
       "type": "default",
-      "claim": "The replacement experience is on automatically for newly created iOS/iPadOS and macOS enrollment policies.",
+      "claim": "The replacement enrollment-policy experience is on automatically rather than requiring an administrator to enable it.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/intunecustomersuccess/new-iosipados-visionos-tvos-and-macos-ade-enrollment-policies-experience/4393531",
       "quote": "All newly created enrollment policies for iOS/iPadOS/macOS will automatically be part of the new experience.",
@@ -212,10 +179,142 @@
       "fix": null
     },
     {
+      "n": 15,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "This new option inside Intune is included under the product's existing Intune licensing requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
+      "quote": "An Intune license is required for any user or device that benefits directly or indirectly from the Microsoft Intune service, including access through a Microsoft API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "An Intune licence is required for any user or device benefiting directly or indirectly from the service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
+      "quote": "An Intune license is required for any user or device that benefits directly or indirectly from the Microsoft Intune service",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Most organisations obtain Intune through a Microsoft 365 bundle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
+      "quote": "Most organizations get Intune as part of a Microsoft 365 bundle (such as Microsoft 365 E3, E5, or E7) rather than buying these plans directly.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 18,
-      "where": "Scope; What's changing",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing page gives Microsoft 365 E3, E5 and E7 as examples of bundles through which organisations get Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
+      "quote": "such as Microsoft 365 E3, E5, or E7",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes",
+      "type": "absence",
+      "claim": "No separate licence specific to the new iOS/iPadOS enrollment-policy experience is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune new ADE enrollment policies separate licensing price enrollment policies Company Portal optional JIT. Read Intune licensing and setup-automated-ios; search excerpt for overview-automated-enrollment-apple names Plan 1 for iOS/iPadOS, not a separate experience licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; rationale: cost",
+      "type": "absence",
+      "claim": "The sources publish no separate price or meter for this experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Intune\" \"enrollment policies\" \"price\" \"iOS\"; Intune new ADE enrollment policies separate licensing price. Read Intune licensing, setup-automated-ios and the ADE experience blog; no experience-specific price or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "The grouping target can be set with POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/setEnrollmentTimeDeviceMembershipTarget.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-setenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/setEnrollmentTimeDeviceMembershipTarget",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The set action's request body uses enrollmentTimeDeviceMembershipTargets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-setenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
+      "quote": "| enrollmentTimeDeviceMembershipTargets | enrollmentTimeDeviceMembershipTarget collection |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The documented set action is a beta API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-setenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
+      "quote": "Microsoft supports Intune /beta APIs, but they are subject to more frequent change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Device group is reached in Microsoft Intune admin center through Devices > Device onboarding > Enrollment > Apple mobile > Enrollment program tokens > token > Enrollment policies > Create policy > iOS/iPadOS > Device group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
+      "quote": "Select **Create policy** > **iOS/iPadOS**. ... For **Basics**, give the policy a **Name** and **Description** for administrative purposes. ... On the **Device group** tab, optionally select a Microsoft Entra security group",
+      "severity": "minor",
+      "fix": "Set controls[0].ui.path and the corresponding rendered path to 'Devices > Device onboarding > Enrollment > Apple mobile > Enrollment program tokens > token > Enrollment policies > Create policy > iOS/iPadOS > Basics > Device group'. Basics is a pass-through wizard page."
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "Selecting the grouping target needs the enrollment time device membership assignment permission in a custom RBAC role under Enrollment programs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
+      "quote": "To configure this setting, you must have the *enrollment time device membership assignment* permission in a custom RBAC role (under **Enrollment programs**).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Existing enrollment profiles are not changed by the new experience.",
+      "claim": "All newly created iOS/iPadOS and macOS policies automatically use the new experience.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/intunecustomersuccess/new-iosipados-visionos-tvos-and-macos-ade-enrollment-policies-experience/4393531",
+      "quote": "All newly created enrollment policies for iOS/iPadOS/macOS will automatically be part of the new experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Existing enrollment profiles are unaffected by introduction of the new experience.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/intunecustomersuccess/new-iosipados-visionos-tvos-and-macos-ade-enrollment-policies-experience/4393531",
       "quote": "Existing enrollment profiles won't be affected.",
@@ -223,18 +322,18 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "Governance guidance: Before rollout; What's changing",
+      "n": 28,
+      "where": "What's changing; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Existing profiles can be inventoried at Devices > Device onboarding > Enrollment > Apple mobile > Enrollment program tokens > token > Profiles.",
+      "claim": "Existing profiles remain under the token's Profiles area, reached through Devices > Device onboarding > Enrollment > Apple mobile > Enrollment program tokens > token > Profiles.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
-      "quote": "Expand **Device onboarding**, and then select **Enrollment**. ... Select the **Apple mobile** tab. ... Choose **Enrollment program tokens**. ... The older experience (**Enrollment program tokens** > **Profiles**) differs and will eventually be retired.",
+      "source": "https://techcommunity.microsoft.com/blog/intunecustomersuccess/new-iosipados-visionos-tvos-and-macos-ade-enrollment-policies-experience/4393531",
+      "quote": "Existing enrollment profiles will remain in Devices > Enrollment > Apple > Enrollment program tokens > select a token > Profiles.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 29,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Existing enrollment profiles can still be viewed.",
@@ -245,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 30,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Existing enrollment profiles can still be edited.",
@@ -256,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 31,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Existing enrollment profiles can still be assigned.",
@@ -267,7 +366,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 32,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Existing enrollment profiles can still be deleted.",
@@ -278,21 +377,21 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 33,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "New profiles can no longer be created in the old experience.",
+      "claim": "New enrollment profiles can no longer be created in the old experience.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/intunecustomersuccess/new-iosipados-visionos-tvos-and-macos-ade-enrollment-policies-experience/4393531",
-      "quote": "New enrollment profiles within **Profiles** cannot and should not be created.",
+      "quote": "New enrollment profiles within Profiles cannot and should not be created.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "summary; What's changing; Why it matters; Governance guidance; rationale: risk",
+      "n": 34,
+      "where": "What's changing; Why it matters; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "Creating or assigning a new enrollment policy never deploys the Company Portal app automatically.",
+      "claim": "Creating or assigning a new enrollment policy never automatically sends the Company Portal app.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/intunecustomersuccess/new-iosipados-visionos-tvos-and-macos-ade-enrollment-policies-experience/4393531",
       "quote": "With new enrollment policies, the Company Portal application will never be sent down automatically from the creation or assignment of the enrollment policy.",
@@ -300,21 +399,21 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 35,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The Learn setup page says the Company Portal single app mode option is no longer supported.",
+      "claim": "The Learn setup page says Company Portal single app mode is no longer supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
       "quote": "The **Run Company Portal in Single App Mode until authentication** option is no longer supported and will soon be removed. This option must be set to **No**.",
       "severity": "minor",
-      "fix": "Keep the setup-page statement, but add: 'The ADE tutorial still instructs administrators to choose Yes for Run Company Portal in Single App Mode until authentication when they want to restrict access until enrollment completes; this conflicts with the setup page.' Cite https://learn.microsoft.com/intune/device-enrollment/apple/tutorial-automated-ios#step-4-create-an-apple-enrollment-policy in that sentence and in sources."
+      "fix": "Keep the setup-page statement and add: 'The ADE tutorial still says to choose Yes for Run Company Portal in Single App Mode until authentication to restrict access until enrollment completes; this conflicts with the setup page.' Cite https://learn.microsoft.com/intune/device-enrollment/apple/tutorial-automated-ios#step-4-create-an-apple-enrollment-policy in that sentence and add the tutorial to sources."
     },
     {
-      "n": 27,
+      "n": 36,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Learn setup page says the Company Portal single app mode option will soon be removed.",
+      "claim": "The Learn setup page says Company Portal single app mode will soon be removed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
       "quote": "The **Run Company Portal in Single App Mode until authentication** option is no longer supported and will soon be removed.",
@@ -322,54 +421,54 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Risk assessment: Security & identity; Open questions",
+      "n": 37,
+      "where": "What's changing; Risk assessment; Open questions",
       "type": "behaviour",
       "claim": "The blog says the new policies have no Company Portal authentication method.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/intunecustomersuccess/new-iosipados-visionos-tvos-and-macos-ade-enrollment-policies-experience/4393531",
-      "quote": "there'll be no Company Portal authentication method or automatic deployment of the Company Portal application",
+      "quote": "No more automatic Company Portal app deployment from the enrollment policy itself or Company Portal as an authentication method option in the drop-down setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 38,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "The Learn setup page still lists Company Portal as an authentication option.",
+      "claim": "The Learn setup page still lists Company Portal as an authentication choice for user-affinity policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
-      "quote": "Your options:\n\n    - **Company Portal**\n    - **Setup Assistant with modern authentication**",
+      "quote": "Your options:\n\n- **Company Portal**\n- **Setup Assistant with modern authentication**",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 39,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Learn setup page lists Setup Assistant with modern authentication as an authentication option.",
+      "claim": "The Learn setup page lists Setup Assistant with modern authentication as an authentication choice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
-      "quote": "Your options:\n\n    - **Company Portal**\n    - **Setup Assistant with modern authentication**",
+      "quote": "- **Setup Assistant with modern authentication**",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing; Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "n": 40,
+      "where": "What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
       "claim": "Learn recommends Setup Assistant with modern authentication and JIT registration for iOS/iPadOS ADE with user affinity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
-      "quote": "We recommend **Setup Assistant with modern authentication** with [just-in-time (JIT) registration](setup-just-in-time-registration) for iOS/iPadOS ADE with user affinity.",
+      "quote": "We recommend **Setup Assistant with modern authentication** with just-in-time (JIT) registration for iOS/iPadOS ADE with user affinity.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 41,
       "where": "What's changing",
       "type": "date",
-      "claim": "Learn states that support for Setup Assistant (legacy) ended with the October 2026 2610 service release.",
+      "claim": "Intune ended support for Setup Assistant (legacy) with the October 2026 2610 service release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
       "quote": "Intune has ended support for **Setup Assistant (legacy)** authentication for ADE with user affinity with the October 2026 (2610) service release.",
@@ -377,7 +476,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 42,
       "where": "What's changing",
       "type": "date",
       "claim": "The blog's April 2026 update gives 2606, at the end of June, as the iOS/iPadOS ETA.",
@@ -388,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 43,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "Learn documents Enrollment policies as the updated creation experience even though the roadmap still says In development.",
+      "claim": "Learn already documents Enrollment policies as the current policy-creation experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
       "quote": "This article reflects the updated policy creation experience (**Enrollment program tokens** > **Enrollment policies**) for devices going through automated device enrollment.",
@@ -399,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 44,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Learn says the old experience will receive no new features.",
+      "claim": "The older experience will not receive new features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
       "quote": "The older experience won't receive new features, so be sure to create new policies under **Enrollment policies**.",
@@ -410,32 +509,32 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Why it matters; Governance guidance: Before rollout; rationale: risk",
+      "n": 45,
+      "where": "Why it matters; Governance guidance",
       "type": "behaviour",
-      "claim": "Administrators who need Company Portal on ADE devices should deploy it explicitly through Intune.",
+      "claim": "When Company Portal is needed for ADE devices, Microsoft directs administrators to deploy it through Intune.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
-      "quote": "When using automated device enrollment (ADE), deploy the Intune Company Portal app through Intune — not through the App Store.",
+      "quote": "When using automated device enrollment (ADE), deploy the Intune Company Portal app through Intune",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Why it matters; Governance guidance: Before rollout; rationale: risk",
+      "n": 46,
+      "where": "Why it matters; Governance guidance; rationale: risk",
       "type": "behaviour",
       "claim": "Company Portal is optional for enrollment using Setup Assistant with modern authentication and JIT registration.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/intunecustomersuccess/new-iosipados-visionos-tvos-and-macos-ade-enrollment-policies-experience/4393531",
-      "quote": "For Setup Assistant with modern authentication, the Company Portal is no longer required because of",
+      "quote": "For Setup Assistant with modern authentication, the Company Portal is no longer required because of Just in Time registration and compliance Remediation for iOS/iPadOS with Microsoft Intune.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 47,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Without enrollment time grouping, receiving all apps and policies can take up to eight hours after enrollment.",
+      "claim": "Without enrollment time grouping, devices can take up to 8 hours after enrollment to receive all apps and policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
       "quote": "It can take up to 8 hours post enrollment for devices to receive all apps and policies.",
@@ -443,32 +542,32 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 48,
       "where": "Risk assessment: Data exposure",
       "type": "absence",
-      "claim": "The sources describe no new data access for this experience.",
+      "claim": "The sources do not describe new data access introduced by this experience.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"enrollment time grouping\" \"data\" \"access\". Read setup-automated-ios, setup-time-grouping, the roadmap record and the cited Intune Customer Success blog; they describe enrollment, group membership and provisioning, not a new data-access grant.",
+      "quote": "Searched: \"Intune\" \"new enrollment\" \"data access\". Read the roadmap, ADE experience blog, setup-automated-ios and setup-time-grouping; they describe policy creation, authentication, deployment and grouping, not a new data-access grant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Data exposure; Security & identity; Governance guidance: Before rollout",
+      "n": 49,
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Enrollment time grouping adds devices to a nominated static Microsoft Entra security group.",
+      "claim": "Enrollment time grouping adds enrolling devices to the nominated Microsoft Entra security group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "Create a static Microsoft Entra security group for use in enrollment policies. ... When devices assigned the enrollment policy enroll, they become members of the Microsoft Entra security group and start receiving apps and policies.",
+      "quote": "With enrollment time grouping, you can add a Microsoft Entra security group in the enrollment policy so that devices are added to the group during enrollment, rather than after.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 50,
       "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Changing membership of the enrollment time grouping group changes the policy configurations delivered to devices.",
+      "type": "behaviour",
+      "claim": "Changing membership of the grouping target affects the configurations delivered to devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
       "quote": "If you remove a device from the group, Microsoft Intune reevaluates policy configurations and forces the device to check in to obtain new configurations.",
@@ -476,10 +575,21 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout; Governance controls",
+      "n": 51,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "The enrollment time grouping target must be a static Microsoft Entra security group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
+      "quote": "Only static Microsoft Entra security groups are available for selection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment; Governance guidance; Governance controls",
       "type": "role",
-      "claim": "The Intune Provisioning Client must be an owner of the static security group.",
+      "claim": "The Intune Provisioning Client must be added as an owner of the grouping target.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
       "quote": "To configure enrollment time grouping, you must add the Intune Provisioning Client as an owner of the security group.",
@@ -487,18 +597,7 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[0].note; Risk assessment: Security & identity; Governance guidance; Governance controls",
-      "type": "role",
-      "claim": "Choosing the group requires the enrollment time device membership assignment permission in a custom RBAC role under Enrollment programs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
-      "quote": "To configure this setting, you must have the *enrollment time device membership assignment* permission in a custom RBAC role (under **Enrollment programs**).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
+      "n": 53,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout; rationale: impact",
       "type": "default",
       "claim": "Await final configuration defaults to Yes for new enrollment policies.",
@@ -509,7 +608,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 54,
       "where": "Risk assessment: Autonomy & actions; rationale: impact",
       "type": "behaviour",
       "claim": "Await final configuration locks the end-user experience while device configuration policies install.",
@@ -520,7 +619,7 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 55,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Setup Assistant and Intune enforce no minimum time during Await final configuration.",
@@ -531,7 +630,7 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 56,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Setup Assistant and Intune enforce no maximum time during Await final configuration.",
@@ -542,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 57,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Most devices Microsoft tested were released from Await final configuration within 15 minutes.",
+      "claim": "Most devices tested during Microsoft's validation were released within 15 minutes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
       "quote": "During product validation, most devices we tested were released and able to access the home screen within 15 minutes.",
@@ -553,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 58,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout; rationale: risk",
       "type": "behaviour",
-      "claim": "Changes to existing enrollment policies require assigned devices to be factory-reset and reactivated before the changes take effect, except for the device name template.",
+      "claim": "Changes to an existing enrollment policy normally take effect on assigned devices only after a factory reset and reactivation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
       "quote": "If you make changes to an existing enrollment policy, the new settings won't take effect on assigned devices until devices are reset back to factory settings and reactivated.",
@@ -564,21 +663,21 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 59,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout; rationale: risk",
       "type": "behaviour",
       "claim": "The device name template is the exception to the factory-reset requirement for policy edits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
-      "quote": "The device name template setting is the only setting you can change that doesn't require a factory reset to take effect. Changes to the naming template take effect at the next check-in.",
+      "quote": "The device name template setting is the only setting you can change that doesn't require a factory reset to take effect.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 60,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "A device synced from Apple without an assigned enrollment policy fails enrollment when turned on for setup.",
+      "claim": "A device synced from Apple without an assigned enrollment policy fails enrollment when switched on for setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
       "quote": "If a device you synced from Apple isn't assigned an enrollment policy and someone turns it on to set it up, enrollment fails.",
@@ -586,21 +685,21 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 61,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Learn recommends setting a default enrollment policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
-      "quote": "We recommend that you set a default enrollment policy as soon as possible so that as devices sync from Apple Business or Apple School Manager, and then turn on, they can enroll correctly through automated device enrollment.",
+      "quote": "We recommend that you set a default enrollment policy as soon as possible",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 62,
       "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Deleting an old enrollment profile stops its device renaming from being enforced.",
+      "claim": "Deleting an old enrollment profile stops device renaming being enforced.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/intunecustomersuccess/new-iosipados-visionos-tvos-and-macos-ade-enrollment-policies-experience/4393531",
       "quote": "If you delete an old enrollment profile, the device rename is no longer enforced (that is if someone changes the device name).",
@@ -608,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 63,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Learn documents a missing Remove option for the ETG group when editing an existing enrollment policy.",
+      "claim": "Learn lists a known issue in which Remove is unavailable for the enrollment time grouping group when editing an existing policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
       "quote": "When editing an existing enrollment policy under **Enrollment policies**, the **Remove** option for the enrollment time grouping (ETG) group isn't available.",
@@ -619,76 +718,21 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Any user or device benefiting directly or indirectly from Intune requires an Intune license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
-      "quote": "An Intune license is required for any user or device that benefits directly or indirectly from the Microsoft Intune service",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Most organizations get Intune through a Microsoft 365 bundle.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
-      "quote": "Most organizations get Intune as part of a Microsoft 365 bundle (such as Microsoft 365 E3, E5, or E7) rather than buying these plans directly.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 E3, E5 and E7 are examples of bundles including Intune on the licensing page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
-      "quote": "Most organizations get Intune as part of a Microsoft 365 bundle (such as Microsoft 365 E3, E5, or E7) rather than buying these plans directly.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "licensing.notes; rationale: cost",
-      "type": "absence",
-      "claim": "No separate license, price or meter for the new iOS/iPadOS ADE policy experience is published on the pages researched.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Intune new ADE enrollment policies enrollment time grouping license pricing separate charge; \"iOS/iPadOS\" \"enrollment policies\" \"license\" \"price\". Opened Intune licensing, iOS ADE setup, enrollment time grouping and the cited blog; no experience-specific license, price or meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The new enrollment policy experience is included within the Intune product license requirement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
-      "quote": "An Intune license is required for any user or device that benefits directly or indirectly from the Microsoft Intune service",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
+      "n": 64,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "The setup prerequisites require Apple Business or Apple School Manager access.",
+      "claim": "The setup prerequisites include access to Apple Business or Apple School Manager.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
-      "quote": "Access to [Apple Business portal](https://business.apple.com/) or [Apple School Manager portal](https://school.apple.com/).",
+      "quote": "Access to Apple Business portal or Apple School Manager portal.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
+      "n": 65,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "The setup prerequisites require an active Apple token.",
+      "claim": "The setup prerequisites include an active Apple token.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
       "quote": "An active Apple token (.p7m file).",
@@ -696,43 +740,54 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 66,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "The setup prerequisites require an Apple MDM push certificate in Intune.",
+      "claim": "The setup prerequisites include an Apple MDM push certificate in Intune.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
-      "quote": "An [Apple MDM push certificate in Intune](create-mdm-push-certificate).",
+      "quote": "An Apple MDM push certificate in Intune.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 67,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The setup page's prerequisites name no separate license or meter for enrollment policies.",
+      "claim": "The setup page's prerequisites name no separate licence or meter for enrollment policies.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"iOS/iPadOS\" \"enrollment policies\" \"license\" \"price\". Read setup-automated-ios Prerequisites: new or wiped devices, Apple portal access, active Apple token and Apple MDM push certificate; no separate policy license or meter is named.",
+      "quote": "Searched: Intune new ADE enrollment policies separate licensing price. Read setup-automated-ios prerequisites: new or wiped devices, Apple portal access, active token and Apple MDM push certificate; no separate enrollment-policy licence or meter is named.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
+      "n": 68,
       "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Learn says to deploy Company Portal as a required VPP app with device licensing.",
+      "type": "behaviour",
+      "claim": "Learn says to deploy Company Portal as a required VPP app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
-      "quote": "Deploy the app as a required VPP app [with device licensing]",
+      "quote": "Deploy the app as a required VPP app with device licensing.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 69,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The setup page says insufficient Company Portal licenses for a VPP token block enrollment.",
+      "claim": "Learn specifies device licensing for the required Company Portal VPP deployment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
+      "quote": "Deploy the app as a required VPP app with device licensing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Learn says devices are blocked from enrolling if a VPP token has insufficient Company Portal licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
       "quote": "Devices will be blocked from enrolling if there aren't enough Company Portal licenses for a VPP token or if the token expires.",
@@ -740,10 +795,10 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 71,
       "where": "Scope",
-      "type": "availability",
-      "claim": "The setup page covers iOS/iPadOS devices purchased through Apple Business or Apple School Manager.",
+      "type": "applicability",
+      "claim": "The Learn setup page covers iOS/iPadOS devices purchased through Apple Business or Apple School Manager.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
       "quote": "New or wiped iOS/iPadOS devices purchased from Apple Business or Apple School Manager.",
@@ -751,21 +806,10 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Scope",
-      "type": "availability",
-      "claim": "The same blog also covers macOS, visionOS and tvOS ADE policies.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/intunecustomersuccess/new-iosipados-visionos-tvos-and-macos-ade-enrollment-policies-experience/4393531",
-      "quote": "04/30/26: Updated post with new ETAs - 2606 (end of June) for iOS/iPadOS and macOS, and 2604 (end of April) for visionOS and tvOS.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
+      "n": 72,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "Learn gives a limit of 1,000 enrollment policies per enrollment token.",
+      "claim": "The setup page limits enrollment policies to 1,000 per enrollment token.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
       "quote": "There's a limit of 1,000 enrollment policies per enrollment token.",
@@ -773,98 +817,43 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Scope",
-      "type": "availability",
-      "claim": "Enrollment time grouping for Apple ADE policies is unavailable in Azure operated by 21Vianet.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "Enrollment time grouping for Apple automated device enrollment policies isn't available in some sovereign cloud environments, including Azure operated by 21Vianet and Azure Government.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Scope",
-      "type": "availability",
-      "claim": "Enrollment time grouping for Apple ADE policies is unavailable in Azure Government.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "Enrollment time grouping for Apple automated device enrollment policies isn't available in some sovereign cloud environments, including Azure operated by 21Vianet and Azure Government.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Scope",
-      "type": "availability",
-      "claim": "Intune GCC High is built on Azure Government and therefore falls within the documented Azure Government ETG restriction.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/government-service",
-      "quote": "The Intune GCC High and DoD offerings are built on the Microsoft Azure Government Cloud.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Scope",
-      "type": "availability",
-      "claim": "Intune DoD is built on Azure Government and therefore falls within the documented Azure Government ETG restriction.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/government-service",
-      "quote": "The Intune GCC High and DoD offerings are built on the Microsoft Azure Government Cloud.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 73,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Device group is reached through Devices > Device onboarding > Enrollment > Apple mobile > Enrollment program tokens > token > Enrollment policies > Create policy > iOS/iPadOS > Device group.",
+      "where": "Scope",
+      "type": "availability",
+      "claim": "Apple ADE enrollment time grouping is unavailable in Azure operated by 21Vianet.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
-      "quote": "Select **Create policy** > **iOS/iPadOS**. ... For **Basics**, give the policy a **Name** and **Description** for administrative purposes. ... On the **Device group** tab, optionally select a Microsoft Entra security group",
-      "severity": "minor",
-      "fix": "Set controls[0].ui.path and the corresponding rendered table path to 'Devices > Device onboarding > Enrollment > Apple mobile > Enrollment program tokens > token > Enrollment policies > Create policy > iOS/iPadOS > Basics > Device group'. Basics is a pass-through wizard page, not a missing policy-type choice."
+      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
+      "quote": "Enrollment time grouping for Apple automated device enrollment policies isn't available in some sovereign cloud environments, including Azure operated by 21Vianet and Azure Government.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 74,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/setEnrollmentTimeDeviceMembershipTarget sets the policy's enrollment time grouping target.",
+      "where": "Scope",
+      "type": "availability",
+      "claim": "Apple ADE enrollment time grouping is unavailable in Azure Government.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-setenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
-      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/setEnrollmentTimeDeviceMembershipTarget",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
+      "quote": "Enrollment time grouping for Apple automated device enrollment policies isn't available in some sovereign cloud environments, including Azure operated by 21Vianet and Azure Government.",
       "severity": null,
       "fix": null
     },
     {
       "n": 75,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "The set action's request body uses enrollmentTimeDeviceMembershipTargets.",
+      "where": "Scope",
+      "type": "availability",
+      "claim": "Intune GCC High and DoD run on Azure Government, placing them within the documented grouping restriction.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-setenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
-      "quote": "| enrollmentTimeDeviceMembershipTargets | [enrollmentTimeDeviceMembershipTarget](resources/intune-shared-enrollmenttimedevicemembershiptarget?view=graph-rest-beta) collection |  |",
+      "source": "https://learn.microsoft.com/intune/fundamentals/government-service",
+      "quote": "The Intune GCC High and DoD offerings are built on the Microsoft Azure Government Cloud.",
       "severity": null,
       "fix": null
     },
     {
       "n": 76,
-      "where": "controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "The documented set and clear membership-target actions are beta calls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-clearenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
-      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/clearEnrollmentTimeDeviceMembershipTarget",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
       "where": "Governance guidance: After rollout",
       "type": "admin-path",
-      "claim": "Enrollment time grouping failures reporting is under Devices > Monitor.",
+      "claim": "The Enrollment time grouping failures report is under Devices > Monitor in the Intune admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
       "quote": "To access reporting for enrollment time grouping, go to **Devices** > **Monitor** > **Enrollment time grouping failures**.",
@@ -872,7 +861,7 @@
       "fix": null
     },
     {
-      "n": 78,
+      "n": 77,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "The enrollment time grouping report shows only failures.",
@@ -883,7 +872,7 @@
       "fix": null
     },
     {
-      "n": 79,
+      "n": 78,
       "where": "Governance guidance: After rollout",
       "type": "role",
       "claim": "Viewing the report requires Microsoft.Intune/ManagedDevices/Read.",
@@ -894,13 +883,24 @@
       "fix": null
     },
     {
+      "n": 79,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The sources document enrollment time grouping for iOS/iPadOS policies on the Device group tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
+      "quote": "On the **Device group** tab, optionally select a Microsoft Entra security group to use for enrollment time grouping. The group maps directly to this enrollment policy",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 80,
       "where": "Governance controls",
       "type": "role",
-      "claim": "A Microsoft Entra Group Administrator can add the Intune first-party app as a group owner.",
+      "claim": "Microsoft Entra Group Administrator is one qualifying role for adding the Intune first-party application as security group owner.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "To add the Intune first-party app as a security group owner, you must be a Microsoft Entra Group Administrator (or hold the *microsoft.directory/groups/owners/update* permission), or be an existing owner of the security group.",
+      "quote": "To add the Intune first-party app as a security group owner, you must be a Microsoft Entra Group Administrator",
       "severity": null,
       "fix": null
     },
@@ -908,10 +908,10 @@
       "n": 81,
       "where": "Governance controls",
       "type": "role",
-      "claim": "An account with microsoft.directory/groups/owners/update can add the Intune first-party app as a group owner.",
+      "claim": "An account with microsoft.directory/groups/owners/update can add the Intune application as group owner.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "To add the Intune first-party app as a security group owner, you must be a Microsoft Entra Group Administrator (or hold the *microsoft.directory/groups/owners/update* permission), or be an existing owner of the security group.",
+      "quote": "or hold the *microsoft.directory/groups/owners/update* permission",
       "severity": null,
       "fix": null
     },
@@ -919,10 +919,10 @@
       "n": 82,
       "where": "Governance controls",
       "type": "role",
-      "claim": "An existing security group owner can add the Intune first-party app as a group owner.",
+      "claim": "An existing security group owner can add the Intune application as group owner.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
-      "quote": "To add the Intune first-party app as a security group owner, you must be a Microsoft Entra Group Administrator (or hold the *microsoft.directory/groups/owners/update* permission), or be an existing owner of the security group.",
+      "quote": "or be an existing owner of the security group.",
       "severity": null,
       "fix": null
     },
@@ -930,7 +930,7 @@
       "n": 83,
       "where": "Governance controls",
       "type": "command",
-      "claim": "The enrollment time grouping page prints DELETE for the clearEnrollmentTimeDeviceMembershipTarget action.",
+      "claim": "The enrollment time grouping article shows a DELETE request to clear the grouping target.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping",
       "quote": "DELETE https://graph.microsoft.com/beta/deviceManagement/configurationPolicies('{policyId}')/clearEnrollmentTimeDeviceMembershipTarget",
@@ -941,7 +941,7 @@
       "n": 84,
       "where": "Governance controls",
       "type": "command",
-      "claim": "The Graph reference instead documents POST for clearEnrollmentTimeDeviceMembershipTarget.",
+      "claim": "The Graph clearEnrollmentTimeDeviceMembershipTarget reference specifies POST instead.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-clearenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
       "quote": "POST /deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/clearEnrollmentTimeDeviceMembershipTarget",
@@ -951,8 +951,19 @@
     {
       "n": 85,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "User Affinity is configured per policy in the enrollment policy wizard.",
+      "type": "command",
+      "claim": "The documented clear action also uses the beta API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-clearenrollmenttimedevicemembershiptarget?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/clearEnrollmentTimeDeviceMembershipTarget",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "User Affinity is configured per policy in its creation wizard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
       "quote": "On the **Configuration settings** tab, configure **User Affinity**.",
@@ -960,10 +971,10 @@
       "fix": null
     },
     {
-      "n": 86,
+      "n": 87,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Await final configuration is configured per policy in the enrollment policy wizard.",
+      "type": "admin-path",
+      "claim": "Await final configuration is configured per policy in its creation wizard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
       "quote": "For **Await final configuration**, your options are:",
@@ -971,10 +982,10 @@
       "fix": null
     },
     {
-      "n": 87,
+      "n": 88,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Locked enrollment is configured per policy in the enrollment policy wizard.",
+      "type": "admin-path",
+      "claim": "Locked enrollment is configured per policy in its creation wizard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios",
       "quote": "For **Locked enrollment**, select **Yes** or **No**.",
@@ -982,24 +993,13 @@
       "fix": null
     },
     {
-      "n": 88,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "Enrollment time grouping is the one control the cited sources document on both the admin UI and automation surfaces.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Intune Enrollment policies iOS iPadOS create policy RBAC permissions enrollment programs. Read the cited setup, grouping, licensing, government, blog and set/clear action pages; only the ETG group has both a documented UI control and a corresponding API operation in this source set.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 89,
-      "where": "Open questions",
+      "where": "Open questions: policy-creation RBAC",
       "type": "absence",
-      "claim": "The cited setup page names only the enrollment time device membership assignment permission, for Device group, rather than a complete policy-creation RBAC requirement.",
+      "claim": "The setup page names the enrollment time device membership assignment permission but does not state the other RBAC permissions for creating enrollment policies.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"iOS\" \"Enrollment policies\" \"create\" \"Enrollment programs\" permissions. Read the full iOS ADE setup page; its only named RBAC permission is enrollment time device membership assignment for Device group, not a complete creation-permission list.",
+      "quote": "Searched: Intune enrollment policies create RBAC enrollment time device membership assignment iOS iPadOS permissions. Read setup-automated-ios and the tutorial; the setup page names only the Device group assignment permission, not a general policy-creation permission.",
       "severity": null,
       "fix": null
     },
@@ -1013,10 +1013,32 @@
       "quote": "Checklist: Inventory existing profiles; Decide the authentication method; deploy it explicitly; set one as the default; Review Await final configuration; Review the Enrollment time grouping failures report. Table: only the enrollment time grouping security group.",
       "severity": "minor",
       "fix": "The checklist steps for Profiles inventory, authentication, Company Portal deployment, security group creation and ownership, custom-role permission assignment, default enrollment policy, Await final configuration, failures reporting and device policy reassignment have no corresponding controls-table rows. Do not add rows as part of this correction."
+    },
+    {
+      "n": 91,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "The same Microsoft blog also covers macOS, visionOS and tvOS enrollment policies.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/intunecustomersuccess/new-iosipados-visionos-tvos-and-macos-ade-enrollment-policies-experience/4393531",
+      "quote": "New iOS/iPadOS, visionOS, tvOS and macOS ADE enrollment policies experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "The low cost rating describes indirect policy-migration and deployment work, with no separately published experience-specific charge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Intune\" \"enrollment policies\" \"price\" \"iOS\"; Intune new ADE enrollment policies separate licensing price. Read Intune licensing, setup-automated-ios and the ADE blog: existing product licensing and administrative migration/deployment work, no separate experience meter.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-21T11:46:08.147Z",
+    "at": "2026-12-28T13:41:58.614Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -1116,6 +1138,12 @@
     },
     {
       "date": "2026-12-08",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

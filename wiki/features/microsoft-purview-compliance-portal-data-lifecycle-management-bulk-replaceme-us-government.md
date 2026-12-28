@@ -86,15 +86,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 56
+  claims: 55
+  confirmed: 54
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -191,8 +193,8 @@ cost: Low. The only cost the sources show is admin time plus the Purview licence
 impact: Low. The roadmap describes an action that admins run from the Purview portal, so compliance admins notice first; end users are not asked to do anything, though labels visible in their apps may change.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The instruction to inventory labels marking records or regulatory records has no matching controls-table row. | Found: Inventory which labels mark items as records or regulatory records ... Controls: Tenant-wide bulk replacement or removal of retention labels; Who holds the roles that manage retention labels. | Fix: Remove the Before rollout bullet 'Inventory which labels mark items as records or regulatory records, since Learn treats them differently from standard labels.' Retain the existing Risk assessment advice to confirm how bulk runs treat both label types.
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist instruction to inventory record and regulatory-record labels has a corresponding governance control row. | Found: Inventory which labels mark items as records or regulatory records ... Controls: Tenant-wide bulk replacement or removal of retention labels; Who holds the roles that manage retention labels. | Fix: Remove the Before rollout bullet 'Inventory which labels mark items as records or regulatory records, since Learn treats them differently from standard labels.' The existing risk-assessment advice to confirm how a bulk run treats both label types can remain.
 -->
