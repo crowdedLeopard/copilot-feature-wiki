@@ -73,15 +73,17 @@ changes:
     note: "Corrected the licensing statement: Microsoft Learn says Microsoft Copilot can be bought without a qualifying Microsoft 365 subscription, and users need licences for the apps where they use it."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -173,8 +175,8 @@ cost: Low. The notice says no Copilot licensing requirements are changing, so th
 impact: High. The notice says all users with a Copilot licence, and enterprise-licence users with or without one, will see the new entry point, and the Copilot button moves in a daily-use app.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / date: Worldwide rollout completes in late November 2026. | Found: Worldwide: Beginning mid-November 2026 (previously late October) and expected to complete by late November 2026 (previously mid-November) | Fix: Replace 'brief the help desk before the Worldwide rollout completes in late November 2026' with 'brief the help desk; the notice expected Worldwide rollout to finish by late November 2026'.
+- [supported, minor] What's changing; Why it matters; Governance guidance: At rollout / date: Worldwide rollout finishes in late November 2026; the main schedule calls this expected, but Why it matters states completion as firm. | Found: Worldwide: Beginning mid-November 2026 (previously late October) and expected to complete by late November 2026 (previously mid-November) | Fix: In Why it matters, replace 'brief the help desk before the Worldwide rollout completes in late November 2026' with 'brief the help desk; the notice expected Worldwide rollout to finish by late November 2026'.
 -->

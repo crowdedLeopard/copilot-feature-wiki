@@ -87,15 +87,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-28"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -193,9 +195,9 @@ cost: Low. Planner is listed in the Office 365 Government G1, G3, G5 and F3 plan
 impact: Medium. People who use Planner for the web in the DoD tenant notice a new interface and navigation; administrators have nothing new to configure.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope; Open questions / record: Roadmap item 568791 is the GCC entry for the same titled feature. | Found: "id": 568791; "title": "Planner: Refreshed experience and new capabilities"; "clouds": ["GCC"] | Fix: Add a roadmap source titled 'Microsoft 365 Roadmap item 568791' at https://www.microsoft.com/microsoft-365/roadmap?id=568791.
-- [supported, minor] What's changing; Scope; Open questions / record: Roadmap item 568792 is the GCC High entry for the same titled feature. | Found: "id": 568792; "title": "Planner: Refreshed experience and new capabilities"; "clouds": ["GCC High"] | Fix: Add a roadmap source titled 'Microsoft 365 Roadmap item 568792' at https://www.microsoft.com/microsoft-365/roadmap?id=568792.
+- [supported, minor] What's changing; Scope; Open questions / record: Roadmap item 568791 is the GCC entry for the same titled feature. | Found: "id": 568791; "title": "Planner: Refreshed experience and new capabilities"; "clouds": ["GCC"] | Fix: Add the source 'Microsoft 365 Roadmap item 568791' with URL https://www.microsoft.com/microsoft-365/roadmap?id=568791.
+- [supported, minor] What's changing; Scope; Open questions / record: Roadmap item 568792 is the GCC High entry for the same titled feature. | Found: "id": 568792; "title": "Planner: Refreshed experience and new capabilities"; "clouds": ["GCC High"] | Fix: Add the source 'Microsoft 365 Roadmap item 568792' with URL https://www.microsoft.com/microsoft-365/roadmap?id=568792.
 -->

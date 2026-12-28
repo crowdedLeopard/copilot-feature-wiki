@@ -80,10 +80,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-28"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -174,8 +176,8 @@ cost: Low. Learn says the created system users need no extra licensing and acces
 impact: Medium. Site makers and administrators see new system user and security role records. Existing role definitions continue to work, but teams should verify visitor access, plug-ins and column security on a test site.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance; Governance controls table / consistency: The permission and auditing controls that the governance checklist asks readers to check have corresponding controls-table rows. | Found: Checklist: Review Web API column permissions; Check that auditing is enabled; Verify access for each web role; Review audit logs. Table: Enhanced authorization for a site; Tenant or environment enforcement of enhanced authorization. | Fix: Remove the checklist bullets 'Review Web API column permissions and plan column security profiles', 'Check that auditing is enabled on the Dataverse tables whose site-user entries you intend to rely on', 'Verify access for each web role', and 'Review audit logs for site-user entries on tables where auditing is enabled'. These steps have no corresponding controls-table rows; do not add rows.
+- [contradicted, minor] Governance guidance; Governance controls table / consistency: The permission and auditing controls named in the governance checklist are represented in the controls table. | Found: Checklist: Review Web API column permissions; Check that auditing is enabled; Verify access for each web role; Review audit logs. Table: Enhanced authorization for a site; Tenant or environment enforcement of enhanced authorization. | Fix: Remove these checklist bullets, which have no corresponding controls-table rows: 'Review Web API column permissions and plan column security profiles'; 'Check that auditing is enabled on the Dataverse tables whose site-user entries you intend to rely on'; 'Verify access for each web role'; 'Review audit logs for site-user entries on tables where auditing is enabled'. Do not add rows.
 -->

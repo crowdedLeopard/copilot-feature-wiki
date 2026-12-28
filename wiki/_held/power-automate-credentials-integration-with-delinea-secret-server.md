@@ -120,18 +120,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-20"
+  status: "held"
+  date: "2026-12-28"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 74
+  confirmed: 73
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "f20123316c9fd17a1a445e4f1efe03c2"
 ---
 
@@ -235,8 +237,10 @@ cost: Variable. In pay-as-you-go environments, the preview Power Automate flow-r
 impact: Low. Admins, security teams and makers who run desktop flows would notice; end users would not, and the roadmap item describes an additional credential provider, not a change to existing flows.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: The unattended licensing guidance says to use Power Automate Process or enable pay-as-you-go, without the connection-user qualification for cloud-triggered Process-licensed runs. | Found: To trigger attended or unattended desktop flow runs from cloud flows that are operating under the Process license, the user whose connection is used to run the desktop flow needs a Power Automate Premium license (or other user license with desktop flows entitlement). | Fix: In licensing.notes and Cost and licensing, retain the Process/pay-as-you-go guidance and append: "For desktop flow runs triggered from cloud flows operating under the Process license, the connection user also needs Power Automate Premium or another user license with desktop flows entitlement." Cite https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types. | Source: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: The Azure Key Vault guide documents Get credential use inside desktop flows with a sensitive produced variable. | Found: Define the name of the variable you create. This variable is marked as "sensitive" and can't be changed. ... Limitations: Currently, this feature is available only for desktop flow connections. | Fix: Add: "The Azure Key Vault guide also retains a limitation saying 'Currently, this feature is available only for desktop flow connections', despite documenting Get credential use in desktop flows." Cite https://learn.microsoft.com/power-automate/desktop-flows/create-azurekeyvault-credential. | Source: https://learn.microsoft.com/power-automate/desktop-flows/create-azurekeyvault-credential
+- [supported, minor] Risk assessment: Data exposure / behaviour: The Azure Key Vault guide documents Get credential use inside desktop flows with a sensitive produced variable. | Found: This variable is marked as "sensitive" and can't be changed. ... Limitations ... Currently, this feature is available only for desktop flow connections. | Fix: Add: "The Azure Key Vault guide also retains a limitation saying 'Currently, this feature is available only for desktop flow connections', despite documenting Get credential use in desktop flows." Cite https://learn.microsoft.com/power-automate/desktop-flows/create-azurekeyvault-credential. | Source: https://learn.microsoft.com/power-automate/desktop-flows/create-azurekeyvault-credential
 -->

@@ -2,36 +2,42 @@
   "slug": "outlook-insert-signature-into-calendar-events",
   "roadmapId": 422817,
   "title": "Outlook: insert a signature into calendar events in new Outlook for Windows and Outlook on the web",
-  "status": "verified-with-gaps",
-  "date": "2026-12-20",
+  "status": "held",
+  "date": "2026-12-28",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 50,
-    "confirmed": 48,
-    "unconfirmed": 1,
-    "contradicted": 1,
-    "blocker": 0,
-    "major": 1,
-    "minor": 2
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-28",
+    "reasons": [
+      "1 blocking finding (claim 14)"
+    ]
   },
-  "summary": "The briefing passes: the roadmap facts, mailbox-policy paths and commands, and product-level licensing are supported. The claim that some users may see the option before others is not established by the release-phase labels, and the action rating understates the policy review the briefing recommends.",
+  "counts": {
+    "claims": 53,
+    "confirmed": 49,
+    "unconfirmed": 1,
+    "contradicted": 3,
+    "blocker": 1,
+    "major": 1,
+    "minor": 6
+  },
+  "summary": "Hold: the briefing says Microsoft Learn does not describe the feature, but Microsoft's Targeted Release notes explicitly document inserting signatures into calendar events. The control paths and commands are supported; the explanation of staggered availability is not established by the sources.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk and impact",
+      "where": "summary; What's changing; Why it matters; Governance guidance; rationale: risk and impact",
       "type": "record",
-      "claim": "The roadmap describes users manually inserting a signature into a calendar event.",
+      "claim": "Users can manually insert a signature into a calendar event.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Users can manually insert a signature into a calendar event like they can in the classic outlook. #newoutlookforwindows",
+      "quote": "Users can manually insert a signature into a calendar event like they can in the classic outlook.",
       "severity": null,
       "fix": null
     },
@@ -39,7 +45,7 @@
       "n": 2,
       "where": "summary; What's changing; Why it matters; Scope: Classic Outlook; rationale: impact",
       "type": "record",
-      "claim": "The roadmap says users can already insert a signature into a calendar event in classic Outlook.",
+      "claim": "Classic Outlook already lets users insert a signature into a calendar event.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can manually insert a signature into a calendar event like they can in the classic outlook.",
@@ -48,20 +54,20 @@
     },
     {
       "n": 3,
-      "where": "title; summary; What's changing; Scope: Users",
+      "where": "title; summary; What's changing; Scope: Users; Governance guidance",
       "type": "record",
-      "claim": "The item is tagged for new Outlook for Windows.",
+      "claim": "The feature is for new Outlook for Windows.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "#newoutlookforwindows",
+      "quote": "Users can manually insert a signature into a calendar event like they can in the classic outlook. #newoutlookforwindows",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
       "where": "title; summary; Scope: Users; Governance guidance: At rollout",
-      "type": "record",
-      "claim": "The roadmap lists the Web platform for this Outlook feature.",
+      "type": "availability",
+      "claim": "The feature includes Outlook on the web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Outlook\"], \"platforms\": [\"Desktop\", \"Web\"]",
@@ -70,20 +76,9 @@
     },
     {
       "n": 5,
-      "where": "front matter: platforms; What's changing; Scope: Users",
-      "type": "record",
-      "claim": "The roadmap lists the Desktop platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: status; summary; What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -91,7 +86,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: targetDate; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap target is April CY2026.",
@@ -102,10 +97,21 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: releasePhase; What's changing; Risk assessment; Scope: Rollout; Open questions",
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout; Open questions",
       "type": "record",
-      "claim": "General Availability is a release phase listed in the record.",
+      "claim": "General Availability is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout; Open questions",
+      "type": "record",
+      "claim": "Preview is a listed release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -114,20 +120,9 @@
     },
     {
       "n": 9,
-      "where": "front matter: releasePhase; What's changing; Risk assessment; Scope: Rollout; Open questions",
-      "type": "record",
-      "claim": "Preview is a release phase listed in the record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "front matter: clouds; What's changing; Scope: Clouds; Open questions",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant), without listing US Government clouds.",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), not US Government clouds.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -135,7 +130,29 @@
       "fix": null
     },
     {
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope: Users",
+      "type": "record",
+      "claim": "Desktop is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 11,
+      "where": "front matter: platforms; What's changing; Scope: Users",
+      "type": "record",
+      "claim": "Web is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The record supplies no preview date.",
@@ -146,7 +163,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-11-05T00:00:11.",
@@ -157,21 +174,32 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing",
+      "n": 14,
+      "where": "What's changing: first paragraph",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this native calendar-event signature insertion feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook insert signature calendar events 422817 admin policy automatic signature licensing meter charge; \"422817\" \"signature\". Opened policy-management, signature help and release-notes-outlook-new; results describe email signatures or add-ins, not this native feature.",
-      "severity": null,
-      "fix": null
+      "claim": "Microsoft Learn does not describe this feature yet.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "May 22, 2026: You can now insert your email signature into calendar events from the compose editor.",
+      "severity": "blocker",
+      "fix": "Replace the final sentence of the first paragraph with 'Microsoft's Targeted Release notes for May 22, 2026 state that users can insert their email signature into calendar events from the compose editor.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted."
     },
     {
-      "n": 14,
-      "where": "What's changing",
+      "n": 15,
+      "where": "What's changing: second paragraph; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Signature insertion is an action taken while composing an event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "You can now insert your email signature into calendar events from the compose editor.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted for the compose-editor detail; replace 'The roadmap describes a manual action taken while composing an event' with 'The roadmap describes manual insertion; Microsoft's Targeted Release notes place it in the compose editor.'"
+    },
+    {
+      "n": 16,
+      "where": "What's changing: second paragraph; Open questions: automatic insertion",
       "type": "record",
-      "claim": "The roadmap does not say that signatures are added to events automatically.",
+      "claim": "The roadmap does not say signatures are added to events automatically.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can manually insert a signature into a calendar event like they can in the classic outlook. #newoutlookforwindows",
@@ -179,8 +207,8 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing",
+      "n": 17,
+      "where": "What's changing: second paragraph",
       "type": "record",
       "claim": "The roadmap says nothing about events created before the change.",
       "status": "supported",
@@ -190,30 +218,19 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Email signatures can include contact information such as names, job titles and phone numbers.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/en-us/office/create-and-add-an-email-signature-in-outlook-8ee5d4f4-68fd-464a-a1c1-0e1c80bb27f2",
-      "quote": "Email signatures create professional consistency across your business communications and ensure recipients have your contact information in every message. Your signature can include text, links, pictures, and images",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "An Outlook signature can contain text such as a disclaimer.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/en-us/office/create-and-add-an-email-signature-in-outlook-8ee5d4f4-68fd-464a-a1c1-0e1c80bb27f2",
-      "quote": "Your signature can include text, links, pictures, and images (such as your handwritten signature or a logo).",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 18,
-      "where": "Why it matters",
+      "where": "Why it matters: second paragraph; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "An Outlook email signature can contain text and contact information.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/create-and-add-an-email-signature-in-outlook-8ee5d4f4-68fd-464a-a1c1-0e1c80bb27f2",
+      "quote": "Email signatures create professional consistency across your business communications and ensure recipients have your contact information in every message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters: second paragraph",
       "type": "behaviour",
       "claim": "An Outlook signature can contain an image.",
       "status": "supported",
@@ -223,54 +240,43 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "A signature inserted into the event's content travels with the event details in invitations to attendees.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/user-post-events?view=graph-rest-1.0",
-      "quote": "When you create an event that includes attendees, the server sends invitations to all attendees. This ensures consistency between the organizer's and attendees' views of the event and can't be configured.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 20,
-      "where": "Why it matters; Governance guidance: At rollout",
+      "where": "Why it matters: second paragraph; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Event invitations can carry this content to external attendees.",
+      "claim": "Signature content inserted into an event travels with the event's details in invitations.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/user-post-events?view=graph-rest-1.0",
-      "quote": "When you create an event that includes attendees, the server sends invitations to all attendees.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/graph/api/resources/event?view=graph-rest-1.0",
+      "quote": "body | ItemBody | The body of the message associated with the event. It can be in HTML or text format.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/graph/api/resources/event?view=graph-rest-1.0 to sources alongside the already cited Create event page, which states that invitations are sent to all attendees."
     },
     {
       "n": 21,
-      "where": "Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The roadmap description names no new data source.",
+      "where": "Why it matters: second paragraph; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Event invitations can include people outside the organisation.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can manually insert a signature into a calendar event like they can in the classic outlook. #newoutlookforwindows",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/share-calendars-with-external-users?view=o365-worldwide",
+      "quote": "Your users might need to schedule meetings with people outside your organization.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/microsoft-365/admin/manage/share-calendars-with-external-users?view=o365-worldwide for meetings with external participants; retain the existing Create event citation for invitations sent to all attendees."
     },
     {
       "n": 22,
-      "where": "Risk assessment: Data exposure; controls[0].governs; Governance controls; rationale: risk",
+      "where": "controls[0].governs; Risk assessment: Data exposure; Governance guidance; Governance controls",
       "type": "applicability",
-      "claim": "SignaturesEnabled on the assigned Outlook on the web mailbox policy controls the availability of signatures.",
+      "claim": "The mailbox policy's signature setting controls signature availability in Outlook on the web and new Outlook.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
-      "quote": "The SignaturesEnabled parameter specifies whether to enable or disable the use of signatures in Outlook on the web. $false: Signatures aren't available in Outlook on the web.",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
+      "quote": "Outlook on the web mailbox policies control the availability of settings and features in Outlook on the web. All mailbox policies set for Outlook on the web will also affect new Outlook for Windows.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Why it matters; Governance controls",
+      "where": "Governance controls: first paragraph after table; Why it matters",
       "type": "behaviour",
-      "claim": "The new Outlook policy page describes disabling signatures as preventing users from manually creating email signatures.",
+      "claim": "The new Outlook policy page describes disabling signatures as preventing manual creation of email signatures.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
       "quote": "Admins can use either of the following methods to prevent Outlook on the web users from manually creating email signatures:",
@@ -279,20 +285,9 @@
     },
     {
       "n": 24,
-      "where": "Governance controls",
-      "type": "default",
-      "claim": "The SignaturesEnabled policy parameter defaults to $true.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
-      "quote": "$true: Signatures are available in Outlook on the web. This value is the default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[0].note; controls[1].governs; Governance guidance: Before rollout",
+      "where": "controls[0].note; controls[1].governs; Governance guidance",
       "type": "applicability",
-      "claim": "The mailbox policy's settings apply to the mailbox to which the policy is assigned.",
+      "claim": "The assigned mailbox policy controls the user's experience, including its signature setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
       "quote": "The Outlook on the web mailbox policy (formerly known as an Outlook Web App mailbox policy) that's assigned to a mailbox controls the Outlook on the web and new Outlook for Windows experience for the user.",
@@ -300,10 +295,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 25,
       "where": "controls[0].ui; Governance controls: first table row",
       "type": "admin-path",
-      "claim": "The signature setting is reached in Exchange admin center through Roles > Outlook web app policies > policy > Features > Manage features > User experience > Email signature.",
+      "claim": "The signature control is at Exchange admin center > Roles > Outlook web app policies > policy > Features > Manage features > User experience > Email signature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
       "quote": "click on the name of the policy > select Manage Features in the Features section > expand the User experience section > uncheck Email signature",
@@ -311,21 +306,21 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "controls[0].api; Governance controls: first table row; Governance guidance: Before rollout",
+      "n": 26,
+      "where": "controls[0].api; Governance controls: first table row; Governance guidance",
       "type": "command",
-      "claim": "Set-OwaMailboxPolicy -Identity <policy name> -SignaturesEnabled $false disables signatures on the specified policy.",
+      "claim": "Set-OwaMailboxPolicy -Identity <policy name> -SignaturesEnabled $false disables signatures.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
-      "quote": "The Identity parameter specifies the Outlook on the web mailbox policy that you want to modify. The SignaturesEnabled parameter specifies whether to enable or disable the use of signatures in Outlook on the web. $false: Signatures aren't available in Outlook on the web.",
+      "quote": "The Identity parameter specifies the Outlook on the web mailbox policy that you want to modify. $false: Signatures aren't available in Outlook on the web.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 27,
       "where": "controls[1].ui; Governance controls: second table row",
       "type": "admin-path",
-      "claim": "A mailbox policy is assigned through Exchange admin center > Recipients > Mailboxes > mailbox > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy.",
+      "claim": "Policy assignment is at Exchange admin center > Recipients > Mailboxes > mailbox > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
       "quote": "In the EAC, go to Recipients > Mailboxes and select the mailbox. In the Details flyout that opens, select Manage email apps settings under Email apps & mobile devices, and verify the name of the policy in the Outlook web app mailbox policy box.",
@@ -333,10 +328,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 28,
       "where": "controls[1].api; Governance controls: second table row",
       "type": "command",
-      "claim": "Set-CasMailbox -Identity <MailboxIdentity> -OwaMailboxPolicy \"<Policy Name>\" applies a mailbox policy to an individual mailbox.",
+      "claim": "Set-CasMailbox -Identity <MailboxIdentity> -OwaMailboxPolicy \"<Policy Name>\" assigns a policy to a mailbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
       "quote": "Individual mailboxes: Use the following syntax: Set-CasMailbox -Identity <MailboxIdentity> -OwaMailboxPolicy \"<Policy Name>\"",
@@ -344,43 +339,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no setting specific to native signature insertion in calendar events as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"calendar\" \"signature\" \"policy\" \"disable\"; Outlook calendar event signature SignaturesEnabled Set-MailboxMessageConfiguration admin disable automatic. Opened policy-management and both Exchange cmdlet references; no calendar-specific insertion control was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].note; Why it matters; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not document whether SignaturesEnabled removes the native signature insertion option from calendar events.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook calendar event signature SignaturesEnabled Set-MailboxMessageConfiguration admin disable automatic. Opened Set-OwaMailboxPolicy, Set-MailboxMessageConfiguration and policy-management; the references describe signatures generally or email, without resolving the calendar option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0].note; Governance guidance: At rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "Outlook on the web mailbox policy changes can take up to 60 minutes to take effect.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
-      "quote": "Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[1].note; Governance controls; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Every Exchange Online organisation has a default policy named OwaMailboxPolicy-Default.",
+      "n": 29,
+      "where": "controls[1].note; Governance controls: final paragraph; Governance guidance",
+      "type": "default",
+      "claim": "Every Exchange Online organisation has OwaMailboxPolicy-Default applied to all user mailboxes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
       "quote": "Every Exchange Online organization has a default Outlook on the web mailbox policy named OwaMailboxPolicy-Default that's applied to all user mailboxes.",
@@ -388,21 +350,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[1].note; Governance controls",
-      "type": "default",
-      "claim": "OwaMailboxPolicy-Default is applied to all user mailboxes by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
-      "quote": "Every Exchange Online organization has a default Outlook on the web mailbox policy named OwaMailboxPolicy-Default that's applied to all user mailboxes. You can use this policy or create additional policies as necessary",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[1].note; Governance controls",
+      "n": 30,
+      "where": "controls[1].note; Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "A mailbox can have only one Outlook on the web mailbox policy applied to it.",
+      "claim": "A mailbox can have only one Outlook on the web mailbox policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
       "quote": "A mailbox can only have one Outlook on the web mailbox policy applied to it.",
@@ -410,10 +361,21 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[0].governs; controls[1].governs; Governance controls",
-      "type": "applicability",
-      "claim": "Most mailbox policies apply to both Outlook on the web and new Outlook for Windows and cannot be enabled separately for those clients.",
+      "n": 31,
+      "where": "controls[0].note; Governance guidance: At rollout; Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "Mailbox policy changes might take up to 60 minutes to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "Most mailbox policies apply to both clients and cannot be enabled for one but not the other.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
       "quote": "Most of the mailbox policies apply to both Outlook on the web and new Outlook for Windows, so you can't enable them on one client but not the other.",
@@ -421,10 +383,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Governance controls",
+      "n": 33,
+      "where": "Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "Microsoft maps classic Outlook's L_DisableSignatures policy to Set-OwaMailboxPolicy with SignaturesEnabled in new Outlook.",
+      "claim": "Microsoft maps classic Outlook's L_DisableSignatures policy to SignaturesEnabled in new Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook",
       "quote": "L_DisableSignatures | disablesignatures | Specifies whether users can add signatures to e-mail messages. | Use the Set-OwaMailboxPolicy cmdlet together with the SignaturesEnabled parameter.",
@@ -432,10 +394,32 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "n": 34,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Modifying mailbox policies requires the permissions listed under Outlook on the web mailbox policies in Feature permissions in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "You need to be assigned permissions before you can perform this procedure or procedures. For information on the permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Get-OwaMailboxPolicy -Identity \"<Policy Name>\" can verify a policy's settings after modification.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "In Exchange Online PowerShell, replace <Policy Name> with the name of the policy, and run the following command to verify the settings: Get-OwaMailboxPolicy -Identity \"<Policy Name>\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Using classic or new Outlook for Windows with a Microsoft 365 organisational email address requires a plan that includes the desktop Microsoft 365 apps.",
+      "claim": "The licensing model is included: this option inside Outlook takes the licence needed to use Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
@@ -443,7 +427,18 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Using new or classic Outlook for Windows with a Microsoft 365 organisational address needs a plan including desktop Microsoft 365 apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
       "claim": "Business Basic provides the web and mobile versions of Outlook.",
@@ -454,51 +449,128 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "front matter: licensing.model; Cost and licensing: Licence; rationale: cost",
-      "type": "licensing",
-      "claim": "The included licensing model uses the existing Outlook product entitlement rather than a separately published feature entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
+      "n": 39,
       "where": "front matter: licensing.notes; Cost and licensing: Meter and caps; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft publishes no separate licence specific to this calendar-event signature feature as of December 2026.",
+      "claim": "Microsoft publishes no separate licence specific to calendar-event signature insertion as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Outlook\" \"calendar events\" \"signature\" \"license\"; Outlook insert signature calendar events 422817 admin policy automatic signature licensing meter charge. Opened licensing-options, signature help and release notes; no separate feature entitlement was stated.",
+      "quote": "Searched: \"Outlook\" \"insert\" \"signature\" \"calendar\" \"license\"; Outlook insert signature calendar events 422817 automatic signatures policy licensing meter charge preview rollout. Read licensing-options, signature help and new Outlook Targeted Release notes; none names a feature-specific licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 40,
       "where": "Cost and licensing: Meter and caps; rationale: cost",
       "type": "absence",
       "claim": "Microsoft publishes no separate meter for this feature as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook insert signature calendar events 422817 admin policy automatic signature licensing meter charge. Opened licensing-options, Outlook signature help and release-notes-outlook-new; no meter for native calendar signature insertion was stated.",
+      "quote": "Searched: \"Outlook\" \"signature\" \"calendar\" \"meter\"; Outlook insert signature calendar events 422817 automatic signatures policy licensing meter charge preview rollout. Read licensing-options, signature help and new Outlook Targeted Release notes; none names a feature-specific meter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 41,
       "where": "Cost and licensing: Meter and caps",
       "type": "absence",
       "claim": "Microsoft publishes no separate charge for this feature as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook insert signature calendar events 422817 admin policy automatic signature licensing meter charge. Opened licensing-options, Outlook signature help and release-notes-outlook-new; no separate charge for native calendar signature insertion was stated.",
+      "quote": "Searched: \"Outlook\" \"signature\" \"calendar\" \"charge\"; Outlook insert signature calendar events 422817 automatic signatures policy licensing meter charge preview rollout. Read licensing-options, signature help and new Outlook Targeted Release notes; none names a separate feature charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: defaultState; summary; rationale: impact",
+      "type": "default",
+      "claim": "The default state is user-opt-in: users choose whether to use manual signature insertion.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can manually insert a signature into a calendar event. Searched: Outlook signature calendar events SignaturesEnabled admin switch setting. Read policy-management and Set-OwaMailboxPolicy; no feature-specific admin enablement requirement was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls: first paragraph after table",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no setting specific to signatures in calendar events as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook signature calendar events SignaturesEnabled admin switch setting. Read policy-management, Set-OwaMailboxPolicy, both mailbox-policy procedures, signature help and Targeted Release notes; no dedicated calendar-signature setting is documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
+      "where": "controls[0].note; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document whether disabling SignaturesEnabled removes the calendar-event insert option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook signature calendar events SignaturesEnabled admin switch setting. Read policy-management, Set-OwaMailboxPolicy, signature help and Targeted Release notes. The policy descriptions do not specify the calendar-event insert option's behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Change & support, second bullet",
+      "type": "behaviour",
+      "claim": "Because the record lists General Availability and Preview, some users may see the option before others.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook insert signature calendar events 422817 automatic signatures policy licensing meter charge preview rollout. Read standard and Targeted Release notes. Targeted notes mention insertion on May 22; neither notes nor record establishes the claimed causal rollout explanation.",
+      "severity": "major",
+      "fix": "Replace the bullet with 'The record lists both General Availability and Preview; it does not explain which parts of the feature remain in preview.'"
+    },
+    {
+      "n": 46,
+      "where": "front matter: action; Governance guidance: Before rollout",
+      "type": "consistency",
+      "claim": "The action rating of none fits the briefing's recommended policy review and decision.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "action: \"none\"; \"Check the Email signature setting on OwaMailboxPolicy-Default and on every custom Outlook on the web mailbox policy\"; \"Decide whether any group of users should not use signatures\"",
+      "severity": "minor",
+      "fix": "Set action to 'review': the optional capability warrants checking fit and existing policies, rather than awareness alone."
+    },
+    {
+      "n": 47,
+      "where": "Governance guidance: Before rollout, first bullet",
+      "type": "admin-path",
+      "claim": "Exchange admin center > Roles > Outlook web app policies leads to the page for checking Email signature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "In the EAC, go to Roles > Outlook web app policies. On the Outlook web app policies page, select the policy that you want to view or configure",
+      "severity": "minor",
+      "fix": "Expand the parenthetical route to 'Exchange admin center > Roles > Outlook web app policies > policy > Features > Manage features > User experience > Email signature', as already printed in controls[0].ui and supported by the two cited policy pages."
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap describes no new data source.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can manually insert a signature into a calendar event like they can in the classic outlook. #newoutlookforwindows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: confidence; What's changing",
+      "type": "consistency",
+      "claim": "Low confidence fits the standard's definition that the roadmap is the only source about this feature.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "confidence: \"low\"; May 22, 2026: You can now insert your email signature into calendar events from the compose editor.",
+      "severity": "minor",
+      "fix": "Set confidence to 'medium': Learn describes insertion in the compose editor, while the calendar-specific policy effect and other details remain undocumented."
+    },
+    {
+      "n": 50,
       "where": "Scope: Users",
       "type": "availability",
       "claim": "New Outlook for Windows supports Microsoft 365 work and school accounts in Exchange Online.",
@@ -509,32 +581,21 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "Changing Outlook on the web mailbox policies requires the permissions referenced under Outlook on the web mailbox policies in Feature permissions in Exchange Online.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
-      "quote": "You need to be assigned permissions before you can perform this procedure or procedures. For information on the permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Governance guidance: After rollout",
-      "type": "command",
-      "claim": "Get-OwaMailboxPolicy -Identity \"<Policy Name>\" can verify a policy's settings after a change.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
-      "quote": "In Exchange Online PowerShell, replace <Policy Name> with the name of the policy, and run the following command to verify the settings: Get-OwaMailboxPolicy -Identity \"<Policy Name>\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "front matter: defaultState; What's changing; rationale: impact",
+      "n": 51,
+      "where": "Governance controls: first paragraph after table",
       "type": "default",
-      "claim": "The native insertion capability is user-opt-in: the roadmap describes a manual action users choose to use.",
+      "claim": "SignaturesEnabled has a default value of $true.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "$true: Signatures are available in Outlook on the web. This value is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no security or identity change beyond the manual insertion capability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can manually insert a signature into a calendar event like they can in the classic outlook. #newoutlookforwindows",
@@ -542,41 +603,19 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Governance guidance: Before rollout, first bullet",
-      "type": "admin-path",
-      "claim": "Exchange admin center > Roles > Outlook web app policies leads to the page for checking the Email signature setting.",
+      "n": 53,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes manual insertion rather than an autonomous action.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
-      "quote": "In the EAC, go to Roles > Outlook web app policies. On the Outlook web app policies page, select the policy that you want to view or configure",
-      "severity": "minor",
-      "fix": "Expand the first Before rollout bullet's parenthetical route to 'Exchange admin center > Roles > Outlook web app policies > policy > Features > Manage features > User experience > Email signature', using the already cited policy-management and configure-outlook-web-app-mailbox-policy-properties pages."
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Change & support, second bullet",
-      "type": "behaviour",
-      "claim": "Because the record lists General Availability and Preview, some users may see the option before others.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Outlook insert signature calendar events 422817 admin policy automatic signature licensing meter charge; \"422817\" \"signature\". Opened release-notes-outlook-new and signature help. Neither those pages nor the record establish staggered availability for this feature.",
-      "severity": "major",
-      "fix": "Replace the bullet with 'The record lists both General Availability and Preview; it does not explain which parts of the feature remain in preview.'"
-    },
-    {
-      "n": 50,
-      "where": "front matter: action; Governance guidance: Before rollout",
-      "type": "consistency",
-      "claim": "The action rating of none agrees with the briefing's recommended policy decision and review.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "action: \"none\"; 'Check the Email signature setting on OwaMailboxPolicy-Default and on every custom Outlook on the web mailbox policy'; 'Decide whether any group of users should not use signatures'",
-      "severity": "minor",
-      "fix": "Set action to 'review': this is an optional capability for which the briefing recommends checking fit and existing signature-policy behaviour, not awareness alone."
+      "source": "roadmap record",
+      "quote": "Users can manually insert a signature into a calendar event like they can in the classic outlook. #newoutlookforwindows",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-20T22:44:05.696Z",
+    "at": "2026-12-28T02:37:17.086Z",
     "summary": {
       "links": 11,
       "unreachable": 0,
@@ -710,6 +749,12 @@
       "date": "2026-12-20",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]
