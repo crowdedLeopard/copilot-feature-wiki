@@ -3,7 +3,7 @@
   "roadmapId": 515465,
   "title": "Microsoft Teams: add SharePoint agents to chats from the in-context store",
   "status": "verified-with-gaps",
-  "date": "2026-12-21",
+  "date": "2026-12-28",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,18 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 68,
-    "confirmed": 67,
+    "claims": 71,
+    "confirmed": 70,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: its rollout, default, licensing routes, legacy billing rates and Teams controls are supported. Minor corrections should acknowledge conflicting setup-role documentation and remove a licensing checklist step that has no controls-table row.",
+  "summary": "The briefing passes: the rollout record, enabled-by-default state, licensing routes, legacy billing and listed Teams controls are supported. Minor corrections should acknowledge conflicting billing setup-role guidance and remove the licensing checklist step that has no corresponding controls-table row.",
   "claims": [
     {
       "n": 1,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "Microsoft Teams is the product listed for this roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [ \"Microsoft Teams\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -36,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is October CY2026.",
@@ -47,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The record gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -58,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "General Availability is a listed release phase.",
@@ -69,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "Targeted Release is a listed release phase.",
@@ -80,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only listed cloud; GCC, GCC High and DoD are not listed.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only listed cloud, with GCC, GCC High and DoD not listed.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
@@ -91,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: platforms; summary; Scope",
       "type": "record",
       "claim": "Desktop is a listed platform.",
@@ -102,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: platforms; summary; Scope",
       "type": "record",
       "claim": "Mac is a listed platform.",
@@ -113,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap title refers to adaptive card-based app and Copilot-agent link unfurling.",
@@ -124,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap description instead describes discovering and adding SharePoint agents in chats and channels.",
@@ -135,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap description has a January 29, 2026 update saying rollout was paused until March.",
+      "claim": "The roadmap description contains a January 29, 2026 update saying rollout was paused until March.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Updated January 29, 2026: Due to a blocker we have paused rollout until March for this feature.",
@@ -146,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "title; summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "The notice describes users discovering and adding SharePoint agents directly in Teams chats on Desktop and Mac.",
+      "claim": "The notice describes users discovering and adding SharePoint agents directly within Teams chats on Desktop and Mac.",
       "status": "supported",
       "source": "Message Center post MC1193415",
       "quote": "With this release, users can discover and add SharePoint agents directly within Microsoft Teams chats on Desktop and Mac.",
@@ -157,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "summary; What's changing; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The entry point is Add Agents and Bots in the chat roster dropdown.",
+      "claim": "Users add agents through Add Agents and Bots in the chat roster dropdown.",
       "status": "supported",
       "source": "Message Center post MC1193415",
       "quote": "Agents can be added via the Add Agents and Bots option in the chat roster dropdown",
@@ -168,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
       "where": "What's changing",
       "type": "record",
-      "claim": "That option opens an in-context store for discovery and selection.",
+      "claim": "The roster option opens the in-context store for discovery and selection.",
       "status": "supported",
       "source": "Message Center post MC1193415",
       "quote": "which opens the in-context store for discovery and selection.",
@@ -179,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "What's changing",
       "type": "record",
-      "claim": "SharePoint agents appear in the Teams Store under the Agents category.",
+      "claim": "The notice says SharePoint agents appear in the Teams Store under the Agents category.",
       "status": "supported",
       "source": "Message Center post MC1193415",
       "quote": "SharePoint agents are available in the Teams Store under the Agents category",
@@ -190,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; Risk assessment; rationales",
       "type": "default",
       "claim": "The feature is enabled by default.",
@@ -201,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "summary; What's changing; Governance controls",
+      "n": 18,
+      "where": "summary; What's changing; Why it matters; Governance controls",
       "type": "record",
-      "claim": "Microsoft says no admin action is required for the release.",
+      "claim": "Microsoft's notice says no admin action is required.",
       "status": "supported",
       "source": "Message Center post MC1193415",
       "quote": "No admin action is required; the feature is enabled by default.",
@@ -212,21 +223,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
       "where": "What's changing; Governance controls; rationale: risk",
       "type": "record",
-      "claim": "Microsoft says existing policies are respected.",
-      "status": "supported",
-      "source": "Message Center post MC1193415",
-      "quote": "Existing policies are respected; no changes to admin controls are needed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "Governance controls; rationale: risk",
-      "type": "record",
-      "claim": "Microsoft says no changes to admin controls are needed.",
+      "claim": "Microsoft's notice says existing policies are respected.",
       "status": "supported",
       "source": "Message Center post MC1193415",
       "quote": "Existing policies are respected; no changes to admin controls are needed.",
@@ -235,83 +235,17 @@
     },
     {
       "n": 20,
-      "where": "What's changing; Scope",
+      "where": "Governance controls; rationale: risk",
       "type": "record",
-      "claim": "The notice gives mid-October 2026 as the Targeted Release rollout start.",
+      "claim": "Microsoft's notice says no changes to admin controls are needed.",
       "status": "supported",
       "source": "Message Center post MC1193415",
-      "quote": "Targeted Release: Rolling out in mid-October 2026 (previously mid-July)",
+      "quote": "Existing policies are respected; no changes to admin controls are needed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "The notice expects Targeted Release completion in late October 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1193415",
-      "quote": "expected to complete in late October 2026 (previously late July)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "The notice gives late October 2026 as the General Availability rollout start.",
-      "status": "supported",
-      "source": "Message Center post MC1193415",
-      "quote": "General Availability: Rolling out in late October 2026 (previously late July)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Why it matters; Scope",
-      "type": "record",
-      "claim": "The notice expects General Availability completion by late November 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1193415",
-      "quote": "expected to complete by late November 2026 (previously late August).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing; Governance guidance: After rollout",
-      "type": "record",
-      "claim": "The notice was last updated June 12, 2026 to change the timeline.",
-      "status": "supported",
-      "source": "Message Center post MC1193415",
-      "quote": "Updated June 12, 2026: We have updated the timeline.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Microsoft's end date for the notice is December 28, 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1193415",
-      "quote": "Microsoft's end date 2026-12-28",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The supplied notice sets no act-by date.",
-      "status": "supported",
-      "source": "Message Center post MC1193415",
-      "quote": "Act by: none",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
       "where": "Scope; rationale: impact",
       "type": "record",
       "claim": "The notice identifies all Teams users on Desktop and Mac as affected.",
@@ -322,8 +256,85 @@
       "fix": null
     },
     {
+      "n": 22,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The supplied notice was last updated on June 12, 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1193415",
+      "quote": "Published 2025-12-09; last updated 2026-06-12; Microsoft's end date 2026-12-28",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The notice gives mid-October 2026 as the Targeted Release rollout start.",
+      "status": "supported",
+      "source": "Message Center post MC1193415",
+      "quote": "Targeted Release: Rolling out in mid-October 2026 (previously mid-July)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The notice expects Targeted Release to complete in late October 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1193415",
+      "quote": "expected to complete in late October 2026 (previously late July).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The notice gives late October 2026 as the General Availability rollout start.",
+      "status": "supported",
+      "source": "Message Center post MC1193415",
+      "quote": "General Availability: Rolling out in late October 2026 (previously late July)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Why it matters; Scope",
+      "type": "record",
+      "claim": "The notice expects General Availability to complete by late November 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1193415",
+      "quote": "expected to complete by late November 2026 (previously late August).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The supplied notice's end date is December 28, 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1193415",
+      "quote": "Microsoft's end date 2026-12-28",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 28,
-      "where": "licensing.notes; Cost and licensing; Scope; Governance guidance: Before rollout",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The supplied notice sets no act-by date.",
+      "status": "supported",
+      "source": "Message Center post MC1193415",
+      "quote": "Act by: none",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance: Before rollout",
       "type": "record",
       "claim": "The notice asks administrators to ensure intended users have E3 or E5 with Teams.",
       "status": "supported",
@@ -333,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "licensing.notes; Cost and licensing; Scope; Governance guidance: Before rollout",
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "The notice also requires either a Microsoft 365 Copilot licence or pay-as-you-go separately set up for SharePoint agents on Mac.",
+      "claim": "The notice additionally asks for either a Microsoft 365 Copilot licence or pay-as-you-go separately set up for SharePoint agents on Mac.",
       "status": "supported",
       "source": "Message Center post MC1193415",
       "quote": "one of the following options: - Microsoft 365 Copilot license OR- Pay-as-you-go (PAYG) separately setup for SharePoint agents on MAC.",
@@ -344,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 31,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The notice suggests informing helpdesk staff about access and use questions.",
+      "claim": "Microsoft's notice suggests informing helpdesk staff about access and use questions.",
       "status": "supported",
       "source": "Message Center post MC1193415",
       "quote": "Inform helpdesk staff in case users have questions about accessing or using SharePoint agents.",
@@ -355,87 +366,32 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 32,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn has no page specifically describing the new Teams in-context-store capability.",
+      "claim": "No Microsoft Learn page was found for this specific in-context-store Teams capability.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"SharePoint agents\" \"in-context store\" Teams; Teams SharePoint agents \"in-context store\" \"Add Agents and Bots\" admin controls actions. Read Manage access to agents in SharePoint, Upgrade agents in SharePoint and OneDrive, and the linked Microsoft Support sharing page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "For agents represented as .agent files, file permissions determine who can access or edit the agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "When an agent is represented as `.agent` files, the permissions on the `.agent` file determine who can access or edit the agent.",
+      "quote": "Searched: \"515465\"; \"SharePoint agents\" \"in-context store\"; \"Teams\" \"in-context store\" \"SharePoint\" \"agents\" admin. Opened Manage access to agents in SharePoint, Upgrade agents in SharePoint and OneDrive, and Share an agent from SharePoint in Teams; no dedicated Learn guide found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "SharePoint-agent responses respect the requesting user's source permissions and exclude content from sites the user cannot access.",
+      "where": "Governance controls",
+      "type": "record",
+      "claim": "The notice names no switch specific to this feature.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "if a user has access to the agent but not to the site or document library it references, the agent's responses for this user don't include content from those restricted sources.",
+      "source": "Message Center post MC1193415",
+      "quote": "No admin action is required; the feature is enabled by default. Existing policies are respected; no changes to admin controls are needed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "If other chat members lack permission to an answer the requester may see, Teams tells the requester the answer cannot be automatically added.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/share-an-agent-from-sharepoint-in-teams-6dcbf7b5-8c13-44e5-a68a-dbd71fb76ad3",
-      "quote": "If the user who asks the question has permission to see the answer, but some members in the chat group don't, the user sees a message explaining that the answer can't be automatically added to the chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Restricted content discovery hides the Agent icon on the flagged site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "Once you flag a site with restricted content discovery, users can't see the Agent icon on the global header of the site.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Restricted content discovery prevents adding content from the flagged site to other agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "they don't have access to use the ready-made agent, create new agents, or add content from that site to any other agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Restricted content discovery can turn off agent-related features per site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "As a SharePoint admin, you can turn off all agent-related features on individual sites by using the restricted content discovery feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The notice describes users adding agents for collaboration and does not specify additional agent actions.",
+      "claim": "The notice describes adding SharePoint agents to conversations to support collaboration.",
       "status": "supported",
       "source": "Message Center post MC1193415",
       "quote": "This enables users to quickly bring SharePoint agents into conversations to support collaboration.",
@@ -443,65 +399,32 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 35,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The notice does not describe agent actions beyond answering.",
+      "status": "supported",
+      "source": "Message Center post MC1193415",
+      "quote": "Agents can be added via the Add Agents and Bots option in the chat roster dropdown, which opens the in-context store for discovery and selection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "Microsoft has not specified additional agent actions for this new in-context-store feature beyond the answering behaviour discussed here.",
+      "claim": "Microsoft has not described additional agent actions beyond answering for this in-context-store entry point.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"SharePoint agents\" Teams chats actions capabilities \"Add Agents\". Read Share an agent from SharePoint in Teams, Manage access to agents in SharePoint, and Upgrade agents in SharePoint and OneDrive; no additional action mechanism for this store feature was stated.",
+      "quote": "Searched: \"SharePoint agents\" \"Teams\" \"actions\"; \"SharePoint agents\" \"in-context store\". Opened Share an agent from SharePoint in Teams and Upgrade agents in SharePoint and OneDrive. Found Q&A, summaries and file discovery, not additional actions specific to this entry point.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Change & support; Governance controls",
-      "type": "applicability",
-      "claim": "Blocking a legacy .agent file agent in the Microsoft 365 admin center affects Copilot Chat, not Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "Currently, blocking a `.agent` file agent only affects its availability in Copilot Chat. It doesn't apply to OneDrive, SharePoint, or Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Change & support; Governance controls",
-      "type": "applicability",
-      "claim": "That documented Copilot-Chat-only blocking limitation is specifically about .agent files, not upgraded agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "Upgrade this agent to take advantage of the all the governance and lifecycle management capabilities (/microsoft-agent-365/admin/agent-actions) available in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "licensing.notes; summary; Why it matters; Cost and licensing",
+      "n": 37,
+      "where": "front matter: licensing.model; summary; Why it matters; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Copilot licence assignment is one route to SharePoint-agent access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "You can manage who can access agents through Copilot license assignment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing; Governance controls; Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "For pay-as-you-go access, membership of the security group assigned to the billing policy controls who can use SharePoint agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
-      "quote": "Only users in the security group assigned to the billing policy have access to SharePoint agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "front matter: licensing.model; summary; rationale: cost",
-      "type": "licensing",
-      "claim": "A mixed licensing model reflects the Copilot-licence and pay-as-you-go routes.",
+      "claim": "A mixed licensing model reflects the documented Copilot-licence and pay-as-you-go access routes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
       "quote": "You can manage who can access agents through Copilot license assignment. Or, if your organization has the pay-as-you-go billing set up, you can control who can access agents through the security groups assigned to the billing policy.",
@@ -509,54 +432,43 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 38,
+      "where": "front matter: licensing.notes; Risk assessment: Change & support; Cost and licensing",
+      "type": "licensing",
+      "claim": "Users with a Microsoft Copilot licence can use SharePoint agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "Currently, users with a Microsoft Copilot license can use the agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The legacy SharePoint-agent Azure billing resource is used for users without a Microsoft Copilot licence.",
+      "type": "applicability",
+      "claim": "Administrators can manage SharePoint-agent access through Copilot licence assignment.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
-      "quote": "That resource is used whenever a user without a Microsoft Copilot license uses a SharePoint agent.",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "You can manage who can access agents through Copilot license assignment.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "A legacy SharePoint-agent interaction answering a single complex prompt uses 12 messages.",
+      "n": 40,
+      "where": "Cost and licensing; Risk assessment: Change & support; Governance controls",
+      "type": "applicability",
+      "claim": "Pay-as-you-go access to SharePoint agents is controlled by membership in the security group assigned to the billing policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
-      "quote": "each interaction with a SharePoint agent uses 12 messages (10 messages for tenant graph grounding, and 2 messages for generative answers) to respond to a single complex prompt from the user.",
+      "quote": "Only users in the security group assigned to the billing policy have access to SharePoint agents.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Cost and licensing",
+      "n": 41,
+      "where": "front matter: cost; Why it matters; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Tenant graph grounding accounts for 10 of those messages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
-      "quote": "10 messages for tenant graph grounding",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Generative answers account for two of those messages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
-      "quote": "2 messages for generative answers",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "The documented legacy SharePoint-agent charges appear under the Copilot Studio invoice meter.",
+      "claim": "The variable cost rating reflects metered pay-as-you-go usage, with legacy SharePoint-agent charges on the Copilot Studio meter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
       "quote": "Charges of SharePoint agent usage appear under the Copilot Studio meter in your invoice.",
@@ -564,7 +476,117 @@
       "fix": null
     },
     {
+      "n": 42,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A SharePoint agent's responses respect the requesting user's data-source permissions and exclude sources that user cannot access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "if a user has access to the agent but not to the site or document library it references, the agent's responses for this user don't include content from those restricted sources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "In Teams, if the questioner can see an answer but some chat members cannot, the questioner is told the answer cannot be automatically added to the chat.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/share-an-agent-from-sharepoint-in-teams-6dcbf7b5-8c13-44e5-a68a-dbd71fb76ad3",
+      "quote": "If the user who asks the question has permission to see the answer, but some members in the chat group don't, the user sees a message explaining that the answer can't be automatically added to the chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Restricted content discovery hides the Agent icon on a flagged SharePoint site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "Once you flag a site with restricted content discovery, users can't see the Agent icon on the global header of the site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Restricted content discovery prevents adding the flagged site's content to other agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "they don't have access to use the ready-made agent, create new agents, or add content from that site to any other agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "For an agent represented by a .agent file, the file's permissions determine who can access or edit the agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "When an agent is represented as .agent files, the permissions on the .agent file determine who can access or edit the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "applicability",
+      "claim": "The documented Copilot Chat-only blocking limitation applies to legacy .agent file agents, not upgraded agents, and does not block their Teams use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "Currently, blocking a .agent file agent only affects its availability in Copilot Chat. It doesn't apply to OneDrive, SharePoint, or Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Legacy SharePoint-agent billing uses 12 messages for one complex-prompt interaction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
+      "quote": "each interaction with a SharePoint agent uses 12 messages (10 messages for tenant graph grounding, and 2 messages for generative answers) to respond to a single complex prompt from the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Ten of the legacy interaction's messages are for tenant graph grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
+      "quote": "10 messages for tenant graph grounding",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 50,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Two of the legacy interaction's messages are for generative answers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
+      "quote": "2 messages for generative answers",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Legacy SharePoint-agent usage charges appear under the Copilot Studio meter on the invoice.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
+      "quote": "Charges of SharePoint agent usage appear under the Copilot Studio meter in your invoice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "The billing page includes interactive use by authenticated Microsoft Copilot users in Microsoft 365 apps and services at no extra cost.",
@@ -575,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 53,
       "where": "Cost and licensing",
       "type": "admin-path",
-      "claim": "Microsoft Cost Management offers budget creation under Monitoring > Budgets.",
+      "claim": "A budget can be created in Microsoft Cost Management under Monitoring > Budgets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
       "quote": "You can quickly create a budget under Monitoring > Budgets for your selected scope.",
@@ -586,10 +608,21 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 54,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The SharePoint-agent Azure billing resource is used for legacy .agent usage by users without a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
+      "quote": "That resource is used whenever a user without a Microsoft Copilot license uses a SharePoint agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
       "where": "Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The SharePoint-agent pay-as-you-go model applies to .agent files; upgraded agents use the Microsoft Copilot app capabilities and licensing model.",
+      "claim": "Upgraded agents follow the Microsoft Copilot app capabilities and licensing model rather than legacy SharePoint-agent pay-as-you-go billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
       "quote": "SharePoint Agents pay-as-you-go only applies to .agent files. The upgraded agents follow the capabilities and licensing model for agents in Microsoft Copilot app.",
@@ -597,57 +630,24 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 56,
       "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The existing .agent-file feature billing must be updated to continue using upgraded agents.",
+      "type": "licensing",
+      "claim": "The legacy SharePoint-agent billing configuration must be updated for continued use of upgraded agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "Update the SharePoint agents feature billing that you've set up for `.agent` files so you can continue using the upgraded agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Microsoft publishes a legacy SharePoint-agent pay-as-you-go price of USD $0.01 per message.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/microsoft-365-pay-as-you-go-pricing",
-      "quote": "| Service | What's Counted? | What's billed? (USD) |\n| Agents in SharePoint | The number of messages used. | $0.01/message |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Scope",
-      "type": "role",
-      "claim": "The SharePoint-agent billing page lists SharePoint administrator as a setup prerequisite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
-      "quote": "To set up SharePoint agents as a resource in Azure, you need to have at least the following permissions as:\n- A SharePoint administrator",
-      "severity": "minor",
-      "fix": "After the setup-role sentence, add: 'The linked Copilot-node setup guide instead requires Billing Administrator, AI Administrator or Global Administrator for its tasks; it also requires Azure Owner or Contributor rights.' Cite https://learn.microsoft.com/microsoft-365/services/pay-as-you-go-setup-copilot."
-    },
-    {
-      "n": 56,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Setup requires Owner or Contributor Azure rights on the subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
-      "quote": "Owner or Contributor Azure roles to an Azure subscription",
+      "quote": "Update the SharePoint agents feature billing that you've set up for .agent files so you can continue using the upgraded agents.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Setup also requires Owner or Contributor Azure rights on the resource group.",
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Microsoft's published legacy SharePoint-agent pay-as-you-go price is USD $0.01 per message.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
-      "quote": "Owner or Contributor Azure roles to an Azure resource group linked to the same Azure subscription",
+      "source": "https://learn.microsoft.com/sharepoint/microsoft-365-pay-as-you-go-pricing",
+      "quote": "| Service | What's Counted? | What's billed? (USD) | Agents in SharePoint | The number of messages used. | $0.01/message |",
       "severity": null,
       "fix": null
     },
@@ -655,7 +655,40 @@
       "n": 58,
       "where": "Scope",
       "type": "role",
-      "claim": "The cited billing page requires those Azure roles only during billing setup.",
+      "claim": "The SharePoint-agent billing page lists SharePoint administrator as a setup prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
+      "quote": "To set up SharePoint agents as a resource in Azure, you need to have at least the following permissions as: - A SharePoint administrator",
+      "severity": "minor",
+      "fix": "After the setup-role sentence, add: 'The linked Copilot-node setup guide instead requires Billing Administrator, AI Administrator or Global Administrator for its tasks, alongside Azure Owner or Contributor rights.' Cite https://learn.microsoft.com/microsoft-365/services/pay-as-you-go-setup-copilot, whose Before you begin section lists those roles."
+    },
+    {
+      "n": 59,
+      "where": "Scope",
+      "type": "role",
+      "claim": "Billing setup requires Owner or Contributor Azure rights on the subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
+      "quote": "Owner or Contributor Azure roles to an Azure subscription",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope",
+      "type": "role",
+      "claim": "Billing setup requires Owner or Contributor Azure rights on a resource group linked to the same subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
+      "quote": "Owner or Contributor Azure roles to an Azure resource group linked to the same Azure subscription",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Scope",
+      "type": "role",
+      "claim": "Those Azure Owner or Contributor roles are needed only during billing setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
       "quote": "You only need the Owner or Contributor Azure roles during the billing setup process.",
@@ -663,43 +696,43 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls table",
+      "n": 62,
+      "where": "controls[0].ui; Governance controls; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block is a documented route to the general app control.",
+      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block is a documented route to allowing or blocking a listed app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps.\n2. Select the app on the Manage apps page and select Allow or Block option.",
+      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. Select the app on the Manage apps page and select Allow or Block option.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[0].api; Governance controls table",
+      "n": 63,
+      "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "MicrosoftTeams provides Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> to change app state.",
+      "claim": "The MicrosoftTeams module documents Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> for changing the app's tenant state.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Update-M365TeamsApp\n    -Id <String>\n    [-IsBlocked <Boolean>]\n\n-IsBlocked\nThe state of the app in the tenant.",
+      "quote": "Update-M365TeamsApp -Id <String> [-IsBlocked <Boolean>]; -Id: Application ID of Microsoft Teams app. -IsBlocked: The state of the app in the tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[0].note; Governance controls table",
+      "n": 64,
+      "where": "controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "The cmdlet reference describes an example using -IsBlocked $true as unblocking, making its example unreliable for selecting a blocking value.",
+      "claim": "The Update-M365TeamsApp reference describes its -IsBlocked $true example as unblocking, creating the documentation ambiguity the note warns about.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "PS C:\\> Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\n\nUnblocks Bookings app",
+      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true ... Unblocks Bookings app",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 65,
       "where": "controls[0].governs; controls[0].scope; controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "Manage apps controls organisation-wide availability of agents and apps listed there.",
+      "claim": "Manage apps controls the organisation-wide availability of agents and apps listed there.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "From the Manage apps page, you can review agents and apps before allowing them, access support information, and control their availability across your organization, either per user or per app.",
@@ -707,10 +740,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 66,
       "where": "Governance controls",
       "type": "role",
-      "claim": "Teams Administrator is the role the Teams admin center documentation specifies.",
+      "claim": "Learn gives Teams Administrator as the role for using Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks",
@@ -718,63 +751,63 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "Admins can turn Microsoft Copilot for SharePoint on or off per user in the Copilot licence service plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "Under the license details page for Microsoft Copilot on the Microsoft 365 admin center, admins can turn 'Microsoft Copilot for SharePoint' on or off on a per-user basis.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Turning off that service plan also disables Copilot in OneDrive for the user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "However, this change also disables Copilot in OneDrive and on the SharePoint page authoring Copilot for that user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Turning off that service plan also disables SharePoint page-authoring Copilot for the user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "However, this change also disables Copilot in OneDrive and on the SharePoint page authoring Copilot for that user.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 67,
       "where": "Governance controls",
-      "type": "record",
-      "claim": "The supplied notice names no feature-specific switch.",
+      "type": "admin-path",
+      "claim": "Administrators can turn Microsoft Copilot for SharePoint on or off per user under the Copilot licence's service plans.",
       "status": "supported",
-      "source": "Message Center post MC1193415",
-      "quote": "No admin action is required; the feature is enabled by default.\n- Existing policies are respected; no changes to admin controls are needed.",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "Admins can choose to edit the service plans under the Copilot license ... Under the license details page for Microsoft Copilot on the Microsoft 365 admin center, admins can turn 'Microsoft Copilot for SharePoint' on or off on a per-user basis.",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
-      "where": "Governance guidance: Before rollout; controls",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off that service plan also disables Copilot in OneDrive for that user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "However, this change also disables Copilot in OneDrive and on the SharePoint page authoring Copilot for that user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off that service plan also disables SharePoint page-authoring Copilot for that user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "However, this change also disables Copilot in OneDrive and on the SharePoint page authoring Copilot for that user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Restricted content discovery can turn off agent-related features on individual SharePoint sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "As a SharePoint admin, you can turn off all agent-related features on individual sites by using the restricted content discovery feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance guidance: Before rollout; Governance controls",
       "type": "consistency",
-      "claim": "The checklist asks readers to check licensing and billing entitlement, but the controls table contains only the Teams app allow/block control.",
+      "claim": "The licensing and billing-entitlement check in Before rollout has a corresponding controls-table row.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Confirm that intended users have E3 or E5 (with Teams) licensing and either a Microsoft 365 Copilot licence or pay-as-you-go set up separately for SharePoint agents on Mac.\nControls: Whether a Teams agent or app is allowed or blocked for the organisation",
+      "quote": "Before rollout: Confirm that intended users have E3 or E5 (with Teams) licensing and either a Microsoft 365 Copilot licence or pay-as-you-go set up separately for SharePoint agents on Mac. The sole controls row is: Whether a Teams agent or app is allowed or blocked for the organisation.",
       "severity": "minor",
-      "fix": "Remove the Before rollout checklist bullet beginning 'Confirm that intended users have E3 or E5'. The same licensing requirements are already stated in Cost and licensing; do not add a control row."
+      "fix": "Remove the Before rollout checklist bullet beginning 'Confirm that intended users have E3 or E5'. The licensing requirements already appear in Cost and licensing; do not add a control row."
     }
   ],
   "precheck": {
-    "at": "2026-12-21T06:56:03.203Z",
+    "at": "2026-12-28T18:47:14.114Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -901,6 +934,12 @@
     },
     {
       "date": "2026-12-07",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"

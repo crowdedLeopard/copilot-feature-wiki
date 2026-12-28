@@ -1,7 +1,7 @@
 # Lint report
 
-Generated 2026-12-28T18:23:34.046Z. 1964 briefings, 111 concepts, 0 quarantined.
-Independent check: 635 verified, 1440 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 12 held and not published.
+Generated 2026-12-28T19:19:05.250Z. 1964 briefings, 111 concepts, 0 quarantined.
+Independent check: 634 verified, 1441 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 12 held and not published.
 
 ## Errors (0)
 
@@ -33,7 +33,7 @@ Independent check: 635 verified, 1440 verified with gaps, 0 awaiting correction 
 - concepts/sensitivity-labels.md: body link to missing concepts/retention
 - concepts/version-history.md: body link to missing concepts/retention
 
-## Info (2191)
+## Info (2167)
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: control "Administrator switch for LinkMasterFields and LinkChildFields on Access combo and list boxes" has neither an admin UI nor an API documented
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: low confidence, roadmap text only
 - features/access-design-access-forms-and-reports-without-22-inch-size-constraints.md: control "Whether designers can build forms and reports wider than 22 inches" has neither an admin UI nor an API documented
@@ -590,7 +590,6 @@ Independent check: 635 verified, 1440 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-insider-risk-management-expanding-note-capabilities-across-alerts-and-ca.md: control "Tenant switch to turn alert and case notes on or off" has neither an admin UI nor an API documented
 - features/microsoft-purview-insider-risk-management-new-microsoft-fabric-lakehouse-risk-indicators.md: control "Pausing Insider Risk Management pay-as-you-go processing in the Usage center" has neither an admin UI nor an API documented
 - features/microsoft-purview-insider-risk-management-pay-as-you-go-model-for-other-generative-557548.md: control "Which individual AI apps the Other AI applications indicator monitors" has neither an admin UI nor an API documented
-- features/microsoft-purview-insider-risk-management-pay-as-you-go-model-for-other-generative-ai-apps.md: last checked 8 days ago (re-check due)
 - features/microsoft-purview-insider-risk-management-policy-recommendation-panel-in-irm.md: control "Whether the Policy Recommendation panel is shown" has neither an admin UI nor an API documented
 - features/microsoft-purview-insider-risk-management-reduce-temporary-file-noise-for-endpoint-activit.md: control "Switch or scope for the built-in temporary file name filter" has neither an admin UI nor an API documented
 - features/microsoft-purview-insider-risk-management-unified-alert-queue.md: control "Whether the unified alert queue is turned on or off" has neither an admin UI nor an API documented
@@ -609,28 +608,21 @@ Independent check: 635 verified, 1440 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-account-switching-for-native-mac-controls-via-dock-and-menu-bar.md: control "Organisation-wide switch for the Dock and menu bar account switching controls" has neither an admin UI nor an API documented
 - features/microsoft-teams-activity-in-other-accounts-and-organizations.md: control "Whether the activity in other accounts and orgs panel is available to users" has neither an admin UI nor an API documented
 - features/microsoft-teams-activity-in-other-accounts-and-orgs-improvements.md: control "Whether the activity in other accounts and orgs panel is available to users" has neither an admin UI nor an API documented
-- features/microsoft-teams-adaptive-card-based-app-and-copilot-agent-link-unfurling-in-teams.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-add-alternate-text-to-images-shared-from-onedrive-and-sharepoint.md: control "Tenant or policy switch for alternate text on OneDrive and SharePoint images in Teams" has neither an admin UI nor an API documented
 - features/microsoft-teams-add-breakout-room-participants-in-bulk-using-csv.md: control "Setting for CSV assignment of breakout room participants on its own" has neither an admin UI nor an API documented
 - features/microsoft-teams-add-emoji-updated-keyboard-shortcut.md: control "Whether the colon emoji shortcut is available on Teams desktop and Mac" has neither an admin UI nor an API documented
 - features/microsoft-teams-add-emoji-updated-keyboard-shortcut.md: low confidence, roadmap text only
 - features/microsoft-teams-add-multiple-steps-when-building-a-workflow-from-scratch.md: control "Separate switch for multi-step building from scratch in the Workflows app" has neither an admin UI nor an API documented
-- features/microsoft-teams-admin-center-intelligent-insights-for-meeting-quality.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-admin-center-intelligent-insights-for-meeting-quality.md: control "Whether the meeting-quality insights are available in the tenant" has neither an admin UI nor an API documented
 - features/microsoft-teams-admins-can-control-profanity-filtering-in-meeting-transcripts.md: control "Admin control over each participant's live-caption profanity preference" has neither an admin UI nor an API documented
 - features/microsoft-teams-admins-can-control-profanity-filtering-in-meeting-transcripts.md: control "Per-organiser or per-meeting override of the filtering setting" has neither an admin UI nor an API documented
 - features/microsoft-teams-ai-assistant-for-admins-in-the-pro-management-portal.md: control "Tenant-wide switch to turn the AI assistant off" has neither an admin UI nor an API documented
 - features/microsoft-teams-ai-interpreter-for-teams-events.md: control "A separate events setting for AI Interpreter, apart from the meeting policy" has neither an admin UI nor an API documented
-- features/microsoft-teams-ai-workflows-in-workflows-app.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-ai-workflows-in-workflows-app.md: control "Switch for AI workflows separate from the rest of the Workflows app" has neither an admin UI nor an API documented
 - features/microsoft-teams-ai-workflows-in-workflows-app.md: control "Customer data policy over the connectors AI workflows use in the Microsoft 365 environment" has neither an admin UI nor an API documented
 - features/microsoft-teams-analytics-for-desk-utilization-on-teams-pro-management-portal.md: control "Dedicated switch to turn the new desk analytics on or off" has neither an admin UI nor an API documented
 - features/microsoft-teams-annotations-on-teams-single-window-sharing-on-macos.md: control "Setting specific to annotation on single-window shares or on macOS" has neither an admin UI nor an API documented
-- features/microsoft-teams-annotations-on-teams-single-window-sharing-on-windows-os.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-annotations-on-teams-single-window-sharing-on-windows-os.md: control "Setting specific to annotation on single-window shares or on Windows" has neither an admin UI nor an API documented
-- features/microsoft-teams-app-centric-management-in-teams-admin-center-to-manage-the-apps-a-gcc-high.md: last checked 8 days ago (re-check due)
-- features/microsoft-teams-app-centric-management-in-teams-admin-center-to-manage-the-apps-access-for.md: last checked 8 days ago (re-check due)
-- features/microsoft-teams-app-ratings-will-be-available-in-the-unfurled-links.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-apps-in-private-channels-for-microsoft-teams.md: control "Feature-wide tenant switch for apps in private channels" has neither an admin UI nor an API documented
 - features/microsoft-teams-apps-in-shared-channels-for-microsoft-teams.md: control "Tenant or policy switch for apps in shared channels" has neither an admin UI nor an API documented
 - features/microsoft-teams-ask-copilot-from-search-on-mobile.md: control "A dedicated switch for Ask Copilot in Teams mobile search" has neither an admin UI nor an API documented
@@ -651,7 +643,6 @@ Independent check: 635 verified, 1440 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-brand-impersonation-protection-for-teams-calling.md: low confidence, roadmap text only
 - features/microsoft-teams-breakout-rooms-up-to-1-000-attendees-in-teams-meetings.md: control "Setting that limits breakout rooms by meeting size" has neither an admin UI nor an API documented
 - features/microsoft-teams-build-workflows-from-scratch-with-natural-language-in-teams-workflows.md: control "Separate switch for natural-language building in the Workflows app" has neither an admin UI nor an API documented
-- features/microsoft-teams-building-level-insights-on-the-pro-management-portal-recommended-actions-p.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-call-history-admin-control.md: control "Whether Teams meetings and calls appear in users' iPhone call logs" has neither an admin UI nor an API documented
 - features/microsoft-teams-call-history-admin-control.md: low confidence, roadmap text only
 - features/microsoft-teams-camera-view-switching-in-multi-camera-teams-rooms-on-windows-503104.md: control "Whether in-room users can use Switch camera view on another room's feeds" has neither an admin UI nor an API documented
@@ -659,7 +650,6 @@ Independent check: 635 verified, 1440 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-catch-up-on-conversations-in-microsoft-teams-mobile.md: control "Tenant or per-user switch for Catch up in Teams mobile" has neither an admin UI nor an API documented
 - features/microsoft-teams-catch-up-on-conversations-in-microsoft-teams-mobile.md: low confidence, roadmap text only
 - features/microsoft-teams-centralized-notification-settings-for-channels.md: control "Tenant-wide setting to enable, disable or preset users' centralised channel notification settings" has neither an admin UI nor an API documented
-- features/microsoft-teams-channel-agent-to-3p-mcp-tool-orchestration-in-teams-channels.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-channel-agent-to-3p-mcp-tool-orchestration-in-teams-channels.md: control "Third-party MCP server access from Channel Agent" has neither an admin UI nor an API documented
 - features/microsoft-teams-channel-agent-updates.md: control "Admin setting for the welcome messages, member-management permissions and scheduling changes" has neither an admin UI nor an API documented
 - features/microsoft-teams-chat-for-organizers-and-presenters-in-structured-meetings-and-webinars-in.md: control "Tenant or policy switch for the event group chat itself" has neither an admin UI nor an API documented
@@ -689,7 +679,6 @@ Independent check: 635 verified, 1440 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-customize-the-screen-in-teams-town-halls-through-manage-what-attendees-see.md: control "Admin switch for town hall screen customisation (layouts, backgrounds, name tags)" has neither an admin UI nor an API documented
 - features/microsoft-teams-cvi-support-for-townhall-and-webinar-presenters.md: control "A switch for CVI in town halls separate from CVI in meetings" has neither an admin UI nor an API documented
 - features/microsoft-teams-decline-a-call-with-a-message-on-mobile.md: control "Switch for the decline-with-message option on mobile" has neither an admin UI nor an API documented
-- features/microsoft-teams-decorate-your-background-for-gcc-and-gcc-high-environments-premium.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-decorate-your-background-for-gcc-and-gcc-high-environments-premium.md: control "Switch for Decorate my background on its own, for the tenant or by policy" has neither an admin UI nor an API documented
 - features/microsoft-teams-delete-meeting-generated-content-in-recap.md: control "Tenant or policy switch for the recap delete button" has neither an admin UI nor an API documented
 - features/microsoft-teams-drag-and-drop-video-participants-in-a-meeting.md: control "Whether users can drag and drop video tiles to reorder their meeting stage" has neither an admin UI nor an API documented
@@ -719,7 +708,6 @@ Independent check: 635 verified, 1440 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-forward-messages-with-app-cards.md: low confidence, roadmap text only
 - features/microsoft-teams-front-of-room-view-control-for-town-hall-in-teams-rooms-on-android.md: control "Default front-of-room view for Teams Rooms on Android presenters in Town Hall" has neither an admin UI nor an API documented
 - features/microsoft-teams-front-of-room-view-control-for-webinars-and-structured-meetings-in-teams-r.md: control "Default front-of-room view for Teams Rooms on Android presenters" has neither an admin UI nor an API documented
-- features/microsoft-teams-generate-workflow-field-values-with-ai.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-generate-workflow-field-values-with-ai.md: control "Tenant-wide switch for AI-generated workflow field values" has neither an admin UI nor an API documented
 - features/microsoft-teams-generate-workflow-field-values-with-ai.md: low confidence, roadmap text only
 - features/microsoft-teams-granular-channel-notification-controls.md: control "Tenant-level switch or policy for the channel notification presets" has neither an admin UI nor an API documented
@@ -731,7 +719,6 @@ Independent check: 635 verified, 1440 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-impersonation-protection-for-teams-meetings.md: low confidence, roadmap text only
 - features/microsoft-teams-improved-copy-and-paste-support-for-mentions-and-shared-contacts.md: control "Whether pasted messages keep @mentions and shared contacts" has neither an admin UI nor an API documented
 - features/microsoft-teams-improved-copy-and-paste-support-for-mentions-and-shared-contacts.md: low confidence, roadmap text only
-- features/microsoft-teams-improved-device-settings-experience-on-teams-rooms-on-android.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-improved-keyboard-navigation-and-default-line-numbers-in-code-blocks.md: control "Whether code blocks show line numbers and the new keyboard controls" has neither an admin UI nor an API documented
 - features/microsoft-teams-improved-keyboard-navigation-and-default-line-numbers-in-code-blocks.md: low confidence, roadmap text only
 - features/microsoft-teams-improved-organization-for-muted-and-meeting-chats.md: control "Tenant-wide switch for the Muted chats and Meeting chats sections" has neither an admin UI nor an API documented
@@ -741,20 +728,16 @@ Independent check: 635 verified, 1440 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-inline-preview-of-files-shared.md: control "Whether users can preview shared files inline in Teams chats and channels" has neither an admin UI nor an API documented
 - features/microsoft-teams-inline-preview-of-files-shared.md: low confidence, roadmap text only
 - features/microsoft-teams-intelligent-call-recaps-in-queues-app.md: control "A separate switch for the Recap tab on call queue calls" has neither an admin UI nor an API documented
-- features/microsoft-teams-intelligent-recap-for-dod.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-invite-attendees-to-register.md: control "Switch to turn Invite to register on or off" has neither an admin UI nor an API documented
 - features/microsoft-teams-language-selection-by-users-in-teams-rooms-on-android.md: control "Whether room users can change the Teams Rooms app language on Android" has neither an admin UI nor an API documented
 - features/microsoft-teams-live-meetings-indicator-for-channels.md: low confidence, roadmap text only
 - features/microsoft-teams-live-transcription-in-teams-rooms-on-android.md: control "Device-level switch for live transcription on Teams Rooms on Android" has neither an admin UI nor an API documented
 - features/microsoft-teams-loop-meeting-notes-stored-in-the-meeting-organizer-s-onedrive.md: control "Choice between organiser's and note-starter's OneDrive for new meeting notes" has neither an admin UI nor an API documented
-- features/microsoft-teams-manage-built-in-teams-agents-in-the-teams-admin-center.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-manage-call-groups-on-mobile.md: control "A separate switch for call group management on Teams on Mobile" has neither an admin UI nor an API documented
 - features/microsoft-teams-meeting-participants-can-request-collaborative-annotation-sessions.md: control "Admin default or enforcement for who can start annotations (Everyone or Active sharer)" has neither an admin UI nor an API documented
-- features/microsoft-teams-meeting-shared-files.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-meeting-shared-files.md: control "A tenant switch for Meeting Shared Files" has neither an admin UI nor an API documented
 - features/microsoft-teams-meeting-toolbar-redesigned.md: control "Tenant-wide switch for the redesigned meeting controls" has neither an admin UI nor an API documented
 - features/microsoft-teams-migration-tool-for-teams.md: control "Tenant-wide switch to turn the Slack to Teams Migration Tool off" has neither an admin UI nor an API documented
-- features/microsoft-teams-minimized-meeting-window-enhancements.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-minimized-meeting-window-enhancements.md: control "Whether the minimised meeting window appears, and which view it uses" has neither an admin UI nor an API documented
 - features/microsoft-teams-multi-camera-view-support-for-gcc-h-and-dod-in-teams-rooms-on-windows.md: control "Whether remote participants or other rooms can view and switch a room's multiple camera feeds" has neither an admin UI nor an API documented
 - features/microsoft-teams-multi-line-call-history-tabs-in-the-calls-app.md: control "Whether the per-line Calls app tabs are shown" has neither an admin UI nor an API documented
@@ -775,7 +758,6 @@ Independent check: 635 verified, 1440 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-new-layout-when-sharing-content-for-teams-events.md: control "Which content-sharing layouts organisers can choose in Manage what attendees see" has neither an admin UI nor an API documented
 - features/microsoft-teams-new-room-optimization-mode-user-experience-in-teams-desktop.md: control "Admin switch for meeting room mode itself" has neither an admin UI nor an API documented
 - features/microsoft-teams-new-sharing-panel-in-meetings-improved-content-discovery-and-ease-of-shari.md: control "A tenant-wide switch for the new sharing panel" has neither an admin UI nor an API documented
-- features/microsoft-teams-noise-suppression-for-dial-in-participants-in-teams-audio-conferences.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-onboarding-workflow-for-new-team-members.md: control "Tenant or team switch for the onboarding workflow" has neither an admin UI nor an API documented
 - features/microsoft-teams-open-and-collaborate-on-pages-in-teams.md: control "Switch for opening shared pages inside Teams" has neither an admin UI nor an API documented
 - features/microsoft-teams-open-file-links-preference-to-extend-across-m365-apps.md: control "Tenant setting for the Teams file open preference or its extension to Microsoft 365 apps" has neither an admin UI nor an API documented
@@ -802,7 +784,6 @@ Independent check: 635 verified, 1440 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-preview-changes-before-sending-content-live-in-manage-what-attendees-see.md: control "Admin control over Manage what attendees see and its On with preview mode" has neither an admin UI nor an API documented
 - features/microsoft-teams-private-channels-increased-limits-and-transition-to-group-complianc-500380.md: control "Tenant-wide switch to defer or opt out of the private channel migration" has neither an admin UI nor an API documented
 - features/microsoft-teams-private-channels-increased-limits-and-transition-to-group-compliance.md: control "Tenant-wide switch to defer or opt out of the private channel migration" has neither an admin UI nor an API documented
-- features/microsoft-teams-pro-management-portal-analytics-and-reports-design-refresh.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-pro-management-portal-analytics-and-reports-design-refresh.md: control "Delaying or opting out of the refreshed Analytics & Reports experience" has neither an admin UI nor an API documented
 - features/microsoft-teams-qr-code-protection-in-teams-messaging.md: control "Whether QR code obscuring in Teams messages from external users is on" has neither an admin UI nor an API documented
 - features/microsoft-teams-queues-app-historical-reporting-supports-45-days-of-data.md: control "Length of the Queues app historical reporting window" has neither an admin UI nor an API documented
@@ -828,8 +809,6 @@ Independent check: 635 verified, 1440 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-room-health-signals-and-notifications-in-teams-rooms-on-windows.md: control "Whether the room health banner appears on room screens" has neither an admin UI nor an API documented
 - features/microsoft-teams-save-your-event-as-template-to-reuse-event-configurations.md: control "Whether saving event templates is allowed" has neither an admin UI nor an API documented
 - features/microsoft-teams-save-your-event-as-template-to-reuse-event-configurations.md: low confidence, roadmap text only
-- features/microsoft-teams-schedule-channel-meetings-from-outlook-calendar.md: last checked 8 days ago (re-check due)
-- features/microsoft-teams-schedule-teams-channel-meeting-from-win32.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-schedule-teams-channel-meeting-from-win32.md: control "Setting specific to scheduling channel meetings from classic Outlook" has neither an admin UI nor an API documented
 - features/microsoft-teams-scoped-search-for-sharepoint-app-in-teams-viva-connections.md: control "Tenant or user switch for scoped search inside the SharePoint app" has neither an admin UI nor an API documented
 - features/microsoft-teams-screen-and-window-sharing-on-mac-via-macos-native-experience.md: control "Tenant or policy switch for the native macOS sharing experience" has neither an admin UI nor an API documented
@@ -864,7 +843,6 @@ Independent check: 635 verified, 1440 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-standardized-preview-experience-for-word-powerpoint-and-excel-files.md: control "Tenant or policy switch for the standardised Office file preview in Teams mobile" has neither an admin UI nor an API documented
 - features/microsoft-teams-standardized-preview-experience-for-word-powerpoint-and-excel-files.md: low confidence, roadmap text only
 - features/microsoft-teams-start-side-conversations-during-meetings.md: control "Tenant switch for side conversations" has neither an admin UI nor an API documented
-- features/microsoft-teams-streamlined-m365-certified-app-management-in-teams-admin-center.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-support-for-powerpoint-live-within-cloud-video-interop-cvi.md: control "Whether CVI room devices receive PowerPoint Live still images" has neither an admin UI nor an API documented
 - features/microsoft-teams-teams-admin-center-single-pane-for-monitoring-and-troubleshooting-for-meet.md: control "Tenant-wide switch to turn the organisation-wide Meetings & Calls pages on or off" has neither an admin UI nor an API documented
 - features/microsoft-teams-teams-button-support-on-multiple-connected-peripheral-devices.md: control "Whether Teams responds to the Teams button on every connected certified peripheral" has neither an admin UI nor an API documented
@@ -872,13 +850,11 @@ Independent check: 635 verified, 1440 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-teams-shared-display-mode-and-peripheral-detection-available-for-dod-envir.md: control "Admin switch for shared display mode itself" has neither an admin UI nor an API documented
 - features/microsoft-teams-teams-shared-display-mode-and-peripheral-detection-available-for-gcc-h-and.md: control "Admin switch for shared display mode itself" has neither an admin UI nor an API documented
 - features/microsoft-teams-temporarily-pause-all-notifications.md: control "Tenant or policy setting to turn off or limit users' ability to pause all notifications" has neither an admin UI nor an API documented
-- features/microsoft-teams-test-your-microphone-before-you-join.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-test-your-microphone-before-you-join.md: control "Whether users see Test mic and speaker on the meeting pre-join screen" has neither an admin UI nor an API documented
 - features/microsoft-teams-test-your-microphone-before-you-join.md: low confidence, roadmap text only
 - features/microsoft-teams-together-mode-new-flow.md: control "Whether Together mode or its new flow is available to users" has neither an admin UI nor an API documented
 - features/microsoft-teams-town-hall-media-optimization-for-vdi-attendees.md: control "Separate switch for town hall attendee offloading in VDI" has neither an admin UI nor an API documented
 - features/microsoft-teams-turn-meeting-discussions-into-powerpoint-presentations-with-facilitator.md: control "Separate switch for Facilitator's PowerPoint deck creation" has neither an admin UI nor an API documented
-- features/microsoft-teams-two-presenters-can-share-their-screens-or-windows-simultaneously-in-meetin.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-unblock-users-to-send-message-while-file-is-uploading-in-the-background.md: control "A tenant or policy switch for background file uploads in Teams" has neither an admin UI nor an API documented
 - features/microsoft-teams-unified-agent-and-app-installation-management-across-m365-and-teams-admin.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-unified-attachment-flow-on-teams-mobile.md: control "Tenant or per-user switch for the unified attach picker in Teams for Android" has neither an admin UI nor an API documented

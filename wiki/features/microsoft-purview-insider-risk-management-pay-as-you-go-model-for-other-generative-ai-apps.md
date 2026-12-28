@@ -100,15 +100,17 @@ changes:
     note: "Corrected: replaced the stop-or-prompt uncertainty with Microsoft's pricing FAQ statement that pay-as-you-go features cannot be used until consent; added the FAQ's consent roles and the subscription and resource group steps."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 65
+  confirmed: 64
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -208,10 +210,10 @@ cost: Variable. Insider Risk Management's generative AI indicators for non-Micro
 impact: Low. Insider Risk Management administrators and the finance owner of the Azure subscription notice; the roadmap describes a change to indicator billing.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance: Before rollout; Governance controls table / admin-path: The tenant indicator configuration is reached through Purview > Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators. | Found: In the Microsoft Purview portal, go to Insider Risk Management > Settings > Policy indicators. 2. Expand Generative AI apps indicators. | Fix: Keep the path and add to controls[0].note: 'Select the Other AI apps indicator here.' The current route reaches the correct section but stops before selecting the indicator. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
-- [supported, minor] controls[1].ui; Governance guidance: At rollout; Governance controls table / admin-path: The subscription-based billing setup is reached through Microsoft Purview portal > Settings > Account details. | Found: This can also be done from Settings > Account details. 3. Select your active Azure subscription from the list. 4. Select the resource group. | Fix: Keep controls[1].ui.path and append to its note: 'Select your active Azure subscription from the list, then select the resource group.' These final selections are already correctly described in the rollout checklist. | Source: https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist directs eligible customers to the consent control, but that control has no table row. | Found: ask a Global Administrator to use Microsoft Purview portal > Settings > Account overview > Review Consent to consent to the pay-as-you-go model. The At rollout consent step has no row in this table. | Fix: The At rollout step to consent under Settings > Account overview > Review Consent has no controls-table row. This is a table-completeness finding, not a request to add a row.
+- [supported, minor] controls[0].ui; Governance guidance: Before rollout; Governance controls table / admin-path: The indicator configuration is reached through Purview > Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators. | Found: In the Microsoft Purview portal, go to Insider Risk Management > Settings > Policy indicators. ... Expand Generative AI apps indicators. | Fix: Keep controls[0].ui.path and append to controls[0].note: 'Select the Other AI apps indicator here.' The route reaches the correct section but stops before the indicator selection; carry the clarification into the rendered table. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
+- [supported, minor] controls[1].ui; Governance guidance: At rollout; Governance controls table / admin-path: Subscription-based billing setup is reached through Microsoft Purview portal > Settings > Account details. | Found: This can also be done from Settings > Account details. ... Select your active Azure subscription from the list. ... Select the resource group. | Fix: Keep controls[1].ui.path and append to controls[1].note: 'Select your active Azure subscription from the list, then select the resource group.' Carry the clarification into the rendered table; the rollout checklist already gives these selections. | Source: https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist's consent control is represented in the controls table. | Found: ask a Global Administrator to use Microsoft Purview portal > Settings > Account overview > Review Consent ... The At rollout consent step has no row in this table. | Fix: The At rollout step to consent under Settings > Account overview > Review Consent has no controls-table row. This is a table-completeness finding only, not a request to add a row; retain the correctly documented consent guidance.
 -->

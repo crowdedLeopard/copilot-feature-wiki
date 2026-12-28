@@ -100,15 +100,17 @@ changes:
     note: "Corrected: What's changing now cites the December 16, 2026 Teams admin release notes, which confirm the feature; the Teams Meeting add-in page still says channel meetings must be scheduled in Teams."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
   contradicted: 0
   attempts: 0

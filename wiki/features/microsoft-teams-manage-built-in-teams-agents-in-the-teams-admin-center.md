@@ -70,17 +70,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 56
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
   hash: "f2940fa62e7b7c9d658c9ceb2d549a7b"
 ---
@@ -175,8 +177,8 @@ cost: Low. Reviewing the admin page and communicating availability decisions tak
 impact: Medium. Admins see a new page; licensed users in chats, channels and meetings see the agents unless an admin limits who can use them.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] rationale: impact / behaviour: Licensed users see the agents unless an administrator limits who can use them. | Found: Users who aren't enabled for Channel Agents can view the agent’s presence and messages, but they can't interact with the agent. | Fix: Replace the impact rationale with: "Medium. Admins see a new page; licensed users can use built-in agents unless an admin limits their availability. Restricting Channel Agent interaction does not hide its presence or messages." Source: https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams. | Source: https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams
+- [supported, minor] rationale: impact / behaviour: The impact rationale says agents reach licensed users by default and administrators can limit their use. | Found: From a centralized location, admins can control agents’ availability for users and groups. These agents will be enabled by default for licensed users and managed independently from org-wide Microsoft app settings. | Fix: Replace the ambiguous phrase 'see the agents unless an admin limits who can use them' with an interaction statement. Use: "Medium. Admins see a new page; licensed users can use built-in agents unless an admin limits their availability. Restricting Channel Agent interaction does not hide its presence or messages." The visibility qualification is documented at https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams.
 -->

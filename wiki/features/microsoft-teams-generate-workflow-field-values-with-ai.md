@@ -103,15 +103,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-21"
+  status: "verified-with-gaps"
+  date: "2026-12-28"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -209,4 +211,10 @@ If your organisation isn't migrated to unified app management, the Teams admin c
 risk: Medium. The roadmap plans values written by AI each time a workflow runs, from earlier-step data; Microsoft documents no switch for this option, only controls that act on the whole Workflows app.
 cost: Low. Learn says Power Automate with Teams has no additional licensing requirements; whether AI-generated values consume credits is not yet published, so the known cost is admin and support time.
 impact: Medium. People who build workflows in the Teams Workflows app notice it first; recipients of their workflows' posts and messages may see AI-written content, depending on which fields Microsoft supports.
+-->
+
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing: Meter / licensing: The cited AI Builder licensing overview says a flow using any AI Builder action is a premium flow. | Found: A Power Automate flow that uses any AI Builder action is a premium flow. | Fix: Remove the comparison sentence beginning 'For comparison'. Its cited overview supports it, but https://learn.microsoft.com/ai-builder/credit-management says: 'In Power Automate, adding an AI Builder action to a flow doesn't transform it into a premium flow.' The Microsoft pages disagree; removing the comparison avoids presenting only one side. | Source: https://learn.microsoft.com/ai-builder/administer-licensing
 -->

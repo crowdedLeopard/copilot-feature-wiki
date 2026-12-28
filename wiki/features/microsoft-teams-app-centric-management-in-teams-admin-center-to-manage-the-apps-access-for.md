@@ -90,15 +90,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 87
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -197,9 +199,9 @@ cost: Low. The only cost the sources show is admin time to review the mapping; M
 impact: Low. Teams administrators notice first, because the way access is managed changes; users see a difference only where an app's availability changes.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Cost and licensing / licensing: Use of third-party apps is subject to their publishers' terms. | Found: Your organization's use of each partner app is subject to that app's terms and conditions and privacy statement. | Fix: Add https://learn.microsoft.com/microsoftteams/overview-third-party-apps to sources with the title 'Overview of partner apps in Microsoft Teams' to support the publisher-terms statement. | Source: https://learn.microsoft.com/microsoftteams/overview-third-party-apps
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Teams apps > Manage apps > Actions > Org-wide app settings reaches the panel containing default availability controls. | Found: To change this default setting, access [Manage apps](https://admin.teams.microsoft.com/policies/manage-apps) page, select **Actions** > **Org-wide app settings**, and modify the required settings. | Fix: The path stops on the correct settings panel. Add to controls[1].note: 'For the custom-app default: Teams apps > Manage apps > Actions > Org-wide app settings > Custom apps > Let users install and use available apps by default.' This full route is documented at the already cited https://learn.microsoft.com/microsoftteams/manage-apps. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Teams apps > Manage apps > Actions > Org-wide app settings reaches the panel containing default availability settings. | Found: To change this default setting, access [Manage apps](https://admin.teams.microsoft.com/policies/manage-apps) page, select **Actions** > **Org-wide app settings**, and modify the required settings. | Fix: The path stops on the correct settings panel. Add to controls[1].note: 'For the custom-app default: Teams apps > Manage apps > Actions > Org-wide app settings > Custom apps > Let users install and use available apps by default.' The full route is documented at the already cited https://learn.microsoft.com/microsoftteams/manage-apps. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 569434,
   "title": "Microsoft Teams: app centric management of app access in the Teams admin center for DoD",
   "status": "verified-with-gaps",
-  "date": "2026-12-21",
+  "date": "2026-12-28",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,43 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 87,
-    "confirmed": 87,
+    "claims": 78,
+    "confirmed": 78,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The roadmap facts, migration behaviour, licensing explanation and documented controls are supported. Two minor corrections remain: extend the org-wide settings route to an actual toggle, and cite the Microsoft page supporting third-party publishers' terms.",
+  "summary": "The briefing passes: the roadmap facts, migration warnings, availability controls and licensing description are supported. Two minor corrections remain: finish the org-wide settings route at a setting, and cite the Microsoft page supporting third-party publishers' terms.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: roadmapId; title",
-      "type": "record",
-      "claim": "This briefing describes roadmap item 569434.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 569434",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "front matter: products; title",
-      "type": "record",
-      "claim": "The product is Microsoft Teams.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\n    \"Microsoft Teams\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The DoD item is Rolling out.",
+      "claim": "This Teams roadmap item's status is Rolling out.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Rolling out\"",
@@ -58,7 +36,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 2,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is November CY2026, presented as a target rather than a commitment.",
@@ -69,19 +47,19 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: previewDate",
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The item's release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: clouds; title; What's changing; Scope",
+      "n": 4,
+      "where": "title; front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "This roadmap item covers DoD only.",
       "status": "supported",
@@ -91,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\n    \"Web\"\n  ]",
@@ -102,29 +80,18 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "n": 6,
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The record gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-11-03T00:14:11.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-03T00:14:11\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
+      "n": 7,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap says admins can set a default for new apps published to the Teams app store.",
@@ -135,43 +102,21 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 8,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap names the app availability option All users can install.",
+      "claim": "The roadmap's availability options are All users can install, Specific users and groups can install, or No user can install.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "admins can edit the availability of an app to “All users can install,”",
+      "quote": "Second, admins can edit the availability of an app to “All users can install,” “Specific users and groups can install,” or “No user can install.”",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 9,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap names the option Specific users and groups can install.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "“Specific users and groups can install,”",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap names the option No user can install.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "“No user can install.”",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; summary; Governance controls",
-      "type": "record",
-      "claim": "The feature evolves existing app permission policies into individual app access management.",
+      "claim": "The roadmap describes the feature as evolving existing app permission policies.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature evolves the existing app permission policies and provides admins with the ability to manage access to the app individually.",
@@ -179,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 10,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap says existing customers' policies are migrated to maintain existing app availability.",
@@ -190,87 +135,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The same feature for GCC is listed under roadmap item 527830.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 527830; \"title\": \"Microsoft Teams: App centric management in Teams Admin Center to manage the Apps access for tenants, end-users, and groups in GCC\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The GCC item is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 527830; \"status\": \"Launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The GCC item has a January CY2026 target.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 527830; \"targetDate\": \"January CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The GCC High feature is listed separately under roadmap item 569433.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 569433; \"title\": \"Microsoft Teams: App centric management in Teams Admin Center to manage the Apps access for tenants, end-users, and groups in GCC High\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The GCC High item is Rolling out.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 569433; \"status\": \"Rolling out\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The GCC High target is November CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 569433; \"targetDate\": \"November CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; summary; controls[0].governs; Why it matters",
+      "n": 11,
+      "where": "summary; What's changing; controls[0].governs",
       "type": "behaviour",
-      "claim": "App centric management gives each app its own access and availability setting in Teams admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "This functionality lets you specify which users and groups can use each app or a copilot agent and you can control it on a per-app basis.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Each app holds an access definition listing assigned users and groups.",
+      "claim": "App centric management defines access per Teams app through a list of assigned users and groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "Each app contains its access definition using a list of users and groups that you assign to it.",
@@ -278,54 +146,43 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 12,
       "where": "What's changing; controls[0].governs",
       "type": "behaviour",
-      "claim": "Learn names the availability option Everyone.",
+      "claim": "Learn names the per-app options Everyone, Specific users or groups and No one.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "`Everyone` | Available to all org users, new users, and guests.",
+      "quote": "`Everyone` ... `Specific users or groups` ... `No one`",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Governance guidance; controls[0].governs",
-      "type": "behaviour",
-      "claim": "Learn names the availability option Specific users or groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "`Specific users or groups` | Only the users and groups that you select can use the app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Governance guidance; controls[0].governs",
-      "type": "behaviour",
-      "claim": "Learn names No one as the option making an app unavailable to any user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "`No one` | Not available to any user | Same as a blocked app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing; Why it matters; Scope; Open questions",
+      "n": 13,
+      "where": "What's changing",
       "type": "absence",
-      "claim": "The general app centric management Learn page does not specify DoD delivery details or a DoD rollout window.",
+      "claim": "The app centric management Learn page does not specify DoD-specific feature behaviour.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"app centric management\" \"DoD\" license pricing rollout. Opened Learn's app-centric-management and manage-apps pages; the feature page gives general migration details and MC688930/151829 references, not a DoD window.",
+      "quote": "Searched: \"app centric management\" \"DoD\" \"rollout\"; \"app centric management\" \"DoD\" license price meter. Read the full app centric management page and Manage apps; the former gives general behaviour, not a DoD-specific design.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 14,
+      "where": "What's changing; Why it matters; Scope; Open questions",
+      "type": "absence",
+      "claim": "The feature's Learn page publishes no DoD-specific rollout window.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"app centric management\" \"DoD\" \"rollout\". Read app centric management in full and Manage apps; the feature page refers to MC688930 and roadmap 151829, with no DoD timeline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "What's changing; controls[1].note; Open questions",
       "type": "default",
-      "claim": "All third-party agents and apps are blocked by default in GCC, GCCH and DoD Teams deployments.",
+      "claim": "All third-party agents and apps are blocked by default in GCC, GCCH and DoD deployments of Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "In a Microsoft 365 Government - GCC, GCCH and DoD deployment of Teams, all third-party agents and apps are blocked by default.",
@@ -333,43 +190,98 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Previously the org-wide third-party app setting was one of three settings determining access.",
+      "n": 16,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Roadmap item 527830 describes the same app centric management feature for GCC.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "Org-wide app setting for third-party apps: It applies at an org-level and controls if all third-party apps are available for every user or not.",
+      "source": "roadmap record",
+      "quote": "\"id\": 527830 ... \"title\": \"Microsoft Teams: App centric management in Teams Admin Center to manage the Apps access for tenants, end-users, and groups in GCC\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Previously app-level allow or block status was another setting determining access.",
+      "n": 17,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The GCC item 527830 is Launched.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "App status: It applies at an app-level as allow or block and controls if it's available to any user or not.",
+      "source": "roadmap record",
+      "quote": "\"id\": 527830 ... \"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Previously app permission policies controlled access at user level.",
+      "n": 18,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The GCC item's target is January CY2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "Permission policy: It applies at a user-level and controls if a specific user is allowed to use an app or not.",
+      "source": "roadmap record",
+      "quote": "\"id\": 527830 ... \"targetDate\": \"January CY2026\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 19,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Roadmap item 569433 describes the same feature for GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 569433 ... \"title\": \"Microsoft Teams: App centric management in Teams Admin Center to manage the Apps access for tenants, end-users, and groups in GCC High\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The GCC High item 569433 is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 569433 ... \"status\": \"Rolling out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The GCC High item's target is November CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 569433 ... \"targetDate\": \"November CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "After switching to app centric management, the organisation cannot access permission policies.",
+      "claim": "The previous access model used the org-wide third-party app setting, app allow/block status and app permission policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Previously, when using permission policies, you determined access to apps using the following three settings: ... Org-wide app setting for third-party apps ... App status ... Permission policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; summary; Governance controls",
+      "type": "behaviour",
+      "claim": "App centric management replaces permission policies with per-app access definitions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Use the feature if already auto-migrated or manually migrate to app centric management. It replaces app permission policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "After switching to the feature, an organisation cannot access permission policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "After you switch to this feature, you can't access, edit, or use permission policies.",
@@ -377,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 25,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "After switching, the organisation cannot edit permission policies.",
+      "claim": "After switching to the feature, an organisation cannot edit permission policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "After you switch to this feature, you can't access, edit, or use permission policies.",
@@ -388,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 26,
       "where": "Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "After switching, the organisation cannot use permission policies.",
+      "claim": "An organisation cannot use permission policies alongside app centric management after migration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "After you switch to this feature, you can't access, edit, or use permission policies.",
@@ -399,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 27,
       "where": "Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "Migration cannot be reverted.",
+      "claim": "The migration cannot be reverted.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "Once your organization migrates, you can't revert the migration.",
@@ -410,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "front matter: defaultState; Why it matters",
+      "n": 28,
+      "where": "front matter: defaultState; Why it matters; Risk assessment",
       "type": "default",
-      "claim": "The feature is on in the schema's sense because Microsoft describes automatic migration without admin intervention.",
+      "claim": "The control arrives through automatic migration, supporting defaultState on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "Starting from April 2025, your tenant is automatically migrated to app centric management.",
@@ -421,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 29,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Existing organisations' old settings are mapped to new access settings.",
+      "claim": "Existing organisations' old settings map to new access settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "For existing organizations, old settings are mapped to new access settings.",
@@ -432,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; rationale: risk",
+      "n": 30,
+      "where": "Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "Learn describes an automatic-migration exception where an app allowed globally but blocked by a custom policy becomes available to all tenant users.",
+      "claim": "Learn says automatic migration makes an app allowed globally but blocked by a custom policy available to all tenant users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "There's no change of app permissions during the migration, except where an app is allowed in the global policy but blocked in the custom app permission policy. Here, the app is available to all users of the tenant, except for EDU customers, for whom it will be available to none.",
@@ -443,54 +355,32 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 31,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "For EDU customers that migration exception makes the app available to none.",
+      "claim": "For EDU customers the documented migration-conflict exception instead makes the app available to none.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "except for EDU customers, for whom it will be available to none.",
+      "quote": "Here, the app is available to all users of the tenant, except for EDU customers, for whom it will be available to none.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 32,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Everyone includes all organisation users.",
+      "claim": "Everyone includes organisation users, new users and guests.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "`Everyone` | Available to all org users, new users, and guests.",
+      "quote": "| `Everyone` | Available to all org users, new users, and guests.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 33,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Everyone includes new users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "`Everyone` | Available to all org users, new users, and guests.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Everyone includes guests.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "`Everyone` | Available to all org users, new users, and guests.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Specific users or groups excludes guests even if they are assigned.",
+      "claim": "Specific users or groups excludes guests even when assigned.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "Guests can't use the app if this option is selected and even if guests are assigned to the app.",
@@ -498,7 +388,7 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 34,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Automatic migration creates one security group per custom app permission policy.",
@@ -509,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 35,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Users assigned to a policy are added to its corresponding security group.",
@@ -520,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 36,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Those groups are assigned to the apps allowed by the corresponding policy.",
+      "claim": "The migration assigns those groups to apps allowed by their corresponding policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "These groups are assigned to each app they're allowed in their respective policy, maintaining their app access.",
@@ -531,10 +421,21 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Org-wide app settings do not override app availability explicitly saved as Specific users or groups.",
+      "claim": "Changing membership of these groups changes their app centric management assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Administrators manage these groups like any others to customize the app centric management assignments, such as adding and removing users or removing the group and replacing it with another group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment; controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Org-wide settings do not override saved Specific users or groups assignments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "The Org-wide app settings don’t apply to:\n\n- All apps that have user assignment set to Specific users and groups and saved by you.",
@@ -542,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
+      "n": 39,
+      "where": "Risk assessment; controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "Org-wide app settings do not override an app individually saved as Everyone.",
+      "claim": "Org-wide settings do not override Everyone or No one availability saved individually.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "All apps that were assigned to Everyone or to No one and saved individually.",
@@ -553,41 +454,30 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
+      "n": 40,
+      "where": "Risk assessment; controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "Org-wide app settings do not override an app individually saved as No one.",
+      "claim": "Org-wide settings do not override blocked apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "All apps that were assigned to Everyone or to No one and saved individually.",
+      "quote": "The Org-wide app settings don’t apply to:\n\n- All apps that have user assignment set to Specific users and groups and saved by you.\n- All apps that were assigned to Everyone or to No one and saved individually.\n- Any blocked apps.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
-      "type": "behaviour",
-      "claim": "Org-wide app settings do not apply to blocked apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "The Org-wide app settings don’t apply to: [...] Any blocked apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
+      "n": 41,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
       "claim": "Learn describes no new autonomous behaviour for this access-management feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"app centric management\" \"autonomous\"; app centric management autonomous actions license additional charge DoD. Opened Learn's app-centric-management and manage-apps pages; neither describes new autonomous behaviour from this feature.",
+      "quote": "Searched: Teams app centric management autonomous actions behaviour. Read app centric management in full and Manage apps. Their feature descriptions concern availability, installation and migration, not new autonomous actions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "n": 42,
+      "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
       "claim": "Availability changes take up to 24 hours to take effect.",
       "status": "supported",
@@ -597,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 43,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "In rare cases changes take up to six days to appear in the client.",
+      "claim": "In rare cases changes take up to six days to reach the client.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "In rare cases, it might take up to six days for the changes to reflect in the client.",
@@ -608,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "n": 44,
+      "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "Teams admin center does not support bulk availability updates.",
+      "claim": "The Teams admin center does not support bulk availability updates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "You can't update app availability in bulk in Teams admin center, but you can do so through PowerShell.",
@@ -619,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "n": 45,
+      "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "PowerShell supports bulk availability updates using Update-M365TeamsApp.",
+      "claim": "PowerShell supports bulk availability changes using Update-M365TeamsApp.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "You can't update app availability in bulk in Teams admin center, but you can do so through PowerShell. For more information on PowerShell cmdlets for app availability, see [Update-M365TeamsApp]",
@@ -630,7 +520,7 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 46,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "An add action supports up to 99 users or groups at a time.",
@@ -641,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 47,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Each organisation user needs a Teams licence to use Teams, except for joining meetings anonymously.",
+      "claim": "Each organisation user needs a Teams licence before using Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-access",
       "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
@@ -652,10 +542,21 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 48,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Anonymous meeting attendance is excepted from the stated Teams licence requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The included licensing model uses the product-level Teams licence requirement for this new management option.",
+      "claim": "The licensing model is included under the product-level Teams licence requirement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-access",
       "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
@@ -663,40 +564,51 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 50,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The app centric management page lists no further feature-specific licence.",
+      "claim": "The app centric management page names no additional feature-specific licence.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"app centric management\" \"licensing\"; \"app centric management\" \"DoD\" license pricing rollout. Opened Learn's app-centric-management and user-access pages; the feature page names no additional licence.",
+      "quote": "Searched: \"app centric management\" \"DoD\" license price meter. Read app centric management, Manage apps and Manage Teams licenses; no additional app centric management licence is specified.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 51,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft Learn documents no feature-specific meter, price or separate charge in the sources checked.",
+      "claim": "No separate app centric management meter is documented in the feature page or the licensing material checked.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"app centric management\" \"DoD\" license pricing rollout. Opened Learn's app-centric-management, user-access and purchase-third-party-apps pages; no feature-specific charge found.",
+      "quote": "Searched: \"app centric management\" \"DoD\" license price meter. Read app centric management, Manage Teams licenses and Purchase third-party Microsoft Teams apps; no meter for app centric management was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
+      "n": 52,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft Learn publishes no separate feature price or charge in the material checked.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"app centric management\" \"DoD\" license price meter. Read app centric management, Manage Teams licenses and Purchase third-party Microsoft Teams apps; found no separate app centric management price or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "No DoD-specific licensing statement for app centric management was found.",
+      "claim": "No licensing statement specific to the DoD app centric management feature was found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"app centric management\" \"DoD\" license pricing rollout. Opened Learn's app-centric-management and user-access pages. The latter names TEAMS_DOD for Teams generally, not a licence specific to app centric management.",
+      "quote": "Searched: \"app centric management\" \"DoD\" license price meter. Read app centric management and Manage Teams licenses. The latter identifies the general TEAMS_DOD service plan, not a separate app centric management entitlement.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 54,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Paid third-party Teams apps can require their own service subscriptions.",
@@ -707,7 +619,7 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 55,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Use of third-party apps is subject to their publishers' terms.",
@@ -718,10 +630,10 @@
       "fix": "Add https://learn.microsoft.com/microsoftteams/overview-third-party-apps to sources with the title 'Overview of partner apps in Microsoft Teams' to support the publisher-terms statement."
     },
     {
-      "n": 64,
+      "n": 56,
       "where": "Scope: Clouds and rollout",
       "type": "availability",
-      "claim": "The general Learn page says not all organisations have app centric management available.",
+      "claim": "Learn states that not all organisations have app centric management available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "All organizations don't have the app centric management feature available.",
@@ -729,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 57,
       "where": "Scope: Clouds and rollout; Open questions",
-      "type": "date",
-      "claim": "The Learn page points to Message Center post MC688930 for timelines.",
+      "type": "behaviour",
+      "claim": "The feature page points readers to MC688930 for timelines.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "For timelines, see [Message Center post MC688930]",
@@ -740,21 +652,32 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 58,
       "where": "Scope: Clouds and rollout; Open questions",
-      "type": "date",
-      "claim": "The Learn page also points to roadmap item 151829 for timelines.",
+      "type": "behaviour",
+      "claim": "The feature page also points readers to roadmap item 151829 for timelines.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "or [Microsoft 365 roadmap item 151829]",
+      "quote": "[Microsoft 365 roadmap item 151829](https://www.microsoft.com/en-US/microsoft-365/roadmap?filters=&amp;searchterms=151829)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
+      "n": 59,
       "where": "Scope: Who is covered",
       "type": "behaviour",
-      "claim": "Security groups are supported for app access assignments.",
+      "claim": "Admins can manage access for individual users, supported groups or everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Whatever method you use, you can manage access to apps for individual users, supported groups, or everyone in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Who is covered",
+      "type": "behaviour",
+      "claim": "Supported groups include security, Microsoft 365, dynamic user membership and nested groups, and distribution lists.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "The supported group types are security groups, Microsoft 365 groups, dynamic user membership groups, nested groups, and the distribution lists.",
@@ -762,54 +685,10 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Scope: Who is covered",
-      "type": "behaviour",
-      "claim": "Microsoft 365 groups are supported for app access assignments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "The supported group types are security groups, Microsoft 365 groups, dynamic user membership groups, nested groups, and the distribution lists.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Scope: Who is covered",
-      "type": "behaviour",
-      "claim": "Dynamic user membership groups are supported for app access assignments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "The supported group types are security groups, Microsoft 365 groups, dynamic user membership groups, nested groups, and the distribution lists.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Scope: Who is covered",
-      "type": "behaviour",
-      "claim": "Nested groups are supported for app access assignments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "The supported group types are security groups, Microsoft 365 groups, dynamic user membership groups, nested groups, and the distribution lists.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Scope: Who is covered",
-      "type": "behaviour",
-      "claim": "Distribution lists are supported for app access assignments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "The supported group types are security groups, Microsoft 365 groups, dynamic user membership groups, nested groups, and the distribution lists.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "controls[0].note; Scope: Roles; Governance controls",
+      "n": 61,
+      "where": "Scope: Roles; controls[0].note; Governance controls",
       "type": "role",
-      "claim": "Learn specifies the Teams Administrator role for using Teams admin center.",
+      "claim": "Learn requires the Teams Administrator role to use the Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "To use Teams admin center, you must have a Teams Administrator role.",
@@ -817,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 62,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "Some higher-privilege administrators can also perform agent and app governance tasks.",
+      "claim": "Some higher-privilege administrators can also perform app and agent governance tasks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
@@ -828,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 63,
       "where": "Scope: Out of scope",
       "type": "behaviour",
-      "claim": "Previously granted admin consent to app permissions is retained after migration.",
+      "claim": "Previously granted admin consent to app permissions survives migration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "After migration, any admin consent to app permissions that was previously granted is retained.",
@@ -839,10 +718,10 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 64,
       "where": "Scope: Out of scope",
       "type": "behaviour",
-      "claim": "App permissions are distinct from the permission policies being replaced.",
+      "claim": "App permissions and app permission policies are different concepts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "App permissions are a different concept from permission policies, which app centric management is replacing.",
@@ -850,65 +729,120 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "controls[0].ui; Governance controls table",
+      "n": 65,
+      "where": "Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "The printed Teams admin center path through Manage apps, the app, Users and groups, Availability and Edit availability reaches Available to.",
+      "claim": "Manage apps has an Available to column for reviewing app availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "Select the **Users and groups** tab.\n4. Under **Select to manage who this app is installed for or available to in your organization**, select **Availability**.\n5. Select **Edit availability**.\n6. Select the required option from **Available to** menu.",
+      "quote": "The statuses of such apps show as `unblocked` now, but the apps are assigned to `No one` in the `Available to` column on the Manage apps page.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
-      "where": "controls[0].api; Governance controls table",
+      "n": 66,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to reaches the per-app control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Under **Select to manage who this app is installed for or available to in your organization**, select **Availability**.\n5. Select **Edit availability**.\n6. Select the required option from **Available to** menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[0].api; Governance controls table; Governance guidance",
       "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone sets the app's availability to Everyone.",
+      "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone sets app availability to Everyone in the MicrosoftTeams module.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "PS C:\\> Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone",
+      "quote": "PS C:\\> Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone\n```\n\nUpdates the availability value for Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b) to Everyone.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 78,
+      "n": 68,
       "where": "controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "AppAssignmentType also supports UsersAndGroups and Noone.",
+      "claim": "AppAssignmentType also accepts UsersAndGroups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "### -AppAssignmentType\n\nApp availability type. [...] (Everyone [...] UsersandGroups [...] Noone)",
+      "quote": "PS C:\\> Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true -AppAssignmentType UsersAndGroups -OperationType Add",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
+      "n": 69,
       "where": "controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "OperationType, Users and Groups support adding or removing app assignments.",
+      "claim": "AppAssignmentType also accepts Noone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "This cmdlet allows administrators to modify app state, availability and installation status by adding or removing users and groups or changing assignment type or installation status.",
+      "quote": "### -AppAssignmentType ... App availability type. ... Noone)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
+      "n": 70,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "OperationType selects Add or Remove for app assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "### -OperationType ... Operation performed on the app assigment. ... (Add ... Remove)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The Users parameter supplies the users whose app assignments are changed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "### -Users\n\nList of all the users for whom the app is enabled or disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The Groups parameter supplies the groups whose app assignments are changed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "### -Groups\n\nList of all the groups for whom the app is enabled or disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Teams apps > Manage apps > Actions > Org-wide app settings reaches the panel containing default availability controls.",
+      "claim": "Teams apps > Manage apps > Actions > Org-wide app settings reaches the panel containing default availability settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "To change this default setting, access [Manage apps](https://admin.teams.microsoft.com/policies/manage-apps) page, select **Actions** > **Org-wide app settings**, and modify the required settings.",
       "severity": "minor",
-      "fix": "The path stops on the correct settings panel. Add to controls[1].note: 'For the custom-app default: Teams apps > Manage apps > Actions > Org-wide app settings > Custom apps > Let users install and use available apps by default.' This full route is documented at the already cited https://learn.microsoft.com/microsoftteams/manage-apps."
+      "fix": "The path stops on the correct settings panel. Add to controls[1].note: 'For the custom-app default: Teams apps > Manage apps > Actions > Org-wide app settings > Custom apps > Let users install and use available apps by default.' The full route is documented at the already cited https://learn.microsoft.com/microsoftteams/manage-apps."
     },
     {
-      "n": 81,
+      "n": 74,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Org-wide app settings provide separate controls for Microsoft, third-party and custom apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Under **Microsoft apps**, a single control ... Under **Third-party apps**, a single control ... Under **Custom apps**, turn off or turn on **Let users install and use available apps by default** option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
       "where": "controls[1].governs; Governance guidance; Governance controls",
       "type": "applicability",
-      "claim": "Org-wide app settings determine default availability for new apps.",
+      "claim": "Org-wide default availability applies to newly available Teams store apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "The Org-wide app settings apply to:\n\n- All the new apps made available in Teams app store.",
@@ -916,10 +850,10 @@
       "fix": null
     },
     {
-      "n": 82,
+      "n": 76,
       "where": "controls[1].governs; Governance guidance; Governance controls",
       "type": "applicability",
-      "claim": "Org-wide app settings also apply to existing apps whose availability was not actively changed.",
+      "claim": "Org-wide default availability also applies to existing apps whose availability was not actively changed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "All the existing apps that you didn't actively manage, that is, you didn't change the availability of.",
@@ -927,65 +861,32 @@
       "fix": null
     },
     {
-      "n": 83,
-      "where": "controls[1].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "Org-wide app settings provide separate controls for Microsoft, third-party and custom apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Under **Microsoft apps**, a single control [...] Under **Third-party apps**, a single control [...] Under **Custom apps**, turn off or turn on **Let users install and use available apps by default** option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
+      "n": 77,
       "where": "controls[1].api; Governance controls; Open questions",
       "type": "absence",
-      "claim": "No documented PowerShell mapping from the unified tenant setting names to the Org-wide app settings toggles was found.",
+      "claim": "No documented automation mapping was found between the new org-wide availability toggles and Update-M365UnifiedTenantSettings setting names.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Update-M365UnifiedTenantSettings\" \"GlobalApp\" \"PrivateApp\" org-wide. Opened Learn's Update-M365UnifiedTenantSettings reference, app-centric-management and manage-apps pages; no toggle mapping found.",
+      "quote": "Searched: \"Update-M365UnifiedTenantSettings\" \"DefaultApp\" \"GlobalApp\" org-wide third-party; \"Teams\" \"org-wide app settings\" \"PowerShell\" \"default\". Read that cmdlet, app centric management, Manage apps and Set-CsTeamsSettingsCustomApp search excerpts; no new-toggle mapping.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 85,
+      "n": 78,
       "where": "Governance controls",
       "type": "command",
       "claim": "Update-M365UnifiedTenantSettings documents the setting names DefaultApp, GlobalApp and PrivateApp.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365unifiedtenantsettings",
-      "quote": "### -SettingName [...] (DefaultApp [...] GlobalApp [...] PrivateApp [...] EnableCopilotExtensibility)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "An organisation uses permission policies or app centric management rather than both methods together.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "After you switch to this feature, you can't access, edit, or use permission policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Manage apps exposes each app's availability through the Available to column.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "the apps are assigned to `No one` in the `Available to` column on the Manage apps page.",
+      "quote": "DefaultApp ... GlobalApp ... PrivateApp",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-21T04:00:53.729Z",
+    "at": "2026-12-28T18:47:17.830Z",
     "summary": {
-      "links": 9,
+      "links": 10,
       "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 0,
@@ -1036,6 +937,11 @@
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=569433",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://admin.teams.microsoft.com/policies/manage-apps",
         "ok": true,
         "status": 200
       }
@@ -1105,6 +1011,12 @@
     },
     {
       "date": "2026-12-06",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

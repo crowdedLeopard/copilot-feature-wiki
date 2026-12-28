@@ -3,7 +3,7 @@
   "roadmapId": 560074,
   "title": "Microsoft Teams: test your microphone and speaker on the meeting pre-join screen",
   "status": "verified",
-  "date": "2026-12-21",
+  "date": "2026-12-28",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,43 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 29,
-    "confirmed": 29,
+    "claims": 30,
+    "confirmed": 30,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its feature description and rollout scope match the roadmap, and its licensing explanation matches the Teams service description. Searches found no documented feature-specific admin switch, separate commercial terms or test-clip handling details; the briefing appropriately leaves those details open.",
+  "summary": "The briefing passes: its availability and description match the roadmap record, and its licensing explanation matches the Teams service description. Targeted searches found no documented feature-specific admin switch, separate licensing or pricing, or explanation of the test clip's processing and retention.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope; Governance guidance",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "Teams offers a microphone and speaker test on the meeting pre-join screen.",
+      "claim": "This feature belongs to Microsoft Teams.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Before joining a meeting on your pre-join screen, you can test your microphone and speaker to make sure others will hear you clearly.",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "where": "title; summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "Selecting Test mic and speaker records a short audio clip of the user.",
+      "claim": "Teams offers Test mic and speaker on the meeting pre-join screen.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Before joining a meeting on your pre-join screen, you can test your microphone and speaker to make sure others will hear you clearly. Select Test mic and speaker to record a short audio clip and play it back.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "Selecting the test records a short audio clip of the user.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Select Test mic and speaker to record a short audio clip and play it back.",
@@ -47,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "summary; What's changing; rationale: risk",
       "type": "record",
       "claim": "The test plays the recorded audio clip back.",
@@ -58,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "What's changing; Why it matters; rationale: risk",
       "type": "record",
       "claim": "The test helps users confirm that the right audio devices are selected.",
@@ -69,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "What's changing; Why it matters; Governance guidance",
+      "n": 6,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap presents the test as helping users confirm that they will be heard in the meeting.",
+      "claim": "The roadmap describes the test as helping users confirm that others will hear them in the meeting.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Before joining a meeting on your pre-join screen, you can test your microphone and speaker to make sure others will hear you clearly.",
@@ -80,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What's changing; Governance guidance",
+      "n": 7,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap presents the test as helping users confirm that they will hear others in the meeting.",
+      "claim": "The roadmap describes the test as helping users confirm that they will hear others in the meeting.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This helps you confirm that the right devices are selected and that you’ll be heard—and hear others—once the meeting starts.",
@@ -91,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
       "claim": "The roadmap item is marked Launched.",
@@ -102,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is May CY2026.",
@@ -113,43 +124,43 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "claim": "The listed release phases are General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Targeted Release\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: platforms; summary; What's changing; Risk assessment; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap lists Desktop and Mac, without listing web or mobile clients.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\n    \"Desktop\",\n    \"Mac\"\n  ]",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: platforms; summary; What's changing; Risk assessment: Change & support; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "claim": "The roadmap lists Desktop and Mac as the platforms.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\",\n    \"GCC High\",\n    \"DoD\"\n  ]",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed clouds are Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap provides no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -157,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record's modification timestamp is 2026-08-11T22:53:53.",
+      "claim": "The roadmap modification timestamp is 2026-08-11T22:53:53.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-08-11T22:53:53\"",
@@ -168,87 +179,32 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: defaultState; Why it matters; Risk assessment: Autonomy & actions; rationale: impact",
-      "type": "default",
-      "claim": "The default state is user-opt-in: each user selects the available test, with no documented admin enablement switch.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams pre-join \"Test mic and speaker\" admin policy. Opened meeting-policies-audio-and-video, settings-policies-reference and Set-CsTeamsMeetingPolicy; no test switch found. Read roadmap: \"Select Test mic and speaker to record a short audio clip and play it back.\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
-      "where": "controls[0]; summary; Why it matters; Scope: Roles; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "At December 2026, Microsoft Learn documents no Teams admin center switch or MicrosoftTeams PowerShell parameter controlling visibility of this pre-join test.",
+      "where": "Risk assessment: Change & support; Scope; Open questions",
+      "type": "record",
+      "claim": "Web and mobile clients are not listed on this roadmap item.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams pre-join \"Test mic and speaker\" admin policy; site:learn.microsoft.com/powershell/module/microsoftteams \"test\" \"pre-join\". Opened meeting-policies-audio-and-video, settings-policies-reference and Set-CsTeamsMeetingPolicy; none documents this switch.",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; front matter: confidence",
-      "type": "absence",
-      "claim": "Microsoft Learn product documentation does not describe this feature at the time of writing, so the briefing attributes its behavior to the roadmap.",
+      "where": "front matter: defaultState; Why it matters; Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "default",
+      "claim": "The feature is user-opt-in: the user chooses to start the test.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"Test mic and speaker\"; \"Teams\" \"pre-join\" \"test\" \"policy\". Opened the cited Teams service description, audio/video meeting policies and settings/policies reference. Results mentioning the exact label were community Q&A, not product documentation.",
+      "source": "roadmap record",
+      "quote": "Select Test mic and speaker to record a short audio clip and play it back.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not described where the pre-join test clip is processed.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"Test mic and speaker\" \"stored\"; Teams pre-join microphone speaker test audio clip processing retention. Read the roadmap, cited Teams policies and the eDiscovery Teams-storage search excerpt; none states this test clip's processing location.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not described whether the pre-join test clip is retained after playback.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"Test mic and speaker\" \"stored\"; Teams pre-join microphone speaker test audio clip processing retention. Read the roadmap, cited Teams policies and the eDiscovery Teams-storage search excerpt; none states retention for this test clip.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap describes a pre-join device check without mentioning a new permission.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Before joining a meeting on your pre-join screen, you can test your microphone and speaker to make sure others will hear you clearly. Select Test mic and speaker to record a short audio clip and play it back.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap's description of the test mentions playback, not a new sharing operation.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Select Test mic and speaker to record a short audio clip and play it back. This helps you confirm that the right devices are selected and that you’ll be heard—and hear others—once the meeting starts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
       "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The licensing model is included as an option inside Teams meetings, under the product's qualifying Microsoft 365 or standalone Teams licensing.",
+      "claim": "The included licensing model is appropriate for this option within Teams meetings under existing Teams licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
       "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.\n| Meetings | Yes | Yes | Yes | Yes | Yes | Yes |",
@@ -256,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 18,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings.",
+      "claim": "Teams can be licensed through qualifying Microsoft 365 offerings or as a standalone SKU.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
       "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
@@ -267,21 +223,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Teams can be licensed as a standalone SKU.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
+      "n": 19,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The service description lists Meetings in Teams Business plans, Teams Enterprise plans, GCC, GCC High, DoD and Education.",
+      "claim": "The Teams service description lists Meetings in all six plan categories: Business, Enterprise, GCC, GCC High, DoD and Education.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
       "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Meetings | Yes | Yes | Yes | Yes | Yes | Yes |",
@@ -289,41 +234,107 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 20,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft publishes no licence specific to pre-join device testing.",
+      "claim": "Microsoft publishes no separate licence specific to pre-join device testing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"Test mic and speaker\" \"license\"; Teams pre-join \"Test mic and speaker\" pricing meter license. Opened the Teams service description and read add-on licensing search excerpts; no licence specific to this test was documented.",
+      "quote": "Searched: '\"Teams\" \"Test mic and speaker\" licensing price meter'. Opened Teams service description; reviewed search excerpts from Microsoft Teams add-on licenses. No separate licence for this test was documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 21,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft publishes no meter specific to pre-join device testing.",
+      "claim": "Microsoft publishes no separate meter for pre-join device testing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams pre-join \"Test mic and speaker\" pricing meter license. Opened the Teams service description and read add-on licensing search excerpts; neither documents a meter for this test.",
+      "quote": "Searched: '\"Teams\" \"Test mic and speaker\" licensing price meter'. Opened Teams service description; read Teams interoperability pricing search excerpts. No meter specific to this test was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 22,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
       "claim": "Microsoft publishes no separate price for pre-join device testing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams pre-join \"Test mic and speaker\" pricing meter license. Opened the Teams service description and read add-on licensing search excerpts; no separate price for this test was documented.",
+      "quote": "Searched: '\"Teams\" \"Test mic and speaker\" licensing price meter'. Opened Teams service description; reviewed pricing and add-on licensing search excerpts. No separately published price for this test was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn product documentation does not describe this particular pre-join test at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Teams \"Test mic and speaker\" pre-join admin policy recording licensing'. Opened Teams service description and Meeting policy settings for audio & video. Exact-name hits were community Q&A, not product documentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0]; summary; Why it matters; Scope: Roles; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no Teams admin center switch or MicrosoftTeams PowerShell control for showing the pre-join test.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams pre-join \"Test mic and speaker\" \"policy\"'; 'MicrosoftTeams PowerShell disable pre-join microphone speaker test TestCall'. Opened Meeting policy settings for audio & video, Teams settings and policies reference, Set-CsTeamsMeetingPolicy; no matching switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "The roadmap and Microsoft documentation do not state where this pre-join test clip is processed.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"Test mic and speaker\" processing storage retention'. Read roadmap record and opened Meeting policy settings for audio & video; reviewed voice-enrollment and Teams-retention search excerpts. None identifies this test's processing location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The roadmap and Microsoft documentation do not state whether this pre-join test clip is retained after playback.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"pre-join\" \"test\" \"recording\" \"deleted\"'; '\"Teams\" \"Test mic and speaker\" processing storage retention'. Read roadmap record, audio/video policy page and recording-expiration search excerpts; no retention rule for this test was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description mentions no new permission requirement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Select Test mic and speaker to record a short audio clip and play it back. This helps you confirm that the right devices are selected and that you’ll be heard—and hear others—once the meeting starts.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Governance controls: paragraph after table",
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description mentions no new sharing capability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Select Test mic and speaker to record a short audio clip and play it back. This helps you confirm that the right devices are selected and that you’ll be heard—and hear others—once the meeting starts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls: closing paragraph",
       "type": "behaviour",
       "claim": "Mode for IP audio controls whether audio can be turned on in meetings and group calls.",
       "status": "supported",
@@ -333,19 +344,19 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Governance controls: paragraph after table",
+      "n": 30,
+      "where": "Governance controls: closing paragraph",
       "type": "absence",
-      "claim": "Microsoft does not describe whether Mode for IP audio affects the pre-join microphone and speaker test.",
+      "claim": "Microsoft does not describe whether Mode for IP audio affects the pre-join test.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams \"Mode for IP audio\" \"pre-join\" test. Opened meeting-policies-audio-and-video, settings-policies-reference and Set-CsTeamsMeetingPolicy. Their audio-policy descriptions cover meetings and group calls without specifying this pre-join test.",
+      "quote": "Searched: '\"Mode for IP audio\" \"pre-join\" test'. Opened Meeting policy settings for audio & video, Teams settings and policies reference and Set-CsTeamsMeetingPolicy. Their stated meeting/group-call scope does not explicitly address a test before joining.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-21T19:42:20.584Z",
+    "at": "2026-12-28T18:47:33.027Z",
     "summary": {
       "links": 5,
       "unreachable": 0,
@@ -394,6 +405,12 @@
     },
     {
       "date": "2026-12-09",
+      "status": "verified",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
       "status": "verified",
       "version": 1,
       "model": "gpt-6.1-sol"

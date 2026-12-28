@@ -94,10 +94,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -198,10 +200,10 @@ cost: Low. Microsoft publishes no separate licence or meter for ratings on link 
 impact: Medium. Seen by users who share or receive links to apps and agents in Teams on Desktop, Mac and Web, which is a recurring but not everyday moment for most people.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Governance guidance: At rollout / behaviour: In-client app requests reach the Teams admin center. | Found: When a user requests an app, the request is sent to the Teams admin center. You can view user requests and approve and deny requests. | Fix: Add https://learn.microsoft.com/microsoftteams/user-requests-approve-apps to sources with the title 'View and manage user requests', and cite it for the At rollout sentence about requests reaching the Teams admin center. | Source: https://learn.microsoft.com/microsoftteams/user-requests-approve-apps
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Microsoft 365 Apps admin center Cloud Policy path reaches Allow the use of additional optional connected experiences in Office. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Start with the basics page, enter a name (required) and a description (optional), then select Next. | Fix: Include the introductory wizard page: 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of additional optional connected experiences in Office'. The Cloud Policy overview already in sources gives the route; the cited Teams privacy page supplies the final policy setting. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist directs administrators to review and decide user requests using Security and Compliance without corresponding review controls in the table. | Found: Review user requests for apps that aren't available and decide them against each app's Security and Compliance tab, not its rating. | The table contains only allow/block, app availability and optional connected experiences. | Fix: Remove the After rollout bullet beginning 'Review user requests for apps that aren't available'. Retain the existing Security and Compliance discussion in Risk assessment; do not add control rows.
+- [supported, minor] controls[2].ui / admin-path: The printed Microsoft 365 Apps admin center Cloud Policy path reaches Allow the use of additional optional connected experiences in Office. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Start with the basics page, enter a name (required) and a description (optional), then select Next. | Fix: Use 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of additional optional connected experiences in Office'. The already-cited Cloud Policy overview supplies the wizard route; the linked Teams privacy page supplies the final policy setting. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist directs administrators to review and decide user requests against Security and Compliance without corresponding review controls in the table. | Found: Review user requests for apps that aren't available and decide them against each app's Security and Compliance tab, not its rating. | The table lists allow/block, app availability and optional connected experiences only. | Fix: Remove the After rollout bullet beginning 'Review user requests for apps that aren't available'. Retain the Security and Compliance discussion in Risk assessment; do not add control rows.
 -->

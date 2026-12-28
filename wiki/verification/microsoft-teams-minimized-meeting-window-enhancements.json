@@ -3,7 +3,7 @@
   "roadmapId": 557179,
   "title": "Microsoft Teams: raise hand, react and choose a compact or expanded view from a minimised meeting window",
   "status": "verified-with-gaps",
-  "date": "2026-12-21",
+  "date": "2026-12-28",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 53,
-    "confirmed": 51,
+    "claims": 54,
+    "confirmed": 52,
     "unconfirmed": 2,
     "contradicted": 0,
     "blocker": 0,
     "major": 2,
     "minor": 2
   },
-  "summary": "The briefing passes: its rollout facts, default, licensing model and reaction controls are supported. Two descriptive assertions remain unsupported: that participant video was previously hidden when minimized, and that the window takes no action on its own. Minor corrections should acknowledge conflicting PowerShell guidance and complete the checklist's navigation path.",
+  "summary": "The briefing passes: the rollout, automatic default, licensing model and reaction controls are supported. Two descriptive assertions lack evidence: that participant video was previously hidden and that the window takes no action on its own. Minor corrections should complete the checklist path and acknowledge conflicting PowerShell examples.",
   "claims": [
     {
       "n": 1,
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Scope; rationale: impact",
+      "where": "summary; What's changing; Why it matters; Scope; rationale: impact",
       "type": "record",
-      "claim": "The new minimized experience appears automatically when users minimize a Teams meeting window.",
+      "claim": "The new minimized meeting experience appears automatically when users minimize a Teams meeting window.",
       "status": "supported",
       "source": "Message Center post MC1266027",
       "quote": "When users minimize a Teams meeting window, a new minimized meeting experience appears automatically.",
@@ -48,7 +48,7 @@
     },
     {
       "n": 3,
-      "where": "title; summary; What's changing; Governance guidance; Risk assessment: Autonomy & actions",
+      "where": "title; summary; What's changing; Risk assessment: Autonomy & actions; Governance guidance",
       "type": "record",
       "claim": "Users can raise their hand from the minimized window without restoring the full meeting window.",
       "status": "supported",
@@ -59,7 +59,7 @@
     },
     {
       "n": 4,
-      "where": "title; summary; What's changing; Governance guidance; Risk assessment: Autonomy & actions",
+      "where": "title; summary; What's changing; Risk assessment: Autonomy & actions; Governance guidance",
       "type": "record",
       "claim": "Users can send reactions from the minimized window without restoring the full meeting window.",
       "status": "supported",
@@ -85,8 +85,8 @@
       "type": "record",
       "claim": "The expanded minimized view displays up to four participant videos.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "an expanded view that shows up to 4 participant videos",
+      "source": "Message Center post MC1266027",
+      "quote": "Expanded view: Displays up to four participant videos.",
       "severity": null,
       "fix": null
     },
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "What's changing",
       "type": "record",
-      "claim": "The compact minimized view takes up less screen space.",
+      "claim": "The compact view takes up less screen space.",
       "status": "supported",
       "source": "Message Center post MC1266027",
       "quote": "Compact view: Does not display participant video and takes up less screen space.",
@@ -114,29 +114,7 @@
     },
     {
       "n": 9,
-      "where": "summary; front matter: platforms; What's changing; Scope; Governance guidance; rationale: impact",
-      "type": "record",
-      "claim": "The feature applies to Teams for Windows desktop.",
-      "status": "supported",
-      "source": "Message Center post MC1266027",
-      "quote": "This message applies to Teams for Windows desktop and Teams for Mac desktop.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "summary; front matter: platforms; What's changing; Scope; Governance guidance; rationale: impact",
-      "type": "record",
-      "claim": "The feature applies to Teams for Mac desktop.",
-      "status": "supported",
-      "source": "Message Center post MC1266027",
-      "quote": "This message applies to Teams for Windows desktop and Teams for Mac desktop.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: defaultState; summary; controls[0].note; What's changing; Why it matters; Scope",
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope; controls[0].note",
       "type": "default",
       "claim": "The minimized meeting window feature is on by default.",
       "status": "supported",
@@ -146,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "summary; controls[0].note; What's changing; Why it matters; Scope; Governance controls",
+      "n": 10,
+      "where": "summary; What's changing; Why it matters; Scope; controls[0].note; Governance controls",
       "type": "record",
-      "claim": "MC1266027 says the feature requires no administrator configuration.",
+      "claim": "The feature requires no administrator configuration.",
       "status": "supported",
       "source": "Message Center post MC1266027",
       "quote": "The feature is enabled by default and does not require any admin configuration.",
@@ -157,13 +135,35 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 11,
       "where": "What's changing; Risk assessment: Data exposure; Scope; rationale: risk",
       "type": "record",
-      "claim": "The screen-sharing meeting experience does not change.",
+      "claim": "The update does not change the meeting experience while users are sharing their screen.",
       "status": "supported",
       "source": "Message Center post MC1266027",
       "quote": "This change does not affect the experience when users are sharing their screen in a Teams meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: platforms; summary; What's changing; Scope; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The feature applies to Teams for Windows desktop.",
+      "status": "supported",
+      "source": "Message Center post MC1266027",
+      "quote": "This message applies to Teams for Windows desktop and Teams for Mac desktop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: platforms; summary; What's changing; Scope; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The feature applies to Teams for Mac desktop.",
+      "status": "supported",
+      "source": "Message Center post MC1266027",
+      "quote": "This message applies to Teams for Windows desktop and Teams for Mac desktop.",
       "severity": null,
       "fix": null
     },
@@ -182,7 +182,7 @@
       "n": 15,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target date is May CY2026.",
+      "claim": "The roadmap target is May CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"May CY2026\"",
@@ -191,6 +191,39 @@
     },
     {
       "n": 16,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "General Availability is a listed roadmap release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "Targeted Release is a listed roadmap release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -201,65 +234,21 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap lists General Availability as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap lists Targeted Release as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists the Worldwide (Standard Multi-Tenant) cloud.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 20,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on 2026-05-27T23:15:50.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-05-27T23:15:50\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1266027 was last updated on 3 November 2026.",
       "status": "supported",
       "source": "Message Center post MC1266027",
-      "quote": "Updated November 3, 2026: We have updated the timeline.",
+      "quote": "last updated 2026-11-03; Updated November 3, 2026: We have updated the timeline.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
+      "n": 21,
       "where": "What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "MC1266027 gives mid-May 2026 as the beginning of Targeted Release rollout.",
+      "claim": "MC1266027 gives mid-May 2026 as the start of Targeted Release rollout.",
       "status": "supported",
       "source": "Message Center post MC1266027",
       "quote": "Targeted Release: Rollout begins mid-May 2026 (previously early May)",
@@ -267,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 22,
       "where": "What's changing; Scope: Rollout",
       "type": "record",
       "claim": "MC1266027 expects Targeted Release rollout to complete by late May 2026.",
@@ -278,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 23,
       "where": "What's changing; Scope: Rollout",
       "type": "record",
       "claim": "MC1266027 expects General Availability rollout in Worldwide to complete by the end of November 2026.",
@@ -289,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 24,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1266027 identifies the previous General Availability completion expectation as the end of October.",
+      "claim": "The previous General Availability completion expectation in MC1266027 was the end of October.",
       "status": "supported",
       "source": "Message Center post MC1266027",
       "quote": "We expect to complete rollout by end of November 2026 (previously end of October).",
@@ -300,30 +289,30 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 25,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1266027 sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1266027",
-      "quote": "Act by: none",
+      "quote": "Act by: none; No action is required.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 26,
       "where": "Scope: Users; Why it matters; rationale: impact",
       "type": "record",
       "claim": "MC1266027 identifies all users who join and participate in Teams meetings as affected.",
       "status": "supported",
       "source": "Message Center post MC1266027",
-      "quote": "Who is affected: - All users who join and participate in Microsoft Teams meetings.",
+      "quote": "Who is affected: All users who join and participate in Microsoft Teams meetings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Why it matters; Risk assessment: Change & support; Cost and licensing; rationale: cost",
+      "n": 27,
+      "where": "Risk assessment: Change & support; Cost and licensing: Indirect costs; rationale: cost",
       "type": "record",
       "claim": "MC1266027 suggests notifying users and helpdesk staff about the new minimized views.",
       "status": "supported",
@@ -333,8 +322,8 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Why it matters; Risk assessment: Change & support; Cost and licensing; rationale: cost",
+      "n": 28,
+      "where": "Risk assessment: Change & support; Cost and licensing: Indirect costs; rationale: cost",
       "type": "record",
       "claim": "MC1266027 suggests updating internal training or support documentation that references Teams meeting window behavior.",
       "status": "supported",
@@ -344,24 +333,35 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "summary; Why it matters",
-      "type": "record",
-      "claim": "Microsoft requires no action from administrators for this rollout.",
+      "n": 29,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "absence",
+      "claim": "MC1266027 describes no new permission or data access.",
       "status": "supported",
       "source": "Message Center post MC1266027",
-      "quote": "[What you can do to prepare:] - No action is required.",
+      "quote": "Searched: read the complete supplied MC1266027 for permission and data-access changes; it describes meeting-window behavior and identifies no new permission or data access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "MC1266027 names no new sign-in requirement.",
+      "status": "supported",
+      "source": "Message Center post MC1266027",
+      "quote": "Searched: read the complete supplied MC1266027 for sign-in requirements; the notice names none.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "What's changing",
+      "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft Learn has not yet documented the specific expanded and compact minimized meeting experience.",
+      "claim": "MC1266027 names no new data store.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams minimized meeting window enhancements 557179 compact expanded meeting admin configuration; \"Teams\" \"minimized meeting\" \"compact\" \"expanded\". Read returned release-note and meeting-planning excerpts; no documentation of this specific experience was returned.",
+      "source": "Message Center post MC1266027",
+      "quote": "Searched: read the complete supplied MC1266027 for new data stores; the notice names none.",
       "severity": null,
       "fix": null
     },
@@ -372,81 +372,59 @@
       "claim": "Participant video was previously hidden when a Teams meeting window was minimized.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"minimized meeting window\" \"previously\" \"video\". Read the roadmap, MC1266027 and returned Teams video/Q&A excerpts; none establishes that participant video was previously hidden.",
+      "quote": "Searched: \"Teams\" \"minimized\" \"previously\" \"video\". Read roadmap, MC1266027, Teams Q&A and vdi-2 search excerpts; none establishes the claimed previous behavior of the ordinary desktop meeting window.",
       "severity": "major",
       "fix": "Remove 'where it was previously hidden' from the Data exposure bullet."
     },
     {
       "n": 33,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "record",
-      "claim": "MC1266027 describes no new permission or data-access requirement.",
-      "status": "supported",
-      "source": "Message Center post MC1266027",
-      "quote": "With this change, users can perform key in-meeting actions—such as raising their hand and sending reactions—without restoring the full Teams meeting window.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "MC1266027 names no new sign-in requirement.",
-      "status": "supported",
-      "source": "Message Center post MC1266027",
-      "quote": "The feature is enabled by default and does not require any admin configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "MC1266027 names no new data store.",
-      "status": "supported",
-      "source": "Message Center post MC1266027",
-      "quote": "Users can also choose between two different minimized views, depending on how much meeting context they want to keep visible while they work.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The minimized window takes no action on its own.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"minimized\" \"automatic\" \"actions\". Read the roadmap, MC1266027 and returned excerpts; they describe user actions and automatic appearance, not a comprehensive absence of autonomous behavior.",
+      "quote": "Searched: \"Teams\" \"minimized\" \"automatic\" \"actions\". Read roadmap, MC1266027 and returned Teams Q&A excerpts; they describe automatic appearance and user actions, not a comprehensive absence of autonomous behavior.",
       "severity": "major",
-      "fix": "Remove 'No change: the window takes no action on its own.' Retain 'Raising a hand and sending a reaction are the user's own choices, made from a smaller surface.'"
+      "fix": "Remove 'No change: the window takes no action on its own.' Retain the sentence about raising a hand and sending a reaction being the user's choices."
+    },
+    {
+      "n": 34,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet provide feature documentation for these minimized meeting window enhancements.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams minimized meeting window enhancements admin disable policy compact expanded license meter. Read returned Teams Q&A, release-note and settings-reference excerpts; found no feature documentation for the two-view enhancement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0]; Risk assessment: Change & support; Governance guidance: After rollout; Governance controls",
+      "type": "absence",
+      "claim": "No administrator UI or automation control is documented to enable or disable this minimized window or choose its view.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"minimized meeting window\" admin setting PowerShell policy compact expanded. Read Set-CsTeamsMeetingPolicy, searched its text for minimized/minimised/compact/expanded, and read returned settings and policy excerpts; no such admin control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature is included as a new view inside the licensed Teams desktop client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps. Teams is available as part of qualifying Microsoft 365 offerings and as a standalone SKU.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 37,
-      "where": "controls[0].ui; controls[0].api; Risk assessment: Change & support; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no tenant admin UI or API to disable the minimized window or select its view.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"minimized\" \"window\" \"disable\"; \"Set-CsTeamsMeetingPolicy\" \"minimized\" \"window\". Read meeting-planning search excerpts and searched the fetched Set-CsTeamsMeetingPolicy reference for minimiz/compact; no applicable setting or parameter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The licensing model is included as a new view within the licensed Teams desktop client.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "Microsoft Teams subscriptions: All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps. Teams is available as part of qualifying Microsoft 365 offerings and as a standalone SKU.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "All supported Teams subscription plans are eligible for access to Teams desktop clients.",
+      "claim": "The Teams service description gives all supported subscription plans access to Teams desktop clients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
       "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps.",
@@ -454,8 +432,8 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
       "claim": "The Teams service description lists Meetings as available in every plan column, including Business and Enterprise.",
       "status": "supported",
@@ -465,40 +443,40 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "absence",
-      "claim": "Microsoft publishes no licensing requirement specific to the minimized meeting window.",
+      "claim": "No licensing requirement specific to the minimized meeting window is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams minimized meeting window pricing licensing billing. Read the Teams service description, supplied MC1266027 and returned Teams Premium licensing excerpts; none names a separate licence for this window.",
+      "quote": "Searched: \"Teams\" \"minimized meeting window\" license pricing meter. Read Teams service description, returned Teams Premium and add-on licensing excerpts, and MC1266027; no requirement specific to this window found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented for the minimized meeting window feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"minimized meeting window\" license pricing meter. Read Teams service description and Teams interoperability pricing search excerpts; no meter for the minimized window found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Reactions control is at Teams admin center > Meetings > Meeting policies > policy > Meeting engagement > Reactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-reactions-meetings",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy that you want to edit. Under Meeting engagement, turn the Reactions toggle On or Off.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "No meter is documented specifically for this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"minimized\" \"license\" \"meter\"; Teams minimized meeting window pricing licensing billing. Read service description and returned Teams client/interoperability pricing excerpts; no feature-specific meter was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Reactions default is at Teams admin center > Meetings > Meeting policies > policy > Meeting engagement > Reactions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-reactions-meetings",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies.\nSelect the policy that you want to edit.\nUnder Meeting engagement, turn the Reactions toggle On or Off.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
       "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetingReactions $false sets meeting reactions off.",
@@ -506,21 +484,32 @@
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
       "quote": "Module: MicrosoftTeams PowerShell module. -AllowMeetingReactions: Set to false to disable Meeting Reactions. Type: Boolean. Default value: True. -Identity: Specify the name of the policy being created.",
       "severity": "minor",
-      "fix": "Keep the Boolean call. Add to controls[1].note: 'The cmdlet reference specifies Boolean false; the reactions guidance instead shows -AllowMeetingReactions Disabled in its example.' The conflicting example is at https://learn.microsoft.com/microsoftteams/manage-reactions-meetings, already cited."
+      "fix": "Keep the Boolean call. Add to controls[1].note: 'The cmdlet reference specifies Boolean false; the reactions guidance instead shows -AllowMeetingReactions Disabled in its example.' The differing example is at https://learn.microsoft.com/microsoftteams/manage-reactions-meetings."
     },
     {
-      "n": 45,
-      "where": "controls[1].governs; controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The Reactions policy sets the default in Meeting options for organizers with that policy rather than enforcing an unchangeable meeting setting.",
+      "n": 43,
+      "where": "controls[1].note; Governance controls table",
+      "type": "default",
+      "claim": "Meeting reactions are on by default in organizers' Meeting options.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-reactions-meetings",
-      "quote": "As an admin, you can use the Teams admin center or PowerShell to set the default value for reactions in your organizers' Meeting options. Organizers can change the setting for each meeting and event they create.",
+      "quote": "By default, meeting reactions are set to On in your organizers' Meeting options.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 44,
+      "where": "controls[1].governs; Governance controls",
+      "type": "applicability",
+      "claim": "The Reactions policy sets the default in the Meeting options of organizers assigned the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-reactions-meetings",
+      "quote": "As an admin, you can use the Teams admin center or PowerShell to set the default value for reactions in your organizers' Meeting options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
       "claim": "Organizers can change the reactions setting for each meeting.",
@@ -531,21 +520,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[1].note; Governance controls table",
-      "type": "default",
-      "claim": "Meeting reactions are on by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-reactions-meetings",
-      "quote": "By default, meeting reactions are set to On in your organizers' Meeting options.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
+      "n": 46,
       "where": "controls[1].governs; controls[1].note; Governance guidance: At rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Turning off reactions also disables the hand-raise feature.",
+      "claim": "Turning off reactions also disables hand-raise.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
       "quote": "If you choose to turn off reactions, remember that this option disables the hand-raise feature.",
@@ -553,63 +531,96 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 47,
       "where": "controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "The reactions restriction governs meeting-wide actions rather than being a control specific to the minimized window.",
+      "claim": "Reactions is a general meeting control, not a control over whether the minimized window appears.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
-      "quote": "Manage how meeting attendees interact\nReactions | Yes | No | Yes | Yes\nIf you choose to turn off reactions, remember that this option disables the hand-raise feature.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-reactions-meetings",
+      "quote": "As an admin, you can use the Teams admin center or PowerShell to set the default value for reactions in your organizers' Meeting options. Organizers can change the setting for each meeting and event they create.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 48,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The meeting-wide reactions and hand-raise restriction applies regardless of whether the meeting window is full or minimized.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
+      "quote": "Manage how meeting attendees interact ... If you choose to turn off reactions, remember that this option disables the hand-raise feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "Governance guidance: At rollout",
       "type": "admin-path",
       "claim": "Teams admin center > Meetings > Meeting policies is the route given to check which policies have Reactions off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-reactions-meetings",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies.\nSelect the policy that you want to edit.\nUnder Meeting engagement, turn the Reactions toggle On or Off.",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy that you want to edit. Under Meeting engagement, turn the Reactions toggle On or Off.",
       "severity": "minor",
       "fix": "Replace the checklist's parenthetical path with 'Teams admin center > Meetings > Meeting policies > policy > Meeting engagement > Reactions', matching controls[1].ui."
     },
     {
-      "n": 51,
+      "n": 50,
       "where": "Open questions: initial view",
-      "type": "record",
+      "type": "absence",
       "claim": "MC1266027 does not state which minimized view users see first.",
       "status": "supported",
       "source": "Message Center post MC1266027",
-      "quote": "Users can choose between two minimized views:- Expanded view: Displays up to four participant videos.- Compact view: Does not display participant video and takes up less screen space.",
+      "quote": "Searched: read the complete supplied MC1266027 for initial/default expanded or compact view. It says users can choose the views but does not name an initial view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Open questions: view persistence",
+      "type": "absence",
+      "claim": "MC1266027 does not state whether the view choice persists across meetings.",
+      "status": "supported",
+      "source": "Message Center post MC1266027",
+      "quote": "Searched: read the complete supplied MC1266027 for remembered, saved or persistent view selection. No statement about carrying the choice to later meetings appears.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Open questions: persistence",
-      "type": "record",
-      "claim": "MC1266027 does not state whether a user's minimized view choice carries over to later meetings.",
-      "status": "supported",
-      "source": "Message Center post MC1266027",
-      "quote": "Users can also choose between two different minimized views, depending on how much meeting context they want to keep visible while they work.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
       "where": "Open questions: virtual desktops",
       "type": "record",
-      "claim": "MC1266027 names Windows desktop and Mac desktop without specifying virtual-desktop applicability.",
+      "claim": "MC1266027 names Windows desktop and Mac desktop without specifying virtual-desktop support.",
       "status": "supported",
       "source": "Message Center post MC1266027",
       "quote": "This message applies to Teams for Windows desktop and Teams for Mac desktop.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-05-27T23:15:50.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-27T23:15:50\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The minimized view keeps meeting context visible while users work across other apps.",
+      "status": "supported",
+      "source": "Message Center post MC1266027",
+      "quote": "This update helps users stay engaged in meetings while multitasking across other apps. ... Users can also choose between two different minimized views, depending on how much meeting context they want to keep visible while they work.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-21T19:42:18.610Z",
+    "at": "2026-12-28T18:47:29.758Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -687,6 +698,12 @@
     },
     {
       "date": "2026-12-09",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"
