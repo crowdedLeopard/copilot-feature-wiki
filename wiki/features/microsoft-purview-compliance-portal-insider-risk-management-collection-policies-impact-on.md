@@ -85,15 +85,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 61 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 65 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 65
+  confirmed: 64
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -184,11 +186,11 @@ cost: Low. Learn's Purview service description says there are no licensing requi
 impact: Medium. Insider Risk Management analysts and the admins who create collection policies notice; end users see nothing change. Only device indicators are affected, and only when a device collection policy is deployed.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The service description says there are no licensing requirements to apply collection policies. | Found: There are no licensing requirements to apply collection policies. | Fix: Retain the attributed service-description statement and add: 'Microsoft's collection-policy overview, reference and deployment pages also say collection policies require Purview E5 (or equivalent) per-seat licenses and are unavailable in the portal without them.' Cite https://learn.microsoft.com/purview/collection-policies-solution-overview; do not silently resolve the disagreement. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: At rollout; Scope / admin-path: Microsoft Purview portal > Solutions > Data Loss Prevention > Classifiers > Collection policies reaches the collection-policy list. | Found: In the Microsoft Purview portal, select Solutions > Data Loss Prevention > Classifiers > Collection policies. | Fix: Extend controls[0].ui.path and the rendered route to 'Solutions > Data Loss Prevention > Classifiers > Collection policies > + Create policy > + Add activities'. Set ui.docs to https://learn.microsoft.com/purview/collection-policies-create-deploy-policy. The printed route is correct but stops on the policy list before the activity control. | Source: https://learn.microsoft.com/purview/collection-policies-solution-overview
-- [unsupported, minor] rationale: impact / behaviour: End users see nothing change. | Found: Searched: "collection policies" "end users" enforcement. Read overview, reference, deployment, Graph overview and service-description collection-policy section; none states that all end-user experience remains unchanged. | Fix: Remove 'end users see nothing change' from the impact rationale. Retain the statements about IRM analysts, collection-policy administrators and device indicators.
-- [supported, minor] rationale: cost; front matter: cost / cost: The low cost rationale includes administrator time plus pay-as-you-go charges for some collection-policy data sources. | Found: Some collection policy data sources and features are pay-as-you-go and require an Azure subscription to be linked before creating a policy. | Fix: Replace the cost rationale with: 'Low. The service description ties device collection policies to endpoint DLP licensing; the indirect cost of reviewing existing device policies is administrator time.' Retain the wider pay-as-you-go explanation in Cost and licensing without making unrelated AI and network consumption part of the device-change cost rating. | Source: https://learn.microsoft.com/purview/collection-policies-policy-reference
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The Purview service description says there are no licensing requirements to apply collection policies. | Found: There are no licensing requirements to apply collection policies. | Fix: Keep the attribution and add: 'The collection-policy overview, reference and deployment pages also say collection policies require Purview E5 (or equivalent) per-seat licenses and are unavailable in the portal without them.' Cite https://learn.microsoft.com/purview/collection-policies-solution-overview and report the disagreement rather than silently choosing one statement. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [supported, minor] Cost and licensing; front matter: cost; rationale: cost / cost: The pay-as-you-go sources discussed are separate from the Devices source affected by this IRM change. | Found: Copilot experiences; Enterprise AI; Unmanaged cloud app activity detected through non-Microsoft SASE and secure enterprise browser integrations | Fix: Keep the wider billing discussion in Cost and licensing, but replace the cost rationale with: 'Low. The service description ties device collection policies to endpoint DLP licensing; the indirect cost of reviewing device policies is administrator time.' This avoids making unrelated AI and network consumption part of the device-change cost rating. | Source: https://learn.microsoft.com/purview/collection-policies-policy-reference
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: At rollout; Scope / admin-path: Microsoft Purview portal > Solutions > Data Loss Prevention > Classifiers > Collection policies reaches collection policies. | Found: In the Microsoft Purview portal, select Solutions > Data Loss Prevention > Classifiers > Collection policies. | Fix: Extend controls[0].ui.path and the rendered route to 'Solutions > Data Loss Prevention > Classifiers > Collection policies > + Create policy > + Add activities' and use https://learn.microsoft.com/purview/collection-policies-create-deploy-policy as ui.docs. The existing route is correct but stops on the policy list rather than at the activity selector. | Source: https://learn.microsoft.com/purview/collection-policies-solution-overview
+- [unsupported, minor] rationale: impact / behaviour: End users see nothing change. | Found: Searched: site:learn.microsoft.com "collection policies" "end users" enforcement alert Insider Risk administrator. Read overview, reference, deployment, Graph overview and service-description collection-policy section; none states that the end-user experience is unchanged. | Fix: Remove 'end users see nothing change' from the impact rationale. Retain the statements about IRM analysts, collection-policy administrators and device indicators.
 -->

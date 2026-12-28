@@ -119,15 +119,17 @@ changes:
     note: "Corrected after the independent check: Data Connector Admin is now described as included by default in both Insider Risk Management role groups, citing the Purview role groups page."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -229,8 +231,8 @@ cost: Low. The cost the sources show is admin time to build the export, connecto
 impact: Low. Admins build the connector and policy, and analysts see custom indicator details in alerts, Activity explorer and the User timeline.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui; controls[3].note; rendered controls table / admin-path: The printed Data leaks workflow reaches custom indicator selection, with Specify custom thresholds on the following page described in the note. | Found: On the Policy indicators page ... Select the indicators you want to apply to the policy. On the Decide whether to use default or custom indicator thresholds page ... Specify custom thresholds | Fix: Append ' > Decide whether to use default or custom indicator thresholds > Specify custom thresholds' to controls[3].ui.path and the corresponding rendered path. The current path stops at indicator selection; the cited Get started page documents the threshold control on the next page. Keep the existing wizard choices in the note. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
+- [supported, minor] controls[3].ui; controls[3].note; rendered Governance controls table / admin-path: The printed Data leaks policy workflow reaches custom indicator selection, while its threshold-setting step is described only in the note. | Found: On the **Decide whether to use default or custom indicator thresholds** page, choose custom or default thresholds for the policy indicators that you select. Choose either the **Use default thresholds for all indicators** or **Specify custom thresholds** for the selected policy indicators. | Fix: Set controls[3].ui.path and its rendered counterpart to 'Insider Risk Management > Policies > Create policy > Policy template > policy category > Data leaks > Content to prioritize > Triggers for this policy > Policy indicators > custom indicator > Decide whether to use default or custom indicator thresholds > Specify custom thresholds'. Keep the existing wizard choices in controls[3].note. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
 -->

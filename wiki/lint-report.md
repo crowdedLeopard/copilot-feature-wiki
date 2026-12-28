@@ -1,11 +1,11 @@
 # Lint report
 
-Generated 2026-12-28T14:23:20.261Z. 1964 briefings, 111 concepts, 0 quarantined.
-Independent check: 634 verified, 1441 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 12 held and not published.
+Generated 2026-12-28T15:26:01.970Z. 1962 briefings, 111 concepts, 0 quarantined.
+Independent check: 634 verified, 1439 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 14 held and not published.
 
 ## Errors (0)
 
-## Warnings (26)
+## Warnings (28)
 - _held/agent-365-control-plane-for-agents.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 30, 71, 73, 75)
 - _held/copilot-studio-computer-use-for-web-browsing-on-microsoft-copilot-harness.md: held (parked since 2026-11-16, 6 attempts): 5 blocking findings (claims 28, 48, 64, 66, 73)
 - _held/copilot-studio-mcp-tools-in-agents.md: held (parked since 2026-11-16, 6 attempts): 6 blocking findings (claims 20, 50, 51, 52, 68, 72)
@@ -13,6 +13,8 @@ Independent check: 634 verified, 1441 verified with gaps, 0 awaiting correction 
 - _held/facilitator.md: held (parked since 2026-11-22, 4 attempts): 1 blocking finding (claim 14)
 - _held/m365-admin-center-cross-tenant-orchestrated-migration.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 25, 53, 59, 70)
 - _held/microsoft-copilot-studio-conversational-configuration-of-connectors-in-copilot-studio.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 28, 70)
+- _held/microsoft-purview-compliance-portal-insider-risk-management-adaptive-scopes.md: held (failed since 2026-12-28, 1 attempt): 1 blocking finding (claim 48)
+- _held/microsoft-purview-compliance-portal-insider-risk-management-introduction-of-pay-as-you-go.md: held (failed since 2026-12-28, 1 attempt): 1 blocking finding (claim 55)
 - _held/microsoft-purview-integration-with-entra-gsa-internet-access-to-enable-sensitive-file-filt.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 68, 73)
 - _held/planner-support-for-microsoft-information-protection-mip-content-sensitivity-labels.md: held (parked since 2026-12-03, 5 attempts): 3 blocking findings (claims 25, 45, 54)
 - _held/power-apps-manage-model-driven-app-ai-features-from-consolidated-settings.md: held (parked since 2026-11-18, 6 attempts): 8 blocking findings (claims 24, 26, 27, 28, 29, 80, 81, 82)
@@ -33,7 +35,7 @@ Independent check: 634 verified, 1441 verified with gaps, 0 awaiting correction 
 - concepts/sensitivity-labels.md: body link to missing concepts/retention
 - concepts/version-history.md: body link to missing concepts/retention
 
-## Info (2238)
+## Info (2218)
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: control "Administrator switch for LinkMasterFields and LinkChildFields on Access combo and list boxes" has neither an admin UI nor an API documented
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: low confidence, roadmap text only
 - features/access-design-access-forms-and-reports-without-22-inch-size-constraints.md: control "Whether designers can build forms and reports wider than 22 inches" has neither an admin UI nor an API documented
@@ -485,6 +487,7 @@ Independent check: 634 verified, 1441 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-adaptive-scope-evaluation-control-with-recipient-and-site-owner-lifecycl.md: control "Whether a scope evaluates active, inactive and soft-deleted recipients and site owners" has neither an admin UI nor an API documented
 - features/microsoft-purview-adaptive-scope-evaluation-control-with-recipient-and-site-us-government.md: control "Whether a scope evaluates recipient and site owner lifecycle status" has neither an admin UI nor an API documented
 - features/microsoft-purview-communication-compliance-alert-improvements.md: control "Alert frequency and email alert recipients per policy (the planned settings)" has neither an admin UI nor an API documented
+- features/microsoft-purview-compliance-center-insider-risk-management-policy-scoping-enhancements.md: related "microsoft-purview-compliance-portal-insider-risk-management-adaptive-scopes" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-purview-compliance-manager-ai-powered-regulatory-templates.md: last checked 30 days ago (re-check due)
 - features/microsoft-purview-compliance-manager-ai-powered-regulatory-templates.md: control "Tenant switch to turn PDF template creation on or off" has neither an admin UI nor an API documented
 - features/microsoft-purview-compliance-manager-ai-powered-regulatory-templates.md: roadmap record modified 2026-12-04T23:13:24, briefing based on 2026-08-26T22:50:58
@@ -508,38 +511,15 @@ Independent check: 634 verified, 1441 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-compliance-portal-information-protection-enhanced-classification-365059.md: low confidence, roadmap text only
 - features/microsoft-purview-compliance-portal-information-protection-enhanced-classification-support.md: control "Tenant switch to turn the Thai word breaker on or off" has neither an admin UI nor an API documented
 - features/microsoft-purview-compliance-portal-information-protection-enhanced-classification-support.md: low confidence, roadmap text only
-- features/microsoft-purview-compliance-portal-information-protection-sensitivity-labels-protection-p.md: last checked 8 days ago (re-check due)
-- features/microsoft-purview-compliance-portal-insider-risk-management-adaptive-scopes.md: last checked 8 days ago (re-check due)
-- features/microsoft-purview-compliance-portal-insider-risk-management-administrative-units-support.md: last checked 8 days ago (re-check due)
-- features/microsoft-purview-compliance-portal-insider-risk-management-bring-your-own-detections.md: last checked 8 days ago (re-check due)
-- features/microsoft-purview-compliance-portal-insider-risk-management-collection-policies-impact-on.md: last checked 8 days ago (re-check due)
-- features/microsoft-purview-compliance-portal-insider-risk-management-discovery-of-sensitive-data-sh.md: last checked 8 days ago (re-check due)
-- features/microsoft-purview-compliance-portal-insider-risk-management-generative-ai-apps-activities.md: last checked 8 days ago (re-check due)
-- features/microsoft-purview-compliance-portal-insider-risk-management-introduction-of-pay-as-you-go.md: last checked 8 days ago (re-check due)
-- features/microsoft-purview-compliance-portal-insider-risk-management-microsoft-fabric-risk-indicato.md: last checked 8 days ago (re-check due)
-- features/microsoft-purview-compliance-portal-insider-risk-management-multi-selectable-dlp-policies.md: last checked 8 days ago (re-check due)
-- features/microsoft-purview-compliance-portal-insider-risk-management-ocr-support-in-insider-risk-ma.md: last checked 8 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-insider-risk-management-ocr-support-in-insider-risk-ma.md: control "OCR for Insider Risk Management separately from DLP and records management" has neither an admin UI nor an API documented
-- features/microsoft-purview-compliance-portal-insider-risk-management-policy-tuning-analysis-for-pri.md: last checked 8 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-insider-risk-management-progressive-alert-scoring.md: control "Whether progressive alert scoring applies, and how often activity is assessed" has neither an admin UI nor an API documented
 - features/microsoft-purview-compliance-portal-insider-risk-management-progressive-alert-scoring.md: low confidence, roadmap text only
-- features/microsoft-purview-compliance-portal-insider-risk-management-recommended-thresholds.md: last checked 8 days ago (re-check due)
-- features/microsoft-purview-compliance-portal-insider-risk-management-user-analytics.md: last checked 8 days ago (re-check due)
-- features/microsoft-purview-compliance-portal-insider-risk-management-user-exclusion.md: last checked 8 days ago (re-check due)
-- features/microsoft-purview-compliance-portal-service-health-dashboard.md: last checked 8 days ago (re-check due)
+- features/microsoft-purview-compliance-portal-insider-risk-management-user-exclusion.md: related "microsoft-purview-compliance-portal-insider-risk-management-adaptive-scopes" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-purview-compliance-portal-service-health-dashboard.md: control "Access to the service health dashboard in the Purview portal" has neither an admin UI nor an API documented
-- features/microsoft-purview-compliance-portal-unique-counting-of-edm-matches.md: last checked 8 days ago (re-check due)
-- features/microsoft-purview-data-lifecycle-management-enable-version-trimming-for-data-covered-by-re.md: last checked 8 days ago (re-check due)
 - features/microsoft-purview-data-lifecycle-management-enable-version-trimming-for-data-covered-by-re.md: control "Whether SharePoint may trim versions of files covered by a retention policy" has neither an admin UI nor an API documented
-- features/microsoft-purview-data-lifecycle-management-ensure-regulatory-compliance-by-deletin-566527.md: last checked 8 days ago (re-check due)
-- features/microsoft-purview-data-lifecycle-management-ensure-regulatory-compliance-by-deleting-inact.md: last checked 8 days ago (re-check due)
 - features/microsoft-purview-data-lifecycle-management-hard-delete-capability-for-onedrive-and-557188.md: control "Separate switch for the Delete data permanently option alone" has neither an admin UI nor an API documented
-- features/microsoft-purview-data-lifecycle-management-increase-in-expansion-limit-for-us-government.md: last checked 8 days ago (re-check due)
-- features/microsoft-purview-data-lifecycle-management-insights-and-policy-recommendations-on-sensiti.md: last checked 8 days ago (re-check due)
 - features/microsoft-purview-data-lifecycle-management-insights-and-policy-recommendations-on-sensiti.md: control "Switch or role scoping for the insights and recommendations" has neither an admin UI nor an API documented
-- features/microsoft-purview-data-lifecycle-management-legacy-teams-retention-policies-covering-copil.md: last checked 8 days ago (re-check due)
 - features/microsoft-purview-data-lifecycle-management-retention-capabilities-based-on-files-last-acc.md: control "Last-accessed start option for retention policies and labels" has neither an admin UI nor an API documented
-- features/microsoft-purview-data-loss-prevention-adaptive-scopes-for-dlp-for-sharepoint.md: last checked 8 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-adaptive-scopes-for-dlp-for-sharepoint.md: control "Which SharePoint sites a DLP policy covers, by adaptive scope" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-loss-prevention-ai-powered-data-loss-prevention-policy-optimizer.md: low confidence, roadmap text only
 - features/microsoft-purview-data-loss-prevention-alert-classification-property-for-dlp-alerts-on-pur.md: last checked 8 days ago (re-check due)
@@ -576,6 +556,7 @@ Independent check: 634 verified, 1441 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-data-security-investigations-introducing-new-purge-mitigation-action.md: control "Tenant-wide switch for purge in Data Security Investigations" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-security-investigations-introducing-new-soft-purge-mitigation-actio.md: control "Whether soft purge is available in the tenant" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-security-investigations-introducing-ocr-support.md: control "Whether Data Security Investigations runs OCR on images added to an investigation" has neither an admin UI nor an API documented
+- features/microsoft-purview-data-security-investigations-introduction-of-both-in-product-cost-estima.md: related "microsoft-purview-compliance-portal-insider-risk-management-introduction-of-pay-as-you-go" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-purview-data-security-investigations-introduction-of-both-in-product-cost-estima.md: control "Pausing Data Security Investigations pay-as-you-go billing in the Usage center" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-security-investigations-investigation-templates-for-common-data-sec.md: control "Tenant-wide switch for investigation templates" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-security-investigations-investigation-templates-for-common-data-sec.md: low confidence, roadmap text only
@@ -1917,6 +1898,7 @@ Independent check: 634 verified, 1441 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-insider-risk-management-insider-risk-management-for-agents-516032.md: orphan (no inbound related links)
 - features/microsoft-purview-insider-risk-management-new-microsoft-fabric-lakehouse-risk-indicators.md: orphan (no inbound related links)
 - features/microsoft-purview-insider-risk-management-new-quick-policies-to-detect-data-theft-from-mic.md: orphan (no inbound related links)
+- features/microsoft-purview-insider-risk-management-pay-as-you-go-model-for-other-generative-557548.md: orphan (no inbound related links)
 - features/microsoft-purview-insider-risk-management-reduce-temporary-file-noise-for-endpoint-activit.md: orphan (no inbound related links)
 - features/microsoft-purview-insider-risk-management-risky-ai-usage.md: orphan (no inbound related links)
 - features/microsoft-purview-insider-risk-management-viewing-ai-interaction-messages-for-anonymized-u.md: orphan (no inbound related links)

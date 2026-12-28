@@ -130,18 +130,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-21"
+  status: "held"
+  date: "2026-12-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
+  claims: 65
   confirmed: 64
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "725d3a4e9f752567d5ccf5ed0be44fc6"
 ---
 
@@ -239,8 +241,10 @@ cost: Low. It is an option inside Insider Risk Management, which the Purview ser
 impact: Low. Compliance and insider risk administrators notice it.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[4].note; Governance controls table / admin-path: The Insider risk audit log link is at the top right of any IRM tab. | Found: go to the Insider risk audit log link in the left area of any Insider Risk Management tab. | Fix: Replace 'Link at the top right of any IRM tab.' in controls[4].note and the rendered table note with 'Link in the left area of any IRM tab.' Keep the existing navigation path. | Source: https://learn.microsoft.com/purview/insider-risk-management-audit-log
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: At rollout / admin-path: Microsoft Purview portal > Settings > Roles and scopes > Adaptive scopes > + Create scope reaches scope creation. | Found: Settings > Roles and scopes > Adaptive scopes. ... select + Create scope. ... first asked to assign an administrative unit. ... Select the type of scope, and then select the attributes or properties | Fix: Extend controls[1].ui.path and its rendered route to 'Settings > Roles and scopes > Adaptive scopes > + Create scope > administrative unit or Full directory > Users > attributes'. Append '> + Create scope' to the shorter At rollout route. Keep the note about entering attribute values. Source: https://learn.microsoft.com/purview/purview-adaptive-scopes. | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: At rollout / admin-path: Settings > Roles and scopes > Adaptive scopes > + Create scope is the Purview route for defining a scope's attribute query. | Found: On the Adaptive scopes page, select + Create scope. ... you're first asked to assign an administrative unit. ... Select the type of scope, and then select the attributes or properties you want to use to build the dynamic membership. | Fix: Extend controls[1].ui.path and the matching table route to 'Settings > Roles and scopes > Adaptive scopes > + Create scope > administrative unit or Full directory > Users > attributes'. Append '> + Create scope' to the shorter At rollout route. Keep the note about entering attribute values. | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
 -->

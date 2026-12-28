@@ -142,15 +142,17 @@ changes:
     note: "Corrected Why it matters to say discovery runs through an integrated network partner, removing the unsupported statement that the customer must pay that partner; noted that the collection policy cmdlet is Security & Compliance PowerShell only and not available in all organisations."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-28"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -256,8 +258,8 @@ cost: Variable. Learn says the network indicator needs pay-as-you-go billing, an
 impact: Low. It adds signals for compliance administrators and Insider Risk Management analysts; the roadmap item describes no change to what end users see.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: Data loss prevention > Classifiers > Collection policies > + Create policy opens the collection-policy creation wizard in Microsoft Purview portal. | Found: Open the Data loss prevention solution and navigate to Classifiers > Collection policies. Select + Create policy. | Fix: Keep the documented entry path and append this clarification to controls[1].note: 'This path opens the creation wizard. Configure Content contains, add the network activities, select Unmanaged cloud apps and Edit scope, choose the content-capture option, then enable Network and non-Microsoft secure browsers and Turn on.' | Source: https://learn.microsoft.com/purview/collection-policies-create-deploy-policy
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Microsoft Purview portal > Data loss prevention > Classifiers > Collection policies > + Create policy opens the collection-policy creation wizard. | Found: Open the Data loss prevention solution and navigate to Classifiers > Collection policies. ... Select + Create policy. | Fix: Keep the path and append to controls[1].note: 'This opens the creation wizard. Configure Content contains and Classifiers; add Text sent to or shared with cloud or AI app and File uploaded to or shared with cloud or AI app; select Unmanaged cloud apps, choose apps and Edit scope; choose the content-capture option; enable Network and non-Microsoft secure browsers and Turn on.' These remaining steps are documented at https://learn.microsoft.com/purview/collection-policies-create-deploy-policy. | Source: https://learn.microsoft.com/purview/collection-policies-create-deploy-policy
 -->

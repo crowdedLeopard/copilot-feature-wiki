@@ -3,7 +3,7 @@
   "roadmapId": 378409,
   "title": "Microsoft Purview Insider Risk Management: policy tuning analysis for priority content-only policies",
   "status": "verified-with-gaps",
-  "date": "2026-12-21",
+  "date": "2026-12-28",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 62,
-    "confirmed": 62,
+    "claims": 66,
+    "confirmed": 66,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing is supported by Microsoft's notice, the roadmap and the current Learn documentation. The controls need only minor path expansions to show the Analytics switch label and the all-users selection in the policy wizard.",
+  "summary": "The rollout dates, Analytics prerequisite, licensing and documented behavior are supported. Two minor navigation omissions remain: the Analytics switch label and the all-users selection in the policy wizard.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; rationale: impact",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "Policy tuning analysis gives admins a real-time prediction of how many tenant users could match policy conditions.",
+      "claim": "Policy tuning analysis predicts in real time how many users in a tenant could match a given set of policy conditions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Policy tuning analysis provides admins with a real-time prediction of the number of users in a tenant that could potentially match a given set of policy conditions.",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The update extends policy tuning analysis to policies scoped for priority content.",
+      "claim": "The planned change extends policy tuning analysis to insider risk policies scoped for priority content.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "With this update, policy tuning analysis will support insider risk policies that are scoped for priority content.",
@@ -48,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "What's changing; controls[1].governs",
+      "where": "summary; What's changing; controls[1].governs",
       "type": "behaviour",
-      "claim": "Priority-content scoring limits scores and alerts to specified activities involving prioritised content, subject to the cumulative-exfiltration exception stated later.",
+      "claim": "A priority-content-only policy assigns risk scores to specified activities involving content designated as a priority, subject to the cumulative-exfiltration exception stated later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
       "quote": "Risk scores are assigned and alerts are generated only when specified activities include priority content. Activities without priority content aren't scored, but you can still review them if an alert is generated.",
@@ -59,149 +59,17 @@
     },
     {
       "n": 4,
-      "where": "What's changing: notice procedure; Scope; Governance guidance",
-      "type": "record",
-      "claim": "Microsoft's procedure creates or edits a policy scoped to all users.",
+      "where": "What's changing; controls[1].governs; Governance controls table",
+      "type": "behaviour",
+      "claim": "The priority-content scoring option generates alerts for specified activities that include priority content.",
       "status": "supported",
-      "source": "Message Center post MC1059679",
-      "quote": "Create/edit a policy scoped to all users in the organization.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "The Scoring detail page allows you to scope the policy to only assign risk scores and generate alerts for specified activities that include priority content.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "Using the tuning feature requires an administrator to enable Analytics, supporting admin-opt-in.",
-      "status": "supported",
-      "source": "Message Center post MC1059679",
-      "quote": "To use this feature, admins will need to enable Analytics in Insider risk management > Settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing: notice procedure",
-      "type": "record",
-      "claim": "The notice tells administrators to select priority content types at Content to prioritize.",
-      "status": "supported",
-      "source": "Message Center post MC1059679",
-      "quote": "When you get to Content to prioritize in the policy wizard, select the priority content types you want to prioritize:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing: notice procedure",
-      "type": "record",
-      "claim": "The notice tells administrators to select the applicable items for each priority content type.",
-      "status": "supported",
-      "source": "Message Center post MC1059679",
-      "quote": "Select the items for each priority content type as applicable.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing: notice procedure; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "The notice selects Get alerts only for activity that includes priority content on the scoring page.",
-      "status": "supported",
-      "source": "Message Center post MC1059679",
-      "quote": "On the scoring page, select Get alerts only for activity that includes priority content:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing: notice procedure",
-      "type": "record",
-      "claim": "The notice says to edit the saved policy again after 1-2 days.",
-      "status": "supported",
-      "source": "Message Center post MC1059679",
-      "quote": "1-2 days after the policy is saved, edit the policy again and navigate to the indicator thresholds page",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing: notice procedure",
-      "type": "record",
-      "claim": "The notice locates per-indicator priority-content insights under Choose your own thresholds.",
-      "status": "supported",
-      "source": "Message Center post MC1059679",
-      "quote": "insights on user activity containing the scoped priority content for each indicator will be visible under Choose your own thresholds:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Open questions",
-      "type": "availability",
-      "claim": "Learn labels the underlying real-time analytics experience preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "Use real-time analytics (preview) to get a guided, data-driven threshold configuration experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The real-time analytics interface includes a gauge of scoped users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "The gauge shows the approximate number of scoped users whose activities from the previous 10 days exceeded the lowest daily thresholds for at least one of the selected built-in indicators for the policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Real-time analytics includes a top-five indicator list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "The top five indicators list is sorted by the number of users exceeding the lowest daily thresholds.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Real-time analytics provides insights for each indicator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "Insights for each indicator are displayed for the set of threshold settings for that indicator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The real-time analytics counts use the previous 10 days of activity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "The insight shows the approximate number of users whose activities from the previous 10 days exceeded the specified low thresholds for the indicator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing: Learn scope caveat",
-      "type": "absence",
-      "claim": "Learn's real-time analytics section does not describe the priority-content extension.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: insider risk management real-time analytics thresholds priority content; read the full Indicator level settings section of /purview/insider-risk-management-settings-policy-indicators, which describes analytics but not the priority-content extension.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -212,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 6,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is June CY2025.",
@@ -223,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 7,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is May CY2024.",
@@ -234,18 +102,271 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "claim": "The roadmap lists General Availability and Preview as release phases.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2025-07-08T23:15:08.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-07-08T23:15:08\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; summary; Why it matters; Scope; rationale: risk",
+      "type": "default",
+      "claim": "Using the feature requires an administrator to enable Analytics, supporting admin-opt-in.",
+      "status": "supported",
+      "source": "Message Center post MC1059679",
+      "quote": "To use this feature, admins will need to enable Analytics in Insider risk management > Settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Insider Risk Management is included in the Microsoft 365 and Purview bundles listed in the briefing, supporting the included model for this product capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management |\n| --- | --- |\n| Insider Risk Management | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Open questions",
+      "type": "absence",
+      "claim": "No separate licence specific to policy tuning analysis is published in the checked Microsoft documentation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management policy tuning analysis pricing/licensing and real-time analytics billing. Read the Purview service description, billing models, Analytics and indicator prerequisites; no separate policy-tuning licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No price or rate specific to policy tuning analysis is published in the checked Microsoft documentation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'policy tuning analysis' 'billing' 'price'; site:learn.microsoft.com/purview 'real-time analytics' 'billing'. Read the Purview service description and billing models; neither publishes a policy-tuning-specific rate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "No separate meter or pay-as-you-go requirement for policy tuning analysis itself was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/purview 'real-time analytics' 'billing'. Read billing models, Get started, Analytics and policy indicators; billing covers specified indicators, with no separate policy-tuning meter identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Settings > Insider Risk Management > Insider risk settings > Analytics reaches the Analytics settings page in the Microsoft Purview portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
+      "quote": "Select Settings in the upper-right corner of the page. ... Select Insider Risk Management to go to the Insider Risk Management settings. ... Under Insider risk settings, select Analytics, and then turn off the setting.",
+      "severity": "minor",
+      "fix": "Extend controls[0].ui.path and its rendered copy to \"Settings > Insider Risk Management > Insider risk settings > Analytics > Scan your tenant's user activity to identify potential insider risks\". The switch label is documented at https://learn.microsoft.com/purview/insider-risk-management-configure#step-3-optional-enable-and-view-insider-risk-analytics-insights, already cited by the briefing."
+    },
+    {
+      "n": 18,
+      "where": "controls[0].api; Governance controls table and portal-only paragraph",
+      "type": "absence",
+      "claim": "No documented PowerShell or Graph operation was found that sets the Analytics scan switch.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Security Compliance PowerShell Insider Risk Management enable analytics Scan your tenant user activity configuration; Graph API insiderRisk analytics policies. Read Analytics and Get started; no operation setting this switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].ui; Governance controls table; What's changing",
+      "type": "admin-path",
+      "claim": "The printed Microsoft Purview portal policy-wizard path reaches Get alerts only for activity that includes priority content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "On the Policy template page, choose a policy category and then select the template for the new policy. ... Choose Get alerts for all activity or Get alerts only for activity that includes priority content.",
+      "severity": "minor",
+      "fix": "Replace controls[1].ui.path and its rendered copy with \"Insider Risk Management > Policies > Create policy > Policy template > policy category > template > Users and groups > Include all users and groups > Content to prioritize > I want to prioritize content > Scoring > Get alerts only for activity that includes priority content\". This includes the user-scope selection required for real-time analytics, as documented at https://learn.microsoft.com/purview/insider-risk-management-configure."
+    },
+    {
+      "n": 20,
+      "where": "controls[1].api; Governance controls table and portal-only paragraph",
+      "type": "absence",
+      "claim": "No documented PowerShell or Graph operation was found that sets the priority-content-only scoring option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: insider risk priority content Graph PowerShell; Microsoft Graph Insider Risk Management policy scoring Get alerts only activity includes priority content API. Read Get started, policies and Defender IRM API integration; no scoring-setting operation found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
+      "where": "What's changing; Risk assessment: Change & support; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The notice requires creating or editing a policy scoped to all users and groups for these predictions.",
+      "status": "supported",
+      "source": "Message Center post MC1059679",
+      "quote": "After Analytics is enabled and insights are populated, admins will be able to see real-time predictions in policies scoped to all users/groups and scored only for priority content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice tells administrators to select priority content types on Content to prioritize.",
+      "status": "supported",
+      "source": "Message Center post MC1059679",
+      "quote": "When you get to Content to prioritize in the policy wizard, select the priority content types you want to prioritize:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice tells administrators to select items for each applicable priority content type.",
+      "status": "supported",
+      "source": "Message Center post MC1059679",
+      "quote": "Select the items for each priority content type as applicable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Cost and licensing",
+      "type": "record",
+      "claim": "The notice says to edit the policy again 1-2 days after saving it to see the insights.",
+      "status": "supported",
+      "source": "Message Center post MC1059679",
+      "quote": "1-2 days after the policy is saved, edit the policy again and navigate to the indicator thresholds page",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice locates per-indicator priority-content insights under Choose your own thresholds on the indicator thresholds page.",
+      "status": "supported",
+      "source": "Message Center post MC1059679",
+      "quote": "navigate to the indicator thresholds page where insights on user activity containing the scoped priority content for each indicator will be visible under Choose your own thresholds:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Open questions",
+      "type": "availability",
+      "claim": "Microsoft Learn labels the underlying real-time analytics experience preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "Use real-time analytics (preview) to get a guided, data-driven threshold configuration experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The custom-threshold experience displays a gauge of scoped users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "The gauge shows the approximate number of scoped users whose activities from the previous 10 days exceeded the lowest daily thresholds for at least one of the selected built-in indicators for the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The custom-threshold experience includes a top-five indicator list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "You also see a gauge, a list of the top five indicators, and insights for each indicator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The custom-threshold experience displays insights for each indicator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "Insights for each indicator are displayed for the set of threshold settings for that indicator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The real-time analytics guidance uses the previous 10 days of user activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "Select this option if you want Insider Risk Management to provide indicator threshold recommendations based on the previous 10 days of user activity in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn's real-time analytics section does not specifically describe priority-content policies.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: priority content in Configure policy indicators. Read its complete Use real-time analytics recommendations to set thresholds section, including prerequisites; that section does not describe priority-content policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
       "where": "What's changing; Open questions",
       "type": "record",
       "claim": "The supplied notice was last updated on 10 August 2026.",
@@ -256,7 +377,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 33,
       "where": "What's changing; Scope",
       "type": "record",
       "claim": "The notice gives late June 2025 as the Worldwide rollout start.",
@@ -267,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 34,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice expected Worldwide rollout completion by late August 2025.",
+      "claim": "The notice gives late August 2025 as the expected Worldwide completion window.",
       "status": "supported",
       "source": "Message Center post MC1059679",
       "quote": "expect to complete by late August 2025 (previously late July).",
@@ -278,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Scope; Governance guidance: After rollout; changes",
+      "n": 35,
+      "where": "What's changing; Scope; Governance guidance: After rollout",
       "type": "record",
-      "claim": "The notice targets mid-December 2026 for the GCC, GCC High and DoD rollout start.",
+      "claim": "The notice schedules the GCC, GCC High and DoD rollout to begin mid-December 2026.",
       "status": "supported",
       "source": "Message Center post MC1059679",
       "quote": "General Availability (GCC, GCCHigh, DoD): We will begin rolling out mid-December 2026",
@@ -289,21 +410,21 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 36,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice expects GCC, GCC High and DoD rollout completion by end of December 2026.",
+      "claim": "The notice expects GCC, GCC High and DoD rollout completion by the end of December 2026.",
       "status": "supported",
       "source": "Message Center post MC1059679",
-      "quote": "expect to complete by end of December 2026.",
+      "quote": "General Availability (GCC, GCCHigh, DoD): We will begin rolling out mid-December 2026 and expect to complete by end of December 2026.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 37,
       "where": "What's changing",
       "type": "record",
-      "claim": "The supplied notice sets no act-by date.",
+      "claim": "The supplied notice has no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1059679",
       "quote": "Act by: none",
@@ -311,32 +432,54 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "summary; Why it matters",
+      "n": 38,
+      "where": "summary",
       "type": "record",
-      "claim": "The capability is available by default for admins to configure, without a required preparatory action.",
+      "claim": "Microsoft requires no administrator action before the automatic rollout.",
       "status": "supported",
       "source": "Message Center post MC1059679",
-      "quote": "This rollout will happen automatically by the specified date with no admin action required before the rollout. ... This change will be available by default for admins to configure.",
+      "quote": "This rollout will happen automatically by the specified date with no admin action required before the rollout.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Why it matters; Governance controls",
+      "n": 39,
+      "where": "Why it matters",
+      "type": "record",
+      "claim": "The feature is available by default for administrators to configure.",
+      "status": "supported",
+      "source": "Message Center post MC1059679",
+      "quote": "This change will be available by default for admins to configure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The estimates support threshold configuration before policies are activated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "This feature helps you configure the appropriate thresholds for each indicator to achieve the highest level of alert effectiveness before activating your policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].scope; Why it matters; Governance controls",
       "type": "applicability",
-      "claim": "Analytics scans potential insider-risk activity across the organisation rather than only the policy's priority content.",
+      "claim": "The Analytics scan setting operates across the organization rather than within one policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
-      "quote": "Microsoft Purview Insider Risk Management analytics enables you to evaluate potential insider risks in your organization without configuring any insider risk policies.",
+      "quote": "Selecting Run scan turns on analytics scanning for your organization",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 42,
       "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Analytics scans include Microsoft 365 audit logs.",
+      "claim": "Analytics scans Microsoft 365 audit logs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
       "quote": "Microsoft 365 audit logs: Included in all scans, this primary source helps you identify most of the potentially risky activities.",
@@ -344,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 43,
       "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Analytics scans include Exchange Online activity.",
+      "claim": "Analytics scans Exchange Online activity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
       "quote": "Exchange Online: Included in all scans, Exchange Online activity helps you identify activities where data in attachments are emailed to external contacts or services.",
@@ -355,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 44,
       "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Analytics scans include Microsoft Entra ID history.",
+      "claim": "Analytics scans Microsoft Entra ID history.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
       "quote": "Microsoft Entra ID: Included in all scans, Microsoft Entra history helps you identify risky activities associated with users with deleted user accounts.",
@@ -366,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 45,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Analytics uses the Microsoft 365 HR data connector if configured.",
+      "claim": "Analytics uses Microsoft 365 HR data connector events if that connector is configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
       "quote": "Microsoft 365 HR data connector: If configured, HR connector events help you identify risky activities associated with users that have resignation or upcoming termination dates.",
@@ -377,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 46,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Analytics scan results return aggregated and anonymised activity.",
+      "claim": "Analytics scan results and insights are aggregated and anonymized.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
       "quote": "Scanned results and insights are returned as aggregated and anonymized user activity.",
@@ -388,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 47,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Reviewers cannot identify individual usernames from those analytics scan results.",
+      "claim": "Reviewers cannot identify individual usernames from those anonymized analytics scan results.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
       "quote": "Reviewers can't identify individual usernames.",
@@ -399,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 48,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The gauge counts users exceeding the lowest daily thresholds.",
+      "claim": "The gauge counts users whose activities exceeded the lowest daily thresholds for at least one selected built-in indicator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "The gauge shows the approximate number of scoped users whose activities from the previous 10 days exceeded the lowest daily thresholds for at least one of the selected built-in indicators for the policy.",
@@ -410,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 49,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Per-indicator insights show counts of users exceeding that indicator's low thresholds.",
+      "claim": "Per-indicator insights show approximate user counts exceeding that indicator's low thresholds rather than named users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "The insight shows the approximate number of users whose activities from the previous 10 days exceeded the specified low thresholds for the indicator.",
@@ -421,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Security & identity; Scope; controls[0].note",
+      "n": 50,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls table",
       "type": "role",
-      "claim": "Membership of Insider Risk Management permits enabling Analytics.",
+      "claim": "Membership in the Insider Risk Management role group permits enabling Analytics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
       "quote": "To enable insider risk analytics, you must be a member of the Insider Risk Management, Insider Risk Management Admins, or Microsoft 365 Global admin role group.",
@@ -432,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Security & identity; Scope; controls[0].note",
+      "n": 51,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls table",
       "type": "role",
-      "claim": "Membership of Insider Risk Management Admins permits enabling Analytics.",
+      "claim": "Membership in the Insider Risk Management Admins role group permits enabling Analytics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
       "quote": "To enable insider risk analytics, you must be a member of the Insider Risk Management, Insider Risk Management Admins, or Microsoft 365 Global admin role group.",
@@ -443,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Security & identity; Scope; controls[0].note",
+      "n": 52,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls table",
       "type": "role",
-      "claim": "The Microsoft 365 Global admin role group is another documented way to enable Analytics.",
+      "claim": "The Microsoft 365 Global admin role group is another documented role group permitted to enable Analytics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
       "quote": "To enable insider risk analytics, you must be a member of the Insider Risk Management, Insider Risk Management Admins, or Microsoft 365 Global admin role group.",
@@ -454,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 53,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "An unrestricted administrator is required to access analytics insights.",
+      "claim": "Learn requires an unrestricted administrator to access analytics insights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
       "quote": "You must be an unrestricted administrator to access analytics insights.",
@@ -465,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Autonomy & actions; Why it matters",
+      "n": 54,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Manually adjusting an indicator threshold updates its insight in real time before policy activation.",
+      "claim": "Manually adjusting an indicator threshold updates its insight in real time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "If you select the Choose your own thresholds option and manually adjust a threshold setting for a specific indicator, the insight for the indicator updates in real time.",
@@ -476,21 +619,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Change & support; Scope; Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "Real-time analytics requires the Include all users and groups policy scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-      "quote": "To take advantage of real-time analytics (preview) for indicator threshold settings, you must scope your policy to Include all users and groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
+      "n": 55,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The View impact graph is unavailable for Include specific users.",
+      "claim": "The View impact graph is unavailable when Include specific users is selected and requires Include all users and groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "This graph isn't available if you select the Include specific users option when you create the policy. You must select the Include all users and groups option.",
@@ -498,7 +630,7 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 56,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Recommended thresholds are not provided for custom indicators.",
@@ -509,7 +641,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 57,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Recommended thresholds are not provided for variants of built-in indicators.",
@@ -520,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 58,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Communication Compliance indicators do not support real-time analytics for indicator thresholds.",
+      "claim": "Real-time threshold analytics is unavailable for Communication Compliance indicators.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "At this time, real-time analytics for indicator threshold settings aren't available for the Communication Compliance indicators.",
@@ -531,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Risk assessment: Change & support; controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "Disabling Analytics removes real-time analytics from policy threshold settings.",
+      "n": 59,
+      "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning Analytics off removes real-time analytics from policy threshold configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
       "quote": "When you disable analytics: ... You can't see real-time analytics when you customize indicator threshold settings for your policies.",
@@ -542,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 60,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Cumulative exfiltration activity receives a risk score regardless of prioritised content.",
+      "claim": "Cumulative exfiltration activity receives a risk score regardless of whether it contains priority content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
       "quote": "Cumulative exfiltration activity always receives a risk score, regardless of whether or not it contains prioritized content.",
@@ -553,21 +685,10 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Insider Risk Management is included in the listed Microsoft 365 E5/A5/G5, Purview Suite variants, Defender + Purview Suite FLW and E5/A5/F5/G5 Insider Risk Management plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management | ... | Insider Risk Management | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
+      "n": 61,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Analytics enablement prerequisites name admin roles without a separate Analytics licence or meter.",
+      "claim": "The Analytics enablement prerequisites name administrator roles rather than a separate licence or meter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
       "quote": "To enable insider risk analytics, you must be a member of the Insider Risk Management, Insider Risk Management Admins, or Microsoft 365 Global admin role group.",
@@ -575,7 +696,7 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 62,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Some Insider Risk Management indicators require pay-as-you-go billing.",
@@ -586,21 +707,10 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "No separate licence, price or meter specifically for policy tuning analysis is published in the documentation checked.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: insider risk management policy tuning real time analytics pricing license meter. Read the Purview service description's IRM section, Get started billing section, Analytics page and policy-indicators page; none assigns tuning analysis a separate licence, price or meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Cost and licensing; Scope; Governance guidance: At rollout",
+      "n": 63,
+      "where": "Scope: Prerequisites; Governance guidance: At rollout; Cost and licensing",
       "type": "behaviour",
-      "claim": "Insights and recommendations can take 24 to 48 hours after Analytics is enabled.",
+      "claim": "Insights and recommendations can take 24 to 48 hours to appear after enabling Analytics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "After you enable analytics, it can take 24 to 48 hours for insights and recommendations to appear.",
@@ -608,63 +718,19 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Scope: Prerequisites; controls[1].note",
+      "n": 64,
+      "where": "controls[1].note; Scope: Prerequisites; Governance controls table",
       "type": "applicability",
       "claim": "Priority content selection is supported by Data leaks, Data leaks by priority users, Data leaks by risky users, Data theft by departing users and Risky AI usage templates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
-      "quote": "The following policy templates support priority content selection: Data leaks; Data leaks by priority users; Data leaks by risky users; Data theft by departing users; Risky AI usage",
+      "quote": "The following policy templates support priority content selection:\n- Data leaks\n- Data leaks by priority users\n- Data leaks by risky users\n- Data theft by departing users\n- Risky AI usage",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Settings > Insider Risk Management > Insider risk settings > Analytics reaches the Analytics settings page in the Microsoft Purview portal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
-      "quote": "Select Settings in the upper-right corner of the page. ... Select Insider Risk Management to go to the Insider Risk Management settings. ... Under Insider risk settings, select Analytics, and then turn off the setting.",
-      "severity": "minor",
-      "fix": "Extend controls[0].ui.path and its rendered copy to \"Settings > Insider Risk Management > Insider risk settings > Analytics > Scan your tenant's user activity to identify potential insider risks\". The switch label is documented at https://learn.microsoft.com/purview/insider-risk-management-configure#step-3-optional-enable-and-view-insider-risk-analytics-insights, already cited."
-    },
-    {
-      "n": 56,
-      "where": "controls[0].api; Governance controls: automation gap",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no PowerShell or Graph call to change the Analytics setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: insider risk management Analytics priority content scoring PowerShell Set-InsiderRiskPolicy Microsoft Graph analytics enabled; site:learn.microsoft.com/powershell \"insider\" \"analytics\". Read Analytics and Get started; no matching setting command or endpoint was returned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The printed policy-wizard path reaches Get alerts only for activity that includes priority content in the Microsoft Purview portal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-      "quote": "On the Policy template page, choose a policy category and then select the template for the new policy. ... Scoring: ... Choose Get alerts for all activity or Get alerts only for activity that includes priority content.",
-      "severity": "minor",
-      "fix": "Replace controls[1].ui.path and its rendered copy with \"Insider Risk Management > Policies > Create policy > Policy template > policy category > template > Users and groups > Include all users and groups > Content to prioritize > I want to prioritize content > Scoring > Get alerts only for activity that includes priority content\". This includes the user-scope selection required for real-time analytics, as documented at https://learn.microsoft.com/purview/insider-risk-management-configure."
-    },
-    {
-      "n": 58,
-      "where": "controls[1].api; Governance controls: automation gap",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no PowerShell or Graph call for the priority-content scoring option.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/graph \"insider\" \"priority content\"; site:learn.microsoft.com/powershell \"priority content\" \"scoring\"; insider risk management Analytics priority content scoring PowerShell. Read Get started and policy management; no matching automation was returned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Governance controls: reports path",
+      "n": 65,
+      "where": "Governance controls: final paragraph",
       "type": "admin-path",
       "claim": "Analytics also provides reports under Insider Risk Management > Reports > Analytics.",
       "status": "supported",
@@ -674,30 +740,8 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "front matter: clouds; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "front matter: platforms; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Web\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[1].scope; Governance controls",
+      "n": 66,
+      "where": "controls[1].scope; Governance controls: final paragraph",
       "type": "applicability",
       "claim": "The priority-content scoring choice is configured per policy.",
       "status": "supported",
@@ -708,7 +752,7 @@
     }
   ],
   "precheck": {
-    "at": "2026-12-21T04:00:50.201Z",
+    "at": "2026-12-28T14:49:23.825Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -814,6 +858,12 @@
     },
     {
       "date": "2026-12-06",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"
