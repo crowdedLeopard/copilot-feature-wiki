@@ -112,15 +112,17 @@ changes:
     note: "Status now Launched; added Learn's statements that the protection is on by default, that a custom list holds 1 to 250 extensions, and that self-chats are excluded."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-28"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 62
+  claims: 66
+  confirmed: 65
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -229,10 +231,10 @@ cost: Low. The only cost the sources show is administrator time to decide and ma
 impact: Low. Microsoft's notice says the user experience does not change; administrators who choose to customise the list, and users affected by their changes, are the people who notice.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: custom list row / admin-path: The custom list is under Teams admin center > Messaging > Messaging settings > Messaging safety > file extensions list. | Found: In the left navigation, go to Messaging > Messaging settings. Under Messaging safety, turn the Weaponizable file protection toggle On (if it isn't already). In the file extensions list, do the following: | Fix: Finish the add route as 'Messaging > Messaging settings > Messaging safety > file extensions list > Add'; retain the note explaining Delete for removals. The cited Learn page gives these steps. | Source: https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams
-- [supported, minor] Governance controls: Security detections report path / admin-path: The Security detections report is under Teams admin center > Analytics & reports > Protection reports. | Found: In the left navigation of the Teams admin center, go to Analytics & reports > Protection reports. On the View reports tab, under Report, select Security detections. | Fix: Replace the parenthetical route with 'Analytics & reports > Protection reports > View reports > Report > Security detections', as documented at https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report. | Source: https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report
-- [contradicted, minor] Governance guidance: After rollout / consistency: The governance checklist asks readers to run a report that is not represented in the controls table. | Found: Checklist: 'Run the Security detections report in the Teams admin center to see weaponizable file detections after a change.' The table contains only custom list, reset, protection on/off and different user/group lists. | Fix: Remove the 'Run the Security detections report in the Teams admin center to see weaponizable file detections after a change' checklist bullet. Keep the separately documented report reference in Governance controls; do not add a control row.
+- [supported, minor] controls[0].ui; Governance controls: custom list row / admin-path: The custom list is at Teams admin center > Messaging > Messaging settings > Messaging safety > file extensions list. | Found: In the file extensions list, do the following: ... To add a file extension, select Add. In the Add extensions pane, search for or enter the file extensions that you want to add, and then select Add. | Fix: Finish the add route as 'Messaging > Messaging settings > Messaging safety > file extensions list > Add', retaining the existing note about Delete for removals. The cited Learn page gives these steps. | Source: https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams
+- [supported, minor] Governance controls: Security detections report path / admin-path: The Security detections report is under Teams admin center > Analytics & reports > Protection reports. | Found: In the left navigation of the Teams admin center, go to Analytics & reports > Protection reports. ... On the View reports tab, under Report, select Security detections. | Fix: Replace the parenthetical route with 'Analytics & reports > Protection reports > View reports > Report > Security detections', as documented at https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report. | Source: https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The governance checklist asks readers to run a report that is not represented in the controls table. | Found: Checklist: 'Run the Security detections report in the Teams admin center to see weaponizable file detections after a change.' The table contains only custom list, reset, protection on/off and different user/group lists. | Fix: Remove the checklist bullet 'Run the Security detections report in the Teams admin center to see weaponizable file detections after a change.' Keep the separately documented report reference in Governance controls; do not add a control row.
 -->

@@ -141,14 +141,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 132 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 127 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 129 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-26"
+  date: "2026-12-28"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 127
-  confirmed: 127
+  claims: 129
+  confirmed: 129
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -238,8 +240,10 @@ Admin actions are recorded in the Purview audit log (for example BlockedAgent an
 - Preview TCM applyOnce documents automation for User access, Agent and plugin access and Sharing; the useraccess schema documents everyone and noOne, not specific users or groups.
 - Does Microsoft publish a Copilot Credits rate specific to declarative agents? This page defers to Microsoft's billing rates page.
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: distribution versus source permissions / applicability: Access to connector source content depends on content permissions rather than agent distribution settings. | Found: If the attribute doesn't appear in the search results, it might be because: ... You don't have the required permissions to access the content. | Fix: Add https://learn.microsoft.com/plugins/agent-builder-add-knowledge to sources for the connector-content permissions statement. | Source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
+- [supported, minor] controls[1].note / availability: TCM is available only in the global service. | Found: TCM is available only in the global service, not in national clouds. | Fix: After 'TCM is global service only', add: 'The remediation/applyOnce support page says this; the Create configurationMonitor API availability table instead also marks US Government L4 and L5 as supported.' Both pages are already cited: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources and https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. | Source: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources
+- [supported, minor] Cost and licensing; Open questions / cost: The page directs readers to Microsoft's Copilot Studio billing rates page for 'per-credit rates'. | Found: Copilot Credits billing rates ... Classic answer | 1 Copilot Credit ... Generative answer | 2 Copilot Credits ... Agent action | 5 Copilot Credits | Fix: Replace 'Per-credit rates are on Microsoft's Copilot Studio billing rates page, not on this page.' with 'Copilot Credit consumption rates by capability are on Microsoft's Copilot Studio billing rates page.' The cited table gives credits consumed per capability, not a currency price per credit. | Source: https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management
+- [supported, minor] Governance controls: distribution versus source permissions / applicability: Connector source-content access depends on content permissions rather than agent distribution settings. | Found: If the attribute doesn't appear in the search results, it might be because: ... You don't have the required permissions to access the content. | Fix: Add https://learn.microsoft.com/plugins/agent-builder-add-knowledge to sources for the connector-content permissions statement. | Source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
 -->

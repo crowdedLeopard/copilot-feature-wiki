@@ -110,15 +110,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-26"
+  date: "2026-12-28"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -220,8 +222,8 @@ cost: Low. The only cost the sources show is admin time to review access and bri
 impact: Medium. Only people with company-level Copilot Dashboard access see the export option: senior leaders, admin-assigned users, delegates, analysts and Global Administrators. Managers with team-level views do not.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: At rollout, first bullet / applicability: An Off policy for everyone or selected groups can hold the export feature back, with the analyst exception explained later on the page. | Found: When off, leaders and managers can't export user-level data ... Since analysts already have access to user-level data through advanced analysis experiences, the above-mentioned setting is always on for the analyst role and can't be changed. | Fix: Append to the first At rollout bullet: 'The User-level export and insights setting remains on for the analyst role and cannot be changed.' This repeats the existing Governance controls qualification where readers act on the Off-policy advice. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics
+- [supported, minor] summary; Governance guidance: At rollout, first bullet / applicability: An Off policy for everyone or selected groups can hold back export access, subject to the analyst exception explained later. | Found: When off, leaders and managers can't export user-level data ... Since analysts already have access to user-level data through advanced analysis experiences, the above-mentioned setting is always on for the analyst role and can't be changed. | Fix: Append to the first At rollout bullet: 'The User-level export and insights setting remains on for the analyst role and cannot be changed.' This repeats the existing Governance controls qualification beside the advice to disable access. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics
 -->

@@ -86,14 +86,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2026-12-28"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 90
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -169,8 +171,8 @@ The overview page publishes no separate price or meter for Cloud Policy. A featu
 - When will the advanced health reporting for Cloud Policy that Microsoft says it plans arrive? No date is published.
 - How should an administrator script the code previews setting? The TCM Copilot resources page lists no resource for it.
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary / behaviour: Administrators can identify who changed a Cloud Policy configuration. | Found: The audit records for events related to the Cloud Policy service extend the Common schema as follows: ... The UPN (User Principal Name) of the user who performed the action | Fix: Add https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-schema to sources: its Cloud Policy service schema inherits the Common schema's UserId field, which identifies the actor. | Source: https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-schema
+- [supported, minor] summary / behaviour: Administrators can identify who changed a Cloud Policy configuration. | Found: The audit records for events related to the Cloud Policy service extend the Common schema as follows: ... The UPN (User Principal Name) of the user who performed the action | Fix: Add https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-schema to sources. Its Cloud Policy service schema extends the Common schema, whose UserId is the UPN of the user who performed the action. | Source: https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-schema
 -->

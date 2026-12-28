@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Microsoft Purview role groups: who can run which compliance and data governance tasks?",
   "status": "verified-with-gaps",
-  "date": "2026-12-25",
+  "date": "2026-12-28",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,197 +15,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 88,
-    "confirmed": 88,
+    "claims": 98,
+    "confirmed": 98,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The documented permissions, commands, licensing prerequisites and assignment limits are supported. Three table paths abbreviate the custom role group wizard; the prose already supplies the full routes. All cited Microsoft pages were accessible in this check, so the earlier fetch failures do not establish broken links.",
+  "summary": "The page's permissions, licensing, assignment limits and audit coverage are supported by current Microsoft documentation, including the changed audit activities page. Three table paths omit intermediate custom-group wizard pages; the full routes already appear in the prose.",
   "claims": [
     {
       "n": 1,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "Members are added through Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users or Choose groups.",
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "A Microsoft Purview role group is a set of roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "On Edit members of the role group, select Choose users or Choose groups.",
-      "severity": "minor",
-      "fix": "Keep the printed route for built-in groups. For custom groups, also give: Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Name the role group > Edit roles of the role group > Edit members of the role group > Choose users or Choose groups. This is already documented in the prose."
+      "quote": "A role group is a set of roles that enable users to do their jobs across compliance and governance solutions in the Microsoft Purview portal.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 2,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member <mailbox-user-mail-user-or-mail-enabled-security-group> adds a permitted member to the selected role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "The Identity parameter specifies the role group to add a member to. If the role group name contains spaces, enclose the name in quotation marks (\").",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Organization Management membership is edited through Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > Organization Management > Edit > Edit members of the role group > Choose users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group you want to add users to. Select Edit on the control bar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"Organization Management\" -Member <user> adds the user to Organization Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "Roles for a new custom group are chosen through Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > Create role group > Name the role group > Add roles to the role group > Choose roles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "On Role groups for Microsoft Purview solutions, select Create role group. On Name the role group, enter a name for the custom role group in the Name field. On Add roles to the role group, select Choose roles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "controls[2].api",
-      "type": "command",
-      "claim": "New-RoleGroup -Name \"<role-group-name>\" -Roles \"<role>\" creates a custom role group holding the specified role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-rolegroup",
-      "quote": "The Roles parameter specifies the management roles to assign to the role group when it's created. If a role name contains spaces, enclose the name in quotation marks (\").",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "controls[3].ui",
-      "type": "admin-path",
-      "claim": "Assignment expiration is edited through Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > user or group > Edit expiration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "To change the expiration for the selected users or groups, select any of the currently assigned user or groups and select Edit expiration.",
-      "severity": "minor",
-      "fix": "Keep the printed route for built-in groups. For custom groups, also give: Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Name the role group > Edit roles of the role group > Edit members of the role group > user or group > Edit expiration. This is already documented in the prose."
-    },
-    {
-      "n": 8,
-      "where": "controls[4].ui",
-      "type": "admin-path",
-      "claim": "Administrative units are assigned through Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > user or group > Assign admin units.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "To update the administrative units for users or groups, select any of the currently assigned user or groups and select Assign admin units.",
-      "severity": "minor",
-      "fix": "Keep the printed route for built-in groups. For custom groups, also give: Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Name the role group > Edit roles of the role group > Edit members of the role group > user or group > Assign admin units. This is already documented in the prose."
-    },
-    {
-      "n": 9,
-      "where": "controls[3].api; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented a PowerShell or API operation that sets the expiry date on a Purview role group assignment.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview role group assignment expiration PowerShell API Add-RoleGroupMember expiration date. Opened Purview permissions and Add-RoleGroupMember, New-RoleGroup and Set-RoleGroup references; none documents an assignment-expiration operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "controls[4].api; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented a PowerShell or API operation that sets administrative-unit scoping on a Purview role group assignment.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview role group member administrative unit PowerShell API Set-RoleGroupMember AdministrativeUnits. Opened Purview administrative units, permissions and role-group cmdlet references; results about Entra unit membership do not set Purview assignment scope.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "controls[5].ui and controls[5].api; Risks and limits",
-      "type": "absence",
-      "claim": "There is no documented just-in-time activation control for direct user assignments to a Purview role group.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview role groups direct user assignments just in time PIM activation. Opened Purview permissions and the PIM walkthrough; permissions explicitly says direct user assignments cannot manage just-in-time activations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "The Add-RoleGroupMember reference permits mailbox users, mail users and mail-enabled security groups in the cloud, and lists plain security groups for on-premises Exchange only.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Mailbox users; Mail users; Mail-enabled security groups; Security groups (on-premises Exchange only)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "Governance controls: PowerShell permissions",
-      "type": "role",
-      "claim": "A user outside a role group's ManagedBy property needs Organization Management membership or Role Management to use -BypassSecurityGroupManagerCheck.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Role groups: You need to be a member of the Organization Management role group or have the Role Management role assigned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "Governance controls: WhatIf",
-      "type": "command",
-      "claim": "The WhatIf switch on Add-RoleGroupMember does not work in Security & Compliance PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "The WhatIf switch doesn't work in Security & Compliance PowerShell.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "Governance controls: WhatIf",
-      "type": "command",
-      "claim": "The WhatIf switch on New-RoleGroup does not work in Security & Compliance PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-rolegroup",
-      "quote": "The WhatIf switch doesn't work in Security & Compliance PowerShell.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "Governance controls: PowerShell module and conflicting guidance",
-      "type": "command",
-      "claim": "Microsoft's PIM walkthrough documents Add-RoleGroupMember in Security & Compliance PowerShell with a Microsoft Entra security group, conflicting with the member-type restriction in the cmdlet reference.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/pim-in-mdo-configure",
-      "quote": "Connect to Security & Compliance PowerShell and run the following command to add the Azure security group as a member of the role group, which grants the group's members the permissions assigned to that role group:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "summary; What it is",
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "A Purview role group is a named set of roles whose members receive the permissions granted by its roles.",
+      "claim": "Adding someone to a role group gives them the permissions of its assigned roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
       "quote": "When you add a member to a role group, the member is given the effective permissions provided by the management roles assigned to the role group.",
@@ -213,10 +48,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 3,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "A role grants permission to perform a set of tasks.",
+      "claim": "A role grants permission for a set of tasks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "A role grants permissions to perform a set of tasks.",
@@ -224,7 +59,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 4,
       "where": "What it is",
       "type": "role",
       "claim": "Case Management lets users work with eDiscovery cases.",
@@ -235,10 +70,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 5,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "The Microsoft Purview portal uses role-based access control.",
+      "claim": "The Microsoft Purview portal uses RBAC.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "The Microsoft Purview portal uses the role-based access control (RBAC) permissions model.",
@@ -246,7 +81,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 6,
       "where": "What it is",
       "type": "behaviour",
       "claim": "Most Microsoft 365 services use RBAC.",
@@ -257,10 +92,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 7,
       "where": "What it is: Built-in role groups",
       "type": "behaviour",
-      "claim": "The portal includes default role groups for the tasks and functions of each compliance and governance solution.",
+      "claim": "The portal includes default role groups for compliance and governance solution tasks and functions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "The Microsoft Purview portal includes default role groups for tasks and functions for each compliance and governance solution that you need to assign people to.",
@@ -268,18 +103,18 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 8,
       "where": "What it is: Built-in role groups",
       "type": "role",
-      "claim": "Insider Risk Management is a default role group providing insider risk management permissions.",
+      "claim": "Insider Risk Management is a built-in role group combining insider risk permissions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "By adding users to the Insider Risk Management role group, designated administrators, analysts, investigators, and auditors get the necessary insider risk management permissions in a single group.",
+      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
+      "quote": "This role group contains all the insider risk management permission roles.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
+      "n": 9,
       "where": "What it is: Built-in role groups",
       "type": "behaviour",
       "claim": "Microsoft generally advises adding individual users to default role groups as needed.",
@@ -290,21 +125,32 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 10,
       "where": "What it is: Built-in role groups",
       "type": "behaviour",
-      "claim": "The cited roles reference lists the default role groups and their default roles.",
+      "claim": "The linked roles reference lists default role groups and their assigned roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "The table in this section lists the default role groups that are available in the Microsoft Defender portal and the Microsoft Purview portals, and the roles that are assigned to the role groups by default.",
+      "quote": "Role group | Description | Default roles assigned",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 11,
       "where": "What it is: Custom role groups",
       "type": "behaviour",
-      "claim": "An administrator can create a custom role group and choose its roles.",
+      "claim": "An administrator can create a named custom role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "On Name the role group, enter a name for the custom role group in the Name field.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What it is: Custom role groups",
+      "type": "behaviour",
+      "claim": "A custom role group's roles can be chosen during creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "On Add roles to the role group, select Choose roles.",
@@ -312,10 +158,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 13,
       "where": "What it is: Custom role groups",
       "type": "behaviour",
-      "claim": "An administrator can choose users or groups as members when creating a custom role group.",
+      "claim": "A custom role group's members can be chosen during creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "On Add members to the role group, select Choose users (or Choose groups if applicable).",
@@ -323,10 +169,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 14,
       "where": "What it is: Custom role groups",
       "type": "behaviour",
-      "claim": "An administrator can later change a custom role group's description.",
+      "claim": "A custom role group's description can be changed later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "On Name the role group, update the description for the custom role group in the Description field.",
@@ -334,10 +180,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 15,
       "where": "What it is: Custom role groups",
       "type": "behaviour",
-      "claim": "An administrator can later change a custom role group's roles.",
+      "claim": "A custom role group's roles can be changed later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "On Edit roles of the role group, select Choose roles to add roles to update the roles assigned to the role group.",
@@ -345,10 +191,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 16,
       "where": "What it is: Custom role groups",
       "type": "behaviour",
-      "claim": "An administrator can later change a custom role group's members.",
+      "claim": "A custom role group's members can be changed later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "You can also select any of the currently assigned users and groups and select Remove members to remove the users or groups from the role group.",
@@ -356,10 +202,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[2].note; What it is: Custom role groups",
+      "n": 17,
+      "where": "What it is: Custom role groups; controls[2].note",
       "type": "behaviour",
-      "claim": "The Purview portal does not let administrators rename a custom role group after creation.",
+      "claim": "The Purview portal cannot change a custom role group's name after creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "You can't change the name of the custom role group.",
@@ -367,21 +213,43 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 18,
       "where": "What it is: Custom role groups",
       "type": "command",
-      "claim": "Set-RoleGroup separately documents a Name parameter available in Security & Compliance PowerShell.",
+      "claim": "Set-RoleGroup separately documents a Name parameter for Security & Compliance PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-rolegroup",
-      "quote": "The Name parameter specifies the name of the role group. The name can contain up to 64 characters. If the name contains spaces, enclose the name in quotation marks (\").",
+      "quote": "Applicable: Exchange Server 2010, Exchange Server 2013, Exchange Server 2016, Exchange Server 2019, Exchange Server SE, Exchange Online, Security & Compliance, Built-in security add-on for on-premises mailboxes\n\nThe Name parameter specifies the name of the role group.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[0].note; What it is: Members",
+      "n": 19,
+      "where": "summary; What it is: Members",
+      "type": "behaviour",
+      "claim": "Users can be members of Purview role groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "On Edit members of the role group, select Choose users or Choose groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "summary; What it is: Members",
+      "type": "behaviour",
+      "claim": "Security groups can be members of Purview role groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "you can assign Microsoft Entra security groups to Microsoft Purview role groups in the Microsoft Purview portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What it is: Members; controls[0].note",
       "type": "availability",
-      "claim": "The Purview portal supports security groups as role group members only in Microsoft 365 commercial cloud organizations.",
+      "claim": "Portal security-group membership is supported only in Microsoft 365 commercial cloud organizations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "Security groups are supported only in Microsoft 365 commercial cloud organizations.",
@@ -389,21 +257,21 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "summary; What it is: Assignment options",
+      "n": 22,
+      "where": "summary; What it is: Assignment options; Why it matters",
       "type": "behaviour",
-      "claim": "Supported role group assignments to users or security groups can carry an expiry date.",
+      "claim": "Assignment expiry is an optional per-assignment setting, subject to the eDiscovery exceptions listed later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "If the selected users or groups need temporary access, select the users or groups and select Edit expiration.",
+      "quote": "Automatic expiring permissions are optional and are configured on a per-user assignment basis.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "summary; What it is: Assignment options",
+      "n": 23,
+      "where": "summary; What it is: Assignment options; controls[4].note",
       "type": "behaviour",
-      "claim": "A role group member's access can be scoped to one or more administrative units in supported solutions.",
+      "claim": "Role group members can be scoped to administrative units in solutions supporting administrative units.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-admin-units",
       "quote": "Microsoft Purview integrates with administrative units by enabling you to assign role group members to specific units. Microsoft Purview solutions that support administrative units restrict visibility and management permissions to members of the assigned unit.",
@@ -411,54 +279,54 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "What it is: Assignment options; Governance controls",
+      "n": 24,
+      "where": "What it is: Assignment options",
       "type": "behaviour",
-      "claim": "Administrative units subdivide the directory and are created in Microsoft Entra ID.",
+      "claim": "Administrative units are subdivisions of the directory defined in Microsoft Entra ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-admin-units",
-      "quote": "You can create, delete, and edit administrative units in Microsoft Entra, and manage the users or groups that are members of each unit.",
+      "quote": "By using administrative units in Microsoft Entra ID, you can subdivide your organization into smaller units and restrict administrative permissions to specific parts of your Microsoft Entra organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Governance controls: administrative unit membership",
-      "type": "behaviour",
-      "claim": "Administrative units' user and group membership is managed in Entra rather than Purview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-admin-units",
-      "quote": "You can only view user and group membership of an administrative unit from the Microsoft Entra ID portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[1].note; What it is: Who manages them",
+      "n": 25,
+      "where": "What it is: Who manages them; controls[0].note; Governance controls",
       "type": "role",
-      "claim": "Viewing role groups requires Global Administrator or Role Management.",
+      "claim": "Role Management permits viewing role groups and is required for the documented portal management procedures.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "To view Role groups in the Roles and scopes area in the Microsoft Purview portal, users need to be a global administrator or need to be assigned the Role Management role",
+      "quote": "Sign in to the Microsoft Purview portal by using credentials for an admin account assigned the Role management role.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "What it is: Who manages them",
+      "n": 26,
+      "where": "What it is: Who manages them; Risks and limits: Organization Management",
       "type": "role",
-      "claim": "Role Management holders and Global Administrators can create and change role groups.",
+      "claim": "Role Management permits creating and modifying role groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "The Role Management role allows users to view, create, and modify role groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What it is: Who manages them; controls[1].note",
+      "type": "role",
+      "claim": "Global Administrators can view and manage role groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "The Role Management role also allows you to view, create, and modify role groups. Global admins are automatically added as members of this role group",
+      "quote": "Global admins are automatically added as members of this role group",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "What it is: Who manages them",
+      "n": 28,
+      "where": "What it is: Who manages them; controls[1]; Risks and limits; What to check",
       "type": "role",
-      "claim": "The permissions overview says Role Management is assigned only to Organization Management.",
+      "claim": "The permissions overview assigns Role Management only to Organization Management, which therefore holds it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "Role Management role (assigned only to the Organization Management role group)",
@@ -466,32 +334,54 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 29,
       "where": "What it is: Who manages them",
       "type": "role",
       "claim": "The roles reference also lists Purview Administrators as a default Role Management assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "| Role Management | Manage role group membership and create or delete custom role groups. | Organization Management Purview Administrators |",
+      "quote": "| **Role Management** | Manage role group membership and create or delete custom role groups. | Organization Management  Purview Administrators |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "What it is: Microsoft Entra roles",
-      "type": "role",
-      "claim": "Roles and scopes shows Entra roles, including Compliance Administrator and Security Reader, mapped to Purview role groups.",
+      "n": 30,
+      "where": "What it is: Entra roles paragraph",
+      "type": "behaviour",
+      "claim": "The Roles and scopes area also displays Microsoft Entra roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "| Entra role | Description | Mapped Purview role groups |",
+      "quote": "The roles that appear in the Microsoft Entra ID section of the Roles and scopes area are Microsoft Entra roles",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "What it is: Microsoft Entra roles; Governance controls",
+      "n": 31,
+      "where": "What it is: Entra roles paragraph",
+      "type": "role",
+      "claim": "Compliance Administrator is an Entra role mapped to a Purview role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "| **Compliance Administrator** | Help your organization stay compliant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What it is: Entra roles paragraph",
+      "type": "role",
+      "claim": "Security Reader is an Entra role mapped to a Purview role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "| **Security Reader** | View and investigate active threats",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What it is: Entra roles paragraph; Governance controls",
       "type": "behaviour",
-      "claim": "Members of the Entra roles shown in Roles and scopes are managed in Microsoft Entra.",
+      "claim": "Membership of the displayed Entra roles is managed in Microsoft Entra rather than Purview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "To manage members of a Microsoft Entra role, select Manage members in Microsoft Entra ID. This choice redirects you to the Azure management portal.",
@@ -499,10 +389,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "What it is: service-specific permissions",
+      "n": 34,
+      "where": "What it is: Entra roles paragraph",
       "type": "applicability",
-      "claim": "Permissions managed in the Purview portal grant access to compliance and governance features available within that portal, not every service-specific permission.",
+      "claim": "Permissions managed in the Purview portal grant access to features available in that portal, not every service's features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "Managing permissions in the Microsoft Purview portal only gives users access to the compliance and governance features that are available within the Microsoft Purview portal.",
@@ -510,10 +400,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "What it is: service-specific permissions",
+      "n": 35,
+      "where": "What it is: Entra roles paragraph",
       "type": "applicability",
-      "claim": "Permissions for Exchange mail flow rules are granted through the Exchange admin center rather than Purview role groups.",
+      "claim": "Exchange mail flow rule permissions are granted through the Exchange admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "To grant permissions to other features that aren't in the Microsoft Purview portal, such as Exchange mail flow rules (also known as transport rules), use the Exchange admin center.",
@@ -521,43 +411,43 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 36,
       "where": "Why it matters",
-      "type": "role",
-      "claim": "Role groups can grant access to alerts.",
+      "type": "behaviour",
+      "claim": "Role group membership determines access to alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "Manage Alerts | View and edit settings and reports for alerts.",
+      "quote": "Users in this role group can access all insider risk management alerts, cases, and notices templates.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 37,
       "where": "Why it matters",
-      "type": "role",
-      "claim": "Role groups can grant permission to preview content.",
+      "type": "behaviour",
+      "claim": "Role group membership determines whether users can preview content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "Preview | View a list of items that are returned from content searches, and open each item from the list to view its contents.",
+      "quote": "View a list of items that are returned from content searches, and open each item from the list to view its contents.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 38,
       "where": "Why it matters",
-      "type": "role",
-      "claim": "Role groups can grant investigation permissions.",
+      "type": "behaviour",
+      "claim": "Role groups grant investigation permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "Insider Risk Management Investigators | Use this group to assign permissions to users that act as insider risk data investigators.",
+      "quote": "Use this group to assign permissions to users that act as insider risk data investigators.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 39,
       "where": "Why it matters",
-      "type": "role",
-      "claim": "Role groups can grant permission to change Purview policies.",
+      "type": "behaviour",
+      "claim": "Role groups grant policy configuration permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
       "quote": "Users in this role group can create, read, update, and delete insider risk management policies, global settings, and role group assignments.",
@@ -565,9 +455,9 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 40,
       "where": "Why it matters",
-      "type": "behaviour",
+      "type": "role",
       "claim": "Microsoft recommends using roles with the fewest permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
@@ -576,65 +466,54 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[4].note; Why it matters; Risks and limits",
+      "n": 41,
+      "where": "Why it matters; Risks and limits: Entra roles override scoping; controls[4].note; What to check",
       "type": "behaviour",
-      "claim": "An overlapping Entra role takes precedence over a scoped Purview assignment and grants unscoped effective access for the overlapping capabilities.",
+      "claim": "An overlapping Entra role takes precedence over scoped Purview assignments, leaving overlapping capabilities unscoped.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "When both scoped Microsoft Purview role assignments and Entra roles are present, Entra roles always take precedence, and scoping applied through Administrative Units doesn't restrict the user's effective permissions for overlapping capabilities.",
+      "quote": "Entra roles always take precedence, and scoping applied through Administrative Units doesn't restrict the user's effective permissions for overlapping capabilities.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 42,
       "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Administrative-unit scoping is an optional setting on role group member assignments.",
+      "type": "default",
+      "claim": "An assignment without administrative-unit restrictions is organization-wide.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "If the selected users or groups need to be assigned to administrative units, select the users or groups and select Assign admin units.",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "If administrators don't have administrative units assigned (unrestricted administrators), they can assign policies to the entire directory without being required to select individual administrative units.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 43,
       "where": "Why it matters",
       "type": "default",
       "claim": "An assignment without an expiry is permanent until removed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Automatic expiring permissions are optional and are configured on a per-user assignment basis. Administrators can create temporary assignments with an expiration date, update an existing expiration date, extend an assignment, or remove the expiration to make the assignment permanent.",
+      "quote": "Administrators can create temporary assignments with an expiration date, update an existing expiration date, extend an assignment, or remove the expiration to make the assignment permanent.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Why it matters",
-      "type": "default",
-      "claim": "Without administrative-unit scoping, the assignment gives organization-wide access within its permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "If the selected users or groups need organization-wide access as part of this role group assignment, go to step 11.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
+      "n": 44,
       "where": "Cost and licensing",
       "type": "absence",
       "claim": "Microsoft publishes no separate charge for creating or assigning role groups.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Purview role groups separate price charge create assign role group licensing. Opened Purview permissions, the Purview service description and role-group cmdlet references; no separate creation or assignment charge was documented.",
+      "quote": "Searched: 'Purview role groups creating assigning separate charge price licensing'; opened purview-permissions and microsoft-purview-service-description. No separate role-group creation or assignment price was found; service beneficiary licensing is documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 45,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Any user benefiting from the Purview service requires a licence.",
+      "claim": "Any user benefiting from Microsoft Purview requires a license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "Any user benefiting from the service requires a license.",
@@ -642,10 +521,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 46,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The service description names users with an assigned Purview role for use in the portal as users benefiting from the service.",
+      "claim": "Users with a Purview role assigned for portal use are an example of users requiring a license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "Users with a Purview role assigned for use in the Microsoft Purview portal.",
@@ -653,10 +532,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 47,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Microsoft Purview service description provides the licensing requirements for individual solutions.",
+      "claim": "The Microsoft Purview service description gives solution-specific licensing requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-admin-units",
       "quote": "For more information about licensing options for Microsoft Purview features, see the Microsoft Purview service description.",
@@ -664,10 +543,10 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Cost and licensing: administrative-unit prerequisites",
+      "n": 48,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Purview administrative-unit configuration requires Microsoft Entra ID P1 or P2.",
+      "claim": "Administrative-unit scoping requires Microsoft Entra ID P1 or P2 licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-admin-units",
       "quote": "Microsoft Entra ID P1 or P2 licensing",
@@ -675,21 +554,21 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Cost and licensing: administrative-unit prerequisites",
+      "n": 49,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 E5/A5/G5 is one of the accepted Purview subscriptions for administrative units.",
+      "claim": "Microsoft 365 E5/A5/G5 is one of the eligible Purview subscriptions required alongside Entra licensing for administrative units.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-admin-units",
-      "quote": "Microsoft Purview licensing (one of the following subscriptions): Microsoft 365 E5/A5/G5",
+      "quote": "Microsoft Purview licensing (one of the following subscriptions):\n\n    - Microsoft 365 E5/A5/G5",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Cost and licensing: administrative-unit prerequisites",
+      "n": 50,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 E5/A5/G5/F5 Compliance or F5 Security & Compliance is an accepted subscription option for administrative units.",
+      "claim": "Microsoft 365 E5/A5/G5/F5 Compliance or F5 Security & Compliance is an eligible alternative for administrative units.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-admin-units",
       "quote": "Microsoft 365 E5/A5/G5/F5 Compliance or F5 Security & Compliance",
@@ -697,10 +576,10 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Cost and licensing: administrative-unit prerequisites",
+      "n": 51,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 E5/A5/G5/F5 Information Protection & Governance is an accepted subscription option for administrative units.",
+      "claim": "Microsoft 365 E5/A5/G5/F5 Information Protection & Governance is an eligible alternative for administrative units.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-admin-units",
       "quote": "Microsoft 365 E5/A5/G5/F5 Information Protection & Governance",
@@ -708,10 +587,10 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Cost and licensing: administrative-unit prerequisites",
+      "n": 52,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 E5/A5/F5 Insider Risk Management is an accepted subscription option for administrative units.",
+      "claim": "Microsoft 365 E5/A5/F5 Insider Risk Management is an eligible alternative for administrative units.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-admin-units",
       "quote": "Microsoft 365 E5/A5/F5 Insider Risk Management",
@@ -719,32 +598,87 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "controls[4].note; Risks and limits: Administrative-unit scoping is partial",
+      "n": 53,
+      "where": "Risks and limits: Administrative-unit scoping is partial",
       "type": "applicability",
-      "claim": "Administrative-unit support is solution-specific and includes Data lifecycle management, DLP, Communication Compliance, Insider Risk Management, Records management and Sensitivity labeling.",
+      "claim": "Data lifecycle management supports administrative units.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-admin-units",
-      "quote": "The following Microsoft Purview solutions support administrative units: Data lifecycle management; Data Loss Prevention (DLP); Communication Compliance; Insider Risk Management; Records management; Sensitivity labeling",
+      "quote": "| [Data lifecycle management](data-lifecycle-management) | [Role groups, retention policies, and retention label policies]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 54,
       "where": "Risks and limits: Administrative-unit scoping is partial",
       "type": "applicability",
-      "claim": "Administrative units also scope audit-log search access.",
+      "claim": "DLP supports administrative units.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-admin-units",
-      "quote": "Audit log: Search access.",
+      "quote": "| [Data Loss Prevention (DLP)](dlp-learn-about-dlp) | Role groups and [DLP policies](dlp-create-deploy-policy) |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
+      "n": 55,
       "where": "Risks and limits: Administrative-unit scoping is partial",
       "type": "applicability",
-      "claim": "Microsoft Defender XDR supports administrative-unit scoping for DLP alerts but not Insider Risk Management alerts.",
+      "claim": "Communication Compliance supports administrative units.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "| [Communication Compliance](communication-compliance) | [Role groups]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risks and limits: Administrative-unit scoping is partial",
+      "type": "applicability",
+      "claim": "Insider Risk Management supports administrative units.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "| [Insider Risk Management](insider-risk-management) | [Role groups]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risks and limits: Administrative-unit scoping is partial",
+      "type": "applicability",
+      "claim": "Records management supports administrative units.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "| [Records management](records-management) | [Role groups, retention policies, retention label policies]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risks and limits: Administrative-unit scoping is partial",
+      "type": "applicability",
+      "claim": "Sensitivity labeling supports administrative units.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "| [Sensitivity labeling](sensitivity-labels) | [Role groups, sensitivity label policies, and auto-labeling policies]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risks and limits: Administrative-unit scoping is partial",
+      "type": "applicability",
+      "claim": "Administrative-unit scoping also applies to audit-log search access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "- **Audit log**:\n    - [Search access](audit-search).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risks and limits: Administrative-unit scoping is partial",
+      "type": "applicability",
+      "claim": "Microsoft Defender XDR supports administrative units for DLP alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-admin-units",
       "quote": "Although DLP and Insider Risk Management both surface alerts in Microsoft Defender XDR, Microsoft Defender XDR only supports administrative units for DLP.",
@@ -752,21 +686,43 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[3].note; Risks and limits: Expiry does not cover every group; What to check",
-      "type": "behaviour",
-      "claim": "eDiscovery Administrator and eDiscovery Manager do not support automatic assignment expiry.",
+      "n": 61,
+      "where": "Risks and limits: Administrative-unit scoping is partial",
+      "type": "applicability",
+      "claim": "Microsoft Defender XDR does not support administrative units for Insider Risk Management alerts.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "All built-in and custom role groups except the following support automatic expiring permissions: eDiscovery Administrator; eDiscovery Manager",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "Although DLP and Insider Risk Management both surface alerts in Microsoft Defender XDR, Microsoft Defender XDR only supports administrative units for DLP.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[3].note; Risks and limits: Expiry does not cover every group",
+      "n": 62,
+      "where": "Risks and limits: Expiry does not cover every group; controls[3].note; What to check",
       "type": "behaviour",
-      "claim": "The minimum assignment expiry period is one day.",
+      "claim": "Automatic assignment expiry is not supported for eDiscovery Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "All built-in and custom role groups except the following support automatic expiring permissions:\n\n- eDiscovery Administrator\n- eDiscovery Manager",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risks and limits: Expiry does not cover every group; controls[3].note; What to check",
+      "type": "behaviour",
+      "claim": "Automatic assignment expiry is not supported for eDiscovery Manager.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "All built-in and custom role groups except the following support automatic expiring permissions:\n\n- eDiscovery Administrator\n- eDiscovery Manager",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risks and limits: Expiry does not cover every group; controls[3].note",
+      "type": "behaviour",
+      "claim": "The minimum assignment expiration period is one day.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "A minimum expiration period of one day and maximum expiration period of two years can be selected from the current date in the local time zone of the administrator who sets the expiration.",
@@ -774,10 +730,10 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "controls[3].note; Risks and limits: Expiry does not cover every group",
+      "n": 65,
+      "where": "Risks and limits: Expiry does not cover every group; controls[3].note",
       "type": "behaviour",
-      "claim": "The maximum assignment expiry period is two years.",
+      "claim": "The maximum assignment expiration period is two years.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "A minimum expiration period of one day and maximum expiration period of two years can be selected from the current date in the local time zone of the administrator who sets the expiration.",
@@ -785,10 +741,10 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 66,
       "where": "Risks and limits: Expiry is silent",
       "type": "behaviour",
-      "claim": "No notification is sent before permissions expire.",
+      "claim": "No notification is sent before temporary permissions expire.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "You don't receive a notification before permissions expire",
@@ -796,10 +752,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 67,
       "where": "Risks and limits: Expiry is silent",
       "type": "behaviour",
-      "claim": "Automatic permission expiry does not generate an additional audit log.",
+      "claim": "Automatic expiry itself generates no additional audit record.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "nor are any additional audit logs are generated when a user's temporary permissions expires.",
@@ -807,10 +763,10 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 68,
       "where": "Risks and limits: Expiry is silent",
       "type": "behaviour",
-      "claim": "Actions already in progress are not affected when the role group assignment expires.",
+      "claim": "Work already in progress is not affected when the role group assignment expires.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "Actions that are already completed or in progress aren't affected, but any new operation is denied after the assignment expires.",
@@ -818,10 +774,10 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 69,
       "where": "Risks and limits: Overlapping assignments keep access",
       "type": "behaviour",
-      "claim": "Individual and security group assignments to the same role group retain independent expiry dates.",
+      "claim": "Individual and security-group assignments of the same role group retain independent expiry dates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "If a user receives the same role group through both an individual assignment and a security group assignment, each assignment retains its own expiration date.",
@@ -829,10 +785,10 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 70,
       "where": "Risks and limits: Overlapping assignments keep access",
       "type": "behaviour",
-      "claim": "Access remains active while either assignment is valid.",
+      "claim": "Access remains active while either overlapping assignment remains valid.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "Access remains active as long as one of the assignments is still valid.",
@@ -840,54 +796,208 @@
       "fix": null
     },
     {
-      "n": 75,
-      "where": "controls[5].note; Risks and limits: Direct assignments have no just-in-time activation",
+      "n": 71,
+      "where": "controls[5]; Risks and limits: Direct assignments have no just-in-time activation",
+      "type": "absence",
+      "claim": "No direct-user role-group assignment control provides just-in-time activation on either surface.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview role groups direct user assignments just in time activation PIM'; opened purview-permissions and pim-in-mdo-configure. The permissions page explicitly excludes direct-user just-in-time activation and documents PIM for Groups instead.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Risks and limits: Direct assignments have no just-in-time activation; controls[5].note",
       "type": "behaviour",
-      "claim": "Just-in-time role group access works through Microsoft Entra security groups managed with PIM for Groups.",
+      "claim": "Just-in-time access is provided through security groups under PIM for Groups assigned to Purview role groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "By using PIM for Groups, you can assign Microsoft Entra security groups to Microsoft Purview role groups in the Microsoft Purview portal. This assignment allows users to activate just-in-time access and then perform tasks in the Microsoft Purview portal.",
+      "quote": "By using PIM for Groups, you can assign Microsoft Entra security groups to Microsoft Purview role groups in the Microsoft Purview portal. This assignment allows users to activate just-in-time access",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Members are chosen at Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users or Choose groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "On Edit members of the role group, select Choose users or Choose groups.",
+      "severity": "minor",
+      "fix": "Keep the built-in route. In the row's note add: 'For custom groups: Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Name the role group > Edit roles of the role group > Edit members of the role group > Choose users or Choose groups.' The prose already gives these intermediate wizard pages."
+    },
+    {
+      "n": 74,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member <mailbox-user-mail-user-or-mail-enabled-security-group> adds a member using documented cloud member types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "The Member parameter specifies who you want to add to the role group. You can specify the following types of users or groups (security principals) for this parameter:\n\n- Mailbox users\n- Mail users\n- Mail-enabled security groups\n- Security groups (on-premises Exchange only)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Organization Management members are chosen at Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > Organization Management > Edit > Edit members of the role group > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group you want to add users to. Select Edit on the control bar.",
       "severity": null,
       "fix": null
     },
     {
       "n": 76,
-      "where": "controls[1].governs; Risks and limits: Organization Management; What to check",
-      "type": "role",
-      "claim": "Organization Management members hold Role Management and can manage role groups.",
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"Organization Management\" -Member <user> adds a user to Organization Management.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "Role Management | Manage role group membership and create or delete custom role groups. | Organization Management Purview Administrators",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "The Identity parameter specifies the role group to add a member to. If the role group name contains spaces, enclose the name in quotation marks (\").",
       "severity": null,
       "fix": null
     },
     {
       "n": 77,
-      "where": "Governance controls: custom role group route",
+      "where": "controls[2].ui",
       "type": "admin-path",
-      "claim": "For a custom group, the full member route passes through Edit > Name the role group > Edit roles of the role group > Edit members of the role group > Choose users or Choose groups.",
+      "claim": "Custom roles are chosen at Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > Create role group > Name the role group > Add roles to the role group > Choose roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "On Name the role group, update the description for the custom role group in the Description field. On Edit roles of the role group, select Choose roles to add roles to update the roles assigned to the role group.",
+      "quote": "On Role groups for Microsoft Purview solutions, select Create role group.\n4. On Name the role group, enter a name for the custom role group in the Name field.",
       "severity": null,
       "fix": null
     },
     {
       "n": 78,
-      "where": "Governance controls: custom role group route",
-      "type": "admin-path",
-      "claim": "After the custom group's Name the role group and Edit roles of the role group pages, expiration is edited on Edit members of the role group by selecting a user or group and Edit expiration.",
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "New-RoleGroup -Name \"<role-group-name>\" -Roles \"<role>\" creates a group with the specified role.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "On Edit members of the role group, select Choose users or Choose groups to add users or groups assigned to the role group. To change the expiration for the selected users or groups, select any of the currently assigned user or groups and select Edit expiration.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-rolegroup",
+      "quote": "The Roles parameter specifies the management roles to assign to the role group when it's created.",
       "severity": null,
       "fix": null
     },
     {
       "n": 79,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Expiry is changed at Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > user or group > Edit expiration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "To change the expiration for the selected users or groups, select any of the currently assigned user or groups and select Edit expiration.",
+      "severity": "minor",
+      "fix": "Keep the built-in route. In the row's note add: 'For custom groups: Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Name the role group > Edit roles of the role group > Edit members of the role group > user or group > Edit expiration.' The prose already gives these intermediate wizard pages."
+    },
+    {
+      "n": 80,
+      "where": "controls[3].api; Open questions",
+      "type": "absence",
+      "claim": "A PowerShell or API operation setting Purview role group assignment expiration is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview role group assignment expiration date PowerShell API Set expiration'; opened purview-permissions, Add-RoleGroupMember, Update-RoleGroupMember, Set-RoleGroup and New-RoleGroup. No assignment-expiry operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "Scoping is changed at Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > user or group > Assign admin units.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "To update the administrative units for users or groups, select any of the currently assigned user or groups and select Assign admin units.",
+      "severity": "minor",
+      "fix": "Keep the built-in route. In the row's note add: 'For custom groups: Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Name the role group > Edit roles of the role group > Edit members of the role group > user or group > Assign admin units.' The prose already gives these intermediate wizard pages."
+    },
+    {
+      "n": 82,
+      "where": "controls[4].api; Open questions",
+      "type": "absence",
+      "claim": "A PowerShell or API operation setting administrative-unit scoping on Purview role group members is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview role group members assign administrative units PowerShell API'; opened purview-admin-units, purview-permissions, Add-RoleGroupMember, Update-RoleGroupMember, New-RoleGroup and Set-RoleGroup. No Purview member-scoping operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Governance controls: PowerShell permissions",
+      "type": "role",
+      "claim": "A user outside ManagedBy needs Organization Management membership or Role Management to use BypassSecurityGroupManagerCheck for a role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "If you aren't defined in the ManagedBy property of the group, you need to use this switch in commands that modify or delete the group.\n\nRole groups: You need to be a member of the Organization Management role group or have the Role Management role assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Governance controls: PowerShell permissions",
+      "type": "command",
+      "claim": "The cited role-group cmdlets are available in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-rolegroup",
+      "quote": "Applicable: Exchange Server 2010, Exchange Server 2013, Exchange Server 2016, Exchange Server 2019, Exchange Server SE, Exchange Online, Security & Compliance, Built-in security add-on for on-premises mailboxes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Governance controls: PowerShell permissions",
+      "type": "command",
+      "claim": "WhatIf does not work for these commands in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "The WhatIf switch doesn't work in Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Governance controls: PowerShell permissions; controls[0].note",
+      "type": "command",
+      "claim": "The PIM walkthrough documents adding an Entra security group in Security & Compliance PowerShell, unlike the cmdlet reference's plain-security-group restriction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/pim-in-mdo-configure",
+      "quote": "Connect to Security & Compliance PowerShell and run the following command to add the Azure security group as a member of the role group",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
       "where": "Governance controls: custom role group route",
       "type": "admin-path",
-      "claim": "After the custom group's Name the role group and Edit roles of the role group pages, administrative units are assigned on Edit members of the role group by selecting a user or group and Assign admin units.",
+      "claim": "Custom-group membership uses the printed Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit route, then Name the role group > Edit roles of the role group > Edit members of the role group > Choose users or Choose groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "On Name the role group, update the description for the custom role group in the Description field. You can't change the name of the custom role group. Select Next.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Governance controls: custom role group route",
+      "type": "admin-path",
+      "claim": "Custom-group expiry uses the printed portal route through Name the role group > Edit roles of the role group > Edit members of the role group > user or group > Edit expiration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "To change the expiration for the selected users or groups, select any of the currently assigned user or groups and select Edit expiration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Governance controls: custom role group route",
+      "type": "admin-path",
+      "claim": "Custom-group scoping uses the printed portal route through Name the role group > Edit roles of the role group > Edit members of the role group > user or group > Assign admin units.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "To update the administrative units for users or groups, select any of the currently assigned user or groups and select Assign admin units.",
@@ -895,146 +1005,146 @@
       "fix": null
     },
     {
-      "n": 80,
+      "n": 90,
+      "where": "Governance controls: administrative units",
+      "type": "behaviour",
+      "claim": "Administrative units themselves are created in Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "You can create, delete, and edit administrative units in Microsoft Entra",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Governance controls: administrative units",
+      "type": "behaviour",
+      "claim": "Administrative units' user and group membership is managed in Entra rather than Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "You manage administrative unit creation, deletion, and Microsoft Entra resource membership from Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
       "where": "Governance controls: unified audit log",
       "type": "behaviour",
       "claim": "The unified audit log records role group definition creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "Create RBAC role group definition | CreateRBACRoleGroupDefinition | An RBAC role group definition is created.",
+      "quote": "| Create RBAC role group definition | CreateRBACRoleGroupDefinition | An RBAC role group definition is created. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 81,
+      "n": 93,
       "where": "Governance controls: unified audit log",
       "type": "behaviour",
       "claim": "The unified audit log records role group definition updates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "Update RBAC role group definition | UpdateRBACRoleGroupDefinition | An RBAC role group definition is updated.",
+      "quote": "| Update RBAC role group definition | UpdateRBACRoleGroupDefinition | An RBAC role group definition is updated. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 82,
+      "n": 94,
       "where": "Governance controls: unified audit log",
       "type": "behaviour",
       "claim": "The unified audit log records role group definition deletion.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "Delete RBAC role group definition | DeleteRBACRoleGroupDefinition | An RBAC role group definition is deleted.",
+      "quote": "| Delete RBAC role group definition | DeleteRBACRoleGroupDefinition | An RBAC role group definition is deleted. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 83,
+      "n": 95,
       "where": "Governance controls: unified audit log",
       "type": "behaviour",
-      "claim": "The unified audit log records added user assignments to role groups.",
+      "claim": "The unified audit log records user assignments being added to role groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "Add user assignments to role group | GrantPermissionsAsync | User assignments to an RBAC role group are added.",
+      "quote": "| Add user assignments to role group | GrantPermissionsAsync | User assignments to an RBAC role group are added. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 84,
+      "n": 96,
       "where": "Governance controls: unified audit log",
       "type": "behaviour",
-      "claim": "The unified audit log records removed user assignments from role groups.",
+      "claim": "The unified audit log records user assignments being removed from role groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "Remove user assignments to role group | DeletePermissionAsync | User assignments to an RBAC role group are removed.",
+      "quote": "| Remove user assignments to role group | DeletePermissionAsync | User assignments to an RBAC role group are removed. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 85,
+      "n": 97,
       "where": "Governance controls: unified audit log",
       "type": "behaviour",
-      "claim": "The unified audit log records updates to assignment expiration dates.",
+      "claim": "The unified audit log records assignment expiry-date updates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "Updated user role assignments expiration in role group | UpdatePermission | A user assignment expiration date is updated in an RBAC role group.",
+      "quote": "| Updated user role assignments expiration in role group | UpdatePermission | A user assignment expiration date is updated in an RBAC role group. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 86,
-      "where": "Open questions",
+      "n": 98,
+      "where": "Open questions: security groups outside commercial cloud",
       "type": "absence",
-      "claim": "Microsoft has not published when security groups will be supported as role group members outside Microsoft 365 commercial cloud organizations.",
+      "claim": "Microsoft has not published when role-group security-group membership will be supported outside commercial cloud organizations.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Purview role group security groups support GCC GCC High DoD availability commercial cloud planned. Read Purview permissions and government deployment search excerpts; found the commercial-only restriction, not a future support date.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "Governance controls: WhatIf",
-      "type": "command",
-      "claim": "The WhatIf switch on Set-RoleGroup does not work in Security & Compliance PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-rolegroup",
-      "quote": "The WhatIf switch doesn't work in Security & Compliance PowerShell.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
-      "where": "controls[0].note; Governance controls: portal permissions",
-      "type": "role",
-      "claim": "The portal procedures for managing role group membership, custom roles, assignment expiry and administrative-unit assignments require Role Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Sign in to the Microsoft Purview portal by using credentials for an admin account assigned the Role management role.",
+      "quote": "Searched: 'Purview security groups role group members government GCC support roadmap'; opened purview-permissions and reviewed Microsoft GCC/GCC High planning search excerpts. No date for noncommercial security-group membership support was found.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T10:35:55.565Z",
+    "at": "2026-12-28T07:43:52.483Z",
     "summary": {
       "links": 9,
-      "unreachable": 7,
+      "unreachable": 0,
       "uiPaths": 5,
-      "uiPathsWithMissingWords": 5,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/purview/purview-permissions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/purview-admin-units",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-rolegroup",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-rolegroup",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
@@ -1048,8 +1158,8 @@
       },
       {
         "url": "https://learn.microsoft.com/defender-office-365/pim-in-mdo-configure",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -1058,7 +1168,7 @@
         "side": "ui",
         "governs": "Who is a member of a built-in or custom Purview role group",
         "docs": "https://learn.microsoft.com/purview/purview-permissions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Roles and scopes",
@@ -1069,32 +1179,23 @@
           "Edit members of the role group",
           "Choose users or Choose groups"
         ],
-        "missing": [
-          "Settings",
-          "Roles and scopes",
-          "Role groups",
-          "Role groups for Microsoft Purview solutions",
-          "role group",
-          "Edit",
-          "Edit members of the role group",
-          "Choose users or Choose groups"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Who is a member of a built-in or custom Purview role group",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "reachable": false,
+        "reachable": true,
         "token": "Add-RoleGroupMember",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Who can view, create and change role groups (Organization Management, which holds Role Management)",
         "docs": "https://learn.microsoft.com/purview/purview-permissions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Roles and scopes",
@@ -1105,32 +1206,23 @@
           "Edit members of the role group",
           "Choose users"
         ],
-        "missing": [
-          "Settings",
-          "Roles and scopes",
-          "Role groups",
-          "Role groups for Microsoft Purview solutions",
-          "Organization Management",
-          "Edit",
-          "Edit members of the role group",
-          "Choose users"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Who can view, create and change role groups (Organization Management, which holds Role Management)",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "reachable": false,
+        "reachable": true,
         "token": "Add-RoleGroupMember",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which roles a custom role group holds",
         "docs": "https://learn.microsoft.com/purview/purview-permissions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Roles and scopes",
@@ -1141,32 +1233,23 @@
           "Add roles to the role group",
           "Choose roles"
         ],
-        "missing": [
-          "Settings",
-          "Roles and scopes",
-          "Role groups",
-          "Role groups for Microsoft Purview solutions",
-          "Create role group",
-          "Name the role group",
-          "Add roles to the role group",
-          "Choose roles"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which roles a custom role group holds",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-rolegroup",
-        "reachable": false,
+        "reachable": true,
         "token": "New-RoleGroup",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Expiry date on a user's or security group's role group assignment",
         "docs": "https://learn.microsoft.com/purview/purview-permissions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Roles and scopes",
@@ -1178,24 +1261,14 @@
           "user or group",
           "Edit expiration"
         ],
-        "missing": [
-          "Settings",
-          "Roles and scopes",
-          "Role groups",
-          "Role groups for Microsoft Purview solutions",
-          "role group",
-          "Edit",
-          "Edit members of the role group",
-          "user or group",
-          "Edit expiration"
-        ]
+        "missing": []
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Which administrative units limit a role group member's access",
         "docs": "https://learn.microsoft.com/purview/purview-permissions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Roles and scopes",
@@ -1207,17 +1280,7 @@
           "user or group",
           "Assign admin units"
         ],
-        "missing": [
-          "Settings",
-          "Roles and scopes",
-          "Role groups",
-          "Role groups for Microsoft Purview solutions",
-          "role group",
-          "Edit",
-          "Edit members of the role group",
-          "user or group",
-          "Assign admin units"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -1250,6 +1313,12 @@
     {
       "date": "2026-12-16",
       "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
+      "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"
     }

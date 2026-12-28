@@ -3,7 +3,7 @@
   "roadmapId": 582960,
   "title": "OneDrive for iOS: add blank pages, reorder and delete pages in PDFs",
   "status": "verified-with-gaps",
-  "date": "2026-12-23",
+  "date": "2026-12-28",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 47,
-    "confirmed": 45,
+    "claims": 50,
+    "confirmed": 48,
     "unconfirmed": 0,
     "contradicted": 2,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The roadmap facts, Intune control path and Graph call are supported. Two minor checklist inconsistencies remain: checking copy and save-as restrictions and searching audit records have no matching control rows. The unknown default and unpublished feature-specific licensing details are appropriately qualified.",
+  "summary": "The briefing passes: its roadmap facts, licensing context and Intune control references are supported. Two minor checklist issues remain: checking save-as restrictions and searching audit records are not represented by controls in the table. All cited documentation opened successfully during this check.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "title; summary; What's changing; changes; rationale: risk",
       "type": "record",
-      "claim": "Microsoft plans to let OneDrive users add blank pages to PDFs.",
+      "claim": "Microsoft plans to let OneDrive app users add blank pages directly within a PDF.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users will be able to add blank pages, reorder existing pages and delete pages directly within a PDF",
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing",
+      "where": "title; summary; What's changing; changes",
       "type": "record",
-      "claim": "Microsoft plans to let OneDrive users reorder existing PDF pages.",
+      "claim": "Microsoft plans to let OneDrive app users reorder existing PDF pages.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users will be able to add blank pages, reorder existing pages and delete pages directly within a PDF",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "title; summary; What's changing; Why it matters; Risk assessment",
       "type": "record",
-      "claim": "Microsoft plans to let OneDrive users delete pages from PDFs.",
+      "claim": "Microsoft plans to let OneDrive app users delete PDF pages, removing their content.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users will be able to add blank pages, reorder existing pages and delete pages directly within a PDF",
@@ -59,20 +59,9 @@
     },
     {
       "n": 4,
-      "where": "What's changing; Why it matters; rationale: risk",
-      "type": "record",
-      "claim": "The planned PDF page edits take place directly inside the OneDrive app.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "We are adding PDF page-management capabilities to the OneDrive app on iOS devices.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says the change reduces the need to switch to a separate editing app.",
+      "claim": "The roadmap says the tools reduce the need to switch to a separate editing app.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "reducing the need to switch to a separate editing app.",
@@ -80,18 +69,7 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: platforms; title; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap scopes the feature to iOS devices.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"iOS\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
+      "n": 5,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -102,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: targetDate; summary; What's changing; Scope; Governance guidance",
+      "n": 6,
+      "where": "front matter: targetDate; summary; What's changing; Scope; Governance guidance; changes",
       "type": "record",
-      "claim": "The roadmap target is February CY2027, not a committed release date.",
+      "claim": "The roadmap targets February CY2027.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"February CY2027\"",
@@ -113,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 7,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The listed release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -124,10 +102,21 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 8,
+      "where": "front matter: platforms; title; Scope; Risk assessment; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap scopes the feature to the OneDrive app on iOS and lists no other platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"iOS\"]; We are adding PDF page-management capabilities to the OneDrive app on iOS devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant) and no other cloud.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -135,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap provides no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -146,87 +135,32 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "Scope: Clouds",
+      "n": 11,
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The record lists no other cloud.",
+      "claim": "The roadmap record was modified on 2026-12-11T00:03:28.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"modified\": \"2026-12-11T00:03:28\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not yet describe the new tools, and its OneDrive PDF features page does not list adding, reordering or deleting pages.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive iOS PDF add blank pages reorder delete pages default save original copy admin setting license meter. Opened https://learn.microsoft.com/sharepoint/onedrive-pdf-features; no description of these new tools.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "The record lists no Android or web platform for this change.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"iOS\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap describes no new sign-in step.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "We are adding PDF page-management capabilities to the OneDrive app on iOS devices.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap describes no new sharing or permission step.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users will be able to add blank pages, reorder existing pages and delete pages directly within a PDF, reducing the need to switch to a separate editing app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes user edits and no automated action.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users will be able to add blank pages, reorder existing pages and delete pages directly within a PDF",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "No new data path is described in the roadmap.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users will be able to add blank pages, reorder existing pages and delete pages directly within a PDF, reducing the need to switch to a separate editing app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Learn does not yet describe the planned adding, reordering and deleting of PDF pages.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'OneDrive iOS PDF page management add blank reorder delete default enabled admin disable licensing'; opened learn.microsoft.com/sharepoint/onedrive-pdf-features. It documents rotation, bookmarks, extraction and merging, not these new page tools.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The existing mobile PDF features include rotating pages.",
+      "claim": "The OneDrive mobile app already supports rotating PDF pages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/onedrive-pdf-features",
       "quote": "Open the OneDrive app on your iOS or Android mobile; then open the PDF containing the page you want to rotate.",
@@ -234,79 +168,145 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The existing mobile PDF features include bookmarking pages.",
+      "claim": "The OneDrive mobile app already supports bookmarking PDF pages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/onedrive-pdf-features",
-      "quote": "Bookmark PDF pages | Navigate effortlessly through lengthy documents by adding bookmarks to important sections, just like using tabs in a physical book.",
+      "quote": "Bookmark PDF pages; Yes (OneDrive for iOS/iPadOS and Android only.)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "licensing",
+      "claim": "Extracting PDF pages is an existing premium OneDrive PDF feature available on mobile devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/onedrive-pdf-features",
+      "quote": "### Premium\nThe following table lists the PDF-based features in OneDrive that are available on the payment of a premium:\nExtract PDF pages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "licensing",
+      "claim": "Merging PDFs is an existing premium OneDrive PDF feature available on mobile devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/onedrive-pdf-features",
+      "quote": "The following table lists the PDF-based features in OneDrive that are available on the payment of a premium: ... Merge PDFs",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The sources do not state the new tools' default state or what happens on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive iOS PDF page management tenant user enable disable admin default setting save copy original 582960. Read roadmap record and https://learn.microsoft.com/sharepoint/onedrive-pdf-features; neither states the new tools' default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Why it matters; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the new page edits overwrite the original PDF or save a copy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive iOS PDF add blank pages reorder delete pages default save original copy admin setting license meter. Opened https://learn.microsoft.com/sharepoint/onedrive-pdf-features; save instructions concern annotations, extraction or merging, not these new tools.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that existing behaviour changes for people who do not use the new tools.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive iOS PDF page management tenant user enable disable admin default setting save copy original 582960. Read roadmap record and https://learn.microsoft.com/sharepoint/onedrive-pdf-features; no change for nonusers is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes editing inside the OneDrive app rather than a new data path.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are adding PDF page-management capabilities to the OneDrive app on iOS devices. Users will be able to add blank pages, reorder existing pages and delete pages directly within a PDF, reducing the need to switch to a separate editing app.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing",
-      "type": "licensing",
-      "claim": "Extracting PDF pages is an existing premium feature.",
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap mentions no new sign-in step.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/onedrive-pdf-features",
-      "quote": "The following table lists the PDF-based features in OneDrive that are available on the payment of a premium: ... Extract PDF pages | Easily extract specific pages from your PDF documents to create new, smaller files.",
+      "source": "roadmap record",
+      "quote": "We are adding PDF page-management capabilities to the OneDrive app on iOS devices. Users will be able to add blank pages, reorder existing pages and delete pages directly within a PDF, reducing the need to switch to a separate editing app.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "What's changing",
-      "type": "licensing",
-      "claim": "Merging PDFs is an existing premium feature.",
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap mentions no new sharing step.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/onedrive-pdf-features",
-      "quote": "The following table lists the PDF-based features in OneDrive that are available on the payment of a premium: ... Merge PDFs | Seamlessly combine multiple PDFs into a single, organized document.",
+      "source": "roadmap record",
+      "quote": "We are adding PDF page-management capabilities to the OneDrive app on iOS devices. Users will be able to add blank pages, reorder existing pages and delete pages directly within a PDF, reducing the need to switch to a separate editing app.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The default state of the new PDF page tools is unknown.",
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap mentions no new permission step.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'OneDrive iOS PDF page management add blank reorder delete default enabled admin disable licensing'; read roadmap record and learn.microsoft.com/sharepoint/onedrive-pdf-features. Neither states whether the new tools arrive enabled by default.",
+      "source": "roadmap record",
+      "quote": "We are adding PDF page-management capabilities to the OneDrive app on iOS devices. Users will be able to add blank pages, reorder existing pages and delete pages directly within a PDF, reducing the need to switch to a separate editing app.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "What's changing; Why it matters; Risk assessment; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the new edits overwrite the original PDF or save a copy.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes user-made edits and no automated action.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'OneDrive PDF add blank pages reorder delete save original copy meter pricing premium'; read roadmap record and learn.microsoft.com/sharepoint/onedrive-pdf-features. Save-as-new-file instructions concern extraction and merging, not the planned page tools.",
+      "source": "roadmap record",
+      "quote": "Users will be able to add blank pages, reorder existing pages and delete pages directly within a PDF",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "controls[0]; summary; Scope: Configuration; Governance controls",
-      "type": "absence",
-      "claim": "No tenant or user switch, in an admin UI or API, is documented for the OneDrive PDF page tools.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The included licensing model reflects the product's existing licence requirement, with feature-specific classification still unpublished.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'OneDrive iOS PDF page management add blank reorder delete default enabled admin disable licensing' and 'Set-SPOTenant PDF OneDrive page editing disable'; opened OneDrive PDF features and Set-SPOTenant syntax. No page-editing switch was found.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The Set-SPOTenant reference has no parameter for these PDF page tools.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "OneDrive is included in Microsoft 365 plans.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Set-SPOTenant PDF OneDrive page editing disable'; opened learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps and read its complete default syntax. No PDF page-editing parameter is listed.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans",
       "severity": null,
       "fix": null
     },
@@ -314,40 +314,51 @@
       "n": 27,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "OneDrive is included in Microsoft 365, Office 365 and SharePoint plans and is available as a standalone plan.",
+      "claim": "OneDrive is included in Office 365 plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
-      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.",
+      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "front matter: licensing.model",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The included licensing model reflects the product's published entitlement, with feature-specific categorization still unpublished.",
+      "claim": "OneDrive is included in SharePoint plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
-      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.",
+      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The PDF features page categorizes freemium tools as available free of cost.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "OneDrive can also be purchased as a standalone plan.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/onedrive-pdf-features",
-      "quote": "Freemium\n\nThe following table lists the PDF-based features in OneDrive that are available free of cost:",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "and can also be purchased as a standalone plan.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
       "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The PDF features page describes freemium features as available free of cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/onedrive-pdf-features",
+      "quote": "### Freemium\nThe following table lists the PDF-based features in OneDrive that are available free of cost:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Premium PDF features are accessible to all OneDrive commercial users with SharePoint in their subscription plan.",
+      "claim": "The documented premium PDF features are accessible to all OneDrive commercial users with SharePoint in their subscription plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/onedrive-pdf-features",
       "quote": "Premium features are accessible to all OneDrive commercial users with SharePoint in their subscription plan.",
@@ -355,32 +366,43 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 32,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "Whether adding, reordering and deleting pages are freemium or premium has not been published.",
+      "claim": "Microsoft has not published whether adding, reordering and deleting pages will be freemium or premium.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'OneDrive iOS PDF page management add blank reorder delete default enabled admin disable licensing'; opened OneDrive PDF features and OneDrive service description. Neither assigns the planned page tools to the freemium or premium category.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No meter is documented for OneDrive PDF features at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'OneDrive PDF add blank pages reorder delete save original copy meter pricing premium'; opened learn.microsoft.com/sharepoint/onedrive-pdf-features and the OneDrive service description. These describe subscription entitlement, not a PDF usage meter.",
+      "quote": "Searched: OneDrive PDF features pricing metered consumption add blank reorder delete iOS licensing. Opened https://learn.microsoft.com/sharepoint/onedrive-pdf-features and the OneDrive service description; neither classifies the new page tools.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter is documented for OneDrive PDF features at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive PDF features pricing metered consumption add blank reorder delete iOS licensing. Opened https://learn.microsoft.com/sharepoint/onedrive-pdf-features and the OneDrive service description; neither names a PDF-feature meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0]; summary; Scope: Configuration; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no tenant or user setting or API that turns these PDF page tools on or off.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive iOS PDF page management tenant user enable disable admin default setting save copy original 582960; Set-SPOTenant OneDrive PDF page management disable tenant setting. Opened OneDrive PDF features, Intune create-policy and Set-SPOTenant references; no page-tools switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "App targeting is at Microsoft Intune admin center > Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Target policy to.",
+      "claim": "The Intune app-targeting control is at Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Target policy to.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
       "quote": "Select Apps > Protection. ... Select Create policy and select either iOS/iPadOS or Android. ... On the Basics page ... Select Next to display the Apps page. ... In the Target policy to dropdown box",
@@ -388,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 36,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "POST /v1.0/deviceAppManagement/managedAppPolicies/{managedAppPolicyId}/targetApps targets apps for a managed app policy.",
+      "claim": "App targeting can be changed through POST /v1.0/deviceAppManagement/managedAppPolicies/{managedAppPolicyId}/targetApps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-mam-managedapppolicy-targetapps?view=graph-rest-1.0",
       "quote": "POST https://graph.microsoft.com/v1.0/deviceAppManagement/managedAppPolicies/{managedAppPolicyId}/targetApps",
@@ -399,19 +421,8 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "The targetApps request body uses the apps property.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-mam-managedapppolicy-targetapps?view=graph-rest-1.0",
-      "quote": "| apps | managedMobileApp collection |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[1].scope",
+      "n": 37,
+      "where": "controls[1].scope; Governance controls table",
       "type": "applicability",
       "claim": "Intune app protection policies have user scope.",
       "status": "supported",
@@ -421,21 +432,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The Core Microsoft Apps target includes OneDrive.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
-      "quote": "Core Microsoft Apps includes the following apps: Microsoft Edge, Excel, Office, OneDrive, OneNote, Outlook, PowerPoint, SharePoint, Teams, To Do, and Word.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 38,
       "where": "controls[1].note; Risk assessment: Data exposure; Governance controls",
       "type": "applicability",
-      "claim": "An app protection policy targeting OneDrive governs cut, copy, paste and save-as interactions with work data in that app.",
+      "claim": "App protection policies targeting OneDrive govern work-data interactions through cut, copy, paste and save-as restrictions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
       "quote": "This page provides settings for data loss prevention (DLP) controls, including cut, copy, paste, and save-as restrictions. These settings determine how users interact with data in the apps that this app protection policy applies.",
@@ -455,20 +455,42 @@
     },
     {
       "n": 40,
-      "where": "controls[1].note; Governance controls",
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "The existing Intune control targets apps and protects their data rather than switching PDF page editing on or off.",
+      "claim": "The Core Microsoft Apps target includes OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
-      "quote": "The Apps page allows you to choose which apps this policy targets. You must add at least one app.",
+      "quote": "Core Microsoft Apps includes the following apps: Microsoft Edge, Excel, Office, OneDrive, OneNote, Outlook, PowerPoint, SharePoint, Teams, To Do, and Word.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
+      "where": "controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "The documented Intune targeting and data-transfer controls are not a switch for PDF page editing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive iOS PDF page management tenant user enable disable admin default setting save copy original 582960. Opened https://learn.microsoft.com/intune/app-management/protection/create-policy; it documents app targeting and data protection, not a PDF page-editing switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "The targetApps action's request body sets the apps property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-managedapppolicy-targetapps?view=graph-rest-1.0",
+      "quote": "Request body ... Property | Type | Description ... apps | managedMobileApp collection",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "Governance controls",
       "type": "role",
-      "claim": "The Graph targetApps action requires DeviceManagementApps.ReadWrite.All.",
+      "claim": "The targetApps action requires DeviceManagementApps.ReadWrite.All permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-mam-managedapppolicy-targetapps?view=graph-rest-1.0",
       "quote": "Delegated (work or school account) | DeviceManagementApps.ReadWrite.All ... Application | DeviceManagementApps.ReadWrite.All",
@@ -476,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 44,
       "where": "Governance controls",
       "type": "licensing",
       "claim": "The Microsoft Graph API for Intune requires an active Intune licence for the tenant.",
@@ -487,7 +509,7 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 45,
       "where": "Governance controls",
       "type": "applicability",
       "claim": "The Microsoft 365 audit log records file activities in SharePoint and OneDrive.",
@@ -498,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Governance controls; Governance guidance: After rollout",
+      "n": 46,
+      "where": "Governance guidance: After rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Modified file (FileModified) is the audit activity for modifications to document content or properties.",
+      "claim": "Modified file (FileModified) is an audit event for changes to a document's content or properties.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-activities",
       "quote": "Modified file | FileModified | User or system account modifies the content or the properties of a document on a site.",
@@ -509,21 +531,32 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source states that existing behaviour changes for people who do not use the new tools.",
+      "n": 47,
+      "where": "Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Microsoft Intune admin center > Apps > Protection reaches the list of app protection policies.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'OneDrive iOS PDF page management add blank reorder delete default enabled admin disable licensing'; read roadmap record and OneDrive PDF features. No automatic change to existing PDF handling for nonusers of these tools is described.",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+      "quote": "Select Apps > Protection. This selection opens the Protection details, where you create new policies and edit existing policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Governance guidance: Before rollout / consistency",
+      "n": 48,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The Set-SPOTenant reference has no parameter for the new PDF page tools.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Set-SPOTenant OneDrive PDF page management disable tenant setting. Opened https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps; searched PDF, PageManagement, Reorder and BlankPage; no page-tools parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: Before rollout",
       "type": "consistency",
-      "claim": "The checklist asks readers to check save-as and copy restrictions, but the table only gives app targeting.",
+      "claim": "The checklist asks readers to check save-as and copy restrictions, but the controls table only documents app targeting.",
       "status": "contradicted",
       "source": "page",
       "quote": "and that their save-as and copy restrictions match how edited PDFs may leave the app. / Which apps an Intune app protection policy protects on iOS, including OneDrive",
@@ -531,26 +564,26 @@
       "fix": "Replace the first Before rollout bullet with 'Confirm which Intune app protection policies target OneDrive on iOS/iPadOS (Microsoft Intune admin center > Apps > Protection).' The removed restrictions check has no corresponding control row."
     },
     {
-      "n": 47,
-      "where": "Governance guidance: After rollout / consistency",
+      "n": 50,
+      "where": "Governance guidance: After rollout",
       "type": "consistency",
       "claim": "The checklist asks readers to search audit records, but the controls table has no audit-search row.",
       "status": "contradicted",
       "source": "page",
       "quote": "Search the audit log for Modified file (FileModified) events on a PDF when a user reports lost pages. / Table rows: Tenant switch for the PDF page tools; Which apps an Intune app protection policy protects on iOS.",
       "severity": "minor",
-      "fix": "Remove the After rollout bullet 'Search the audit log for Modified file (FileModified) events on a PDF when a user reports lost pages.' It has no corresponding control row; the documented FileModified background in Governance controls can remain."
+      "fix": "Remove the After rollout bullet 'Search the audit log for Modified file (FileModified) events on a PDF when a user reports lost pages.' It has no corresponding control row; retain the documented FileModified background in Governance controls."
     }
   ],
   "precheck": {
-    "at": "2026-12-23T07:17:59.732Z",
+    "at": "2026-12-28T07:43:54.500Z",
     "summary": {
       "links": 6,
-      "unreachable": 0,
+      "unreachable": 4,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -561,13 +594,13 @@
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/onedrive-pdf-features",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-activities",
@@ -576,13 +609,13 @@
       },
       {
         "url": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/intune-mam-managedapppolicy-targetapps?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -591,7 +624,7 @@
         "side": "ui",
         "governs": "Which apps an Intune app protection policy protects on iOS, including OneDrive",
         "docs": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Apps",
           "Protection",
@@ -601,16 +634,24 @@
           "Apps",
           "Target policy to"
         ],
-        "missing": []
+        "missing": [
+          "Apps",
+          "Protection",
+          "Create policy",
+          "iOS/iPadOS",
+          "Basics",
+          "Apps",
+          "Target policy to"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which apps an Intune app protection policy protects on iOS, including OneDrive",
         "docs": "https://learn.microsoft.com/graph/api/intune-mam-managedapppolicy-targetapps?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/deviceAppManagement/managedAppPolicies",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -618,6 +659,12 @@
   "history": [
     {
       "date": "2026-12-11",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-23",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

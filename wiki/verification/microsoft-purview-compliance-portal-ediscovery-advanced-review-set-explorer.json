@@ -3,7 +3,7 @@
   "roadmapId": 484086,
   "title": "Microsoft Purview eDiscovery: Advanced review set explorer for KQL queries",
   "status": "verified",
-  "date": "2026-12-23",
+  "date": "2026-12-28",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,29 +14,62 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 92,
-    "confirmed": 92,
+    "claims": 83,
+    "confirmed": 83,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing accurately reports the preview, licensing, permissions and documented controls. It clearly distinguishes the notice's July 2027 rollout from the roadmap's December 2027 target, and its narrowly stated documentation gaps were confirmed by fresh searches.",
+  "summary": "The briefing accurately distinguishes the roadmap's December 2027 target from Microsoft's July 2027 rollout notice. The preview behaviour, licensing and governance controls are supported; the updated audit documentation still names no activity specifically for explorer queries.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing",
-      "type": "record",
-      "claim": "The roadmap status is In development.",
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "The explorer adds a KQL query tab to premium eDiscovery review sets.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "source": "https://learn.microsoft.com/purview/edisc",
+      "quote": "**Review set KQL queries (preview)**: Use the [Advanced review set explorer (preview)](edisc-review-set-explorer) to run Kusto Query Language (KQL) queries directly against review set data.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "front matter: defaultState; summary; Why it matters; Risk assessment; controls[3].note; rationale: impact",
+      "type": "default",
+      "claim": "MC1221453 says the explorer is enabled by default, so reviewers receive it without administrator enablement.",
+      "status": "supported",
+      "source": "Message Center post MC1221453",
+      "quote": "The feature is enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment; Open questions",
+      "type": "availability",
+      "claim": "Microsoft Learn documents the explorer as a preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
+      "quote": "# Search content in a review set with the Advanced review set explorer (preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: targetDate; summary; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap general availability target is December CY2027.",
@@ -47,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 6,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is February CY2026.",
@@ -58,65 +91,43 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
+      "n": 7,
       "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The roadmap release phases are General Availability and Preview.",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: roadmapId, products; title",
-      "type": "record",
-      "claim": "Roadmap item 484086 concerns Microsoft Purview eDiscovery's Advanced Review Set Explorer.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 484086, \"title\": \"Microsoft Purview compliance portal: eDiscovery - Advanced Review Set Explorer\"",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Preview\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "front matter: roadmapModified",
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap record was modified on December 11, 2026 at 23:02:19.",
+      "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-12-11T23:02:19\"",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1221453 was updated on December 11, 2026.",
+      "claim": "MC1221453 was updated on 11 December 2026.",
       "status": "supported",
       "source": "Message Center post MC1221453",
       "quote": "Updated December 11, 2026: We have updated the timeline.",
@@ -124,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice gives a public preview rollout starting and completing in February 2026.",
+      "claim": "MC1221453 gives February 2026 as the public preview rollout start.",
       "status": "supported",
       "source": "Message Center post MC1221453",
       "quote": "Public Preview (Worldwide, excluding government clouds): We will start rolling out in February 2026 and expect to complete in February 2026.",
@@ -135,10 +146,21 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice's public preview is Worldwide excluding government clouds.",
+      "claim": "MC1221453 gives February 2026 as the expected public preview rollout completion.",
+      "status": "supported",
+      "source": "Message Center post MC1221453",
+      "quote": "Public Preview (Worldwide, excluding government clouds): We will start rolling out in February 2026 and expect to complete in February 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The notice scopes public preview to Worldwide excluding government clouds.",
       "status": "supported",
       "source": "Message Center post MC1221453",
       "quote": "Public Preview (Worldwide, excluding government clouds)",
@@ -146,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 14,
       "where": "summary; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The notice says general availability rollout starts in early July 2027.",
+      "claim": "The notice gives early July 2027 as the planned general availability rollout start.",
       "status": "supported",
       "source": "Message Center post MC1221453",
       "quote": "We will start rolling out in early July 2027 (previously late December 2026)",
@@ -157,8 +179,8 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Scope",
+      "n": 15,
+      "where": "summary; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The notice expects general availability rollout to complete in late July 2027.",
       "status": "supported",
@@ -168,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 16,
       "where": "What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The notice names Worldwide, GCC, GCC High and DoD for general availability.",
@@ -179,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; changes",
+      "n": 17,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The notice's previous general availability timeline was late December 2026.",
+      "claim": "The notice's previous general availability rollout window was late December 2026.",
       "status": "supported",
       "source": "Message Center post MC1221453",
       "quote": "early July 2027 (previously late December 2026) and expect to complete in late July 2027 (previously late December 2026).",
@@ -190,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 18,
       "where": "What's changing",
       "type": "record",
-      "claim": "The supplied notice sets no act-by date.",
+      "claim": "The notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1221453",
       "quote": "Act by: none",
@@ -201,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 19,
       "where": "Scope",
       "type": "record",
-      "claim": "The notice identifies organizations using Microsoft Purview eDiscovery (Premium) as affected.",
+      "claim": "The notice identifies organisations using Microsoft Purview eDiscovery (Premium) as affected.",
       "status": "supported",
       "source": "Message Center post MC1221453",
       "quote": "Who is affected: Organizations using Microsoft Purview eDiscovery (Premium).",
@@ -212,18 +234,7 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "front matter: defaultState; summary; Why it matters; Risk assessment; controls[3].note; rationales",
-      "type": "default",
-      "claim": "The explorer is enabled by default according to MC1221453.",
-      "status": "supported",
-      "source": "Message Center post MC1221453",
-      "quote": "The feature is enabled by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
+      "n": 20,
       "where": "Why it matters; Scope; rationale: risk",
       "type": "record",
       "claim": "The notice says users with eDiscovery review permissions can run KQL queries.",
@@ -234,8 +245,8 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing",
+      "n": 21,
+      "where": "What's changing; Governance guidance: Before rollout",
       "type": "record",
       "claim": "Existing KeyQL-based review set searching remains available without change.",
       "status": "supported",
@@ -245,21 +256,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice says existing queries are not modified.",
-      "status": "supported",
-      "source": "Message Center post MC1221453",
-      "quote": "No existing queries or workflows are modified.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 22,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice says existing workflows are not modified.",
+      "claim": "The notice says existing queries and workflows are not modified.",
       "status": "supported",
       "source": "Message Center post MC1221453",
       "quote": "No existing queries or workflows are modified.",
@@ -270,7 +270,7 @@
       "n": 23,
       "where": "Risk assessment: Security & identity; rationale: risk",
       "type": "record",
-      "claim": "The notice says existing admin policies are unchanged.",
+      "claim": "The notice says existing admin policies and permissions remain unchanged.",
       "status": "supported",
       "source": "Message Center post MC1221453",
       "quote": "Existing admin policies and permissions are unchanged.",
@@ -279,31 +279,9 @@
     },
     {
       "n": 24,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "record",
-      "claim": "The notice says existing permissions are unchanged.",
-      "status": "supported",
-      "source": "Message Center post MC1221453",
-      "quote": "Existing admin policies and permissions are unchanged.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "Microsoft asks eDiscovery teams to be informed that both KeyQL and KQL are supported and users can choose the best option.",
-      "status": "supported",
-      "source": "Message Center post MC1221453",
-      "quote": "Inform eDiscovery teams that both KeyQL and KQL are supported, and users can choose the option that best fits their needs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
       "where": "Cost and licensing",
       "type": "record",
-      "claim": "Microsoft suggests considering KQL training or reference material.",
+      "claim": "Microsoft suggests providing KQL training or reference material.",
       "status": "supported",
       "source": "Message Center post MC1221453",
       "quote": "Consider providing KQL training or reference materials.",
@@ -311,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 25,
       "where": "Cost and licensing",
       "type": "record",
       "claim": "Microsoft suggests updating internal documentation or workflows as needed.",
@@ -322,32 +300,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "summary; What's changing; Why it matters; Risk assessment",
-      "type": "availability",
-      "claim": "Microsoft Learn documents the explorer as a preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
-      "quote": "Search content in a review set with the Advanced review set explorer (preview)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "title; summary; What's changing; rationale: impact",
-      "type": "behaviour",
-      "claim": "The explorer provides a Kusto Query Language query tab within eDiscovery review sets.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
-      "quote": "Select a review set, and then select the **Advanced review set explorer (preview)** tab.\n\nFrom here, you can write and run KQL queries directly against the review set data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
+      "n": 26,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Reviewers can use complex filters on review set data.",
+      "claim": "Reviewers can use KQL to filter review set items.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
       "quote": "Build powerful queries with complex filtering, pattern-based text extraction, and data format parsing.",
@@ -355,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 27,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Reviewers can aggregate review set data.",
+      "claim": "Reviewers can aggregate review set data with KQL.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
       "quote": "The `summarize` operator aggregates data by applying functions like `count()`, `sum()`, or `avg()`, and groups results based on specified columns.",
@@ -366,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 28,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Reviewers can extract text using patterns.",
+      "claim": "Reviewers can extract text with KQL queries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
       "quote": "Build powerful queries with complex filtering, pattern-based text extraction, and data format parsing.",
@@ -377,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 29,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Queries can return tabular results.",
+      "claim": "The explorer returns tabular results or chart visualisations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
       "quote": "Queries run against the full set of indexed items and return either tabular results or chart visualizations.",
@@ -388,54 +344,32 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 30,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Results can be visualized as bar charts.",
+      "claim": "Supported visualisations include bar, column and pie charts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
-      "quote": "The `render barchart` operator takes the tabular results of your query and displays them as a bar chart.",
+      "quote": "### Render barchart, render columnchart, render piechart",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Results can be visualized as column charts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
-      "quote": "The following example analyzes how review set items are distributed over time by grouping items by year and quarter and visualizing the results as a column chart.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Results can be visualized as pie charts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
-      "quote": "Counts items by file class and renders the results as a pie chart.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "What's changing",
+      "n": 31,
+      "where": "What's changing: explorer navigation",
       "type": "admin-path",
-      "claim": "The explorer opens in the Microsoft Purview portal through eDiscovery > Cases > case > Review sets > review set > Advanced review set explorer (preview).",
+      "claim": "The explorer opens in the Microsoft Purview portal at eDiscovery > Cases > case > Review sets > review set > Advanced review set explorer (preview).",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
-      "quote": "Select the **eDiscovery** solution card, and then select **Cases** in the left navigation. ... Select a case, and then select the **Review sets** tab. ... Select a review set, and then select the **Advanced review set explorer (preview)** tab.",
+      "quote": "Select the **eDiscovery** solution card, and then select **Cases** in the left navigation.\n3. Select a case, and then select the **Review sets** tab.\n4. Select a review set, and then select the **Advanced review set explorer (preview)** tab.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Security & identity; Governance controls prose; rationale: impact",
+      "n": 32,
+      "where": "Risk assessment: Security & identity; Governance controls; rationale: impact",
       "type": "role",
-      "claim": "Learn's explorer-opening instructions require an account assigned eDiscovery permissions.",
+      "claim": "Learn's explorer opening instructions require an account assigned eDiscovery permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
       "quote": "Go to the [Microsoft Purview portal](https://purview.microsoft.com) and sign in with the credentials for a user account assigned [eDiscovery permissions](edisc-permissions).",
@@ -443,8 +377,8 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "What's changing; Risk assessment: Data exposure, Autonomy & actions; rationale: risk",
+      "n": 33,
+      "where": "What's changing; Risk assessment: Data exposure and Autonomy & actions; rationale: risk",
       "type": "behaviour",
       "claim": "Explorer queries are read-only and do not modify review set content.",
       "status": "supported",
@@ -454,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "What's changing; Risk assessment; rationale: risk",
+      "n": 34,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Explorer queries run against the current review set's indexed items rather than a new data source.",
+      "claim": "Explorer queries run against the current review set's indexed items.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
       "quote": "All queries in the Advanced review set explorer (preview) run against the current review set's indexed items. You don't need to specify a table name. The review set acts as the default data source.",
@@ -465,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 35,
       "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
       "type": "behaviour",
       "claim": "A query returning more than 10,000 results returns only the first 10,000.",
@@ -476,7 +410,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 36,
       "where": "What's changing; Governance guidance: At rollout; Open questions",
       "type": "behaviour",
       "claim": "The explorer does not support all Kusto operators and properties.",
@@ -487,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "What's changing; Risk assessment: Change & support",
+      "n": 37,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Some older review sets may not support properties introduced after they were created.",
+      "claim": "Older review sets may lack some KQL properties.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
       "quote": "Some older review sets might not support certain KQL properties if those properties weren't available when the review set was created and data was generated.",
@@ -498,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 38,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Querying an unsupported property in an older review set produces a column-not-found error.",
+      "claim": "Querying unsupported properties in older review sets can cause a column-not-found error.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
       "quote": "Querying an unsupported property in an older review set results in a column not found error.",
@@ -509,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 39,
       "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Learn's fix for that older-review-set error is to create a new review set and regenerate data through Add to review set.",
+      "claim": "Learn's remedy for older review sets missing properties is to create a new review set and use Add to review set.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
       "quote": "To resolve this error, create a new review set and use the **Add to review set** process to regenerate the data with the latest supported properties.",
@@ -520,21 +454,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Results reflect the review set's current indexed state and can change when more data is added.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
-      "quote": "Results reflect the current indexed state of the review set. If you add more data to the review set, the query might return different results.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
+      "n": 40,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Learn's Emails sent externally scenario lists external recipient addresses for each item.",
+      "claim": "Learn's Emails sent externally sample lists external recipient addresses for each item.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
       "quote": "Find all review set items that include at least one external recipient (outside your organization contoso.com), and list those external email addresses for each item.",
@@ -542,10 +465,32 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Risk assessment: Data exposure; rationale: risk",
+      "n": 41,
+      "where": "Why it matters; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Review set items have already been copied from their original content locations into the review set.",
+      "claim": "Query results reflect the current indexed state of the review set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
+      "quote": "Results reflect the current indexed state of the review set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Adding data to a review set can change the results of a later query.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
+      "quote": "If you add more data to the review set, the query might return different results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Items in a review set are copied there from their original content locations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc",
       "quote": "When you add data to a review set, the collected items are copied from their original content location to the review set.",
@@ -553,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[0].note; Risk assessment: Data exposure; Scope; Governance controls prose",
+      "n": 44,
+      "where": "controls[0].note; Risk assessment; Scope; Governance guidance; Governance controls",
       "type": "role",
-      "claim": "The Review role permits users to access review sets within cases they belong to.",
+      "claim": "The Review role permits users to access review sets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-permissions",
       "quote": "This role lets users access review sets in eDiscovery. Users who are assigned this role can see and open the list of cases that they're members of.",
@@ -564,65 +509,175 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 45,
       "where": "Risk assessment: Security & identity; Scope; Governance guidance: Before rollout",
       "type": "role",
-      "claim": "The eDiscovery Manager and Administrator role group holds the Review role.",
+      "claim": "The eDiscovery Manager and Administrator role groups hold the Review role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-permissions",
-      "quote": "| Role | Compliance Administrator | eDiscovery Manager & Administrator | Organization Management | Reviewer | ... | Review |  | ![Check mark indicating the Review role is assigned to eDiscovery Manager and Administrator.](media/checkmark.png) |  | ![Check mark](media/checkmark.png) |",
+      "quote": "![Check mark indicating the Review role is assigned to eDiscovery Manager and Administrator.](media/checkmark.png)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].note; Risk assessment; Scope; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "The Reviewer role group also holds the Review role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "| Review |  | ![Check mark indicating the Review role is assigned to eDiscovery Manager and Administrator.](media/checkmark.png) |  | ![Check mark](media/checkmark.png) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Security & identity",
+      "type": "availability",
+      "claim": "eDiscovery guest user access is documented as preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc",
+      "quote": "**Guest user access (preview)**: Invite [guest users](edisc-settings-guest-users) to access eDiscovery cases for collaboration with external reviewers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "role",
+      "claim": "eDiscovery guests are assigned the Reviewer role group permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc",
+      "quote": "Guest users are assigned the *Reviewer* role group permission and can view and work with case content shared with them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.model; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Review set KQL queries are included among premium eDiscovery features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc",
+      "quote": "| Review set KQL queries (preview) |  | ![Supported.](media/check-mark.png) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 E5, Microsoft 365 E5 or related E5 add-on subscriptions provide premium eDiscovery features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc",
+      "quote": "If your organization has an Office 365 E5 or Microsoft 365 E5 subscription (or related E5 add-on subscriptions), you can further manage cases and analyze content by using premium eDiscovery features.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "The Reviewer role group also holds the Review role.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "To analyse a user's data with premium features enabled, the user must have Office 365 E5 or Microsoft 365 E5, subject to the stated add-on alternative.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-permissions",
-      "quote": "| Role | Compliance Administrator | eDiscovery Manager & Administrator | Organization Management | Reviewer | ... | Review |  | ![Check mark indicating the Review role is assigned to eDiscovery Manager and Administrator.](media/checkmark.png) |  | ![Check mark](media/checkmark.png) |",
+      "quote": "To analyze a user's data when premium eDiscovery features are enabled, the user must be assigned an Office 365 E5 or Microsoft 365 E5 license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "role",
-      "claim": "eDiscovery guest user access assigns guests the Reviewer role group permission.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 E1, Office 365 E3 or Microsoft 365 E3 users can instead receive Microsoft Purview Suite or Microsoft 365 eDiscovery and Audit.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc",
-      "quote": "**Guest user access (preview)**: Invite [guest users](edisc-settings-guest-users) to access eDiscovery cases for collaboration with external reviewers. Guest users are assigned the *Reviewer* role group permission and can view and work with case content shared with them.",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "Alternatively, users with an Office 365 E1 or an Office 365 or Microsoft 365 E3 license can be assigned a Microsoft Purview Suite (formerly known as Microsoft 365 E5 Compliance) or Microsoft 365 eDiscovery and Audit add-on license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "eDiscovery Manager membership is assigned in Microsoft Purview portal > Settings > Role groups > Role groups for Microsoft Purview solutions > eDiscovery Manager > Edit > Manage eDiscovery Manager > Choose users.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Administrators, compliance officers and legal personnel assigned as case members do not need E5 to collect, view and analyse data with premium features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-permissions",
-      "quote": "Go to **Settings** > **Role groups**. ... On **Role groups for Microsoft Purview solutions**, select **eDiscovery Manager**. ... Select **Edit**. ... On **Manage eDiscovery Manager**, select **Choose users** or **Choose groups**.",
+      "quote": "Administrators, compliance officers, or legal personnel who are assigned to cases as members and use premium eDiscovery features to collect, view, and analyze data don't need an E5 license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "controls[0].api; Governance controls table and prose",
-      "type": "command",
-      "claim": "Add-RoleGroupMember \"eDiscoveryManager\" -Member <name of security group> adds a mail-enabled security group to the eDiscovery Managers subgroup through Security & Compliance PowerShell.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate explorer price as of December 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-permissions",
-      "quote": "You can add a mail-enabled security group as a member of the eDiscovery Managers subgroup in the *eDiscovery Manager* role group by using the **Add-RoleGroupMember** cmdlet in Security & Compliance PowerShell. ... Add-RoleGroupMember \"eDiscoveryManager\" -Member <name of security group>",
+      "source": null,
+      "quote": "Searched: Purview Advanced review set explorer pricing meter license. Opened edisc-review-set-explorer, edisc, edisc-permissions, purview-billing-models and edisc-billing on Learn; none prices explorer queries separately.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "controls[0].note; Governance controls prose",
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate explorer meter as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Advanced review set explorer pricing meter license. Read Learn's explorer, eDiscovery, billing models and eDiscovery billing pages; published storage and export meters do not meter explorer queries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate explorer licence as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Advanced review set explorer pricing meter license. Read Learn's explorer, eDiscovery and eDiscovery permissions pages; queries are listed under premium features, with no separate explorer entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "MC1221453 names no separate explorer price, meter or licence.",
+      "status": "supported",
+      "source": "Message Center post MC1221453",
+      "quote": "We’re introducing the Advanced Review Set Explorer (public preview) for review sets in Microsoft Purview eDiscovery (Premium).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Assigning eDiscovery Managers uses Microsoft Purview portal > Settings > Role groups > Role groups for Microsoft Purview solutions > eDiscovery Manager > Edit > Manage eDiscovery Manager > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "Go to **Settings** > **Role groups**.\n3. On **Role groups for Microsoft Purview solutions**, select **eDiscovery Manager**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "The security-group membership operation requires a mail-enabled security group.",
+      "claim": "Add-RoleGroupMember \"eDiscoveryManager\" -Member <name of security group> adds a security group to the eDiscovery Managers subgroup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "Add-RoleGroupMember \"eDiscoveryManager\" -Member <name of security group>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The documented Add-RoleGroupMember group example requires a mail-enabled security group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-permissions",
       "quote": "You must use a mail-enabled security group",
@@ -630,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Governance controls prose",
+      "n": 61,
+      "where": "Governance controls",
       "type": "command",
-      "claim": "Exchange distribution groups are unsupported for that role-group membership operation.",
+      "claim": "Exchange distribution groups and Microsoft 365 Groups are not supported for that group assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-permissions",
       "quote": "Exchange distribution groups and Microsoft 365 Groups aren't supported.",
@@ -641,54 +696,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Governance controls prose",
-      "type": "command",
-      "claim": "Microsoft 365 Groups are unsupported for that role-group membership operation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-permissions",
-      "quote": "Exchange distribution groups and Microsoft 365 Groups aren't supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
+      "n": 62,
       "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "A case's premium feature setting is at Microsoft Purview portal > eDiscovery > Cases > case > Case settings > Premium features > eDiscovery (Premium).",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-settings-cases",
-      "quote": "Select the **eDiscovery** solution card, then select **Cases** in the left navigation. ... Select a case, then select **Case settings**. ... **Premium features**: ... turn on the **eDiscovery (Premium)** toggle.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "PATCH /v1.0/security/cases/ediscoveryCases/{ediscoveryCaseId}/settings updates a case's premium or standard setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/security-ediscoverycasesettings-update?view=graph-rest-1.0",
-      "quote": "PATCH https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/b0073e4e-4184-41c6-9eb7-8c8cc3e2288b/settings ... \"caseType\": \"standard\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "The request body property caseType selects standard or premium for the case.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/security-ediscoverycasesettings-update?view=graph-rest-1.0",
-      "quote": "| caseType | [microsoft.graph.security.caseType](resources/security-ediscoverycasesettings?view=graph-rest-1.0#casetype-values) | The type of the eDiscovery case. The possible values are: `standard`, `premium`, `unknownFutureValue`. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[1].note; Governance controls prose",
-      "type": "applicability",
-      "claim": "The case premium toggle governs premium eDiscovery features generally rather than just the explorer.",
+      "claim": "A case's premium feature toggle is at Microsoft Purview portal > eDiscovery > Cases > case > Case settings > Premium features > eDiscovery (Premium).",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-settings-cases",
       "quote": "**Premium features**: Shows the status of [premium eDiscovery features](edisc#features-and-capabilities) enabled in the case. To use premium eDiscovery features for the selected case, turn on the **eDiscovery (Premium)** toggle.",
@@ -696,7 +707,40 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 63,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /v1.0/security/cases/ediscoveryCases/{ediscoveryCaseId}/settings updates a case's premium or standard configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-ediscoverycasesettings-update?view=graph-rest-1.0",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/b0073e4e-4184-41c6-9eb7-8c8cc3e2288b/settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "The Graph request body sets caseType to standard or premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-ediscoverycasesettings-update?view=graph-rest-1.0",
+      "quote": "The type of the eDiscovery case. The possible values are: `standard`, `premium`, `unknownFutureValue`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[1].governs and note; Governance controls",
+      "type": "applicability",
+      "claim": "The case premium setting covers premium features including review sets and review set KQL queries, rather than the explorer alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-settings-cases",
+      "quote": "To use premium eDiscovery features for the selected case, turn on the **eDiscovery (Premium)** toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
       "where": "Scope: Premium cases",
       "type": "default",
       "claim": "Premium case features are enabled by default for tenants with premium feature access.",
@@ -707,21 +751,21 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 67,
       "where": "controls[2].ui; Governance controls table; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "The default premium licence level for new cases is controlled at Microsoft Purview portal > eDiscovery > Settings > eDiscovery > General > eDiscovery (Premium).",
+      "claim": "The default premium licence level for new cases is at Microsoft Purview portal > eDiscovery > Settings > eDiscovery > General > eDiscovery (Premium).",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-settings-general",
-      "quote": "Select the **eDiscovery** solution card, then go to **Settings** > **eDiscovery** > **General**. ... Select or clear the toggle for **eDiscovery (Premium)**.",
+      "quote": "Select the **eDiscovery** solution card, then go to **Settings** > **eDiscovery** > **General**.\n3. Select or clear the toggle for **eDiscovery (Premium)**.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
-      "where": "controls[2].note; Governance controls table and prose",
+      "n": 68,
+      "where": "controls[2].note; Governance controls",
       "type": "role",
-      "claim": "Only eDiscovery Administrators can access the tenant default licence-level setting.",
+      "claim": "Only eDiscovery Administrators can change the tenant default licence level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-settings-general",
       "quote": "Only users assigned to the eDiscovery *Administrators* role can access this setting.",
@@ -729,10 +773,10 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[2].note; Governance controls table and prose",
-      "type": "applicability",
-      "claim": "The tenant default premium setting affects only new cases, not existing cases.",
+      "n": 69,
+      "where": "controls[2].governs and note; Governance controls",
+      "type": "behaviour",
+      "claim": "Changing the tenant premium default affects new cases only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-settings-general",
       "quote": "Enabling premium eDiscovery features only affects new cases and doesn't affect the license state of any existing cases.",
@@ -740,10 +784,10 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[2].note; Governance controls table and prose",
+      "n": 70,
+      "where": "controls[2].note; Governance controls",
       "type": "availability",
-      "claim": "The tenant default licence-level setting is unavailable to organizations with a Microsoft 365 Enterprise E3 subscription.",
+      "claim": "The tenant default premium setting is unavailable for organisations with a Microsoft 365 Enterprise E3 subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-settings-general",
       "quote": "This setting isn't available for organizations with Microsoft 365 Enterprise E3 subscription.",
@@ -751,96 +795,96 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 71,
       "where": "controls[2].api; Governance controls table",
       "type": "absence",
-      "claim": "No automation operation is documented for setting the tenant-wide default premium licence level for new cases.",
+      "claim": "No automation for the tenant's new-case default premium licence setting is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: eDiscovery default premium PowerShell tenant; eDiscovery tenant premium settings API. Opened Learn edisc-settings-general, the Graph eDiscovery API overview and ediscoveryCaseSettings update/resource references; documented caseType is per case, not a tenant default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[3]; Why it matters; Governance controls table and prose; Open questions",
-      "type": "absence",
-      "claim": "Microsoft documents no tenant or case switch, in UI or automation, for disabling the explorer independently of premium features.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Advanced review set explorer\" \"disable\"; \"Advanced review set explorer\" \"PowerShell\". Opened explorer, case/general/review-set settings, Graph API overview and case settings reference; none documents an explorer-only switch. MC1221453 also names none.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Governance controls prose",
-      "type": "command",
-      "claim": "The documented Graph case-settings update properties are caseType, ocr, redundancyDetection, reviewSetSettings and topicModeling.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/security-ediscoverycasesettings-update?view=graph-rest-1.0",
-      "quote": "## Request body ... | caseType | ... | ocr | ... | redundancyDetection | ... | reviewSetSettings | ... | topicModeling |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[4].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The eDiscovery audit activity selector is at Microsoft Purview portal > Audit > Search > Activities - friendly names > eDiscovery activities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-ref-audit-log",
-      "quote": "Select the **Audit** solution card. ... On the **Search** page ... In the **Activities - friendly names** drop-down list, under **eDiscovery activities**, select one or more eDiscovery activities to search for.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "controls[4].api; Governance controls table",
-      "type": "command",
-      "claim": "Search-UnifiedAuditLog -Operations <String[]> searches audit records filtered by operation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
-      "quote": "[-Operations <String[]>] ... The Operations parameter filters the log entries by operation. The available values for this parameter depend on the RecordType value.",
+      "quote": "Searched: eDiscovery organization default premium features settings PowerShell Graph tenant API; eDiscovery default premium Set-PolicyConfig. Read edisc-settings-general, Graph eDiscovery API overview and Set-PolicyConfig syntax; found only per-case settings automation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 72,
-      "where": "controls[4].note; Governance guidance: After rollout",
-      "type": "applicability",
-      "claim": "The audit log records review activities in eDiscovery cases.",
+      "where": "controls[3].ui and controls[3].api; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "No tenant or case switch specifically for the explorer is documented on the UI or automation surfaces.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-ref-audit-log",
-      "quote": "Events are logged when administrators, eDiscovery managers, or any user assigned [eDiscovery permissions](edisc-permissions) perform the following tasks: ... Creating [eDiscovery review sets](edisc-review-set-manage) and performing review activities in cases.",
+      "source": null,
+      "quote": "Searched: Advanced review set explorer disable; Advanced review set explorer PowerShell Graph. Read explorer, case settings, review set settings, general settings, Graph API overview and case settings update reference; no explorer-only switch documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 73,
-      "where": "Governance controls prose",
-      "type": "behaviour",
-      "claim": "The documented event Viewed search results for a review set has operation name ReviewSetSearchRun.",
+      "where": "Why it matters; Governance controls",
+      "type": "record",
+      "claim": "The notice names no administrator setting specifically for the explorer.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "| Viewed search results for a review set | ReviewSetSearchRun | User ran a search within a review set.",
+      "source": "Message Center post MC1221453",
+      "quote": "The feature is enabled by default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 74,
-      "where": "controls[4].note; Governance controls prose; Open questions",
-      "type": "absence",
-      "claim": "The audit documentation does not name an event specifically for explorer or KQL query runs as of December 2026.",
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "eDiscovery activity searches use Microsoft Purview portal > Audit > Search > Activities - friendly names > eDiscovery activities.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Advanced review set explorer\" \"audit\"; explorer, KQL and Kusto in Audit log activities. Read its complete eDiscovery activity table and edisc-ref-audit-log; ReviewSetSearchRun is generic, with no explorer/KQL-specific activity named.",
+      "source": "https://learn.microsoft.com/purview/edisc-ref-audit-log",
+      "quote": "Select the **Audit** solution card.\n3. On the **Search** page, complete the following steps:\n\n    1. In the **Activities - friendly names** drop-down list, under **eDiscovery activities**, select one or more eDiscovery activities to search for.",
       "severity": null,
       "fix": null
     },
     {
       "n": 75,
-      "where": "Governance controls prose",
+      "where": "controls[4].api; Governance controls table",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog -Operations <String[]> searches audit records filtered by operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
+      "quote": "The Operations parameter filters the log entries by operation. The available values for this parameter depend on the RecordType value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[4].governs and note; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "The audit log records review activities in eDiscovery cases.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-ref-audit-log",
+      "quote": "Creating [eDiscovery review sets](edisc-review-set-manage) and performing review activities in cases.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[4].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The audit documentation names no activity specifically for explorer or KQL query runs as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Advanced review set explorer audit KQL query activity. Opened audit-log-activities and edisc-ref-audit-log; searched the full activities text for explorer, KQL and review set. KQLQueryCompleted concerns Sentinel, not eDiscovery; no explorer-specific event found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Viewed search results for a review set is documented as the ReviewSetSearchRun audit operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Viewed search results for a review set | ReviewSetSearchRun | User ran a search within a review set. The audit activity includes the case name, review set name and the list of items returned in the search results. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Governance controls",
       "type": "role",
       "claim": "Searching the audit log requires Audit Logs or View-Only Audit Logs in the Microsoft Purview portal.",
       "status": "supported",
@@ -850,10 +894,10 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "Governance controls prose",
+      "n": 80,
+      "where": "Governance controls",
       "type": "role",
-      "claim": "Accessing audit cmdlets requires the Audit Logs or View-Only Audit Logs roles in the Exchange admin center.",
+      "claim": "Audit cmdlets require the Audit Logs or View-Only Audit Logs roles in the Exchange admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-get-started",
       "quote": "Use the existing *Audit Logs* and *View-Only Audit Logs* roles in Exchange admin center to grant access to audit cmdlets.",
@@ -861,191 +905,48 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance controls prose; rationale: cost",
-      "type": "licensing",
-      "claim": "Learn classifies Review set KQL queries (preview) as a premium eDiscovery feature.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc",
-      "quote": "| Capability | eDiscovery feature support | Premium eDiscovery feature support | ... | Review set KQL queries (preview) |  | ![Supported.](media/check-mark.png) |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "Cost and licensing; controls[1].note; Governance controls prose",
-      "type": "licensing",
-      "claim": "Review sets themselves are premium eDiscovery features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc",
-      "quote": "| Capability | eDiscovery feature support | Premium eDiscovery feature support | ... | Review sets |  | ![Supported.](media/check-mark.png) |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Office 365 E5 or Microsoft 365 E5 subscriptions provide premium eDiscovery features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc",
-      "quote": "If your organization has an Office 365 E5 or Microsoft 365 E5 subscription (or related E5 add-on subscriptions), you can further manage cases and analyze content by using premium eDiscovery features.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Related E5 add-on subscriptions can also provide premium eDiscovery features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc",
-      "quote": "If your organization has an Office 365 E5 or Microsoft 365 E5 subscription (or related E5 add-on subscriptions), you can further manage cases and analyze content by using premium eDiscovery features.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 81,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "To analyze a user's data with premium features enabled, the user needs Office 365 E5 or Microsoft 365 E5, subject to the stated add-on alternative.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Graph case settings update reference lists caseType, ocr, redundancyDetection, reviewSetSettings and topicModeling.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-permissions",
-      "quote": "To analyze a user's data when premium eDiscovery features are enabled, the user must be assigned an Office 365 E5 or Microsoft 365 E5 license.",
+      "source": "https://learn.microsoft.com/graph/api/security-ediscoverycasesettings-update?view=graph-rest-1.0",
+      "quote": "| reviewSetSettings | [microsoft.graph.security.reviewSetSettings](resources/security-ediscoverycasesettings?view=graph-rest-1.0#reviewsetsettings-values) | The settings of the review set for the case. The possible values are: `none`, `disableGrouping`, `unknownFutureValue`. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 82,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Office 365 E1 users can instead receive Microsoft Purview Suite, formerly Microsoft 365 E5 Compliance, or Microsoft 365 eDiscovery and Audit.",
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The explorer has a Getting started tab and Sample queries for reviewers.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-permissions",
-      "quote": "Alternatively, users with an Office 365 E1 or an Office 365 or Microsoft 365 E3 license can be assigned a Microsoft Purview Suite (formerly known as Microsoft 365 E5 Compliance) or Microsoft 365 eDiscovery and Audit add-on license.",
+      "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
+      "quote": "If you're new to KQL, start with the **Getting started** tab to explore basic query patterns, then use the **Sample queries** in the left pane for more targeted analysis.",
       "severity": null,
       "fix": null
     },
     {
       "n": 83,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Office 365 E3 or Microsoft 365 E3 users can instead receive Microsoft Purview Suite or Microsoft 365 eDiscovery and Audit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-permissions",
-      "quote": "Alternatively, users with an Office 365 E1 or an Office 365 or Microsoft 365 E3 license can be assigned a Microsoft Purview Suite (formerly known as Microsoft 365 E5 Compliance) or Microsoft 365 eDiscovery and Audit add-on license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Administrators, compliance officers and legal personnel assigned as case members do not need an E5 licence to collect, view and analyze data using premium features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-permissions",
-      "quote": "Administrators, compliance officers, or legal personnel who are assigned to cases as members and use premium eDiscovery features to collect, view, and analyze data don't need an E5 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate explorer price as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Advanced review set explorer\" \"price\"; Advanced review set explorer licensing price meter KQL queries. Opened explorer, Learn about eDiscovery and eDiscovery permissions; read MC1221453. These state premium entitlement but no explorer-specific price.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate explorer meter as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Advanced review set explorer\" \"meter\"; Advanced review set explorer licensing price meter KQL queries. Opened explorer, Learn about eDiscovery and eDiscovery permissions; read MC1221453. No explorer-specific meter is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence separate from premium eDiscovery entitlement for the explorer as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Advanced review set explorer licensing price meter KQL queries. Opened explorer, Learn about eDiscovery and eDiscovery permissions; read MC1221453. Learn includes Review set KQL queries (preview) among premium features and names no separate explorer licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
       "where": "Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "The explorer has a Getting started tab containing query examples for learning KQL.",
+      "type": "record",
+      "claim": "Microsoft asks eDiscovery teams to be informed that both KeyQL and KQL are supported and users can choose the option appropriate to their needs.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
-      "quote": "The **Getting started** tab below the query results area provides a quick reference for building queries. It includes selectable examples organized into two categories.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
-      "where": "Governance guidance: Before rollout, At rollout",
-      "type": "behaviour",
-      "claim": "The explorer provides ready-to-use sample queries for review set analysis.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
-      "quote": "**Sample queries**: Provides ready-to-use query templates for common review set analysis tasks",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 90,
-      "where": "front matter: licensing.model; rationale: cost",
-      "type": "licensing",
-      "claim": "The explorer is included in the premium eDiscovery entitlement rather than requiring a separately documented explorer purchase.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc",
-      "quote": "If your organization has an Office 365 E5 or Microsoft 365 E5 subscription (or related E5 add-on subscriptions), you can further manage cases and analyze content by using premium eDiscovery features. ... | Review set KQL queries (preview) |  | ![Supported.](media/check-mark.png) |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 91,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Learn lists common KQL syntax errors and their fixes for the explorer.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
-      "quote": "## Fix common KQL syntax errors ... When you create queries in the Advanced review set explorer (preview), you might encounter syntax errors. ... The following table lists common errors and how to fix them:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 92,
-      "where": "Risk assessment: Security & identity",
-      "type": "availability",
-      "claim": "eDiscovery guest user access is documented as a preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc",
-      "quote": "**Guest user access (preview)**: Invite [guest users](edisc-settings-guest-users) to access eDiscovery cases for collaboration with external reviewers.",
+      "source": "Message Center post MC1221453",
+      "quote": "Inform eDiscovery teams that both KeyQL and KQL are supported, and users can choose the option that best fits their needs.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-23T08:27:15.082Z",
+    "at": "2026-12-28T07:43:54.265Z",
     "summary": {
       "links": 14,
-      "unreachable": 0,
+      "unreachable": 6,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1061,13 +962,13 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/edisc-review-set-explorer",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/edisc",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/edisc-permissions",
@@ -1086,8 +987,8 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/edisc-settings-review-sets",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/security-ediscovery-apioverview?view=graph-rest-1.0",
@@ -1096,8 +997,8 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/edisc-ref-audit-log",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-activities",
@@ -1106,8 +1007,8 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-get-started",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/security-ediscoverycasesettings-update?view=graph-rest-1.0",
@@ -1116,8 +1017,8 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1192,23 +1093,28 @@
         "side": "ui",
         "governs": "Searching eDiscovery review activity in the audit log",
         "docs": "https://learn.microsoft.com/purview/edisc-ref-audit-log",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Audit",
           "Search",
           "Activities - friendly names",
           "eDiscovery activities"
         ],
-        "missing": []
+        "missing": [
+          "Audit",
+          "Search",
+          "Activities - friendly names",
+          "eDiscovery activities"
+        ]
       },
       {
         "index": 4,
         "side": "api",
         "governs": "Searching eDiscovery review activity in the audit log",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
-        "reachable": true,
+        "reachable": false,
         "token": "Search-UnifiedAuditLog",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1240,6 +1146,12 @@
     },
     {
       "date": "2026-12-12",
+      "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-23",
       "status": "verified",
       "version": 4,
       "model": "gpt-6.1-sol"

@@ -73,7 +73,7 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-06"
+updated: "2026-12-28"
 roadmapModified: "2026-11-19T21:30:10"
 changes:
   - date: "2026-11-20"
@@ -102,19 +102,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 86 statements confirmed"
   - date: "2026-12-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 82 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-28"
+    note: "Corrected after verification: removed the statement that nothing documented enforces review of AI-generated code before publishing."
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-28"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 81
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "2f31cdecdc9de694e950096ba8cfe94e"
+  contradicted: 0
+  attempts: 0
+  hash: "568515e85f2d09fba1d64cc6660103e3"
 ---
 
 ## What's changing
@@ -145,7 +149,7 @@ Makers choose to add Code (preview) as a step in the workflow designer, and no s
 **Autonomy & actions**
 
 - Learn says workflows can be triggered on demand, on a schedule or by an event, so code in a published workflow can run without a person present.
-- The roadmap says makers can generate the code with AI. Expect generated code to need human review before publishing; nothing documented enforces one.
+- The roadmap says makers can generate the code with AI. Expect generated code to need human review before publishing.
 
 **Change & support**
 
@@ -214,10 +218,4 @@ Data policies are the general control over connectors in Copilot Studio. Learn's
 risk: Medium. Makers could run custom Python, including on parsed files, inside workflows, and Microsoft Learn documents no Code-node-specific admin setting at the time of writing (November 2026).
 cost: Variable. Workflows consume Copilot Studio capacity (Copilot Credits) for each action they execute; every workflow action, including a deterministic Code-node step, consumes 0.13 Copilot Credits.
 impact: Medium. Makers who build workflows notice it first; admins notice through credit consumption and any data-handling questions.
--->
-
-<!-- verifier-findings (2026-12-28, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Autonomy & actions / absence: Nothing documented enforces human review of AI-generated workflow code before publishing. | Found: Maker approval: Every agent or workflow change made through natural language requires your approval before it's saved, whether you're creating a new artifact or updating an existing one. Review each proposed change before you approve it. | Fix: Remove '; nothing documented enforces one' and end the sentence after 'publishing'. Keep the human-review recommendation without denying the maker-approval safeguard documented at https://learn.microsoft.com/microsoft-copilot-studio/system-service-card-copilot-studio#safety-components-and-mitigations. | Source: https://learn.microsoft.com/microsoft-copilot-studio/system-service-card-copilot-studio#safety-components-and-mitigations
 -->

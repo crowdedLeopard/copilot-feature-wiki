@@ -3,7 +3,7 @@
   "roadmapId": 500872,
   "title": "Microsoft Copilot Dashboard: export de-identified user-level Copilot metrics",
   "status": "verified-with-gaps",
-  "date": "2026-12-26",
+  "date": "2026-12-28",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,40 +14,18 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 84,
-    "confirmed": 84,
+    "claims": 83,
+    "confirmed": 83,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The roadmap facts, export prerequisites and both control routes are supported. The rollout checklist should repeat the analyst exception already explained elsewhere, so readers do not mistake a tenant-wide Off policy for disabling analysts' user-level access.",
+  "summary": "The briefing is supported by the roadmap, the supplied Microsoft notice and Microsoft Learn, with no blocking findings. The rollout advice should repeat the analyst exception already explained later: the export setting remains on for analysts and cannot be changed.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title",
-      "type": "record",
-      "claim": "Roadmap item 500872 describes exporting row-level Copilot metrics from the Copilot Dashboard for reporting and deeper analysis.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This enables users to export row-level Copilot metrics from the Copilot Dashboard for reporting and deeper analysis.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap products are Microsoft Viva and Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Viva\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -58,10 +36,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: targetDate; summary; What's changing",
+      "n": 2,
+      "where": "summary; front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "General availability is targeted for November CY2026 on the roadmap.",
+      "claim": "The roadmap general availability target is November CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"November CY2026\"",
@@ -69,13 +47,35 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 3,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview target is October CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"October CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
@@ -92,28 +92,193 @@
     },
     {
       "n": 7,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap describes exporting row-level Copilot metrics for reporting and deeper analysis.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "This enables users to export row-level Copilot metrics from the Copilot Dashboard for reporting and deeper analysis.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Eligible users initiate the export by selecting Export data in the Copilot Dashboard.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
+      "quote": "Eligible tenants and users can export directly from the Copilot Dashboard by selecting Export data.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
+      "where": "What's changing; Scope; controls[1].governs",
+      "type": "behaviour",
+      "claim": "The Copilot Dashboard is hosted in the Viva Insights web app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "If you have access to the Copilot Dashboard, you can find it in the Viva Insights web app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "type": "role",
+      "claim": "The export is available to dashboard users with company-level, or global, access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
+      "quote": "Data export is available only to users with global access to the Copilot Dashboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "MC1173208 describes the dataset as metrics aggregated by user and week.",
+      "status": "supported",
+      "source": "Message Center post MC1173208",
+      "quote": "This feature allows dashboard users with company-level access to download de-identified Copilot usage metrics, aggregated by user and week, from the past six months.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1173208 says the dataset covers the past six months.",
+      "status": "supported",
+      "source": "Message Center post MC1173208",
+      "quote": "The dataset includes weekly, user-level metrics from the past six months.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1173208 says the export covers usage across apps such as Word, Excel and Teams.",
+      "status": "supported",
+      "source": "Message Center post MC1173208",
+      "quote": "The export supports Copilot usage analysis across apps (such as Word, Excel, Teams)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "MC1173208 includes Organization as an export attribute.",
+      "status": "supported",
+      "source": "Message Center post MC1173208",
+      "quote": "includes two attributes: Organization, and Job function.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "MC1173208 includes Job function as an export attribute.",
+      "status": "supported",
+      "source": "Message Center post MC1173208",
+      "quote": "includes two attributes: Organization, and Job function.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "MC1173208 says each user is represented by a hashed ID in the de-identified output.",
+      "status": "supported",
+      "source": "Message Center post MC1173208",
+      "quote": "The export output remains de-identified, with each user represented by a hashed ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The feature is on by default for eligible users without administrator setup.",
+      "status": "supported",
+      "source": "Message Center post MC1173208",
+      "quote": "The feature is enabled by default for eligible users. ... No admin setup is required to start using the export.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Security & identity; Scope; rationale: impact",
+      "type": "role",
+      "claim": "Managers with data access limited to their own teams cannot export.",
+      "status": "supported",
+      "source": "Message Center post MC1173208",
+      "quote": "Group managers with data access limited to their own teams will not have access to this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "availability",
+      "claim": "The feature's Learn page is marked as public preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
+      "quote": "This feature is for public preview customers only. Features in preview might not be complete and could undergo changes before becoming available in the broader release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn documents a day-level export spanning the past 28 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
+      "quote": "You can download week-level metrics spanning the past six months, or day-level metrics spanning the past 28 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn documents a week-level export spanning the past six months.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
+      "quote": "You can download week-level metrics spanning the past six months, or day-level metrics spanning the past 28 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn says personal identifiers are replaced with anonymized IDs unless identifiable export is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
+      "quote": "Personal identifiers are removed and replaced with anonymized IDs, unless your administrator has enabled identifiable export for you.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "Learn describes an administrator-enabled identifiable export option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
+      "quote": "If your administrator has enabled identifiable export, the export also includes identifiable fields.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1173208 was updated December 8, 2026.",
@@ -124,43 +289,65 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 25,
       "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft's end date for MC1173208 is 2026-12-31.",
+      "claim": "The supplied Message Center record has an end date of December 31, 2026.",
       "status": "supported",
       "source": "Message Center post MC1173208",
-      "quote": "Published 2025-10-16; last updated 2026-12-08; Microsoft's end date 2026-12-31",
+      "quote": "Microsoft's end date 2026-12-31",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 26,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1173208 gives a public preview window from early to late October 2026.",
+      "claim": "MC1173208 gives early October 2026 as the public preview start.",
       "status": "supported",
       "source": "Message Center post MC1173208",
-      "quote": "Public Preview: Begins in early October 2026 (previously early December 2025), completes by late October 2026 (previously late December 2025).",
+      "quote": "Public Preview: Begins in early October 2026 (previously early December 2025)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 27,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1173208 gives general availability beginning in mid-November 2026 and completing by late December 2026.",
+      "claim": "MC1173208 gives late October 2026 as the public preview completion.",
       "status": "supported",
       "source": "Message Center post MC1173208",
-      "quote": "General Availability (Worldwide): Begins in mid-November 2026 (previously mid-October), completes by late December 2026 (previously end of November).",
+      "quote": "completes by late October 2026 (previously late December 2025).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 28,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1173208 sets no act-by date.",
+      "claim": "MC1173208 gives mid-November 2026 as the Worldwide general availability rollout start.",
+      "status": "supported",
+      "source": "Message Center post MC1173208",
+      "quote": "General Availability (Worldwide): Begins in mid-November 2026 (previously mid-October)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1173208 gives late December 2026 as the general availability rollout completion.",
+      "status": "supported",
+      "source": "Message Center post MC1173208",
+      "quote": "completes by late December 2026 (previously end of November).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The supplied Message Center post sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1173208",
       "quote": "Act by: none",
@@ -168,175 +355,32 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Why it matters; Scope",
-      "type": "record",
-      "claim": "MC1173208 makes de-identified exports available to Copilot Dashboard users with full company-level data access.",
-      "status": "supported",
-      "source": "Message Center post MC1173208",
-      "quote": "This feature allows dashboard users with company-level access to download de-identified Copilot usage metrics, aggregated by user and week, from the past six months.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "MC1173208 describes weekly, user-level metrics covering the past six months.",
-      "status": "supported",
-      "source": "Message Center post MC1173208",
-      "quote": "The dataset includes weekly, user-level metrics from the past six months.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1173208 says the export covers Copilot usage across apps such as Word, Excel and Teams.",
-      "status": "supported",
-      "source": "Message Center post MC1173208",
-      "quote": "The export supports Copilot usage analysis across apps (such as Word, Excel, Teams)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "MC1173208 names Organization and Job function as the export's two attributes.",
-      "status": "supported",
-      "source": "Message Center post MC1173208",
-      "quote": "includes two attributes: Organization, and Job function.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "MC1173208 says each exported user is represented by a hashed ID.",
-      "status": "supported",
-      "source": "Message Center post MC1173208",
-      "quote": "The export output remains de-identified, with each user represented by a hashed ID.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "The export is on by default for eligible company-level dashboard users without admin setup.",
-      "status": "supported",
-      "source": "Message Center post MC1173208",
-      "quote": "The feature is enabled by default for eligible users. ... No admin setup is required to start using the export.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "MC1173208 excludes group managers whose data access is limited to their own teams.",
-      "status": "supported",
-      "source": "Message Center post MC1173208",
-      "quote": "Group managers with data access limited to their own teams will not have access to this feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Scope: Who gets it",
-      "type": "record",
-      "claim": "MC1173208 says the feature applies to the Viva Insights web app.",
-      "status": "supported",
-      "source": "Message Center post MC1173208",
-      "quote": "This feature requires at least 50 Microsoft 365 Copilot licenses and applies to the Viva Insights web app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "summary; Governance guidance: At rollout",
-      "type": "record",
-      "claim": "MC1173208 documents tenant- or group-level disabling through VFAM under Viva Insights and Copilot Metrics Export.",
-      "status": "supported",
-      "source": "Message Center post MC1173208",
-      "quote": "Admins can manage access via Viva Feature Access Management (VFAM) settings, under Module: Viva Insights; Feature: Copilot Metrics Export.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Cost and licensing: Indirect cost; Governance guidance",
-      "type": "record",
-      "claim": "MC1173208 recommends reviewing company-wide dashboard access and communicating the feature to eligible users.",
-      "status": "supported",
-      "source": "Message Center post MC1173208",
-      "quote": "Review the assignment of the Copilot dashboard users with full company-wide data access and adjust VFAM policies as needed. ... Communicate the upcoming feature to eligible users so they know what to expect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing; Governance guidance: After rollout",
+      "n": 31,
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "The Learn export page is explicitly marked public preview, rather than final general-availability documentation.",
+      "claim": "The dashboard normally displays aggregated metrics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "Data in the Copilot Dashboard is aggregated to meet a minimum privacy threshold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Risk assessment: Data exposure; Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The export downloads automatically in the user's browser after selection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-      "quote": "This feature is for public preview customers only. Features in preview might not be complete and could undergo changes before becoming available in the broader release.",
+      "quote": "After you select Export data, the download starts automatically in your browser.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Learn documents a week-level export covering the past six months.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-      "quote": "You can download week-level metrics spanning the past six months",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Learn documents a day-level export covering the past 28 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-      "quote": "or day-level metrics spanning the past 28 days.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Learn says personal identifiers are replaced by anonymized IDs in the ordinary export.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-      "quote": "Personal identifiers are removed and replaced with anonymized IDs, unless your administrator has enabled identifiable export for you.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing; Open questions",
-      "type": "behaviour",
-      "claim": "Learn also documents an admin-enabled identifiable export option that MC1173208 does not describe.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-      "quote": "If your administrator has enabled identifiable export, the export also includes identifiable fields.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
+      "n": 33,
       "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The Learn preview notice says the feature allows personal data processing.",
+      "claim": "Microsoft says the preview allows personal data processing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
       "quote": "This preview feature allows personal data processing.",
@@ -344,7 +388,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 34,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The export includes Copilot Chat activity from users without Copilot licenses.",
@@ -355,54 +399,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Eligible users initiate an export by selecting Export data in the Copilot Dashboard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-      "quote": "Eligible tenants and users can export directly from the Copilot Dashboard by selecting Export data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Users choose Export by week or Export by day after selecting Export data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-      "quote": "Select Export by week, to download the last six months of data; or select Export by day, to download the last 28 days of data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Data exposure; Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The export download starts automatically in the user's browser.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-      "quote": "After you select Export data, the download starts automatically in your browser.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "No autonomous export behaviour is described in the feature documentation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Dashboard\" \"export\" \"automatic\" \"scheduled\"; read learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics in full. Its export procedure requires user selections; no autonomous export is described.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 35,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Users cannot customize the export to trim its metrics for a recipient.",
+      "claim": "The export cannot be customized to trim its metrics per recipient.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
       "quote": "You can't customize the exports.",
@@ -412,19 +412,8 @@
     {
       "n": 36,
       "where": "Risk assessment: Security & identity; Scope; rationale: impact",
-      "type": "availability",
-      "claim": "Export access requires global, company-level access to the Copilot Dashboard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-      "quote": "Access requirement – You must have global access to the Copilot Dashboard.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Security & identity; Scope; rationale: impact",
       "type": "role",
-      "claim": "Eligible global-access users include senior leaders identified through Entra ID data.",
+      "claim": "Eligible company-level users include senior leaders automatically identified through Entra ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
       "quote": "Senior leaders automatically identified through Entra ID data.",
@@ -432,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 37,
       "where": "Risk assessment: Security & identity; Scope; rationale: impact",
       "type": "role",
-      "claim": "Eligible users include people manually assigned global dashboard access by admins.",
+      "claim": "Eligible users include those manually assigned global dashboard access by administrators.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
       "quote": "Users manually assigned global access by admins",
@@ -443,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 38,
       "where": "Risk assessment: Security & identity; Scope; rationale: impact",
       "type": "role",
-      "claim": "Eligible users include delegates assigned by users with global dashboard access.",
+      "claim": "Delegates assigned by users with global dashboard access are eligible.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
       "quote": "Delegates assigned by users with global access.",
@@ -454,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 39,
       "where": "Risk assessment: Security & identity; Scope; rationale: impact",
       "type": "role",
-      "claim": "Eligible users include Viva Insights Analysts with global access.",
+      "claim": "Viva Insights Analysts with global access are eligible.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
       "quote": "Viva Insights Analysts with global access",
@@ -465,32 +454,21 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 40,
       "where": "Risk assessment: Security & identity; Scope; rationale: impact",
       "type": "role",
-      "claim": "The export page lists Microsoft 365 Global Administrators among eligible global-access users.",
+      "claim": "The export prerequisites list Microsoft 365 Global Administrators among users with global access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-      "quote": "Microsoft 365 Global Administrators",
+      "quote": "Access requirement ... You must have global access to the Copilot Dashboard. This includes: ... Microsoft 365 Global Administrators",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "availability",
-      "claim": "Managers with non-global, team-level dashboard views cannot export.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-      "quote": "Users with non-global access, such as managers with team-level views, can't access this feature to export data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
+      "n": 41,
       "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Delegates of global-access users inherit export access unless an organizational admin policy disables it.",
+      "type": "role",
+      "claim": "Delegates inherit export access unless an administrator policy disables it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
       "quote": "Delegates of users with global access automatically inherit data export access, unless your organization's admin policy disables it.",
@@ -498,43 +476,43 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Change & support",
+      "n": 42,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The week-level export includes only complete weeks for which metrics are available.",
+      "claim": "Export by week is a choice following Export data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-      "quote": "The week-level export includes the past six months of week-level Copilot metrics at the user level (anonymized IDs), up to the most recent complete week (Sunday–Saturday) for which metrics are available.",
+      "quote": "Select Export by week, to download the last six months of data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Export by day is the alternative export choice.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
+      "quote": "or select Export by day, to download the last 28 days of data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Change & support; controls[0]",
+      "type": "record",
+      "claim": "MC1173208 names the VFAM module Viva Insights and the feature Copilot Metrics Export.",
+      "status": "supported",
+      "source": "Message Center post MC1173208",
+      "quote": "Admins can manage access via Viva Feature Access Management (VFAM) settings, under Module: Viva Insights; Feature: Copilot Metrics Export.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Risk assessment: Change & support",
+      "where": "Risk assessment: Change & support; controls[0].note; Open questions",
       "type": "behaviour",
-      "claim": "The dashboard includes partial weeks, so its numbers can differ from the week-level export.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-      "quote": "The export only includes data for completed weeks, while the dashboard includes partial week(s) along with completed weeks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "The dashboard normally presents aggregated metrics, whereas the export provides user-level rows.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "Metrics are aggregated at the tenant level or user level, depending on the licenses your tenant has.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[0].note; Risk assessment: Change & support; Open questions",
-      "type": "behaviour",
-      "claim": "The export page now calls the setting User-level export and insights, while MC1173208 and the VFAM feature table use Copilot Metrics Export.",
+      "claim": "Learn calls the setting User-level export and insights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
       "quote": "The Export setting that previously controlled access to the export feature is now called User-level export and insights",
@@ -542,21 +520,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "One unified VFAM control governs both week-level and day-level exports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-      "quote": "The VFAM control is a single unified control for both the week-level and day-level export options.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
+      "n": 46,
       "where": "Risk assessment: Change & support",
       "type": "applicability",
-      "claim": "User-level export and insights also governs user-level insights on specific application cards.",
+      "claim": "The setting also governs user-level insights on specific application cards.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
       "quote": "This setting now controls access to the following: ... User-level insights on specific cards in the application",
@@ -564,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 47,
       "where": "Risk assessment: Change & support",
       "type": "applicability",
-      "claim": "User-level export and insights also governs user-level insights from Interactive insights.",
+      "claim": "The setting also governs user-level insights from Interactive insights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
       "quote": "User-level insights from Interactive insights",
@@ -575,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 48,
       "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Switching the setting off removes more than the download for leaders and managers.",
+      "type": "applicability",
+      "claim": "Turning the setting off removes more than the download for leaders and managers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
       "quote": "When off, leaders and managers can't export user-level data or view user-level insights on specific cards, and Interactive insights provides aggregated insights only.",
@@ -586,19 +553,8 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "The User-level export and insights setting remains on for the analyst role and cannot be changed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-      "quote": "Since analysts already have access to user-level data through advanced analysis experiences, the above-mentioned setting is always on for the analyst role and can't be changed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[0].note; Risk assessment: Change & support; Governance guidance",
+      "n": 49,
+      "where": "Risk assessment: Change & support; controls[0].note; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Export access policy changes can take up to 24 hours to appear.",
       "status": "supported",
@@ -608,131 +564,32 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].note; Governance controls",
-      "type": "role",
-      "claim": "The VFAM feature table assigns management of Copilot Metrics Export to Global admin and provides no user opt-out.",
+      "n": 50,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The week-level export includes only completed weeks.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "| Copilot Metrics Export (Preview) | No | Global admin | Viva Insights |",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
+      "quote": "The week-level export includes the past six months of week-level Copilot metrics at the user level (anonymized IDs), up to the most recent complete week (Sunday–Saturday) for which metrics are available.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "The Microsoft 365 admin center route is Settings > Viva > Settings > Manage feature access > Create a policy > Viva Insights > Copilot Metrics Export > Access setting.",
+      "n": 51,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The dashboard includes partial weeks, which can cause totals to differ from the week-level export.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
-      "quote": "select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy. ... select the app and feature ... Select the Access setting option",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
+      "quote": "The export only includes data for completed weeks, while the dashboard includes partial week(s) along with completed weeks.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId <FeatureId from Get-VivaModuleFeature> -Name <policy name> -IsFeatureEnabled $false -Everyone creates a tenant-wide disabling policy for the selected feature.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-      "quote": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Reflection -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone ... The FeatureId value is returned in the output of the cmdlet.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[0].governs; Governance controls",
-      "type": "applicability",
-      "claim": "The export feature supports tenant and user/group feature-access policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "Features support org-wide and user/group policies, unless otherwise noted in an app's feature documentation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "The Microsoft 365 admin center route is Settings > Viva > Settings > Manage feature access > Create a policy > Viva Insights > Viva Insights web app > Access setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
-      "quote": "select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy. ... select the app and feature ... Select the Access setting option",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId \"Viva Insights web app\" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone disables the web app for the tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Example: Turn off the Viva Insights web app for all users in your tenant ... ModuleId : VivaInsights ... FeatureId : Viva Insights web app ... Name : DisableFeatureForAll ... IsFeatureEnabled : false ... Everyone",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[1].governs; controls[1].note; Governance guidance",
-      "type": "applicability",
-      "claim": "Disabling the Viva Insights web app disables the entire app, including the Copilot Dashboard, rather than only exports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Turning this control off disables the entire app, which includes the Microsoft Copilot Dashboard, Copilot Analytics reports, and advanced analysis and admin tools.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[1].note",
-      "type": "role",
-      "claim": "The settings page lists the AI Administrator for managing the Viva Insights web app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Enable or disable the Viva Insights web app ... Applies to: AI Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[1].scope",
-      "type": "applicability",
-      "claim": "The Viva Insights web app control supports tenant scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Governance guidance: Before rollout; Open questions",
-      "type": "command",
-      "claim": "Get-VivaModuleFeature -ModuleId VivaInsights retrieves Viva Insights feature identifiers before scripting a policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "Get-VivaModuleFeature -ModuleId VivaInsights ... Find the feature that you'd like to create an access policy for and make note of its featureID.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "Get-VivaModuleFeature can be used to inspect a feature's supported policy scopes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-      "quote": "You can refer to supported policy scopes for a feature using the Get-VivaModuleFeature cmdlet.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
+      "n": 52,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "Export entitlement is included with the named qualifying product licenses rather than a separately documented export add-on.",
+      "claim": "The export is included subject to the stated tenant licensing prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
       "quote": "License requirement – Your tenant must have at least 50 Copilot or Viva Insights licenses assigned.",
@@ -740,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions",
       "type": "licensing",
-      "claim": "Learn gives an export prerequisite of at least 50 assigned Copilot or Viva Insights licenses.",
+      "claim": "Learn requires at least 50 assigned Copilot or Viva Insights licenses in the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
       "quote": "Your tenant must have at least 50 Copilot or Viva Insights licenses assigned.",
@@ -751,87 +608,54 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "n": 54,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions",
       "type": "record",
-      "claim": "MC1173208 requires at least 50 Microsoft 365 Copilot licenses, differing from Learn on whether Viva Insights licenses count.",
+      "claim": "MC1173208 instead requires at least 50 Microsoft 365 Copilot licenses.",
       "status": "supported",
       "source": "Message Center post MC1173208",
-      "quote": "This feature requires at least 50 Microsoft 365 Copilot licenses",
+      "quote": "This feature requires at least 50 Microsoft 365 Copilot licenses and applies to the Viva Insights web app.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Cost and licensing: Licence",
+      "n": 55,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Copilot Dashboard is available to Microsoft 365 or Office 365 business or enterprise customers with an active Exchange Online account.",
+      "claim": "The dashboard itself is available with a business or enterprise Microsoft 365 or Office 365 subscription and an active Exchange Online account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "The Microsoft Copilot Dashboard in Viva Insights is available to customers with a Microsoft 365 or Office 365 business or enterprise subscription and an active Exchange Online account",
+      "quote": "The Microsoft Copilot Dashboard in Viva Insights is available to customers with a Microsoft 365 or Office 365 business or enterprise subscription and an active Exchange Online account, but isn't supported for users with on-premises Exchange mailboxes.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No separate export license or add-on is published in the export documentation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot metrics\" \"export\" \"price\" \"meter\"; read learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics and copilot-dashboard. The prerequisite names Copilot or Viva Insights licenses, not an export add-on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
+      "n": 56,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The export page, roadmap record and MC1173208 name no separate export price.",
+      "claim": "No separate export license, add-on or price is published in the sources checked.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot metrics\" \"export\" \"price\" \"meter\"; read learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics in full, the roadmap record and MC1173208. None names an export price.",
+      "quote": "Searched: \"Copilot metrics\" \"export\" pricing meter license add-on; \"Copilot Dashboard\" \"export\" \"price\". Read export-copilot-metrics in full, copilot-dashboard licensing, MC1173208 and the roadmap; no separate export license or price found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Cost and licensing: Meter and cap; rationale: cost",
+      "n": 57,
+      "where": "Cost and licensing: Meter and cap; rationale: cost; front matter: cost",
       "type": "absence",
-      "claim": "The export page documents no export-specific meter.",
+      "claim": "The export page documents no meter, credit rate or spending control, leaving admin work as the only identified incremental cost.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Dashboard export metrics export audit activity event Viva Insights export price meter licensing; \"Copilot metrics\" \"export\" \"price\" \"meter\"; opened learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics. No export meter is stated.",
+      "quote": "Searched: \"Copilot metrics\" \"export\" pricing meter license add-on. Read export-copilot-metrics in full and dashboard licensing; neither names an export meter, credit rate or spending control. The supplied notice asks administrators to review access and communicate.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Cost and licensing: Meter and cap",
-      "type": "absence",
-      "claim": "The export page documents no export credit rate.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot metrics\" \"export\" \"price\" \"meter\"; read learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics in full. It gives no export credit rate.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Cost and licensing: Meter and cap",
-      "type": "absence",
-      "claim": "The export page documents no spending control for the export.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot metrics\" \"export\" \"price\" \"meter\"; read learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics in full. Its admin management section controls access, not spending.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
+      "n": 58,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Copilot Analytics processing takes up to seven days after license assignment, with an exception for day-level exports.",
+      "claim": "Copilot Analytics processing takes up to seven days after license assignment, except for the more recent day-level export.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
       "quote": "Data processing in Copilot Analytics takes up to seven days following license assignment, unless you're exporting day-level metrics, which provides more recent data.",
@@ -839,63 +663,206 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 59,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "The Organization export attribute comes from Entra ID or an admin-uploaded organizational data file.",
+      "claim": "Organization comes from Entra ID or an uploaded organizational data file.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-      "quote": "| Organization | Determined by Entra ID or through an organizational data file uploaded by admins. |",
+      "quote": "Organization | Determined by Entra ID or through an organizational data file uploaded by admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "The Job function column is blank when the uploaded organizational data file lacks that field.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
+      "quote": "FunctionType (Job function) | Determined by the organizational data file uploaded by admins. If the file doesn't include this field, the column appears blank in the export.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance guidance: Before rollout; Open questions",
+      "type": "command",
+      "claim": "Get-VivaModuleFeature -ModuleId VivaInsights lists features and their FeatureIds before policy creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "Get-VivaModuleFeature -ModuleId VivaInsights ... Find the feature that you'd like to create an access policy for and make note of its featureID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-VivaModuleFeature can report the supported policy scopes for a feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
+      "quote": "You can refer to supported policy scopes for a feature using the Get-VivaModuleFeature cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[0].note; Governance guidance: Before rollout; Governance controls",
+      "type": "role",
+      "claim": "The feature access management table lists Global admin as the role managing Copilot Metrics Export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "Copilot Metrics Export (Preview) | No | Global admin | Viva Insights",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "summary; Governance guidance: At rollout, first bullet",
+      "type": "applicability",
+      "claim": "An Off policy for everyone or selected groups can hold back export access, subject to the analyst exception explained later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
+      "quote": "When off, leaders and managers can't export user-level data ... Since analysts already have access to user-level data through advanced analysis experiences, the above-mentioned setting is always on for the analyst role and can't be changed.",
+      "severity": "minor",
+      "fix": "Append to the first At rollout bullet: 'The User-level export and insights setting remains on for the analyst role and cannot be changed.' This repeats the existing Governance controls qualification beside the advice to disable access."
+    },
+    {
+      "n": 65,
+      "where": "controls[1].note; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Turning off the Viva Insights web app disables the entire app, including the Copilot Dashboard, rather than only the export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "Turning this control off disables the entire app, which includes the Microsoft Copilot Dashboard, Copilot Analytics reports, and advanced analysis and admin tools.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "The export policy route is Settings > Viva > Settings > Manage feature access > Create a policy > Viva Insights > Copilot Metrics Export > Access setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy. ... select the app and feature ... Select the Access setting option",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[0].api; Governance controls: first row",
+      "type": "command",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId <FeatureId from Get-VivaModuleFeature> -Name <policy name> -IsFeatureEnabled $false -Everyone creates a tenant-wide disable policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
+      "quote": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Reflection -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone ... The FeatureId value is returned in the output of the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[1].ui; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "The web app policy route is Settings > Viva > Settings > Manage feature access > Create a policy > Viva Insights > Viva Insights web app > Access setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy. ... select the app and feature ... Select the Access setting option",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[1].api; Governance controls: second row",
+      "type": "command",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId \"Viva Insights web app\" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone disables the web app tenant-wide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "Example: Turn off the Viva Insights web app for all users in your tenant ... ModuleId : VivaInsights ... FeatureId : Viva Insights web app ... Name : DisableFeatureForAll ... IsFeatureEnabled : false ... Everyone",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[1].note",
+      "type": "role",
+      "claim": "The dashboard settings page lists AI Administrator for managing the web app control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "Enable or disable the Viva Insights web app ... Applies to: AI Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls: policy precedence",
+      "type": "behaviour",
+      "claim": "A custom user or group policy overrides the organization-wide setting, so a custom allow can override tenant-wide Off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "Custom policies take precedence over your org-wide settings. For example, if you have organization-wide access turned off, a custom policy could still allow access for specific users or groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls: user opt-out",
+      "type": "behaviour",
+      "claim": "The feature table lists no user opt-out control for Copilot Metrics Export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "Feature | Control for user opt-out? ... Copilot Metrics Export (Preview) | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls: command permissions",
+      "type": "role",
+      "claim": "The Add-VivaModuleFeaturePolicy reference requires Global Administrators or roles assigned at the feature level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
+      "quote": "Currently, you need to be a member of the Global Administrators role or the roles that have been assigned at the feature level to run this cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls: unified setting",
+      "type": "applicability",
+      "claim": "One VFAM control governs both week-level and day-level export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
+      "quote": "The VFAM control is a single unified control for both the week-level and day-level export options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance controls: analyst qualification",
+      "type": "applicability",
+      "claim": "The setting stays on for the analyst role and cannot be changed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
+      "quote": "Since analysts already have access to user-level data through advanced analysis experiences, the above-mentioned setting is always on for the analyst role and can't be changed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 76,
-      "where": "Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "Job function is blank in the export if the organizational data file lacks that field.",
+      "where": "Governance controls: automatic access",
+      "type": "applicability",
+      "claim": "The AutoCxoIdentification control governs automatic dashboard access for eligible users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-      "quote": "| FunctionType (Job function) | Determined by the organizational data file uploaded by admins. If the file doesn't include this field, the column appears blank in the export. |",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "This feature access control allows AI Administrators to enable or disable the auto-enablement feature for the Viva Insights web app in their tenant. ... FeatureId : AutoCxoIdentification",
       "severity": null,
       "fix": null
     },
     {
       "n": 77,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "User or group feature-access policies take precedence over tenant-wide policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "Policy Scope Levels (Most to Least Restrictive): ... User or Group Policies ... Tenant Policy ... Defaults",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "A custom user/group policy can enable access despite an organization-wide Off setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
-      "quote": "if you have organization-wide access turned off, a custom policy could still allow access for specific users or groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "The dashboard auto-enablement control uses ModuleId VivaInsights and FeatureId AutoCxoIdentification.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Example: Turn off dashboard auto-enablement for your tenant ... ModuleId : VivaInsights ... FeatureId : AutoCxoIdentification",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "Governance controls",
+      "where": "Governance controls: automatic access",
       "type": "applicability",
       "claim": "The auto-enablement control supports tenant-level policies only.",
       "status": "supported",
@@ -905,59 +872,81 @@
       "fix": null
     },
     {
-      "n": 81,
-      "where": "Open questions: audit log",
+      "n": 78,
+      "where": "Open questions: FeatureId",
       "type": "absence",
-      "claim": "The Viva Insights activities table does not list a Copilot Dashboard metrics export event.",
+      "claim": "The exact FeatureId returned for Copilot Metrics Export remains to be discovered from the tenant.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Insights\" \"export\" \"audit\" \"Copilot\"; opened learn.microsoft.com/purview/audit-log-activities and read its Viva Insights table. DownloadedReport is an analyst query-result download; no dashboard metrics export event is listed.",
+      "quote": "Searched: \"Copilot Metrics Export\" \"FeatureId\". Read export-copilot-metrics, feature-access-management, manage-access-policies and Add/Get-VivaModuleFeature references; they direct admins to retrieve feature IDs, without publishing this feature's ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Open questions: audit log",
+      "type": "absence",
+      "claim": "The Viva Insights activities table does not identify a Copilot Dashboard metrics export event.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Dashboard\" export audit log Viva Insights; site:learn.microsoft.com/purview/audit-log-activities \"Viva Insights\" \"export\". Read the current Viva Insights activities table: DownloadedReport is a query result download; no dashboard metrics export event is listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Open questions: unified exclusion list",
+      "type": "absence",
+      "claim": "The checked documentation does not settle whether the unified exclusion list also removes rows from this export.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot\" \"export\" \"exclusion list\". Read export-copilot-metrics and the unified exclusion list section of manage-settings-copilot-dashboard; the latter describes aggregated insights and reports, without specifying this user-level export.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Open questions: unified exclusion list",
+      "type": "applicability",
+      "claim": "The unified exclusion list hides specified users from dashboard aggregates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "Your organization might want to exclude certain users from being included in the aggregated insights in the Microsoft Copilot Dashboard, Agent Dashboard, Consumption Dashboard, or Viva Insights behavior collaboration reports",
       "severity": null,
       "fix": null
     },
     {
       "n": 82,
-      "where": "Open questions: unified exclusion list",
-      "type": "applicability",
-      "claim": "The unified exclusion list hides users from dashboard aggregated insights.",
+      "where": "Cost and licensing: Indirect cost; Governance guidance",
+      "type": "record",
+      "claim": "Microsoft asks administrators to review company-wide dashboard access and communicate the feature to eligible users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Your organization might want to exclude certain users from being included in the aggregated insights in the Microsoft Copilot Dashboard",
+      "source": "Message Center post MC1173208",
+      "quote": "Review the assignment of the Copilot dashboard users with full company-wide data access and adjust VFAM policies as needed. ... Communicate the upcoming feature to eligible users so they know what to expect.",
       "severity": null,
       "fix": null
     },
     {
       "n": 83,
-      "where": "Governance guidance: At rollout, first bullet",
-      "type": "applicability",
-      "claim": "An Off policy for everyone or selected groups can hold the export feature back, with the analyst exception explained later on the page.",
+      "where": "What's changing; Governance guidance: After rollout; Open questions",
+      "type": "record",
+      "claim": "The supplied Message Center post does not describe the day-level or identifiable export options documented on Learn.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-      "quote": "When off, leaders and managers can't export user-level data ... Since analysts already have access to user-level data through advanced analysis experiences, the above-mentioned setting is always on for the analyst role and can't be changed.",
-      "severity": "minor",
-      "fix": "Append to the first At rollout bullet: 'The User-level export and insights setting remains on for the analyst role and cannot be changed.' This repeats the existing Governance controls qualification where readers act on the Off-policy advice."
-    },
-    {
-      "n": 84,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "The Add-VivaModuleFeaturePolicy reference requires Global Administrators or roles assigned at the feature level.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-      "quote": "Currently, you need to be a member of the Global Administrators role or the roles that have been assigned at the feature level to run this cmdlet.",
+      "source": "Message Center post MC1173208",
+      "quote": "The export output remains de-identified, with each user represented by a hashed ID. ... The dataset includes weekly, user-level metrics from the past six months.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-26T19:41:32.550Z",
+    "at": "2026-12-28T07:43:54.724Z",
     "summary": {
       "links": 10,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -973,38 +962,38 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/feature-access-management",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/control-access-admin-center",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/manage-access-policies",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-activities",
@@ -1018,7 +1007,7 @@
         "side": "ui",
         "governs": "Whether company-level dashboard users can export Copilot metrics (tenant, group or user policy)",
         "docs": "https://learn.microsoft.com/viva/control-access-admin-center",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Viva",
@@ -1030,8 +1019,14 @@
           "Access setting"
         ],
         "missing": [
+          "Settings",
+          "Viva",
+          "Settings",
+          "Manage feature access",
+          "Create a policy",
           "Viva Insights",
-          "Copilot Metrics Export"
+          "Copilot Metrics Export",
+          "Access setting"
         ]
       },
       {
@@ -1039,16 +1034,16 @@
         "side": "api",
         "governs": "Whether company-level dashboard users can export Copilot metrics (tenant, group or user policy)",
         "docs": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-VivaModuleFeaturePolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether the Viva Insights web app, which hosts the Copilot Dashboard, is on",
         "docs": "https://learn.microsoft.com/viva/control-access-admin-center",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Viva",
@@ -1060,8 +1055,14 @@
           "Access setting"
         ],
         "missing": [
+          "Settings",
+          "Viva",
+          "Settings",
+          "Manage feature access",
+          "Create a policy",
           "Viva Insights",
-          "Viva Insights web app"
+          "Viva Insights web app",
+          "Access setting"
         ]
       },
       {
@@ -1069,9 +1070,9 @@
         "side": "api",
         "governs": "Whether the Viva Insights web app, which hosts the Copilot Dashboard, is on",
         "docs": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-VivaModuleFeaturePolicy",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1128,6 +1129,12 @@
     {
       "date": "2026-12-19",
       "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-26",
+      "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"
     }

@@ -3,7 +3,7 @@
   "roadmapId": 568782,
   "title": "Microsoft Teams: organisation-wide meeting and call troubleshooting in the Teams admin center",
   "status": "verified-with-gaps",
-  "date": "2026-12-25",
+  "date": "2026-12-28",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,29 +14,18 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 91,
-    "confirmed": 91,
+    "claims": 88,
+    "confirmed": 88,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing's rollout details, default state, control paths, commands and licence conditions are supported by the supplied records and Microsoft documentation. One minor correction remains: acknowledge that Microsoft's Teams Premium comparison gives a different retention period for live meeting telemetry.",
+  "summary": "The briefing passes: its controls, default state, licensing conditions and rollout facts are supported. One minor correction remains: acknowledge that Microsoft's Teams Premium comparison gives a different retention period for live meeting telemetry. The changed audit documentation still does not identify an event for viewing or exporting this troubleshooting data.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products, roadmapId; What's changing",
-      "type": "record",
-      "claim": "This is Microsoft Teams roadmap item 568782, concerning an organisation-wide monitoring and troubleshooting pane in Teams Admin Center.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 568782, \"title\": \"Microsoft Teams: Teams Admin Center - Single pane for monitoring & troubleshooting for meetings and calls across the organisation\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -47,18 +36,18 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is September CY2026.",
@@ -69,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -80,13 +69,24 @@
       "fix": null
     },
     {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "claim": "The roadmap lists GCC.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\" ]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
       "severity": null,
       "fix": null
     },
@@ -97,15 +97,26 @@
       "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Web\" ]",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "summary; What's changing; rationale: risk",
+      "where": "front matter: products, roadmapId, roadmapModified",
       "type": "record",
-      "claim": "Administrators can monitor meeting and call health across the organisation from the pane.",
+      "claim": "This is Microsoft Teams roadmap item 568782, modified on December 15, 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 568782; \"products\": [\"Microsoft Teams\"]; \"modified\": \"2026-12-15T00:07:57\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; summary",
+      "type": "record",
+      "claim": "The roadmap describes administrators monitoring meeting and call health across the organization.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Administrators can monitor meeting and call health across the organization",
@@ -113,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap describes uncovering recurring patterns.",
@@ -124,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "summary; What's changing",
+      "n": 11,
+      "where": "What's changing; summary",
       "type": "record",
-      "claim": "The roadmap describes troubleshooting active and completed meetings and calls.",
+      "claim": "The roadmap includes troubleshooting active meetings and calls.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "proactively troubleshoot issues impacting users in both active and completed meetings and calls.",
@@ -135,32 +146,32 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: defaultState; What's changing; Why it matters; controls[2].note",
-      "type": "default",
-      "claim": "The default state is on because the updated experience becomes available automatically after rollout.",
-      "status": "supported",
-      "source": "Message Center post MC1462463",
-      "quote": "No action is required. The updated experience will be available automatically after rollout.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 12,
-      "where": "summary; Why it matters",
+      "where": "What's changing; summary",
       "type": "record",
-      "claim": "Microsoft says no action is required.",
+      "claim": "The roadmap includes troubleshooting completed meetings and calls.",
       "status": "supported",
-      "source": "Message Center post MC1462463",
-      "quote": "No action is required.",
+      "source": "roadmap record",
+      "quote": "proactively troubleshoot issues impacting users in both active and completed meetings and calls.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; Governance guidance; controls[1].note; Governance controls",
+      "where": "title; summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "The notice gives Teams admin center > Meetings & Calls > Meetings or Calls as the route to the updated experience.",
+      "claim": "The Teams admin center provides an organization-wide centralized meeting and call monitoring experience.",
+      "status": "supported",
+      "source": "Message Center post MC1462463",
+      "quote": "We're excited to introduce an org-wide single pane for monitoring and troubleshooting meetings and calls in the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The notice gives the route Teams admin center > Meetings & Calls > Meetings or Calls.",
       "status": "supported",
       "source": "Message Center post MC1462463",
       "quote": "Navigate to Teams admin center > Meetings & Calls > Meetings or Calls to access the updated troubleshooting experience.",
@@ -168,24 +179,13 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice lists organisation-wide in-progress meetings.",
-      "status": "supported",
-      "source": "Message Center post MC1462463",
-      "quote": "View in-progress and completed meetings across the organization from a single location.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice lists organisation-wide completed meetings.",
+      "claim": "The notice lists in-progress and completed meetings.",
       "status": "supported",
       "source": "Message Center post MC1462463",
-      "quote": "Completed meetings: View meetings that occurred across the organization during the previous 30 days.",
+      "quote": "Review both in-progress and completed meetings, search for specific meetings, apply filters, and open meeting details for troubleshooting.",
       "severity": null,
       "fix": null
     },
@@ -193,15 +193,26 @@
       "n": 16,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice lists organisation-wide completed calls.",
+      "claim": "The notice lists organization-wide completed calls.",
       "status": "supported",
       "source": "Message Center post MC1462463",
-      "quote": "Completed calls: Review completed calls across the organization to investigate call quality issues.",
+      "quote": "Review completed calls across the organization to identify and troubleshoot call quality issues.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice documents searching for meetings by meeting identifiers.",
+      "status": "supported",
+      "source": "Message Center post MC1462463",
+      "quote": "Search for meetings using meeting identifiers and other filters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "What's changing",
       "type": "record",
       "claim": "The notice lists participant issue details.",
@@ -212,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The notice lists detailed telemetry and diagnostics for troubleshooting.",
+      "claim": "The notice lists detailed telemetry and diagnostics for root cause analysis.",
       "status": "supported",
       "source": "Message Center post MC1462463",
       "quote": "Detailed diagnostics: Drill down into telemetry and diagnostic information to support root cause analysis and troubleshooting.",
@@ -223,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 20,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice lists time filters for the last 7, 15 or 30 days or a custom date range.",
+      "claim": "The notice lists time filters of 7, 15 and 30 days or a custom date range.",
       "status": "supported",
       "source": "Message Center post MC1462463",
       "quote": "Time range (last 7 days, 15 days, 30 days, or a custom date range)",
@@ -234,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 21,
       "where": "What's changing",
       "type": "record",
       "claim": "The notice lists a filter for meetings with issues.",
@@ -245,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 22,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice lists an organiser filter.",
+      "claim": "The notice lists an organizer filter.",
       "status": "supported",
       "source": "Message Center post MC1462463",
       "quote": "Organizer",
@@ -256,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 23,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice lists a meeting-type filter.",
+      "claim": "The notice lists a meeting type filter.",
       "status": "supported",
       "source": "Message Center post MC1462463",
       "quote": "Meeting type",
@@ -267,21 +278,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice describes searching by meeting identifier.",
-      "status": "supported",
-      "source": "Message Center post MC1462463",
-      "quote": "Search for meetings using meeting identifiers and other filters.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 24,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice describes exporting meeting and call data for offline analysis.",
+      "claim": "The notice lists export for offline analysis.",
       "status": "supported",
       "source": "Message Center post MC1462463",
       "quote": "Export: Export meeting and call data for offline analysis, reporting, and investigation.",
@@ -292,7 +292,7 @@
       "n": 25,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The notice describes Microsoft 365 Copilot for Admins investigating individual meetings.",
+      "claim": "The notice lists Microsoft 365 Copilot for Admins investigation of individual meetings.",
       "status": "supported",
       "source": "Message Center post MC1462463",
       "quote": "Microsoft 365 Copilot for Admins: Use Copilot to investigate individual meetings or analyze trends across the organization.",
@@ -303,10 +303,10 @@
       "n": 26,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The notice describes Copilot analysing organisation-wide trends.",
+      "claim": "The notice lists Copilot analysis of organization-wide trends.",
       "status": "supported",
       "source": "Message Center post MC1462463",
-      "quote": "Use Copilot to investigate individual meetings or analyze trends across the organization.",
+      "quote": "Microsoft 365 Copilot for Admins: Use Copilot to investigate individual meetings or analyze trends across the organization.",
       "severity": null,
       "fix": null
     },
@@ -325,7 +325,7 @@
       "n": 28,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice gave Worldwide a rollout window beginning in late September 2026 and expected to complete by mid October 2026.",
+      "claim": "The notice gave Worldwide rollout from late September 2026 to an expected completion by mid October 2026.",
       "status": "supported",
       "source": "Message Center post MC1462463",
       "quote": "General Availability (Worldwide): Rollout will begin in late September 2026 and is expected to complete by mid October 2026.",
@@ -336,7 +336,7 @@
       "n": 29,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice gave GCC a rollout window beginning in late September 2026 and expected to complete by mid October 2026.",
+      "claim": "The notice gave GCC rollout from late September 2026 to an expected completion by mid October 2026.",
       "status": "supported",
       "source": "Message Center post MC1462463",
       "quote": "General Availability (GCC): Rollout will begin in late September 2026 and is expected to complete by mid October 2026.",
@@ -345,75 +345,86 @@
     },
     {
       "n": 30,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Learn describes a user view among three interconnected views.",
+      "where": "front matter: defaultState; What's changing; Why it matters; controls[2].note",
+      "type": "default",
+      "claim": "The default state is on because the updated experience becomes available automatically after rollout.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "User view - Shows a user's meeting history alongside weekly quality and activity trends.",
+      "source": "Message Center post MC1462463",
+      "quote": "No action is required. The updated experience will be available automatically after rollout.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Learn describes an interconnected meeting view.",
+      "where": "summary; Why it matters",
+      "type": "record",
+      "claim": "Microsoft's notice requires no administrator action.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "Meeting view - Shows the details of a specific meeting, including participant summaries, issue trends, and suggested root cause analysis.",
+      "source": "Message Center post MC1462463",
+      "quote": "No action is required.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Learn describes an interconnected participant view.",
+      "where": "Scope: Licence differences to reconcile; Governance guidance; Open questions",
+      "type": "record",
+      "claim": "The notice conditions in-progress meeting visibility on at least one Teams Premium or Teams Rooms Pro participant.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "Participant view - Shows session-level telemetry and diagnostics for a specific participant in a meeting.",
+      "source": "Message Center post MC1462463",
+      "quote": "In-progress meetings: View meetings, town halls, and webinars currently occurring in the organization when at least one participant has a Teams Premium license or Teams Rooms Pro license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "controls[1].ui; What's changing; Why it matters; Governance guidance; Governance controls",
-      "type": "admin-path",
-      "claim": "The documented per-user route is Teams admin center > Manage users > user > Meetings & calls.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn describes three connected views: user, meeting and participant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "In the left navigation, select Manage users. Select the user whose meetings you want to troubleshoot. ... Select the Meetings & calls tab",
+      "quote": "The meeting troubleshooting experience in the Teams admin center provides three interconnected views",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "What's changing; controls[1].note; Governance controls",
-      "type": "absence",
-      "claim": "The cited troubleshooting article does not give the notice's Meetings & Calls > Meetings route.",
+      "where": "controls[1].ui; What's changing; Governance guidance; Governance controls",
+      "type": "admin-path",
+      "claim": "Learn documents Teams admin center > Manage users > user > Meetings & calls for per-user troubleshooting.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams admin center\" \"Meetings & Calls\" \"disable\" monitoring troubleshooting. Read Monitor and troubleshoot Teams meetings and calls in full; its navigation starts at Manage users, not the notice's organisation-wide route.",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "In the left navigation, select **Manage users**. Select the user whose meetings you want to troubleshoot. ... Select the **Meetings & calls** tab",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
-      "type": "behaviour",
-      "claim": "Meeting and call quality is no longer labelled Good or Poor.",
+      "where": "What's changing; controls[1].note",
+      "type": "absence",
+      "claim": "The cited Learn article does not give the notice's Meetings & Calls > Meetings navigation route.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "What's changed - Meeting and call quality is no longer categorized as Good or Poor.",
+      "source": null,
+      "quote": "Searched: Teams \"Meetings & Calls\" \"Support Specialist\"; read monitor-troubleshoot-teams-meetings-calls in full. Its steps select Manage users, a user and the Meetings & calls tab, not the notice's organization-wide route.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "What's changing; Governance guidance",
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "The experience instead shows whether a user faced quality or reliability issues.",
+      "claim": "Meeting and call quality is no longer categorized as Good or Poor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "Meeting and call quality is no longer categorized as Good or Poor.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The replacement quality presentation identifies whether the user had quality or reliability issues.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
       "quote": "Instead, you can now check if the user faced any quality or reliability issues in the meeting.",
@@ -421,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 38,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Completed-meeting quality is judged using intelligent media classifiers after telemetry is aggregated.",
+      "claim": "Completed meeting quality is judged using intelligent media classifiers after telemetry is aggregated.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
       "quote": "Once a meeting is complete and the telemetry is aggregated, media quality is judged using intelligent media classifiers.",
@@ -432,84 +443,7 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Participant details include a location based on public IP.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "Location based on public IP",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 39,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Participant details show the device used.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "Device used",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Participant details show the username.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "Username and license type",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Participant details show the licence type.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "Username and license type",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Participant details show the first join time.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "First join time and last leave time",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Participant details show the last leave time.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "First join time and last leave time",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Participant details show total meeting duration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "Total duration in the meeting",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "A highlighted telemetry value does not necessarily mean the user experienced poor quality.",
@@ -520,13 +454,79 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 40,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "An issue identified while a meeting is in progress does not necessarily mean the user experienced degraded quality.",
+      "claim": "An issue identified while a meeting is in progress does not necessarily mean degraded media quality.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
       "quote": "Since these values are general targets based on expected performance, the existence of an issue doesn't necessarily mean the user experienced degraded media quality.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Participant details include username.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "Username and license type",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Participant details include license type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "Username and license type",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Data exposure; Why it matters",
+      "type": "behaviour",
+      "claim": "Participant details include the device used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "Device used",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Participant details include a location based on public IP.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "Location based on public IP",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Participant details include first join and last leave times.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "First join time and last leave time",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Participant details include total meeting duration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "Total duration in the meeting",
       "severity": null,
       "fix": null
     },
@@ -545,10 +545,10 @@
       "n": 48,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Relevant identifiable information is not obfuscated for peer-to-peer calls because the shared session requires participant information for troubleshooting.",
+      "claim": "For peer-to-peer calls, relevant identifiable information is not obfuscated because troubleshooting the shared session requires participant information.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "For peer-to-peer (P2P) calls, relevant EUII is not obfuscated because the shared call session requires participant information to support effective troubleshooting.",
+      "quote": "For peer-to-peer (P2P) calls, relevant EUII is **not** obfuscated because the shared call session requires participant information to support effective troubleshooting.",
       "severity": null,
       "fix": null
     },
@@ -556,18 +556,29 @@
       "n": 49,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Export downloads completed-meeting data for the 30-day period as a CSV file.",
+      "claim": "Export includes completed meeting data for the 30-day period.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "Select Export from the completed meetings list. ... The data for all completed meetings in the 30-day period is downloaded as a CSV file.",
+      "quote": "The data for all completed meetings in the 30-day period is downloaded as a CSV file.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Export downloads the completed meeting data as a CSV file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "The data for all completed meetings in the 30-day period is downloaded as a CSV file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "Risk assessment: Security & identity; Cost and licensing; Scope; Governance controls; rationale: risk",
       "type": "role",
-      "claim": "The experience requires a supported admin role assigned in Microsoft Entra ID.",
+      "claim": "Access requires a supported administrator role assigned in Microsoft Entra ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
       "quote": "You have one of the supported admin roles assigned in Microsoft Entra ID.",
@@ -575,21 +586,21 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Risk assessment: Security & identity; Cost and licensing",
-      "type": "applicability",
-      "claim": "Where Administrative Units are used, AU assignment determines which users' meetings the admin can access.",
+      "n": 52,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Teams Reader cannot access users' Meetings & Calls details.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "If your organization uses Administrative Units (AUs), your AU assignment determines which users' meetings you can access.",
+      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+      "quote": "Cannot access Meetings & Calls details of users",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 53,
       "where": "Risk assessment: Security & identity; Cost and licensing",
       "type": "role",
-      "claim": "Partner admins using GDAP need Teams Communications Support Specialist or Teams Communications Support Engineer in the customer tenant.",
+      "claim": "GDAP partner admins need Teams Communications Support Specialist or Teams Communications Support Engineer in the customer tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
       "quote": "Partner admins using Granular Delegated Admin Privileges (GDAP) must be assigned the Teams Communications Support Specialist (TCSS) or Teams Communications Support Engineer (TCSE) role in the customer tenant.",
@@ -597,7 +608,62 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 54,
+      "where": "Risk assessment: Security & identity; Cost and licensing",
+      "type": "applicability",
+      "claim": "Administrative Unit assignments determine which users' meetings an administrator can access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "If your organization uses Administrative Units (AUs), your AU assignment determines which users' meetings you can access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Troubleshoot opens Copilot in a chat window with a prefilled prompt that the administrator runs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "Copilot opens in a chat window within the Teams admin center with a prefilled prompt. Just run the prompt and Copilot provides a detailed analysis of the user's experience in the meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "In-progress meetings were previously shown under Recent meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "the **In-progress meetings** list (earlier these meetings showed up as \"Recent meetings\")",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Completed meetings were previously shown in Recent meetings or Past meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "the **Completed meetings** list (earlier these meetings showed up as both \"Recent meetings\" and \"Past meetings\" depending on user license and elapsed time)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Completed meeting telemetry can take 30 minutes to 2 hours to process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "Once the meeting has ended, it might take from 30 minutes to 2 hours for the telemetry to be processed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
       "where": "Cost and licensing",
       "type": "behaviour",
       "claim": "The users whose meetings are investigated must use Microsoft Teams.",
@@ -608,153 +674,21 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls",
-      "type": "role",
-      "claim": "Teams Reader cannot access users' Meetings & Calls details.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Teams Reader ... Cannot access Meetings & Calls details of users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[0].note; Governance controls; Governance guidance",
-      "type": "role",
-      "claim": "The roles article gives Teams Administrator access to everything in the Teams admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Teams Administrator ... Everything in the Microsoft Teams admin center and associated PowerShell controls",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[0].note; Governance controls",
-      "type": "role",
-      "claim": "The roles article limits Teams Communications Support Specialist's user-information view to the specific user searched for.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Teams Communications Support Specialist ... Access user profile page for troubleshooting calls in Call Analytics. Can only view user information for the specific user being searched for.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[0].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Tenant-scope roles can be assigned at Microsoft Entra admin center > Identity > Roles & admins > role > Add assignments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "Browse to Identity > Roles & admins. ... Select a role name to open the role. ... Select Add assignments and then select the users, groups, or agent identities you want to assign to this role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "New-MgRoleManagementDirectoryRoleAssignment with DirectoryScopeId '/', PrincipalId and RoleDefinitionId assigns a tenant-scope role to a user or role-assignable group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "$directoryScope = '/'\n$roleAssignment = New-MgRoleManagementDirectoryRoleAssignment `\n   -DirectoryScopeId $directoryScope -PrincipalId $user.Id `\n   -RoleDefinitionId $roleDefinition.Id",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[1].api; Governance controls; Governance guidance",
-      "type": "command",
-      "claim": "GET /v1.0/communications/callRecords lists call records as an alternative programmatic feed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/callrecords-cloudcommunications-list-callrecords?view=graph-rest-1.0",
-      "quote": "Get the list of callRecord objects and their properties. ... GET https://graph.microsoft.com/v1.0/communications/callRecords",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 60,
-      "where": "controls[1].note; Governance controls",
-      "type": "role",
-      "claim": "The call-records list API names the application permission CallRecords.Read.All.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The troubleshooting article's prerequisites list does not name a license for the administrator.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/callrecords-cloudcommunications-list-callrecords?view=graph-rest-1.0",
-      "quote": "| Application | CallRecords.Read.All | Not available. |",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "You have one of the supported admin roles assigned in Microsoft Entra ID.",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
-      "where": "controls[1].note; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft has not documented the new organisation-wide pages as using the Graph call-records API or its permissions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams admin center organization-wide Meetings Calls Teams Communications Support Specialist roles callRecords data source. Read troubleshooting article, Teams roles, List callRecords and call-records overview; none identifies the pane's backend API or equates its permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[2].ui; controls[2].api; controls[2].note; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "No tenant-wide UI switch or API to turn the organisation-wide Meetings & Calls pages on or off is documented at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams admin center\" \"Meetings & Calls\" \"disable\" monitoring troubleshooting. Read troubleshooting article and Teams roles; searched Set-CsTeamsMeetingPolicy reference for troubleshoot, telemetry, analytics, monitor and admincenter; found no pane switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The in-progress list replaces meetings previously shown under Recent meetings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "The view includes the In-progress meetings list (earlier these meetings showed up as \"Recent meetings\")",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The completed list replaces meetings previously shown under Recent meetings or Past meetings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "the Completed meetings list (earlier these meetings showed up as both \"Recent meetings\" and \"Past meetings\" depending on user license and elapsed time)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Completed-meeting telemetry may take 30 minutes to 2 hours to process after the meeting ends.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "Once the meeting has ended, it might take from 30 minutes to 2 hours for the telemetry to be processed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is mixed, with general troubleshooting availability and licence-dependent telemetry retention and Copilot analysis.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "Meeting troubleshooting data (real-time granular and aggregate) is available for all Teams users regardless of license type. However, the depth and retention period of telemetry data varies by license. ... This option is only available if at least one user in your organization has a Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Learn says real-time granular and aggregate troubleshooting data is available for all Teams users regardless of licence type.",
+      "claim": "Learn says real-time granular and aggregate troubleshooting data is available for all Teams users regardless of license type.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
       "quote": "Meeting troubleshooting data (real-time granular and aggregate) is available for all Teams users regardless of license type.",
@@ -762,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 62,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Telemetry depth and retention vary by licence.",
+      "claim": "Telemetry depth and retention vary by license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
       "quote": "However, the depth and retention period of telemetry data varies by license.",
@@ -773,40 +707,29 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The troubleshooting article's prerequisites list names no licence for the administrator.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams admin center meetings troubleshooting Copilot analysis pricing credits license billing. Read the troubleshooting article's complete Prerequisites section: supported Entra role, AU scope, partner GDAP role and investigated users using Teams; no administrator licence is named there.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
+      "n": 63,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Learn says real-time telemetry for Teams Premium accounts is available for seven days after the meeting ends.",
+      "claim": "Learn retains real-time telemetry for Teams Premium users and accounts for seven days after the meeting ends.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "Real-time telemetry is available for users and accounts with Teams Premium and Teams Rooms Pro licenses for seven days after the meeting ends.",
+      "quote": "Real-time telemetry is available for users and accounts with **Teams Premium** and **Teams Rooms Pro** licenses for seven days after the meeting ends.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
+      "n": 64,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Learn says real-time telemetry for Teams Rooms Pro accounts is available for seven days after the meeting ends.",
+      "claim": "Learn retains real-time telemetry for Teams Rooms Pro users and accounts for seven days after the meeting ends.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "Real-time telemetry is available for users and accounts with Teams Premium and Teams Rooms Pro licenses for seven days after the meeting ends.",
+      "quote": "Real-time telemetry is available for users and accounts with **Teams Premium** and **Teams Rooms Pro** licenses for seven days after the meeting ends.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 72,
+      "n": 65,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The troubleshooting article says other users' real-time telemetry is retained for the duration of the meeting.",
@@ -814,10 +737,10 @@
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
       "quote": "For all other users, the real-time telemetry is retained for the duration of the meeting.",
       "severity": "minor",
-      "fix": "After this sentence add: \"Microsoft's Teams Premium licensing comparison separately lists 'Live meeting telemetry (24-hour retention)' for Teams and Teams Premium, which differs from the troubleshooting article's duration-of-meeting statement for other users.\" Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams#advanced-collaboration-tools and add that URL to sources."
+      "fix": "After the retention sentence add: \"Microsoft's Teams Premium licensing comparison separately lists 'Live meeting telemetry (24-hour retention)' for Teams and Teams Premium, which differs from the troubleshooting article's duration-of-meeting statement for other users.\" Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams#advanced-collaboration-tools and add that URL to sources."
     },
     {
-      "n": 73,
+      "n": 66,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Aggregated telemetry is available for all users for 30 days after the meeting ends.",
@@ -828,10 +751,10 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 67,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions",
       "type": "licensing",
-      "claim": "Learn makes Copilot analysis available only when at least one user in the organisation has a Copilot licence.",
+      "claim": "The article requires at least one Copilot-licensed user in the organization for its Copilot analysis option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
       "quote": "This option is only available if at least one user in your organization has a Copilot license.",
@@ -839,65 +762,65 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 68,
       "where": "Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "The troubleshooting article names no further Copilot licence condition or charge, and a pane-specific Copilot Credits requirement was not found.",
+      "claim": "The troubleshooting article names no further Copilot license condition or charge.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams admin center meetings troubleshooting Copilot analysis pricing credits license billing. Read troubleshooting article and usage-based billing services list; no further licence condition, feature charge or Copilot Credits requirement is stated for this pane.",
+      "quote": "Searched: \"Copilot\" \"Teams admin center\" \"licensing\" troubleshooting; \"Teams admin center\" \"Copilot\" \"credits\" license troubleshooting. Read the troubleshooting article in full; it gives the one-user Copilot condition but no further license or charge.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 76,
+      "n": 69,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects license-independent base data with license-dependent telemetry and a Copilot entitlement condition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "Meeting troubleshooting data (real-time granular and aggregate) is available for all Teams users regardless of license type. However, the depth and retention period of telemetry data varies by license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
       "where": "front matter: licensing.notes; rationale: cost",
       "type": "absence",
-      "claim": "No separate price for this monitoring and troubleshooting pane is published in the sources checked.",
+      "claim": "No separate price is published for this troubleshooting pane.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams admin center meetings troubleshooting Copilot analysis pricing credits license billing. Read troubleshooting article, Teams Premium licensing and usage-based billing services list; found licence-dependent functionality but no separate price for this pane.",
+      "quote": "Searched: Teams admin center Meetings Calls disable switch PowerShell meeting troubleshooting Copilot license pricing credits single pane; Copilot Teams admin center credits license troubleshooting. Read feature article, Teams Premium licensing and usage-based billing search excerpts; no pane price found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
-      "where": "Scope",
+      "n": 71,
+      "where": "Scope: Who and where",
       "type": "availability",
-      "claim": "Learn lists Worldwide (Public) availability.",
+      "claim": "Learn lists Worldwide (Public) and GCC availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "Available in: Worldwide (Public), GCC",
+      "quote": "**Available in:** Worldwide (Public), GCC",
       "severity": null,
       "fix": null
     },
     {
-      "n": 78,
-      "where": "Scope",
+      "n": 72,
+      "where": "Scope: Who and where",
+      "type": "applicability",
+      "claim": "Learn applies the experience to conferences including events and calls across Windows, Mac, Android, iOS and Web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "**Applies to:** Conferences (including Events) and Calls - across Windows, Mac, Android, iOS, and Web",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Scope: Who and where",
       "type": "availability",
-      "claim": "Learn lists GCC availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "Available in: Worldwide (Public), GCC",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "Learn says the experience applies to conferences including events and calls across Windows, Mac, Android, iOS and Web.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "Applies to: Conferences (including Events) and Calls - across Windows, Mac, Android, iOS, and Web",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "For events, telemetry is available for presenters and organisers if they participate.",
+      "claim": "Event telemetry is available for presenters and organizers when they participate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
       "quote": "For events, telemetry is only available for presenters and organizers (if they are participating).",
@@ -905,9 +828,9 @@
       "fix": null
     },
     {
-      "n": 81,
-      "where": "Scope",
-      "type": "applicability",
+      "n": 74,
+      "where": "Scope: Who and where",
+      "type": "availability",
       "claim": "Event telemetry is not available for other attendees.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
@@ -916,21 +839,142 @@
       "fix": null
     },
     {
-      "n": 82,
-      "where": "Scope: Licence differences to reconcile; Governance guidance; Open questions",
-      "type": "record",
-      "claim": "The notice says in-progress meetings require at least one participant with Teams Premium or Teams Rooms Pro.",
+      "n": 75,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Tenant-scope Entra role assignment is reached through Microsoft Entra admin center > Identity > Roles & admins > role > Add assignments.",
       "status": "supported",
-      "source": "Message Center post MC1462463",
-      "quote": "In-progress meetings: View meetings, town halls, and webinars currently occurring in the organization when at least one participant has a Teams Premium license or Teams Rooms Pro license.",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Browse to **Identity** > **Roles & admins**. ... Select a role name to open the role. ... Select **Add assignments** and then select the users, groups, or agent identities you want to assign to this role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "New-MgRoleManagementDirectoryRoleAssignment -DirectoryScopeId '/' -PrincipalId <user-or-group-id> -RoleDefinitionId <role-definition-id> assigns a role at tenant scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "$directoryScope = '/'\n...\n$roleAssignment = New-MgRoleManagementDirectoryRoleAssignment `\n    -DirectoryScopeId $directoryScope -PrincipalId $group.Id `\n    -RoleDefinitionId $roleDefinition.Id",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[0].note; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "The roles page gives Teams Administrator access to everything in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+      "quote": "Everything in the Microsoft Teams admin center and associated PowerShell controls",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Teams Communications Administrator is a role with user call-quality troubleshooting access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+      "quote": "View user profile page and troubleshoot user call quality problems using the advanced troubleshooting toolset.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Teams Communications Support Engineer has advanced user call-quality troubleshooting access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+      "quote": "View user profile page and troubleshoot user call quality problems using advanced troubleshooting toolset.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "controls[0].note; Governance controls; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "The roles page limits Teams Communications Support Specialist's user-information view to the specific user searched for.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+      "quote": "Access user profile page for troubleshooting calls in Call Analytics. Can only view user information for the specific user being searched for.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "controls[1].api; Governance controls; Governance guidance: After rollout",
+      "type": "command",
+      "claim": "GET /v1.0/communications/callRecords lists call records as an existing programmatic feed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/callrecords-cloudcommunications-list-callrecords?view=graph-rest-1.0",
+      "quote": "GET https://graph.microsoft.com/v1.0/communications/callRecords",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "The call records list API uses the application permission CallRecords.Read.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/callrecords-cloudcommunications-list-callrecords?view=graph-rest-1.0",
+      "quote": "| Application | CallRecords.Read.All | Not available. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 83,
-      "where": "Scope: Licence differences to reconcile; Open questions",
+      "where": "controls[2].ui; controls[2].api; Governance controls; rationale: risk; Open questions",
+      "type": "absence",
+      "claim": "No tenant-wide UI or API switch is documented to turn the organization-wide Meetings & Calls pages on or off.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Meetings & Calls\" \"disable\" \"PowerShell\"; site:learn.microsoft.com/microsoftteams \"troubleshooting\" \"disable\" \"admin center\" monitoring. Read feature and roles articles; results document role access and unrelated meeting policies, not a pane switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft has not identified Graph call records or its permissions as the data source or access control for the new pane.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"single pane\" \"CallRecords\". Read feature article and List callRecords reference, plus call records overview and FAQ search excerpts; no pane/data-source or permission-equivalence statement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The cited documentation does not settle how the Support Specialist searched-user limitation applies to the new organization-wide lists.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"organisation-wide\" \"Support Specialist\" meetings calls; \"Teams\" \"Meetings & Calls\" \"Support Specialist\". Read feature and roles articles; returned Call Analytics and AU excerpts concern per-user access, not the new lists.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Governance guidance: After rollout; Open questions",
+      "type": "absence",
+      "claim": "The Teams activities audit list names no event specifically recording viewing or exporting meeting troubleshooting data.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"meeting troubleshooting\" \"audit\" export. Read the current audit-log-activities Teams table and Teams Evaluation Data Hub section; searched full text for troubleshooting and meeting viewing/export. No event identifies access to this troubleshooting data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Scope: Licence differences to reconcile; Risk assessment: Change & support; Open questions",
       "type": "licensing",
-      "claim": "Learn says in-progress meeting data includes all users regardless of licence type while the meeting is live.",
+      "claim": "Learn says in-progress meeting data includes all users regardless of license type while the meeting is live.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
       "quote": "In-progress meeting data includes all users regardless of license type, while the meeting is live.",
@@ -938,103 +982,26 @@
       "fix": null
     },
     {
-      "n": 84,
-      "where": "Risk assessment: Change & support; Scope: Licence differences to reconcile; Open questions",
-      "type": "absence",
-      "claim": "The sources checked do not explain how the notice's participant-licence condition fits with Learn's all-users statement.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"single pane\" monitoring troubleshooting roles licensing; Teams admin center meetings troubleshooting Copilot analysis pricing credits license billing. Read MC1462463, troubleshooting article and Teams Premium comparison; no reconciliation of these statements was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The Troubleshoot action opens Copilot in a Teams admin center chat window with a prefilled prompt.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "select the Troubleshoot table action. Copilot opens in a chat window within the Teams admin center with a prefilled prompt.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The administrator runs the prefilled prompt to obtain Copilot's meeting analysis.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "Just run the prompt and Copilot provides a detailed analysis of the user's experience in the meeting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "Teams Communications Administrator is a relevant role to inventory for user call-quality troubleshooting access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Teams Communications Administrator ... View user profile page and troubleshoot user call quality problems using the advanced troubleshooting toolset.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 88,
-      "where": "Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "Teams Communications Support Engineer is a relevant role to inventory for user call-quality troubleshooting access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Teams Communications Support Engineer ... View user profile page and troubleshoot user call quality problems using advanced troubleshooting toolset.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
-      "where": "Governance guidance: After rollout; Open questions",
+      "where": "Scope: Licence differences to reconcile",
       "type": "absence",
-      "claim": "The Microsoft Purview Teams activities list names no event for viewing or exporting meeting troubleshooting data at the time of writing.",
+      "claim": "The notice and Learn do not explain how their different in-progress license statements fit together.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams admin center audit event viewing exporting meeting troubleshooting data. Opened Audit log activities; searched for troubleshoot, telemetry, export.*meeting and view.*meeting. Also read Teams auditing search results; none documents an event for viewing or exporting this telemetry.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 90,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The checked documentation does not specifically explain how the Support Specialist's searched-user limit is implemented in the new organisation-wide lists.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams admin center organization-wide Meetings Calls Teams Communications Support Specialist roles callRecords data source. Read Teams roles and troubleshooting article; neither specifically explains the searched-user limit in the new organisation-wide lists.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 91,
-      "where": "Why it matters; rationale: impact",
-      "type": "absence",
-      "claim": "The sources describe an administrator-facing change rather than a change to the end-user meeting experience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"single pane\" monitoring troubleshooting roles licensing. Read roadmap, MC1462463 and troubleshooting article; the notice identifies Teams administrators as affected and describes new admin-centre views, not changes to end-user meeting behaviour.",
+      "quote": "Searched: Teams admin center Meetings Calls disable switch PowerShell meeting troubleshooting Copilot license pricing credits single pane. Read MC1462463 and the troubleshooting article, including prerequisites and in-progress meetings; neither reconciles the two license statements.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T02:38:30.239Z",
+    "at": "2026-12-28T07:43:53.266Z",
     "summary": {
       "links": 7,
-      "unreachable": 0,
+      "unreachable": 3,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1050,8 +1017,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
@@ -1060,13 +1027,13 @@
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/callrecords-cloudcommunications-list-callrecords?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-activities",
@@ -1080,44 +1047,52 @@
         "side": "ui",
         "governs": "Which admins hold the Teams roles that can open meeting and call details",
         "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Identity",
           "Roles & admins",
           "role",
           "Add assignments"
         ],
-        "missing": []
+        "missing": [
+          "Identity",
+          "Roles & admins",
+          "role",
+          "Add assignments"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which admins hold the Teams roles that can open meeting and call details",
         "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "reachable": true,
+        "reachable": false,
         "token": "New-MgRoleManagementDirectoryRoleAssignment",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Where admins open meeting and call troubleshooting data, and the call records feed",
         "docs": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage users",
           "Meetings & calls"
         ],
-        "missing": []
+        "missing": [
+          "Manage users",
+          "Meetings & calls"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Where admins open meeting and call troubleshooting data, and the call records feed",
         "docs": "https://learn.microsoft.com/graph/api/callrecords-cloudcommunications-list-callrecords?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/communications/callRecords",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1149,6 +1124,12 @@
     },
     {
       "date": "2026-12-15",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

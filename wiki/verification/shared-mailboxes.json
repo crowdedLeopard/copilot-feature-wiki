@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Shared mailboxes: who can read, send from and sign in to a team mailbox?",
   "status": "verified-with-gaps",
-  "date": "2026-12-22",
+  "date": "2026-12-28",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,30 +15,30 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 110,
-    "confirmed": 110,
+    "claims": 96,
+    "confirmed": 96,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The permissions, administrative routes, licensing limits and sign-in guidance are supported by Microsoft documentation. The Copilot example needs a source citation; the page appropriately reports the conflicting Microsoft guidance on default sign-in and Send on Behalf.",
+  "summary": "The documented controls, licensing rules and audit statements are supported, including the delegation event on the changed audit activities page. The Copilot Chat example needs its supporting Microsoft source added to the citations.",
   "claims": [
     {
       "n": 1,
-      "where": "controls[0].ui",
+      "where": "controls[0].ui; Governance controls: Full Access",
       "type": "admin-path",
-      "claim": "Full Access is assigned in Exchange admin center through Recipients > Mailboxes > shared mailbox > Manage mailbox delegation > Full Access (Read and manage) > Edit > Add permissions.",
+      "claim": "Full Access is granted in the Exchange admin center at Recipients > Mailboxes > shared mailbox > Manage mailbox delegation > Full Access (Read and manage) > Edit > Add permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
-      "quote": "Select the shared mailbox, and then click Manage mailbox delegation. To grant or remove Full Access (Read and manage) and Send As permissions, click Edit next to the permission type.",
+      "quote": "To grant or remove Full Access (Read and manage) and Send As permissions, click Edit next to the permission type.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "controls[0].api",
+      "where": "controls[0].api; Governance controls: Full Access",
       "type": "command",
       "claim": "Add-MailboxPermission -Identity <MailboxIdentity> -User <DelegateIdentity> -AccessRights FullAccess -InheritanceType All grants Full Access.",
       "status": "supported",
@@ -49,18 +49,18 @@
     },
     {
       "n": 3,
-      "where": "controls[1].ui",
+      "where": "controls[1].ui; Governance controls: Send As",
       "type": "admin-path",
-      "claim": "Send As is assigned in Exchange admin center through Recipients > Mailboxes > shared mailbox > Manage mailbox delegation > Send As > Edit > Add permissions.",
+      "claim": "Send As is granted in the Exchange admin center at Recipients > Mailboxes > shared mailbox > Manage mailbox delegation > Send As > Edit > Add permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
-      "quote": "To grant or remove Full Access (Read and manage) and Send As permissions, click Edit next to the permission type. On the Manage mailbox delegation page, you can remove permissions already added by clicking on the users listed (if any) or grant the permission by clicking Add permissions",
+      "quote": "To grant or remove Full Access (Read and manage) and Send As permissions, click Edit next to the permission type.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "controls[1].api",
+      "where": "controls[1].api; Governance controls: Send As",
       "type": "command",
       "claim": "Add-RecipientPermission -Identity <MailboxOrGroupIdentity> -Trustee <DelegateIdentity> -AccessRights SendAs grants Send As.",
       "status": "supported",
@@ -71,40 +71,29 @@
     },
     {
       "n": 5,
-      "where": "controls[2].ui",
+      "where": "controls[2].ui; Governance controls: Send on Behalf",
       "type": "admin-path",
-      "claim": "Send on Behalf can be granted to a shared mailbox in Microsoft 365 admin center through Users > Active users > shared mailbox > Mail > Send on behalf of permissions > Add permissions.",
+      "claim": "The Microsoft 365 admin center route for Send on Behalf is Users > Active users > shared mailbox > Mail > Send on behalf of permissions > Add permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/give-mailbox-permissions-to-another-user",
-      "quote": "In the Microsoft 365 admin center, go to Users > Active users. Select the name of the user (from whom you plan to give a Send on behalf permission) to open their properties pane. On the Mail tab, select Send on behalf of permissions. Select Add permissions",
+      "quote": "On the Mail tab, select Send on behalf of permissions.\n4. Select Add permissions, then choose the name of the user or users that you want to allow to send email on behalf of this mailbox.",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "controls[2].api",
+      "where": "controls[2].api; Governance controls: Send on Behalf",
       "type": "command",
       "claim": "Set-Mailbox -Identity <MailboxOrGroupIdentity> -GrantSendOnBehalfTo <Delegates> sets Send on Behalf delegates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "You use the GrantSendOnBehalfTo parameter on the various mailbox and group Set- cmdlets to manage the Send on Behalf permission for mailboxes and groups: Set-Mailbox",
+      "quote": "You use the GrantSendOnBehalfTo parameter on the various mailbox and group Set- cmdlets to manage the Send on Behalf permission for mailboxes and groups:\n\n- Set-Mailbox",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "controls[3].ui",
-      "type": "absence",
-      "claim": "Microsoft does not document an admin UI control for disabling shared mailbox auto-mapping.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Exchange shared mailbox auto-mapping disable admin center UI PowerShell only; \"shared mailbox\" \"automapping\" \"admin center\" \"disable\". Read Create a shared mailbox, Manage permissions for recipients, and How to remove automapping for a shared mailbox; no UI switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "controls[3].api; What to check",
+      "where": "controls[3].api; Governance controls: auto-mapping; What to check",
       "type": "command",
       "claim": "Add-MailboxPermission -Identity <MailboxIdentity> -User <DelegateIdentity> -AccessRights FullAccess -InheritanceType All -AutoMapping $false grants Full Access without auto-mapping.",
       "status": "supported",
@@ -114,87 +103,87 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "controls[4].ui",
+      "n": 8,
+      "where": "controls[4].ui; Governance controls: sign-in",
       "type": "admin-path",
-      "claim": "Account sign-in is blocked in Microsoft 365 admin center through Users > Active users > user > Block sign-in > Block this user from signing in.",
+      "claim": "Sign-in is blocked at Microsoft 365 admin center > Users > Active users > user > Block sign-in > Block this user from signing in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-1",
-      "quote": "go to Users > Active users. Select the name of the user that you want to block, and select Block sign-in. On the Block sign-in page, select Block this user from signing in, and then Save changes.",
+      "quote": "Select the name of the user that you want to block, and select Block sign-in.\n3. On the Block sign-in page, select Block this user from signing in, and then Save changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[4].api; Governance controls: sign-in",
+      "type": "command",
+      "claim": "Update-MgUser -UserId <UserId> -AccountEnabled:$false disables the shared mailbox's associated user account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.users/update-mguser",
+      "quote": "### -AccountEnabled\n\ntrue if the account is enabled; otherwise, false.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "controls[4].api",
-      "type": "command",
-      "claim": "Update-MgUser -UserId <UserId> -AccountEnabled:$false disables the shared mailbox's associated user account.",
+      "where": "controls[5].ui; Governance controls: licence",
+      "type": "admin-path",
+      "claim": "The mailbox's licences are managed at Microsoft 365 admin center > Users > Active users > shared mailbox > Licenses and Apps > Licenses.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.users/update-mguser",
-      "quote": "Update-MgUser -UserId <string> ... [-AccountEnabled] ... -AccountEnabled: true if the account is enabled; otherwise, false.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
+      "quote": "Select the shared mailbox.\n2. One the Licenses and Apps tab, expand Licenses and uncheck the box for the license you want to remove.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "controls[5].ui",
-      "type": "admin-path",
-      "claim": "Shared mailbox licensing is managed in Microsoft 365 admin center through Users > Active users > shared mailbox > Licenses and Apps > Licenses.",
+      "where": "controls[5].api; Governance controls: licence",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId <UserId> -AddLicenses <IMicrosoftGraphAssignedLicense[]> -RemoveLicenses <String[]> assigns and removes user licences.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
-      "quote": "In the admin center, go to the Users > Active users page. Select the shared mailbox. One the Licenses and Apps tab, expand Licenses and uncheck the box for the license you want to remove.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.users.actions/set-mguserlicense",
+      "quote": "Set-MgUserLicense\n    -UserId <string>\n    [-ResponseHeadersVariable <string>]\n    [-AddLicenses <IMicrosoftGraphAssignedLicense[]>]\n    [-AdditionalProperties <hashtable>]\n    [-RemoveLicenses <string[]>]",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "controls[5].api",
-      "type": "command",
-      "claim": "Set-MgUserLicense -UserId <UserId> -AddLicenses <IMicrosoftGraphAssignedLicense[]> -RemoveLicenses <String[]> changes the user's assigned licences.",
+      "where": "controls[6].ui; Governance controls: conversion",
+      "type": "admin-path",
+      "claim": "A user mailbox is converted at Microsoft 365 admin center > Users > Active users > user > Mail > Convert to shared mailbox.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.users.actions/set-mguserlicense",
-      "quote": "Set-MgUserLicense -UserId <string> ... [-AddLicenses <IMicrosoftGraphAssignedLicense[]>] ... [-RemoveLicenses <string[]>]",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox",
+      "quote": "In the admin center, go to the Users > Active users page.\n2. Select the user. On the Mail tab, select Convert to shared mailbox and select Convert.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "controls[6].ui",
-      "type": "admin-path",
-      "claim": "A user mailbox is converted in Microsoft 365 admin center through Users > Active users > user > Mail > Convert to shared mailbox.",
+      "where": "controls[6].api; Governance controls: conversion",
+      "type": "command",
+      "claim": "Set-Mailbox -Identity <MailboxIdentity> -Type Shared converts a mailbox to shared.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox",
-      "quote": "In the admin center, go to the Users > Active users page. Select the user. On the Mail tab, select Convert to shared mailbox and select Convert.",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/convert-a-mailbox",
+      "quote": "To convert a mailbox, use the following syntax:\n\nSet-Mailbox -Identity <MailboxIdentity> -Type <Regular | Room | Equipment | Shared>",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "controls[6].api",
-      "type": "command",
-      "claim": "Set-Mailbox -Identity <MailboxIdentity> -Type Shared converts a mailbox to shared.",
+      "where": "controls[7].ui; Governance controls: creation",
+      "type": "admin-path",
+      "claim": "A shared mailbox is created at Microsoft 365 admin center > Teams & Groups > Shared mailboxes > + Add a shared mailbox.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/convert-a-mailbox",
-      "quote": "To convert a mailbox, use the following syntax: Set-Mailbox -Identity <MailboxIdentity> -Type <Regular | Room | Equipment | Shared>",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
+      "quote": "On the Shared mailboxes page, select + Add a shared mailbox.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "controls[7].ui",
-      "type": "admin-path",
-      "claim": "Shared mailboxes are created in Microsoft 365 admin center through Teams & Groups > Shared mailboxes > + Add a shared mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
-      "quote": "In the admin center, go to the Teams & Groups > Shared mailboxes page. Select Show all in the left navigation pane if you don't see Teams & Groups. ... On the Shared mailboxes page, select + Add a shared mailbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[7].api",
+      "where": "controls[7].api; Governance controls: creation",
       "type": "command",
-      "claim": "New-Mailbox -Shared -Name <Name> creates a shared mailbox in Exchange Online PowerShell.",
+      "claim": "New-Mailbox -Shared -Name <Name> creates a shared mailbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
       "quote": "New-Mailbox -Shared -Name \"Sales Department\" -DisplayName \"Sales Department\" -Alias Sales",
@@ -202,131 +191,54 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "summary; What it is",
-      "type": "behaviour",
-      "claim": "A shared mailbox is an Exchange Online mailbox that people in an organisation use to monitor and send mail from a common address.",
+      "n": 16,
+      "where": "controls[3].ui; Governance controls: auto-mapping",
+      "type": "absence",
+      "claim": "Microsoft does not document an admin UI control for changing shared mailbox auto-mapping.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
-      "quote": "Shared mailboxes make it easy for a group of people in your company to monitor and send email from a common account, such as info@contoso.com or support@contoso.com.",
+      "source": null,
+      "quote": "Searched: shared mailbox auto mapping disable admin center UI Outlook automapping. Read Manage permissions for recipients and How to remove automapping for a shared mailbox; both document PowerShell, not an admin UI switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].note; Governance controls: Full Access; What to check",
+      "type": "command",
+      "claim": "Remove-MailboxPermission removes Full Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "You use the Add-MailboxPermission and Remove-MailboxPermission cmdlets to manage the Full Access permission for mailboxes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "Delegates access the shared mailbox through their own mailbox rather than directly signing in to the shared account.",
+      "where": "controls[0].note; What it is",
+      "type": "availability",
+      "claim": "Shared mailbox delegates must be inside the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "Delegate access must be done through the delegate's own mailbox. ... A shared mailbox isn't intended for direct sign-in by using its associated user account.",
+      "quote": "Only people inside your organization can use a shared mailbox.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "Replies sent as the shared mailbox appear to come from the shared mailbox rather than the individual.",
+      "where": "controls[0].note; Cost and licensing: the people who use it",
+      "type": "licensing",
+      "claim": "A user accessing a shared mailbox must have their own licensed Exchange Online mailbox.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
-      "quote": "When a person in the group replies to a message sent to the shared mailbox, the email looks like it was sent by the shared mailbox, not from the individual user.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "To access a shared mailbox, a user must have a licensed Exchange Online mailbox",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What it is: How access works",
+      "where": "controls[1].note; What it is: Send As",
       "type": "behaviour",
-      "claim": "Every shared mailbox has a corresponding user account.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "Every shared mailbox has a corresponding user account with a system-generated password that isn't known or intended for use.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What it is: How access works",
-      "type": "behaviour",
-      "claim": "The shared mailbox account has a system-generated password.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "Every shared mailbox has a corresponding user account with a system-generated password that isn't known or intended for use.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What it is: How access works",
-      "type": "behaviour",
-      "claim": "The shared mailbox account's password is not intended for use.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "Every shared mailbox has a corresponding user account with a system-generated password that isn't known or intended for use. Don't use the account to sign in to the shared mailbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What it is: How access works",
-      "type": "behaviour",
-      "claim": "People assigned Full Access, Send As or Send on Behalf permissions are called delegates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "The users that are assigned these permissions on other mailboxes or groups are called delegates.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What it is: Full Access; Why it matters; controls[0]",
-      "type": "behaviour",
-      "claim": "Full Access permits opening the shared mailbox and viewing, adding, changing and deleting its contents, including mail and calendar items.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
-      "quote": "After accessing the shared mailbox, a user can create calendar items; read, view, delete, and change email messages; create tasks and calendar contacts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What it is: Full Access",
-      "type": "behaviour",
-      "claim": "Full Access alone does not permit sending mail from the shared mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
-      "quote": "a user with Full Access permission can't send email from the shared mailbox unless they also have Send As or Send on Behalf permission.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What it is: Send As; controls[1]; What to check",
-      "type": "behaviour",
-      "claim": "Send As allows mail to appear to come directly from the shared mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "Allows the delegate to send messages as if they came directly from the mailbox or group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What it is: Send As",
-      "type": "behaviour",
-      "claim": "Send As messages show no indication that a delegate sent them.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "There's no indication that the message was sent by the delegate.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What it is: Send As; controls[1].note",
-      "type": "behaviour",
-      "claim": "Send As does not permit reading the mailbox.",
+      "claim": "Send As does not allow the delegate to read the mailbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
       "quote": "Doesn't allow the delegate to read the contents of the mailbox.",
@@ -334,184 +246,19 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What it is: Send on Behalf; controls[2]; What to check",
+      "n": 21,
+      "where": "controls[4].note; Governance controls: sign-in",
       "type": "behaviour",
-      "claim": "Send on Behalf allows sending with a From address that shows the delegate on behalf of the mailbox.",
+      "claim": "Blocking sign-in can take up to 24 hours to take effect.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "The From address of these messages clearly shows that the message was sent by the delegate (\"<Delegate> on behalf of <MailboxOrGroup>\").",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-1",
+      "quote": "Blocking an account can take up to 24 hours to take effect.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What it is: Send on Behalf",
-      "type": "behaviour",
-      "claim": "Send on Behalf does not permit reading the mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "Send on behalf ... Doesn't allow the delegate to read the contents of the mailbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What it is: How access works",
-      "type": "behaviour",
-      "claim": "Send As is always used when a delegate holds both Send As and Send on Behalf.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "If a user has both Send as and Send on behalf permissions to a mailbox or group, the Send as permission is always used.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "What it is: How access works",
-      "type": "behaviour",
-      "claim": "Microsoft's shared mailbox page says Full Access and Send As are both required for successful operation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
-      "quote": "The Full Access permission allows a user to open the mailbox as well as create and modify items in it. The Send As permission allows anyone other than the mailbox owner to send email from this shared mailbox. Both permissions are required for successful shared mailbox operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What it is: How access works",
-      "type": "behaviour",
-      "claim": "A shared mailbox includes a shared calendar.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
-      "quote": "When you created the shared mailbox, you automatically created a shared calendar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What it is: How access works",
-      "type": "behaviour",
-      "claim": "Any shared mailbox member can create, view and manage appointments in its calendar.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
-      "quote": "Any member of the shared mailbox can create, view, and manage appointments on the calendar, just like they would their personal appointments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "What it is: Auto-mapping",
-      "type": "default",
-      "claim": "Full Access mailbox auto-mapping is on by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
-      "quote": "Automapping is on by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What it is: Auto-mapping",
-      "type": "behaviour",
-      "claim": "Auto-mapping uses Autodiscover.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "By default, the mailbox auto-mapping feature uses Autodiscover to automatically open the mailbox in the delegate's Outlook profile",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "What it is: Auto-mapping; controls[3]",
-      "type": "behaviour",
-      "claim": "Auto-mapping opens the delegated mailbox alongside the user's own mailbox in their Outlook profile.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "automatically open the mailbox in the delegate's Outlook profile (in addition to their own mailbox).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "What it is: Auto-mapping; What to check",
-      "type": "behaviour",
-      "claim": "Auto-mapping works for individual users with the appropriate permission.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "Auto-mapping will only work for individual users granted the proper permissions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "What it is: Auto-mapping; controls[3].note; Risks and limits; What to check",
-      "type": "behaviour",
-      "claim": "Group-based Full Access grants, including mail-enabled security groups, are not auto-mapped.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "will not work for any kind of group. ... Assign the Full Access permission to a mail-enabled security group. The mailbox won't open in the Outlook profile of each member.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "What it is: Auto-mapping",
-      "type": "behaviour",
-      "claim": "A user mailbox can be converted into a shared mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox",
-      "quote": "When you convert a user's mailbox to a shared mailbox, all of the existing email and calendar information is retained.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "What it is: Auto-mapping",
-      "type": "behaviour",
-      "claim": "Conversion preserves existing email.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox",
-      "quote": "all of the existing email and calendar information is retained.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "What it is: Auto-mapping",
-      "type": "behaviour",
-      "claim": "Conversion preserves existing calendar information.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox",
-      "quote": "all of the existing email and calendar information is retained.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Full Access permissions are assigned per mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "Add-MailboxPermission -Identity <MailboxIdentity> -User <DelegateIdentity> -AccessRights FullAccess -InheritanceType All [-AutoMapping $false]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Why it matters: Copilot Chat example",
-      "type": "applicability",
-      "claim": "Copilot Chat access to shared mailbox content depends on the user's mailbox permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/previous-year-release-notes",
-      "quote": "Users with shared mailbox permissions can ground Copilot responses in shared mail content, just like their own emails.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/copilot/previous-year-release-notes to sources for the Copilot Chat example."
-    },
-    {
-      "n": 45,
-      "where": "Why it matters; controls[4].note; What to check",
+      "n": 22,
+      "where": "controls[4].note; Why it matters; What to check",
       "type": "applicability",
       "claim": "Microsoft says to always block sign-in for shared mailbox accounts and keep it blocked.",
       "status": "supported",
@@ -521,10 +268,32 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Why it matters; controls[6].note",
+      "n": 23,
+      "where": "controls[5].note; Governance controls: licence",
       "type": "behaviour",
-      "claim": "After conversion the original username and password continue to work unless the password is reset.",
+      "claim": "Licences are user settings and cannot be removed from the Shared mailboxes page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
+      "quote": "You can't remove the license from the Shared mailbox page because licenses are user settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[6].note; Cost and licensing: converting a leaver's mailbox",
+      "type": "licensing",
+      "claim": "The user mailbox needs a licence assigned before conversion to shared.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox",
+      "quote": "The user mailbox needs a license assigned to it before you convert it to a shared mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[6].note; Why it matters",
+      "type": "behaviour",
+      "claim": "The original username and password continue to work after conversion unless the password is reset.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox",
       "quote": "if you don't reset the password, the original username and password will continue to work on the shared mailbox after the conversion is finished.",
@@ -532,491 +301,7 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Cost and licensing: The shared mailbox",
-      "type": "licensing",
-      "claim": "A shared mailbox can store up to 50 GB without a licence assigned to it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "A shared mailbox can store up to 50 GB of data without assigning a license to it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing: The shared mailbox",
-      "type": "licensing",
-      "claim": "Unlicensed shared mailboxes created before July 2018 have a size of 100 GB.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "All unlicensed shared mailboxes created before July 2018 have a size of 100 GB.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing: The shared mailbox",
-      "type": "licensing",
-      "claim": "Creating a shared mailbox requires a Microsoft 365 for business subscription that includes Exchange Online.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "To create a shared mailbox, you need to subscribe to a Microsoft 365 for business plan that includes email (the Exchange Online service).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing: The shared mailbox",
-      "type": "licensing",
-      "claim": "Microsoft 365 Apps for business does not include email.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "The Microsoft 365 Apps for business subscription doesn't include email.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing: The people who use it; controls[0].note",
-      "type": "licensing",
-      "claim": "A delegate accessing a shared mailbox must have their own licensed Exchange Online mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "To access a shared mailbox, a user must have a licensed Exchange Online mailbox",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing: The people who use it",
-      "type": "licensing",
-      "claim": "The shared mailbox does not need a separate licence merely for delegate access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "To access a shared mailbox, a user must have a licensed Exchange Online mailbox, but the shared mailbox doesn't require a separate license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Cost and licensing: More than 50 GB; What to check",
-      "type": "licensing",
-      "claim": "A shared mailbox needing more than 50 GB requires Exchange Online Plan 2.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "Shared mailboxes are limited to 50 GB. To increase the size limit to 100 GB, the shared mailbox must be assigned an Exchange Online Plan 2 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Cost and licensing: More than 50 GB",
-      "type": "licensing",
-      "claim": "Exchange Online Plan 2 raises the shared mailbox size limit to 100 GB.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "To increase the size limit to 100 GB, the shared mailbox must be assigned an Exchange Online Plan 2 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Cost and licensing: In-place archiving or litigation hold",
-      "type": "licensing",
-      "claim": "About shared mailboxes lists Exchange Online Plan 2 for in-place archiving.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "Shared mailbox with in-place archiving: To increase the size of the archive mailbox, an Exchange Online Plan 2 license or an Exchange Online Plan 1 license with an Exchange Online Archiving add-on license is required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Cost and licensing: In-place archiving or litigation hold; Open questions",
-      "type": "licensing",
-      "claim": "About shared mailboxes also lists Exchange Online Plan 1 with Exchange Online Archiving as an alternative for archiving.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "To increase the size of the archive mailbox, an Exchange Online Plan 2 license or an Exchange Online Plan 1 license with an Exchange Online Archiving add-on license is required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Cost and licensing: In-place archiving or litigation hold",
-      "type": "licensing",
-      "claim": "About shared mailboxes accepts Exchange Online Plan 2 for litigation hold.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "To place a shared mailbox on litigation hold, the shared mailbox must have an Exchange Online Plan 2 license or an Exchange Online Plan 1 license with an Exchange Online Archiving add-on license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Cost and licensing: In-place archiving or litigation hold; Open questions",
-      "type": "licensing",
-      "claim": "About shared mailboxes accepts Exchange Online Plan 1 with Exchange Online Archiving for litigation hold.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "To place a shared mailbox on litigation hold, the shared mailbox must have an Exchange Online Plan 2 license or an Exchange Online Plan 1 license with an Exchange Online Archiving add-on license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Cost and licensing: In-place archiving or litigation hold; Open questions",
-      "type": "licensing",
-      "claim": "Create a shared mailbox lists Exchange Online Plan 2 as required for in-place archiving.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
-      "quote": "An Exchange Online Plan 2 license is required in the following scenarios: ... The shared mailbox uses in-place archiving.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Cost and licensing: In-place archiving or litigation hold; Open questions",
-      "type": "licensing",
-      "claim": "Create a shared mailbox lists Exchange Online Plan 2 as required for litigation hold.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
-      "quote": "An Exchange Online Plan 2 license is required in the following scenarios: ... The shared mailbox is placed in litigation hold.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Cost and licensing: Advanced features",
-      "type": "licensing",
-      "claim": "Applying Microsoft Defender for Office 365 to a shared mailbox might require licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "To apply advanced features such as Microsoft Defender for Office 365, Microsoft Purview eDiscovery (Premium), or retention policies, licenses might be required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Cost and licensing: Advanced features",
-      "type": "licensing",
-      "claim": "Applying Microsoft Purview eDiscovery (Premium) to a shared mailbox might require licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "To apply advanced features such as Microsoft Defender for Office 365, Microsoft Purview eDiscovery (Premium), or retention policies, licenses might be required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Cost and licensing: Advanced features",
-      "type": "licensing",
-      "claim": "Applying retention policies to a shared mailbox might require licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "To apply advanced features such as Microsoft Defender for Office 365, Microsoft Purview eDiscovery (Premium), or retention policies, licenses might be required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Cost and licensing: Converting a leaver's mailbox; controls[6].note",
-      "type": "licensing",
-      "claim": "A user mailbox needs a licence assigned before conversion to shared.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox",
-      "quote": "The user mailbox needs a license assigned to it before you convert it to a shared mailbox. Otherwise, you won't see the option to convert the mailbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Cost and licensing: Converting a leaver's mailbox",
-      "type": "licensing",
-      "claim": "After conversion, the licence can be removed if the mailbox is under 50 GB, subject to the feature-specific licensing cases described above.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox",
-      "quote": "If the mailbox is smaller than 50 GB, you can remove the license from the user, and stop paying for it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Cost and licensing: Converting a leaver's mailbox",
-      "type": "cost",
-      "claim": "Unassigning the licence does not stop its charge; it must also be removed from the subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
-      "quote": "You're still paying for the license. To stop paying for it, remove the license from your subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Risks and limits: A full mailbox; What to check",
-      "type": "behaviour",
-      "claim": "At its storage limit a shared mailbox cannot send new email.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "When a shared mailbox reaches the mailbox storage limit, you can receive email for some time, but you can't send new email.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Risks and limits: A full mailbox",
-      "type": "behaviour",
-      "claim": "At its storage limit a shared mailbox can still receive email for some time.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "When a shared mailbox reaches the mailbox storage limit, you can receive email for some time, but you can't send new email.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Risks and limits: A full mailbox",
-      "type": "behaviour",
-      "claim": "After some time at its storage limit a shared mailbox stops receiving email.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "After some time, the shared mailbox stops receiving email",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Risks and limits: A full mailbox",
-      "type": "behaviour",
-      "claim": "Senders receive a non-delivery receipt when the full mailbox stops receiving.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "the shared mailbox stops receiving email and senders to the mailbox receive a non-delivery receipt.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Risks and limits: 25 users; Open questions",
-      "type": "behaviour",
-      "claim": "Microsoft states a maximum of 25 users for a shared mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "A shared mailbox supports a maximum of 25 users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Risks and limits: 25 users",
-      "type": "behaviour",
-      "claim": "Too many concurrent shared mailbox users can experience connection failures.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "If too many users access the mailbox at the same time, they might experience connection failures or duplicated messages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Risks and limits: 25 users",
-      "type": "behaviour",
-      "claim": "Too many concurrent shared mailbox users can experience duplicated messages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "If too many users access the mailbox at the same time, they might experience connection failures or duplicated messages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Risks and limits: 25 users",
-      "type": "behaviour",
-      "claim": "Microsoft recommends a Microsoft 365 group when more users are needed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "If you need more users, use a Microsoft 365 group instead.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Risks and limits: Deletion cannot be restricted",
-      "type": "behaviour",
-      "claim": "Microsoft says users cannot be prevented from deleting messages in a shared mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "You can't prevent users from deleting messages in a shared mailbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "Risks and limits: No encryption from the mailbox",
-      "type": "behaviour",
-      "claim": "Microsoft says email sent from a shared mailbox cannot be encrypted.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "Email sent from a shared mailbox can't be encrypted because the mailbox doesn't have its own security context (username and password).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Risks and limits: No encryption from the mailbox",
-      "type": "behaviour",
-      "claim": "Microsoft explains the encryption restriction by saying the shared mailbox has no security context of its own.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "the mailbox doesn't have its own security context (username and password). As a result, it can't be assigned an encryption key.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "Risks and limits: No encryption from the mailbox",
-      "type": "behaviour",
-      "claim": "Messages encrypted with one member's keys may be unreadable by other members.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "If members encrypt messages using their own keys, other members might not be able to read those messages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "Risks and limits: Group grants hide who has access",
-      "type": "behaviour",
-      "claim": "A group Full Access grant lists the group as the permission holder.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-mailboxpermission",
-      "quote": "User: The security principal (user, security group, Exchange management role group, etc.) that has permission to the mailbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "Risks and limits: Hidden mailboxes break delegation",
-      "type": "behaviour",
-      "claim": "The recipient-permissions guidance warns that a Full Access delegate cannot open a mailbox hidden from address lists.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "If you assign the Full Access permission to a mailbox that is hidden from address lists, the delegate won't be able to open the mailbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "Risks and limits: Hidden mailboxes break delegation",
-      "type": "behaviour",
-      "claim": "Microsoft's hidden-calendar troubleshooting page documents Full Access as a workaround for calendar access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/exchange/calendars/cannot-access-shared-calendar-for-hidden-mailbox",
-      "quote": "Grant Full Access permission on User B's mailbox to User A. ... If automapping is disabled or doesn't add User B's mailbox to User A's Outlook profile, manually add User B's mailbox as an additional account in User A's profile.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "Risks and limits: Hidden mailboxes break delegation",
-      "type": "behaviour",
-      "claim": "Send As does not work in Outlook desktop when the mailbox's HiddenFromAddressListsEnabled is True.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
-      "quote": "The Send As and Send on Behalf permissions do not work in the Outlook desktop client with the HiddenFromAddressListsEnabled parameter on the mailbox set to True",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "Risks and limits: Hidden mailboxes break delegation",
-      "type": "behaviour",
-      "claim": "Send on Behalf does not work in Outlook desktop when the mailbox's HiddenFromAddressListsEnabled is True.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
-      "quote": "The Send As and Send on Behalf permissions do not work in the Outlook desktop client with the HiddenFromAddressListsEnabled parameter on the mailbox set to True",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "Risks and limits: Hybrid conversions can revert",
-      "type": "behaviour",
-      "claim": "In hybrid deployments a cloud-only conversion can be reverted to a regular mailbox by synchronisation when the on-premises type is unchanged.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/exchange/user-and-shared-mailboxes/shared-mailboxes-unexpectedly-converted-to-user-mailboxes",
-      "quote": "Because the direction of synchronization is from on-premises to Exchange Online, the mismatch in the mailbox type can cause Exchange Online to later revert the shared mailbox to a regular mailbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "Risks and limits: Hybrid conversions can revert",
-      "type": "behaviour",
-      "claim": "An unlicensed regular mailbox with no hold may be disconnected.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/exchange/user-and-shared-mailboxes/shared-mailboxes-unexpectedly-converted-to-user-mailboxes",
-      "quote": "Exchange Online might disconnect a regular mailbox if it has no license assigned and no hold applied.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "Risks and limits: Hybrid conversions can revert",
-      "type": "behaviour",
-      "claim": "Mailbox contents can be permanently lost if recovery is not completed within 30 days of disconnection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/exchange/user-and-shared-mailboxes/shared-mailboxes-unexpectedly-converted-to-user-mailboxes",
-      "quote": "Permanent loss of the mailbox contents can occur if these steps aren't completed within 30 days from the time that the mailbox was disconnected.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "Risks and limits: Cross-geo delegates are not audited",
-      "type": "applicability",
-      "claim": "In multigeo environments, a delegate's actions in a shared mailbox in a different geo are not logged in that mailbox's audit log.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-mailboxes",
-      "quote": "If you assign a user permissions to access a shared mailbox in a different geo location, mailbox actions that the user performs aren't logged in the mailbox audit log of the shared mailbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
-      "where": "controls[0].note; What to check",
-      "type": "command",
-      "claim": "Remove-MailboxPermission removes Full Access permission.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "You use the Add-MailboxPermission and Remove-MailboxPermission cmdlets to manage the Full Access permission for mailboxes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
-      "where": "controls[4].note",
-      "type": "behaviour",
-      "claim": "Blocking account sign-in can take up to 24 hours to take effect.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-1",
-      "quote": "Blocking an account can take up to 24 hours to take effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 90,
-      "where": "controls[5].note",
-      "type": "behaviour",
-      "claim": "Licences are user settings and cannot be removed from the Shared mailbox page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
-      "quote": "You need to remove the license from the Active users page. You can't remove the license from the Shared mailbox page because licenses are user settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 91,
+      "n": 26,
       "where": "controls[7].note; Governance controls: Roles",
       "type": "role",
       "claim": "Users with Exchange admin roles can create shared mailboxes.",
@@ -1027,21 +312,615 @@
       "fix": null
     },
     {
-      "n": 92,
-      "where": "controls[7].note",
-      "type": "applicability",
+      "n": 27,
+      "where": "controls[7].note; Governance controls: creation",
+      "type": "admin-path",
       "claim": "Microsoft directs hybrid organisations to create shared mailboxes in the on-premises EAC.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
-      "quote": "If your organization uses a hybrid Exchange environment, you should use the Exchange admin center (EAC) in your on-premises Exchange organization to create and manage shared mailboxes.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
+      "quote": "If your organization uses a hybrid Exchange environment, you should use the on-premises Exchange admin center to create and manage shared mailboxes.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 93,
+      "n": 28,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "A shared mailbox is an Exchange Online mailbox a group uses to monitor and send mail from a common address.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
+      "quote": "Shared mailboxes make it easy for a group of people in your company to monitor and send email from a common account",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What it is: opening paragraph",
+      "type": "behaviour",
+      "claim": "A team member's reply can appear to come from the shared mailbox rather than the individual.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
+      "quote": "When a person in the group replies to a message sent to the shared mailbox, the email looks like it was sent by the shared mailbox, not from the individual user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What it is: opening paragraph; Why it matters",
+      "type": "behaviour",
+      "claim": "Shared mailboxes are not intended for direct sign-in; delegates access them through their own mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "Delegate access must be done through the delegate's own mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What it is: How access works",
+      "type": "behaviour",
+      "claim": "Every shared mailbox has a corresponding user account with a system-generated password not intended for use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "Every shared mailbox has a corresponding user account with a system-generated password that isn't known or intended for use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "summary; What it is: How access works",
+      "type": "behaviour",
+      "claim": "Full Access, Send As and Send on Behalf are the shared mailbox permissions, and users assigned these permissions are delegates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "The users that are assigned these permissions on other mailboxes or groups are called delegates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What it is: Full Access; Why it matters",
+      "type": "behaviour",
+      "claim": "Full Access permits opening the mailbox and reading, adding, changing and deleting its mail and calendar contents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
+      "quote": "After accessing the shared mailbox, a user can create calendar items; read, view, delete, and change email messages; create tasks and calendar contacts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What it is: Full Access",
+      "type": "behaviour",
+      "claim": "Full Access alone does not permit sending from the mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
+      "quote": "a user with Full Access permission can't send email from the shared mailbox unless they also have Send As or Send on Behalf permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What it is: Send As; What to check",
+      "type": "behaviour",
+      "claim": "Send As permits sending as the mailbox without identifying the delegate to the recipient.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "Allows the delegate to send messages as if they came directly from the mailbox or group. There's no indication that the message was sent by the delegate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What it is: Send on Behalf; What to check",
+      "type": "behaviour",
+      "claim": "Send on Behalf identifies the sender as the delegate on behalf of the mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "The From address of these messages clearly shows that the message was sent by the delegate (\" <Delegate> on behalf of <MailboxOrGroup>\").",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What it is: Send on Behalf",
+      "type": "behaviour",
+      "claim": "Send on Behalf does not grant permission to read the mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "Doesn't allow the delegate to read the contents of the mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What it is: paragraph after permissions table",
+      "type": "behaviour",
+      "claim": "Send As is always used when a delegate holds both Send As and Send on Behalf.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "If a user has both Send as and Send on behalf permissions to a mailbox or group, the Send as permission is always used.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What it is: paragraph after permissions table",
+      "type": "behaviour",
+      "claim": "Microsoft's shared mailbox page says Full Access and Send As are both required for successful operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
+      "quote": "Both permissions are required for successful shared mailbox operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What it is: shared calendar",
+      "type": "behaviour",
+      "claim": "Creating a shared mailbox automatically creates a shared calendar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
+      "quote": "When you created the shared mailbox, you automatically created a shared calendar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What it is: shared calendar",
+      "type": "behaviour",
+      "claim": "Any shared mailbox member can create, view and manage calendar appointments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
+      "quote": "Any member of the shared mailbox can create, view, and manage appointments on the calendar, just like they would their personal appointments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What it is: Auto-mapping",
+      "type": "default",
+      "claim": "By default Full Access auto-mapping uses Autodiscover to open the mailbox alongside the delegate's own mailbox in Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "By default, the mailbox auto-mapping feature uses Autodiscover to automatically open the mailbox in the delegate's Outlook profile (in addition to their own mailbox).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[3].note; What it is: Auto-mapping; Risks and limits; What to check",
+      "type": "behaviour",
+      "claim": "Auto-mapping works for individual user grants, not group grants, including mail-enabled security groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "Auto-mapping will only work for individual users granted the proper permissions and will not work for any kind of group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What it is: Auto-mapping",
+      "type": "behaviour",
+      "claim": "Converting a user mailbox to shared retains existing email and calendar information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox",
+      "quote": "When you convert a user's mailbox to a shared mailbox, all of the existing email and calendar information is retained.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters: Copilot Chat example",
+      "type": "applicability",
+      "claim": "Copilot Chat access to shared mailbox content depends on the user's shared mailbox permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/improve/previous-year-release-notes#november-25,-2025",
+      "quote": "Users with shared mailbox permissions can ground Copilot responses in shared mail content, just like their own emails.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/copilot/improve/previous-year-release-notes to sources for the Copilot Chat example."
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: the shared mailbox",
+      "type": "licensing",
+      "claim": "A shared mailbox can store up to 50 GB without a licence assigned to it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "A shared mailbox can store up to 50 GB of data without assigning a license to it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: the shared mailbox",
+      "type": "licensing",
+      "claim": "Unlicensed shared mailboxes created before July 2018 have a size of 100 GB.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "All unlicensed shared mailboxes created before July 2018 have a size of 100 GB.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: the shared mailbox",
+      "type": "licensing",
+      "claim": "Creating a shared mailbox requires a Microsoft 365 for business plan that includes Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "To create a shared mailbox, you need to subscribe to a Microsoft 365 for business plan that includes email (the Exchange Online service).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: the shared mailbox",
+      "type": "licensing",
+      "claim": "Microsoft 365 Apps for business does not include email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "The Microsoft 365 Apps for business subscription doesn't include email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: the people who use it",
+      "type": "licensing",
+      "claim": "A shared mailbox does not require a separate licence merely for access by a licensed delegate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "To access a shared mailbox, a user must have a licensed Exchange Online mailbox, but the shared mailbox doesn't require a separate license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: more than 50 GB; What to check",
+      "type": "licensing",
+      "claim": "Exchange Online Plan 2 raises the shared mailbox size limit from 50 GB to 100 GB.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "To increase the size limit to 100 GB, the shared mailbox must be assigned an Exchange Online Plan 2 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: in-place archiving; Open questions",
+      "type": "licensing",
+      "claim": "About shared mailboxes accepts Exchange Online Plan 2 or Exchange Online Plan 1 with Exchange Online Archiving for its in-place archiving scenario.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "To increase the size of the archive mailbox, an Exchange Online Plan 2 license or an Exchange Online Plan 1 license with an Exchange Online Archiving add-on license is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing: litigation hold; Open questions",
+      "type": "licensing",
+      "claim": "About shared mailboxes accepts Exchange Online Plan 2 or Exchange Online Plan 1 with Exchange Online Archiving for litigation hold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "To place a shared mailbox on litigation hold, the shared mailbox must have an Exchange Online Plan 2 license or an Exchange Online Plan 1 license with an Exchange Online Archiving add-on license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing: in-place archiving; Open questions",
+      "type": "licensing",
+      "claim": "Create a shared mailbox lists Exchange Online Plan 2 as required for in-place archiving.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
+      "quote": "An Exchange Online Plan 2 license is required in the following scenarios:\n\n- The shared mailbox has more than 50 GB of storage in use.\n- The shared mailbox uses in-place archiving.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: litigation hold; Open questions",
+      "type": "licensing",
+      "claim": "Create a shared mailbox lists Exchange Online Plan 2 as required for litigation hold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
+      "quote": "An Exchange Online Plan 2 license is required in the following scenarios:\n\n- The shared mailbox has more than 50 GB of storage in use.\n- The shared mailbox uses in-place archiving.\n- The shared mailbox is placed in litigation hold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: advanced features",
+      "type": "licensing",
+      "claim": "Microsoft Defender for Office 365 on a shared mailbox might require licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "To apply advanced features such as Microsoft Defender for Office 365, Microsoft Purview eDiscovery (Premium), or retention policies, licenses might be required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: advanced features",
+      "type": "licensing",
+      "claim": "Microsoft Purview eDiscovery (Premium) on a shared mailbox might require licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "To apply advanced features such as Microsoft Defender for Office 365, Microsoft Purview eDiscovery (Premium), or retention policies, licenses might be required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing: advanced features",
+      "type": "licensing",
+      "claim": "Applying retention policies to a shared mailbox might require licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "To apply advanced features such as Microsoft Defender for Office 365, Microsoft Purview eDiscovery (Premium), or retention policies, licenses might be required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing: converting a leaver's mailbox",
+      "type": "licensing",
+      "claim": "After conversion the user licence can be removed if the shared mailbox is smaller than 50 GB, subject to the other licensed scenarios listed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox",
+      "quote": "If the mailbox is smaller than 50 GB, you can remove the license from the user, and stop paying for it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing: converting a leaver's mailbox",
+      "type": "cost",
+      "claim": "Unassigning the licence does not stop payment; the licence must also be removed from the subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
+      "quote": "You're still paying for the license. To stop paying for it, remove the license from your subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risks and limits: a full mailbox; What to check",
+      "type": "behaviour",
+      "claim": "At its storage limit a shared mailbox cannot send new email, though it can initially still receive email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "When a shared mailbox reaches the mailbox storage limit, you can receive email for some time, but you can't send new email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risks and limits: a full mailbox",
+      "type": "behaviour",
+      "claim": "After some time at its storage limit a shared mailbox stops receiving email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "After some time, the shared mailbox stops receiving email",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risks and limits: a full mailbox",
+      "type": "behaviour",
+      "claim": "Senders receive a non-delivery receipt when the full shared mailbox stops receiving.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "senders to the mailbox receive a non-delivery receipt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risks and limits: 25 users; Open questions",
+      "type": "behaviour",
+      "claim": "Microsoft documents a maximum of 25 users for a shared mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "A shared mailbox supports a maximum of 25 users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Risks and limits: 25 users",
+      "type": "behaviour",
+      "claim": "Too many concurrent shared mailbox users can experience connection failures.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "If too many users access the mailbox at the same time, they might experience connection failures or duplicated messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Risks and limits: 25 users",
+      "type": "behaviour",
+      "claim": "Too many concurrent shared mailbox users can experience duplicated messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "If too many users access the mailbox at the same time, they might experience connection failures or duplicated messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Risks and limits: 25 users",
+      "type": "behaviour",
+      "claim": "Microsoft recommends a Microsoft 365 group when more shared mailbox users are needed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "If you need more users, use a Microsoft 365 group instead.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Risks and limits: deletion cannot be restricted",
+      "type": "behaviour",
+      "claim": "Microsoft says users cannot be prevented from deleting messages in a shared mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "You can't prevent users from deleting messages in a shared mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Risks and limits: no encryption from the mailbox",
+      "type": "behaviour",
+      "claim": "Microsoft says email sent from a shared mailbox cannot be encrypted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "Email sent from a shared mailbox can't be encrypted because the mailbox doesn't have its own security context (username and password).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Risks and limits: no encryption from the mailbox",
+      "type": "behaviour",
+      "claim": "Microsoft attributes the encryption limitation to the shared mailbox having no security context of its own.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "the mailbox doesn't have its own security context (username and password). As a result, it can't be assigned an encryption key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Risks and limits: no encryption from the mailbox",
+      "type": "behaviour",
+      "claim": "Messages encrypted with one member's keys may be unreadable by other members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "If members encrypt messages using their own keys, other members might not be able to read those messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Risks and limits: group grants hide who has access",
+      "type": "behaviour",
+      "claim": "Mailbox permission output identifies the security group when the group holds the permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-mailboxpermission",
+      "quote": "User: The security principal (user, security group, Exchange management role group, etc.) that has permission to the mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Risks and limits: group grants hide who has access",
+      "type": "behaviour",
+      "claim": "Granting shared mailbox permissions to a mail-enabled security group grants access to the group's members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
+      "quote": "Users who are members of the security group will be granted the permissions to the mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Risks and limits: hidden mailboxes",
+      "type": "behaviour",
+      "claim": "Microsoft's recipient-permissions guidance warns that Full Access delegates cannot open mailboxes hidden from address lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "If you assign the Full Access permission to a mailbox that is hidden from address lists, the delegate won't be able to open the mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Risks and limits: hidden mailboxes",
+      "type": "behaviour",
+      "claim": "Microsoft's hidden-calendar troubleshooting page documents Full Access as a workaround for calendar access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/exchange/calendars/cannot-access-shared-calendar-for-hidden-mailbox",
+      "quote": "Grant Full Access permission on User B's mailbox to User A.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Risks and limits: hidden mailboxes",
+      "type": "behaviour",
+      "claim": "Send As does not work in Outlook desktop when HiddenFromAddressListsEnabled is True.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
+      "quote": "The Send As and Send on Behalf permissions do not work in the Outlook desktop client with the HiddenFromAddressListsEnabled parameter on the mailbox set to True",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Risks and limits: hidden mailboxes",
+      "type": "behaviour",
+      "claim": "Send on Behalf does not work in Outlook desktop when HiddenFromAddressListsEnabled is True.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
+      "quote": "The Send As and Send on Behalf permissions do not work in the Outlook desktop client with the HiddenFromAddressListsEnabled parameter on the mailbox set to True",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Risks and limits: hybrid conversions",
+      "type": "behaviour",
+      "claim": "A cloud-only conversion in a hybrid deployment can be reverted to a regular mailbox by synchronisation from a mismatched on-premises object.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/exchange/user-and-shared-mailboxes/shared-mailboxes-unexpectedly-converted-to-user-mailboxes",
+      "quote": "the mismatch in the mailbox type can cause Exchange Online to later revert the shared mailbox to a regular mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Risks and limits: hybrid conversions",
+      "type": "behaviour",
+      "claim": "Exchange Online can disconnect a regular mailbox with neither a licence nor a hold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/exchange/user-and-shared-mailboxes/shared-mailboxes-unexpectedly-converted-to-user-mailboxes",
+      "quote": "Exchange Online might disconnect a regular mailbox if it has no license assigned and no hold applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Risks and limits: hybrid conversions",
+      "type": "behaviour",
+      "claim": "Failing to recover the disconnected hybrid mailbox within 30 days can permanently lose its contents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/exchange/user-and-shared-mailboxes/shared-mailboxes-unexpectedly-converted-to-user-mailboxes",
+      "quote": "Permanent loss of the mailbox contents can occur if these steps aren't completed within 30 days from the time that the mailbox was disconnected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Risks and limits: cross-geo delegates",
+      "type": "behaviour",
+      "claim": "In a multi-geo environment, a delegate's actions in a shared mailbox in another geo are not logged in that mailbox's audit log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-mailboxes",
+      "quote": "If you assign a user permissions to access a shared mailbox in a different geo location, mailbox actions that the user performs aren't logged in the mailbox audit log of the shared mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "The delegate-assignment instructions direct readers to the Mailbox settings entry in Feature permissions in Exchange Online for required permissions.",
+      "claim": "The permissions needed to assign delegates are listed under Mailbox settings in Feature permissions in Exchange Online.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
       "quote": "To see what permissions you need, see the \"Mailbox settings\" entry in the Feature permissions in Exchange Online article.",
@@ -1049,10 +928,10 @@
       "fix": null
     },
     {
-      "n": 94,
+      "n": 83,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Microsoft's leaver guidance lists User Administrator as an appropriate role for the standard-user action.",
+      "claim": "Microsoft's leaver guidance names User Administrator or Helpdesk Administrator as suitable roles for blocking standard users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-1",
       "quote": "To complete this action for standard users, you must have an appropriate role assigned, such as User Administrator or Helpdesk Administrator role.",
@@ -1060,21 +939,10 @@
       "fix": null
     },
     {
-      "n": 95,
-      "where": "Governance controls: Roles",
-      "type": "role",
-      "claim": "Microsoft's leaver guidance lists Helpdesk Administrator as an appropriate role for the standard-user action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-1",
-      "quote": "To complete this action for standard users, you must have an appropriate role assigned, such as User Administrator or Helpdesk Administrator role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 96,
+      "n": 84,
       "where": "Governance controls: Where Microsoft's pages differ; Open questions",
       "type": "default",
-      "claim": "Create a shared mailbox says new shared mailboxes have sign-in blocked by default.",
+      "claim": "Create a shared mailbox says every new shared mailbox has sign-in blocked by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
       "quote": "By default, every new shared mailbox has sign-in blocked.",
@@ -1082,7 +950,7 @@
       "fix": null
     },
     {
-      "n": 97,
+      "n": 85,
       "where": "Governance controls: Where Microsoft's pages differ; Open questions",
       "type": "default",
       "claim": "Shared mailboxes in Exchange Online says creating a shared mailbox also creates an active user account.",
@@ -1093,29 +961,29 @@
       "fix": null
     },
     {
-      "n": 98,
+      "n": 86,
       "where": "controls[2].note; Governance controls: Where Microsoft's pages differ; Open questions",
       "type": "behaviour",
       "claim": "Manage permissions for recipients says Send on Behalf is not available in the EAC for shared mailboxes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "Send on behalf: Messages sent by a delegate have \"<Delegate> on behalf of <Mailbox>\" in the From address. Note that this permission isn't available in the EAC for shared mailboxes.",
+      "quote": "Note that this permission isn't available in the EAC for shared mailboxes.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 99,
+      "n": 87,
       "where": "controls[2].note; Governance controls: Where Microsoft's pages differ; Open questions",
       "type": "behaviour",
-      "claim": "Create a shared mailbox says the EAC can grant Send on Behalf, differing from the recipient-permissions guidance.",
+      "claim": "Create a shared mailbox says the EAC can grant Send on Behalf.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
-      "quote": "You can use the EAC to grant Send on Behalf permissions or you can use the Set-Mailbox cmdlet with the GrantSendonBehalf parameter.",
+      "quote": "You can use the EAC to grant Send on Behalf permissions",
       "severity": null,
       "fix": null
     },
     {
-      "n": 100,
+      "n": 88,
       "where": "Governance controls: Watching it",
       "type": "default",
       "claim": "Mailbox audit logging is on by default in all organisations.",
@@ -1126,7 +994,7 @@
       "fix": null
     },
     {
-      "n": 101,
+      "n": 89,
       "where": "Governance controls: Watching it",
       "type": "default",
       "claim": "Not all shared mailbox actions are audited by default.",
@@ -1137,62 +1005,62 @@
       "fix": null
     },
     {
-      "n": 102,
+      "n": 90,
       "where": "Governance controls: Watching it",
       "type": "behaviour",
-      "claim": "The audited shared mailbox actions depend on whether access is by owner, delegate or admin.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-search-for-mailbox-activities",
-      "quote": "The audited actions depend on the role of the person accessing the mailbox: Owner ... Delegate ... Admin",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 103,
-      "where": "Governance controls: Watching it",
-      "type": "command",
-      "claim": "Set-Mailbox's AuditAdmin parameter changes audited admin mailbox actions.",
+      "claim": "Audited shared mailbox actions depend on whether the access is classified as owner, delegate or admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-mailboxes",
-      "quote": "To change the mailbox actions that Microsoft audits for user mailboxes and shared mailboxes, use the AuditAdmin, AuditDelegate, or AuditOwner parameters on the Set-Mailbox cmdlet.",
+      "quote": "A predefined set of mailbox actions are audited by default for each sign-in type (Admin, Delegate, and Owner).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 104,
+      "n": 91,
       "where": "Governance controls: Watching it",
       "type": "command",
-      "claim": "Set-Mailbox's AuditDelegate parameter changes audited delegate mailbox actions.",
+      "claim": "The AuditAdmin parameter of Set-Mailbox changes audited admin actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-mailboxes",
-      "quote": "To change the mailbox actions that Microsoft audits for user mailboxes and shared mailboxes, use the AuditAdmin, AuditDelegate, or AuditOwner parameters on the Set-Mailbox cmdlet.",
+      "quote": "Set-Mailbox -Identity \"Gabriela Laureano\" -AuditAdmin HardDelete,SoftDelete",
       "severity": null,
       "fix": null
     },
     {
-      "n": 105,
+      "n": 92,
       "where": "Governance controls: Watching it",
       "type": "command",
-      "claim": "Set-Mailbox's AuditOwner parameter changes audited owner mailbox actions.",
+      "claim": "The AuditDelegate parameter of Set-Mailbox changes audited delegate actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-mailboxes",
-      "quote": "To change the mailbox actions that Microsoft audits for user mailboxes and shared mailboxes, use the AuditAdmin, AuditDelegate, or AuditOwner parameters on the Set-Mailbox cmdlet.",
+      "quote": "Set-Mailbox -Identity \"Team Discussion\" -AuditDelegate @{Remove=\"MoveToDeletedItems\"}",
       "severity": null,
       "fix": null
     },
     {
-      "n": 106,
+      "n": 93,
+      "where": "Governance controls: Watching it",
+      "type": "command",
+      "claim": "The AuditOwner parameter of Set-Mailbox changes audited owner actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-mailboxes",
+      "quote": "Set-Mailbox -Identity laura@contoso.onmicrosoft.com -AuditOwner @{Add=\"MailboxLogin\"}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
       "where": "Governance controls: Watching it",
       "type": "behaviour",
-      "claim": "A Full Access assignment appears as Added delegate mailbox permissions with operation Add-MailboxPermission.",
+      "claim": "A Full Access grant is recorded as Added delegate mailbox permissions with operation Add-MailboxPermission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "| Added delegate mailbox permissions | Add-MailboxPermission | An administrator assigned the FullAccess mailbox permission to a user (known as a delegate) to another person's mailbox.",
+      "quote": "Added delegate mailbox permissions | Add-MailboxPermission | An administrator assigned the FullAccess mailbox permission to a user (known as a delegate) to another person's mailbox.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 107,
+      "n": 95,
       "where": "Governance controls: Watching it",
       "type": "licensing",
       "claim": "Microsoft's shared mailbox investigation guide says capturing MailItemsAccessed operations requires Microsoft 365 E5 licensing.",
@@ -1203,115 +1071,93 @@
       "fix": null
     },
     {
-      "n": 108,
-      "where": "controls[0].note",
-      "type": "applicability",
-      "claim": "Delegates must be inside the organisation to use the shared mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-      "quote": "Only people inside your organization can use a shared mailbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 109,
-      "where": "What to check",
+      "n": 96,
+      "where": "What to check: Full Access holders",
       "type": "command",
-      "claim": "Get-MailboxPermission can list Full Access holders on a shared mailbox.",
+      "claim": "Get-MailboxPermission can list the Full Access holders on a shared mailbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-identify-mailboxes",
-      "quote": "To identify users with delegate permissions to a shared mailbox, run the following command: Get-MailboxPermission <shared-mailbox@domain.com> | Where-Object {$_.AccessRights -eq \"FullAccess\"}",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 110,
-      "where": "Risks and limits: Group grants hide who has access",
-      "type": "behaviour",
-      "claim": "A Full Access grant to a mail-enabled security group gives its members access to the shared mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
-      "quote": "This example creates the shared mailbox Sales Department and grants Full Access and Send on Behalf permissions for the security group MarketingSG. Users who are members of the security group will be granted the permissions to the mailbox.",
+      "quote": "Get-MailboxPermission <shared-mailbox@domain.com> | Where-Object {$_.AccessRights -eq \"FullAccess\"}",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-22T20:34:43.723Z",
+    "at": "2026-12-28T07:43:54.543Z",
     "summary": {
       "links": 18,
-      "unreachable": 0,
+      "unreachable": 17,
       "uiPaths": 7,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 7,
       "apiCalls": 8,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 8,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/convert-a-mailbox",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/troubleshoot/exchange/user-and-shared-mailboxes/shared-mailboxes-unexpectedly-converted-to-user-mailboxes",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-1",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.graph.users/update-mguser",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.graph.users.actions/set-mguserlicense",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-mailboxes",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-search-for-mailbox-activities",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-identify-mailboxes",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-activities",
@@ -1320,23 +1166,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/add-users/give-mailbox-permissions-to-another-user",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/troubleshoot/exchange/administration/send-on-behalf-for-shared-mailbox",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/troubleshoot/exchange/calendars/cannot-access-shared-calendar-for-hidden-mailbox",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-mailboxpermission",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1345,7 +1191,7 @@
         "side": "ui",
         "governs": "Who can open the shared mailbox and read, change and delete its contents (Full Access)",
         "docs": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Recipients",
           "Mailboxes",
@@ -1355,23 +1201,31 @@
           "Edit",
           "Add permissions"
         ],
-        "missing": []
+        "missing": [
+          "Recipients",
+          "Mailboxes",
+          "shared mailbox",
+          "Manage mailbox delegation",
+          "Full Access",
+          "Edit",
+          "Add permissions"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Who can open the shared mailbox and read, change and delete its contents (Full Access)",
         "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-MailboxPermission",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Who can send mail that appears to come from the shared mailbox (Send As)",
         "docs": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Recipients",
           "Mailboxes",
@@ -1381,23 +1235,31 @@
           "Edit",
           "Add permissions"
         ],
-        "missing": []
+        "missing": [
+          "Recipients",
+          "Mailboxes",
+          "shared mailbox",
+          "Manage mailbox delegation",
+          "Send As",
+          "Edit",
+          "Add permissions"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Who can send mail that appears to come from the shared mailbox (Send As)",
         "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-RecipientPermission",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Who can send on behalf of the shared mailbox (Send on Behalf)",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/add-users/give-mailbox-permissions-to-another-user",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Users",
           "Active users",
@@ -1406,55 +1268,67 @@
           "Send on behalf of permissions",
           "Add permissions"
         ],
-        "missing": []
+        "missing": [
+          "Users",
+          "Active users",
+          "shared mailbox",
+          "Mail",
+          "Send on behalf of permissions",
+          "Add permissions"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Who can send on behalf of the shared mailbox (Send on Behalf)",
         "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-Mailbox",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Whether a Full Access grant opens the mailbox automatically in the delegate's Outlook (auto-mapping)",
         "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-MailboxPermission",
-        "found": true
+        "found": false
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Whether the shared mailbox's own user account can sign in",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-1",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Users",
           "Active users",
           "Block sign-in",
           "Block this user from signing in"
         ],
-        "missing": []
+        "missing": [
+          "Users",
+          "Active users",
+          "Block sign-in",
+          "Block this user from signing in"
+        ]
       },
       {
         "index": 4,
         "side": "api",
         "governs": "Whether the shared mailbox's own user account can sign in",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.graph.users/update-mguser",
-        "reachable": true,
+        "reachable": false,
         "token": "Update-MgUser",
-        "found": true
+        "found": false
       },
       {
         "index": 5,
         "side": "ui",
         "governs": "Which licence, if any, the shared mailbox carries",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Users",
           "Active users",
@@ -1462,61 +1336,76 @@
           "Licenses and Apps",
           "Licenses"
         ],
-        "missing": []
+        "missing": [
+          "Users",
+          "Active users",
+          "shared mailbox",
+          "Licenses and Apps",
+          "Licenses"
+        ]
       },
       {
         "index": 5,
         "side": "api",
         "governs": "Which licence, if any, the shared mailbox carries",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.graph.users.actions/set-mguserlicense",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-MgUserLicense",
-        "found": true
+        "found": false
       },
       {
         "index": 6,
         "side": "ui",
         "governs": "Converting a user mailbox into a shared mailbox",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Users",
           "Active users",
           "Mail",
           "Convert to shared mailbox"
         ],
-        "missing": []
+        "missing": [
+          "Users",
+          "Active users",
+          "Mail",
+          "Convert to shared mailbox"
+        ]
       },
       {
         "index": 6,
         "side": "api",
         "governs": "Converting a user mailbox into a shared mailbox",
         "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/convert-a-mailbox",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-Mailbox",
-        "found": true
+        "found": false
       },
       {
         "index": 7,
         "side": "ui",
         "governs": "Creating a shared mailbox",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Teams & Groups",
           "Shared mailboxes",
           "+ Add a shared mailbox"
         ],
-        "missing": []
+        "missing": [
+          "Teams & Groups",
+          "Shared mailboxes",
+          "+ Add a shared mailbox"
+        ]
       },
       {
         "index": 7,
         "side": "api",
         "governs": "Creating a shared mailbox",
         "docs": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
-        "reachable": true,
+        "reachable": false,
         "token": "New-Mailbox",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1530,6 +1419,12 @@
     },
     {
       "date": "2026-12-10",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-22",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

@@ -128,15 +128,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
+  - date: "2026-12-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-27"
+  date: "2026-12-28"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 86
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -242,8 +244,8 @@ cost: Low. The Microsoft Purview service description lists manual sensitivity la
 impact: Medium. Only users who are published a label configured for user-defined permissions notice, and only in Word, Excel and PowerPoint for the web.
 -->
 
-<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The label-editing route goes through Solutions, Information Protection, Sensitivity labels, the selected label, Edit label, scope and protection settings to Access control. | Found: make sure the Files & other data assets option is selected for the label's scope ... on the Choose protection settings for the types of items you selected page, make sure you select Control access. ... On the Access control page | Fix: Extend controls[0].ui.path to 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Let users assign permissions when they apply the label > In Word, PowerPoint, and Excel, prompt users to specify permissions'. Apply the same extension in the rendered table. The starting navigation, Edit label and scope page are documented at https://learn.microsoft.com/purview/create-sensitivity-labels, already cited; the remaining choices are documented at https://learn.microsoft.com/purview/encryption-sensitivity-labels and already given in the row's note. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The label-editing path runs from Solutions through Information Protection, Sensitivity labels, Edit label, scope and protection settings to Access control. | Found: make sure the Files & other data assets option is selected for the label's scope ... Choose protection settings for the types of items you selected ... Control access ... On the Access control page | Fix: Set controls[0].ui.path and the corresponding rendered table path to 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Let users assign permissions when they apply the label > In Word, PowerPoint, and Excel, prompt users to specify permissions'. The starting navigation, Edit label and scope page are documented at https://learn.microsoft.com/purview/create-sensitivity-labels, already cited; the remaining choices are documented at https://learn.microsoft.com/purview/encryption-sensitivity-labels and already stated in the row's note. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 -->
