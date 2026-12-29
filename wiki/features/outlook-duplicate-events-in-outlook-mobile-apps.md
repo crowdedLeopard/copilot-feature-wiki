@@ -60,15 +60,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
+  claims: 52
+  confirmed: 51
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -157,9 +159,9 @@ cost: None. Duplicate event is an option inside Outlook for iOS and Android, whi
 impact: Medium. Outlook mobile users who open event details see a new option as the rollout reaches them; nothing they already use changes.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Android release-note dates and quotation / date: Android duplication is listed on November 20, 2026, quoted together with December 04 as opening an event and selecting Duplicate event. | Found: You can now duplicate an event in the event details. | Fix: Replace the combined Android dates and quotation with: 'For Android, the November 20, 2026 entry says "You can now duplicate an event in the event details", and the December 04, 2026 entry says "Open an event and select Duplicate event from the event details".' | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile
-- [unsupported, minor] rationale: impact / behaviour: Nothing users already use changes. | Found: Searched: "Outlook mobile" "Duplicate event" "existing" permissions sign-in behaviour. Read MC1492166 and the mobile duplication release notes; they announce a new option but do not guarantee that all existing behaviour remains unchanged. | Fix: Replace the impact rationale with: 'Medium. Outlook mobile users who open event details see a new option as the rollout reaches them.'
+- [supported, minor] What's changing: Android release-note dates and quotation / date: The Android notes list duplication on November 20 and December 04, 2026, quoted together as opening an event and selecting Duplicate event from its details. | Found: November 20, 2026: You can now duplicate an event in the event details. December 04, 2026: You can now duplicate calendar events. Open an event and select Duplicate event from the event details. | Fix: Replace the combined Android dates and quotation with: 'For Android, the November 20, 2026 entry says "You can now duplicate an event in the event details", and the December 04, 2026 entry says "Open an event and select Duplicate event from the event details".' | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile
+- [unsupported, minor] rationale: impact / behaviour: Nothing users already use changes. | Found: Searched: "Outlook mobile" "duplicate" "unchanged" permissions sign-in behaviour. Read MC1492166 and mobile duplication release notes; they announce an added option but do not guarantee that all existing behaviour is unchanged. | Fix: Replace the impact rationale with: 'Medium. Outlook mobile users who open event details see a new option as the rollout reaches them.'
 -->

@@ -80,19 +80,23 @@ changes:
     note: "First briefing for this roadmap item: sharing Copilot Studio workflows with co-owners in GCC, targeted for January CY2027, with the nearest existing sharing-limit and capacity controls and the GCC third-party connector caveat."
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-29"
+    note: "Corrected: the meter now says Microsoft Copilot node execution is covered by the user's Microsoft 365 Copilot licence, and the maker checklist no longer asks for a connection setting with no control row."
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 66
+  claims: 75
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "53350a96667b03529f16dea5311d969c"
+  contradicted: 1
+  attempts: 0
+  hash: "39ddd4f2b4abaf593d03545debbcfef6"
 ---
 
 ## What's changing
@@ -134,7 +138,7 @@ Microsoft has not stated what happens on arrival, and no source says existing wo
 
 **Licence.** Learn's Copilot Studio US government page says licensing for Copilot Studio US government plans is the same as for public cloud. The Workflows overview says workflows consume Copilot Studio capacity for each action they execute.
 
-**Meter.** The workflow credit guidance says every action consumes 0.13 credits, whether deterministic or AI-powered, and AI nodes add usage-based consumption on top. Running a node test, running the workflow end to end and running evaluations consume credits, regardless of the licences the maker holds, so co-owners' testing counts too. The Workflows page shows **Credit usage (last 30 days)** per workflow, and Power Platform admin center > **Licensing** > **Copilot Studio** shows the **Agent flow actions** used by each workflow.
+**Meter.** The workflow credit guidance says every action consumes 0.13 credits, whether deterministic or AI-powered, and AI nodes add usage-based consumption on top. For Microsoft Copilot nodes, including Researcher, the action still costs 0.13 credits, but Microsoft Copilot execution is covered by the user's Microsoft 365 Copilot licence if they have one. Running a node test, running the workflow end to end and running evaluations consume credits, regardless of the licences the maker holds, so co-owners' testing counts too. The Workflows page shows **Credit usage (last 30 days)** per workflow, and Power Platform admin center > **Licensing** > **Copilot Studio** shows the **Agent flow actions** used by each workflow.
 
 **What carries on when credits run out.** New workflow runs are blocked until credits are available. The capacity page offers two overage routes per environment: **Draw from the available capacity in my tenant** and **Bill to my pay-as-you-go billing plan**. The allocation tutorial says that with the first cleared, the environment is capped at its allocation (capacity row); pay-as-you-go is a separate route.
 
@@ -154,7 +158,7 @@ Microsoft has not stated what happens on arrival, and no source says existing wo
 
 - Identify the GCC environments where makers build workflows, and check their Copilot Credit allocation and whether **Draw from the available capacity in my tenant** is selected (capacity row).
 - Check which of those environments are managed environments, and what the **Let people share solution-aware cloud flows** rule currently allows (sharing limits row).
-- Brief makers on what the roadmap asks of them: review the connections a workflow uses, and their permissions, before sharing it, and choose **End user account** or **Shared account** for each connection reference deliberately.
+- Brief makers on what the roadmap asks of them: review the connections a workflow uses, and their permissions, before sharing it.
 - Agree with your compliance lead which third-party connectors are acceptable in workflows that will have co-owners, given the US government page's statement on third-party services.
 
 ### At rollout
@@ -192,14 +196,12 @@ The capacity row governs what workflow runs can consume, not who can share a wor
 
 <!-- rationale
 risk: Medium. Co-owners can edit and run a workflow, and a connection reference set to Shared account lets everyone who runs it use the selected shared connection. The default state is not stated, so this rates existing behaviour plus the new sharing route.
-cost: Variable. Workflows consume Copilot Studio capacity for each action they execute, at 0.13 Copilot Credits per action plus usage-based charges for AI nodes, and co-owners can run them. No sharing-specific charge or co-owner licence is published.
+cost: Variable. Workflows consume Copilot Studio capacity for each action they execute, at 0.13 Copilot Credits per action plus usage-based AI-node charges, except Microsoft Copilot execution covered by the user's Microsoft 365 Copilot licence, and co-owners can run them. No sharing-specific charge or co-owner licence is published.
 impact: Medium. GCC makers who build workflows notice it first, as owners asked to review connections before sharing and as co-owners who can edit and run shared workflows.
 -->
 
-<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Meter; rationale: cost / cost: AI nodes add usage-based consumption on top of the per-action charge, without a licence-covered exception. | Found: the workflow action itself still incurs the 0.13 charge, but the Microsoft Copilot execution is covered by the user's Microsoft 365 Copilot license if the user has one. | Fix: After the AI-node charging sentence, add: 'For Microsoft Copilot nodes, including Researcher, the action still costs 0.13 credits, but Microsoft Copilot execution is covered by the user's Microsoft 365 Copilot licence if they have one.' In the cost rationale, replace 'plus usage-based charges for AI nodes' with 'plus usage-based AI-node charges, except Microsoft Copilot execution covered by the user's Microsoft 365 Copilot licence'. The cited workflow credit guidance states this exception. | Source: https://learn.microsoft.com/microsoft-copilot-studio/guidance/workflows-credit-consumption
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist tells makers to choose End user account or Shared account, but neither control row covers that maker-side setting. | Found: choose End user account or Shared account for each connection reference deliberately. ... controls: sharing solution-aware cloud flows and agent flows; Copilot Credits allocated to an environment | Fix: Replace the Before rollout bullet with: 'Brief makers on what the roadmap asks of them: review the connections a workflow uses, and their permissions, before sharing it.' This removes the instruction to configure a control that has no table row.
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist's instruction to review Agent flow actions and the workflow credit-usage column is represented in the controls table. | Found: After rollout: Review Agent flow actions under Licensing > Copilot Studio, and the Workflows page's credit usage column ... Controls table: sharing limits; environment credit allocation and tenant-capacity draw. | Fix: Remove the After rollout bullet 'Review Agent flow actions under Licensing > Copilot Studio, and the Workflows page's credit usage column, for environments where workflows have co-owners.' It instructs readers to check monitoring controls with no corresponding table row; do not add a row as part of this correction.
 -->

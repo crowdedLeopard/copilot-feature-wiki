@@ -67,18 +67,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 45 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-21"
+  status: "held"
+  date: "2026-12-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 45
-  confirmed: 45
-  unconfirmed: 0
+  confirmed: 44
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "8013028b03c04c2ea594f107b2a6a129"
 ---
 
@@ -164,4 +166,10 @@ Microsoft Learn documents no admin setting for this option at the time of writin
 risk: Low. The roadmap describes a change to how accounts already added to Outlook are shown in the folder pane, not to which data users can reach or what Outlook does on its own.
 cost: None. The option is part of Outlook, which users already need a licence for; Microsoft publishes no separate licence or charge for it. The only indirect cost is updating user guides.
 impact: Low. Only people with several accounts in Outlook who choose to use the option will notice it.
+-->
+
+<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] front matter: cost; Why it matters; rationale: cost / cost: The feature has no additional direct cost, expressed by the none cost rating and rationale. | Found: Searched: Outlook expand collapse all accounts folder pane license pricing meter command remember state. Read the roadmap and Understand licensing in new Outlook for Windows; these establish the product entitlement but do not state that this option has no additional charge. | Fix: Set cost to low. Replace the cost rationale with 'Low. Allow for updating user guides and helpdesk scripts; Microsoft has not published a price or meter specific to this option.' In Why it matters, replace 'not a change to data, identity or spend' with 'not a change to data or identity as the roadmap describes it'. Keep the published Outlook licensing requirements and the narrower absence statements.
 -->

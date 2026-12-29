@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Viewing detailed desktop flow run logs in the Power Automate portal is a premium RPA feature of Power Automate Premium; unattended runs, the only runs with video logs, require the Power Automate Process plan. Nothing replay-specific is published."
+  notes: "Viewing detailed desktop flow run logs in the Power Automate portal is a premium RPA feature of Power Automate Premium. The Premium RPA features page states that unattended runs, the only runs with video logs, require the Power Automate Process plan; Microsoft also documents per-run billing for unattended runs in pay-as-you-go environments. Nothing replay-specific is published."
 audiences: ["power-platform-admin","maker","service-owner"]
 tags: ["power-automate","desktop-flows","debugging","unattended-rpa","monitoring","desktop-flow-action-logs","gcc","gcc-high","dod"]
 sources:
@@ -46,6 +46,12 @@ sources:
   - title: "Organization table/entity reference (Microsoft Dataverse)"
     url: "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization"
     kind: "learn"
+  - title: "organization EntityType"
+    url: "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization?view=dataverse-latest"
+    kind: "learn"
+  - title: "Pay-as-you-go meters"
+    url: "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters#power-automate-meters-preview"
+    kind: "learn"
 videos: []
 related: ["power-automate-desktop-flows-debug-flows-using-variable-default-values","power-automate-remote-monitoring-and-controlling-of-unattended-machine-runs","power-automate-ai-assisted-ui-automation-repair","power-automate-build-and-visualize-desktop-flows-using-flowchart-mode"]
 controls:
@@ -53,7 +59,7 @@ controls:
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Manage > Environments > environment > Settings > Product > Features"
+      path: "Manage > Environments > environment > Settings > Product > Features > Desktop flow run action logs configuration > Activation status of run action logs"
       docs: "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs"
     api:
       kind: "rest"
@@ -96,19 +102,23 @@ changes:
     note: "New briefing: replay of past desktop flow runs in the designer, with the action log and video log settings that decide what replay can show."
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-29"
+    note: "Corrected: replay access permissions are stated as undocumented; the Process plan statement now notes pay-as-you-go billing; added TTL and preview-label notes; extended the activation path; removed the VideoLogs folder step."
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 62
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "09a735f868f2405fa799f86172b7f718"
+  claims: 69
+  confirmed: 69
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "fe6a6e29ba2e32a7954e7e515c32901d"
 ---
 
 ## What's changing
@@ -121,7 +131,7 @@ The roadmap item lists the feature as In development, targeted for general avail
 
 ## Why it matters
 
-Replay changes who sees what in one place more than what is collected. Action logs sit in Dataverse and video recordings on the machine; replay puts them, with variable values, in front of whoever can open the run. For RPA teams this should shorten triage of failed unattended runs. For administrators, the environment's action log settings now decide how useful replay is: an environment set to **On run failure** keeps logs only for runs with a runtime error, and one set to **Disabled** keeps none. Expect makers who want fuller replays to ask for higher verbosity or for video logs, which cost Dataverse capacity and capture screen content.
+Replay changes who sees what in one place more than what is collected. Action logs sit in Dataverse and video recordings on the machine; the roadmap brings these together with variable values in replay; Microsoft has not documented who can open replay mode. For RPA teams this should shorten triage of failed unattended runs. For administrators, the environment's action log settings now decide how useful replay is: an environment set to **On run failure** keeps logs only for runs with a runtime error, and one set to **Disabled** keeps none. Expect makers who want fuller replays to ask for higher verbosity or for video logs, which cost Dataverse capacity and capture screen content.
 
 Microsoft Learn documents no admin switch for replay at the time of writing (December 2026), and the roadmap describes it as something makers open from run history, so plan on it being available to makers once it ships. No source says existing flows, runs or log settings change.
 
@@ -143,11 +153,11 @@ Microsoft Learn documents no admin switch for replay at the time of writing (Dec
 
 ## Cost and licensing
 
-**Licence.** Microsoft has published no licence specific to replay. The Premium RPA features page lists "Centralized flow management and reporting" (managing desktop flows and viewing their detailed run logs centrally from the Power Automate portal) among the features of the Power Automate Premium user licence. The same page states that unattended desktop flow executions require the Power Automate Process plan, and that Power Automate Premium covers all premium RPA features except unattended RPA and hosted RPA. Video logs need the run mode Unattended, so runs with video to replay are runs already licensed under Process.
+**Licence.** Microsoft has published no licence specific to replay. The Premium RPA features page lists "Centralized flow management and reporting" (managing desktop flows and viewing their detailed run logs centrally from the Power Automate portal) among the features of the Power Automate Premium user licence. The same page states that unattended desktop flow executions require the Power Automate Process plan, and that Power Automate Premium covers all premium RPA features except unattended RPA and hosted RPA. Video logs need the run mode Unattended. The Premium RPA features page names Process for unattended execution; Microsoft also documents [per-run billing for unattended runs in pay-as-you-go environments](https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters#power-automate-meters-preview).
 
 **Meter.** Microsoft publishes no meter or charge for replay at the time of writing (December 2026).
 
-**Storage.** Replay reads action logs, which consume Dataverse capacity: logs V1 consume Dataverse file capacity and logs V2 consume Dataverse log capacity. Microsoft's sizing table assumes about 3 KB per action, giving about 29.3 MB for a 10,000-action run; it labels these figures estimates. The **FlowLogs entity time to live in minutes** value decides how long V2 logs are kept, so expect it to bound how far back a run can be replayed. Video recordings use the machine's local disk.
+**Storage.** Replay reads action logs, which consume Dataverse capacity: logs V1 consume Dataverse file capacity and logs V2 consume Dataverse log capacity. Microsoft's sizing table assumes about 3 KB per action, giving about 29.3 MB for a 10,000-action run; it labels these figures estimates. The **FlowLogs entity time to live in minutes** value decides how long V2 logs are kept, so expect it to bound how far back a run can be replayed. Changes apply only to newly created log records; existing records keep their original TTL. Video recordings use the machine's local disk.
 
 **Admin time.** Configuring the log settings requires a Premium Power Automate licence and administrative privileges, according to the action logs configuration page.
 
@@ -162,7 +172,7 @@ Microsoft Learn documents no admin switch for replay at the time of writing (Dec
 ## Governance guidance
 
 ### Before rollout
-- Check the **Activation status of run action logs** and **Action logs verbosity** for each environment that runs desktop flows (Power Platform admin center > Manage > Environments > environment > Settings > Product > Features), so the logs replay depends on are captured where makers will need them.
+- Check the **Activation status of run action logs** (Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > Desktop flow run action logs configuration > Activation status of run action logs) and **Action logs verbosity** for each environment that runs desktop flows, so the logs replay depends on are captured where makers will need them.
 - Decide which unattended flows may turn on **Video logs** in the Run a flow built with Power Automate for desktop action, since recordings capture what the screen showed before a failure.
 - Set the VideoLoggerModeOverride registry value to 0 on machines where screen recording of unattended sessions is not acceptable.
 
@@ -173,7 +183,6 @@ Microsoft Learn documents no admin switch for replay at the time of writing (Dec
 
 ### After rollout
 - Review Dataverse file and log capacity in environments where makers raised verbosity to get fuller replays.
-- Check who can read the VideoLogs folder on unattended machines, since recordings are saved locally.
 
 ## Governance controls
 
@@ -182,14 +191,14 @@ Microsoft Learn documents no admin switch for replay at the time of writing (Dec
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>When desktop flow run action logs are captured in an environment (Enabled, On run failure, Disabled)</strong><br><small>Environment</small><br><small class="controls__note">Activation status of run action logs is in the environment's feature section. The request body sets desktopflowrunactionlogsstatus (0 Enabled, 1 OnFailure, 2 Disabled).</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Features <a href="https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH &lt;organization-uri&gt;/api/data/v9.2/organizations(&lt;organization-id&gt;)</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>When desktop flow run action logs are captured in an environment (Enabled, On run failure, Disabled)</strong><br><small>Environment</small><br><small class="controls__note">Activation status of run action logs is in the environment's feature section. The request body sets desktopflowrunactionlogsstatus (0 Enabled, 1 OnFailure, 2 Disabled).</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Features › Desktop flow run action logs configuration › Activation status of run action logs <a href="https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH &lt;organization-uri&gt;/api/data/v9.2/organizations(&lt;organization-id&gt;)</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Default action log verbosity for desktop flows in an environment</strong><br><small>Environment</small><br><small class="controls__note">Makers may pick an equal or higher level per flow. The request body sets desktopflowrunactionlogverbosity (0 Full, 1 Debug, 2 Custom, 3 Warning, 4 Error).</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Features › Desktop flow run action logs configuration › Action logs verbosity <a href="https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH &lt;organization-uri&gt;/api/data/v9.2/organizations(&lt;organization-id&gt;)</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether video logs are recorded for unattended desktop flow runs</strong><br><small class="controls__note">Maker turns video logs on per action; the machine registry value (0 disable, 1 enable) governs video generation on that machine. Power Automate for desktop 2.66 or later.</small></td><td data-label="Admin UI"><strong>Power Automate (maker)</strong><br>cloud flow › Run a flow built with Power Automate for desktop › Run mode › Unattended › Advanced parameters › Video logs <a href="https://learn.microsoft.com/power-automate/desktop-flows/trigger-desktop-flows" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Power Automate Desktop\Global VideoLoggerModeOverride (DWORD) = 0</code> <a href="https://learn.microsoft.com/power-automate/desktop-flows/governance" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Admin switch to turn run replay in the designer on or off</strong><br><small>Environment</small><br><small class="controls__note">No setting documented at the time of writing (December 2026); the log and video controls above govern what replay can show.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no setting that turns replay itself on or off at the time of writing (December 2026); the controls above govern the data replay shows. The environment's verbosity is a floor: makers can choose an equal or higher level for a flow, and logs follow the higher of the two. Setting **Activation status of run action logs** to **On run failure** or **Disabled** reduces or removes logs for every desktop flow in the environment, which also affects troubleshooting and auditing. On individual machines, the DisableFlowExecutionActionLogging registry value stops Power Automate for desktop uploading detailed action logs to the run history. Configuring the environment log settings requires a Premium Power Automate licence and administrative privileges. The Dataverse columns behind the environment settings are desktopflowrunactionlogsstatus and desktopflowrunactionlogverbosity on the Organization table.
+Microsoft Learn documents no setting that turns replay itself on or off at the time of writing (December 2026); the controls above govern the data replay shows. The environment's verbosity is a floor: makers can choose an equal or higher level for a flow, and logs follow the higher of the two. Setting **Activation status of run action logs** to **On run failure** or **Disabled** reduces or removes logs for every desktop flow in the environment, which also affects troubleshooting and auditing. The governance page still labels environment-level action log configuration as preview, although the dedicated configuration page does not. On individual machines, the DisableFlowExecutionActionLogging registry value stops Power Automate for desktop uploading detailed action logs to the run history. Configuring the environment log settings requires a Premium Power Automate licence and administrative privileges. The Dataverse columns behind the environment settings are desktopflowrunactionlogsstatus and desktopflowrunactionlogverbosity on the Organization table.
 
 ## Open questions
 
@@ -200,21 +209,7 @@ Microsoft Learn documents no setting that turns replay itself on or off at the t
 - Does replay show variable values beyond what action logs hold today, and are sensitive variables masked in replay as they are in run history?
 
 <!-- rationale
-risk: Low. The roadmap describes replay as read-only over logs and video Power Automate already captures, which keep their existing Dataverse permissions and environment log settings.
+risk: Low. The roadmap describes replay as read-only over logs and video Power Automate already captures, although Microsoft has not documented replay access permissions.
 cost: Low. No licence or meter specific to replay is published; run logs in the portal come with Power Automate Premium, and the indirect cost is Dataverse capacity if makers raise log verbosity.
 impact: Medium. RPA makers who troubleshoot desktop flows notice it; end users and other workloads see no change.
--->
-
-<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters: first paragraph; rationale: risk / applicability: Anyone who can open the run can see its combined replay data, with replay retaining existing Dataverse permission boundaries. | Found: Searched: "Power Automate" "replay" "Dataverse" "permissions"; "desktop flow" "replay" "video" permissions. Read the roadmap, configure-desktop-flow-logs, monitor-run-details and manage access excerpts. Log RBAC is documented; replay authorization is not. | Fix: Replace 'replay puts them, with variable values, in front of whoever can open the run' with 'the roadmap brings these together with variable values in replay; Microsoft has not documented who can open replay mode'. In the risk rationale, remove 'which keep their existing Dataverse permissions and environment log settings' and replace it with 'although Microsoft has not documented replay access permissions'. Keep the separately supported statement that action logs inherit flow-session permissions.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].governs; What's changing; Governance controls / behaviour: The environment's Activation status of run action logs setting controls when desktop flow action logs are captured. | Found: The Activation status of run action logs setting defines when desktop flow run action logs should be captured and even allows you to turn them off completely. | Fix: Add this qualification: 'The governance page still labels environment-level action log configuration as preview, although the dedicated configuration page does not.' The differing label is at https://learn.microsoft.com/power-automate/desktop-flows/governance#configure-or-disable-desktop-flow-action-logs-per-environment-preview. | Source: https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs
-- [supported, minor] Cost and licensing: Storage / behaviour: The FlowLogs entity time to live in minutes value determines V2 action log retention. | Found: The time-to-live (TTL) setting only applies to log records created after the configuration change. Existing log records retain their original TTL value and are not affected by subsequent changes to this setting. | Fix: After the sentence about the FlowLogs time-to-live value, add: 'Changes apply only to newly created log records; existing records keep their original TTL.' Keep the replay lookback statement explicitly as an expectation, not a documented replay limit. | Source: https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs
-- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: Unattended executions, including runs with video logs, require the Power Automate Process plan. | Found: Unattended desktop flow executions require the Power Automate Process plan (previously named Power Automate per flow). | Fix: In licensing.notes and the Licence paragraph, qualify the Process requirement as the statement on the Premium RPA features page. Replace 'so runs with video to replay are runs already licensed under Process' with 'The Premium RPA features page names Process for unattended execution; Microsoft also documents per-run billing for unattended runs in pay-as-you-go environments.' Cite https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters#power-automate-meters-preview, which says Process capacity is ignored in those environments. | Source: https://learn.microsoft.com/power-automate/desktop-flows/premium-features
-- [supported, minor] controls[0].ui; Governance guidance: Before rollout; Governance controls table / admin-path: Power Platform admin center > Manage > Environments > environment > Settings > Product > Features reaches the action log activation control's page. | Found: In the Manage section, select Environments and then select the environment where your desktop flows run. Select Settings. Expand Product and select Features. | Fix: Extend controls[0].ui.path and its rendered counterpart to 'Manage > Environments > environment > Settings > Product > Features > Desktop flow run action logs configuration > Activation status of run action logs'. Apply the same full route to the activation check in Before rollout. | Source: https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs
-- [supported, minor] controls[0].api; controls[0].note; Governance controls table and prose / command: PATCH <organization-uri>/api/data/v9.2/organizations(<organization-id>) updates desktopflowrunactionlogsstatus with 0 Enabled, 1 OnFailure or 2 Disabled. | Found: `Update`Event: True | `PATCH` /organizations(*organizationid*) LogicalName | `desktopflowrunactionlogsstatus` | 0 | Enabled | | 1 | OnFailure | | 2 | Disabled | | Fix: Keep the call and property values. Add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization?view=dataverse-latest to sources; that reference explicitly gives '[organization URI]/api/data/v9.2/organizations' and the desktopflowrunactionlogsstatus property. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization
-- [supported, minor] controls[1].api; controls[1].note; Governance controls table and prose / command: PATCH <organization-uri>/api/data/v9.2/organizations(<organization-id>) updates desktopflowrunactionlogverbosity with 0 Full, 1 Debug, 2 Custom, 3 Warning or 4 Error. | Found: `Update`Event: True | `PATCH` /organizations(*organizationid*) LogicalName | `desktopflowrunactionlogverbosity` | 0 | Full | | 1 | Debug | | 2 | Custom | | 3 | Warning | | 4 | Error | | Fix: Keep the call and property values. The same source addition identified for controls[0].api also supports this versioned endpoint and property: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization?view=dataverse-latest. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks readers to check VideoLogs folder access, but the controls table has no folder-access row. | Found: Check who can read the VideoLogs folder on unattended machines, since recordings are saved locally. | The table lists log activation, verbosity, video generation and the absent replay switch, not folder access. | Fix: The 'Check who can read the VideoLogs folder' checklist step has no corresponding controls-table row. Remove that checklist step; this correction does not require adding a new control.
 -->

@@ -53,15 +53,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 35 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 36 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 32 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 35
+  claims: 32
+  confirmed: 31
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -154,10 +156,10 @@ cost: Low. The options come inside Outlook for iOS and Android, which Microsoft 
 impact: Medium. People who write email in Outlook for Android (and iOS, which the record also lists) will see new formatting options; administrators see nothing to configure.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: first paragraph / behaviour: Recently used fonts will appear at the top of the font list. | Found: Searched: Outlook Android "recently used fonts" "top" "highlight". Read the roadmap record and searched Outlook mobile release notes and app configuration settings for font, highlight and recently used; none states a position at the top. | Fix: Replace 'a list of recently used fonts at the top of the font list' with 'easy access to recently used fonts in the font list'.
+- [unsupported, major] What's changing: first paragraph / behaviour: Recently used fonts will be at the top of the font list. | Found: Searched: Outlook Android "font color" "highlight" "recently used"; "Outlook" "recently used fonts" "top". Read the roadmap and searched the fetched Outlook mobile release notes and app configuration reference; no passage specifies a position at the top. | Fix: Replace 'a list of recently used fonts at the top of the font list' with 'easy access to recently used fonts in the font list'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: desktop-client comparison / behaviour: Desktop Outlook supports font and colour formatting. | Found: Click Font next to each section to choose your preferred font style, size, and color. | Fix: Remove 'It brings Outlook for Android's compose formatting closer to the desktop clients, which tends to reduce "how do I make this red?" questions rather than create new ones.' | Source: https://learn.microsoft.com/answers/a/12225630
+- [supported, minor] Why it matters: desktop-client comparison / behaviour: Desktop Outlook supports font and colour formatting. | Found: Click Font next to each section to choose your preferred font style, size, and color. | Fix: Cite https://learn.microsoft.com/answers/a/12225630 for the desktop-formatting comparison, or remove the sentence beginning 'It brings Outlook for Android's compose formatting closer to the desktop clients'. | Source: https://learn.microsoft.com/answers/a/12225630
 -->

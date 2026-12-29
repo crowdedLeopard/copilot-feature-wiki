@@ -76,19 +76,23 @@ changes:
     note: "New briefing: planned environment-level external logging URL for desktop flow runs, with today's Dataverse action log controls."
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 43 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-29"
+    note: "Corrected the risk assessment: removed an undocumented claim about the external system's permissions, restated the On run failure and Disabled log options as Microsoft describes them, and dropped an unsupported storage statement."
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 39
-  unconfirmed: 3
-  contradicted: 1
-  attempts: 1
-  hash: "8810e91fa29e6b319ff72af076cac43a"
+  claims: 42
+  confirmed: 42
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "61a3a19772e4fb00aeb094faeb0d163b"
 ---
 
 ## What's changing
@@ -110,18 +114,18 @@ The link is a convenience, not a replacement for Microsoft's own logs. Microsoft
 ## Risk assessment
 
 **Data exposure**
-- The link uses the environment and run identifiers to reach the run's logs in the external system. The roadmap says Power Automate provides the link when users investigate a desktop flow run, so the external system's own sign-in and permissions decide who can read the logs behind it. Confirm the external system requires its own authentication before setting the URL.
+- The link uses the environment and run identifiers to reach the run's logs in the external system. The roadmap says Power Automate provides the link when users investigate a desktop flow run. Confirm the external system requires its own authentication before setting the URL.
 - Dataverse-held action logs keep their existing protection: both log versions use Dataverse role-based access control, inheriting permissions from the parent flow session record.
 
 **Security & identity**
 - No change described: the roadmap item names no new identity, connection or permission for the link.
 
 **Autonomy & actions**
-- No change: the feature adds a link for people to follow and performs no action on its own.
+- The roadmap describes a link that users follow when investigating a desktop flow run.
 
 **Change & support**
 - A wrong or outdated URL sends support staff to the wrong place or to nothing. The URL is set per environment, so a tenant with many RPA environments has as many values to keep correct.
-- Reducing **Activation status of run action logs** to **On run failure** or **Disabled** in favour of the external system removes the in-product record that Microsoft says run failure troubleshooting and auditing rely on.
+- On run failure captures action logs only when a runtime error occurs, retaining all action logs for that failed run. Disabled turns off desktop flow run action logs. Microsoft warns that changing these settings can significantly affect troubleshooting and auditing.
 
 ## Cost and licensing
 
@@ -129,7 +133,7 @@ The link is a convenience, not a replacement for Microsoft's own logs. Microsoft
 
 **Meter.** Microsoft publishes no meter or charge for the external logging link at the time of writing (December 2026).
 
-**Indirect costs.** Storage and licensing of the external logging system sit outside Power Automate. Dataverse-held action logs consume Dataverse file capacity (V1) or Dataverse log capacity (V2), and this feature does not change that unless the log settings are changed.
+**Indirect costs.** Storage and licensing of the external logging system sit outside Power Automate. Dataverse-held action logs consume Dataverse file capacity (V1) or Dataverse log capacity (V2).
 
 **Not yet published.** Whether the link needs any licence beyond what desktop flow runs already need.
 
@@ -187,11 +191,8 @@ cost: Low. The only cost shown is admin time to set the URL per environment; no 
 impact: Low. Administrators who set the URL and the people who investigate desktop flow runs are the ones who notice the new link.
 -->
 
-<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Data exposure, first bullet / applicability: The external logging system's own sign-in and permissions decide who can read the logs reached through the new link. | Found: Searched: Power Automate external logging authentication; Power Automate external logging sign-in permissions logs. Read the roadmap and Desktop flow action logs configuration; no source describes authentication or permission enforcement for the new external link. | Fix: Remove 'so the external system's own sign-in and permissions decide who can read the logs behind it.' Keep the following advice to confirm that the external system requires its own authentication, without presenting an undocumented security mechanism as fact.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature performs no action on its own. | Found: Searched: Power Automate external logging URL desktop flow environment run identifiers logging system. Read the roadmap and Desktop flow action logs configuration; the roadmap describes a user-followed link but does not state this unrestricted negative. | Fix: Replace the bullet with 'The roadmap describes a link that users follow when investigating a desktop flow run.'
-- [contradicted, blocker] Risk assessment: Change & support, second bullet / behaviour: Selecting either On run failure or Disabled removes the in-product record used for run failure troubleshooting and auditing. | Found: However, if an error does occur, all logs for that particular run are available, including both successful and failed actions. | Fix: Replace the bullet with 'On run failure captures action logs only when a runtime error occurs, retaining all action logs for that failed run. Disabled turns off desktop flow run action logs. Microsoft warns that changing these settings can significantly affect troubleshooting and auditing.' Source: https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs | Source: https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs
-- [unsupported, major] Cost and licensing: Indirect costs / behaviour: The external logging feature cannot change Dataverse action-log storage unless log settings are changed. | Found: Searched: Power Automate external logging Dataverse storage capacity. Read the roadmap and Desktop flow action logs configuration; neither guarantees the new feature leaves Dataverse logging unchanged unless settings change. | Fix: Delete ', and this feature does not change that unless the log settings are changed'. Retain the verified statement that V1 consumes Dataverse file capacity and V2 consumes Dataverse log capacity.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].governs; Governance controls / behaviour: Administrators set an environment-wide default verbosity for desktop flow action logs. | Found: Desktop Flow Logs V2 lets you set verbosity levels to balance observability and storage efficiency. ... Admins can set the default verbosity level for an entire environment. | Fix: Change controls[2].governs and the matching rendered table label to 'Default verbosity of desktop flow action logs V2 in an environment (existing control)'. This preserves the documented path and operation while identifying the log version named in the cited page's verbosity section. | Source: https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs
 -->

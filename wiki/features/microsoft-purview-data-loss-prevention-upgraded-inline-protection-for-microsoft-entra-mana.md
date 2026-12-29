@@ -49,6 +49,9 @@ sources:
   - title: "Require MFA for administrators"
     url: "https://learn.microsoft.com/entra/identity/conditional-access/policy-old-require-mfa-admin#create-a-conditional-access-policy"
     kind: "learn"
+  - title: "Create and deploy data loss prevention policies"
+    url: "https://learn.microsoft.com/purview/dlp-create-deploy-policy"
+    kind: "learn"
 videos: []
 related: ["microsoft-purview-data-loss-prevention-expanded-inline-protection-for-unmanaged-apps-in-ed","microsoft-purview-data-loss-prevention-new-guided-experience-to-diagnose-and-resolve-dlp-i","endpoint-dlp","sensitive-information-types"]
 controls:
@@ -56,7 +59,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data loss prevention > Policies > + Create policy > Enterprise apps and Devices > Custom > Custom policy > Assign admin units > Full directory > Managed cloud apps"
+      path: "Data loss prevention > Policies > + Create policy > Enterprise apps and Devices > Categories > Custom > Regulations > Custom policy > Assign admin units > Full directory > Managed cloud apps > Specific users and groups"
       docs: "https://learn.microsoft.com/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz"
     api: null
     note: "Today's policy wizard. Whether the upgrade changes these screens is not documented. Groups: Specific users and groups > + Include > Include groups (import from connected apps first). Apps: + Include managed apps."
@@ -64,13 +67,13 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Defender portal"
-      path: "System > Settings > Cloud apps > Conditional Access App Control > Edge for Business protection > Enforce usage of Edge for Business > Allow access only from Edge"
+      path: "Setup & configuration > Settings > SaaS security > Conditional Access App Control > Edge for Business protection > Enforce usage of Edge for Business > Allow access only from Edge"
       docs: "https://learn.microsoft.com/defender-cloud-apps/in-browser-protection"
     api: null
     note: "Page is marked Preview. Turn on Edge for Business browser protection must be On; set Enforce for which devices? to All devices for the managed-app DLP setup. Required by Purview managed-app DLP policies today."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-28"
+updated: "2026-12-29"
 roadmapModified: "2026-10-06T22:56:31"
 changes:
   - date: "2026-11-21"
@@ -89,19 +92,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-29"
+    note: "Corrected the Defender path to Edge for Business protection (now under Setup & configuration > Settings > SaaS security); extended the Purview wizard path to the user and app selectors; linked the DLP permissions page; removed the simulation-mode checklist item, which had no control row."
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 71
-  confirmed: 69
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "28a120d6e31c39e4b50d6e5fb27e41b0"
+  contradicted: 0
+  attempts: 0
+  hash: "76f32d2842e33b7be9d3f08f194ee651"
 ---
 
 ## What's changing
@@ -159,7 +166,6 @@ Today's managed-app protections run in Edge for Business version 158 or later, i
 ### At rollout
 - Watch the Microsoft 365 Roadmap and Message center for the preview announcement targeted for February CY2027 and for any migration guidance for existing policies.
 - Test the upgraded configuration with a small pilot group before applying it to all users in scope.
-- Use simulation mode, once documented, before turning block actions on.
 
 ### After rollout
 - Re-check in-browser protection settings after any policy change, because the browser policy depends on them.
@@ -171,12 +177,12 @@ Today's managed-app protections run in Edge for Business version 158 or later, i
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which managed apps and users a DLP policy covers in Edge for Business</strong><br><small>Tenant</small><br><small class="controls__note">Today's policy wizard. Whether the upgrade changes these screens is not documented. Groups: Specific users and groups &gt; + Include &gt; Include groups (import from connected apps first). Apps: + Include managed apps.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Policies › + Create policy › Enterprise apps and Devices › Custom › Custom policy › Assign admin units › Full directory › Managed cloud apps <a href="https://learn.microsoft.com/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether access to business apps is enforced from Edge for Business</strong><br><small>Tenant</small><br><small class="controls__note">Page is marked Preview. Turn on Edge for Business browser protection must be On; set Enforce for which devices? to All devices for the managed-app DLP setup. Required by Purview managed-app DLP policies today.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>System › Settings › Cloud apps › Conditional Access App Control › Edge for Business protection › Enforce usage of Edge for Business › Allow access only from Edge <a href="https://learn.microsoft.com/defender-cloud-apps/in-browser-protection" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which managed apps and users a DLP policy covers in Edge for Business</strong><br><small>Tenant</small><br><small class="controls__note">Today's policy wizard. Whether the upgrade changes these screens is not documented. Groups: Specific users and groups &gt; + Include &gt; Include groups (import from connected apps first). Apps: + Include managed apps.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Policies › + Create policy › Enterprise apps and Devices › Categories › Custom › Regulations › Custom policy › Assign admin units › Full directory › Managed cloud apps › Specific users and groups <a href="https://learn.microsoft.com/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether access to business apps is enforced from Edge for Business</strong><br><small>Tenant</small><br><small class="controls__note">Page is marked Preview. Turn on Edge for Business browser protection must be On; set Enforce for which devices? to All devices for the managed-app DLP setup. Required by Purview managed-app DLP policies today.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Setup &amp; configuration › Settings › SaaS security › Conditional Access App Control › Edge for Business protection › Enforce usage of Edge for Business › Allow access only from Edge <a href="https://learn.microsoft.com/defender-cloud-apps/in-browser-protection" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-The upgrade itself has no documented controls yet, so the rows describe today's managed-app protection. Creating DLP policies in the Purview portal is governed by DLP permissions; Learn points to the DLP deployment page for them. Configuring Conditional Access policies requires at least the Conditional Access Administrator role, and Edge in-browser protection needs Defender permissions.
+The upgrade itself has no documented controls yet, so the rows describe today's managed-app protection. Creating DLP policies in the Purview portal is governed by DLP permissions; Learn points to the [DLP deployment page](https://learn.microsoft.com/purview/dlp-create-deploy-policy#permissions) for them. Configuring Conditional Access policies requires at least the Conditional Access Administrator role, and Edge in-browser protection needs Defender permissions.
 
 The Conditional Access policy that today carries the session control is configured in the Microsoft Entra admin center; Learn's Conditional Access session page says the Conditional Access App Control Custom setting is necessary for apps included in these policies. Whether the planned grant control replaces or adds to it is not documented, and no separate row exists for it yet.
 
@@ -194,12 +200,8 @@ cost: Low. The only cost the sources show is admin time to rework policy configu
 impact: Medium. Security and compliance administrators who run managed-app DLP policies see the new configuration; users may notice policy actions and work-profile prompts in Edge for Business.
 -->
 
-<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: The cited Defender article routes admins through System > Settings > Cloud apps > Conditional Access App Control > Edge for Business protection > Enforce usage of Edge for Business > Allow access only from Edge. | Found: In the Microsoft Defender portal at https://security.microsoft.com, go to Setup & configuration > Settings > SaaS security > Conditional Access App Control section > Edge for Business protection. | Fix: Replace controls[1].ui.path and the rendered path with 'Setup & configuration > Settings > SaaS security > Conditional Access App Control > Edge for Business protection > Enforce usage of Edge for Business > Allow access only from Edge'. Add to its note: 'The Purview setup article still lists System > Settings > Cloud apps; the Defender article now lists Setup & configuration > Settings > SaaS security.' | Source: https://learn.microsoft.com/defender-cloud-apps/in-browser-protection
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / role: Creating and deploying Purview DLP policies is governed by the permissions documented on the DLP deployment page. | Found: The account you use to create and deploy policies must be a member of one of these role groups: - Compliance administrator - Compliance data administrator - Information Protection - Information Protection Admin - Security administrator | Fix: Add https://learn.microsoft.com/purview/dlp-create-deploy-policy to sources with the title 'Create and deploy data loss prevention policies', and link the existing DLP permissions sentence to its #permissions section. | Source: https://learn.microsoft.com/purview/dlp-create-deploy-policy#permissions
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Purview path through Enterprise apps and Devices and the custom policy wizard reaches Managed cloud apps coverage. | Found: Select Data loss prevention > Policies > + Create policy. ... Select Enterprise apps and Devices. ... Select Custom from the Categories list and then Custom policy from the Regulations list. ... Accept the default Full directory on the Assign admin units page. ... Select Managed cloud apps | Fix: Replace controls[0].ui.path and the rendered path with 'Data loss prevention > Policies > + Create policy > Enterprise apps and Devices > Categories > Custom > Regulations > Custom policy > Assign admin units > Full directory > Managed cloud apps > Specific users and groups > + Include > Include groups > group > + Include managed apps > app'. The current path stops on the right page before its coverage selectors. | Source: https://learn.microsoft.com/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist's instruction to use simulation mode and then enable block actions is represented in the controls table. | Found: Checklist: 'Use simulation mode, once documented, before turning block actions on.' Table rows cover managed-app/user scope and enforcement of Edge access, not policy mode or block actions. | Fix: Remove the checklist bullet 'Use simulation mode, once documented, before turning block actions on.' It names controls with no corresponding table row; do not add a row as part of this correction.
+- [supported, minor] controls[1].ui / admin-path: The Defender route is Setup & configuration > Settings > SaaS security > Conditional Access App Control > Edge for Business protection > Enforce usage of Edge for Business > Allow access only from Edge. | Found: go to Setup & configuration > Settings > SaaS security > Conditional Access App Control section > Edge for Business protection. | Fix: Keep the path. Add to this row's note: 'The Purview setup article still gives System > Settings > Cloud apps > Conditional Access App Control > Edge for Business protection; this row follows the dedicated in-browser protection article.' The differing source is https://learn.microsoft.com/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz#steps-to-set-up-prerequisites. | Source: https://learn.microsoft.com/defender-cloud-apps/in-browser-protection
 -->

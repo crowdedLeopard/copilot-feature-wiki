@@ -3,7 +3,7 @@
   "roadmapId": 567316,
   "title": "Outlook: notification when replying to a message that is not the latest in the conversation",
   "status": "verified",
-  "date": "2026-12-21",
+  "date": "2026-12-29",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 38,
-    "confirmed": 38,
+    "claims": 42,
+    "confirmed": 42,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing accurately distinguishes the roadmap's planned notification from its overdue target and Web-only platform listing. The cited documentation supports the product-level licensing, and independent searches found no published feature-specific default, administrative switch, licence, price or meter.",
+  "summary": "The briefing matches the supplied roadmap record and Microsoft's Outlook licensing documentation. Fresh searches found no product-documentation article, feature-specific default or documented setting for this reply warning; the briefing appropriately leaves those details open.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "Microsoft plans a notification when the email message being replied to is not the latest in its conversation.",
+      "claim": "The roadmap feature belongs to Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Risk assessment; Governance guidance; rationale: risk, impact",
+      "type": "record",
+      "claim": "Outlook will notify users when they reply to a message that is not the latest in its conversation.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When replying to an email conversation and the message being replied to is not the latest in the conversation, Outlook for Windows and web will now display a notification indicating this.",
@@ -36,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "summary; What's changing; Scope: Users and Clients; rationale: impact",
+      "n": 3,
+      "where": "summary; What's changing; Why it matters; Scope; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "The roadmap description names Outlook for Windows and web as clients for the planned notification.",
+      "claim": "The roadmap description names Outlook for Windows.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Outlook for Windows and web will now display a notification indicating this.",
@@ -47,10 +58,21 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "What's changing; Scope: Clients",
+      "n": 4,
+      "where": "summary; What's changing; Why it matters; Scope; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "The roadmap description includes the newoutlookforwindows hashtag.",
+      "claim": "The roadmap description names Outlook on the web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Outlook for Windows and web will now display a notification indicating this.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Scope: Clients; front matter: tags",
+      "type": "record",
+      "claim": "The roadmap description carries the newoutlookforwindows hashtag.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "#newoutlookforwindows",
@@ -58,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 6,
       "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft describes the purpose as giving users more confidence that they are responding to the right message.",
+      "claim": "The stated aim is to help users be more confident they are responding to the right message.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "With this change, users can now be more confident that they are responding to the right message in an email conversation.",
@@ -69,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: status; What's changing; Scope: Rollout; Open questions",
       "type": "record",
-      "claim": "The supplied roadmap status remains In development.",
+      "claim": "The supplied roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -80,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "General Availability is the roadmap release phase.",
+      "claim": "The listed release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -91,18 +113,29 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 9,
       "where": "front matter: targetDate; What's changing; Scope: Rollout; Open questions",
       "type": "record",
-      "claim": "August CY2026 is the roadmap target, rather than a confirmed availability date.",
+      "claim": "The roadmap target date is August CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"August CY2026\", \"status\": \"In development\"",
+      "quote": "\"targetDate\": \"August CY2026\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 8,
+      "n": 10,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -113,8 +146,8 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: platforms; What's changing; Scope: Clients; Open questions",
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope: Clients; Governance guidance; Open questions",
       "type": "record",
       "claim": "Web is the only platform in the roadmap platform list.",
       "status": "supported",
@@ -124,32 +157,32 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 13,
       "where": "Scope: Clients",
       "type": "record",
-      "claim": "Mac and mobile are not listed for this item.",
+      "claim": "Mac is not listed for this roadmap item.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]; \"description\": \"When replying to an email conversation and the message being replied to is not the latest in the conversation, Outlook for Windows and web will now display a notification indicating this.",
+      "quote": "\"platforms\": [\"Web\"]; description: \"Outlook for Windows and web\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: previewDate",
+      "n": 14,
+      "where": "Scope: Clients",
       "type": "record",
-      "claim": "The record publishes no preview date.",
+      "claim": "Mobile is not listed for this roadmap item.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"platforms\": [\"Web\"]; description: \"Outlook for Windows and web\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 15,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-07-06T23:00:50.",
+      "claim": "The supplied roadmap modification timestamp is 2026-07-06T23:00:50.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-07-06T23:00:50\"",
@@ -157,32 +190,21 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 16,
       "where": "What's changing; Open questions",
       "type": "date",
-      "claim": "The August CY2026 target has passed by the December 21, 2026 run while the supplied status is still In development.",
+      "claim": "The August CY2026 target has passed while the supplied status remains In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"August CY2026\", \"status\": \"In development\"",
+      "quote": "\"targetDate\": \"August CY2026\"; \"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "No Microsoft Learn product-documentation article for this particular feature was found in December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook notification replying not latest most recent message conversation 567316 default disable licensing; Outlook latest message notification. Opened Learn /answers/a/13073066 and /officeupdates/release-notes-outlook-new; the relevant result was Q&A, not product documentation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
+      "n": 17,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap does not describe the notification's visual appearance.",
+      "claim": "The roadmap does not describe what the notification looks like.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Outlook for Windows and web will now display a notification indicating this.",
@@ -190,54 +212,43 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Open questions",
+      "n": 18,
+      "where": "What's changing; Governance guidance: At rollout; Open questions",
       "type": "record",
       "claim": "The roadmap does not say whether the notification links to the newer message.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Outlook for Windows and web will now display a notification indicating this. With this change, users can now be more confident that they are responding to the right message in an email conversation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The default state is unknown: Microsoft has not specified automatic availability to every user or an enabling requirement.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook 567316 notification older message email conversation administrator policy opt-in default. Read the roadmap, Learn new Outlook release notes, Set-OwaMailboxPolicy and Set-MailboxMessageConfiguration; none specifies this feature's arrival default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap does not state whether users or administrators can switch the notification off.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When replying to an email conversation and the message being replied to is not the latest in the conversation, Outlook for Windows and web will now display a notification indicating this.",
+      "quote": "Outlook for Windows and web will now display a notification indicating this.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "where": "What's changing; Scope: Clients; Governance guidance: At rollout; Open questions",
       "type": "record",
-      "claim": "The roadmap describes no change to the mail data Outlook reads.",
+      "claim": "The record does not resolve whether Outlook for Windows means new Outlook only or also classic Outlook.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "When replying to an email conversation and the message being replied to is not the latest in the conversation, Outlook for Windows and web will now display a notification indicating this.",
+      "quote": "\"platforms\": [\"Web\"]; description: \"Outlook for Windows and web\"; \"#newoutlookforwindows\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The feature's default state is unknown because Microsoft has not stated what happens on arrival without action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook notification replying not latest message conversation 567316 disable default licensing'; read roadmap, Outlook licensing, mailbox-policy properties and both cmdlet references. No feature-specific default stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap describes no change to who can access mail or what is shared.",
+      "claim": "The roadmap does not say whether users can switch off the notification.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When replying to an email conversation and the message being replied to is not the latest in the conversation, Outlook for Windows and web will now display a notification indicating this.",
@@ -245,7 +256,51 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 22,
+      "where": "controls[0] (both null); summary; Risk assessment; Scope: Roles; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No admin UI, policy or per-mailbox parameter is documented for controlling this particular reply notification.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook older message conversation notification Set-OwaMailboxPolicy Set-MailboxMessageConfiguration setting'; read mailbox-policy properties and both references, including notification parameters. None identifies this reply warning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "No Microsoft Learn product-documentation article for this feature was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook notification replying not latest message conversation 567316 disable default licensing' and '\"Outlook\" \"latest message\" \"notification\" \"disable\"'; read Outlook licensing and policy documentation. Relevant results were Q&A, not product-documentation articles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no change to what Outlook reads.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When replying to an email conversation and the message being replied to is not the latest in the conversation, Outlook for Windows and web will now display a notification indicating this.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no change to who can read mail or what is shared.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When replying to an email conversation and the message being replied to is not the latest in the conversation, Outlook for Windows and web will now display a notification indicating this.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "Why it matters",
       "type": "record",
       "claim": "The roadmap describes no change to how messages are sent.",
@@ -256,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 27,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap names no new sign-in.",
+      "claim": "The roadmap names no new sign-in requirement.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Outlook for Windows and web will now display a notification indicating this.",
@@ -267,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 28,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap names no new permission.",
@@ -278,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 29,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap names no new account.",
@@ -289,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 30,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes no automatic redirection of a reply.",
+      "claim": "The roadmap describes a notification rather than an automatic redirect.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Outlook for Windows and web will now display a notification indicating this.",
@@ -300,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 31,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes no automatic reply blocking.",
+      "claim": "The roadmap describes no automatic block of the reply.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Outlook for Windows and web will now display a notification indicating this.",
@@ -311,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 32,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes no automatic alteration of the reply.",
+      "claim": "The roadmap describes no automatic change to the reply.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Outlook for Windows and web will now display a notification indicating this.",
@@ -322,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "front matter: licensing.model and notes; Cost and licensing: Licence; rationale: cost",
+      "n": 33,
+      "where": "front matter: licensing.model; Cost and licensing: Licence; rationale: cost",
       "type": "licensing",
-      "claim": "The included licensing model refers to the existing Outlook product entitlement for this new Outlook option.",
+      "claim": "The licensing model is included under Outlook's existing product-level licence requirement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
@@ -333,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 34,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Outlook for Windows with a Microsoft 365 organisational email address needs a plan including the desktop Microsoft 365 apps.",
+      "claim": "Using Outlook for Windows with a Microsoft 365 organisational email address needs a plan that includes desktop Microsoft 365 apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
@@ -344,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 35,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
       "claim": "Business Basic provides access to the web and mobile versions of Outlook.",
@@ -355,43 +410,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a separate licence specific to this notification as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook reply latest message notification pricing license subscription meter; Outlook 567316 license. Opened Learn /microsoft-365-apps/outlook/get-started/licensing-options and read the roadmap; no notification-specific licence found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a meter specific to this notification as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook reply latest message notification pricing license subscription meter. Opened Learn /microsoft-365-apps/outlook/get-started/licensing-options and read the roadmap; neither identifies a meter for the notification.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "Microsoft has not published a separate price for this notification as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook reply latest message notification pricing license subscription meter. Opened Learn /microsoft-365-apps/outlook/get-started/licensing-options and read the roadmap; no feature-specific price found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
+      "n": 36,
       "where": "Scope: Users",
       "type": "licensing",
-      "claim": "Microsoft's licensing page requires users with Microsoft 365 frontline licences to use Outlook web and mobile versions.",
+      "claim": "Microsoft's licensing page requires users with Microsoft 365 frontline licences to use Outlook's web and mobile versions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
@@ -399,21 +421,43 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[0] (both null sides); summary; Risk assessment: Change & support; Scope: Roles; Governance controls",
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "No administrative UI, policy or per-mailbox command is documented to govern this particular reply notification.",
+      "claim": "Microsoft publishes no separate licence specific to this reply-notification feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Set-OwaMailboxPolicy Set-MailboxMessageConfiguration notification reply older message latest conversation. Opened both references and the cited policy-properties article; no matching control. Generic reminders and new-item notifications do not establish control over this reply banner.",
+      "quote": "Searched: '\"Outlook\" \"most recent message\" notification license price' and 'Outlook notification replying not latest message conversation 567316 disable default licensing'; opened Understand licensing in new Outlook for Windows. No feature-specific licence found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter specific to this reply-notification feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Outlook\" \"most recent message\" notification license price'; read the roadmap and Understand licensing in new Outlook for Windows. No feature-specific usage meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft publishes no price specific to this reply-notification feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Outlook\" \"most recent message\" notification license price'; read the roadmap and Understand licensing in new Outlook for Windows. Results supplied product licensing, not a feature-specific price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Outlook on the web mailbox policies control features available in Outlook on the web and the new Outlook for Windows.",
+      "claim": "Outlook on the web mailbox policies control features available in Outlook on the web and new Outlook for Windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
       "quote": "you can configure a variety of options to control the features available to users in Outlook on the web (formerly known as Outlook Web App) and the new Outlook for Windows.",
@@ -421,30 +465,30 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Governance controls; Governance guidance: After rollout",
+      "n": 41,
+      "where": "Governance controls",
       "type": "command",
-      "claim": "Set-MailboxMessageConfiguration configures per-mailbox Outlook on the web settings, including conversations.",
+      "claim": "Set-MailboxMessageConfiguration configures per-mailbox Outlook on the web settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxmessageconfiguration",
-      "quote": "The Set-MailboxMessageConfiguration cmdlet configures Outlook on the web settings for the specified mailbox. These settings include email signature, message format, message options, read receipts, reading pane, and conversations.",
+      "quote": "Use the Set-MailboxMessageConfiguration cmdlet to configure the Outlook on the web settings that are applied to specific mailboxes.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Governance guidance: At rollout; Open questions",
-      "type": "record",
-      "claim": "The record does not resolve whether Outlook for Windows includes classic Outlook as well as new Outlook.",
+      "n": 42,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The settings configurable with Set-MailboxMessageConfiguration include conversations.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Outlook for Windows and web will now display a notification indicating this. With this change, users can now be more confident that they are responding to the right message in an email conversation. #newoutlookforwindows",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxmessageconfiguration",
+      "quote": "These settings include email signature, message format, message options, read receipts, reading pane, and conversations.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-21T21:46:10.961Z",
+    "at": "2026-12-29T03:54:58.102Z",
     "summary": {
       "links": 5,
       "unreachable": 0,
@@ -493,6 +537,12 @@
     },
     {
       "date": "2026-12-09",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"

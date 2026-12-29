@@ -111,15 +111,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -221,10 +223,10 @@ cost: Low. App protection already requires a Microsoft Intune licence per user; 
 impact: Medium. Outlook for iOS users who hold several work accounts, or a work account beside personal ones, notice it: Outlook's combined inbox and calendar enforce full lockdown, blocking copy, paste and screenshots.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: allowed-accounts row / admin-path: The printed Intune managed-device configuration route reaches the configuration designer for the targeted iOS/iPadOS app. | Found: Select **Apps** > **Configuration** > **Create** > **Managed devices**. ... For **Platform**, select **iOS/iPadOS**. ... **Use configuration designer** | Fix: The path stops at the designer. Complete it as 'Apps > Configuration > Create > Managed devices > Basics > Platform > iOS/iPadOS > Targeted app > Select app > app > Settings > Configuration settings format > Use configuration designer > Configuration key > Value type > Configuration value'; retain the note naming IntuneMAMAllowedAccountsOnly and IntuneMAMUPN. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios
-- [supported, minor] controls[2].ui; Governance controls: app-protection row / admin-path: The printed Intune app-protection wizard route reaches Data protection, Access requirements and Conditional launch for iOS/iPadOS. | Found: Select **Apps** > **Protection**. ... Select **Create policy** and select either **iOS/iPadOS** or **Android**. ... **Data protection** ... **Access requirements** ... **Conditional launch** | Fix: Include the app-target selection on the Apps page: 'Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Target policy to > Selected apps > Select public apps > app > Data protection > Access requirements > Conditional launch', choosing Outlook as the app. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
+- [supported, minor] controls[1].ui; Governance controls: allowed-accounts row / admin-path: The printed Intune managed-device configuration path reaches the configuration designer for the selected iOS/iPadOS app. | Found: Select **Apps** > **Configuration** > **Create** > **Managed devices**. ... For **Platform**, select **iOS/iPadOS**. ... **Use configuration designer** | Fix: The route stops at the configuration designer. Complete controls[1].ui.path and the matching table path as 'Apps > Configuration > Create > Managed devices > Basics > Platform > iOS/iPadOS > Targeted app > Select app > app > Settings > Configuration settings format > Use configuration designer > Configuration key > Value type > Configuration value'; retain the note naming IntuneMAMAllowedAccountsOnly and IntuneMAMUPN. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios
+- [supported, minor] controls[2].ui; Governance controls: app-protection row / admin-path: The printed Intune app-protection wizard path reaches Data protection, Access requirements and Conditional launch for iOS/iPadOS. | Found: Select **Apps** > **Protection**. ... Select **Create policy** and select either **iOS/iPadOS** or **Android**. ... **Data protection** ... **Access requirements** ... **Conditional launch** | Fix: Include the app-target selection in controls[2].ui.path and the matching table path: 'Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Target policy to > Selected apps > Select public apps > app > Data protection > Access requirements > Conditional launch', choosing Outlook as the app. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
 - [supported, minor] controls[2].api; controls[2].note; Governance controls: app-protection row / command: POST /v1.0/deviceAppManagement/iosManagedAppProtections can set data-protection, PIN and conditional-launch requirements. | Found: POST https://graph.microsoft.com/v1.0/deviceAppManagement/iosManagedAppProtections "allowedOutboundClipboardSharingLevel": "managedAppsWithPasteIn", "pinRequired": true, "minimumRequiredOsVersion": "Minimum Required Os Version value", | Fix: Append to controls[2].note and the matching table note: 'The request body sets allowedOutboundClipboardSharingLevel, pinRequired and minimumRequiredOsVersion for clipboard sharing, the app PIN and minimum-OS access respectively.' Keep the existing method and path. | Source: https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0
 -->

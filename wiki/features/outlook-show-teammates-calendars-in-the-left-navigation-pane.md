@@ -79,10 +79,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -183,8 +185,8 @@ cost: Low. The Exchange Online service description lists Outlook on the web in e
 impact: High. The roadmap says teammates' calendars are displayed automatically, so most users of the new Outlook will see new entries in their calendar list.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first paragraph / behaviour: Most staff use this calendar screen daily. | Found: Searched: 'Outlook calendar most employees staff use daily usage calendar navigation'; read Outlook calendar API overview and Manage your calendar in new Outlook for Windows training results. They describe calendar capabilities, not the proportion of staff using this screen daily. | Fix: Replace 'This is a visible change to a screen most staff use daily, and it arrives without an administrator acting' with 'This is a visible change to the calendar navigation pane, and it arrives automatically'.
+- [unsupported, major] Why it matters: first paragraph / behaviour: Most staff use this calendar screen daily. | Found: Searched: Outlook calendar most staff use daily calendar navigation usage employees. Read Outlook calendar API overview; it says many millions use Outlook calendar, not that most staff use this screen daily. | Fix: Replace 'This is a visible change to a screen most staff use daily' with 'This is a visible change to the calendar navigation pane'.
 -->

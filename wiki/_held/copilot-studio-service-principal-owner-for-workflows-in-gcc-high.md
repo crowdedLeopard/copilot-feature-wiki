@@ -34,6 +34,9 @@ sources:
   - title: "Manage connections for a workflow (Microsoft Copilot)"
     url: "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/manage-connections-workflow"
     kind: "learn"
+  - title: "Edit and manage your workflow in the designer (Microsoft Copilot)"
+    url: "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer"
+    kind: "learn"
   - title: "Plan cost and credit consumption for workflows"
     url: "https://learn.microsoft.com/microsoft-copilot-studio/guidance/workflows-credit-consumption"
     kind: "learn"
@@ -72,7 +75,7 @@ controls:
     scope: "maker"
     ui:
       surface: "Copilot Studio (maker)"
-      path: "Workflows > workflow > More options > Manage connections > End user account or Shared account"
+      path: "Workflows > workflow > Build > More options > Manage connections > End user account or Shared account"
       docs: "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/manage-connections-workflow"
     api: null
     note: "Maker-side only. Microsoft says this feature is rolling out across supported regions and might not be available in every region yet."
@@ -85,19 +88,23 @@ changes:
     note: "New briefing: roadmap plan for service principal ownership of Copilot Studio workflows in GCC High; Learn does not describe it yet."
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-29"
+    note: "Corrected the Manage connections path to include the Build tab that opens the workflow designer, and cited the designer page."
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 66
+  confirmed: 65
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "92bea27f9ef3578c171e927e991a96c8"
+  attempts: 2
+  hash: "a3ecc3f77f2cfa13e49070a128ee650d"
 ---
 
 ## What's changing
@@ -169,7 +176,7 @@ For comparison only: Power Automate says a service principal application user is
 <tbody>
 <tr><td data-label="Control"><strong>Whether a service principal can be set as owner of a workflow</strong><br><small>Environment</small><br><small class="controls__note">No tenant or environment switch is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which Entra app registrations exist as application users in an environment</strong><br><small>Environment</small><br><small class="controls__note">Existing control; Learn does not state that workflows use it. API is preview; the request body sets servicePrincipalAppId and the user is added as System Administrator.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Users + permissions › Application users › + New app user › + Add an app <a href="https://learn.microsoft.com/power-platform/admin/manage-application-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>POST https://api.bap.microsoft.com/providers/Microsoft.BusinessAppPlatform/scopes/admin/environments/{environmentIdGuid}/addAppUser?api-version=2020-10-01</code> <a href="https://learn.microsoft.com/power-platform/admin/create-dataverseapplicationuser" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which account each workflow connection reference runs with: end user or shared</strong><br><small>Maker</small><br><small class="controls__note">Maker-side only. Microsoft says this feature is rolling out across supported regions and might not be available in every region yet.</small></td><td data-label="Admin UI"><strong>Copilot Studio (maker)</strong><br>Workflows › workflow › More options › Manage connections › End user account or Shared account <a href="https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/manage-connections-workflow" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which account each workflow connection reference runs with: end user or shared</strong><br><small>Maker</small><br><small class="controls__note">Maker-side only. Microsoft says this feature is rolling out across supported regions and might not be available in every region yet.</small></td><td data-label="Admin UI"><strong>Copilot Studio (maker)</strong><br>Workflows › workflow › Build › More options › Manage connections › End user account or Shared account <a href="https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/manage-connections-workflow" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -196,5 +203,7 @@ impact: Low. Makers and Power Platform administrators who own or govern workflow
 <!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].ui; Governance controls table / admin-path: Manage connections is reached through Workflows > workflow > More options > Manage connections > End user account or Shared account. | Found: To display a workflow in the designer, open Copilot Studio, select Workflows, select the workflow, and then select the Build tab. | Fix: In controls[2].ui.path and the rendered table, replace the path with 'Workflows > workflow > Build > More options > Manage connections > End user account or Shared account'. Keep the Manage connections docs link, which supplies the steps inside the designer, and add https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer to sources for the route into the designer. | Source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+- [contradicted, blocker] Cost and licensing; rationale: cost / cost: AI nodes add usage-based charges on top of the action charge, without a licence-coverage qualification. | Found: the workflow action itself still incurs the 0.13 charge, but the Microsoft Copilot execution is covered by the user's Microsoft 365 Copilot license if the user has one. | Fix: After the AI-node consumption sentence add: 'For a Copilot node, Microsoft Copilot execution is covered by the user's Microsoft 365 Copilot licence if they have one; the workflow action still consumes 0.13 credits.' Replace the cost rationale with: 'Variable. Every workflow action consumes 0.13 Copilot Credits; AI-node work adds usage-based consumption, except Microsoft Copilot execution covered by the user's Microsoft 365 Copilot licence. No charge specific to service principal ownership is published.' Keep the existing workflows-credit-consumption citation. | Source: https://learn.microsoft.com/microsoft-copilot-studio/guidance/workflows-credit-consumption
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Risk assessment: Data exposure; Governance guidance: Before rollout / behaviour: Shared account makes workflow runners use a shared connection selected by the maker. | Found: Shared account: Everyone who runs the workflow uses the shared connection that you select, such as your own maker connection. | Fix: Add: 'Microsoft Learn guidance conflicts here: the preview Add a workflow to your agent as a tool page says that, when an agent calls a workflow, Shared account on the workflow tool does not apply to connector actions and each connector action uses the invoking user. Confirm this in the pilot.' Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/tools-add-workflow#understand-workflow-connections alongside the existing Manage connections source. | Source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/manage-connections-workflow
 -->

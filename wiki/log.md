@@ -3656,3 +3656,12 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-29 lint: 1962 briefings ok, 0 errors (0 quarantined), 39 warnings, 2385 notes; 2073 checked, 0 awaiting correction, 24 held
 - 2026-12-29 index: 1941 briefings, 21 archived, 111 concepts indexed
 - 2026-12-29 digest: 2026-w53 written (122 updated briefings)
+- 2026-12-29 message-center: 807 posts read (federated credential (GitHub Actions OIDC)), 551 in scope and published, 0 new, 0 changed, 233 outside the topics, 23 withheld by the tenant screen (12 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 5 guid); 805 in the ledger, 25 with an act-by date ahead (4s)
+- 2026-12-29 ingest: 2423 roadmap items fetched, 1868 in scope, 0 new, 0 changed, 20 queued for compile (copilot-studio 7, power-platform 5, governance 5, m365-copilot 0, modern-work 3; 0 review due; 0 refresh after a Message Center post), 268 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 0 archived, 95 briefed item(s) missing from the feed (1s)
+- 2026-12-29 source watch: 800 of 4652 Microsoft pages cited by 2052 live pages re-read in 160s (797 read earlier today), 1 read for the first time, 0 changed, 3055 not reached (SOURCE_WATCH_LIMIT)
+- 2026-12-29 compile: 12 briefings written, 0 rejected by schema, 0 not reached, 12 attempted (copilot, claude-opus-5.5, 1,054 AI credits)
+- 2026-12-29 verify: 36 checked (10 verified, 23 verified with gaps, 3 held, 0 not reached, 2 live page(s) held on re-check (check-expired 2; blockers: absence 4, cost 1)) on copilot gpt-6.1-sol; 15 page(s) held in total
+- 2026-12-29 spend: 2,703 AI credits this run (1,054 writing, 1,649 checking); 6,735 of 15,000 today over 2 runs; next run starts when this one finishes
+- 2026-12-29 lint: 1971 briefings ok, 0 errors (0 quarantined), 29 warnings, 2356 notes; 2082 checked, 0 awaiting correction, 15 held
+- 2026-12-29 index: 1950 briefings, 21 archived, 111 concepts indexed
+- 2026-12-29 digest: 2026-w53 written (133 updated briefings)

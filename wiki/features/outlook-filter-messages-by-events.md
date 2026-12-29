@@ -53,15 +53,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 35 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 36 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 35
+  claims: 39
+  confirmed: 38
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -149,8 +151,8 @@ cost: None. The filter is part of Outlook for iOS and Android, which commercial 
 impact: Low. Mobile users notice it only if they open the filter and choose Events; Microsoft describes no change to the default message list.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing / behaviour: Using the filter is the user's choice each time. | Found: Searched: Outlook Events filter persists; Outlook mobile calendar invitation Events message filter default persistence. Opened release notes: selection is documented, but not persistence for Events on both platforms; the older iOS reset entry does not establish this. | Fix: Replace 'Using the filter is the user's choice each time.' with 'Users select Events from the filter drop-down.'
+- [unsupported, major] What's changing: second paragraph / behaviour: Using the filter is the user's choice each time. | Found: Searched: Outlook mobile Events filter default reset persistence; "Outlook" "Events" "filter" "persists". Read release notes: selection is documented, but Events persistence on both platforms is not; the March 2024 iOS reset entry does not establish it. | Fix: Replace 'Using the filter is the user's choice each time.' with 'Users select Events from the filter drop-down.'
 -->

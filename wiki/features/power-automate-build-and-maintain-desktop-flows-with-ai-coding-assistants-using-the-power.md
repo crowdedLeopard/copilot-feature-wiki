@@ -37,6 +37,12 @@ sources:
   - title: "Add-ConnectorsToPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy"
     kind: "learn"
+  - title: "Set-TenantSettings"
+    url: "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-tenantsettings"
+    kind: "learn"
+  - title: "List tenant settings (preview)"
+    url: "https://learn.microsoft.com/power-platform/admin/list-tenantsettings"
+    kind: "learn"
   - title: "Tenant settings"
     url: "https://learn.microsoft.com/power-platform/admin/tenant-settings"
     kind: "learn"
@@ -45,6 +51,9 @@ sources:
     kind: "learn"
   - title: "Get started with the Power Automate plugin for GitHub Copilot CLI and Claude Code"
     url: "https://learn.microsoft.com/power-automate/power-automate-plugin-external-tools"
+    kind: "learn"
+  - title: "Work with Power Apps MCP server"
+    url: "https://learn.microsoft.com/power-apps/maker/model-driven-apps/power-apps-mcp-server"
     kind: "learn"
 videos: []
 related: ["mcp","power-automate-get-help-while-you-build-desktop-flows-with-ai-assisted-authoring","power-automate-power-automate-for-desktop-invoke-computer-use-action-in-public-preview","power-automate-self-healing"]
@@ -58,24 +67,24 @@ controls:
     scope: "tenant"
     ui:
       surface: "Power Platform admin center"
-      path: "Settings > Tenant settings > Desktop flow actions in DLP > Show desktop flow actions in DLP policies"
+      path: "Manage > Tenant settings > Desktop flow actions in DLP > Show desktop flow actions in DLP policies"
       docs: "https://learn.microsoft.com/power-automate/prevent-data-loss"
     api:
       kind: "powershell"
-      call: "Add-ConnectorsToPolicy -Connectors <desktop flow module objects> -PolicyName <policy name> -Classification Blocked"
-      docs: "https://learn.microsoft.com/power-automate/prevent-data-loss"
-    note: "The setting can't be changed once enabled. The PowerShell script on the same page adds modules to a policy without turning the setting on."
+      call: "Set-TenantSettings -RequestBody <updated tenant settings object>"
+      docs: "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-tenantsettings"
+    note: "The setting can't be changed once enabled. The request body sets powerPlatform.governance.policy.enableDesktopFlowDataPolicyManagement to true (preview API reference). The DLP article still shows the older Settings route."
   - governs: "Which desktop flow modules, including UI automation, desktop flows in an environment may use"
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Security > Settings > Data and privacy > Data policy > New Policy"
+      path: "Security > Settings > Data and privacy > Data policy > New Policy > Pre-built connectors"
       docs: "https://learn.microsoft.com/power-platform/admin/prevent-data-loss"
     api:
       kind: "powershell"
       call: "Add-ConnectorsToPolicy -PolicyName <policy GUID> -Connectors <desktop flow module objects> -Classification Blocked"
       docs: "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy"
-    note: "Modules are assigned to a group inside the policy wizard. Only modules explicitly classified are enforced. Governs saved flows, not the assistant."
+    note: "On the Assign connectors screen, explicitly classify desktop flow modules as Business, Non-business or Blocked. Only modules explicitly classified are enforced. Governs saved flows, not the assistant."
   - governs: "Whether work or school accounts without an attended RPA licence can sign in to Power Automate for desktop"
     scope: "other"
     ui:
@@ -96,19 +105,23 @@ changes:
     note: "New briefing for roadmap item 582581: the Power Automate for desktop MCP server for AI coding assistants."
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-29"
+    note: "Corrected the automation for the desktop flow DLP tenant setting to Set-TenantSettings, reworded the runtime bullet to the roadmap's words, and updated the Tenant settings and data policy paths."
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
+  claims: 65
   confirmed: 65
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "dd0f575567efec3a65237ccfbcbd3554"
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "193b2b56e1841ee46aca0e851d687a64"
 ---
 
 ## What's changing
@@ -139,7 +152,7 @@ Microsoft has not stated what happens on arrival. Once a flow is saved it is an 
 
 **Autonomy & actions**
 - The assistant builds and modifies flows, including existing ones, from natural-language instructions. Microsoft has not described an approval step, so changes to shared or production flows are only as reviewed as the maker's own process.
-- At runtime the roadmap says the generated actions execute without the AI model, so scheduled or unattended runs do not depend on the assistant.
+- The roadmap says the generated UI automation actions execute through Power Automate for desktop without requiring the AI model to repeat the same interactions at runtime.
 
 **Change & support**
 - Turning on **Show desktop flow actions in DLP policies** can't be reversed, and once desktop flow modules are in a policy, non-compliant desktop flows are suspended. Plan the classification before makers start generating flows in volume.
@@ -189,8 +202,8 @@ Microsoft has not stated what happens on arrival. Once a flow is saved it is an 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant or environment switch for the Power Automate for desktop MCP server</strong><br><small>Tenant</small><br><small class="controls__note">Not documented at the time of writing (December 2026). See the notes for the support-led copilot disablement.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether desktop flow modules, including UI automation, can be classified in a data policy</strong><br><small>Tenant</small><br><small class="controls__note">The setting can't be changed once enabled. The PowerShell script on the same page adds modules to a policy without turning the setting on.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Settings › Tenant settings › Desktop flow actions in DLP › Show desktop flow actions in DLP policies <a href="https://learn.microsoft.com/power-automate/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-ConnectorsToPolicy -Connectors &lt;desktop flow module objects&gt; -PolicyName &lt;policy name&gt; -Classification Blocked</code> <a href="https://learn.microsoft.com/power-automate/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which desktop flow modules, including UI automation, desktop flows in an environment may use</strong><br><small>Environment</small><br><small class="controls__note">Modules are assigned to a group inside the policy wizard. Only modules explicitly classified are enforced. Governs saved flows, not the assistant.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Settings › Data and privacy › Data policy › New Policy <a href="https://learn.microsoft.com/power-platform/admin/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-ConnectorsToPolicy -PolicyName &lt;policy GUID&gt; -Connectors &lt;desktop flow module objects&gt; -Classification Blocked</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether desktop flow modules, including UI automation, can be classified in a data policy</strong><br><small>Tenant</small><br><small class="controls__note">The setting can't be changed once enabled. The request body sets powerPlatform.governance.policy.enableDesktopFlowDataPolicyManagement to true (preview API reference). The DLP article still shows the older Settings route.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Tenant settings › Desktop flow actions in DLP › Show desktop flow actions in DLP policies <a href="https://learn.microsoft.com/power-automate/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-TenantSettings -RequestBody &lt;updated tenant settings object&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-tenantsettings" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which desktop flow modules, including UI automation, desktop flows in an environment may use</strong><br><small>Environment</small><br><small class="controls__note">On the Assign connectors screen, explicitly classify desktop flow modules as Business, Non-business or Blocked. Only modules explicitly classified are enforced. Governs saved flows, not the assistant.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Settings › Data and privacy › Data policy › New Policy › Pre-built connectors <a href="https://learn.microsoft.com/power-platform/admin/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-ConnectorsToPolicy -PolicyName &lt;policy GUID&gt; -Connectors &lt;desktop flow module objects&gt; -Classification Blocked</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether work or school accounts without an attended RPA licence can sign in to Power Automate for desktop</strong><br><small class="controls__note">Set per machine. Governs sign-in to Power Automate for desktop, not the MCP server specifically.</small></td><td data-label="Admin UI"><strong>Windows registry</strong><br>HKEY_LOCAL_MACHINE › SOFTWARE › Microsoft › Power Automate Desktop › RestrictNoLicenseOrgIDAccountsSignIns <a href="https://learn.microsoft.com/power-automate/desktop-flows/governance" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value RestrictNoLicenseOrgIDAccountsSignIns (DWORD) = 1 under HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Power Automate Desktop</code> <a href="https://learn.microsoft.com/power-automate/desktop-flows/governance" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -214,13 +227,8 @@ cost: Low. The roadmap says organisations keep using their existing Power Automa
 impact: Medium. Makers who build desktop flows notice it; users of the resulting flows and other staff see no change described.
 -->
 
-<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Scheduled or unattended runs do not depend on the assistant. | Found: Searched: 'Power Automate for desktop MCP runtime unattended'; read the roadmap and returned unattended-runtime documentation. The roadmap removes the need to repeat the generated UI interactions, but does not state that every scheduled or unattended run has no assistant dependency. | Fix: Replace the runtime bullet with: 'The roadmap says the generated UI automation actions execute through Power Automate for desktop without requiring the AI model to repeat the same interactions at runtime.'
-- [contradicted, blocker] controls[1].api / command: Add-ConnectorsToPolicy is the automation equivalent of the tenant setting that exposes desktop-flow modules for classification. | Found: If you don't want to turn on the Show desktop flow actions in DLP policies setting, you can use the following PowerShell script to add all desktop flow modules to the Blocked group of a DLP policy. | Fix: Replace controls[1].api.call with 'Set-TenantSettings -RequestBody <updated tenant settings object>' and its docs with https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-tenantsettings. Replace the note with 'The setting cannot be changed once enabled. In the tenant settings object, set powerPlatform.governance.policy.enableDesktopFlowDataPolicyManagement to true; this exposes desktop flow action groups in data policies. The property is documented in the preview tenant-settings API reference.' Cite https://learn.microsoft.com/power-platform/admin/list-tenantsettings for that property. Leave Add-ConnectorsToPolicy in controls[2], where it performs the classification the row describes. | Source: https://learn.microsoft.com/power-automate/prevent-data-loss
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: MCP explanation / behaviour: MCP is an open protocol connecting AI applications with external tools. | Found: The model context protocol (MCP) is an open protocol that enables seamless integration between large language model (LLM) applications and external data sources and tools. | Fix: Cite https://learn.microsoft.com/power-apps/maker/model-driven-apps/power-apps-mcp-server for the general MCP definition, or remove the parenthetical definition. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/power-apps-mcp-server
-- [supported, minor] controls[1].ui; Governance guidance: Before rollout / admin-path: The cited DLP page gives Settings > Tenant settings > Desktop flow actions in DLP > Show desktop flow actions in DLP policies. | Found: On the left side panel, select Settings. On the Tenant settings page, select Desktop flow actions in DLP. Turn on Show desktop flow actions in DLP policies, and then select Save. | Fix: The cited page supports this path, but https://learn.microsoft.com/power-platform/admin/tenant-settings now gives Manage > Tenant settings. Use 'Manage > Tenant settings > Desktop flow actions in DLP > Show desktop flow actions in DLP policies' and note that the DLP article still shows the older Settings route. | Source: https://learn.microsoft.com/power-automate/prevent-data-loss
-- [supported, minor] controls[2].ui; controls[2].note / admin-path: Security > Settings > Data and privacy > Data policy > New Policy opens the wizard used to classify modules. | Found: Select Security in the navigation pane. In the Security pane, under Settings, select Data and privacy. In the Data protection and privacy screen, select the Data policy section. Select + New Policy. | Fix: Extend the route to 'Security > Settings > Data and privacy > Data policy > New Policy > Pre-built connectors'. In the note, say: 'On the Assign connectors screen, explicitly classify desktop flow modules as Business, Non-business or Blocked.' The existing path reaches the correct wizard but stops before its classification page. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Security > Settings > Data and privacy > Data policy > New Policy > Pre-built connectors reaches desktop-module classification. | Found: In the Pre-built connectors page, review the various attributes and settings you can make on the Assign connectors screen. ... Select one or more pre-built connectors. ... select Move to Business from the top menu bar. | Fix: Extend controls[2].ui.path and the rendered path to 'Security > Settings > Data and privacy > Data policy > New Policy > Pre-built connectors > Assign connectors > desktop flow module > Move to Business'. Keep the note explaining that Business, Non-business or Blocked is chosen according to policy. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
 -->

@@ -71,19 +71,23 @@ changes:
     note: "New briefing: roadmap plan for service principal ownership of Copilot Studio workflows in GCC; Learn does not describe it yet."
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-29"
+    note: "Corrected: removed the Power Automate licensing comparison, which left out its exemptions, and trimmed two checklist steps that named controls not in the table."
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 54
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "7eaf33b7ad79094fccc0edbaafa6cd77"
+  contradicted: 0
+  attempts: 0
+  hash: "d5f64747021a978c2142fb3e9c4924a6"
 ---
 
 ## What's changing
@@ -121,7 +125,7 @@ Learn's workflows overview says workflows consume Copilot Studio capacity for ea
 
 Administrators review the **Agent flow actions** used by each workflow in the Power Platform admin center > **Licensing** > **Copilot Studio**. When the environment has no Copilot Credits available, new workflow runs are blocked until credits are available, and Learn suggests monitoring capacity and considering pay-as-you-go billing to avoid interruption. See [Copilot Credits](/concepts/copilot-credits/) for the shared meter.
 
-A licence requirement, rate or charge specific to service principal ownership of workflows is not yet published. For comparison only, Power Automate documents that a service principal application user cannot be assigned a licence and that its premium automated flows need a Process or per-flow licence or a licensed co-owner; Learn does not say this applies to Copilot Studio workflows.
+A licence requirement, rate or charge specific to service principal ownership of workflows is not yet published.
 
 ## Scope
 
@@ -138,10 +142,9 @@ Who can assign a service principal as owner, which roles that needs, and any pre
 
 ### At rollout
 - Watch Message center and the Workflows overview on Microsoft Learn for the first description of how a service principal is set as owner; the target is January CY2027.
-- Try one low-risk workflow in a non-production GCC environment and confirm, under **Manage connections**, which account each connection reference uses before moving a workflow that touches sensitive data.
 
 ### After rollout
-- Review application users and their security roles on the Application users page, and deactivate those no workflow needs.
+- Review application users on the Application users page.
 - Record an accountable person for each service-principal-owned workflow in your ownership register, since the owner is no longer a named user.
 
 ## Governance controls
@@ -174,10 +177,8 @@ cost: Variable. Workflows consume Copilot Studio capacity (Copilot Credits) for 
 impact: Low. Makers and administrators who own and maintain workflows in GCC are the ones who notice; no source says end users see a change.
 -->
 
-<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Power Automate comparison / licensing: Premium automated flows owned by a service principal need a Process or per-flow licence or a licensed co-owner. | Found: However, if a flow doesn't use premium connectors, or is used exclusively within the context of a Dynamics 365 application, it's exempted from the need for a Power Automate process or Power Automate per-flow license. | Fix: Remove the sentence beginning 'For comparison only, Power Automate documents'. It omits the Dynamics 365 exemption, the Process-licensed flow-group option for solution-aware flows, and the requirement that a designated co-owner's licence cover every premium feature. Retain the preceding sentence about unpublished ownership-specific licensing. | Source: https://learn.microsoft.com/power-automate/service-principal-support
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance; Governance controls table / consistency: The governance checklist names connection-account review, application-user role review and deactivation controls without corresponding table rows. | Found: Checklist: 'confirm, under Manage connections'; 'Review application users and their security roles ... and deactivate'. Table: ownership-switch absence and application-user creation only. | Fix: Remove the At rollout instruction to confirm connection accounts under Manage connections, and remove 'and their security roles' and 'and deactivate those no workflow needs' from the After rollout application-user review instruction. Those controls have no corresponding table rows.
+- [supported, minor] What's changing: End user account; Open questions / behaviour: For each connection, the End user account choice uses each runner's own connection. | Found: **End user account**: Each person who runs the workflow uses their own connection. The *manage connections* feature is currently rolling out across supported regions and might not be available in your region yet. | Fix: After the connection-account explanation in What's changing, add: "The manage connections feature is currently rolling out across supported regions and might not be available in your region yet." Keep the existing Manage connections for a workflow citation. | Source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/manage-connections-workflow
 -->

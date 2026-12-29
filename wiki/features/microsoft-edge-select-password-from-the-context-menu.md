@@ -127,19 +127,23 @@ changes:
     note: "Roadmap target moved from December CY2026 to March CY2027; the page now notes the Beta 160.0.4443.8 listing and the AutofillOff setting of PrimaryPasswordSetting."
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 55 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-29"
+    note: "Correction: removed the unsupported statement that the roadmap target was December CY2026 when the page was last updated; the current March CY2027 target and the release-notes listings are unchanged."
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-29"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
+  claims: 54
   confirmed: 54
-  unconfirmed: 1
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "7eb864cba4bbf132892c8820b01fd348"
+  attempts: 0
+  hash: "67d345c98a35fd557b32e73499c9cdbf"
 ---
 
 ## What's changing
@@ -148,7 +152,7 @@ Microsoft Edge is adding a **Select Password** option to the right-click menu on
 
 The Edge release notes on Microsoft Learn describe it as "Select Password from the context menu". From the option, users with saved credentials can search saved credentials by domain or username, fill credentials directly into the selected field, view credential details after completing OS authentication, and manage saved passwords through existing Edge Password Manager surfaces. The notes add: "No configuration is required, and existing password management policies continue to apply." Microsoft calls this a controlled feature rollout, so the option may not appear at once for every user on a listed version.
 
-The roadmap item is **In development**, now targeted for **March CY2027** (it was December CY2026 when this page was last updated), release phase General Availability, platform Web, cloud Worldwide (Standard Multi-Tenant). The sources disagree on timing: the Stable Channel release notes already list Select Password under Version 159.0.4402.55, released December 10, 2026, and the Beta Channel notes list it under Versions 159.0.4402.7 and 160.0.4443.8, each as a controlled feature rollout.
+The roadmap item is **In development**, now targeted for **March CY2027**, release phase General Availability, platform Web, cloud Worldwide (Standard Multi-Tenant). The sources disagree on timing: the Stable Channel release notes already list Select Password under Version 159.0.4402.55, released December 10, 2026, and the Beta Channel notes list it under Versions 159.0.4402.7 and 160.0.4443.8, each as a controlled feature rollout.
 
 ## Why it matters
 
@@ -234,10 +238,4 @@ These rows are existing Edge password policies, set through Group Policy on Wind
 risk: Low. The option works on credentials already saved in Edge, viewing their details needs OS authentication, and Microsoft says existing password management policies continue to apply.
 cost: Low. The only cost the sources show is admin and helpdesk time for testing and communication; a licence or meter for this option is not yet published.
 impact: Medium. Users who save passwords in Edge get a new right-click entry without admin action; administrators get no new setting for it.
--->
-
-<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] What's changing: roadmap timing parenthesis / date: The roadmap target was December CY2026 when the briefing was last updated. | Found: Searched: Learn for '570662' 'December'; opened the current roadmap URL and read the supplied roadmap record, Stable notes and Beta notes. None supplies the previous roadmap target; the record gives only March CY2027. | Fix: Remove '(it was December CY2026 when this page was last updated)' from What's changing. Retain the current target of March CY2027 and the separately documented Stable and Beta listings.
 -->

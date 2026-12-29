@@ -56,10 +56,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 5 of 35 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 6 of 36 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 6 of 36 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -151,14 +153,14 @@ cost: Low. Comes with the Outlook licence users already need; Microsoft publishe
 impact: Low. Users who compose mail may notice a new option on the Insert tab, but nothing changes in how mail is sent, stored or governed.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing is inserted unless the user selects a symbol. | Found: Searched: Outlook "insert symbols" data access automatic send storage; "Outlook" "Symbols" "Insert tab". The roadmap gives Insert > Symbols but does not state that no insertion can occur without selecting a symbol. | Fix: Replace the Autonomy & actions bullet with 'The roadmap describes users adding a symbol by selecting Insert > Symbols.'
-- [unsupported, major] Risk assessment: Autonomy & actions; rationale: risk / behaviour: The feature sends nothing on its own or without the user selecting a symbol. | Found: Searched: Outlook "insert symbols" data access automatic send storage. Read roadmap, returned excerpts and Outlook policy-management; none documents automatic-sending behaviour for this feature. | Fix: Remove 'and sends nothing on its own' from the risk rationale. Replace the Autonomy & actions bullet with 'The roadmap describes users adding a symbol by selecting Insert > Symbols.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing is inserted unless the user selects a symbol. | Found: Searched: Outlook "Symbols" "Insert" automatic send data access storage; Outlook "Insert Symbol" "Symbols" "Insert tab". Read roadmap, returned excerpts and Policy Management; none states that insertion cannot occur without selecting a symbol. | Fix: Replace the Autonomy & actions bullet with 'The roadmap describes users adding a symbol by selecting Insert > Symbols.'
+- [unsupported, major] Risk assessment: Autonomy & actions; rationale: risk / behaviour: The feature sends nothing on its own or without the user selecting a symbol. | Found: Searched: Outlook "Symbols" "Insert" automatic send data access storage. Read roadmap, returned excerpts and Policy Management; none describes this feature's automatic-sending behaviour. | Fix: Replace the Autonomy & actions bullet with 'The roadmap describes users adding a symbol by selecting Insert > Symbols.' Remove 'and sends nothing on its own' from the risk rationale.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: Inserting a symbol reads no new data. | Found: Searched: Outlook "insert symbols" data access automatic send storage. Read returned excerpts, roadmap and Outlook policy-management; none states what data this specific feature reads. | Fix: Replace 'it reads no new data' with 'the roadmap describes no new data access'.
-- [unsupported, minor] rationale: impact / behaviour: Nothing changes in how mail is sent. | Found: Searched: Outlook "insert symbols" data access automatic send storage. Read roadmap and returned excerpts; no passage states that sending behaviour is unchanged by Symbols. | Fix: Replace the impact rationale with 'Low. Users who compose mail may notice a new option on the Insert tab.'
-- [unsupported, minor] rationale: impact / behaviour: Nothing changes in how mail is stored. | Found: Searched: Outlook "insert symbols" data access automatic send storage. Read roadmap, Outlook policy-management and returned excerpts; none describes the Symbols feature's effect on message storage. | Fix: Replace the impact rationale with 'Low. Users who compose mail may notice a new option on the Insert tab.'
-- [unsupported, minor] rationale: impact / behaviour: Nothing changes in how mail is governed. | Found: Searched: Outlook "Symbols" "Insert" disable policy Set-OwaMailboxPolicy licensing price. Read policy-management, mailbox-policy properties and searched Set-OwaMailboxPolicy; no passage establishes unchanged governance for Symbols. | Fix: Replace the impact rationale with 'Low. Users who compose mail may notice a new option on the Insert tab.'
+- [unsupported, minor] rationale: risk / behaviour: Inserting a symbol reads no new data. | Found: Searched: Outlook "Symbols" "Insert" automatic send data access storage. Read roadmap, returned excerpts and Policy Management; none states what data this specific feature reads. | Fix: Replace 'it reads no new data' with 'the roadmap describes no new data access'.
+- [unsupported, minor] rationale: impact / behaviour: Nothing changes in how mail is sent. | Found: Searched: Outlook "Symbols" "Insert" automatic send data access storage. Read roadmap, returned excerpts and Policy Management; none states that Symbols leaves sending behaviour unchanged. | Fix: Replace the impact rationale with 'Low. Users who compose mail may notice a new option on the Insert tab.'
+- [unsupported, minor] rationale: impact / behaviour: Nothing changes in how mail is stored. | Found: Searched: Outlook "Symbols" "Insert" automatic send data access storage. Read roadmap, returned excerpts and Policy Management; none describes this Symbols feature's effect on message storage. | Fix: Replace the impact rationale with 'Low. Users who compose mail may notice a new option on the Insert tab.'
+- [unsupported, minor] rationale: impact / behaviour: Nothing changes in how mail is governed. | Found: Searched: Outlook Symbols disable Set-OwaMailboxPolicy licensing price. Read Policy Management, mailbox-policy properties and searched Set-OwaMailboxPolicy; none states that Symbols leaves mail governance unchanged. | Fix: Replace the impact rationale with 'Low. Users who compose mail may notice a new option on the Insert tab.'
 -->

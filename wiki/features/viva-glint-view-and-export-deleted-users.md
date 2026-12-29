@@ -76,19 +76,23 @@ changes:
     note: "New briefing: planned read-only view and export of deleted Viva Glint users, with the Service Admin, User Data and audit log controls that surround it."
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 55 statements contradicted, 4 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-29"
+    note: "Corrected: reinstatement within the 30-day soft-delete window now notes it requires Disregard Employee IDs of previously deleted employees to be Off (On by default); removed unsupported claims about export file retention and Service Admin reach."
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 50
-  unconfirmed: 4
-  contradicted: 1
-  attempts: 1
-  hash: "337ec836721df8066af1fc094ae3b918"
+  claims: 60
+  confirmed: 59
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "4cfc7ab7e6b80491626edc455f826925"
 ---
 
 ## What's changing
@@ -101,9 +105,9 @@ The roadmap lists the item as In development, targeted for February CY2027, for 
 
 ## Why it matters
 
-Today Learn's check after a deletion is that the user no longer appears in the People page's All, Active or Inactive lists, and that the deletion shows in the Activity Audit Log. A single list of deleted people gives service owners a place to reconcile Glint against HR leavers and against Data Subject Request (DSR) records, and to spot deletions that should not have happened while the 30-day soft-delete window is still open, when the record can still be returned to active through the employee data upload.
+Today Learn's check after a deletion is that the user no longer appears in the People page's All, Active or Inactive lists, and that the deletion shows in the Activity Audit Log. A single list of deleted people gives service owners a place to reconcile Glint against HR leavers and against Data Subject Request (DSR) records, and to spot deletions that should not have happened while the 30-day soft-delete window is still open. Within that window, reinstatement through the employee data upload requires **Disregard Employee IDs of previously deleted employees** to be Off, with uploaded employee IDs and email addresses matching the soft-deleted records; the setting is On by default and excludes those records from uploads ([Manage General Settings in Viva Glint](https://learn.microsoft.com/viva/glint/setup/manage-general-settings#disregard-employee-ids-of-previously-deleted-employees)).
 
-The other side is the export: it produces a file about people who have left or asked to be erased, and once downloaded that file is outside Glint's own retention settings. Expect privacy teams to want a say in where it is stored. Nothing in the roadmap item says employees or managers see anything new; Microsoft has not stated what happens on arrival for admins.
+The other side is the export: it produces a file about people who have left or asked to be erased. Expect privacy teams to want a say in where it is stored. Nothing in the roadmap item says employees or managers see anything new; Microsoft has not stated what happens on arrival for admins.
 
 ## Risk assessment
 
@@ -111,10 +115,10 @@ The other side is the export: it produces a file about people who have left or a
 - The export takes deleted users' details out of Viva Glint into a file. What the file holds is not yet documented; with **Retain survey responses and identifiable data for deleted users** at its default of On, Glint keeps first and last name, email address and employee ID for deleted users, so plan on the file being personal data.
 
 **Security & identity**
-- Access follows the Viva Glint Service Admin role, whose holders already have access to all administrative functionality and all survey data. The view adds nothing to what that role can reach in Glint; the risk sits in how many people hold the role.
+- Access follows the Viva Glint Service Admin role, whose holders already have access to all administrative functionality and all survey data. The risk sits in how many people hold the role.
 
 **Autonomy & actions**
-- No change: the roadmap item states the view is read-only and does not restore users. Reinstating still means updating the soft-deleted record through the employee data upload within 30 days, or uploading the person as a new employee afterwards.
+- No change: the roadmap item states the view is read-only and does not restore users. Reinstating still means updating the soft-deleted record through the employee data upload within 30 days, which requires **Disregard Employee IDs of previously deleted employees** to be Off (it is On by default) and the uploaded employee IDs and email addresses to match the soft-deleted records, or uploading the person as a new employee afterwards.
 
 **Change & support**
 - Admins may read the list as a restore queue. Brief Service Admins that it restores nobody, and that a new record with the same email address created during the soft-delete period can make the upload fail.
@@ -143,7 +147,7 @@ No meter is documented for the view. The indirect cost is admin time: reconcilin
 
 ### At rollout
 - Open the Activity Audit Log after a first test export and note which event, if any, records it.
-- Compare the first export with HR leavers for the last 30 days, so any wrongful deletion can be reversed through the employee data upload while the record is still soft-deleted.
+- Compare the first export with HR leavers for the last 30 days, so any wrongful deletion can be reversed through the employee data upload while the record is still soft-deleted; that requires **Disregard Employee IDs of previously deleted employees** to be Off (it is On by default) and the uploaded employee IDs and email addresses to match the soft-deleted records.
 
 ### After rollout
 - Review the Activity Audit Log for Service Admin added events, since each new Service Admin gains the view.
@@ -173,18 +177,13 @@ No setting specific to the deleted users view is documented yet; access is gover
 - Is the view available to every Service Admin on arrival, or switched on by an admin? Watch Message center for a post on this item.
 
 <!-- rationale
-risk: Low. The view is read-only and limited to Service Admins, who already have access to all administrative functionality and all survey data; the new exposure is an exported file about deleted people.
+risk: Low. The roadmap describes a read-only view for Service Admins, who already have access to all administrative functionality and all survey data; the new exposure is an exported file about deleted people.
 cost: Low. Viva Glint needs a Viva Suite or Viva Glint subscription; Microsoft publishes no licence or price specific to this view, so the known cost is admin time for reconciliation.
-impact: Low. Only Viva Glint Service Admins are named in the roadmap item; employees and managers see nothing new.
+impact: Low. Only Viva Glint Service Admins are named in the roadmap item; the roadmap announces no employee- or manager-facing change.
 -->
 
-<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Risk assessment: Autonomy & actions; Governance guidance: At rollout / behaviour: A wrongful deletion can be reversed within 30 days by updating the soft-deleted record through employee data upload, without mentioning the employee-ID reuse setting. | Found: On (default) | Exclude data associated with employee IDs of previously removed employees from uploads. ... Off | Update the already soft deleted records with the status provided in the HRIS file. Note: The uploaded employee IDs and email addresses must match the soft deleted user records. | Fix: Qualify each reinstatement statement: 'Within the 30-day soft-delete period, reinstatement through employee data upload requires Disregard Employee IDs of previously deleted employees to be Off, with uploaded employee IDs and email addresses matching the soft-deleted records; the setting is On by default and excludes those records from uploads.' Cite https://learn.microsoft.com/viva/glint/setup/manage-general-settings#disregard-employee-ids-of-previously-deleted-employees. Alternatively remove the reinstatement instructions from these passages. | Source: https://learn.microsoft.com/viva/glint/setup/manage-general-settings
-- [unsupported, blocker] Why it matters / applicability: Once downloaded, the new export file is outside Glint's own retention settings. | Found: Searched: '"Viva Glint" "deleted users" "export" "file" retention'. Read General Settings and Delete user data; reviewed Data residency search text. These describe retention inside Glint, not which controls can or cannot govern downloaded copies of this new export. | Fix: Remove 'and once downloaded that file is outside Glint's own retention settings'. Keep the advice to agree where exported lists are stored and how long they are kept, without asserting an undocumented retention-control boundary.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The view adds nothing to what the Service Admin role can reach in Glint. | Found: Searched: '"Viva Glint" "deleted users" "Service Admin" access permissions'. Read the roadmap, role assignment and Key roles pages. General all-data permissions are documented, but no source compares access to the new deletion details with what admins could previously retrieve. | Fix: Remove 'The view adds nothing to what that role can reach in Glint'. Retain the sourced statement that Service Admins already have access to all administrative functionality and all survey data, and the advice to review role membership.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / role: The new view is limited to Service Admins. | Found: Searched: '"Viva Glint" "deleted users" "Service Admin" access permissions'. Read the roadmap, Assign Viva Glint Service and Tenant Administrators and Key roles. The roadmap names Service Admins as users but does not state exclusive access; the role pages do not describe this view. | Fix: Replace 'The view is read-only and limited to Service Admins' in the risk rationale with 'The roadmap describes a read-only view for Service Admins'. This preserves the documented audience without claiming Microsoft has excluded every other role.
-- [unsupported, minor] rationale: impact / behaviour: Employees and managers see nothing new. | Found: Searched: 'Viva Glint view export deleted users eligible deletion details default Service Admin'; '"Viva Glint" "deleted users" "Service Admin" access permissions'. Read the roadmap and role pages. None states there will be no employee- or manager-facing change. | Fix: Replace 'employees and managers see nothing new' with 'the roadmap announces no employee- or manager-facing change', matching the narrower statement already used in the summary.
+- [unsupported, major] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: The planned export produces a file containing deleted-user details outside Viva Glint. | Found: Searched: "Viva Glint" "deleted users" "view" "export"; Viva Glint view export deleted users eligible deletion details 583497. Read roadmap, Delete user data, General Settings and People page; only other exports have documented file behavior. | Fix: Replace 'it produces a file about people who have left or asked to be erased' with 'the roadmap plans an export of the list of eligible deleted users'. Replace 'The export takes deleted users' details out of Viva Glint into a file' with 'The roadmap plans an export of eligible deleted users and their deletion details'. In the risk rationale, replace 'an exported file about deleted people' with 'the planned export of deleted-user details'. Make file-handling advice conditional: 'If the export creates a file, agree where it may be stored and when it must be deleted.'
 -->

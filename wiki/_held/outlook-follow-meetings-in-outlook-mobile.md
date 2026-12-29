@@ -63,18 +63,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 34 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-21"
+  status: "held"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 36
+  claims: 34
+  confirmed: 30
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 4
+  attempts: 1
   hash: "58252d3d86778cc4c4b32bf2b0945061"
 ---
 
@@ -164,4 +166,15 @@ Microsoft documents no tenant, policy or app configuration setting for the Follo
 risk: Low. Follow is a meeting response each invitee chooses; the roadmap item describes no new data access, only a reminder to the organiser to record and share follow-up items.
 cost: Low. No separate licence or charge is published for Follow; it sits inside Outlook for iOS and Android, which needs a qualifying Microsoft 365 or Office 365 subscription for commercial use. The only other cost is user communication.
 impact: Medium. Outlook mobile users see a new response option, and meeting organisers start receiving Follow responses and the prompt to record.
+-->
+
+<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing; Risk assessment: Change & support; Open questions / absence: Microsoft has not documented how a Follow response appears to organisers on other Outlook clients. | Found: For those meeting organizers using classic Outlook, Outlook on a Mac, Outlook Mobile, you'll receive email responses from attendees who choose to follow the meeting, however these attendees will show as tentatively accepted. | Fix: Replace the broad appearance gap in What's changing and Change & support with: "Microsoft's Follow support page says organisers using new Outlook or Outlook on the web see Follow responses, while classic Outlook, Outlook for Mac and Outlook Mobile show tentative acceptance; it does not separately describe responses originating from mobile." Cite https://support.microsoft.com/en-us/outlook/calendar/follow-a-meeting-in-outlook and narrow the first Open question to mobile-originated responses and Teams tracking. | Source: https://support.microsoft.com/en-us/outlook/calendar/follow-a-meeting-in-outlook
+- [contradicted, blocker] What's changing: organiser tracking; Open questions / absence: Microsoft has not documented whether Follow is tracked as a decline or tentative acceptance. | Found: However, if they're using classic Outlook on Windows, Outlook for Mac, or Outlook on Mobile, your meeting response will appear as Tentative. | Fix: Remove the unqualified statement that decline versus tentative tracking is undocumented. Use the client-specific statement in the preceding finding, retaining only this narrower gap: "Tracking of responses originating from Outlook mobile is not separately described in that support page." | Source: https://support.microsoft.com/en-us/outlook/calendar/follow-a-meeting-in-outlook
+- [contradicted, blocker] What's changing; Open questions: recording, transcript or recap / absence: Microsoft has not documented what the follower receives after the meeting, including recording or transcript access. | Found: All attendees, including those following the meeting will have access to the recording and any accompanying transcript through Meeting recap in new Outlook and Teams. | Fix: Replace the broad post-meeting gap with: "Microsoft's Follow support page documents access to available recordings and transcripts through Meeting recap in new Outlook, Outlook on the web and Teams; mobile-specific delivery behaviour is not separately stated." Cite https://support.microsoft.com/en-us/outlook/calendar/follow-a-meeting-in-outlook. Replace the second Open question with "How are recordings and transcripts surfaced to users following from Outlook mobile?" Keep the narrower statement about what the roadmap itself does not promise. | Source: https://support.microsoft.com/en-us/outlook/calendar/follow-a-meeting-in-outlook
+- [contradicted, blocker] Risk assessment: Autonomy & actions; Scope: Organisers / absence: Microsoft has not documented what the recording reminder looks like or which client shows it. | Found: At the beginning of your meeting, you'll be prompted to record it in Teams. | Fix: Replace the reminder gap in Risk assessment and Scope with: "Microsoft's Follow support page documents a prompt to record in Teams at the beginning of the meeting, provided the admin has set the recording policy in Teams; it does not separately describe the reminder for responses originating from mobile." Cite https://support.microsoft.com/en-us/outlook/calendar/follow-a-meeting-in-outlook. | Source: https://support.microsoft.com/en-us/outlook/calendar/follow-a-meeting-in-outlook
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: platforms; What's changing; Scope: Platforms / record: The roadmap lists Android and iOS as the feature's platforms. | Found: "platforms": ["Android", "iOS"] | Fix: After the release-notes sentence, add: "Microsoft's Follow support page still says responses are available only in new Outlook for Windows and Outlook on the web, whereas this roadmap item lists Android and iOS and the mobile release notes document iOS." Cite and add https://support.microsoft.com/en-us/outlook/calendar/follow-a-meeting-in-outlook to sources. Keep the roadmap platform fields unchanged.
 -->

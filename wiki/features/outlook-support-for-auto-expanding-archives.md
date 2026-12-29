@@ -85,15 +85,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-21"
+  status: "verified-with-gaps"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -188,4 +190,10 @@ Microsoft Learn states that the Exchange admin center and the Microsoft Purview 
 risk: Low. Client support for archive storage that already sits in Exchange Online: no new data leaves the mailbox, and the archive growth itself only starts after an administrator enables auto-expanding archiving in PowerShell.
 cost: Low. Auto-expanding archive storage comes with Exchange Online Plan 2, or Plan 1 with an Exchange Online Archiving licence; the visible cost is helpdesk and admin time. Microsoft publishes no separate charge for the Mac support.
 impact: Low. Only Outlook for Mac users whose archive mailboxes have auto-expanding archiving turned on, typically a small group with very large archives, notice the change.
+-->
+
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: Before rollout / behaviour: An inactive mailbox configured with an auto-expanding archive cannot be recovered or restored. | Found: You can't recover or restore an inactive mailbox that's configured with an auto-expanding archive. | Fix: Add https://learn.microsoft.com/purview/recover-an-inactive-mailbox to sources and cite it for the inactive-mailbox recovery and restoration restriction. | Source: https://learn.microsoft.com/purview/recover-an-inactive-mailbox
 -->
